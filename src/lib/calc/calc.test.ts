@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { gcs } from './gcs';
+import { shockIndex } from './shockIndex';
+
+describe('GCS', () => {
+  it('normal = 15', () => {
+    const r = gcs(4, 5, 6);
+    expect(r.total).toBe(15);
+    expect(r.notation).toBe('E4 V5 M6');
+    expect(r.severity).toBe('Mild (13–15)');
+  });
+  it('minimum = 3, severe', () => {
+    expect(gcs(1, 1, 1)).toMatchObject({ total: 3, severity: 'Severe (3–8)' });
+  });
+  it('band boundaries', () => {
+    expect(gcs(2, 2, 4).severity).toBe('Severe (3–8)'); // 8
+    expect(gcs(2, 2, 5).severity).toBe('Moderate (9–12)'); // 9
+    expect(gcs(3, 4, 5).severity).toBe('Moderate (9–12)'); // 12
+    expect(gcs(3, 4, 6).severity).toBe('Mild (13–15)'); // 13
+  });
+  it('NT gives no total', () => {
+    const r = gcs(3, 'NT', 5);
+    expect(r.complete).toBe(false);
+    expect(r.total).toBeUndefined();
+    expect(r.notation).toBe('E3 VNT M5');
+  });
+  it('missing component gives no total', () => {
+    expect(gcs(4, null, 6).total).toBeUndefined();
+  });
+  it('rejects out-of-range values', () => {
+    expect(gcs(5, 5, 6).complete).toBe(false);
+    expect(gcs(4, 5, 7).complete).toBe(false);
+    expect(gcs(0, 5, 6).complete).toBe(false);
+  });
+});
+
+describe('Shock Index', () => {
+  it('computes HR/SBP', () => {
+    expect(shockIndex(70, 120).value).toBe(0.58);
+  });
+  it('group boundaries per Mutschler 2013', () => {
+    expect(shockIndex(59, 100).group).toBe('I');
+    expect(shockIndex(60, 100).group).toBe('II');
+    expect(shockIndex(99, 100).group).toBe('II');
+    expect(shockIndex(100, 100).group).toBe('III');
+    expect(shockIndex(139, 100).group).toBe('III');
+    expect(shockIndex(140, 100).group).toBe('IV');
+  });
+  it('rejects missing and implausible inputs', () => {
+    expect(shockIndex(null, 120).ok).toBe(false);
+    expect(shockIndex(NaN, 120).ok).toBe(false);
+    expect(shockIndex(80, 0).ok).toBe(false);
+    expect(shockIndex(400, 120).ok).toBe(false);
+    expect(shockIndex(80, 20).ok).toBe(false);
+  });
+});
