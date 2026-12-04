@@ -1,0 +1,34 @@
+import type { DeptId, Topic } from './types';
+import { primarySurvey } from './casualty/primary-survey';
+import { openFractures } from './casualty/open-fractures';
+import { compartmentSyndrome } from './casualty/compartment-syndrome';
+import { polytrauma } from './casualty/polytrauma';
+import { pelvicTrauma } from './casualty/pelvic-trauma';
+import { neurovascular } from './casualty/neurovascular';
+import { dislocations } from './casualty/dislocations';
+import { spinalInjury } from './casualty/spinal-injury';
+import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture } from './casualty/others';
+
+export const TOPICS: Topic[] = [
+  primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
+  neurovascular, dislocations, spinalInjury, crushInjury, immobilisation, referral, closedFracture
+].sort((a, b) => a.order - b.order);
+
+export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
+
+export const getTopic = (id: string): Topic | undefined => TOPIC_MAP[id];
+
+export const topicsIn = (dept: DeptId): Topic[] => TOPICS.filter((t) => t.dept === dept);
+
+/** Previous / next topic within the same department, in reading order. */
+export function neighbours(id: string): { prev?: Topic; next?: Topic } {
+  const t = TOPIC_MAP[id];
+  if (!t) return {};
+  const list = topicsIn(t.dept);
+  const i = list.findIndex((x) => x.id === id);
+  return { prev: list[i - 1], next: list[i + 1] };
+}
+
+export { DEPARTMENTS, DEPT_MAP, HOME_TILES } from './departments';
+export { REFERENCES, REF_MAP } from './references';
+export { ASSETS, ASSET_MAP } from './assets';

@@ -1,0 +1,189 @@
+# Consultant review checklist
+
+Generated from the content files (`npm run docs`). Every topic is **Draft** until a consultant signs it off.
+To sign off: set `review.status` to `consultant-reviewed` and add `reviewer` and `reviewedOn` in the topic file.
+
+## Initial Assessment & Primary Survey (ATLS)
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Confirm sequence and wording against the ATLS 11th edition manual (2025).
+- [ ] Confirm local trauma-team activation criteria and massive haemorrhage protocol.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 10th ed. Chicago, IL: American College of Surgeons; 2018. (10th edition, 2018)
+- National Institute for Health and Care Excellence. Major trauma: assessment and initial management (NG39). London: NICE; 2016. (NICE NG39, published February 2016)
+- CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial. Lancet. 2010;376(9734):23-32. (2010)
+- Mutschler M, Nienaber U, Münzberg M, et al. The Shock Index revisited – a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU. Crit Care. 2013;17(4):R172. (2013)
+
+## Secondary & Tertiary Survey
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] General accuracy review
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 10th ed. Chicago, IL: American College of Surgeons; 2018. (10th edition, 2018)
+
+## Polytrauma & Damage Control Orthopaedics
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Fixation timing is an area of evolving evidence; consultant to confirm local practice.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
+- National Institute for Health and Care Excellence. Major trauma: assessment and initial management (NG39). London: NICE; 2016. (NICE NG39, published February 2016)
+- Giannoudis PV. Surgical priorities in damage control in polytrauma. J Bone Joint Surg Br. 2003;85(4):478-483. (2003)
+- Weinberg DS, Narayanan AS, Moore TA, Vallier HA. Assessment of resuscitation as measured by markers of metabolic acidosis and features of injury. Bone Joint J. 2017;99-B(1):122-127. (2017)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Pelvic Ring Injury — Emergency Management
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Confirm local definitive haemorrhage-control pathway (angioembolisation, pre-peritoneal packing, external fixation) and who to call.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- National Institute for Health and Care Excellence. Major trauma: assessment and initial management (NG39). London: NICE; 2016. (NICE NG39, published February 2016)
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
+- Bonner TJ, Eardley WGP, Newell N, et al. Accurate placement of a pelvic binder improves reduction of unstable fractures of the pelvic ring. J Bone Joint Surg Br. 2011;93(11):1524-1528. (2011)
+- Burgess AR, Eastridge BJ, Young JW, et al. Pelvic ring disruptions: effective classification system and treatment protocols. J Trauma. 1990;30(7):848-856. (1990)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Open Fractures — Emergency Management
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Insert the local/network open-fracture antibiotic guideline (agent, dose, duration, allergy alternative).
+- [ ] Confirm tetanus guidance against the current national immunisation guidance used locally.
+- [ ] Confirm referral pathway to the orthoplastic centre.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
+- National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). London: NICE; 2016. (NICE NG37, published February 2016)
+- Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones: retrospective and prospective analyses. J Bone Joint Surg Am. 1976;58(4):453-458. (1976)
+- Gustilo RB, Mendoza RM, Williams DN. Problems in the management of type III (severe) open fractures: a new classification of type III open fractures. J Trauma. 1984;24(8):742-746. (1984)
+- Brumback RJ, Jones AL. Interobserver agreement in the classification of open fractures of the tibia. The results of a survey of two hundred and forty-five orthopaedic surgeons. J Bone Joint Surg Am. 1994;76(8):1162-1166. (1994)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Acute Compartment Syndrome
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Confirm local policy for compartment pressure monitoring equipment and who may perform it.
+- [ ] Confirm local regional-anaesthesia policy for at-risk injuries.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities. London: BOA; 2014, updated July 2025. (BOAST, published July 2014, updated July 2025)
+- McQueen MM, Court-Brown CM. Compartment monitoring in tibial fractures. The pressure threshold for decompression. J Bone Joint Surg Br. 1996;78(1):99-104. (1996)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Neurovascular Assessment & Documentation
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] General accuracy review
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Medical Research Council. Aids to the examination of the peripheral nervous system. Memorandum No. 45. London: HMSO; 1976. (Memorandum No. 45, 1976)
+- American Spinal Injury Association. International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI), revised 2019. Richmond, VA: ASIA; 2019. (Revised 2019)
+- Mills WJ, Barei DP, McNair P. The value of the ankle-brachial index for diagnosing arterial injury after knee dislocation: a prospective study. J Trauma. 2004;56(6):1261-1265. (2004)
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Dislocations & Emergency Reduction
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Specific reduction techniques (to be added with stepwise illustrations in a later update) need consultant sign-off.
+- [ ] Procedural sedation must follow local policy — this topic deliberately gives no drug doses.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Mills WJ, Barei DP, McNair P. The value of the ankle-brachial index for diagnosing arterial injury after knee dislocation: a prospective study. J Trauma. 2004;56(6):1261-1265. (2004)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
+## Spinal Injury — Initial Assessment
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Confirm local spinal referral pathway and imaging protocol.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- National Institute for Health and Care Excellence. Spinal injury: assessment and initial management (NG41). London: NICE; 2016. (NICE NG41, published February 2016)
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
+- Hoffman JR, Mower WR, Wolfson AB, Todd KH, Zucker MI. Validity of a set of clinical criteria to rule out injury to the cervical spine in patients with blunt trauma. N Engl J Med. 2000;343(2):94-99. (2000)
+- Stiell IG, Wells GA, Vandemheen KL, et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841-1848. (2001)
+- American Spinal Injury Association. International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI), revised 2019. Richmond, VA: ASIA; 2019. (Revised 2019)
+
+## Crush Injury & Rhabdomyolysis
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Fluid regimen, urine-output targets and hyperkalaemia treatment must follow local protocol with senior/ICU/renal input — none are given here.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72. (2009)
+- British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities. London: BOA; 2014, updated July 2025. (BOAST, published July 2014, updated July 2025)
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
+
+## Emergency Splintage & Immobilisation
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Stepwise slab and cast techniques arrive in the Plaster, Casts & Braces department (phase 2).
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
+- National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). London: NICE; 2016. (NICE NG37, published February 2016)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Referral, Escalation & Handover
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Add institution-specific escalation numbers and pathways.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
+- British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities. London: BOA; 2014, updated July 2025. (BOAST, published July 2014, updated July 2025)
+- National Institute for Health and Care Excellence. Major trauma: assessment and initial management (NG39). London: NICE; 2016. (NICE NG39, published February 2016)
+
+## Closed Fracture — ER Assessment
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] General accuracy review
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). London: NICE; 2016. (NICE NG37, published February 2016)

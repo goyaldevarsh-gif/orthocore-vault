@@ -1,0 +1,73 @@
+import type { Department } from './types';
+
+/** The ten core departments from the brief, plus Implants & Prosthesis. */
+export const DEPARTMENTS: Department[] = [
+  {
+    id: 'casualty', code: 'A', title: 'Casualty & Emergency', icon: 'Siren', phase: 1,
+    tagline: 'First-hour decisions · Assessment · Stabilisation',
+    planned: ['Head, chest and abdominal trauma for the orthopaedic resident', 'Hand and spine emergencies (detailed)', 'Common fractures — ER approach (region-wise)']
+  },
+  {
+    id: 'ward', code: 'B', title: 'Ward & Patient Management', icon: 'BedDouble', phase: 2,
+    tagline: 'Admission · Rounds · Post-op · Discharge',
+    planned: ['Admission workup and documentation', 'Pre-operative assessment and optimisation', 'Post-operative management', 'Fluids, antibiotics, VTE prophylaxis', 'Wounds, drains, pain, mobilisation', 'Discharge planning']
+  },
+  {
+    id: 'casting', code: 'C', title: 'Plaster, Casts & Braces', icon: 'Bandage', phase: 2,
+    tagline: 'Immobilise · Protect · Promote healing',
+    planned: ['POP materials and preparation', 'Slabs vs casts, three-point fixation', 'Upper and lower limb casts and slabs', 'Functional braces', 'Cast complications and removal']
+  },
+  {
+    id: 'opd', code: 'D', title: 'OPD & Clinical Examination', icon: 'Stethoscope', phase: 3,
+    tagline: 'History · Examination · Special tests',
+    planned: ['Region-wise examination (shoulder to foot, paediatric)', 'Special tests with purpose, position, method and interpretation', 'Gait and deformity assessment', 'Investigation and treatment planning']
+  },
+  {
+    id: 'ot', code: 'E', title: 'OT Preparation & Surgical Skills', icon: 'Scissors', phase: 4,
+    tagline: 'Case prep · Positioning · Technique · Closure',
+    planned: ['OT checklist, positioning, draping, asepsis', 'Instruments and implant preparation', 'Suturing, drilling, screws, K-wires', 'Plating and nailing basics', 'Post-operative orders']
+  },
+  {
+    id: 'anatomy', code: 'F', title: 'Anatomy & Surgical Approaches', icon: 'Bone', phase: 4,
+    tagline: 'Landmarks · Intervals · Structures at risk',
+    planned: ['Regional surgical anatomy', 'Common approaches with intervals and structures at risk']
+  },
+  {
+    id: 'biomechanics', code: 'G', title: 'Biomechanics & Fixation Principles', icon: 'Scale', phase: 5,
+    tagline: 'Why a fixation is chosen, not only how',
+    planned: ['Bone healing and stability', 'Compression, neutralisation, bridging, buttress', 'Nails, external fixation, working length']
+  },
+  {
+    id: 'imaging', code: 'H', title: 'Imaging & Radiology', icon: 'ScanLine', phase: 6,
+    tagline: 'Systematic X-ray, CT and MRI reading',
+    planned: ['Systematic X-ray reading', 'Fracture description and classification', 'CT and MRI interpretation', 'Measurement atlas']
+  },
+  {
+    id: 'fracture', code: 'I', title: 'Fracture Management & Planning', icon: 'ClipboardList', phase: 5,
+    tagline: 'Assess · Classify · Plan · Fix · Rehabilitate',
+    planned: ['Region-wise common fractures with a consistent approach', 'Nonunion, malunion and revision principles']
+  },
+  {
+    id: 'implants', code: 'K', title: 'Implants & Prosthesis', icon: 'Wrench', phase: 5,
+    tagline: 'Design · Materials · Selection · Failure',
+    planned: ['Implant materials and properties', 'Fracture fixation implants', 'Arthroplasty implants', 'Implant selection and failure analysis', 'Implant atlas']
+  },
+  {
+    id: 'toolkit', code: 'J', title: 'Resident Clinical Toolkit', icon: 'Calculator', phase: 7,
+    tagline: 'Scores · Classifications · Calculators',
+    planned: ['Trauma scores (ISS, RTS, MESS)', 'Fracture classifications by region', 'Perioperative and medical calculators', 'Measurement atlas and quick reference charts']
+  }
+];
+
+export const DEPT_MAP = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d])) as Record<Department['id'], Department>;
+
+/** Home dashboard workflow tiles (brief §5). */
+export const HOME_TILES: { label: string; to: string; icon: string; dept?: Department['id'] }[] = [
+  { label: 'Casualty', to: '/dept/casualty', icon: 'Siren', dept: 'casualty' },
+  { label: 'Ward', to: '/dept/ward', icon: 'BedDouble', dept: 'ward' },
+  { label: 'OPD', to: '/dept/opd', icon: 'Stethoscope', dept: 'opd' },
+  { label: 'OT', to: '/dept/ot', icon: 'Scissors', dept: 'ot' },
+  { label: 'Imaging', to: '/dept/imaging', icon: 'ScanLine', dept: 'imaging' },
+  { label: 'Fundamentals', to: '/dept/biomechanics', icon: 'Scale', dept: 'biomechanics' },
+  { label: 'Quick Tools', to: '/tools', icon: 'Calculator' }
+];

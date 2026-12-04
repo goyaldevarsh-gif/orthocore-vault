@@ -1,0 +1,136 @@
+import type { Reference } from './types';
+
+/**
+ * Reference library. Only sources whose details were checked against the
+ * publisher, PubMed or the issuing body are listed here. Add new sources only
+ * with full bibliographic details; never cite from memory.
+ */
+export const REFERENCES: Reference[] = [
+  {
+    id: 'isncsci2019', kind: 'guideline', version: 'Revised 2019',
+    citation: 'American Spinal Injury Association. International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI), revised 2019. Richmond, VA: ASIA; 2019.',
+    url: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/'
+  },
+  {
+    id: 'mrc1976', kind: 'guideline', version: 'Memorandum No. 45, 1976',
+    citation: 'Medical Research Council. Aids to the examination of the peripheral nervous system. Memorandum No. 45. London: HMSO; 1976.'
+  },
+  {
+    id: 'atls10', kind: 'course', version: '10th edition, 2018',
+    citation: 'American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 10th ed. Chicago, IL: American College of Surgeons; 2018.'
+  },
+  {
+    id: 'brumback1994', kind: 'paper', version: '1994',
+    citation: 'Brumback RJ, Jones AL. Interobserver agreement in the classification of open fractures of the tibia. The results of a survey of two hundred and forty-five orthopaedic surgeons. J Bone Joint Surg Am. 1994;76(8):1162-1166.'
+  },
+  {
+    id: 'weinberg2017', kind: 'paper', version: '2017',
+    citation: 'Weinberg DS, Narayanan AS, Moore TA, Vallier HA. Assessment of resuscitation as measured by markers of metabolic acidosis and features of injury. Bone Joint J. 2017;99-B(1):122-127.',
+    url: 'https://doi.org/10.1302/0301-620X.99B1.BJJ-2016-0418.R2'
+  },
+  {
+    id: 'atls11', kind: 'course', version: '11th edition, 2025',
+    citation: 'American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025.',
+    url: 'https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/atls-11/'
+  },
+  {
+    id: 'nice-ng39', kind: 'guideline', version: 'NICE NG39, published February 2016',
+    citation: 'National Institute for Health and Care Excellence. Major trauma: assessment and initial management (NG39). London: NICE; 2016.',
+    url: 'https://www.nice.org.uk/guidance/ng39'
+  },
+  {
+    id: 'nice-ng37', kind: 'guideline', version: 'NICE NG37, published February 2016',
+    citation: 'National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). London: NICE; 2016.',
+    url: 'https://www.nice.org.uk/guidance/ng37'
+  },
+  {
+    id: 'nice-ng41', kind: 'guideline', version: 'NICE NG41, published February 2016',
+    citation: 'National Institute for Health and Care Excellence. Spinal injury: assessment and initial management (NG41). London: NICE; 2016.',
+    url: 'https://www.nice.org.uk/guidance/ng41'
+  },
+  {
+    id: 'boast-open', kind: 'guideline', version: 'BOAST, December 2017',
+    citation: 'British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017.',
+    url: 'https://www.boa.ac.uk/resource/boast-4-pdf.html'
+  },
+  {
+    id: 'boast-acs', kind: 'guideline', version: 'BOAST, published July 2014, updated July 2025',
+    citation: 'British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities. London: BOA; 2014, updated July 2025.',
+    url: 'https://www.boa.ac.uk/resource/boast-10-pdf.html'
+  },
+  {
+    id: 'rockwood10', kind: 'textbook', version: '10th edition, 2024',
+    citation: "Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024."
+  },
+  {
+    id: 'campbell14', kind: 'textbook', version: '14th edition, 2021',
+    citation: "Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021."
+  },
+  {
+    id: 'aosr', kind: 'guideline', version: 'Online resource, continuously updated',
+    citation: 'AO Foundation. AO Surgery Reference. Davos: AO Foundation.',
+    url: 'https://surgeryreference.aofoundation.org/'
+  },
+  {
+    id: 'gustilo1976', kind: 'paper', version: '1976',
+    citation: 'Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones: retrospective and prospective analyses. J Bone Joint Surg Am. 1976;58(4):453-458.'
+  },
+  {
+    id: 'gustilo1984', kind: 'paper', version: '1984',
+    citation: 'Gustilo RB, Mendoza RM, Williams DN. Problems in the management of type III (severe) open fractures: a new classification of type III open fractures. J Trauma. 1984;24(8):742-746.'
+  },
+  {
+    id: 'crash2', kind: 'paper', version: '2010',
+    citation: 'CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial. Lancet. 2010;376(9734):23-32.'
+  },
+  {
+    id: 'teasdale1974', kind: 'paper', version: '1974',
+    citation: 'Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet. 1974;2(7872):81-84.'
+  },
+  {
+    id: 'teasdale2014', kind: 'paper', version: '2014',
+    citation: 'Teasdale G, Maas A, Lecky F, Manley G, Stocchetti N, Murray G. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol. 2014;13(8):844-854.',
+    url: 'https://www.glasgowcomascale.org/'
+  },
+  {
+    id: 'mutschler2013', kind: 'paper', version: '2013',
+    citation: 'Mutschler M, Nienaber U, Münzberg M, et al. The Shock Index revisited – a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU. Crit Care. 2013;17(4):R172.',
+    url: 'https://doi.org/10.1186/cc12851'
+  },
+  {
+    id: 'mcqueen1996', kind: 'paper', version: '1996',
+    citation: 'McQueen MM, Court-Brown CM. Compartment monitoring in tibial fractures. The pressure threshold for decompression. J Bone Joint Surg Br. 1996;78(1):99-104.'
+  },
+  {
+    id: 'giannoudis2003', kind: 'paper', version: '2003',
+    citation: 'Giannoudis PV. Surgical priorities in damage control in polytrauma. J Bone Joint Surg Br. 2003;85(4):478-483.',
+    url: 'https://doi.org/10.1302/0301-620x.85b4.14217'
+  },
+  {
+    id: 'bonner2011', kind: 'paper', version: '2011',
+    citation: 'Bonner TJ, Eardley WGP, Newell N, et al. Accurate placement of a pelvic binder improves reduction of unstable fractures of the pelvic ring. J Bone Joint Surg Br. 2011;93(11):1524-1528.',
+    url: 'https://doi.org/10.1302/0301-620X.93B11.27023'
+  },
+  {
+    id: 'burgess1990', kind: 'paper', version: '1990',
+    citation: 'Burgess AR, Eastridge BJ, Young JW, et al. Pelvic ring disruptions: effective classification system and treatment protocols. J Trauma. 1990;30(7):848-856.'
+  },
+  {
+    id: 'hoffman2000', kind: 'paper', version: '2000',
+    citation: 'Hoffman JR, Mower WR, Wolfson AB, Todd KH, Zucker MI. Validity of a set of clinical criteria to rule out injury to the cervical spine in patients with blunt trauma. N Engl J Med. 2000;343(2):94-99.'
+  },
+  {
+    id: 'stiell2001', kind: 'paper', version: '2001',
+    citation: 'Stiell IG, Wells GA, Vandemheen KL, et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841-1848.'
+  },
+  {
+    id: 'mills2004', kind: 'paper', version: '2004',
+    citation: 'Mills WJ, Barei DP, McNair P. The value of the ankle-brachial index for diagnosing arterial injury after knee dislocation: a prospective study. J Trauma. 2004;56(6):1261-1265.'
+  },
+  {
+    id: 'bosch2009', kind: 'paper', version: '2009',
+    citation: 'Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72.'
+  }
+];
+
+export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));
