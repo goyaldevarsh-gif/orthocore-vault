@@ -170,6 +170,7 @@ export const slabsCasts: Topic = {
       kind: 'mistakes',
       title: 'Common Mistakes',
       quick: [
+        { t: 'pearl', text: 'Pain that is more than expected under a cast, or pain when the fingers or toes are passively stretched, is compartment syndrome until proven otherwise. Split the cast and padding fully down to skin, then inform the treating surgeon at once.' },
         { t: 'mistakes', items: [
           'Full cast on a fresh swollen limb.',
           'Forgetting to include the joint above and below.',

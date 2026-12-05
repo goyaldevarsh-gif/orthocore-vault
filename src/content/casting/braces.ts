@@ -121,6 +121,7 @@ export const braces: Topic = {
       kind: 'mistakes',
       title: 'Common Mistakes',
       quick: [
+        { t: 'pearl', text: 'A brace only works if it is worn. Before the patient leaves, check that it fits, that skin is not pinched or rubbed, and that the patient can put it on and take it off without help.' },
         { t: 'mistakes', items: [
           'Bracing too early, while the limb is still swollen.',
           'Hinges not aligned with the joint.',

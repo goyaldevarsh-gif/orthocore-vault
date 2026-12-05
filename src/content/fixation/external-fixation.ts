@@ -174,6 +174,7 @@ export const externalFixation: Topic = {
       kind: 'mistakes',
       title: 'Common Mistakes',
       quick: [
+        { t: 'pearl', text: 'Pin-site trouble starts small: a little redness or discharge. Report it at the first round it appears, and at every round check that the clamps and bars are tight and the frame has not shifted.' },
         { t: 'mistakes', items: [
           'Pins placed without knowing the structures at risk.',
           'Bar too far from the bone, making the frame floppy.',

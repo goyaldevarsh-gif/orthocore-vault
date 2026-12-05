@@ -178,6 +178,7 @@ export const traction: Topic = {
       kind: 'mistakes',
       title: 'Common Mistakes',
       quick: [
+        { t: 'pearl', text: 'Traction only works when the weight hangs free. If the weights rest on the floor or the bed frame, or the rope is caught on the pulley, the limb is not being pulled. Look at the weights at every round.' },
         { t: 'mistakes', items: [
           'Applying traction on a limb with a suspected hip or pelvic fracture.',
           'Heavy weights on skin traction.',

@@ -213,6 +213,7 @@ export const reduction: Topic = {
       kind: 'mistakes',
       title: 'Common Mistakes',
       quick: [
+        { t: 'pearl', text: 'The reduction is not finished at the clunk. Check pulses, sensation and movement before and after, immobilise, and get a post-reduction X-ray; a limb that looks well reduced can still have a nerve or vessel problem.' },
         { t: 'mistakes', items: [
           'Reducing before looking at the X-ray for an associated fracture.',
           'Not recording nerve status before the manoeuvre.',
