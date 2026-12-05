@@ -186,6 +186,7 @@ function MessTool() {
         <ul>
           <li>Original series (Johansen 1990): a score of 7 or more predicted amputation. Later studies found it less reliable as a sole decision tool.</li>
           <li>A support for discussion between the orthopaedic, vascular and plastic surgery teams, never the only reason to amputate or to save a limb.</li>
+          <li>Draft: the threshold of 7 is confirmed in the literature; the individual point values were entered from the published score and still need checking against Johansen 1990 by the reviewing consultant.</li>
           <li>Nerve injury (plantar sensation) and the surgeon&apos;s judgement matter and are not scored.</li>
         </ul>
       </div>
