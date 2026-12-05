@@ -128,7 +128,7 @@ export const pelvicTrauma: Topic = {
             { id: 'shock', kind: 'decision', text: 'Active bleeding / shock suspected?', yes: 'binder', no: 'img' },
             { id: 'binder', kind: 'action', warn: true, text: 'Pelvic binder at greater trochanters now. Resuscitate; major haemorrhage protocol; TXA within 3 h.', next: 'resp' },
             { id: 'resp', kind: 'decision', text: 'Responds to resuscitation?', yes: 'img', no: 'hc' },
-            { id: 'hc', kind: 'end', warn: true, text: 'Urgent haemorrhage control per local pathway: laparotomy if abdominal source, angioembolisation, pre-peritoneal packing ± external fixation. Senior-led.' },
+            { id: 'hc', kind: 'end', warn: true, text: 'Urgent haemorrhage control per local pathway: laparotomy if abdominal source, angioembolisation, pre-peritoneal packing ± external fixation. Led by the trauma team leader and orthopaedic consultant.' },
             { id: 'img', kind: 'end', text: 'Trauma CT per protocol; orthopaedic consultant plan for definitive stabilisation.' }
           ]
         } }
