@@ -519,3 +519,8 @@ a.badge { text-decoration: none; cursor: pointer; }
 .bs.plain { background: var(--surface); border: 1px solid var(--line); }
 .bs.plain b { color: var(--navy); }
 .bs.plain .bs-ico { background: var(--navy, #102a43); }
+
+/* High contrast: darker text and stronger borders for glare and small screens */
+[data-contrast='high'] { --muted: #2b3a48; --line: #7b8da0; }
+[data-theme='dark'][data-contrast='high'] { --muted: #d4dee8; --line: #6f8499; }
+[data-contrast='high'] .card { border-width: 1.5px; }

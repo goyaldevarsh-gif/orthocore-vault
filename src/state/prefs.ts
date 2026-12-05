@@ -10,10 +10,12 @@ export interface Prefs {
   density: 'comfortable' | 'compact';
   theme: 'light' | 'dark' | 'system';
   images: 'show' | 'tap';
+  contrast: 'normal' | 'high';
+  refs: 'show' | 'hide';
 }
 
 export const DEFAULT_PREFS: Prefs = {
-  mode: 'quick', fontSize: 'md', headingSize: 'md', lineSpacing: 'normal', density: 'comfortable', theme: 'system', images: 'show'
+  mode: 'quick', fontSize: 'md', headingSize: 'md', lineSpacing: 'normal', density: 'comfortable', theme: 'system', images: 'show', contrast: 'normal', refs: 'show'
 };
 
 export function usePrefs(): [Prefs, (patch: Partial<Prefs>) => void] {
@@ -38,7 +40,8 @@ export function useApplyPrefs() {
     el.dataset.hs = p.headingSize;
     el.dataset.ls = p.lineSpacing;
     el.dataset.density = p.density;
+    el.dataset.contrast = p.contrast;
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
-  }, [p.theme, p.fontSize, p.headingSize, p.lineSpacing, p.density]);
+  }, [p.theme, p.fontSize, p.headingSize, p.lineSpacing, p.density, p.contrast]);
 }

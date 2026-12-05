@@ -254,6 +254,7 @@ export function compactQuick(blocks: Block[]): { blocks: Block[]; hidden: number
 }
 
 function SectionView({ s, mode, topicId }: { s: Section; mode: Mode; topicId: string }) {
+  const [prefs] = usePrefs();
   const quick = s.quick ?? [];
   const detailed = s.detailed ?? [];
   const safety = s.safety ?? [];
@@ -284,7 +285,7 @@ function SectionView({ s, mode, topicId }: { s: Section; mode: Mode; topicId: st
             </>
           ) : <Blocks blocks={quick} topicId={`${topicId}:${s.id}:q`} />
         )}
-        {s.refs?.length ? <div className="sec-refs">Sources: {s.refs.map((r) => REF_MAP[r]?.citation.split('.')[0] + (REF_MAP[r] ? ` (${REF_MAP[r].version})` : '')).join('; ')}</div> : null}
+        {s.refs?.length && prefs.refs === 'show' ? <div className="sec-refs">Sources: {s.refs.map((r) => REF_MAP[r]?.citation.split('.')[0] + (REF_MAP[r] ? ` (${REF_MAP[r].version})` : '')).join('; ')}</div> : null}
       </div>
     </details>
   );
