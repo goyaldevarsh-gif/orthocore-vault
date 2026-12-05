@@ -1,5 +1,6 @@
 import type { Block, QuizItem, Section, Topic } from '../types';
 import { DRAFT } from '../review';
+import { CLASSES, TEN } from './classes';
 
 /** Compact spec for a region fracture card. Every region page has the same shape so a resident always finds the same thing in the same place. */
 export interface FractureSpec {
@@ -34,13 +35,21 @@ export interface FractureSpec {
 export function fractureTopic(s: FractureSpec): Topic {
   const refs = ['egol2020', ...(s.extraRefs ?? [])];
   const sections: Section[] = [
-    { id: 'glance', kind: 'overview', title: 'At a Glance', quick: [{ t: 'list', items: s.glance }], refs },
+    { id: 'glance', kind: 'overview', title: 'At a Glance', quick: [...(TEN[s.id] ? [{ t: 'pearl', text: TEN[s.id] } as Block] : []), { t: 'list', items: s.glance }], refs },
     { id: 'assess', kind: 'assessment', title: 'Assess', quick: [{ t: 'list', items: s.assess }], refs }
   ];
-  if (s.classify) {
+  const ct = CLASSES[s.id];
+  if (ct) {
     sections.push({
-      id: 'classify', kind: 'classification', title: 'Classify',
-      quick: [{ t: 'p', text: `${s.classify.name}: ${s.classify.key} Full grades are in the Classifications hub (menu).` }],
+      id: 'classify', kind: 'classification', title: `Classify: ${ct.name}`,
+      quick: [{ t: 'table', head: ct.head, rows: ct.rows } as Block, ...(ct.note ? [{ t: 'p', text: ct.note } as Block] : [])],
+      detailed: s.classify ? [{ t: 'p', text: `${s.classify.name}: ${s.classify.key} Full grades are in the Classifications hub (menu).` }] : undefined,
+      refs
+    });
+  } else if (s.classify) {
+    sections.push({
+      id: 'classify', kind: 'classification', title: `Classify: ${s.classify.name}`,
+      quick: [{ t: 'p', text: `${s.classify.key} Full grades are in the Classifications hub (menu).` }],
       refs
     });
   }
