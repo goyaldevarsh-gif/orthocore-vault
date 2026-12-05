@@ -141,6 +141,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.)'
   },
   {
+    id: 'egol2020', kind: 'textbook', version: '6th edition, 2020',
+    citation: 'Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.)'
+  },
+  {
     id: 'who-ssc2009', kind: 'guideline', version: '2009',
     citation: 'World Health Organization. WHO Guidelines for Safe Surgery 2009: Safe Surgery Saves Lives. Geneva: WHO; 2009. Implementation manual: WHO Surgical Safety Checklist, 2009.',
     url: 'https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources'

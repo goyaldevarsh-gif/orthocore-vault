@@ -141,6 +141,17 @@ Sources:
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 
+## Surgical Approaches to the Femur
+Department: Anatomy & Surgical Approaches · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Facts paraphrased from Hoppenfeld, deBoer and Buckley, Surgical Exposures in Orthopaedics 4e, Ch. 9 (pp. 463-508); consultant to confirm against the unit's preferred technique. Figures are not reproduced.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.) (4th edition, 2009)
+
 ## Polytrauma & Damage Control Orthopaedics
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
