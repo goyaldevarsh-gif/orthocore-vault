@@ -20,13 +20,14 @@ import { wristHandExam } from './opd/wrist-hand-exam';
 import { elbowExam } from './opd/elbow-exam';
 import { footAnkleExam } from './opd/foot-ankle-exam';
 import { spineExam } from './opd/spine-exam';
+import { otChecklist } from './ot/ot-checklist-positioning';
 import { spinalInjury } from './casualty/spinal-injury';
 import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture } from './casualty/others';
 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam
+  dressingTrolley, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist
 ].sort((a, b) => a.order - b.order);
 
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

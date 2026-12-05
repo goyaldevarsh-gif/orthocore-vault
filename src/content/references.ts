@@ -137,6 +137,11 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.who.int/publications/i/item/9789241550475'
   },
   {
+    id: 'who-ssc2009', kind: 'guideline', version: '2009',
+    citation: 'World Health Organization. WHO Guidelines for Safe Surgery 2009: Safe Surgery Saves Lives. Geneva: WHO; 2009. Implementation manual: WHO Surgical Safety Checklist, 2009.',
+    url: 'https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'

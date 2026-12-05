@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-ot', date: '2026-12-05', kind: 'topic', title: 'OT safety checklist and positioning', body: 'The WHO three pauses for orthopaedics, then positioning and padding by position.', to: '/topic/ot-checklist-positioning' },
   { id: 'f-spine', date: '2026-12-05', kind: 'topic', title: 'Spine examination', body: 'Schober, Spurling, upper limb tension, straight leg raise and the other nerve root tests.', to: '/topic/spine-examination' },
   { id: 'f-foot', date: '2026-12-05', kind: 'topic', title: 'Foot and ankle examination', body: 'Ankle stability, flatfoot and cavus tests, Achilles, calf tightness, ranges and nerve roots.', to: '/topic/foot-ankle-examination' },
   { id: 'f-ai-cap', date: '2026-12-05', kind: 'app', title: 'Expert AI daily limit', body: 'Up to 250 written answers a day per doctor to keep the service free. Cited passages are always shown.', to: '/ai' },

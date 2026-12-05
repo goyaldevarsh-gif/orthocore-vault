@@ -75,6 +75,21 @@ Sources:
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 
+## OT Safety Checklist and Patient Positioning
+Department: OT Preparation & Surgical Skills · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Checklist structure follows the WHO Surgical Safety Checklist (2009, 19 items, three pauses). Confirm the wording against the form used in your theatre.
+- [ ] Orthopaedic additions (laterality, implants, image intensifier, tourniquet) and the positioning section are standard teaching, not from one cited text; consultant to confirm the unit routine.
+- [ ] No tourniquet pressures, times or antibiotic doses are given on purpose: use the unit protocol.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- World Health Organization. WHO Guidelines for Safe Surgery 2009: Safe Surgery Saves Lives. Geneva: WHO; 2009. Implementation manual: WHO Surgical Safety Checklist, 2009. (2009)
+- World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5. (Second edition, 2018)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Secondary & Tertiary Survey
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
