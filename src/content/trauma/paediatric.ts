@@ -52,3 +52,55 @@ export const paediatricFractureBasics = fractureTopic({
     { q: 'Which Salter-Harris types need anatomic reduction because they cross the joint surface?', options: ['I and II', 'III and IV', 'Only V', 'None'], answer: 1, explain: 'III and IV cross the articular surface and physis.' }
   ]
 });
+
+export const paediatricElbowFractures = fractureTopic({
+  id: 'paediatric-elbow-fractures',
+  title: 'Paediatric Elbow: Lateral Condyle, Medial Epicondyle, Radial Neck, Pulled Elbow',
+  summary: 'The elbow injuries that are not supracondylar: lateral condyle (unstable, easily missed), medial epicondyle and condyle, radial neck, and the nursemaid\'s elbow.',
+  aliases: ['lateral condyle child', 'Milch', 'Jakob', 'medial epicondyle child', 'radial neck child', 'nursemaids elbow', 'pulled elbow', 'radial head subluxation', 'fishtail deformity', 'cubitus valgus', 'O\'Brien', 'child elbow dislocation', 'fat pad sign'],
+  region: 'Children', order: 3, chapter: 'Ch. 44 Pediatric Elbow',
+  related: ['supracondylar-humerus-child', 'paediatric-fracture-principles', 'elbow-dislocation'],
+  glance: [
+    'Elbow ossification centres appear in a fixed order, so an X-ray of a young child may hide a physeal fracture; use the fat pad sign, the relationship of the radius to the capitellum and, if needed, an arthrogram or MRI.',
+    'Lateral condyle fractures are intra-articular physeal injuries; displaced ones are unstable and need fixation. Late treatment risks nonunion and osteonecrosis.',
+    'Pulled elbow (age 6 months to 6 years, peak 2 to 3) is an annular ligament subluxation of the radial head after a longitudinal pull: no fracture.'
+  ],
+  assess: [
+    'Swelling over the lateral (condyle) or medial (epicondyle or condyle) side, painful range of motion, pain on resisted wrist extension or flexion; look at the whole arm and wrist (radial neck can refer pain to the wrist).',
+    'Neurovascular exam, especially the ulnar nerve in medial injuries.',
+    'X-ray: AP, lateral and obliques. A positive posterior fat pad suggests an intra-articular fracture; a medial epicondyle fracture alone is extra-articular with no fat pad. Varus stress view or arthrogram for doubtful cases.'
+  ],
+  classify: { name: 'Milch/Jakob (lateral condyle), O\'Brien/Wilkins (radial neck)', key: 'Lateral condyle: Milch I (through the capitulotrochlear groove, stable trochlea) and II (into the trochlear apex, unstable, commoner); Jakob stage I undisplaced, II moderate, III complete displacement with rotation and instability. Radial neck: O\'Brien I under 30 degrees, II 30 to 60, III over 60 degrees.' },
+  manage: {
+    head: ['Injury', 'Usual treatment'],
+    rows: [
+      ['Lateral condyle, Jakob I (under 2 mm)', 'Posterior splint or long arm cast, elbow at 90 degrees, forearm neutral, 3 weeks, with close X-ray follow-up in the first week to catch displacement.'],
+      ['Lateral condyle, stage II', 'Closed reduction (varus force, supination, extension) with percutaneous pinning, confirmed by arthrogram, or open reduction.'],
+      ['Lateral condyle, stage III or unstable', 'Open reduction and fixation (two crossed or divergent smooth K-wires); long arm cast 3 to 6 weeks until pin removal. Smooth pins across the physis rarely cause arrest.'],
+      ['Lateral condyle presenting late (over 3 to 6 weeks)', 'Consider non-operative care regardless of displacement (high osteonecrosis and stiffness risk with late open reduction).'],
+      ['Medial condyle fracture (rare, 8 to 14 years)', 'Salter-Harris IV: anatomic reduction and fixation; often misdiagnosed as an isolated epicondyle fracture in young children.'],
+      ['Medial epicondyle', 'Undisplaced or minimal: cast for a short period with early motion. Displaced, trapped in the joint after dislocation, or ulnar nerve symptoms: consultant decision for fixation.'],
+      ['Radial neck, O\'Brien I (under 30 degrees)', 'Simple immobilisation; higher angulation needs reduction (closed manipulation, percutaneous or open) by the paediatric team.'],
+      ['Pulled elbow (clinical diagnosis, no trauma history of a fall)', 'Reduction by supination and flexion or hyperpronation; the child usually uses the arm again within minutes. No X-ray needed if the story is classic.']
+    ]
+  },
+  aftercare: [
+    'Watch for loss of reduction early and for late deformity: cubitus valgus, fishtail deformity, lateral spur, tardy ulnar nerve palsy.',
+    'Pin care and removal at 3 to 6 weeks, then active motion.'
+  ],
+  complications: [
+    'Lateral condyle: nonunion or delayed union (over 12 weeks), cubitus valgus with tardy ulnar palsy, lateral overgrowth (cubitus pseudovarus), osteonecrosis with fishtail deformity.',
+    'Medial injuries: elbow instability, ulnar nerve entrapment, stiffness.',
+    'Radial neck: loss of rotation, radioulnar synostosis (higher with associated injuries), growth disturbance.'
+  ],
+  pitfalls: [
+    'Treating a lateral condyle fracture as a harmless "small chip" and discharging without review.',
+    'Calling a medial condyle physeal fracture an epicondyle fracture.',
+    'Doing a pulled-elbow reduction when there is a history of a fall and a swollen elbow (X-ray first).'
+  ],
+  quiz: [
+    { q: 'A 6-year-old has a lateral condyle fracture displaced 3 mm. Which is the usual principle?', options: ['Cast and review in 6 weeks', 'Displaced lateral condyle fractures are unstable and need reduction and fixation', 'Excision', 'Figure-of-eight bandage'], answer: 1, explain: 'Displaced lateral condyle fractures (Jakob II and III) are intra-articular and unstable.' },
+    { q: 'A 2-year-old cries after being pulled by the hand and holds the arm still and pronated, no swelling. Likely diagnosis?', options: ['Supracondylar fracture', 'Pulled elbow (radial head subluxation)', 'Monteggia', 'Septic arthritis'], answer: 1, explain: 'Longitudinal traction in the 6 month to 6 year age group subluxes the radial head under the annular ligament.' },
+    { q: 'A child has a medial elbow injury with a visible positive posterior fat pad and a medial epicondyle fragment only. What should you suspect?', options: ['Medial condyle physeal fracture (intra-articular)', 'Normal', 'Pulled elbow', 'Clavicle fracture'], answer: 0, explain: 'A fat pad sign means an intra-articular fracture; a medial epicondyle fracture alone is extra-articular.' }
+  ]
+});

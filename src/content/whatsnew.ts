@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma16', date: '2026-12-05', kind: 'topic', title: 'Paediatric elbow: condyle, epicondyle, radial neck, pulled elbow', body: 'Lateral condyle stages and treatment, medial condyle versus epicondyle trap, radial neck and the pulled elbow.', to: '/topic/paediatric-elbow-fractures' },
   { id: 'f-trauma15', date: '2026-12-05', kind: 'topic', title: 'Pelvic ring fractures: classify and fix', body: 'Young-Burgess patterns, stability signs, which fractures are non-operative, resuscitative versus definitive fixation, urethral and neurological injuries.', to: '/topic/pelvic-ring-fracture' },
   { id: 'f-implants2', date: '2026-12-05', kind: 'topic', title: 'Implants: hip fracture implants, wires and tension band', body: 'DHS versus cephalomedullary nail versus arthroplasty with the rules that stop cutout, and K-wire, cerclage and tension band principles.', to: '/topic/hip-fracture-implants' },
   { id: 'f-implants1', date: '2026-12-05', kind: 'topic', title: 'Implants explained: plates and screws', body: 'Absolute versus relative stability, plate functions (compression, neutralisation, buttress, bridge, locking), lag screw technique and common screw patterns.', to: '/topic/plate-fixation' },
