@@ -23,12 +23,13 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # Firebase web config (public by design; access is enforced by Firestore rules). Shared with ObGynVault: one sign-in for both apps.
-          VITE_FIREBASE_API_KEY: "AIzaSyDLlpP63LGhabohIA348s7ZjGprCNQgyaU"
-          VITE_FIREBASE_AUTH_DOMAIN: "obgynvault-a4c7f.firebaseapp.com"
-          VITE_FIREBASE_PROJECT_ID: "obgynvault-a4c7f"
-          VITE_FIREBASE_APP_ID: "1:758963806642:web:e0d3edf57a3f77e05384ab"
-          VITE_RECAPTCHA_SITE_KEY: "6LdiLzYuAAAAAAS38ts7IjYJLY-sQHAp7lSELNvz"
+          # OrthoCore's OWN Firebase project. Values come from this repo's Settings > Secrets and variables > Actions > Variables.
+          # Public by design (access is enforced by Firestore rules). Empty = the app runs on-device only, no sign-in.
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

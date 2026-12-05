@@ -4,8 +4,8 @@ export * from './types';
 
 /**
  * Firebase web config from build-time env vars (public by design; access is enforced by
- * Firestore rules). OrthoCore shares the owner's ObGynVault Firebase project, so one sign-in
- * and one admin role cover both apps. Topic ids are stored with the "ortho-" prefix.
+ * Firestore rules). OrthoCore has its OWN Firebase project, separate from every other app.
+ * With no config the app runs on this device only. Topic ids are stored with the "ortho-" prefix.
  */
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY as string | undefined,

@@ -5,13 +5,13 @@ import { addDoc, collection, doc, getDoc, getDocs, getFirestore, query, serverTi
 import type { Backend, ReaderCheck, ReviewRecord, Role } from './types';
 
 const EMAIL_KEY = 'ocv.signin-email';
-/** Same model ObGynVault uses through Firebase AI Logic. */
+/** Model used through Firebase AI Logic. */
 export const AI_MODEL = 'gemini-3.5-flash-lite';
-/** Optional Cloudflare Worker endpoint (same contract as ObGynVault's cloudflare/ai-worker.js). */
+/** Optional Cloudflare Worker endpoint (POST {question, system} with a Firebase ID token, returns {text}). */
 const AI_URL: string = import.meta.env.VITE_AI_URL ?? '';
 
 /**
- * Firestore layout shared with ObGynVault (rules live in that project):
+ * Firestore layout (rules in firestore.rules):
  *   users/{uid}                 { email, name, role }
  *   topicReviews/{auto}         { topicSlug, status, comment, reviewerId, reviewerName, createdAt }
  *   readerChecks/{slug}__{uid}  { topicSlug, uid, verdict, note, readerName, createdAt }
