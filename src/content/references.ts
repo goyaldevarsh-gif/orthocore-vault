@@ -166,6 +166,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Al-Jubury AD. Principles of External Fixation. Lecture slides, Orthopedic Department, Al-Kindy Teaching Hospital (Iraqi Board, 2nd stage). Cited by slide number.'
   },
   {
+    id: 'khanna2010', kind: 'textbook', version: '1st edition, 2010 (copyright year; printed page numbers cited)',
+    citation: 'Khanna AJ, editor. MRI for Orthopaedic Surgeons. New York: Thieme; 2010.'
+  },
+  {
+    id: 'morrison2020', kind: 'textbook', version: '1st edition, 2020 (the supplied text has no page markers; chapter start pages are from the contents)',
+    citation: 'Morrison WB, Carrino JA, Flanders AE, editors. MRI of the Spine: A Guide for Orthopedic Surgeons. Cham: Springer Nature Switzerland; 2020. doi:10.1007/978-3-030-43627-8.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
