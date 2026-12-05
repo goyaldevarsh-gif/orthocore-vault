@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma10', date: '2026-12-05', kind: 'topic', title: 'Hand fracture card', body: 'Metacarpal angulation limits, rotation check, Bennett/Rolando, PIP injuries, mallet and jersey finger, protected position.', to: '/topic/hand-fracture' },
   { id: 'f-trauma9', date: '2026-12-05', kind: 'topic', title: 'Dislocation cards: hip and shoulder', body: 'Hip dislocation and femoral head fractures (reduction methods, stability check, CT) and glenohumeral dislocation (axillary nerve, X-ray, recurrence, cuff tear over 40).', to: '/topic/hip-dislocation' },
   { id: 'f-trauma8', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: Lisfranc/midfoot, metatarsals and toes', body: 'Weight-bearing films, second metatarsal alignment, fifth metatarsal zones and when forefoot fractures need fixation.', to: '/topic/midfoot-lisfranc-injury' },
   { id: 'f-trauma7', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: ankle, pilon, calcaneus, talus', body: 'Ankle: reduction, mortise measurements, Weber, syndesmosis. Pilon: staged fixation. Calcaneus and talus: when to operate, Hawkins and osteonecrosis.', to: '/topic/ankle-fracture' },
