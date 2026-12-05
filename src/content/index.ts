@@ -10,13 +10,14 @@ import { reduction } from './casualty/reduction';
 import { dressingTrolley } from './ward/dressing-trolley';
 import { slabsCasts } from './casting/slabs-casts';
 import { traction } from './casting/traction';
+import { braces } from './casting/braces';
 import { spinalInjury } from './casualty/spinal-injury';
 import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture } from './casualty/others';
 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, slabsCasts, traction
+  dressingTrolley, slabsCasts, traction, braces
 ].sort((a, b) => a.order - b.order);
 
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

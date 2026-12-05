@@ -90,6 +90,19 @@ Sources:
 - Weinberg DS, Narayanan AS, Moore TA, Vallier HA. Assessment of resuscitation as measured by markers of metabolic acidosis and features of injury. Bone Joint J. 2017;99-B(1):122-127. (2017)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 
+## Braces, Orthoses & Functional Bracing
+Department: Plaster, Casts & Braces · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Indications and timing for each brace vary by unit and fracture; consultant to confirm protocol.
+- [ ] Add fitting figures when licensed or reviewed images are available.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Pelvic Ring Injury — Emergency Management
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 

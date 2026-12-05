@@ -15,7 +15,7 @@ export const DEPARTMENTS: Department[] = [
   {
     id: 'casting', code: 'C', title: 'Plaster, Casts & Braces', icon: 'Bandage', phase: 2,
     tagline: 'Immobilise · Protect · Promote healing',
-    planned: ['Upper and lower limb casts: region by region', 'Thomas splint and traction (skin and skeletal)', 'Upper and lower limb casts and slabs', 'Functional braces', 'Cast complications and removal']
+    planned: ['Upper and lower limb casts: region by region', 'Thomas splint and traction (skin and skeletal)', 'Upper and lower limb casts and slabs', 'Cast complications and removal']
   },
   {
     id: 'opd', code: 'D', title: 'OPD & Clinical Examination', icon: 'Stethoscope', phase: 3,
