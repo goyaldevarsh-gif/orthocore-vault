@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { DEPARTMENTS, DEPT_MAP, TOPICS, topicsIn } from '../content';
+import { DEPT_MAP, GROUPS, TOPICS, topicsIn } from '../content';
+import { CLASSIFICATIONS } from '../content/classifications';
 import { WORKFLOWS } from '../content/workflows';
 import { Icon } from '../components/Icon';
 import { SectionTitle, TopicRow } from '../components/ui';
@@ -10,42 +11,44 @@ import type { DeptId } from '../content/types';
 import { NotFound } from './More';
 
 export function LibraryPage() {
-  const ready = DEPARTMENTS.filter((d) => topicsIn(d.id).length > 0);
-  const planned = DEPARTMENTS.filter((d) => topicsIn(d.id).length === 0).sort((a, b) => a.phase - b.phase);
   return (
     <div className="stack">
       <h1>Library</h1>
       <SearchBox />
-      <SectionTitle icon="BookOpen" title="Available now" />
-      <div className="card list">
-        {ready.map((d) => (
-          <Link key={d.id} to={`/dept/${d.id}`} className="list-item">
-            <span className={`ico${d.id === 'casualty' ? ' red' : ''}`}><Icon name={d.icon} /></span>
-            <span className="grow"><span className="title">{d.title}</span><span className="small muted" style={{ display: 'block' }}>{d.tagline} · {topicsIn(d.id).length} topics</span></span>
-            <Icon name="ChevronRight" className="muted" />
-          </Link>
-        ))}
-        <Link to="/tools" className="list-item">
-          <span className="ico"><Icon name="Calculator" /></span>
-          <span className="grow"><span className="title">Resident Clinical Toolkit</span><span className="small muted" style={{ display: 'block' }}>Working calculators (more in phase 7)</span></span>
-          <Icon name="ChevronRight" className="muted" />
-        </Link>
-      </div>
-      <SectionTitle icon="Clock" title="In development" />
-      <p className="small muted" style={{ marginTop: -6 }}>These departments are planned in the order set by the product brief. They contain no content yet, so they are listed honestly rather than filled with placeholders.</p>
-      <div className="card list">
-        {planned.map((d) => (
-          <Link key={d.id} to={`/dept/${d.id}`} className="list-item">
-            <span className="ico" style={{ opacity: 0.6 }}><Icon name={d.icon} /></span>
-            <span className="grow"><span className="title">{d.title}</span><span className="small muted" style={{ display: 'block' }}>{d.tagline}</span></span>
-            <span className="badge phase">Phase {d.phase}</span>
-          </Link>
-        ))}
-      </div>
+      {GROUPS.map((g) => {
+        const ds = g.depts.map((id) => DEPT_MAP[id]);
+        const total = ds.reduce((a, d) => a + topicsIn(d.id).length, 0);
+        return (
+          <div key={g.id} className="stack">
+            <SectionTitle icon={g.icon} title={`${g.num} · ${g.title}`} />
+            <div className="card list">
+              {ds.map((d) => {
+                const n = topicsIn(d.id).length;
+                const to = d.id === 'toolkit' ? '/tools' : `/dept/${d.id}`;
+                return (
+                  <Link key={d.id} to={to} className="list-item">
+                    <span className={`ico${d.id === 'casualty' ? ' red' : ''}`} style={n ? undefined : { opacity: 0.55 }}><Icon name={d.icon} /></span>
+                    <span className="grow"><span className="title">{d.title}</span><span className="small muted" style={{ display: 'block' }}>{d.tagline}</span></span>
+                    {n > 0 ? <span className="tiny muted">{n}</span> : <span className="badge phase">Coming soon</span>}
+                    <Icon name="ChevronRight" className="muted" />
+                  </Link>
+                );
+              })}
+              {g.id === 'toolkit' && (
+                <Link to="/classifications" className="list-item">
+                  <span className="ico"><Icon name="ListTree" /></span>
+                  <span className="grow"><span className="title">Classifications</span><span className="small muted" style={{ display: 'block' }}>{CLASSIFICATIONS.length} named classifications, searchable</span></span>
+                  <Icon name="ChevronRight" className="muted" />
+                </Link>
+              )}
+            </div>
+            {total === 0 && g.id !== 'toolkit' && <p className="small muted" style={{ marginTop: -6 }}>Not written yet. Departments are listed honestly instead of being filled with placeholders.</p>}
+          </div>
+        );
+      })}
     </div>
   );
 }
-
 
 export function DepartmentPage() {
   const { id } = useParams();

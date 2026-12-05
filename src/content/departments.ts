@@ -59,6 +59,14 @@ export const DEPARTMENTS: Department[] = [
   }
 ];
 
+/** The four-group taxonomy used by the menu and the Library. Departments keep their ids; groups only decide where they are shown. */
+export const GROUPS: { id: string; num: string; title: string; icon: string; depts: Department['id'][] }[] = [
+  { id: 'emergency', num: '01', title: 'Emergency & Daily Practice', icon: 'Siren', depts: ['casualty', 'ward', 'casting', 'opd'] },
+  { id: 'surgical', num: '02', title: 'Surgical Foundations', icon: 'Scissors', depts: ['ot', 'anatomy', 'biomechanics', 'imaging'] },
+  { id: 'fracture', num: '03', title: 'Fracture & Reconstruction', icon: 'ClipboardList', depts: ['fracture', 'implants'] },
+  { id: 'toolkit', num: '04', title: 'Resident Toolkit', icon: 'Calculator', depts: ['toolkit'] }
+];
+
 export const DEPT_MAP = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d])) as Record<Department['id'], Department>;
 
 /** Home dashboard workflow tiles (brief §5). */

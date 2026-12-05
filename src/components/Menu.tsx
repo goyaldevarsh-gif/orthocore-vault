@@ -2,7 +2,8 @@ import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'rea
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
-import { DEPARTMENTS, topicsIn } from '../content';
+import { DEPT_MAP, GROUPS, TOPIC_MAP, topicsIn } from '../content';
+import { CLASSIFICATIONS } from '../content/classifications';
 import { useUnreadCount } from '../lib/whatsnew';
 
 /* ---------- open/close store ---------- */
@@ -15,32 +16,30 @@ const useMenuOpen = () => useSyncExternalStore((cb) => { subs.add(cb); return ()
 interface Item { to: string; label: string; icon: string; hint?: string; tone?: 'alert' | 'ai' }
 
 /** The ☰ menu: every screen in one place, grouped the way a resident looks for it (pattern from ObGynVault). */
-const GROUPS: { label?: string; items: Item[] }[] = [
+const GROUPS_MENU: { label?: string; items: Item[] }[] = [
   { items: [
     { to: '/', label: 'Home', icon: 'Home' },
     { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'ai' },
-    { to: '/classifications', label: 'Classifications', icon: 'ListTree', hint: 'Garden · Neer · Gustilo · Salter-Harris and more' }
+    { to: '/classifications', label: 'Classifications', icon: 'ListTree', hint: `${CLASSIFICATIONS.length} named classifications` }
   ] },
   { label: 'Bedside', items: [
     { to: '/dept/casualty', label: 'Casualty & Emergency', icon: 'Siren', tone: 'alert', hint: 'ATLS · open fractures · compartment syndrome' },
     { to: '/workflow/casualty', label: 'Casualty pathway', icon: 'Route', hint: 'Assessment → … → referral' },
     { to: '/tools', label: 'Calculators & scores', icon: 'Calculator', hint: 'GCS · Shock Index' }
   ] },
-  { label: 'My reading', items: [
+  { label: 'My library', items: [
     { to: '/bookmarks', label: 'Saved', icon: 'Bookmark' },
     { to: '/bookmarks?tab=notes', label: 'Notes', icon: 'StickyNote' },
     { to: '/bookmarks?tab=recent', label: 'History', icon: 'Clock' },
-    { to: '/progress', label: 'Progress & medals', icon: 'Star' }
-  ] },
-  { label: 'Team', items: [
-    { to: '/team', label: 'Team verification', icon: 'ShieldCheck', hint: 'Verify topics · problems reported' },
-    { to: '/profile', label: 'My profile & sign-in', icon: 'UserRound' }
-  ] },
-  { label: 'App', items: [
+    { to: '/progress', label: 'Progress & medals', icon: 'Star' },
     { to: '/whats-new', label: 'What\'s new', icon: 'Sparkles' },
-    { to: '/settings', label: 'Reading & display', icon: 'Settings' },
-    { to: '/sources', label: 'Sources & image register', icon: 'BookOpen' },
-    { to: '/about', label: 'Help & About', icon: 'Info' }
+    { to: '/sources', label: 'Sources & image register', icon: 'BookOpen' }
+  ] },
+  { label: 'Account', items: [
+    { to: '/profile', label: 'Doctor profile & sign-in', icon: 'UserRound' },
+    { to: '/settings', label: 'Settings', icon: 'Settings', hint: 'Reading, display, theme' },
+    { to: '/about', label: 'About & help', icon: 'Info' },
+    { to: '/team', label: 'Team verification', icon: 'ShieldCheck' }
   ] }
 ];
 
@@ -51,40 +50,34 @@ function isActive(pathname: string, search: string, to: string) {
   return pathname === p || pathname.startsWith(p + '/');
 }
 
-/** Library inside the menu: Department › Topic, opening in place. */
+/** Contents in the menu: four groups with topic counts; each opens to its departments that have content. */
 function ContentsTree({ pathname }: { pathname: string }) {
   const current = pathname.match(/^\/topic\/(.+)/)?.[1];
-  const deptOfCurrent = DEPARTMENTS.find((d) => topicsIn(d.id).some((t) => t.id === current))?.id;
-  const [open, setOpen] = useState<string | undefined>(deptOfCurrent);
+  const currentDept = current ? TOPIC_MAP[current]?.dept : pathname.match(/^\/dept\/(.+)/)?.[1];
+  const groupOfCurrent = GROUPS.find((g) => g.depts.includes(currentDept as never))?.id;
+  const [open, setOpen] = useState<string | undefined>(groupOfCurrent);
   return (
     <ul className="tree">
-      {DEPARTMENTS.map((d) => {
-        const topics = topicsIn(d.id);
-        const o = open === d.id;
-        if (!topics.length) {
-          return (
-            <li key={d.id}>
-              <Link to={`/dept/${d.id}`} className="tree-row muted" onClick={menu.close}>
-                <span className="ico sm" style={{ opacity: 0.55 }}><Icon name={d.icon} size={16} /></span>
-                <span className="grow">{d.title}</span>
-                <span className="tiny">Phase {d.phase}</span>
-              </Link>
-            </li>
-          );
-        }
+      {GROUPS.map((g) => {
+        const ds = g.depts.map((id) => ({ d: DEPT_MAP[id], n: topicsIn(id).length })).filter((x) => x.n > 0);
+        const total = ds.reduce((a, x) => a + x.n, 0);
+        if (!total) return null;
+        const o = open === g.id;
         return (
-          <li key={d.id}>
-            <button className={`tree-row${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpen(o ? undefined : d.id)}>
-              <span className={`ico sm${d.id === 'casualty' ? ' red' : ''}`}><Icon name={d.icon} size={16} /></span>
-              <span className="grow" style={{ fontWeight: 700 }}>{d.title}</span>
-              <span className="tiny muted">{topics.length}</span>
+          <li key={g.id}>
+            <button className={`tree-row${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpen(o ? undefined : g.id)}>
+              <span className={`ico sm${g.id === 'emergency' ? ' red' : ''}`}><Icon name={g.icon} size={16} /></span>
+              <span className="grow" style={{ fontWeight: 700 }}>{g.title}</span>
+              <span className="tiny muted">{total}</span>
               <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
             </button>
             {o && (
               <ul className="tree-sub">
-                {topics.map((t) => (
-                  <li key={t.id}>
-                    <Link to={`/topic/${t.id}`} className={`tree-leaf${current === t.id ? ' on' : ''}`} onClick={menu.close}>{t.title}</Link>
+                {ds.map(({ d, n }) => (
+                  <li key={d.id}>
+                    <Link to={`/dept/${d.id}`} className={`tree-leaf${currentDept === d.id ? ' on' : ''}`} onClick={menu.close}>
+                      <span className="row" style={{ justifyContent: 'space-between' }}><span>{d.title}</span><span className="tiny muted">{n}</span></span>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -126,7 +119,7 @@ export function MenuDrawer() {
           <button className="icon-btn" data-autofocus onClick={menu.close} aria-label="Close menu"><Icon name="X" /></button>
         </div>
         <nav className="drawer-body" aria-label="All screens">
-          {GROUPS.map((g, gi) => (
+          {GROUPS_MENU.map((g, gi) => (
             <Fragment key={gi}>
               {gi === 1 && (
                 <div className="drawer-group">

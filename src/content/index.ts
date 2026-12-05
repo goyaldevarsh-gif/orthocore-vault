@@ -58,6 +58,6 @@ export function neighbours(id: string): { prev?: Topic; next?: Topic } {
   return { prev: list[i - 1], next: list[i + 1] };
 }
 
-export { DEPARTMENTS, DEPT_MAP, HOME_TILES } from './departments';
+export { DEPARTMENTS, DEPT_MAP, HOME_TILES, GROUPS } from './departments';
 export { REFERENCES, REF_MAP } from './references';
 export { ASSETS, ASSET_MAP } from './assets';
