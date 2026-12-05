@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-classif3', date: '2026-12-05', kind: 'app', title: '4 more classifications', body: 'Vancouver and Lewis-Rorabeck (periprosthetic fractures), Mirels score for impending pathological fracture, and Fielding (C1-C2 rotatory subluxation).', to: '/classifications' },
   { id: 'f-whichtest', date: '2026-12-05', kind: 'topic', title: 'Which imaging test when', body: 'X-ray, CT, ultrasound, MRI or bone scan: what each is best for, when a normal X-ray is not enough, and the stress views.', to: '/topic/which-imaging-test' },
   { id: 'f-femchild', date: '2026-12-05', kind: 'topic', title: 'Child femur fracture: treatment by age', body: 'Pavlik, spica, traction, flexible nails or locked nail by age, acceptable deformity limits and how to apply a spica safely.', to: '/topic/femur-shaft-child' },
   { id: 'f-wounddress', date: '2026-12-05', kind: 'topic', title: 'Choosing a dressing', body: 'Red, yellow, black wound colours, which dressing for which wound, how to apply it and when to change it.', to: '/topic/wound-dressing-selection' },

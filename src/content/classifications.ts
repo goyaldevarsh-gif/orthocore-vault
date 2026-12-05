@@ -459,6 +459,59 @@ export const CLASSIFICATIONS: Classification[] = [
     topic: 'shoulder-examination'
   },
   {
+    id: 'vancouver', name: 'Vancouver (periprosthetic femur fracture, hip replacement)', also: ['periprosthetic fracture', 'THA fracture', 'Duncan and Masri'],
+    region: 'lower', site: 'Femur around a hip stem',
+    use: 'Based on where the fracture is, whether the stem is stable and how much bone is left. A loose stem needs revision.',
+    grades: [
+      { g: 'A (AG / AL)', d: 'Trochanteric region (greater or lesser). Usually stable and minimally displaced; fix if wide displacement threatens abductor function.' },
+      { g: 'B1', d: 'Around or just below the stem, stem stable. Usually internal fixation (plate, cables, strut allograft).' },
+      { g: 'B2', d: 'Around or just below the stem, stem loose. Revision arthroplasty plus fixation.' },
+      { g: 'B3', d: 'Stem loose and bone stock inadequate. Reconstruction, composite allograft or proximal femoral replacement, chosen by age, defect and function.' },
+      { g: 'C', d: 'Well below the stem. Treat as a separate femoral fracture with a plate that bypasses the stem so no new stress riser forms.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 6 Periprosthetic Fractures' }
+  },
+  {
+    id: 'lewis-rorabeck', name: 'Lewis and Rorabeck (periprosthetic femur fracture, knee replacement)', also: ['supracondylar periprosthetic', 'TKA fracture'],
+    region: 'lower', site: 'Distal femur above a knee replacement',
+    use: 'Combines fracture displacement and stability of the femoral component.',
+    grades: [
+      { g: 'I', d: 'Undisplaced; bone-prosthesis interface intact.' },
+      { g: 'II', d: 'Displaced; interface intact.' },
+      { g: 'III', d: 'Loose or failing femoral component, displaced or not.' }
+    ],
+    notes: ['Anterior femoral notching over 3 mm weakens the bone; the book suggests considering a stemmed implant if it is found during surgery.'],
+    src: { ref: HF, ch: 'Ch. 6 Periprosthetic Fractures' }
+  },
+  {
+    id: 'mirels', name: 'Mirels score (impending pathological fracture, long bone)', also: ['Mirels criteria', 'prophylactic fixation', 'metastasis fracture risk'],
+    region: 'lower', site: 'Long bones (pathological lesion)',
+    use: 'Scores risk of fracture through a bone metastasis to decide whether to fix prophylactically. Add the four scores.',
+    grades: [
+      { g: 'Site', d: 'Upper limb 1; lower limb 2; peritrochanteric 3.' },
+      { g: 'Pain', d: 'Mild 1; moderate 2; severe (functional) 3.' },
+      { g: 'Lesion', d: 'Blastic 1; mixed 2; lytic 3.' },
+      { g: 'Size', d: 'Under one third of the bone diameter 1; one to two thirds 2; over two thirds 3.' },
+      { g: 'Total', d: '7 or less: irradiate and observe. 8 or more: prophylactic internal fixation.' }
+    ],
+    notes: ['The book also lists as risk features a proximal femoral lesion of 2.5 cm or more, a lesser trochanter avulsion and persistent pain after radiotherapy.'],
+    src: { ref: HF, ch: 'Ch. 5 Pathologic Fractures, Table 5.3' }
+  },
+  {
+    id: 'fielding-c1c2', name: 'Fielding (C1-C2 rotatory subluxation)', also: ['atlantoaxial rotatory subluxation', 'Fielding and Hawkins', 'AARS', 'wink sign'],
+    region: 'spine', site: 'C1-C2',
+    use: 'Grades rotatory subluxation by the pivot and the atlantodens interval (ADI), which reflects ligament competence.',
+    grades: [
+      { g: 'I', d: 'Odontoid is the pivot; ADI under 3 mm; transverse ligament intact; no neurological injury (47%).' },
+      { g: 'II', d: 'Opposite facet is the pivot; ADI under 5 mm; transverse ligament insufficient (30%).' },
+      { g: 'III', d: 'Both joints subluxed forward; ADI over 5 mm; transverse and alar ligaments incompetent.' },
+      { g: 'IV', d: 'Rare: both joints subluxed backward.' },
+      { g: 'V', d: 'Frank dislocation (Levine and Edwards); extremely rare.' }
+    ],
+    notes: ['Clues: asymmetric C1 lateral masses with facet narrowing or overlap (wink sign) on the odontoid view; failure of C1 to reposition on dynamic CT means fixed deformity.', 'Early treatment is halter traction and range-of-motion then an orthosis; C1-C2 fusion for fixed rotation with symptoms.'],
+    src: { ref: HF, ch: 'Ch. 9 Cervical Spine Injuries' }
+  },
+  {
     id: 'gartland', name: 'Gartland (supracondylar humerus, child)', also: ['Gartland', 'supracondylar fracture', 'paediatric elbow', 'extension type', 'flexion type'],
     region: 'paeds', site: 'Distal humerus (child)',
     use: 'Based on the degree of displacement. Extension type is 98% of supracondylar fractures in children, flexion type 2%.',
