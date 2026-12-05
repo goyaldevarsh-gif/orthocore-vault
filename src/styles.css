@@ -481,3 +481,5 @@ a.badge { text-decoration: none; cursor: pointer; }
 .bs.teal { background: var(--green-bg); border: 1px solid rgb(32 166 154 / 0.3); }
 .bs.teal b { color: var(--teal-d); }
 .bs.teal .bs-ico { background: var(--teal); }
+.welcome.form .w-btn, .welcome.form .w-email { margin-top: 4px; }
+.welcome.form .w-p { margin-bottom: 8px; }
