@@ -24,7 +24,7 @@ Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
 - [ ] Solution properties are standard teaching; each unit's protocol (strengths, which solution first-line) should be confirmed by the consultant.
-- [ ] Oxum and Placentrex: composition and indications intentionally left to the pack label and consultant. Add them once verified.
+- [ ] Oxum and Placentrex rows come from manufacturer / product-listing information, not clinical trials; consultant to confirm whether and when the unit uses them.
 - [ ] Suture / staple removal timing is surgeon- and site-specific: deliberately not given as numbers.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
@@ -32,6 +32,8 @@ Specific checkpoints:
 Sources:
 - World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5. (Second edition, 2018)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+- Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories. (Manufacturer information sheet (accessed 2026-12-05))
+- Placentrex Gel (human placenta extract 0.1 g), Alchem International Pvt Ltd: product listing, Apollo Pharmacy India. Manufacturer claims; not an independent clinical trial. (Pharmacy product listing (accessed 2026-12-05))
 
 ## Plaster Slabs & Casts: Materials, Sizing, Application
 Department: Plaster, Casts & Braces · Status: **draft** · Updated 2026-12-04

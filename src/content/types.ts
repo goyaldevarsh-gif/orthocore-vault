@@ -36,7 +36,7 @@ export interface Reference {
   version: string;
   url?: string;
   /** What kind of source this is. */
-  kind: 'guideline' | 'textbook' | 'paper' | 'course';
+  kind: 'guideline' | 'textbook' | 'paper' | 'course' | 'product-label';
 }
 
 export interface FlowNode {

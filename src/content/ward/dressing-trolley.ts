@@ -13,11 +13,11 @@ export const dressingTrolley: Topic = {
     ...DRAFT,
     checkpoints: [
       'Solution properties are standard teaching; each unit\'s protocol (strengths, which solution first-line) should be confirmed by the consultant.',
-      'Oxum and Placentrex: composition and indications intentionally left to the pack label and consultant. Add them once verified.',
+      'Oxum and Placentrex rows come from manufacturer / product-listing information, not clinical trials; consultant to confirm whether and when the unit uses them.',
       'Suture / staple removal timing is surgeon- and site-specific: deliberately not given as numbers.'
     ]
   },
-  references: ['who-ssi2018', 'campbell14'],
+  references: ['who-ssi2018', 'campbell14', 'oxum-label', 'placentrex-info'],
   related: ['open-fractures', 'emergency-immobilisation'],
   sections: [
     {
@@ -99,10 +99,10 @@ export const dressingTrolley: Topic = {
           ['Povidone-iodine', 'Iodophor that releases iodine, killing a broad range of bacteria and fungi.', 'Skin antisepsis around a wound or before a procedure.', 'Iodine allergy; stains; can irritate or delay healing in open wounds at higher concentrations.'],
           ['Hydrogen peroxide 3%', 'Breaks down on contact with tissue and releases oxygen; the bubbling loosens dirt and clot. Antiseptic effect is brief.', 'Short use to loosen debris or dried blood from a dirty wound, then rinse with saline.', 'Not for repeated use on clean healing wounds; do not force into closed cavities or deep sinuses.'],
           ['Chlorhexidine in alcohol', 'Quick, broad antiseptic with a lasting effect on skin.', 'Skin preparation before surgery (WHO recommendation).', 'Not for open wounds, eyes, or ears; let it dry before cautery or drapes.'],
-          ['Oxum', 'To be added from the product label and a consultant.', '—', '—'],
-          ['Placentrex', 'To be added from the product label and a consultant.', '—', '—']
+          ['Oxum (super-oxidised solution, Alkem)', 'Label: oxidised water 99.97% with hypochlorous acid 0.006%; described by the manufacturer as bactericidal, fungicidal, virucidal and sporicidal, acting on microbial proteins and cell balance while sparing host tissue.', 'Label indications: cuts, burns, diabetic foot ulcers, pressure sores, post-operative infected wounds, abscess cavities, and irrigation. Irrigate or spray and keep the wound moist with it for about 5 minutes at each dressing change (follow the label and your unit).', 'Manufacturer\'s claims; independent evidence is limited. Check the label and your consultant. Use within 30 days of opening; keep sealed.'],
+          ['Placentrex gel (human placenta extract 0.1 g, Alchem)', 'Per the product listing: said to reduce inflammation, increase blood supply to the wound and support collagen formation. Onset and duration are listed as unknown.', 'Chronic non-healing or slow-healing wounds, diabetic and pressure ulcers, burns, surgical incisions: thin layer on a clean, dry wound as directed.', 'Do not use if allergic to placental products or to gentamicin, vancomycin or amphotericin B. Common effect: stinging or burning. Evidence is mostly manufacturer information.']
         ] },
-        { t: 'warning', text: 'Do not rely on this table for brand products. Read the label, check the indication, and follow your consultant\'s instruction.' }
+        { t: 'warning', text: 'Brand product rows are what the manufacturer says, not independent trial results. Read the label, check the indication, and follow your consultant\'s instruction.' }
       ],
       detailed: [
         { t: 'concept', c: {
@@ -117,7 +117,7 @@ export const dressingTrolley: Topic = {
           application: 'Before reaching for a bottle, ask: is this wound clean or dirty, and what do I want the solution to do? Washing out debris is a different job from killing bacteria.'
         } }
       ],
-      refs: ['who-ssi2018', 'campbell14']
+      refs: ['who-ssi2018', 'campbell14', 'oxum-label', 'placentrex-info']
     },
     {
       id: 'pins',

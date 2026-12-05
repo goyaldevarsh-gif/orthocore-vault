@@ -133,6 +133,16 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.who.int/publications/i/item/9789241550475'
   },
   {
+    id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
+    citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
+    url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
+  },
+  {
+    id: 'placentrex-info', kind: 'product-label', version: 'Pharmacy product listing (accessed 2026-12-05)',
+    citation: 'Placentrex Gel (human placenta extract 0.1 g), Alchem International Pvt Ltd: product listing, Apollo Pharmacy India. Manufacturer claims; not an independent clinical trial.',
+    url: 'https://www.apollopharmacy.in/medicine/placentrex-20gm-gel'
+  },
+  {
     id: 'bosch2009', kind: 'paper', version: '2009',
     citation: 'Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72.'
   }
