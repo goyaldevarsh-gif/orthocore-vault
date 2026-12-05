@@ -137,6 +137,10 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.who.int/publications/i/item/9789241550475'
   },
   {
+    id: 'hoppenfeld4', kind: 'textbook', version: '4th edition, 2009',
+    citation: 'Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.)'
+  },
+  {
     id: 'who-ssc2009', kind: 'guideline', version: '2009',
     citation: 'World Health Organization. WHO Guidelines for Safe Surgery 2009: Safe Surgery Saves Lives. Geneva: WHO; 2009. Implementation manual: WHO Surgical Safety Checklist, 2009.',
     url: 'https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources'
