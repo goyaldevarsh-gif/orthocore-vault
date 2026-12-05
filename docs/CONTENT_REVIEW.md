@@ -755,6 +755,18 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Hip Fracture Implants: DHS, Nail, Screws, Arthroplasty
+Department: Implants & Prosthesis · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Numbers and indications paraphrased from the Handbook of Fractures 6th edition (Egol), Ch. 29 femoral neck, Ch. 30 intertrochanteric and Ch. 31 subtrochanteric fractures. Implant names differ by manufacturer.
+- [ ] Cement versus uncemented and bipolar versus unipolar choice is surgeon and unit specific.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## Acetabular Fractures: Reading the Pattern
 Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
 
@@ -800,6 +812,17 @@ Department: Fracture Management & Planning · Status: **draft** · Updated 2026-
 
 Specific checkpoints:
 - [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 31 Subtrochanteric Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## K-Wires, Pins and Tension Band: Basics
+Department: Implants & Prosthesis · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Standard orthopaedic technique. Tension band examples (olecranon, patella, medial malleolus) match the Handbook of Fractures 6th edition (Egol) Chapters 19, 35, 38. Wire gauges and pin sizes vary with set and site.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 

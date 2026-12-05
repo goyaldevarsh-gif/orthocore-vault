@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-implants2', date: '2026-12-05', kind: 'topic', title: 'Implants: hip fracture implants, wires and tension band', body: 'DHS versus cephalomedullary nail versus arthroplasty with the rules that stop cutout, and K-wire, cerclage and tension band principles.', to: '/topic/hip-fracture-implants' },
   { id: 'f-implants1', date: '2026-12-05', kind: 'topic', title: 'Implants explained: plates and screws', body: 'Absolute versus relative stability, plate functions (compression, neutralisation, buttress, bridge, locking), lag screw technique and common screw patterns.', to: '/topic/plate-fixation' },
   { id: 'f-dressmat', date: '2026-12-05', kind: 'topic', title: 'Dressings explained one by one', body: 'Gauze, non-adherent, saline gauze, hydrogel, hydrocolloid, alginate, foam, film, silver/iodine, NPWT and compression: what, how to apply, pitfalls.', to: '/topic/dressing-materials' },
   { id: 'f-trauma14', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: subtrochanteric femur, perilunate', body: 'Cephalomedullary nail choice and malreduction traps; perilunate and lunate dislocation recognition and Mayfield stages.', to: '/topic/subtrochanteric-fracture' },
