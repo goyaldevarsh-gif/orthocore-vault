@@ -150,6 +150,10 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources'
   },
   {
+    id: 'sls2019', kind: 'textbook', version: '2019 (edition not stated; supplied copy has no page numbers, so cited by chapter)',
+    citation: 'Mastenbjörk M, Meloni S. Suture Like a Surgeon: A doctor\u2019s guide to surgical knots and suturing techniques used in the departments of surgery, emergency medicine, and family medicine. Medical Creations; 2019.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
