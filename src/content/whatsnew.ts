@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma1', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: clavicle, proximal humerus, humeral shaft', body: 'Each card has the same layout: at a glance, assess, classify, manage, complications, pitfalls and a short quiz. More regions are being added.', to: '/topic/clavicle-fracture' },
   { id: 'f-settings', date: '2026-12-05', kind: 'app', title: 'Settings in groups', body: 'Reading and display, appearance, learning, content, accessibility (high contrast), offline and storage, privacy and reset. Tables and flowcharts scale with font size.', to: '/settings' },
   { id: 'f-menu', date: '2026-12-05', kind: 'app', title: 'Cleaner menu and Library', body: 'Contents now sit in four groups (Emergency and Daily Practice, Surgical Foundations, Fracture and Reconstruction, Resident Toolkit) with topic counts. Menu is shorter: Bedside, My library, Account. Empty sections show as Coming soon in the Library only.', to: '/library' },
   { id: 'f-classif3', date: '2026-12-05', kind: 'app', title: '4 more classifications', body: 'Vancouver and Lewis-Rorabeck (periprosthetic fractures), Mirels score for impending pathological fracture, and Fielding (C1-C2 rotatory subluxation).', to: '/classifications' },
