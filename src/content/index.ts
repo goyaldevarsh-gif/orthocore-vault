@@ -15,13 +15,14 @@ import { externalFixation } from './fixation/external-fixation';
 import { examApproach } from './opd/exam-approach';
 import { kneeExam } from './opd/knee-exam';
 import { shoulderExam } from './opd/shoulder-exam';
+import { hipExam } from './opd/hip-exam';
 import { spinalInjury } from './casualty/spinal-injury';
 import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture } from './casualty/others';
 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam
+  dressingTrolley, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam
 ].sort((a, b) => a.order - b.order);
 
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
