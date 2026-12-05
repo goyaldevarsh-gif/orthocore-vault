@@ -283,6 +283,19 @@ Sources:
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 
+## Spine Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Methods follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 10 (Clinical Evaluation of the Spine, from p. 348); consultant to confirm the preferred set.
+- [ ] The red-flag warning is standard teaching, not from the book chapter; consultant to confirm the unit list.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Reduction Manoeuvres: Step by Step
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 

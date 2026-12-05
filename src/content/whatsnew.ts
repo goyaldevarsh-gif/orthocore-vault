@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-spine', date: '2026-12-05', kind: 'topic', title: 'Spine examination', body: 'Schober, Spurling, upper limb tension, straight leg raise and the other nerve root tests.', to: '/topic/spine-examination' },
   { id: 'f-foot', date: '2026-12-05', kind: 'topic', title: 'Foot and ankle examination', body: 'Ankle stability, flatfoot and cavus tests, Achilles, calf tightness, ranges and nerve roots.', to: '/topic/foot-ankle-examination' },
   { id: 'f-ai-cap', date: '2026-12-05', kind: 'app', title: 'Expert AI daily limit', body: 'Up to 10 written answers a day to keep the service free for everyone. Cited passages are always shown.', to: '/ai' },
   { id: 'f-whatsnew', date: '2026-12-05', kind: 'app', title: "What's new", body: 'New topics, updates and fixes will be listed here, with a number in the menu until you open it.' },
