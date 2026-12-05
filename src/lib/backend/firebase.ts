@@ -99,7 +99,7 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
       try {
         const { getAI, getGenerativeModel, GoogleAIBackend } = await import('firebase/ai');
         const ai = getAI(app, { backend: new GoogleAIBackend() });
-        const model = getGenerativeModel(ai, { model: AI_MODEL, systemInstruction: system, generationConfig: { temperature: 0.2, maxOutputTokens: 1200 } });
+        const model = getGenerativeModel(ai, { model: AI_MODEL, systemInstruction: system, generationConfig: { temperature: 0.2, maxOutputTokens: 700 } });
         const res = await model.generateContent(question);
         const text = res.response.text().trim();
         return text ? { text } : { error: 'No answer came back. Please try again.' };

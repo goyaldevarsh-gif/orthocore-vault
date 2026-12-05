@@ -1,3 +1,4 @@
+import { AI_DAILY_LIMIT, aiCountOne, aiLeftToday } from '../lib/aiQuota';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
@@ -52,13 +53,15 @@ export function AiPage() {
     if (!question) return;
     const passages = findPassages(question);
     setQ('');
-    if (!canWrite) { setTurns((t) => [{ q: question, passages }, ...t]); return; }
+    const capped = canWrite && aiLeftToday() === 0;
+    if (!canWrite || capped) { setTurns((t) => [{ q: question, passages, error: capped ? `Daily limit of ${AI_DAILY_LIMIT} written answers reached. The cited passages below are still complete; written answers return tomorrow.` : undefined }, ...t]); return; }
     setTurns((t) => [{ q: question, passages, loading: true }, ...t]);
     const { context, topics } = buildAiContext(question);
     let answer: string | undefined; let error: string | undefined;
     if (!topics.length) answer = 'OrthoCore does not cover this yet.';
     else {
       const b = await getBackend();
+      aiCountOne();
       const r = b ? await b.askAI(question, AI_SYSTEM(context)) : { error: 'unavailable' };
       if ('text' in r) answer = r.text; else error = r.error;
     }
