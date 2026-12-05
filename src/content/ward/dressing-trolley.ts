@@ -6,14 +6,14 @@ export const dressingTrolley: Topic = {
   dept: 'ward',
   title: 'Dressing Trolley & Wound Dressing Round',
   summary: 'What goes on the trolley and why, the order of a dressing round, a clean technique step by step, and what each common solution does.',
-  aliases: ['dressing round', 'dressing trolley', 'wound dressing', 'aseptic technique', 'saline', 'povidone iodine', 'betadine', 'hydrogen peroxide', 'H2O2', 'Oxum', 'Placentrex', 'chlorhexidine', 'wound cleaning', 'suture removal', 'pin site care'],
+  aliases: ['dressing round', 'dressing trolley', 'wound dressing', 'aseptic technique', 'saline', 'povidone iodine', 'betadine', 'hydrogen peroxide', 'H2O2', 'Oxum', 'Placentrex', 'hypochlorous acid', 'super oxidised solution', 'placenta extract', 'chlorhexidine', 'wound cleaning', 'suture removal', 'pin site care'],
   tags: ['ward', 'wound', 'dressing', 'infection', 'procedure'],
   order: 1,
   review: {
     ...DRAFT,
     checkpoints: [
       'Solution properties are standard teaching; each unit\'s protocol (strengths, which solution first-line) should be confirmed by the consultant.',
-      'Oxum and Placentrex rows come from manufacturer / product-listing information, not clinical trials; consultant to confirm whether and when the unit uses them.',
+      'Hypochlorous acid (Oxum) and placenta extract (Placentrex) rows come from manufacturer / product-listing information, not clinical trials; consultant to confirm whether and when the unit uses them.',
       'Suture / staple removal timing is surgeon- and site-specific: deliberately not given as numbers.'
     ]
   },
@@ -94,14 +94,15 @@ export const dressingTrolley: Topic = {
       kind: 'detail',
       title: 'Solutions: What Each Does',
       quick: [
-        { t: 'table', caption: 'Common wound solutions (standard teaching)', head: ['Solution', 'What it does', 'Use it for', 'Be careful'], rows: [
+        { t: 'table', caption: 'Common wound solutions (standard teaching)', head: ['Solution (generic name first)', 'What it does', 'Use it for', 'Be careful'], rows: [
           ['Normal saline 0.9%', 'Isotonic; washes away debris and loosens dressings; does not harm healing tissue.', 'Routine wound cleaning and irrigation; first choice for most wounds.', 'Not an antiseptic; it dilutes, it does not kill.'],
           ['Povidone-iodine', 'Iodophor that releases iodine, killing a broad range of bacteria and fungi.', 'Skin antisepsis around a wound or before a procedure.', 'Iodine allergy; stains; can irritate or delay healing in open wounds at higher concentrations.'],
           ['Hydrogen peroxide 3%', 'Breaks down on contact with tissue and releases oxygen; the bubbling loosens dirt and clot. Antiseptic effect is brief.', 'Short use to loosen debris or dried blood from a dirty wound, then rinse with saline.', 'Not for repeated use on clean healing wounds; do not force into closed cavities or deep sinuses.'],
           ['Chlorhexidine in alcohol', 'Quick, broad antiseptic with a lasting effect on skin.', 'Skin preparation before surgery (WHO recommendation).', 'Not for open wounds, eyes, or ears; let it dry before cautery or drapes.'],
-          ['Oxum (super-oxidised solution, Alkem)', 'Label: oxidised water 99.97% with hypochlorous acid 0.006%; described by the manufacturer as bactericidal, fungicidal, virucidal and sporicidal, acting on microbial proteins and cell balance while sparing host tissue.', 'Label indications: cuts, burns, diabetic foot ulcers, pressure sores, post-operative infected wounds, abscess cavities, and irrigation. Irrigate or spray and keep the wound moist with it for about 5 minutes at each dressing change (follow the label and your unit).', 'Manufacturer\'s claims; independent evidence is limited. Check the label and your consultant. Use within 30 days of opening; keep sealed.'],
-          ['Placentrex gel (human placenta extract 0.1 g, Alchem)', 'Per the product listing: said to reduce inflammation, increase blood supply to the wound and support collagen formation. Onset and duration are listed as unknown.', 'Chronic non-healing or slow-healing wounds, diabetic and pressure ulcers, burns, surgical incisions: thin layer on a clean, dry wound as directed.', 'Do not use if allergic to placental products or to gentamicin, vancomycin or amphotericin B. Common effect: stinging or burning. Evidence is mostly manufacturer information.']
+          ['Hypochlorous acid / super-oxidised solution (brand: Oxum)', 'HOCl is the same oxidant white blood cells make to kill microbes. It oxidises proteins and fats of bacteria, fungi and viruses, so it kills quickly at very low strength (Oxum label: 0.006% in oxidised water). At this strength it is described as gentle on host tissue.', 'Rinse, spray or soak infected or dirty wounds, burns, diabetic foot and pressure ulcers, and abscess cavities. Label: keep the wound moist with it for about 5 minutes at each dressing change.', 'Works only while fresh and in contact: use before the expiry window on the label (Oxum: within 30 days of opening), keep sealed, and do not dilute. Independent trial evidence for the brand is limited.'],
+          ['Human placenta extract gel (brand: Placentrex)', 'Not an antiseptic. A tissue extract that is said to calm inflammation, improve blood supply and support collagen formation, helping a clean wound bed granulate.', 'Clean, non-infected chronic or slow-healing wounds, diabetic and pressure ulcers, burns, incisions: thin layer on a clean, dry wound as directed.', 'Clean and debride first; it does not treat infection. Avoid if allergic to placental products or to gentamicin, vancomycin or amphotericin B (product listing). Evidence is mostly manufacturer information.']
         ] },
+        { t: 'pearl', text: 'Oxum and Placentrex are brand names. Think about what is inside: Oxum is a hypochlorous acid antiseptic (it cleans a dirty wound), Placentrex is a placenta extract (it helps a clean wound heal). Same trolley, different jobs.' },
         { t: 'warning', text: 'Brand product rows are what the manufacturer says, not independent trial results. Read the label, check the indication, and follow your consultant\'s instruction.' }
       ],
       detailed: [

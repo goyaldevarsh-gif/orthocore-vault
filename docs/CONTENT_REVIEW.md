@@ -24,7 +24,7 @@ Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
 - [ ] Solution properties are standard teaching; each unit's protocol (strengths, which solution first-line) should be confirmed by the consultant.
-- [ ] Oxum and Placentrex rows come from manufacturer / product-listing information, not clinical trials; consultant to confirm whether and when the unit uses them.
+- [ ] Hypochlorous acid (Oxum) and placenta extract (Placentrex) rows come from manufacturer / product-listing information, not clinical trials; consultant to confirm whether and when the unit uses them.
 - [ ] Suture / staple removal timing is surgeon- and site-specific: deliberately not given as numbers.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
