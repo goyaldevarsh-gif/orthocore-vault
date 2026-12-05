@@ -158,6 +158,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Charnley J. The Closed Treatment of Common Fractures. 4th ed. Cambridge: Cambridge University Press; 1999.'
   },
   {
+    id: 'stewart1975', kind: 'textbook', version: '1st edition, 1975 (supplied scan has OCR errors; cited by chapter, with page numbers only where the printed number was legible)',
+    citation: 'Stewart JDM. Traction and Orthopaedic Appliances. Edinburgh: Churchill Livingstone; 1975.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'

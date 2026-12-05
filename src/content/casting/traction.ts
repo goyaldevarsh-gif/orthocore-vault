@@ -13,10 +13,11 @@ export const traction: Topic = {
     ...DRAFT,
     checkpoints: [
       'Weights, pin sites and splint measurements are standard teaching; consultant to confirm the unit\'s protocol before use on a patient.',
+      'Stewart (1975) is an older text with an OCR-scanned copy; weights and pin sites are from the book as written. The upper tibial and lower femoral pin distances were unreadable and are left out. Confirm all weights with the unit protocol.',
       'Add step-by-step figures when licensed or reviewed images are available.'
     ]
   },
-  references: ['rockwood10', 'campbell14', 'atls11'],
+  references: ['rockwood10', 'campbell14', 'atls11', 'stewart1975'],
   related: ['emergency-immobilisation', 'neurovascular-assessment', 'polytrauma', 'slabs-and-casts'],
   sections: [
     {
@@ -128,6 +129,95 @@ export const traction: Topic = {
         { t: 'p', text: 'The weight used depends on the fracture, the patient and the consultant\'s preference. Common teaching ties it to a fraction of body weight, with less used for older or smaller patients. Always follow the written order.' }
       ],
       refs: ['rockwood10', 'campbell14']
+    },
+    {
+      id: 'stewart-principles',
+      kind: 'concepts',
+      title: 'Fixed and Sliding Traction, Weights and Splint Sizing',
+      quick: [
+        { t: 'warning', text: 'From Stewart (1975), an older text with weights in pounds. Your consultant sets the actual weight for the patient; treat the numbers as the book\u2019s starting points and confirm with the unit protocol.' },
+        { t: 'p', text: 'Traction needs counter-traction, or the whole body is simply pulled along and the muscle spasm is not overcome. Fixed traction takes its counter-traction from a fixed point on the body (the ring of a Thomas splint at the groin and ischial tuberosity). Sliding traction uses body weight: the foot of the bed is raised and the patient tends to slide the other way; the splint then only cradles the limb (Ch. 1).' },
+        { t: 'table', caption: 'Fixed against sliding traction (Ch. 1, 3 and 4)', head: ['', 'Fixed', 'Sliding'], rows: [
+          ['Counter-traction', 'The splint ring against the root of the limb', 'Raised foot of the bed and body weight'],
+          ['Good for', 'Holding a reduction already obtained (a reduced transverse femoral fracture suits best); does not obtain reduction', 'Obtaining reduction of oblique, spiral or shortened fractures and holding it until union'],
+          ['Weight', 'Cords tied to the splint end; about 5 lb (2.3 kg) on the splint end eases the ring pressure', 'Weight on a cord over a pulley; heavier weight needs a higher bed foot'],
+          ['Risks', 'Pressure sores at the ring (daily skin check); cords can stretch and strapping slide', 'Splint slipping down the limb; distraction at the fracture if the weight stays too heavy'],
+          ['Moving the patient', 'Self-contained, so the patient can be lifted with less risk', 'Depends on gravity; needs the bed tilt kept']
+        ] },
+        { t: 'table', caption: 'Weights named in the book', head: ['Situation', 'Weight (as written)'], rows: [
+          ['Skin traction, maximum', '15 lb (6.7 kg)'],
+          ['Femoral shaft, starting weight, adult', '10 to 20 lb (4.5 to 9.0 kg)'],
+          ['Femoral shaft, child', '2 to 10 lb (1.0 to 4.5 kg)'],
+          ['Sliding traction in a \u201cfixed\u201d Thomas splint, most adults', '18 lb (8.2 kg)'],
+          ['Fisk splint: reduce after six weeks to', '6 to 8 lb (2.7 to 3.6 kg)'],
+          ['Buck\u2019s traction', '5 to 7 lb (2.3 to 3.2 kg)'],
+          ['Hamilton Russell, adult', '8 lb (3.6 kg)']
+        ] },
+        { t: 'pearl', text: 'The initial weight to reduce a fracture is greater than the weight to hold it. Once length is restored, cut the weight down to what holds the reduction and check length with a tape measure and X-ray, so the fracture is not distracted. The right weight is found by trial, watching the fracture (Ch. 4).' },
+        { t: 'steps', title: 'Choosing a Thomas splint (Ch. 2)', items: [
+          { title: 'Ring size', text: 'Measure the thigh girth just below the gluteal fold and ischial tuberosity along the slope of the ring (an oblique line). That equals the inside circumference of the padded ring. If the injured thigh cannot be measured, use the other thigh; add 5 cm if the injured thigh is swollen. Accuracy matters for fixed traction, much less for sliding traction.' },
+          { title: 'Length', text: 'Measure crotch to heel and add 15 to 23 cm. That is the inner side bar length.' },
+          { title: 'Slings', text: 'Make slings of 15 cm domette or calico between the side bars, lined with gamgee. Cut them long and trim later. The distal sling must end about 6 cm above the heel to avoid pressure over the tendo Achillis.' },
+          { title: 'Thigh pad', text: 'Put one pad roughly 15 by 23 cm and about 5 cm thick transversely under the lower thigh to keep the normal forward bow of the femur.' },
+          { title: 'Knee flexion', text: 'In fixed traction, the book allows 15 to 20 degrees of knee flexion. With a knee-flexion piece in sliding traction, 20 to 30 degrees, hinge level with the adductor tubercle.' }
+        ] },
+        { t: 'steps', title: 'Applying fixed traction for a femoral shaft fracture (Ch. 3)', items: [
+          { title: 'Pin and splint', text: 'Under anaesthesia insert an upper tibial pin (a Denham pin in older bone), attach the stirrup, thread the prepared splint over the limb. Check the pulses and the X-rays so you know which way the fragments need to move.' },
+          { title: 'Reduce the distal to the proximal', text: 'An assistant pulls in the long axis and seats the ring against the ischial tuberosity. You hold the limb above and below the fracture and move the distal fragment to meet the proximal one, because the proximal fragment is held by its muscles.' },
+          { title: 'Check apposition', text: 'Briefly ease the traction; no telescoping means the ends are in contact.' },
+          { title: 'Lower onto the splint', text: 'Lower the limb with traction maintained, tie a cord from each pin end to the splint end, release the stirrup.' },
+          { title: 'Image and pulses', text: 'A and P and lateral X-rays. Feel the dorsalis pedis and posterior tibial pulses; if they are lost, ease the traction, and if they do not return call the on-call orthopaedic consultant at once.' }
+        ] },
+        { t: 'table', caption: 'Named tractions in the book (Ch. 4)', head: ['Traction', 'Use', 'Note'], rows: [
+          ['Buck\u2019s', 'Temporary hold for femoral neck fractures; femoral shaft in older, larger children', 'Skin traction above the knee; does not control rotation'],
+          ['Hamilton Russell', 'Femoral shaft; after hip arthroplasty', 'Knee sling and pulleys; the pulley system roughly doubles the pull on the limb before friction'],
+          ['Bryant\u2019s (gallows)', 'Femoral shaft fracture in children', 'Buttocks just off the mattress. Safe under 2 years; vascular risk 2 to 4 years; contraindicated over 4 years'],
+          ['Tulloch Brown', 'After cup arthroplasty; femoral shaft in adults; not in children', 'U-loop on a tibial pin with footplate to prevent equinus'],
+          ['Fisk splint', 'Femoral shaft and tibial condyles', 'Early assisted movement of the limb as one unit'],
+          ['Well-leg (Anderson)', 'Correcting abduction or adduction deformity of the hip', 'Rarely used for fractures now']
+        ] },
+        { t: 'redflag', title: 'Bryant\u2019s traction: check every few hours in the first 72 hours', items: [
+          'Colour and temperature of both feet',
+          'Passive ankle dorsiflexion in both feet must be full and painless; limited or painful dorsiflexion suggests muscle ischaemia',
+          'If in doubt lower the limbs and take off all bandaging and strapping at once'
+        ] }
+      ],
+      refs: ['stewart1975']
+    },
+    {
+      id: 'stewart-pins',
+      kind: 'surgical',
+      title: 'Skin Traction Details and Skeletal Pins (Stewart)',
+      quick: [
+        { t: 'table', caption: 'Skin traction (Ch. 1)', head: ['Point', 'What the book says'], rows: [
+          ['Maximum weight', '15 lb (6.7 kg)'],
+          ['Where', 'Only on the limb distal to the fracture; otherwise efficiency drops'],
+          ['Adhesive strapping', 'Shave; pad the malleoli; leave a 10 to 15 cm loop beyond the sole; widest possible strips either side, parallel to a line from lateral malleolus to greater trochanter, lateral strip slightly behind and medial slightly in front to encourage medial rotation; smooth out wrinkles; avoid malleoli, tibial crest and patella; crepe bandage over it (15 cm adults, 10 cm children)'],
+          ['Non-adhesive foam', 'For thin, atrophic or strapping-sensitive skin; grips less well so it needs reapplication'],
+          ['Do not use with', 'Skin abrasions or lacerations, poor circulation (varicose veins, stasis dermatitis), or when marked shortening means more weight is needed than skin can bear'],
+          ['Complications', 'Allergy, skin excoriation, pressure sores at the malleoli and tendo Achillis, common peroneal nerve palsy (the limb tends to roll laterally so the nerve is compressed against the fibular head under the bandage)']
+        ] },
+        { t: 'p', text: 'Skeletal traction is seldom needed in the upper limb and is for cases where skin traction is contraindicated or too weak. A serious complication is bone infection (Ch. 1).' },
+        { t: 'table', caption: 'Pin types (Ch. 1)', head: ['Pin', 'Notes'], rows: [
+          ['Steinmann', 'Rigid stainless steel, 4 to 6 mm. A B\u00f6hler stirrup lets you change the direction of pull without turning the pin in the bone'],
+          ['Denham', 'A Steinmann pin with a short threaded section that bites the cortex and resists sliding; for cancellous or osteoporotic bone such as the calcaneus'],
+          ['Kirschner wire', 'Thin; only stiff once tensioned in a special stirrup; cuts out with heavy weights; used more in the upper limb']
+        ] },
+        { t: 'steps', title: 'Inserting a Steinmann pin (Ch. 1)', items: [
+          { title: 'Anaesthesia and prep', text: 'General or local, infiltrating down to the periosteum. Shave, paint, and full aseptic technique with towels under and around the limb.' },
+          { title: 'Position', text: 'An assistant holds the limb with the foot straight up; identify the entry point and hold the pin horizontally.' },
+          { title: 'Drive', text: 'Use a gentle twisting motion, with the pin end against your body for steadiness. The book advises not cutting the skin with a blade: the skin then grips the pin more tightly, which lessens infection. If the skin tents, make a tiny nick or place a stitch.' },
+          { title: 'Seal and guard', text: 'Put a small compress around the pin at each end, fit the B\u00f6hler stirrup and cover the pin ends so they cannot injure anyone.' }
+        ] },
+        { t: 'table', caption: 'Sites the book names', head: ['Site', 'Notes'], rows: [
+          ['Calcaneus', 'About 2 cm below and behind the tip of the lateral malleolus; keep out of the subtalar joint. Use a Denham pin'],
+          ['Upper tibia', 'Preferred for femoral traction; pin position is near the tibial tubercle (see the book\u2019s Fig. 1.4 for the exact point)'],
+          ['Lower femur', 'Prolonged traction through the lower femur stiffens the knee (fibrosis in the extensor apparatus), so a pin here is removed after two to three weeks and replaced by an upper tibial pin'],
+          ['Lower tibia', 'Above the ankle joint (see Fig. 1.5)']
+        ] },
+        { t: 'warning', text: 'The exact distances for the upper tibial and lower femoral pin points are unreadable in the supplied scan. Use the figures and measure from landmarks as taught locally or by your consultant, not from the numbers here.' }
+      ],
+      refs: ['stewart1975']
     },
     {
       id: 'nursing',
