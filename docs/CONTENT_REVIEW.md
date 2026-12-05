@@ -19,6 +19,33 @@ Sources:
 - CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial. Lancet. 2010;376(9734):23-32. (2010)
 - Mutschler M, Nienaber U, Münzberg M, et al. The Shock Index revisited – a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU. Crit Care. 2013;17(4):R172. (2013)
 
+## Dressing Trolley & Wound Dressing Round
+Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Solution properties are standard teaching; each unit's protocol (strengths, which solution first-line) should be confirmed by the consultant.
+- [ ] Oxum and Placentrex: composition and indications intentionally left to the pack label and consultant. Add them once verified.
+- [ ] Suture / staple removal timing is surgeon- and site-specific: deliberately not given as numbers.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5. (Second edition, 2018)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
+## Plaster Slabs & Casts: Materials, Sizing, Application
+Department: Plaster, Casts & Braces · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Layer counts and slab lengths are commonly taught ranges that differ between units; consultant to confirm the unit standard.
+- [ ] Add step-by-step figures when licensed or reviewed images are available.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Secondary & Tertiary Survey
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 

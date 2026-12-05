@@ -10,12 +10,12 @@ export const DEPARTMENTS: Department[] = [
   {
     id: 'ward', code: 'B', title: 'Ward & Patient Management', icon: 'BedDouble', phase: 2,
     tagline: 'Admission · Rounds · Post-op · Discharge',
-    planned: ['Admission workup and documentation', 'Pre-operative assessment and optimisation', 'Post-operative management', 'Fluids, antibiotics, VTE prophylaxis', 'Wounds, drains, pain, mobilisation', 'Discharge planning']
+    planned: ['Admission workup and documentation', 'Pre-operative assessment and optimisation', 'Post-operative management', 'Fluids, antibiotics, VTE prophylaxis', 'Pain and mobilisation', 'Discharge planning']
   },
   {
     id: 'casting', code: 'C', title: 'Plaster, Casts & Braces', icon: 'Bandage', phase: 2,
     tagline: 'Immobilise · Protect · Promote healing',
-    planned: ['POP materials and preparation', 'Slabs vs casts, three-point fixation', 'Upper and lower limb casts and slabs', 'Functional braces', 'Cast complications and removal']
+    planned: ['Upper and lower limb casts: region by region', 'Thomas splint and traction (skin and skeletal)', 'Upper and lower limb casts and slabs', 'Functional braces', 'Cast complications and removal']
   },
   {
     id: 'opd', code: 'D', title: 'OPD & Clinical Examination', icon: 'Stethoscope', phase: 3,
