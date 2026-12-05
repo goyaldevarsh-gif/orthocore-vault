@@ -11,7 +11,6 @@ export type DeptId =
   | 'casualty' | 'ward' | 'casting' | 'opd' | 'ot' | 'anatomy'
   | 'biomechanics' | 'imaging' | 'fracture' | 'implants' | 'toolkit';
 
-export type Level = 'JR1' | 'JR2' | 'JR3' | 'SR';
 
 export type ReviewStatus =
   /** Written from cited sources, not yet checked by a consultant. */
@@ -121,7 +120,6 @@ export interface Topic {
   aliases?: string[];
   tags?: string[];
   region?: string;
-  levels: Level[];
   /** Order within department. */
   order: number;
   /** Marks a topic that must be found first (e.g. ATLS). */

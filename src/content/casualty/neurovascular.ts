@@ -8,7 +8,6 @@ export const neurovascular: Topic = {
   summary: 'Pulses, perfusion, and each nerve\'s motor and sensory test — before and after every reduction or splint.',
   aliases: ['NV check', 'neurovascular', 'distal neurovascular status', 'nerve injury', 'vascular injury', 'ABI', 'ankle brachial index', 'MRC grading', 'myotomes'],
   tags: ['examination', 'nerve', 'artery', 'documentation', 'limb'],
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 7,
   emergency: true,
   review: { ...DRAFT },

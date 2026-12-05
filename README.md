@@ -1,6 +1,6 @@
 # OrthoCore Vault
 
-**The Orthopaedic Resident's Handbook** — a fast, offline-first PWA for orthopaedic residents (JR1–SR): casualty, ward, OPD and OT in one organised, searchable reference.
+**The Orthopaedic Resident's Handbook** — a fast, offline-first PWA for orthopaedic residents: casualty, ward, OPD and OT in one organised, searchable reference.
 
 > **Educational reference only.** Not a substitute for consultant judgement or institutional protocols. Every topic shows its sources and review status; content marked *Draft* has not yet been reviewed by a consultant.
 

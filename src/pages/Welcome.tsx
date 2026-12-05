@@ -1,10 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { GRADES, saveProfile, useProfile, type Grade } from '../lib/profile';
+import { saveProfile, useProfile } from '../lib/profile';
 import { isBackendConfigured } from '../lib/backend';
 import { signInEmail, signInGoogle, startTeam, useTeam } from '../lib/team';
-import { write } from '../lib/storage';
 
 const SLIDES = [
   { icon: 'Siren', title: 'Manage emergencies with confidence', text: 'Stepwise, cited protocols for trauma, polytrauma and orthopaedic emergencies. Quick Mode for the bedside, Detailed Mode for the why.' },
@@ -22,7 +21,6 @@ export function WelcomePage() {
   const [step, setStep] = useState(0);
   const team = useTeam();
   const [name, setName] = useState(profile.name);
-  const [grade, setGrade] = useState<Grade | null>(profile.grade);
   const [inst, setInst] = useState(profile.institution);
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
@@ -40,9 +38,7 @@ export function WelcomePage() {
   const finishOnDevice = () => { saveProfile({ access: 'device', done: true }); nav('/', { replace: true }); };
   const saveAbout = (e: FormEvent) => {
     e.preventDefault();
-    if (!grade) return;
-    saveProfile({ name: name.trim(), grade, institution: inst.trim() });
-    write('level', grade === 'JR1' ? 'JR1' : grade === 'JR2' ? 'JR2' : grade === 'JR3' ? 'JR3' : 'SR');
+    saveProfile({ name: name.trim(), institution: inst.trim() });
     setStep(5);
   };
   const google = async () => { setBusy(true); setMsg(null); const err = await signInGoogle(); setBusy(false); if (err) setMsg(err); };
@@ -61,7 +57,7 @@ export function WelcomePage() {
         <img className="w-knee" src="./brand/welcome-knee.webp" alt="" />
         <p className="w-pillars">Learn <i>·</i> Manage <i>·</i> Operate <i>·</i> Master</p>
         <button className="w-cta" onClick={() => setStep(1)}>Get started <Icon name="ArrowRight" size={20} /></button>
-        <p className="w-foot">A practical companion for <b>JR1 – SR in Orthopaedics</b></p>
+        <p className="w-foot">A practical companion for <b>orthopaedic residents</b></p>
       </div>
     );
   }
@@ -84,22 +80,14 @@ export function WelcomePage() {
     return (
       <form className="welcome light form" onSubmit={saveAbout}>
         <h2 className="w-h2">Tell us about you</h2>
-        <p className="w-p">So OrthoCore can greet you and suggest the right depth. Stored on this phone.</p>
+        <p className="w-p">So OrthoCore can greet you by name. Stored on this phone.</p>
         <label className="w-field">Your name
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Asha Verma" autoComplete="name" maxLength={60} />
         </label>
-        <fieldset className="w-grades">
-          <legend>Current role</legend>
-          {GRADES.map((g) => (
-            <button type="button" key={g.id} className={grade === g.id ? 'on' : ''} aria-pressed={grade === g.id} onClick={() => setGrade(g.id)}>
-              <Icon name="GraduationCap" size={18} /> <span className="grow">{g.label}</span> {grade === g.id && <Icon name="CheckCircle2" size={18} />}
-            </button>
-          ))}
-        </fieldset>
         <label className="w-field">Hospital / institute <span className="muted">(optional)</span>
           <input value={inst} onChange={(e) => setInst(e.target.value)} placeholder="e.g. AIIMS Jodhpur" autoComplete="organization" maxLength={80} />
         </label>
-        <button className="w-cta" type="submit" disabled={!grade}>Continue <Icon name="ArrowRight" size={20} /></button>
+        <button className="w-cta" type="submit">Continue <Icon name="ArrowRight" size={20} /></button>
       </form>
     );
   }

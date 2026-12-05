@@ -8,7 +8,6 @@ export const compartmentSyndrome: Topic = {
   summary: 'Recognise early (pain out of proportion, passive stretch pain), release dressings, assess hourly, decompress without delay.',
   aliases: ['ACS', 'compartment syndrome', 'fasciotomy', 'compartment pressure', 'delta pressure', 'BOAST 10'],
   tags: ['emergency', 'tibia', 'forearm', 'crush', 'fasciotomy', 'limb threat'],
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 6,
   emergency: true,
   review: {

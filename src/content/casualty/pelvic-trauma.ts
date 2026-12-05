@@ -9,7 +9,6 @@ export const pelvicTrauma: Topic = {
   aliases: ['pelvic fracture', 'pelvic binder', 'open book', 'APC', 'lateral compression', 'vertical shear', 'Young-Burgess', 'pelvis'],
   tags: ['trauma', 'haemorrhage', 'shock', 'binder', 'pelvis'],
   region: 'Pelvis',
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 4,
   emergency: true,
   review: {

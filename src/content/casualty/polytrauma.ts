@@ -8,7 +8,6 @@ export const polytrauma: Topic = {
   summary: 'Physiology first: resuscitate, stabilise fractures temporarily when the patient is unstable, fix definitively when physiology allows.',
   aliases: ['DCO', 'damage control', 'ETC', 'early total care', 'EAC', 'early appropriate care', 'multiple injuries', 'lethal triad', 'second hit'],
   tags: ['trauma', 'resuscitation', 'external fixation', 'femur', 'shock'],
-  levels: ['JR2', 'JR3', 'SR'],
   order: 3,
   emergency: true,
   review: {

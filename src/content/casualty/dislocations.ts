@@ -8,7 +8,6 @@ export const dislocations: Topic = {
   summary: 'Assess neurovascular status, image (unless limb-threatening), reduce promptly with adequate analgesia/sedation, re-check, image, immobilise.',
   aliases: ['shoulder dislocation', 'hip dislocation', 'knee dislocation', 'elbow dislocation', 'ankle fracture dislocation', 'reduction', 'relocation', 'procedural sedation'],
   tags: ['emergency', 'reduction', 'shoulder', 'hip', 'knee', 'elbow', 'ankle'],
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 8,
   emergency: true,
   review: {

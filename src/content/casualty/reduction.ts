@@ -12,7 +12,6 @@ export const reduction: Topic = {
   summary: 'The principle behind every reduction, then the common manoeuvres for shoulder, elbow, hip, patella and ankle, with what to do when they fail.',
   aliases: ['shoulder reduction', 'hip reduction', 'Allis', 'Captain Morgan', 'Bigelow', 'Stimson', 'Milch', 'Kocher', 'FARES', 'external rotation', 'traction countertraction', 'closed reduction', 'elbow reduction', 'patella reduction', 'ankle reduction'],
   tags: ['reduction', 'dislocation', 'shoulder', 'hip', 'elbow', 'patella', 'ankle', 'procedure'],
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 8.5,
   emergency: true,
   review: {

@@ -55,6 +55,5 @@ export const KEYS = {
   read: 'progress.read',
   position: 'position',
   checklist: (id: string) => `checklist.${id}`,
-  level: 'level',
   contentsOpen: 'contents.open'
 } as const;

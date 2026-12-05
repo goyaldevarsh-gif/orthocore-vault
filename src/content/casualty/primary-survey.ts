@@ -8,7 +8,6 @@ export const primarySurvey: Topic = {
   summary: 'Systematic first-hour approach: catastrophic bleeding, airway, breathing, circulation, disability, exposure.',
   aliases: ['ATLS', 'xABCDE', 'ABCDE', 'primary survey', 'trauma assessment', 'triage', 'initial assessment', 'trauma call'],
   tags: ['trauma', 'resuscitation', 'emergency', 'polytrauma'],
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 1,
   startHere: true,
   emergency: true,

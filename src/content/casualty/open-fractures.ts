@@ -8,7 +8,6 @@ export const openFractures: Topic = {
   summary: 'Antibiotics within the hour, photograph, cover, realign and splint, neurovascular check, plan debridement and soft-tissue cover.',
   aliases: ['compound fracture', 'Gustilo', 'Gustilo-Anderson', 'open tibia', 'open tibial fracture', 'BOAST 4', 'orthoplastic'],
   tags: ['trauma', 'infection', 'antibiotics', 'debridement', 'soft tissue', 'tibia'],
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 5,
   emergency: true,
   review: {

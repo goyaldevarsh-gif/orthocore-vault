@@ -9,7 +9,6 @@ export const spinalInjury: Topic = {
   aliases: ['c-spine', 'cervical spine', 'spine trauma', 'cord injury', 'SCI', 'NEXUS', 'Canadian C-spine rule', 'log roll', 'neurogenic shock', 'ASIA'],
   tags: ['spine', 'emergency', 'neurology', 'imaging'],
   region: 'Spine',
-  levels: ['JR1', 'JR2', 'JR3', 'SR'],
   order: 9,
   emergency: true,
   review: { ...DRAFT, checkpoints: ['Confirm local spinal referral pathway and imaging protocol.'] },

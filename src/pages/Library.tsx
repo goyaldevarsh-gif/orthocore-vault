@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon';
 import { SectionTitle, TopicRow } from '../components/ui';
 import { SearchBox } from '../components/SearchBox';
 import { search } from '../lib/search';
-import type { DeptId, Level } from '../content/types';
+import type { DeptId } from '../content/types';
 import { NotFound } from './More';
 
 export function LibraryPage() {
@@ -46,13 +46,11 @@ export function LibraryPage() {
   );
 }
 
-const LEVELS: Level[] = ['JR1', 'JR2', 'JR3', 'SR'];
 
 export function DepartmentPage() {
   const { id } = useParams();
   const d = DEPT_MAP[id as DeptId];
   const [q, setQ] = useState('');
-  const [level, setLevel] = useState<Level | null>(null);
   const [region, setRegion] = useState<string | null>(null);
   const [emerg, setEmerg] = useState(false);
   if (!d) return <NotFound />;
@@ -77,7 +75,7 @@ export function DepartmentPage() {
 
   const regions = Array.from(new Set(all.map((t) => t.region).filter(Boolean))) as string[];
   const base = q.trim() ? search(q, d.id).flatMap((h) => (h.kind === 'topic' ? [h.topic] : [])) : all;
-  const list = base.filter((t) => (!level || t.levels.includes(level)) && (!region || t.region === region) && (!emerg || t.emergency));
+  const list = base.filter((t) => (!region || t.region === region) && (!emerg || t.emergency));
 
   return (
     <div className="stack">
@@ -96,7 +94,6 @@ export function DepartmentPage() {
       <SearchBox onChange={setQ} placeholder={`Search in ${d.title}…`} />
       <div className="chips" role="group" aria-label="Filters">
         <button className={`chip${emerg ? ' on' : ''}`} onClick={() => setEmerg(!emerg)}><Icon name="Siren" size={14} /> Emergencies</button>
-        {LEVELS.map((l) => <button key={l} className={`chip${level === l ? ' on' : ''}`} onClick={() => setLevel(level === l ? null : l)}>{l}</button>)}
         {regions.map((r) => <button key={r} className={`chip${region === r ? ' on' : ''}`} onClick={() => setRegion(region === r ? null : r)}>{r}</button>)}
       </div>
       <div className="card list">

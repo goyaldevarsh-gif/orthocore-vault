@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { toast } from '../components/ui';
 import { TOPICS } from '../content';
-import { GRADES, saveProfile, useProfile, type Grade } from '../lib/profile';
+import { saveProfile, useProfile } from '../lib/profile';
 import { checkSummary, localChecks, refresh, setTopicStatus, signInEmail, signInGoogle, signOutTeam, teamStatus, useTeam } from '../lib/team';
 
 function SignIn() {
@@ -37,7 +37,6 @@ function SignIn() {
 export function ProfilePage() {
   const [p] = useProfile();
   const [name, setName] = useState(p.name);
-  const [grade, setGrade] = useState<Grade | null>(p.grade);
   const [inst, setInst] = useState(p.institution);
   return (
     <div className="stack">
@@ -45,10 +44,7 @@ export function ProfilePage() {
       <section className="card pad stack">
         <label className="w-field">Your name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} /></label>
         <label className="w-field">Hospital / institute<input value={inst} onChange={(e) => setInst(e.target.value)} maxLength={80} /></label>
-        <div className="w-grades">
-          {GRADES.map((g) => <button type="button" key={g.id} className={grade === g.id ? 'on' : ''} aria-pressed={grade === g.id} onClick={() => setGrade(g.id)}><span className="grow">{g.label}</span>{grade === g.id && <Icon name="CheckCircle2" size={18} />}</button>)}
-        </div>
-        <button className="btn primary" onClick={() => { saveProfile({ name: name.trim(), grade, institution: inst.trim() }); toast('Profile saved'); }}>Save</button>
+        <button className="btn primary" onClick={() => { saveProfile({ name: name.trim(), institution: inst.trim() }); toast('Profile saved'); }}>Save</button>
         <p className="tiny muted" style={{ margin: 0 }}>Stored on this phone only.</p>
       </section>
       <section className="card pad stack">

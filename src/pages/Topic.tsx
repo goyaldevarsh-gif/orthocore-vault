@@ -146,7 +146,6 @@ function TopicView({ topic }: { topic: Topic }) {
             {topic.emergency && <span className="badge red"><Icon name="Siren" size={13} /> Emergency</span>}
             <StatusBadge topic={topic} />
             <span className="badge phase">Updated {topic.review.updated}</span>
-            <span className="badge phase">{topic.levels.join(' · ')}</span>
           </div>
           <div className="row no-print" style={{ marginTop: 12, flexWrap: 'wrap', gap: 8 }}>
             <button className="btn" onClick={toggleBookmark} aria-pressed={saved}><Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={17} /> {saved ? 'Saved' : 'Bookmark'}</button>
