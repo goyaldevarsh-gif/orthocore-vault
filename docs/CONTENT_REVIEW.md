@@ -257,6 +257,18 @@ Sources:
 - British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 
+## Foot and Ankle Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Methods and ranges follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 9 (pp. 310-340); consultant to confirm the preferred set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Dislocations & Emergency Reduction
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
