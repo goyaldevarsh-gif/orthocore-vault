@@ -524,3 +524,20 @@ a.badge { text-decoration: none; cursor: pointer; }
 [data-contrast='high'] { --muted: #2b3a48; --line: #7b8da0; }
 [data-theme='dark'][data-contrast='high'] { --muted: #d4dee8; --line: #6f8499; }
 [data-contrast='high'] .card { border-width: 1.5px; }
+
+/* ---------- Topic layout polish (numbered sections, tinted parts, Key points box) ---------- */
+.keybox { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid rgb(32 166 154 / 0.35); box-shadow: var(--shadow); }
+.keybox h2 { display: flex; align-items: center; gap: 8px; background: var(--navy); color: #fff; font-size: 1.02em; padding: 11px var(--pad); }
+.keybox h2 svg { color: var(--mint); }
+.keybox ol { list-style: none; margin: 0; padding: 0; }
+.keybox li { display: flex; gap: 11px; padding: 11px var(--pad); border-top: 1px solid var(--line); align-items: flex-start; font-weight: 500; }
+.keybox li:first-child { border-top: 0; }
+.keybox .kn { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 0.78em; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
+.sec { border-left: 4px solid var(--line); }
+.sec .sec-n { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 0.8em; font-weight: 800; background: var(--surface-2); color: var(--muted); }
+.tone-sky { border-left-color: #4a9fd0; } .tone-sky .sec-n { background: #e5f2fa; color: #1b5f87; }
+.tone-violet { border-left-color: #8b6fd1; } .tone-violet .sec-n { background: #eee9fb; color: #5a3fa5; }
+.tone-teal { border-left-color: var(--teal); } .tone-teal .sec-n { background: var(--green-bg); color: var(--teal-d); }
+.tone-amber { border-left-color: #e0a030; } .tone-amber .sec-n { background: var(--amber-bg); color: var(--amber); }
+.tone-navy { border-left-color: var(--navy-2); }
+.toc .toc-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 0.74em; font-weight: 800; margin-right: 8px; }

@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-layout2', date: '2026-12-05', kind: 'app', title: 'New topic layout: Key points box, numbered coloured sections', body: 'Every topic now opens with a numbered Key points box. Sections are numbered and colour-coded (assess, classify, manage, after, pitfalls), and fracture cards show real classification tables.', to: '/library' },
   { id: 'f-classify1', date: '2026-12-05', kind: 'topic', title: 'Classification tables and quick boxes in 14 fracture cards', body: 'Neer, Allman, Mason, Schatzker, Weber, Rockwood, Mayfield, Salter-Harris, Young-Burgess, Hawkins, Mayo and more now show as tables with the usual plan, plus a one-line box at the top.', to: '/library' },
   { id: 'f-quiz3', date: '2026-12-05', kind: 'topic', title: 'More Test Yourself cases in 15 topics', body: 'A third case question added to primary survey, joint exam, talus, cervical spine, shoulder exam, olecranon, pilon, Lisfranc, perilunate, forefoot, AC/SC, scapula, hip implants, subtrochanteric and tension band topics.', to: '/library' },
   { id: 'f-quiz2', date: '2026-12-05', kind: 'topic', title: 'Case-based quizzes added to 12 older topics', body: 'Secondary survey, neurovascular check, dislocations, spinal injury, crush injury, immobilisation, referral, closed fractures, supracondylar fracture, measurements, nailing and footwear now end with Test Yourself cases.', to: '/library' },

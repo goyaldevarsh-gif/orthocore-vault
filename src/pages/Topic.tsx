@@ -127,9 +127,9 @@ function TopicView({ topic }: { topic: Topic }) {
 
   const contents = (
     <nav className="toc" aria-label="Contents">
-      {sections.map((s) => (
+      {sections.map((s, i) => (
         <a key={s.id} href={`#sec-${s.id}`} className={current === s.id ? 'on' : ''} onClick={(e) => { e.preventDefault(); setSheet(null); scrollToSection(s.id); }}>
-          {s.title}
+          <span className="toc-n">{i + 1}</span>{s.title}
         </a>
       ))}
     </nav>
@@ -176,7 +176,9 @@ function TopicView({ topic }: { topic: Topic }) {
           {hidden > 0 && ` ${hidden} section${hidden > 1 ? 's' : ''} available in ${mode === 'quick' ? 'Detailed' : 'Quick'} Mode.`}
         </p>
 
-        {sections.map((s) => <SectionView key={`${s.id}-${mode}`} s={s} mode={mode} topicId={topic.id} />)}
+        <KeyPoints topic={topic} />
+
+        {sections.map((s, i) => <SectionView key={`${s.id}-${mode}`} s={s} n={i + 1} mode={mode} topicId={topic.id} skip={i === 0 ? keyBlock(topic) : undefined} />)}
 
         <VerifyCard topic={topic} />
 
@@ -253,14 +255,42 @@ export function compactQuick(blocks: Block[]): { blocks: Block[]; hidden: number
   return { blocks: out.filter((b) => !(b.t === 'list' && b.items.length === 0)), hidden };
 }
 
-function SectionView({ s, mode, topicId }: { s: Section; mode: Mode; topicId: string }) {
+/** Tint of a section by what it is: assess, classify, manage, after, trouble. */
+const TONE: Partial<Record<Section['kind'], string>> = {
+  overview: 'sky', assessment: 'sky', investigations: 'sky', anatomy: 'sky', concepts: 'sky',
+  classification: 'violet', management: 'teal', surgical: 'teal', pathway: 'teal', checklist: 'teal',
+  rehab: 'violet', complications: 'amber', mistakes: 'amber', takeaways: 'navy', detail: 'navy'
+};
+
+/** Numbered "Key points" box at the top: first list or steps of the opening section. */
+/** The list that feeds the Key points box (shown there instead of in the first section). */
+function keyBlock(topic: Topic): Block | undefined {
+  const first = topic.sections[0];
+  if (!first || ((first.quick?.length ?? 0) < 2 && !first.detailed?.length && !first.safety?.length)) return undefined;
+  const b = (first.quick ?? []).find((x) => (x.t === 'list' && x.items.length >= 2 && x.items.length <= 6) || (x.t === 'steps' && x.items.length >= 2 && x.items.length <= 6));
+  return b;
+}
+
+function KeyPoints({ topic }: { topic: Topic }) {
+  const b = keyBlock(topic);
+  if (!b) return null;
+  const items = b.t === 'list' ? b.items : b.t === 'steps' ? b.items.map((x) => x.title + (x.text ? ': ' + x.text : '')) : [];
+  return (
+    <section className="keybox" aria-label="Key points">
+      <h2><Icon name="CheckCircle2" size={19} /> Key points</h2>
+      <ol>{items.map((x, i) => <li key={i}><span className="kn">{i + 1}</span><span>{x}</span></li>)}</ol>
+    </section>
+  );
+}
+
+function SectionView({ s, n, mode, topicId, skip }: { s: Section; n: number; mode: Mode; topicId: string; skip?: Block }) {
   const [prefs] = usePrefs();
-  const quick = s.quick ?? [];
+  const quick = (s.quick ?? []).filter((b) => b !== skip);
   const detailed = s.detailed ?? [];
   const safety = s.safety ?? [];
   return (
-    <details className="card sec" id={`sec-${s.id}`} open>
-      <summary><h2>{s.title}</h2><Icon name="ChevronRight" className="chev" /></summary>
+    <details className={`card sec tone-${TONE[s.kind] ?? 'navy'}`} id={`sec-${s.id}`} open>
+      <summary><span className="sec-n">{n}</span><h2>{s.title}</h2><Icon name="ChevronRight" className="chev" /></summary>
       <div className="sec-body">
         {safety.length > 0 && <Blocks blocks={safety} topicId={`${topicId}:${s.id}:s`} />}
         {mode === 'quick' && (() => {
