@@ -4,6 +4,7 @@ import { Icon } from './Icon';
 import { ToastHost } from './ui';
 import { MenuButton, MenuDrawer } from './Menu';
 import { useApplyPrefs } from '../state/prefs';
+import { startTeam } from '../lib/team';
 
 /**
  * One header on every screen (back · brand · search · ☰) and one ☰ menu for the whole app,
@@ -14,13 +15,12 @@ export function Shell() {
   useApplyPrefs();
   const nav = useNavigate();
   const { pathname } = useLocation();
-  const home = pathname === '/';
+  const home = pathname === '/' || pathname === '/welcome';
+  useEffect(() => { startTeam(); }, []);
   useEffect(() => { if (!pathname.startsWith('/topic/')) window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="shell">
-      {home ? (
-        <div className="home-top"><MenuButton /></div>
-      ) : (
+      {home ? null : (
         <header className="topbar">
           <button className="icon-btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back"><Icon name="ChevronLeft" /></button>
           <Link to="/" className="brand" aria-label="OrthoCore Vault home">

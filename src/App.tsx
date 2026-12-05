@@ -10,6 +10,8 @@ import { SettingsPage } from './pages/Settings';
 import { ToolsPage, ToolPage } from './pages/Tools';
 import { WorkflowPage } from './pages/Workflow';
 import { AiPage } from './pages/Ai';
+import { WelcomePage } from './pages/Welcome';
+import { TeamPage, ProfilePage } from './pages/Team';
 
 export function App() {
   return (
@@ -28,6 +30,9 @@ export function App() {
           <Route path="tools/:id" element={<ToolPage />} />
           <Route path="workflow/:id" element={<WorkflowPage />} />
           <Route path="ai" element={<AiPage />} />
+          <Route path="welcome" element={<WelcomePage />} />
+          <Route path="team" element={<TeamPage />} />
+          <Route path="profile" element={<ProfilePage />} />
           <Route path="progress" element={<ProgressPage />} />
           <Route path="sources" element={<SourcesPage />} />
           <Route path="about" element={<AboutPage />} />

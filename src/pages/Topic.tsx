@@ -4,10 +4,12 @@ import { DEPT_MAP, REF_MAP, TOPIC_MAP, getTopic, neighbours } from '../content';
 import type { Section, Topic } from '../content/types';
 import { Blocks } from '../components/Blocks';
 import { Icon } from '../components/Icon';
-import { ReviewBadge, Sheet, TopicRow, copyText, toast } from '../components/ui';
+import { Sheet, TopicRow, copyText, toast } from '../components/ui';
+import { StatusBadge, VerifyCard } from '../components/Verify';
 import { usePrefs, type Mode } from '../state/prefs';
 import { KEYS, pushRecent, read, useStored, write } from '../lib/storage';
 import { award, XP_RULES } from '../lib/xp';
+import { countView } from '../lib/profile';
 import { NotFound } from './More';
 
 /** Sections visible in a mode. Quick: sections with quick or safety content. Detailed: everything with content. */
@@ -45,6 +47,7 @@ function TopicView({ topic }: { topic: Topic }) {
   // Recently viewed + jump to requested / last section.
   useEffect(() => {
     pushRecent(KEYS.recentTopics, topic.id);
+    countView(topic.id);
     const target = params.get('s') ?? read<Record<string, { section: string }>>(KEYS.position, {})[topic.id]?.section;
     if (target) setTimeout(() => scrollToSection(target, 'auto'), 50);
     else window.scrollTo(0, 0);
@@ -141,7 +144,7 @@ function TopicView({ topic }: { topic: Topic }) {
           <p className="muted" style={{ margin: '6px 0 0' }}>{topic.summary}</p>
           <div className="meta">
             {topic.emergency && <span className="badge red"><Icon name="Siren" size={13} /> Emergency</span>}
-            <ReviewBadge review={topic.review} />
+            <StatusBadge topic={topic} />
             <span className="badge phase">Updated {topic.review.updated}</span>
             <span className="badge phase">{topic.levels.join(' · ')}</span>
           </div>
@@ -174,6 +177,8 @@ function TopicView({ topic }: { topic: Topic }) {
         </p>
 
         {sections.map((s) => <SectionView key={`${s.id}-${mode}`} s={s} mode={mode} topicId={topic.id} />)}
+
+        <VerifyCard topic={topic} />
 
         <section className="card pad">
           <h2 style={{ marginBottom: 8 }}>References</h2>

@@ -30,6 +30,10 @@ const GROUPS: { label?: string; items: Item[] }[] = [
     { to: '/bookmarks?tab=recent', label: 'History', icon: 'Clock' },
     { to: '/progress', label: 'Progress & medals', icon: 'Star' }
   ] },
+  { label: 'Team', items: [
+    { to: '/team', label: 'Team verification', icon: 'ShieldCheck', hint: 'Verify topics · problems reported' },
+    { to: '/profile', label: 'My profile & sign-in', icon: 'UserRound' }
+  ] },
   { label: 'App', items: [
     { to: '/settings', label: 'Reading & display', icon: 'Settings' },
     { to: '/sources', label: 'Sources & image register', icon: 'BookOpen' },
