@@ -555,6 +555,19 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Plates Explained: Compression, Locking, Bridge, Buttress
+Department: Implants & Prosthesis · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] General AO fixation principles taught in standard texts (absolute versus relative stability, working length, plate function). Cite the textbook your department uses before sign-off; specific span and hole counts are rules of thumb.
+- [ ] Handbook of Fractures 6th edition (Egol) gives example plate lengths for femoral shaft fractures (4 to 5 holes either side) and distal femur/radius fixation principles in the relevant chapters.
+- [ ] Product names and screw sizes change with manufacturers; confirm with your implant set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## Choosing a Dressing: Wound Colour, Moisture, Change Interval
 Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
 
@@ -675,6 +688,18 @@ Specific checkpoints:
 
 Sources:
 - Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams and Wilkins; 2011. (Supplied by the app owner; cited by chapter and printed page.) (2nd edition, 2011)
+
+## Screws Explained: Cortical, Cancellous, Lag, Cannulated
+Department: Implants & Prosthesis · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Standard AO and textbook teaching on screw anatomy and lag technique; specific screw sizes and drill diameters differ between manufacturers: use the implant set instructions.
+- [ ] Handbook of Fractures 6th edition (Egol): three parallel cannulated screws in an inverted triangle for femoral neck fractures; screws should not go distal to the lesser trochanter; scaphoid screws along the central axis.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
 ## Open Fractures — Emergency Management
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04

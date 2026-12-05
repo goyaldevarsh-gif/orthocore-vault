@@ -141,8 +141,9 @@ export function suggest(raw: string, max = 6): { label: string; to: string }[] {
   for (const t of TOPICS) {
     for (const label of [t.title, ...(t.aliases ?? [])]) {
       const n = norm(label);
-      const rank = n.startsWith(q) ? 0 : n.split(/\s+/).some((w) => w.startsWith(q)) ? 1 : n.includes(q) ? 2 : -1;
-      if (rank < 0 || seen.has(t.id)) continue;
+      const base = n.startsWith(q) ? 0 : n.split(/\s+/).some((w) => w.startsWith(q)) ? 1 : n.includes(q) ? 2 : -1;
+      if (base < 0 || seen.has(t.id)) continue;
+      const rank = base + (label === t.title ? 0 : 0.5); // a title match outranks an alias match
       seen.add(t.id);
       out.push({ label: label === t.title ? t.title : `${label} → ${t.title}`, to: `/topic/${t.id}`, rank });
     }
