@@ -74,6 +74,18 @@ function placeFigures(topics: Topic[]) {
 }
 placeFigures(TOPICS);
 
+import { EXTRA_QUIZ } from './quizzes-extra';
+/** Append a case-based Test Yourself section to topics listed in EXTRA_QUIZ that have none yet. */
+for (const t of TOPICS) {
+  const items = EXTRA_QUIZ[t.id];
+  if (!items) continue;
+  const has = t.sections.some((s) => [...(s.quick ?? []), ...(s.detailed ?? [])].some((b) => b.t === 'quiz'));
+  if (has) continue;
+  const sec = { id: 'practice-extra', kind: 'detail' as const, title: 'Test Yourself', detailed: [{ t: 'quiz' as const, items }] };
+  const i = t.sections.findIndex((s) => s.id === 'takeaways');
+  t.sections.splice(i < 0 ? t.sections.length : i, 0, sec);
+}
+
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 
 export const getTopic = (id: string): Topic | undefined => TOPIC_MAP[id];
