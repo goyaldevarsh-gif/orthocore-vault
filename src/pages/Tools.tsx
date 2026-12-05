@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { SectionTitle, copyText } from '../components/ui';
 import { GCS_EYE, GCS_MOTOR, GCS_VERBAL, gcs, type GcsValue } from '../lib/calc/gcs';
 import { HR_RANGE, SBP_RANGE, shockIndex } from '../lib/calc/shockIndex';
+import { MESS, OTTAWA_ANKLE, OTTAWA_KNEE, ruleResult, scoreTotal, type RuleDef } from '../lib/calc/formTools';
 import { KEYS, pushRecent, useStored, type Recent } from '../lib/storage';
 import { award, XP_RULES } from '../lib/xp';
 import { NotFound } from './More';
@@ -62,6 +63,9 @@ export function ToolPage() {
       <span className="badge phase" style={{ alignSelf: 'flex-start' }}>{tool.kind} tool</span>
       {id === 'gcs' && <GcsTool />}
       {id === 'shock-index' && <ShockTool />}
+      {id === 'mess' && <MessTool />}
+      {id === 'ottawa-ankle' && <RuleTool def={OTTAWA_ANKLE} toolId="ottawa-ankle" />}
+      {id === 'ottawa-knee' && <RuleTool def={OTTAWA_KNEE} toolId="ottawa-knee" />}
       <div className="card pad small">
         <b>References</b>
         <ol>{tool.refs.map((r) => REF_MAP[r] && <li key={r}>{REF_MAP[r].citation}{REF_MAP[r].url && <> · <a href={REF_MAP[r].url} target="_blank" rel="noreferrer">source</a></>}</li>)}</ol>
@@ -145,6 +149,84 @@ function ShockTool() {
           <li>Decision-support only: it does not decide transfusion. Unreliable with beta-blockers, pacemakers, pain/anxiety tachycardia, elderly patients and children (adult thresholds only).</li>
         </ul>
       </div>
+    </>
+  );
+}
+
+function MessTool() {
+  const [picks, setPicks] = useState<Record<string, number | null>>({ skel: null, isch: null, shock: null, age: null });
+  const [over6h, setOver6h] = useState(false);
+  const r = scoreTotal(MESS, picks, over6h);
+  useEffect(() => { if (r.complete) award('tool:mess', XP_RULES.tool); }, [r.complete]);
+  return (
+    <>
+      <p className="muted" style={{ margin: 0 }}>Lower-limb injury with vascular and soft-tissue compromise. Choose one option in each group.</p>
+      {MESS.groups.map((g) => (
+        <fieldset key={g.id} className="card pad" style={{ margin: 0 }}>
+          <legend className="sr-only">{g.title}</legend>
+          <b>{g.title}</b>
+          {g.options.map((o, i) => (
+            <label key={i} className={`check${picks[g.id] === o.pts ? ' on' : ''}`}>
+              <input type="radio" name={g.id} checked={picks[g.id] === o.pts} onChange={() => setPicks({ ...picks, [g.id]: o.pts })} />
+              <span><b>{o.pts}</b> — {o.label}</span>
+            </label>
+          ))}
+          {g.id === 'isch' && <label className={`check${over6h ? ' on' : ''}`}><input type="checkbox" checked={over6h} onChange={(e) => setOver6h(e.target.checked)} /><span>Ischaemia present for over 6 hours (doubles the ischaemia points)</span></label>}
+        </fieldset>
+      ))}
+      <div className={`result${r.complete ? '' : ' neutral'}`} aria-live="polite">
+        {r.complete ? <><div className="big">MESS {r.total}</div><div>{r.total >= MESS.threshold.at ? MESS.threshold.text : MESS.threshold.below}</div></> : <div>Select an option in every group.</div>}
+        <div className="row" style={{ marginTop: 10, flexWrap: 'wrap' }}>
+          <button className="btn" disabled={!r.complete} onClick={() => copyText(`MESS ${r.total}`)}><Icon name="Copy" size={16} /> Copy result</button>
+          <button className="btn ghost" onClick={() => { setPicks({ skel: null, isch: null, shock: null, age: null }); setOver6h(false); }}><Icon name="RotateCcw" size={16} /> Reset</button>
+        </div>
+      </div>
+      <div className="card pad small">
+        <b>Interpretation &amp; limitations</b>
+        <ul>
+          <li>Original series (Johansen 1990): a score of 7 or more predicted amputation. Later studies found it less reliable as a sole decision tool.</li>
+          <li>A support for discussion between the orthopaedic, vascular and plastic surgery teams, never the only reason to amputate or to save a limb.</li>
+          <li>Nerve injury (plantar sensation) and the surgeon&apos;s judgement matter and are not scored.</li>
+        </ul>
+      </div>
+    </>
+  );
+}
+
+function RuleTool({ def, toolId }: { def: RuleDef; toolId: string }) {
+  const [ticked, setTicked] = useState<string[]>([]);
+  const toggle = (id: string) => setTicked(ticked.includes(id) ? ticked.filter((x) => x !== id) : [...ticked, id]);
+  useEffect(() => { if (ticked.length) award(`tool:${toolId}`, XP_RULES.tool); }, [ticked.length, toolId]);
+  return (
+    <>
+      <p className="muted" style={{ margin: 0 }}>Tick every finding that is present. The rule applies to adults with acute injury; it does not replace clinical judgement.</p>
+      {def.sections.map((s) => {
+        const r = ruleResult(s, ticked);
+        return (
+          <div key={s.id} className="stack">
+            <fieldset className="card pad" style={{ margin: 0 }}>
+              <legend className="sr-only">{s.title}</legend>
+              <b>{s.title}</b>
+              <div className="small muted">{s.when}</div>
+              {s.items.map((i) => (
+                <label key={i.id} className={`check${ticked.includes(i.id) ? ' on' : ''}`}>
+                  <input type="checkbox" checked={ticked.includes(i.id)} onChange={() => toggle(i.id)} />
+                  <span>{i.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div className={`result${r.positive ? '' : ' neutral'}`} aria-live="polite"><b>{s.title}:</b> {r.text}</div>
+          </div>
+        );
+      })}
+      <div className="card pad small">
+        <b>Limitations</b>
+        <ul>
+          <li>Not validated in children under the ages in the source studies, intoxicated or head-injured patients, multiple injuries, or those with reduced sensation.</li>
+          <li>If the clinical concern is high (deformity, instability, neurovascular compromise), request imaging regardless of the rule.</li>
+        </ul>
+      </div>
+      <button className="btn ghost" onClick={() => setTicked([])}><Icon name="RotateCcw" size={16} /> Reset</button>
     </>
   );
 }

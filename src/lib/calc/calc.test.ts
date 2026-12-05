@@ -54,3 +54,18 @@ describe('Shock Index', () => {
     expect(shockIndex(80, 20).ok).toBe(false);
   });
 });
+
+
+import { MESS, scoreTotal, OTTAWA_ANKLE, OTTAWA_KNEE, ruleResult } from './formTools';
+describe('MESS', () => {
+  it('sums the four groups', () => expect(scoreTotal(MESS, { skel: 3, isch: 2, shock: 1, age: 1 }).total).toBe(7));
+  it('doubles ischaemia over 6 hours', () => expect(scoreTotal(MESS, { skel: 1, isch: 2, shock: 0, age: 0 }, true).total).toBe(5));
+  it('incomplete until all groups are picked', () => expect(scoreTotal(MESS, { skel: 1, isch: null, shock: 0, age: 0 }).complete).toBe(false));
+  it('threshold is 7', () => expect(MESS.threshold.at).toBe(7));
+});
+describe('Ottawa rules', () => {
+  it('ankle: any item positive', () => expect(ruleResult(OTTAWA_ANKLE.sections[0], ['a2']).positive).toBe(true));
+  it('ankle: none positive', () => expect(ruleResult(OTTAWA_ANKLE.sections[0], []).positive).toBe(false));
+  it('knee: age item counts', () => expect(ruleResult(OTTAWA_KNEE.sections[0], ['k1']).positive).toBe(true));
+  it('foot section is separate', () => expect(ruleResult(OTTAWA_ANKLE.sections[1], ['a1']).positive).toBe(false));
+});

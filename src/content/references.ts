@@ -84,6 +84,18 @@ export const REFERENCES: Reference[] = [
     citation: 'CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial. Lancet. 2010;376(9734):23-32.'
   },
   {
+    id: 'johansen1990', kind: 'paper', version: '1990',
+    citation: 'Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma. 1990;30(5):568-572.'
+  },
+  {
+    id: 'stiell1993', kind: 'paper', version: '1994',
+    citation: 'Stiell IG, Greenberg GH, McKnight RD, et al. Decision rules for the use of radiography in acute ankle injuries. Refinement and prospective validation. JAMA. 1993;269(9):1127-1132.'
+  },
+  {
+    id: 'stiell1996', kind: 'paper', version: '1996',
+    citation: 'Stiell IG, Greenberg GH, Wells GA, et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA. 1996;275(8):611-615.'
+  },
+  {
     id: 'teasdale1974', kind: 'paper', version: '1974',
     citation: 'Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet. 1974;2(7872):81-84.'
   },
