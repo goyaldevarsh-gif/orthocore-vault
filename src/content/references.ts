@@ -156,6 +156,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams and Wilkins; 2011. (Supplied by the app owner; cited by chapter and printed page.)'
   },
   {
+    id: 'rockwood9child', kind: 'textbook', version: '9th edition, 2020',
+    citation: 'Flynn JM, Skaggs DL, Waters PM, editors. Rockwood and Wilkins Fractures in Children. 9th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8654-0. (Supplied by the app owner; cited by chapter and printed page.)'
+  },
+  {
     id: 'who-ssi2018', kind: 'guideline', version: 'Second edition, 2018',
     citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5.',
     url: 'https://www.who.int/publications/i/item/9789241550475'

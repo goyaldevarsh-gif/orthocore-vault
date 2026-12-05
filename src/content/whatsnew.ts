@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-femchild', date: '2026-12-05', kind: 'topic', title: 'Child femur fracture: treatment by age', body: 'Pavlik, spica, traction, flexible nails or locked nail by age, acceptable deformity limits and how to apply a spica safely.', to: '/topic/femur-shaft-child' },
   { id: 'f-wounddress', date: '2026-12-05', kind: 'topic', title: 'Choosing a dressing', body: 'Red, yellow, black wound colours, which dressing for which wound, how to apply it and when to change it.', to: '/topic/wound-dressing-selection' },
   { id: 'f-acet', date: '2026-12-05', kind: 'topic', title: 'Acetabular fracture patterns + sharper quizzes', body: 'A one-table guide to reading the six main acetabular patterns, plus new case-based Test Yourself questions in pelvic trauma, polytrauma, open fractures and compartment syndrome. Quiz options now reshuffle and show a score.', to: '/topic/acetabulum-patterns' },
   { id: 'f-quickmode', date: '2026-12-05', kind: 'app', title: 'Quick mode is now shorter', body: 'Quick mode shows only the practical parts (steps, tables, checklists, warnings) and trims long paragraphs and bullet lists. Everything is still in Detailed.' },
