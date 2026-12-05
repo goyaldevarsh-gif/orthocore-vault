@@ -1,0 +1,32 @@
+/**
+ * What's new feed (same shape as ObGynVault's). ONE place to record changes: add a new item at the
+ * TOP of FEED with every push (newest first). Unread items show a number in the menu and a dot on
+ * the home screen until the doctor opens What's new. Keep titles and bodies short and plain.
+ *  - topic: a new or updated topic    - app: a feature or fix
+ */
+export interface FeedItem {
+  id: string;
+  date: string; // ISO date
+  kind: 'topic' | 'app';
+  title: string;
+  body: string;
+  to?: string;
+}
+
+export const FEED: FeedItem[] = [
+  { id: 'f-whatsnew', date: '2026-12-05', kind: 'app', title: "What's new", body: 'New topics, updates and fixes will be listed here, with a number in the menu until you open it.' },
+  { id: 'f-update', date: '2026-12-05', kind: 'app', title: 'Easier app updates', body: 'The app tells you when a new version is ready and updates in one tap. Check the version under My profile.', to: '/profile' },
+  { id: 'f-profile', date: '2026-12-05', kind: 'app', title: 'My profile', body: 'Your name, hospital, sign-in status and progress in one place.', to: '/profile' },
+  { id: 'f-pearls', date: '2026-12-05', kind: 'topic', title: 'Practical pearls added', body: 'Dressing solutions now say how to use each at the bedside. Casts, traction, braces, external fixators and reduction each got a practical pearl.', to: '/topic/dressing-trolley' },
+  { id: 'f-elbow', date: '2026-12-05', kind: 'topic', title: 'Elbow examination', body: 'Tennis and golfer elbow tests, collateral ligament and posterolateral instability tests.', to: '/topic/elbow-examination' },
+  { id: 'f-wrist', date: '2026-12-05', kind: 'topic', title: 'Wrist and hand examination', body: 'Carpal tunnel, De Quervain, thumb, DRUJ, TFCC and carpal instability tests.', to: '/topic/wrist-hand-examination' },
+  { id: 'f-hip', date: '2026-12-05', kind: 'topic', title: 'Hip examination', body: 'Hip examination and special tests from Pandey & Shah.', to: '/topic/hip-examination' },
+  { id: 'f-knee', date: '2026-12-05', kind: 'topic', title: 'Knee and shoulder tests rewritten', body: 'Rewritten from Pandey & Shah with chapter and page.', to: '/topic/knee-examination' },
+  { id: 'f-reduction', date: '2026-12-05', kind: 'topic', title: 'Reduction manoeuvres', body: 'Shoulder, hip, elbow, patella and ankle: principle, steps and checklists.', to: '/topic/reduction-manoeuvres' },
+  { id: 'f-exfix', date: '2026-12-05', kind: 'topic', title: 'External fixators', body: 'Principles, parts, pin placement, care and conversion.', to: '/topic/external-fixation' },
+  { id: 'f-braces', date: '2026-12-05', kind: 'topic', title: 'Braces and orthoses', body: 'Types, fitting and checks before the patient leaves.', to: '/topic/braces-and-orthoses' },
+  { id: 'f-traction', date: '2026-12-05', kind: 'topic', title: 'Thomas splint and traction', body: 'Skin and skeletal traction, sizing and application.', to: '/topic/thomas-splint-traction' },
+  { id: 'f-casts', date: '2026-12-05', kind: 'topic', title: 'Plaster slabs and casts', body: 'Choosing, sizing and applying, and complications to watch for.', to: '/topic/slabs-and-casts' },
+  { id: 'f-dressing', date: '2026-12-05', kind: 'topic', title: 'Dressing trolley and dressing round', body: 'The trolley, clean technique and what each solution does.', to: '/topic/dressing-trolley' },
+  { id: 'f-casualty', date: '2026-12-04', kind: 'topic', title: 'Casualty and Emergency', body: 'Primary and secondary survey, polytrauma, open fractures, compartment syndrome and more.', to: '/dept/casualty' }
+];

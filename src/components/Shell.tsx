@@ -5,6 +5,7 @@ import { ToastHost } from './ui';
 import { MenuButton, MenuDrawer } from './Menu';
 import { useApplyPrefs } from '../state/prefs';
 import { startTeam } from '../lib/team';
+import { initNewsSeen } from '../lib/whatsnew';
 import { startUpdates, updateNow, useUpdateReady } from '../lib/update';
 
 /**
@@ -18,7 +19,7 @@ export function Shell() {
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/welcome';
   const ready = useUpdateReady();
-  useEffect(() => { startTeam(); startUpdates(); }, []);
+  useEffect(() => { initNewsSeen(); startTeam(); startUpdates(); }, []);
   useEffect(() => { if (!pathname.startsWith('/topic/')) window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="shell">

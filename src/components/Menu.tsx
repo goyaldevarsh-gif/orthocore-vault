@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
 import { DEPARTMENTS, topicsIn } from '../content';
+import { useUnreadCount } from '../lib/whatsnew';
 
 /* ---------- open/close store ---------- */
 let isOpen = false;
@@ -35,6 +36,7 @@ const GROUPS: { label?: string; items: Item[] }[] = [
     { to: '/profile', label: 'My profile & sign-in', icon: 'UserRound' }
   ] },
   { label: 'App', items: [
+    { to: '/whats-new', label: 'What\'s new', icon: 'Sparkles' },
     { to: '/settings', label: 'Reading & display', icon: 'Settings' },
     { to: '/sources', label: 'Sources & image register', icon: 'BookOpen' },
     { to: '/about', label: 'Help & About', icon: 'Info' }
@@ -95,6 +97,7 @@ function ContentsTree({ pathname }: { pathname: string }) {
 
 export function MenuDrawer() {
   const open = useMenuOpen();
+  const unread = useUnreadCount();
   const { pathname, search, key } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
 
@@ -146,6 +149,7 @@ export function MenuDrawer() {
                             <span style={{ display: 'block', fontWeight: 600, color: i.tone === 'alert' ? 'var(--red)' : undefined }}>{i.label}</span>
                             {i.hint && <span className="tiny muted">{i.hint}</span>}
                           </span>
+                          {i.to === '/whats-new' && unread > 0 && <span className="news-count">{unread}</span>}
                           <Icon name="ChevronRight" size={16} className="muted" />
                         </Link>
                       </li>
@@ -165,9 +169,11 @@ export function MenuDrawer() {
 
 export function MenuButton() {
   const open = useMenuOpen();
+  const unread = useUnreadCount();
   return (
     <button className="icon-btn" onClick={menu.open} aria-label="Open menu" aria-expanded={open}>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      {unread > 0 && <span className="news-dot" aria-label="New updates" />}
     </button>
   );
 }
