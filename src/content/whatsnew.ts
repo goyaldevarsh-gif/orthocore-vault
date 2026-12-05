@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma3', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: forearm, distal radius, scaphoid', body: 'Both-bone forearm with Monteggia and Galeazzi, distal radius (acceptable parameters, splinting, plate indications) and scaphoid (occult fracture pathway).', to: '/topic/distal-radius-fracture' },
   { id: 'f-trauma2', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: elbow', body: 'Distal humerus, elbow dislocation and terrible triad, olecranon, radial head and neck.', to: '/topic/distal-humerus-fracture' },
   { id: 'f-trauma1', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: clavicle, proximal humerus, humeral shaft', body: 'Each card has the same layout: at a glance, assess, classify, manage, complications, pitfalls and a short quiz. More regions are being added.', to: '/topic/clavicle-fracture' },
   { id: 'f-settings', date: '2026-12-05', kind: 'app', title: 'Settings in groups', body: 'Reading and display, appearance, learning, content, accessibility (high contrast), offline and storage, privacy and reset. Tables and flowcharts scale with font size.', to: '/settings' },
