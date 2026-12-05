@@ -75,7 +75,7 @@ export const dressingTrolley: Topic = {
           { title: 'Cover', text: 'Apply a dressing that suits the wound (dry pad for a dry incision; absorbent pad if discharge) and secure it without tight circumferential tape.' },
           { title: 'Finish', text: 'Dispose, remove gloves, clean hands, record what you saw and did.' }
         ] },
-        { t: 'redflag', title: 'Tell your senior if the wound shows', items: [
+        { t: 'redflag', title: 'Needs same-day review by the operating team if the wound shows', items: [
           'Spreading redness, heat, or swelling around it',
           'Pus, foul smell, or wound edges separating',
           'Exposed implant, bone or tendon',

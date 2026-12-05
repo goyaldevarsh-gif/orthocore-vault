@@ -264,7 +264,7 @@ Sources:
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
-- [ ] Fluid regimen, urine-output targets and hyperkalaemia treatment must follow local protocol with senior/ICU/renal input — none are given here.
+- [ ] Fluid regimen, urine-output targets and hyperkalaemia treatment must follow local protocol with ICU and nephrology input — none are given here.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 

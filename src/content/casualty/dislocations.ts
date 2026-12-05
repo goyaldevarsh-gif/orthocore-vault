@@ -36,7 +36,7 @@ export const dislocations: Topic = {
           { title: 'Assess', text: 'Mechanism, skin, neurovascular status (document).' },
           { title: 'Image', text: 'Two orthogonal views to confirm direction and look for associated fractures — unless limb-threatening.' },
           { title: 'Analgesia / sedation', text: 'Adequate muscle relaxation makes reduction gentler and safer.' },
-          { title: 'Reduce', text: 'Gentle, controlled technique; avoid repeated forceful attempts — call a senior.' },
+          { title: 'Reduce', text: 'Gentle, controlled technique; avoid repeated forceful attempts; after two good attempts, stop and arrange reduction under anaesthesia.' },
           { title: 'Re-check', text: 'Neurovascular status after reduction (document).' },
           { title: 'Image again', text: 'Confirm concentric reduction and look for fractures previously hidden.' },
           { title: 'Immobilise and plan', text: 'Splint/sling; follow-up; patient advice.' }

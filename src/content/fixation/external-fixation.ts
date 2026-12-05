@@ -32,7 +32,7 @@ export const externalFixation: Topic = {
           ['Fractures near joints (spanning frames)', 'Holds length across the joint until swelling settles.'],
           ['Limb lengthening, deformity correction, infected non-union', 'Ring fixators allow gradual correction and weight bearing.']
         ] },
-        { t: 'redflag', title: 'Tell your senior if the frame shows', items: [
+        { t: 'redflag', title: 'Needs same-day review by the operating team if the frame shows', items: [
           'Pin-site pus, spreading redness, or a pin that moves',
           'Loss of reduction or a clamp that has loosened',
           'New numbness, pain out of proportion, or tight compartments',
@@ -99,7 +99,7 @@ export const externalFixation: Topic = {
           { title: 'Seat', text: 'Insert the pin by hand or low-speed power until it passes through the far cortex.' },
           { title: 'Check', text: 'Confirm position on imaging; relieve skin tension around the pin.' }
         ] },
-        { t: 'warning', text: 'Never place a pin without knowing the structures at risk. If unsure, stop and ask a senior.' }
+        { t: 'warning', text: 'Never place a pin without knowing the structures at risk. If unsure, stop, mark the landmarks on the image and confirm the corridor with the operating surgeon.' }
       ],
       refs: ['rockwood10', 'campbell14']
     },
@@ -118,7 +118,7 @@ export const externalFixation: Topic = {
           'Analgesia adequate; movement and exercises encouraged'
         ] },
         { t: 'table', head: ['Problem', 'What it looks like', 'First action'], rows: [
-          ['Pin-site infection', 'Redness, discharge, pain', 'Pin-site care, oral antibiotics per protocol, senior review'],
+          ['Pin-site infection', 'Redness, discharge, pain', 'Pin-site care, oral antibiotics per protocol, review by the operating team'],
           ['Loosening', 'Pin moves; pain on loading', 'Review and consider pin exchange or frame revision'],
           ['Joint stiffness', 'Reduced range of motion', 'Physiotherapy; keep the joint moving if the frame allows'],
           ['Skin tenting or pressure', 'Blanching, pain', 'Release the skin around the pin or reposition the pin']
@@ -156,7 +156,7 @@ export const externalFixation: Topic = {
           },
           {
             q: 'Why is an external fixator used in damage control orthopaedics?',
-            options: ['It is the definitive treatment', 'It is quick with little blood loss and can be converted later', 'It avoids all complications', 'It removes the need for a senior'],
+            options: ['It is the definitive treatment', 'It is quick with little blood loss and can be converted later', 'It avoids all complications', 'It removes the need for imaging'],
             answer: 1,
             explain: 'A frame gives quick, temporary stability without a long operation.'
           },

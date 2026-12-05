@@ -54,7 +54,7 @@ export const pelvicTrauma: Topic = {
             'Arterial bleeding (often from internal iliac branches) may need angioembolisation; venous bleeding may need pre-peritoneal packing.'
           ],
           application: 'Place the binder early — before CT — when pelvic bleeding is suspected. Internally rotating and strapping the knees/feet together can help reduction.',
-          correlation: 'Lateral compression injuries already have a reduced pelvic volume; a binder is still commonly applied in the shocked patient but over-compression should be avoided — seek senior advice once imaging shows the pattern.'
+          correlation: 'Lateral compression injuries already have a reduced pelvic volume; a binder is still commonly applied in the shocked patient but over-compression should be avoided — ask the orthopaedic consultant about binder tension once imaging shows the pattern.'
         } }
       ],
       refs: ['bonner2011', 'rockwood10']
@@ -92,7 +92,7 @@ export const pelvicTrauma: Topic = {
         { t: 'figure', asset: 'fig-pelvic-binder' }
       ],
       detailed: [
-        { t: 'p', text: 'Bonner et al. (2011) showed that binders placed higher than the greater trochanters reduced unstable pelvic ring injuries less well. Prolonged binder use risks pressure injury; plan definitive stabilisation and check the skin regularly. Removal of a binder is a senior decision made after imaging, with blood available.' }
+        { t: 'p', text: 'Bonner et al. (2011) showed that binders placed higher than the greater trochanters reduced unstable pelvic ring injuries less well. Prolonged binder use risks pressure injury; plan definitive stabilisation and check the skin regularly. Removal of a binder is a consultant decision made after imaging, with blood available.' }
       ],
       refs: ['bonner2011', 'nice-ng39']
     },
@@ -129,7 +129,7 @@ export const pelvicTrauma: Topic = {
             { id: 'binder', kind: 'action', warn: true, text: 'Pelvic binder at greater trochanters now. Resuscitate; major haemorrhage protocol; TXA within 3 h.', next: 'resp' },
             { id: 'resp', kind: 'decision', text: 'Responds to resuscitation?', yes: 'img', no: 'hc' },
             { id: 'hc', kind: 'end', warn: true, text: 'Urgent haemorrhage control per local pathway: laparotomy if abdominal source, angioembolisation, pre-peritoneal packing ± external fixation. Senior-led.' },
-            { id: 'img', kind: 'end', text: 'Trauma CT per protocol; senior orthopaedic plan for definitive stabilisation.' }
+            { id: 'img', kind: 'end', text: 'Trauma CT per protocol; orthopaedic consultant plan for definitive stabilisation.' }
           ]
         } }
       ]

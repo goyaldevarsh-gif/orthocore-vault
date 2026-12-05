@@ -88,7 +88,7 @@ export const primarySurvey: Topic = {
             { id: 'e', kind: 'action', text: 'E: Fully expose, log-roll with spinal precautions, look at the back. Then cover and warm.', next: 'r' },
             { id: 'r', kind: 'decision', text: 'Patient stable after primary survey and adjuncts?', yes: 'end1', no: 'end2' },
             { id: 'end1', kind: 'end', text: 'Proceed to secondary survey and definitive imaging (e.g. trauma CT per protocol).' },
-            { id: 'end2', kind: 'end', warn: true, text: 'Re-start at x. Escalate to senior / theatre / interventional radiology for haemorrhage control. Do not send an unstable patient to CT without the team leader\'s decision.' }
+            { id: 'end2', kind: 'end', warn: true, text: 'Re-start at x. Call the trauma team leader: theatre or interventional radiology for haemorrhage control. Do not send an unstable patient to CT without the team leader\'s decision.' }
           ]
         } }
       ]
@@ -111,7 +111,7 @@ export const primarySurvey: Topic = {
         { t: 'redflag', title: 'Life-threatening — act immediately', items: [
           'Tension pneumothorax: distress, hypotension, absent breath sounds, hyper-resonance — decompress; do not wait for X-ray.',
           'Haemodynamic instability with a suspected pelvic fracture — binder now.',
-          'Falling GCS or unequal pupils — senior + neurosurgical input.',
+          'Falling GCS or unequal pupils — neurosurgical review.',
           'Uncontrolled limb haemorrhage — tourniquet if direct pressure fails.'
         ] }
       ],
@@ -162,7 +162,7 @@ export const primarySurvey: Topic = {
           'GCS (E, V, M), pupils and glucose recorded',
           'Fully exposed and log-rolled; hypothermia prevented',
           'Adjuncts done: monitoring, gas, catheter (if no urethral injury), eFAST / X-rays',
-          'Senior informed; plan for imaging / theatre agreed'
+          'On-call consultant informed; plan for imaging / theatre agreed'
         ] }
       ]
     },

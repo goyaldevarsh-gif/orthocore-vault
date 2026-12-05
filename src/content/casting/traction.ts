@@ -24,7 +24,7 @@ export const traction: Topic = {
       kind: 'overview',
       title: 'Overview',
       safety: [
-        { t: 'warning', text: 'Do not apply traction to a limb with a suspected pelvic, acetabular or hip fracture without senior advice, and do not use it on a limb with a vascular injury or an open wound without the consultant\'s agreement.' }
+        { t: 'warning', text: 'Do not apply traction to a limb with a suspected pelvic, acetabular or hip fracture without the consultant\'s advice, and do not use it on a limb with a vascular injury or an open wound without the consultant\'s agreement.' }
       ],
       quick: [
         { t: 'p', text: 'Traction pulls a limb along its length. It reduces pain and bleeding in a long-bone fracture by holding length and alignment until definitive treatment.' },
@@ -33,7 +33,7 @@ export const traction: Topic = {
           ['Skin traction', 'Adhesive or foam straps on the skin of the limb.', 'Short-term traction, usually light weights, for femoral fractures and some children.'],
           ['Skeletal traction', 'Pin through the bone attached to a bow and weights.', 'Longer-term traction, heavier weights, pelvic and femoral injuries, awaiting surgery.']
         ] },
-        { t: 'redflag', title: 'Check the limb for these and call a senior', items: [
+        { t: 'redflag', title: 'Needs urgent review if the limb shows', items: [
           'Cold, pale or pulseless foot',
           'New numbness, foot drop or loss of movement',
           'Pressure sore at the heel, ischium or groin',
@@ -122,7 +122,7 @@ export const traction: Topic = {
           { title: 'Attach the bow', text: 'Attach the bow and apply the ordered weight in line with the bone.' },
           { title: 'Document', text: 'Pin site, direction, weight, neurovascular status, and the time.' }
         ] },
-        { t: 'warning', text: 'Insert pins in the direction that protects the nerve or vessel on the safe side. Confirm with a senior before doing a first pin on a patient.' }
+        { t: 'warning', text: 'Insert pins in the direction that protects the nerve or vessel on the safe side. Do your first pins only under supervision, with the surgeon confirming the entry point and direction.' }
       ],
       detailed: [
         { t: 'p', text: 'The weight used depends on the fracture, the patient and the consultant\'s preference. Common teaching ties it to a fraction of body weight, with less used for older or smaller patients. Always follow the written order.' }

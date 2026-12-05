@@ -195,7 +195,7 @@ export const reduction: Topic = {
           },
           {
             q: 'A posterior hip dislocation has failed two careful attempts under adequate relaxation. What is the best next step?',
-            options: ['Apply more force with the Bigelow manoeuvre', 'Stop and arrange reduction under general anaesthesia, with senior support', 'Discharge in a splint', 'Wait for 48 hours'],
+            options: ['Apply more force with the Bigelow manoeuvre', 'Stop and arrange reduction under general anaesthesia in theatre', 'Discharge in a splint', 'Wait for 48 hours'],
             answer: 1,
             explain: 'Repeated forceful attempts risk fracture and nerve injury; an irreducible hip needs theatre and often CT to look for a blocking fragment.'
           },

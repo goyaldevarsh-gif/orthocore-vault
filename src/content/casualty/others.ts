@@ -79,7 +79,7 @@ export const crushInjury: Topic = {
   tags: ['emergency', 'renal', 'potassium', 'compartment syndrome'],
   order: 10,
   emergency: true,
-  review: { ...DRAFT, checkpoints: ['Fluid regimen, urine-output targets and hyperkalaemia treatment must follow local protocol with senior/ICU/renal input — none are given here.'] },
+  review: { ...DRAFT, checkpoints: ['Fluid regimen, urine-output targets and hyperkalaemia treatment must follow local protocol with ICU and nephrology input — none are given here.'] },
   references: ['bosch2009', 'boast-acs', 'boast-open'],
   related: ['compartment-syndrome', 'primary-survey', 'open-fractures', 'referral-escalation'],
   sections: [
@@ -98,7 +98,7 @@ export const crushInjury: Topic = {
         { t: 'list', items: [
           'Bloods: CK, urea and electrolytes (potassium), creatinine, calcium, phosphate, gas with lactate, urinalysis (blood with few red cells suggests myoglobin).',
           'ECG and cardiac monitoring.',
-          'Early IV fluids and urine-output monitoring per local protocol with senior / ICU / renal input.',
+          'Early IV fluids and urine-output monitoring per local protocol with ICU and nephrology input.',
           'Hourly compartment assessment of the affected limbs.'
         ] }
       ],
@@ -179,7 +179,7 @@ export const referral: Topic = {
   id: 'referral-escalation',
   dept: 'casualty',
   title: 'Referral, Escalation & Handover',
-  summary: 'When to call your senior now, and how to hand over clearly with SBAR and ATMIST.',
+  summary: 'When to call the on-call consultant now, and how to hand over clearly with SBAR and ATMIST.',
   aliases: ['SBAR', 'ATMIST', 'handover', 'escalation', 'referral', 'calling the consultant'],
   tags: ['communication', 'documentation', 'safety'],
   order: 12,
@@ -190,9 +190,9 @@ export const referral: Topic = {
     {
       id: 'when',
       kind: 'overview',
-      title: 'Call Your Senior Now',
+      title: 'Escalate Now: Who to Call and Why',
       safety: [
-        { t: 'redflag', title: 'Immediate senior escalation', items: [
+        { t: 'redflag', title: 'Call the on-call consultant immediately', items: [
           'Haemodynamic instability with pelvic or long-bone injury.',
           'Absent pulses / ischaemic limb.',
           'Suspected or confirmed compartment syndrome.',
@@ -262,7 +262,7 @@ export const closedFracture: Topic = {
       detailed: [
         { t: 'concept', c: {
           understand: 'Displacement is described as the position of the distal fragment relative to the proximal one.',
-          why: 'A precise description lets a senior picture the injury over the phone and decide urgency.',
+          why: 'A precise description lets the consultant picture the injury over the phone and decide urgency.',
           principles: ['Angulation can be described by the direction of the apex or of the distal fragment — state which convention you are using.', 'Rotation is often invisible on X-ray: assess it clinically (e.g. finger scissoring) and by comparing the diameters of fragments.'],
           application: 'Example: "Closed, displaced, transverse fracture of the right distal radius metaphysis, extra-articular, with 20° dorsal angulation of the distal fragment and 3 mm shortening; median nerve intact."'
         } }

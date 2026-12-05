@@ -37,7 +37,7 @@ export const compartmentSyndrome: Topic = {
           'Highest risk: tibial shaft fractures, forearm fractures, crush injuries, reperfusion after vascular repair, tight casts or dressings.',
           'At-risk patients: hourly assessment, documented even when normal (BOAST).',
           'Signs present: release circumferential dressings to skin, elevate the limb, re-evaluate within 30 minutes (BOAST).',
-          'Inconclusive: hourly repeated examination, consider pressure measurement, senior review.'
+          'Inconclusive: hourly repeated examination, consider pressure measurement, orthopaedic consultant review.'
         ] }
       ],
       refs: ['boast-acs']
@@ -87,7 +87,7 @@ export const compartmentSyndrome: Topic = {
         ] }
       ],
       safety: [
-        { t: 'warning', text: 'Unassessable patients (sedated, ventilated, head-injured, under a dense regional block, young children) cannot report pain. Use a low threshold for pressure measurement and senior review.' }
+        { t: 'warning', text: 'Unassessable patients (sedated, ventilated, head-injured, under a dense regional block, young children) cannot report pain. Use a low threshold for pressure measurement and orthopaedic consultant review.' }
       ],
       detailed: [
         { t: 'p', text: 'Clinical signs have high negative predictive value but poor positive predictive value: their absence is reassuring, their presence is not diagnostic. That is why serial documented examination matters more than a single assessment.' },
@@ -110,11 +110,11 @@ export const compartmentSyndrome: Topic = {
             { id: 's', kind: 'start', text: 'At-risk limb (fracture, crush, reperfusion, cast).', next: 'signs' },
             { id: 'signs', kind: 'decision', text: 'Symptoms or signs of ACS present?', yes: 'release', no: 'hourly' },
             { id: 'hourly', kind: 'end', text: 'Hourly documented assessment while at risk.' },
-            { id: 'release', kind: 'action', warn: true, text: 'Release all circumferential dressings / split cast and padding down to skin. Elevate the limb. Inform senior.', next: 're' },
+            { id: 'release', kind: 'action', warn: true, text: 'Release all circumferential dressings / split cast and padding down to skin. Elevate the limb. Call the on-call orthopaedic consultant now for the fasciotomy decision.', next: 're' },
             { id: 're', kind: 'decision', text: 'Re-evaluate within 30 minutes. Still concerning?', yes: 'clear', no: 'hourly2' },
             { id: 'hourly2', kind: 'end', text: 'Improved: continue hourly documented assessment.' },
             { id: 'clear', kind: 'decision', text: 'Clinical diagnosis clear?', yes: 'op', no: 'icp' },
-            { id: 'icp', kind: 'action', text: 'Inconclusive: hourly repeated examination, consider compartment pressure measurement with simultaneous BP, senior review.', detail: 'BOAST: ΔP (diastolic − compartment) < 30 mmHg = increased risk — consultant decides on decompression vs monitoring. Absolute pressure > 40 mmHg: consider urgent decompression.', next: 'dp' },
+            { id: 'icp', kind: 'action', text: 'Inconclusive: hourly repeated examination, consider compartment pressure measurement with simultaneous BP, orthopaedic consultant review.', detail: 'BOAST: ΔP (diastolic − compartment) < 30 mmHg = increased risk — consultant decides on decompression vs monitoring. Absolute pressure > 40 mmHg: consider urgent decompression.', next: 'dp' },
             { id: 'dp', kind: 'decision', text: 'Pressure / clinical picture supports ACS?', yes: 'op', no: 'hourly3' },
             { id: 'hourly3', kind: 'end', text: 'Continue hourly assessment; re-measure if the picture changes.' },
             { id: 'op', kind: 'end', warn: true, text: 'Immediate surgical decompression of all involved compartments. Lower leg: two-incision, four-compartment fasciotomy.' }
@@ -131,7 +131,7 @@ export const compartmentSyndrome: Topic = {
           { title: 'Release', text: 'Split the cast and all padding to skin; release circumferential dressings.' },
           { title: 'Position', text: 'Elevate the limb (BOAST wording) and re-evaluate within 30 minutes.' },
           { title: 'Support perfusion', text: 'Correct hypotension; avoid tight bandaging.' },
-          { title: 'Escalate', text: 'Senior / consultant review. Book theatre early.' },
+          { title: 'Escalate', text: 'Orthopaedic consultant review. Book theatre early.' },
           { title: 'Decompress', text: 'Diagnosis made → immediate fasciotomy of all involved compartments with debridement of non-viable muscle.' },
           { title: 'After fasciotomy', text: 'Plastic surgery discussion within 24 h; re-exploration within 72 h or earlier if indicated (BOAST).' }
         ] }

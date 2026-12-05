@@ -56,7 +56,7 @@ export const slabsCasts: Topic = {
             'Setting plaster gives off heat; thick layers and hot water can burn.',
             'Leave room for swelling in the first days.'
           ],
-          application: 'Before you start, say what position you want and how you will hold it while it sets. If you cannot, ask for a senior or a technician.'
+          application: 'Before you start, say what position you want and how you will hold it while it sets. If you cannot, ask the plaster technician or the surgeon to hold the position while you apply.'
         } }
       ],
       refs: ['rockwood10', 'campbell14']
@@ -82,7 +82,7 @@ export const slabsCasts: Topic = {
         { t: 'steps', items: [
           { title: 'Measure', text: 'Hold the dry plaster roll or stockinette along the limb to the length needed, joint above to joint below, with a little to spare.' },
           { title: 'Choose the width', text: 'Wide enough to cover about two thirds of the limb circumference, narrow enough not to wrap round and become a cast.' },
-          { title: 'Layers', text: 'Fold into layers: fewer for the upper limb, more for the lower limb and weight-bearing slabs. Unit standards differ; ask your senior.' },
+          { title: 'Layers', text: 'Fold into layers: fewer for the upper limb, more for the lower limb and weight-bearing slabs. Unit standards differ; follow your plaster room\'s standard.' },
           { title: 'Cut and prepare', text: 'Cut to length, trim the corners so the ends are not sharp, and check it is the right size by laying it on the limb before wetting.' }
         ] },
         { t: 'warning', text: 'Layer counts and widths depend on the slab type, the limb and the unit; treat any number you read as a guide and confirm locally.' }
@@ -126,7 +126,7 @@ export const slabsCasts: Topic = {
       title: 'Cast Complications and Removal',
       quick: [
         { t: 'table', head: ['Problem', 'Why it happens', 'What to do'], rows: [
-          ['Compartment syndrome', 'Swelling in a tight cast', 'Split the cast and all padding down to skin, then senior review.'],
+          ['Compartment syndrome', 'Swelling in a tight cast', 'Split the cast and all padding down to skin, then call the on-call orthopaedic consultant.'],
           ['Pressure sore', 'Poor padding or a dented cast', 'Window or remove the cast, treat the skin.'],
           ['Burn', 'Thick layers or hot water', 'Remove, cool, assess the skin.'],
           ['Loss of position', 'Loose cast after swelling goes down', 'Re-check and re-apply or review.'],
@@ -158,7 +158,7 @@ export const slabsCasts: Topic = {
           },
           {
             q: 'A patient in a new cast has increasing pain out of proportion and pain on passively stretching the toes. What is the first action?',
-            options: ['Give more painkillers and review tomorrow', 'Elevate and wait', 'Split the cast and padding to skin and call a senior', 'Re-apply a tighter bandage'],
+            options: ['Give more painkillers and review tomorrow', 'Elevate and wait', 'Split the cast and padding to skin and call the on-call orthopaedic consultant', 'Re-apply a tighter bandage'],
             answer: 2,
             explain: 'This suggests compartment syndrome; release the cast and padding at once and escalate.'
           }
