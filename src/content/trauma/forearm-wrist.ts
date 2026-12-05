@@ -167,3 +167,45 @@ export const scaphoidFracture = fractureTopic({
     { q: 'A displaced scaphoid waist fracture with an intrascaphoid angle of 40 degrees is:', options: ['Stable', 'Unstable: consider fixation', 'Always united by 6 weeks', 'Distal pole'], answer: 1, explain: 'Intrascaphoid angle over 35 degrees marks an unstable fracture (humpback tendency).' }
   ]
 });
+
+export const perilunateInjury = fractureTopic({
+  id: 'perilunate-injury',
+  title: 'Perilunate & Lunate Dislocations',
+  summary: 'High-energy carpal injuries: missed in up to a quarter. Look for the broken Gilula arcs and the scapholunate gap on a PA wrist film; reduce and fix early.',
+  aliases: ['perilunate', 'lunate dislocation', 'scapholunate dissociation', 'Mayfield', 'greater arc', 'lesser arc', 'Gilula', 'transscaphoid perilunate', 'carpal dislocation', 'DISI', 'capitate fracture'],
+  region: 'Wrist & hand', order: 4, chapter: 'Ch. 23 Wrist Fractures (Carpal instability)',
+  related: ['scaphoid-fracture', 'distal-radius-fracture'],
+  glance: [
+    'The lunate is the keystone of the carpus. Axial load on the extended wrist progressively tears ligaments around the lunate (Mayfield stages), ending in lunate dislocation.',
+    'Greater arc injuries go through bone (scaphoid, capitate, triquetrum, radial styloid); lesser arc injuries go through ligaments only. The commonest is a transscaphoid perilunate fracture-dislocation.',
+    'Scapholunate gap over 3 mm, or a "wedge-shaped" lunate (spilled teacup sign on lateral), is the clue.'
+  ],
+  assess: [
+    'Painful swollen wrist with tenderness just distal to Lister tubercle; median nerve symptoms (acute carpal tunnel) are common: check and document.',
+    'X-ray PA, lateral and oblique: look at Gilula arcs, scapholunate interval over 3 mm, carpal height, triangular lunate on PA, lunate tilt and capitolunate alignment on the lateral. CT for fractures; MRI for ligaments.',
+    'Search for associated fractures: scaphoid, capitate, radial styloid, distal radius.'
+  ],
+  classify: { name: 'Mayfield stages and greater/lesser arc', key: 'Mayfield I scapholunate dissociation, II lunocapitate disruption, III lunotriquetral disruption (perilunate dislocation), IV lunate volar dislocation. Add the fractures for greater arc patterns.' },
+  manage: {
+    head: ['Situation', 'Usual treatment'],
+    rows: [
+      ['Acute perilunate or lunate dislocation', 'Urgent closed reduction under anaesthesia (traction, then manipulation) to relieve median nerve pressure, followed by surgery within days: open reduction, repair or fixation of scaphoid and ligaments with pins or screws (hand surgeon).'],
+      ['Acute carpal tunnel symptoms', 'Reduce urgently; carpal tunnel release at surgery if symptoms persist.'],
+      ['Isolated scapholunate injury (DISI pattern)', 'Specialist assessment; early repair gives the best results; splint meanwhile.']
+    ]
+  },
+  aftercare: [
+    'Long-term wrist protection after surgery, supervised hand therapy; counsel about stiffness and arthritis.'
+  ],
+  complications: [
+    'Post-traumatic arthritis (SLAC wrist), carpal instability, scaphoid nonunion or osteonecrosis, median nerve dysfunction, stiffness.'
+  ],
+  pitfalls: [
+    'Missing the injury on lateral film in a swollen wrist.',
+    'Treating as "wrist sprain" and delaying referral for weeks.'
+  ],
+  quiz: [
+    { q: 'A motorcyclist has a swollen wrist; the PA film shows a triangular lunate and broken Gilula lines. Diagnosis?', options: ['Perilunate/lunate dislocation', 'Colles fracture', 'Normal', 'Boxer fracture'], answer: 0, explain: 'A triangular lunate and disrupted carpal arcs signal lunate or perilunate dislocation.' },
+    { q: 'The commonest perilunate pattern is:', options: ['Transscaphoid perilunate fracture-dislocation', 'Isolated triquetral fracture', 'Hamate hook fracture', 'Pisiform fracture'], answer: 0, explain: 'A greater-arc injury through the scaphoid is the most common pattern.' }
+  ]
+});

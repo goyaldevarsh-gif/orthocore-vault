@@ -231,3 +231,52 @@ export const distalFemurFracture = fractureTopic({
     { q: 'In a high-energy distal femur fracture with an absent foot pulse, what is the usual order?', options: ['Definitive plate first, vascular later', 'Temporary stabilisation, vascular repair, then definitive fixation', 'Vascular repair without stabilising', 'Amputate'], answer: 1, explain: 'Temporary stabilisation protects the repair; fasciotomy is done.' }
   ]
 });
+
+export const subtrochantericFracture = fractureTopic({
+  id: 'subtrochanteric-fracture',
+  title: 'Subtrochanteric Femur Fractures',
+  summary: 'High-stress fractures below the lesser trochanter: nail with a cephalomedullary device in most; watch varus and flexion malreduction, and think of atypical fractures in long-term bisphosphonate users.',
+  aliases: ['subtrochanteric', 'Russell-Taylor', 'reconstruction nail', 'cephalomedullary', '95 degree plate', 'atypical femoral fracture', 'bisphosphonate', 'reverse oblique'],
+  region: 'Pelvis & hip', order: 6, chapter: 'Ch. 31 Subtrochanteric Fractures',
+  related: ['intertrochanteric-fracture', 'femoral-shaft-fracture'],
+  glance: [
+    'The region between the lesser trochanter and 5 cm below it carries the highest stress in the femur. Deforming forces: the proximal fragment is flexed, abducted and externally rotated; the shaft is pulled medially and proximally.',
+    'Healing is slower and risk of varus malunion and nonunion is higher than for trochanteric fractures.',
+    'Low-energy fractures in older patients may be atypical femoral fractures (long-term bisphosphonates).'
+  ],
+  assess: [
+    'As for femoral shaft and neck fractures: ATLS, blood loss, neurovascular exam, other injuries, full-length femur X-ray including the neck.',
+    'Cephalomedullary nail planning: full-length AP and lateral, contralateral comparison for length and neck-shaft angle; check for a lateral cortical beak or transverse line (atypical fracture).'
+  ],
+  classify: { name: 'Russell-Taylor (historical), AO/OTA 32', key: 'Russell-Taylor: I fracture with intact piriformis fossa (A lesser trochanter attached, B detached); II extends into the piriformis fossa (A stable medial construct, B comminuted). Now chosen by posteromedial support and reverse obliquity.' },
+  manage: {
+    head: ['Situation', 'Usual treatment'],
+    rows: [
+      ['Most adults', 'Cephalomedullary (reconstruction or second-generation) nail, trochanteric entry; reduce before nailing to avoid varus and flexion of the proximal fragment.'],
+      ['Both trochanters intact, fracture simple', 'First-generation centromedullary nail may be used.'],
+      ['Fractures involving both trochanters (no nail option)', '95-degree fixed-angle plate (with an accessory calcar screw).'],
+      ['Elderly who cannot undergo surgery, and children', 'Traction and spica or cast-brace (historical, higher morbidity).']
+    ]
+  },
+  technique: [
+    'Watch the nail exit posterior out of the proximal fragment, and for anterior perforation of the distal cortex from a radius-of-curvature mismatch.',
+    'Indirect reduction preserves biology; open reduction is occasionally needed to reduce the proximal fragment.'
+  ],
+  aftercare: [
+    'Early mobilisation with weight bearing as allowed by fracture pattern and implant; follow healing closely.',
+    'Atypical fractures: bone health review and stopping bisphosphonate per the specialist.'
+  ],
+  complications: [
+    'Varus malunion, nonunion, implant failure, rotation malunion, infection.',
+    'Femoral fracture at the nail tip or distal screw sites.'
+  ],
+  pitfalls: [
+    'Nailing without reducing the proximal fragment (varus and flexion).',
+    'Missing a femoral neck fracture alongside.',
+    'Using a short implant in a fracture that extends distally.'
+  ],
+  quiz: [
+    { q: 'What is the usual nail choice for a subtrochanteric fracture with loss of the posteromedial cortex?', options: ['Cephalomedullary (second-generation) nail', 'Plain antegrade nail without head fixation', 'Cast only', 'Dynamic hip screw'], answer: 0, explain: 'Second-generation cephalomedullary nails are indicated for all fractures, especially with posteromedial loss.' },
+    { q: 'What deformity commonly occurs in the proximal fragment?', options: ['Flexion and abduction (varus tendency)', 'Extension and adduction', 'None', 'Internal rotation only'], answer: 0, explain: 'Muscle pull flexes and abducts the proximal fragment; control it at reduction.' }
+  ]
+});
