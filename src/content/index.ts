@@ -46,6 +46,19 @@ export const TOPICS: Topic[] = [
   dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, clavicleFracture, proximalHumerusFracture, humeralShaftFracture, distalHumerusFracture, elbowDislocation, olecranonFracture, radialHeadFracture, forearmShaftFracture, distalRadiusFracture, scaphoidFracture, whichTest, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
 ].sort((a, b) => a.order - b.order);
 
+import { ASSETS } from './assets';
+
+/** Put each asset's figure into its topic (classification/types/concept section, else the first) unless a figure block already exists. */
+function placeFigures(topics: Topic[]) {
+  for (const t of topics) {
+    const placed = new Set<string>();
+    for (const sec of t.sections) for (const b of [...(sec.quick ?? []), ...(sec.detailed ?? []), ...(sec.safety ?? [])]) if (b.t === 'figure') placed.add(b.asset);
+    const target = t.sections.find((x) => ['classify', 'types', 'concept'].includes(x.id)) ?? t.sections[0];
+    for (const a of ASSETS) if (a.topic === t.id && !placed.has(a.id) && target) target.quick = [...(target.quick ?? []), { t: 'figure', asset: a.id }];
+  }
+}
+placeFigures(TOPICS);
+
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 
 export const getTopic = (id: string): Topic | undefined => TOPIC_MAP[id];

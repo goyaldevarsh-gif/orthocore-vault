@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "icons": "python3 scripts/make-icons.py assets/branding/orthocore-vault-brand-presentation.png public",
-    "docs": "vite-node scripts/gen-docs.ts"
+    "docs": "vite-node scripts/gen-docs.ts",
+    "assets": "vite-node scripts/link-assets.ts && vite-node scripts/gen-docs.ts"
   },
   "dependencies": {
     "firebase": "^13.4.0",

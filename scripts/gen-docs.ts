@@ -24,23 +24,49 @@ const review = [
   ])
 ].join('\n');
 
+const GROUPS_B: [number, string][] = [[1, 'Priority 1: Trauma'], [2, 'Priority 2: Dressings and wound care'], [3, 'Priority 3: Implant designs'], [4, 'Other']];
+const pending = ASSETS.filter((a) => a.status === 'needed' || a.status === 'brief-ready');
+const numbered = GROUPS_B.flatMap(([p]) => pending.filter((a) => (a.priority ?? 4) === p));
+const num = (id: string) => numbered.findIndex((a) => a.id === id) + 1;
+const fname = (a: (typeof ASSETS)[number]) => `public/assets/${a.folder}/${a.id}.webp`;
+
 const briefs = [
-  '# Image-generation briefs',
+  '# Image-generation briefs (for ChatGPT)',
   '',
-  'These illustrations have no licensed image yet. Generate each with ChatGPT using the brief, save at the stated size into `public/assets/<folder>/`, then update the entry in `src/content/assets.ts` (`file`, `source: "Generated with ChatGPT from OrthoCore brief"`, `licence`, `status: "generated-unreviewed"`). A clinician must check anatomical accuracy before the status becomes `reviewed`.',
+  'The assistant does not draw figures. Each figure below shows as a placeholder in its topic until you add the image.',
   '',
-  ...ASSETS.flatMap((a) => [
-    `## ${a.title}`,
-    `- ID: \`${a.id}\` · Folder: \`${a.folder}\` · Topic: \`${a.topic}\``,
-    `- Size: ${a.dimensions}`,
-    `- Status: ${a.status}`,
-    `- Alt text: ${a.alt}`,
-    '',
-    '```text',
-    a.brief,
-    '```',
-    ''
-  ])
+  '## How to add an image',
+  '1. Paste the prompt into ChatGPT (image generation), at the stated size. Check the result against the notes in the prompt.',
+  '2. Save it with the exact file name and folder shown (webp preferred; png or jpg also work).',
+  '3. Run `npm run assets` (links files to entries and refreshes these docs), then commit and push.',
+  '4. The image appears in the topic marked "AI-generated, not yet checked". After a consultant checks it, set `status: \'reviewed\'` in the asset entry.',
+  '',
+  `## Summary: ${pending.length} pending (search this list by topic or ID)`,
+  '',
+  '| # | ID | Topic | Size | File to save |',
+  '|---|----|-------|------|--------------|',
+  ...numbered.map((a, i) => `| ${i + 1} | \`${a.id}\` | ${a.topic} | ${a.dimensions.split(',')[0]} | \`${fname(a)}\` |`),
+  '',
+  ...GROUPS_B.flatMap(([p, label]) => {
+    const list = ASSETS.filter((a) => (a.priority ?? 4) === p);
+    if (!list.length) return [];
+    return [
+      `# ${label}`,
+      '',
+      ...list.flatMap((a) => [
+        `## ${num(a.id) ? `#${num(a.id)} ` : ''}${a.title}`,
+        `- ID: \`${a.id}\` · Topic: \`${a.topic}\` · Save as: \`${fname(a)}\``,
+        `- Size: ${a.dimensions}`,
+        `- Status: ${a.status}`,
+        `- Alt text: ${a.alt}`,
+        '',
+        '```text',
+        a.brief,
+        '```',
+        ''
+      ])
+    ];
+  })
 ].join('\n');
 
 writeFileSync('docs/CONTENT_REVIEW.md', review);

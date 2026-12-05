@@ -149,6 +149,8 @@ export interface ImageAsset {
     | 'biomechanics' | 'implants' | 'flowcharts' | 'branding' | 'clinical';
   title: string;
   topic: string;
+  /** Production priority: 1 trauma, 2 dressings, 3 implants, 4 other. */
+  priority?: 1 | 2 | 3 | 4;
   /** File under /public/assets when available; absent = placeholder. */
   file?: string;
   source?: string;

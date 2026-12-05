@@ -1,4 +1,6 @@
 import type { ImageAsset } from './types';
+import { BRIEF_ASSETS } from './assets-briefs';
+import FILES from './assets.files.json';
 
 /**
  * Asset register (brief §Visual Asset Policy). Every illustration used by a topic
@@ -14,7 +16,7 @@ import type { ImageAsset } from './types';
  */
 const STYLE = 'Flat, clean medical illustration; background #F4F8FA; navy #102A43 2 px outlines; muted anatomical colours (muscle #C8695A, bone #EDE6D6, nerve #E8C547, artery #C0392B, vein #2E5C8A); teal #20A69A accents; sans-serif labels with thin leader lines; no shadows, no gradients, no watermark; anatomically accurate.';
 
-export const ASSETS: ImageAsset[] = [
+const BASE: ImageAsset[] = [
   {
     id: 'fig-leg-compartments',
     folder: 'anatomy',
@@ -55,5 +57,17 @@ export const ASSETS: ImageAsset[] = [
     brief: `Licensed source preferred: the ASIA/ISNCSCI worksheet (2019) dermatome diagram — request permission from ASIA before use. If generating instead: anterior and posterior neutral adult body outlines side by side, each dermatome a distinct light tint with a clear label (C2–C8, T1–T12, L1–L5, S1–S4-5). Mark ISNCSCI key sensory points with small navy dots (e.g. C6 thumb dorsal proximal phalanx, C7 middle finger, C8 little finger, T4 nipple line, T10 umbilicus, L4 medial malleolus, L5 dorsum of foot at third MTP joint, S1 lateral heel). Do NOT label the face with any spinal dermatome (face = trigeminal nerve; C2 starts at the back of the scalp/angle of jaw). Posterior calf and sole = S1/S2, not L4/L5. T1 = medial arm/forearm strip only. Accuracy MUST be checked against the ISNCSCI 2019 worksheet before publication. ${STYLE}`
   }
 ];
+
+/**
+ * Dropping a generated image into public/assets/<folder>/<id>.webp|png|jpg and running
+ * `npm run assets` records it in assets.files.json; the entry then shows the image
+ * (status generated-unreviewed) until a consultant marks it reviewed.
+ */
+const FILE_MAP = FILES as Record<string, string>;
+export const ASSETS: ImageAsset[] = [...BASE, ...BRIEF_ASSETS].map((a) =>
+  !a.file && FILE_MAP[a.id]
+    ? { ...a, file: FILE_MAP[a.id], status: 'generated-unreviewed' as const, source: 'Generated with ChatGPT from the OrthoCore brief (app owner)', licence: 'Owner-generated for this app' }
+    : a
+);
 
 export const ASSET_MAP: Record<string, ImageAsset> = Object.fromEntries(ASSETS.map((a) => [a.id, a]));
