@@ -74,9 +74,13 @@ function placeFigures(topics: Topic[]) {
 }
 placeFigures(TOPICS);
 
-import { EXTRA_QUIZ } from './quizzes-extra';
+import { EXTRA_QUIZ, EXTRA_Q3 } from './quizzes-extra';
 /** Append a case-based Test Yourself section to topics listed in EXTRA_QUIZ that have none yet. */
 for (const t of TOPICS) {
+  const q3 = EXTRA_Q3[t.id];
+  if (q3) {
+    for (const sec of t.sections) for (const b of [...(sec.quick ?? []), ...(sec.detailed ?? [])]) if (b.t === 'quiz' && b.items.length < 3) b.items.push(q3);
+  }
   const items = EXTRA_QUIZ[t.id];
   if (!items) continue;
   const has = t.sections.some((s) => [...(s.quick ?? []), ...(s.detailed ?? [])].some((b) => b.t === 'quiz'));
