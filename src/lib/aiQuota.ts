@@ -1,7 +1,7 @@
 import { read, write } from './storage';
 
 /** Written Expert AI answers per doctor per day. A client-side courtesy cap; budget alerts and App Check are the real limits. */
-export const AI_DAILY_LIMIT = Number(import.meta.env.VITE_AI_DAILY_LIMIT) || 50;
+export const AI_DAILY_LIMIT = Number(import.meta.env.VITE_AI_DAILY_LIMIT) || 250;
 const KEY = 'ai.quota';
 const today = () => new Date().toISOString().slice(0, 10);
 
