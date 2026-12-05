@@ -1,3 +1,4 @@
+import { CLASSIFICATIONS } from '../content/classifications';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { DEPT_MAP, REF_MAP, TOPIC_MAP, getTopic, neighbours } from '../content';
@@ -196,6 +197,15 @@ function TopicView({ topic }: { topic: Topic }) {
             </div>
           </div>
         </section>
+
+        {CLASSIFICATIONS.some((c) => c.topic === topic.id) && (
+          <section>
+            <h2 style={{ margin: '8px 2px 10px' }}>Classifications</h2>
+            <div className="chips" style={{ flexWrap: 'wrap' }}>
+              {CLASSIFICATIONS.filter((c) => c.topic === topic.id).map((c) => <Link key={c.id} className="chip" to={`/classifications?c=${c.id}`}>{c.name}</Link>)}
+            </div>
+          </section>
+        )}
 
         {topic.related?.length ? (
           <section>

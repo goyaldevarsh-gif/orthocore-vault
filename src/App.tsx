@@ -1,3 +1,4 @@
+import { ClassificationsPage } from './pages/Classifications';
 import { WhatsNewPage } from './pages/WhatsNew';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
@@ -36,6 +37,7 @@ export function App() {
           <Route path="profile" element={<ProfilePage />} />
           <Route path="progress" element={<ProgressPage />} />
           <Route path="sources" element={<SourcesPage />} />
+          <Route path="classifications" element={<ClassificationsPage />} />
           <Route path="whats-new" element={<WhatsNewPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />

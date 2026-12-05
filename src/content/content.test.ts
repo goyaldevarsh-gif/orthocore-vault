@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ASSET_MAP, REF_MAP, REFERENCES, TOPICS, TOPIC_MAP, DEPT_MAP } from './index';
 import { TOOL_MAP, TOOLS } from './tools';
 import { WORKFLOWS } from './workflows';
+import { CLASSIFICATIONS, CLASS_REGIONS } from './classifications';
 import type { Block, Flowchart } from './types';
 import { sectionBlocks } from '../lib/text';
 import { visibleSections } from '../pages/Topic';
@@ -105,5 +106,20 @@ describe('workflows and tools', () => {
   });
   it('tool references exist', () => {
     for (const tool of TOOLS) for (const r of tool.refs) expect(REF_MAP[r], r).toBeDefined();
+  });
+});
+
+describe('classifications hub', () => {
+  it('ids are unique and every entry is complete', () => {
+    const ids = CLASSIFICATIONS.map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const regions = new Set(CLASS_REGIONS.map((r) => r.id));
+    for (const c of CLASSIFICATIONS) {
+      expect(regions.has(c.region), c.id).toBe(true);
+      expect(c.grades.length, c.id).toBeGreaterThan(0);
+      for (const g of c.grades) { expect(g.g.trim(), c.id).not.toBe(''); expect(g.d.trim(), c.id).not.toBe(''); }
+      expect(REF_MAP[c.src.ref], `${c.id} ref`).toBeDefined();
+      if (c.topic) expect(TOPIC_MAP[c.topic], `${c.id} topic`).toBeDefined();
+    }
   });
 });

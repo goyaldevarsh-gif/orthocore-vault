@@ -1,6 +1,7 @@
 import { DEPT_MAP, TOPICS } from '../content';
 import type { Block, Topic } from '../content/types';
 import { TOOLS, type ToolDef } from '../content/tools';
+import { CLASSIFICATIONS, CLASS_REGIONS, type Classification } from '../content/classifications';
 import { blockText, sectionBlocks, topicText } from './text';
 
 /**
@@ -60,7 +61,21 @@ const BODY = new Map(TOPICS.map((t) => [t.id, topicText(t)]));
 
 export interface TopicHit { kind: 'topic'; topic: Topic; score: number; snippet?: { text: string; section: string; anchor: string } }
 export interface ToolHit { kind: 'tool'; tool: ToolDef; score: number }
-export type Hit = TopicHit | ToolHit;
+export interface ClassHit { kind: 'classification'; c: Classification; score: number }
+export type Hit = TopicHit | ToolHit | ClassHit;
+
+const REGION_TITLE = Object.fromEntries(CLASS_REGIONS.map((r) => [r.id, r.title]));
+
+/** Classifications by name, eponym, site, region and grade text. */
+export function searchClassifications(raw: string): Classification[] {
+  const terms = words(raw);
+  if (!terms.length) return [];
+  return CLASSIFICATIONS
+    .map((c) => ({ c, s: score(terms, [[c.name, 10], ...(c.also ?? []).map((a) => [a, 9] as [string, number]), [c.site, 6], [REGION_TITLE[c.region] ?? '', 3], [c.use, 2], ...c.grades.map((g) => [`${g.g} ${g.d}`, 1] as [string, number])]) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .map((x) => x.c);
+}
 
 export function snippetFor(t: Topic, raw: string): TopicHit['snippet'] {
   const terms = words(raw);
@@ -106,6 +121,12 @@ export function search(raw: string, dept?: string): Hit[] {
     for (const tool of TOOLS) {
       const s = score(terms, [[tool.title, 10], [tool.short, 4], ...tool.terms.map((x) => [x, 9] as [string, number])]);
       if (s) out.push({ kind: 'tool', tool, score: s + 1 });
+    }
+  }
+  if (!dept) {
+    for (const c of searchClassifications(raw)) {
+      const s = score(terms, [[c.name, 10], ...(c.also ?? []).map((a) => [a, 9] as [string, number]), [c.site, 6]]);
+      if (s) out.push({ kind: 'classification', c, score: s + 2 });
     }
   }
   return out.sort((a, b) => b.score - a.score);

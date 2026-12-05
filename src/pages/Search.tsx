@@ -26,7 +26,7 @@ export function SearchPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
-  const hits = search(q).filter((h) => !dept || (h.kind === 'topic' ? h.topic.dept === dept : dept === 'toolkit'));
+  const hits = search(q).filter((h) => !dept || (h.kind === 'topic' ? h.topic.dept === dept : h.kind === 'classification' ? dept === 'classifications' : dept === 'toolkit'));
   const depts = DEPARTMENTS.filter((d) => topicsIn(d.id).length > 0);
 
   return (
@@ -38,6 +38,7 @@ export function SearchPage() {
           <div className="chips" role="group" aria-label="Filter by department">
             <button className={`chip${!dept ? ' on' : ''}`} onClick={() => setDept(null)}>All ({search(q).length})</button>
             {depts.map((d) => <button key={d.id} className={`chip${dept === d.id ? ' on' : ''}`} onClick={() => setDept(d.id)}>{d.title}</button>)}
+            <button className={`chip${dept === 'classifications' ? ' on' : ''}`} onClick={() => setDept('classifications')}>Classifications</button>
             <button className={`chip${dept === 'toolkit' ? ' on' : ''}`} onClick={() => setDept('toolkit')}>Tools</button>
           </div>
           <div className="card list" aria-live="polite">
@@ -51,6 +52,12 @@ export function SearchPage() {
                     {h.snippet ? <><b>{h.snippet.section}:</b> <Highlight text={h.snippet.text} q={q} /></> : <Highlight text={h.topic.summary} q={q} />}
                   </span>
                 </span>
+                <Icon name="ChevronRight" size={18} className="muted" />
+              </Link>
+            ) : h.kind === 'classification' ? (
+              <Link key={h.c.id} to={`/classifications?c=${h.c.id}`} className="list-item">
+                <span className="ico"><Icon name="ListTree" size={19} /></span>
+                <span className="grow"><span className="title"><Highlight text={h.c.name} q={q} /></span><span className="small muted" style={{ display: 'block' }}>Classification · {h.c.site} · {h.c.grades.length} grades</span></span>
                 <Icon name="ChevronRight" size={18} className="muted" />
               </Link>
             ) : (

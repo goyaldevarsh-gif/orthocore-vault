@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-classif', date: '2026-12-05', kind: 'app', title: 'Classifications, all in one place', body: 'Gustilo, Neer, Garden, Young-Burgess, Salter-Harris and more. Search by name, eponym or bone; more are being added.', to: '/classifications' },
   { id: 'f-femapp', date: '2026-12-05', kind: 'topic', title: 'Surgical approaches to the femur', body: 'Lateral, posterolateral, anteromedial, distal femur and nail entry points, from Hoppenfeld.', to: '/topic/femur-approaches' },
   { id: 'f-hipapp', date: '2026-12-05', kind: 'topic', title: 'Surgical approaches to the hip', body: 'Anterior, anterolateral, direct lateral, posterior and medial: plane, uses and structures at risk, from Hoppenfeld.', to: '/topic/hip-approaches' },
   { id: 'f-home', date: '2026-12-05', kind: 'app', title: 'Cleaner home', body: 'Search, Expert AI, two bedside shortcuts and your recent topics. Everything else is in the Menu.' },

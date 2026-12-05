@@ -79,6 +79,10 @@ export function HomePage() {
           <span className="bs-ico"><Icon name="Route" size={18} /></span>
           <b>Pathway</b>
         </Link>
+        <Link to="/classifications" className="bs plain" style={{ gridColumn: '1 / -1' }}>
+          <span className="bs-ico"><Icon name="ListTree" size={18} /></span>
+          <b>Classifications</b>
+        </Link>
       </nav>
 
       {recentIds.length > 0 && (

@@ -18,7 +18,8 @@ interface Item { to: string; label: string; icon: string; hint?: string; tone?: 
 const GROUPS: { label?: string; items: Item[] }[] = [
   { items: [
     { to: '/', label: 'Home', icon: 'Home' },
-    { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'ai' }
+    { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'ai' },
+    { to: '/classifications', label: 'Classifications', icon: 'ListTree', hint: 'Garden · Neer · Gustilo · Salter-Harris and more' }
   ] },
   { label: 'Bedside', items: [
     { to: '/dept/casualty', label: 'Casualty & Emergency', icon: 'Siren', tone: 'alert', hint: 'ATLS · open fractures · compartment syndrome' },
