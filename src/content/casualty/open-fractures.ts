@@ -18,7 +18,7 @@ export const openFractures: Topic = {
       'Confirm referral pathway to the orthoplastic centre.'
     ]
   },
-  references: ['boast-open', 'nice-ng37', 'gustilo1976', 'gustilo1984', 'brumback1994', 'rockwood10'],
+  references: ['boast-open', 'nice-ng37', 'gustilo1976', 'gustilo1984', 'brumback1994', 'rockwood10', 'aaos-qr2015'],
   related: ['primary-survey', 'neurovascular-assessment', 'compartment-syndrome', 'emergency-immobilisation', 'referral-escalation', 'closed-fracture-assessment'],
   sections: [
     {
@@ -162,6 +162,23 @@ export const openFractures: Topic = {
           'Patient kept nil by mouth if theatre is planned'
         ] }
       ]
+    },
+    {
+      id: 'debridement-principles',
+      kind: 'surgical',
+      title: 'Surgical Debridement: Principles and Staging',
+      quick: [
+        { t: 'p', text: 'Source: AAOS QuickRef Orthopaedic Procedures Atlas, Ch. 57 (pp. 427 to 428). Debridement removes contaminated and dead tissue so that healing can happen without infection. It often means extending the wound beyond the original injury to see and clear the nonviable tissue.' },
+        { t: 'steps', title: 'Sequence in the book', items: [
+          { title: 'Remove', text: 'Sharp debridement of gross contamination and devitalised tissue.' },
+          { title: 'Wash', text: 'Lavage; the book says recent studies favour low-pressure pulsatile lavage because it works well with less tissue damage.' },
+          { title: 'Dress', text: 'A negative-pressure dressing at minus 75 mmHg can collect oedema, protect the soft tissues and keep the wound covered.' },
+          { title: 'Second look', text: 'Return to theatre at 48 to 72 hours to remove tissue that has since declared itself dead. Change the negative-pressure dressing about every 48 hours until closure.' },
+          { title: 'Cover', text: 'Split-thickness skin graft, local muscle flap, or a dermal substitute followed by a graft at about day 5. Bolster the graft with negative pressure; it should take over about 7 days.' }
+        ] },
+        { t: 'pearl', text: 'A second look is especially needed for highly contaminated wounds, tissue that dries out, and high-energy injuries (Ch. 57, p. 428). Plan cover early and restart movement as soon as possible.' }
+      ],
+      refs: ['aaos-qr2015']
     },
     {
       id: 'mistakes',

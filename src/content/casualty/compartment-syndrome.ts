@@ -17,7 +17,7 @@ export const compartmentSyndrome: Topic = {
       'Confirm local regional-anaesthesia policy for at-risk injuries.'
     ]
   },
-  references: ['boast-acs', 'mcqueen1996', 'rockwood10'],
+  references: ['boast-acs', 'mcqueen1996', 'rockwood10', 'aaos-qr2015'],
   related: ['neurovascular-assessment', 'open-fractures', 'crush-injury', 'emergency-immobilisation', 'referral-escalation'],
   sections: [
     {
@@ -142,6 +142,27 @@ export const compartmentSyndrome: Topic = {
         { t: 'figure', asset: 'fig-leg-compartments' }
       ],
       refs: ['boast-acs']
+    },
+    {
+      id: 'fasciotomy-technique',
+      kind: 'surgical',
+      title: 'Leg Fasciotomy: What the Surgeon Does',
+      quick: [
+        { t: 'p', text: 'Source: AAOS QuickRef Orthopaedic Procedures Atlas, Ch. 58 (pp. 429 to 432). The aim is for you to know what the operation involves, so you can prepare the theatre and the patient and understand what you see afterwards.' },
+        { t: 'steps', title: 'Two-incision release of all four leg compartments', items: [
+          { title: 'Anterolateral incision', text: 'Find the intermuscular septum with a short transverse incision. Make a small cut in the fascia in front of the septum and open the anterior compartment with curved Mayo scissors, upwards and downwards. Do the lateral compartment the same way on the other side of the septum.' },
+          { title: 'Check the muscle', text: 'Look at colour, consistency, contractility and capillary refill.' },
+          { title: 'Anteromedial incision', text: 'About 2 cm medial to the posteromedial tibial border. Release the superficial posterior compartment with a small fascial cut and scissors up and down, then the deep posterior compartment through a second small cut just off the tibial border. You should be able to feel the back of the tibia afterwards.' },
+          { title: 'Skin', text: 'Lengthen the skin incisions if the skin itself is tethering the compartments.' }
+        ] },
+        { t: 'list', items: [
+          'Superficial peroneal nerve injury is a known risk on the anterolateral side, because it pierces the crural fascia at a variable point.',
+          'Skin scarring follows from delayed closure and grafting.',
+          'The book prefers a negative-pressure dressing; return to theatre every 48 to 96 hours for staged debridement, delayed primary closure or skin grafting.',
+          'The earliest sign the book names is pain on passive stretch. In a patient who cannot report pain (comatose, neuropathic), compartment pressures within 30 mmHg of diastolic pressure support the diagnosis. It says to operate emergently once the diagnosis is made.'
+        ] }
+      ],
+      refs: ['aaos-qr2015']
     },
     {
       id: 'mistakes',

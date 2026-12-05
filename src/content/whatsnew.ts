@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-forearm', date: '2026-12-05', kind: 'topic', title: 'Forearm plating, fasciotomy and debridement', body: 'Both-bone forearm ORIF, leg fasciotomy technique and surgical debridement staging, from the AAOS QuickRef Procedures Atlas.', to: '/topic/forearm-orif' },
   { id: 'f-mri', date: '2026-12-05', kind: 'topic', title: 'MRI: sequences, reading order, spine', body: 'What T1, T2, STIR and contrast show, a five-step reading order, and spine MRI terms: disc, Modic, stenosis, infection, cord injury.', to: '/topic/mri-reading-spine' },
   { id: 'f-exfix2', date: '2026-12-05', kind: 'topic', title: 'External fixator: parts, stiffness, conversion', body: 'Frame parts and sizes, what makes a frame stiffer, insertion steps, pin-site and conversion rules and dynamization, cross-checked with a lecture deck.', to: '/topic/external-fixation' },
   { id: 'f-stewart', date: '2026-12-05', kind: 'topic', title: 'Traction: sizing, weights, pins', body: 'Fixed vs sliding traction, Thomas splint sizing, named tractions with weights, skin traction details and skeletal pin types, from Stewart.', to: '/topic/thomas-splint-traction' },

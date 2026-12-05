@@ -174,6 +174,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Morrison WB, Carrino JA, Flanders AE, editors. MRI of the Spine: A Guide for Orthopedic Surgeons. Cham: Springer Nature Switzerland; 2020. doi:10.1007/978-3-030-43627-8.'
   },
   {
+    id: 'aaos-qr2015', kind: 'textbook', version: '1st edition, 2015 (electronic; printed page numbers cited). Summaries of the 2013 Atlas of Essential Orthopaedic Procedures.',
+    citation: 'Flatow E, Colvin AC, editors. QuickRef Orthopaedic Procedures Atlas. Rosemont, IL: American Academy of Orthopaedic Surgeons; 2015.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
