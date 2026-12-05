@@ -48,13 +48,14 @@ import { interlockingNailing } from './fixation/interlocking-nailing';
 import { mriBasics } from './imaging/mri-basics';
 import { hipApproaches } from './anatomy/hip-approaches';
 import { femurApproaches } from './anatomy/femur-approaches';
+import { shoulderApproaches } from './anatomy/shoulder-approaches';
 import { spinalInjury } from './casualty/spinal-injury';
 import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture } from './casualty/others';
 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, clavicleFracture, proximalHumerusFracture, humeralShaftFracture, distalHumerusFracture, elbowDislocation, olecranonFracture, radialHeadFracture, forearmShaftFracture, distalRadiusFracture, scaphoidFracture, femoralNeckFracture, intertrochantericFracture, femoralShaftFracture, distalFemurFracture, subtrochantericFracture, pelvicRingFracture, perilunateInjury, patellaFracture, tibialPlateauFracture, tibialShaftFracture, ankleFracture, pilonFracture, calcaneusFracture, talusFracture, midfootInjury, forefootFracture, hipDislocation, shoulderDislocation, handFracture, acScInjury, scapulaFracture, paediatricFractureBasics, paediatricElbowFractures, thoracolumbarFracture, cervicalSpineFracture, whichTest, dressingMaterials, plateFixation, screwFixation, hipFractureImplants, wiresPins, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
+  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, clavicleFracture, proximalHumerusFracture, humeralShaftFracture, distalHumerusFracture, elbowDislocation, olecranonFracture, radialHeadFracture, forearmShaftFracture, distalRadiusFracture, scaphoidFracture, femoralNeckFracture, intertrochantericFracture, femoralShaftFracture, distalFemurFracture, subtrochantericFracture, pelvicRingFracture, perilunateInjury, patellaFracture, tibialPlateauFracture, tibialShaftFracture, ankleFracture, pilonFracture, calcaneusFracture, talusFracture, midfootInjury, forefootFracture, hipDislocation, shoulderDislocation, handFracture, acScInjury, scapulaFracture, paediatricFractureBasics, paediatricElbowFractures, thoracolumbarFracture, cervicalSpineFracture, whichTest, dressingMaterials, plateFixation, screwFixation, hipFractureImplants, wiresPins, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches, shoulderApproaches
 ].sort((a, b) => a.order - b.order);
 
 import { ASSETS } from './assets';
