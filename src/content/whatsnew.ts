@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma6', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: patella, tibial plateau, tibia shaft', body: 'Extensor mechanism test, Schatzker types and staged fixation, acceptable cast alignment, nail technique and compartment syndrome.', to: '/topic/tibial-shaft-fracture' },
   { id: 'f-trauma5', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral shaft, distal femur', body: 'Nail or damage control, entry options, ipsilateral neck fracture, and distal femur fixation including periprosthetic fractures.', to: '/topic/femoral-shaft-fracture' },
   { id: 'f-trauma4', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral neck, intertrochanteric', body: 'Displaced versus nondisplaced decisions, stress fractures, replacement versus fixation, sliding hip screw versus nail and tip-apex distance.', to: '/topic/hip-fracture-femoral-neck' },
   { id: 'f-figs1', date: '2026-12-05', kind: 'app', title: 'Figure placeholders with image briefs', body: 'Fracture patterns, dressing steps and implant designs now show a placeholder with a ready-to-copy image brief. Images are added by the app owner.', to: '/library' },

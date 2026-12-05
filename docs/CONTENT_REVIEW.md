@@ -161,6 +161,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Tibia & Fibula Shaft Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 37 Tibia and Fibula Shaft Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## MRI for Orthopaedics: Sequences, Reading Order and the Spine
 Department: Imaging & Radiology · Status: **draft** · Updated 2026-12-04
 
@@ -412,6 +423,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Patella Fractures & Extensor Mechanism
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 35 Patella Fractures, Dislocations and Extensor Mechanism Injuries. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## Choosing a Dressing: Wound Colour, Moisture, Change Interval
 Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
 
@@ -470,6 +492,17 @@ Department: Fracture Management & Planning · Status: **draft** · Updated 2026-
 
 Specific checkpoints:
 - [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 20 Radial Head and Neck Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Tibial Plateau Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 36 Tibial Plateau Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 
