@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-quickmode', date: '2026-12-05', kind: 'app', title: 'Quick mode is now shorter', body: 'Quick mode shows only the practical parts (steps, tables, checklists, warnings) and trims long paragraphs and bullet lists. Everything is still in Detailed.' },
   { id: 'f-sch', date: '2026-12-05', kind: 'topic', title: 'Child supracondylar fracture: staying out of trouble', body: 'Who needs theatre tonight, the pulseless hand, compartment syndrome, nerve checks, lateral pinning pitfalls and what counts as an acceptable reduction.', to: '/topic/supracondylar-humerus-child' },
   { id: 'f-measure', date: '2026-12-05', kind: 'topic', title: 'X-ray measurements and normal values', body: 'Cobb, centre-edge, neck-shaft angle, patellar height, limb alignment, Bohler and glenoid defect: how to draw each and the cut-offs.', to: '/topic/radiograph-measurements' },
   { id: 'f-nail', date: '2026-12-05', kind: 'topic', title: 'Interlocking nailing: tibia and femur', body: 'Entry point, reaming, nail length, distal locking with a perfect circle, rotation checks, dynamization and broken drill bit, from Tanna.', to: '/topic/interlocking-nailing' },

@@ -2,7 +2,7 @@ import { CLASSIFICATIONS } from '../content/classifications';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { DEPT_MAP, REF_MAP, TOPIC_MAP, getTopic, neighbours } from '../content';
-import type { Section, Topic } from '../content/types';
+import type { Block, Section, Topic } from '../content/types';
 import { Blocks } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { Sheet, TopicRow, copyText, toast } from '../components/ui';
@@ -237,6 +237,22 @@ function TopicView({ topic }: { topic: Topic }) {
   );
 }
 
+/** Quick mode shows the practical blocks (steps, tables, checklists, flows, pearls, warnings) and trims long prose and long
+ *  bullet lists. Nothing is lost: Detailed mode shows every block. Returns the trimmed blocks and whether anything was hidden. */
+export function compactQuick(blocks: Block[]): { blocks: Block[]; hidden: number } {
+  let hidden = 0;
+  const out: Block[] = [];
+  for (const b of blocks) {
+    if (b.t === 'p' && (b.text.length > 170 || /^Source/i.test(b.text))) { if (!/^Source/i.test(b.text)) hidden++; continue; }
+    if (b.t === 'list' && b.items.length > 5) { out.push({ ...b, items: b.items.slice(0, 5) }); hidden += b.items.length - 5; continue; }
+    if (b.t === 'list' && b.items.some((i) => i.length > 260)) { out.push({ ...b, items: b.items.filter((i) => i.length <= 260) }); hidden += b.items.filter((i) => i.length > 260).length; continue; }
+    out.push(b);
+  }
+  const any = out.some((b) => !(b.t === 'list' && b.items.length === 0));
+  if (!any && blocks.length) return { blocks: [blocks[0]], hidden: Math.max(0, hidden - 1) };
+  return { blocks: out.filter((b) => !(b.t === 'list' && b.items.length === 0)), hidden };
+}
+
 function SectionView({ s, mode, topicId }: { s: Section; mode: Mode; topicId: string }) {
   const quick = s.quick ?? [];
   const detailed = s.detailed ?? [];
@@ -246,7 +262,15 @@ function SectionView({ s, mode, topicId }: { s: Section; mode: Mode; topicId: st
       <summary><h2>{s.title}</h2><Icon name="ChevronRight" className="chev" /></summary>
       <div className="sec-body">
         {safety.length > 0 && <Blocks blocks={safety} topicId={`${topicId}:${s.id}:s`} />}
-        {mode === 'quick' && <Blocks blocks={quick} topicId={`${topicId}:${s.id}:q`} />}
+        {mode === 'quick' && (() => {
+          const c = compactQuick(quick);
+          return (
+            <>
+              <Blocks blocks={c.blocks} topicId={`${topicId}:${s.id}:q`} />
+              {c.hidden > 0 && <p className="muted" style={{ fontSize: 13, margin: '6px 0 0' }}>More in Detailed mode.</p>}
+            </>
+          );
+        })()}
         {mode === 'detailed' && (
           detailed.length ? (
             <>
