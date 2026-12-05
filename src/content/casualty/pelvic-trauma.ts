@@ -135,6 +135,18 @@ export const pelvicTrauma: Topic = {
       ]
     },
     {
+      id: 'practice',
+      kind: 'detail',
+      title: 'Test Yourself',
+      detailed: [
+        { t: 'quiz', items: [
+          { q: 'A man has a high-energy pelvic injury, BP 80 systolic, pulse 120, poor urine output, still unstable after 2 to 4 litres of saline. Chest X-ray and FAST are negative. What next?', options: ['Wait for CT', 'Pelvic binder at the greater trochanters now, blood, and call the on-call orthopaedic consultant and trauma team', 'Log-roll and examine the pelvis repeatedly', 'Iliosacral screws'], answer: 1, explain: 'The pelvis is the likely source once chest and abdomen are cleared. Binder first, then haemorrhage control per pathway. The AAOS 2015 review reserves angiography for haemodynamic instability without major chest, abdominal or limb bleeding and without a mechanical instability that a binder or fixator can control first, and refractory to about 4 litres of transfusion.' },
+          { q: 'An iliosacral screw placed too far forward of the S1 body risks injury to which structure?', options: ['Sciatic nerve', 'L5 nerve root', 'Femoral artery', 'Bladder'], answer: 1, explain: 'Screws anterior to S1 endanger the L5 root. Read the iliac cortical density and sacral alar slope on the inlet and outlet views. Source: AAOS 2015 trauma review (Osgood).' },
+          { q: 'Which definitive plan matches the Young-Burgess pattern per the AAOS 2015 review?', options: ['AP I: ORIF anterior and posterior', 'LC I: non-operative, partial or as-tolerated weight bearing', 'AP III: non-operative', 'LC III: nonoperative'], answer: 1, explain: 'LC I non-operative; LC II posterior ORIF or non-operative; LC III anterior and bilateral posterior ORIF; AP I non-operative; AP II anterior ORIF; AP III and vertical shear anterior and posterior ORIF.' }
+        ] }
+      ]
+    },
+    {
       id: 'takeaways',
       kind: 'takeaways',
       title: 'Key Takeaways',

@@ -184,6 +184,8 @@ export const compartmentSyndrome: Topic = {
       title: 'Test Your Understanding',
       detailed: [
         { t: 'quiz', items: [
+          { q: 'A conscious child has a tibial fracture, increasing pain not relieved by morphine and pain on passive toe stretch. Distal pulses are normal. What should you do?', options: ['Reassure, pulses are fine', 'Suspect compartment syndrome now: loosen dressings and cast, call the on-call orthopaedic consultant, measure pressure if unsure', 'Elevate the leg above the heart and wait', 'Order a duplex scan'], answer: 1, explain: 'Pain out of proportion and pain on passive stretch are the earliest signs. Loss of pulses is a late sign. Source: AAOS 2015 review; see the signs section here.' },
+          { q: 'Diastolic BP is 70 mmHg and the compartment pressure is 45 mmHg. What is the delta P and what does it mean?', options: ['25 mmHg: inadequate perfusion, high risk, consultant decision for fasciotomy', '25 mmHg: safe', '115 mmHg: normal', 'Cannot be calculated'], answer: 0, explain: 'Delta P is diastolic pressure minus compartment pressure. Below 30 mmHg means perfusion is inadequate and compartment syndrome is likely. Source: AAOS 2015 review (Court-Brown and McQueen threshold).' },
           {
             q: 'Anterior compartment pressure is 38 mmHg; simultaneous BP is 110/62. What is ΔP and what does it suggest?',
             options: ['ΔP = 72; safe', 'ΔP = 24; increased risk of compartment syndrome — consultant decision', 'ΔP = 38; normal', 'Cannot be calculated without systolic pressure'],

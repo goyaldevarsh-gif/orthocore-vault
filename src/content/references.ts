@@ -148,6 +148,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Skaggs DL, Flynn JM, Kocher MS, Noonan KJ, Vitale MG, editors. Staying Out of Trouble in Pediatric Orthopaedics. 2nd ed. Philadelphia: Wolters Kluwer; 2021. ISBN 978-1-975103-95-8. (Supplied by the app owner; cited by chapter and section.)'
   },
   {
+    id: 'osgood2015', kind: 'course', version: '2015',
+    citation: 'Osgood G. Trauma: High Yield Content Review. Polytrauma, Pelvis, Acetabulum, Compartment Syndrome. AAOS Review Course slides, 2015. (Supplied by the app owner; cited by slide number.)'
+  },
+  {
     id: 'who-ssi2018', kind: 'guideline', version: 'Second edition, 2018',
     citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5.',
     url: 'https://www.who.int/publications/i/item/9789241550475'

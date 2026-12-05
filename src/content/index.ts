@@ -25,6 +25,7 @@ import { otChecklist } from './ot/ot-checklist-positioning';
 import { suturing } from './ot/suturing';
 import { imagingMeasurements } from './imaging/measurements';
 import { supracondylarChild } from './casualty/supracondylar-child';
+import { acetabulumPatterns } from './fixation/acetabulum-patterns';
 import { forearmOrif } from './ot/forearm-orif';
 import { interlockingNailing } from './fixation/interlocking-nailing';
 import { mriBasics } from './imaging/mri-basics';
@@ -36,7 +37,7 @@ import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
+  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
 ].sort((a, b) => a.order - b.order);
 
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
