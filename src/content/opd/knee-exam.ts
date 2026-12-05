@@ -11,9 +11,9 @@ export const kneeExam: Topic = {
   order: 2,
   review: {
     ...DRAFT,
-    checkpoints: ['Special-test descriptions are standard teaching; accuracy figures are deliberately not quoted. Consultant to confirm the preferred set.']
+    checkpoints: ['Tests and interpretations follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 8 (pp. 283-295); consultant to confirm the preferred set.']
   },
-  references: ['rockwood10', 'campbell14'],
+  references: ['pandey2022', 'rockwood10', 'campbell14'],
   related: ['msk-exam-approach', 'dislocations', 'neurovascular-assessment'],
   sections: [
     {
@@ -42,25 +42,40 @@ export const kneeExam: Topic = {
       kind: 'assessment',
       title: 'Special Tests',
       quick: [
-        { t: 'table', caption: 'Ligament tests', head: ['Test', 'Position and method', 'Positive means'], rows: [
-          ['Lachman', 'Knee in about 20–30° flexion; stabilise the femur and pull the tibia forward.', 'Increased forward translation with a soft or absent end-point: ACL injury.'],
-          ['Anterior drawer', 'Knee at 90°, foot stabilised; pull the tibia forward.', 'Increased forward translation: ACL injury (less sensitive than Lachman).'],
-          ['Posterior drawer', 'Knee at 90°; push the tibia backward.', 'Increased backward translation: PCL injury.'],
-          ['Posterior sag sign', 'Hip and knee at 90°, with the legs supported; look at the tibial contour.', 'Tibia sags back: PCL injury.'],
-          ['Pivot shift', 'Extended knee with valgus and internal rotation, then flexed.', 'A clunk or shift as the tibia reduces: ACL deficiency.'],
-          ['Valgus stress', 'At 0° and 30° flexion; apply a valgus force.', 'Opening at 30°: MCL; at 0° as well: more extensive injury.'],
-          ['Varus stress', 'At 0° and 30° flexion; apply a varus force.', 'Opening at 30°: LCL; at 0° as well: more extensive injury.']
+        { t: 'p', text: 'Start with the ligament tests on the normal knee, then the injured knee, and compare translation and the end-feel (soft or hard). Source: Pandey & Shah, Ch. 8, pp. 283–295.' },
+        { t: 'table', caption: 'ACL tests', head: ['Test', 'Position and method', 'Reading it'], rows: [
+          ['Anterior drawer', 'Supine, knee 90°, hip 45°; sit lightly on the forefoot, thumbs on the joint line, hamstrings relaxed; pull the tibia forward.', 'More forward translation than the other knee: ACL. Done with the leg in 15° external or 30° internal rotation it looks at the anteromedial or anterolateral rotatory instability.'],
+          ['Lachman', 'Supine, knee extended then brought to 15–20° flexion; stabilise the thigh and pull the tibia forward. If the thigh is large or painful, rest it on your own thigh (modified Lachman).', 'Positive if translation is more than about 3 mm with a soft end-point. More sensitive than the drawer test and useful in acute injuries where the knee cannot flex to 90°.'],
+          ['Pivot shift (MacIntosh)', 'Supine; hold the ankle, finger below the fibular head; internally rotate the leg, apply valgus, and flex the knee slowly.', 'The subluxed lateral plateau reduces with a click, jump or glide at 20–30° flexion. The most specific test for ACL tear, but needs an intact MCL and IT band and often cannot be elicited in a guarded patient.'],
+          ['Lelli (lever sign)', 'Supine, legs extended; fist under the upper calf, downward jerk on the lower thigh.', 'Intact ACL: heel lifts off the couch. Torn ACL: heel does not lift. Easy to do in acute settings.']
         ] },
-        { t: 'table', caption: 'Meniscal and patellofemoral tests', head: ['Test', 'Position and method', 'Positive means'], rows: [
-          ['McMurray', 'Fully flex the knee, rotate the tibia, then extend while keeping rotation and varus/valgus.', 'Pain or a palpable click on the joint line: meniscal tear.'],
-          ['Thessaly', 'Patient stands on the injured leg with the knee flexed about 20° and rotates the body.', 'Pain or locking along the joint line: meniscal tear.'],
-          ['Joint-line tenderness', 'Palpate medial and lateral joint lines with the knee flexed.', 'Tenderness supports a meniscal problem; confirm with other tests.'],
-          ['Patellar tap / effusion test', 'Empty the suprapatellar pouch, then tap the patella.', 'A tap or fluid wave: effusion.'],
-          ['Patellar apprehension', 'Knee near extension; push the patella laterally.', 'Apprehension or guarding: patellar instability.']
+        { t: 'table', caption: 'PCL tests', head: ['Test', 'Position and method', 'Reading it'], rows: [
+          ['Posterior sag sign', 'Supine, knees 90°, hips 45°; look from the side along the shin.', 'Tibia sags back so the line touches the patella (a pen along the shin touches the patella): PCL tear. Always start here.'],
+          ['Posterior drawer', 'Supine, hip 45°, knee 90°; push the tibia backward and pull it forward; feel the normal anterior step-off of the tibia.', 'Step-off lost and extra posterior shift: PCL tear. More than about 10 mm suggests a complete (grade III) tear; more than 12 mm raises the suspicion of posterolateral corner injury.'],
+          ['Godfrey', 'Both hips and knees at 90° with the heels supported at the same level; look from the side.', 'Tibia sags under gravity with a torn PCL.'],
+          ['Quadriceps active', 'Supine, knee 90°, foot anchored; patient tries to extend the knee.', 'The sagged tibia moves forward visibly when the quadriceps contracts.']
         ] },
+        { t: 'table', caption: 'Collateral and posterolateral tests', head: ['Test', 'Position and method', 'Reading it'], rows: [
+          ['Valgus stress (MCL)', 'Test at 0° and at 30° flexion; fulcrum at the lateral femoral condyle, fingers on the medial joint line.', 'Opening at 30° only: isolated MCL. Opening at 0° as well: posteromedial complex and cruciates too. Opening: 0–2 mm normal, 3–5 mild, 6–10 moderate, over 10 severe.'],
+          ['Varus stress (LCL)', 'Same, at 0° and 30°; fulcrum on the medial side, thumb on the lateral joint line.', 'Opening at 30° only: LCL alone. Opening at 0° as well: posterolateral structures and cruciates too.'],
+          ['External rotation (Swain)', 'Sitting, knee 90°; hold the heel and rotate the tibia externally.', 'Sudden medial joint-line pain: MCL complex injury.'],
+          ['External rotation recurvatum', 'Supine; lift both legs by the great toes.', 'Hyperextension with external rotation and varus on the injured side: posterolateral corner injury. A heel height difference over about 2.5 cm may indicate posterior capsule injury.']
+        ] },
+        { t: 'table', caption: 'Meniscal tests', head: ['Test', 'Position and method', 'Reading it'], rows: [
+          ['McMurray — medial', 'Supine; patient flexes the knee as far as is comfortable (do not force it); externally rotate the leg, apply valgus, and extend (mnemonic VALER).', 'Pain or a click on the medial joint line. The point in the arc suggests the part of the meniscus, though this is rarely used in practice.'],
+          ['McMurray — lateral', 'As above but internally rotate and apply varus while extending (VARIN).', 'Pain or a click on the lateral joint line.'],
+          ['Thessaly', 'Patient stands on the injured leg, knee about 20° flexed, held by your hands; rotates the body in and out three times.', 'Pain or a popping sensation on the medial or lateral joint line: meniscal tear. Described as the most sensitive and specific of these tests.'],
+          ['Apley', 'Prone, knee 90°, thigh anchored. Distraction with rotation: pain suggests ligament injury. Compression with rotation: pain suggests meniscus.', 'Not routinely done: it can aggravate a tear, and patellofemoral pain can confuse it.'],
+          ['Payr', 'Sit cross-legged and press gently on the knee (needs painless flexion to 90°).', 'Medial joint-line pain: posterior horn of the medial meniscus.']
+        ] },
+        { t: 'table', caption: 'Patella', head: ['Test', 'Position and method', 'Reading it'], rows: [
+          ['Patellar tap', 'Empty the suprapatellar pouch, then tap the patella.', 'A tap against the femur: effusion.'],
+          ['Fairbank apprehension', 'Supine, knee extended; push the patella laterally with the thumb while flexing from 0° to 30° and back.', 'Apprehension, guarding or sudden pain: lateral patellar instability (insufficient MPFL). Instability beyond 30° suggests trochlear dysplasia.']
+        ] },
+        { t: 'pearl', text: 'O\'Donoghue triad: acute ACL, MCL and medial meniscus injury. In acute injuries lateral meniscus tears are actually more common than medial.' },
         { t: 'warning', text: 'No single test is perfect. Combine them with the history and imaging, and remember that pain or guarding can make tests falsely negative.' }
       ],
-      refs: ['rockwood10', 'campbell14']
+      refs: ['pandey2022', 'rockwood10', 'campbell14']
     },
     {
       id: 'practice',

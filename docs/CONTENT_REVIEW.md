@@ -105,11 +105,12 @@ Sources:
 Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
-- [ ] Special-test descriptions are standard teaching; accuracy figures are deliberately not quoted. Consultant to confirm the preferred set.
+- [ ] Tests and interpretations follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 8 (pp. 283-295); consultant to confirm the preferred set.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 
 Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 
@@ -146,11 +147,12 @@ Sources:
 Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
-- [ ] Special-test descriptions are standard teaching; accuracy figures are deliberately not quoted. Consultant to confirm the preferred set.
+- [ ] Tests and interpretations follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 4 (pp. 91-106); consultant to confirm the preferred set.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 
 Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 

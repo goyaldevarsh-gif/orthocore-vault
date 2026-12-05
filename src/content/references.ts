@@ -128,6 +128,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Mills WJ, Barei DP, McNair P. The value of the ankle-brachial index for diagnosing arterial injury after knee dislocation: a prospective study. J Trauma. 2004;56(6):1261-1265.'
   },
   {
+    id: 'pandey2022', kind: 'textbook', version: '2nd edition, 2022',
+    citation: 'Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.)'
+  },
+  {
     id: 'who-ssi2018', kind: 'guideline', version: 'Second edition, 2018',
     citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5.',
     url: 'https://www.who.int/publications/i/item/9789241550475'
