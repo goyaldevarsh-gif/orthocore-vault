@@ -30,7 +30,7 @@ The assistant does not draw figures. Each figure below shows as a placeholder in
 | 16 | `fig-tibial-shaft-nail` | tibial-shaft-fracture | 1600 × 1000 px (16:10) | `public/assets/implants/fig-tibial-shaft-nail.webp` |
 | 17 | `fig-ankle-weber-lauge` | ankle-fracture | 1600 × 1200 px (4:3) | `public/assets/fractures/fig-ankle-weber-lauge.webp` |
 | 18 | `fig-calcaneus-boehler` | calcaneus-fracture | 1600 × 1000 px (16:10) | `public/assets/radiology/fig-calcaneus-boehler.webp` |
-| 19 | `fig-dressing-types` | wound-dressing-selection | 1600 × 1200 px (4:3) | `public/assets/clinical/fig-dressing-types.webp` |
+| 19 | `fig-dressing-types` | dressing-materials | 1600 × 1200 px (4:3) | `public/assets/clinical/fig-dressing-types.webp` |
 | 20 | `fig-dressing-steps` | dressing-trolley | 1600 × 1000 px (16:10) | `public/assets/clinical/fig-dressing-steps.webp` |
 | 21 | `fig-pin-site-care` | external-fixation | 1600 × 1000 px (16:10) | `public/assets/clinical/fig-pin-site-care.webp` |
 | 22 | `fig-compression-bandage` | wound-dressing-selection | 1600 × 1000 px (16:10) | `public/assets/casting/fig-compression-bandage.webp` |
@@ -229,7 +229,7 @@ Lateral view of the RIGHT calcaneus with Böhler angle (normal 20 to 40 degrees)
 # Priority 2: Dressings and wound care
 
 ## #19 Dressing types at a glance
-- ID: `fig-dressing-types` · Topic: `wound-dressing-selection` · Save as: `public/assets/clinical/fig-dressing-types.webp`
+- ID: `fig-dressing-types` · Topic: `dressing-materials` · Save as: `public/assets/clinical/fig-dressing-types.webp`
 - Size: 1600 × 1200 px (4:3), PNG/WebP
 - Status: brief-ready
 - Alt text: Cross-sections of a primary contact layer, absorbent layer, and secondary layer with example dressings.

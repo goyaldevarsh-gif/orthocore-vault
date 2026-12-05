@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-dressmat', date: '2026-12-05', kind: 'topic', title: 'Dressings explained one by one', body: 'Gauze, non-adherent, saline gauze, hydrogel, hydrocolloid, alginate, foam, film, silver/iodine, NPWT and compression: what, how to apply, pitfalls.', to: '/topic/dressing-materials' },
   { id: 'f-trauma14', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: subtrochanteric femur, perilunate', body: 'Cephalomedullary nail choice and malreduction traps; perilunate and lunate dislocation recognition and Mayfield stages.', to: '/topic/subtrochanteric-fracture' },
   { id: 'f-trauma13', date: '2026-12-05', kind: 'topic', title: 'Spine cards: thoracolumbar and cervical', body: 'Stability, TLICS thresholds, Chance fracture, odontoid, Jefferson, hangman and facet dislocation, with when to call the spinal team.', to: '/topic/thoracolumbar-spine-fracture' },
   { id: 'f-trauma12', date: '2026-12-05', kind: 'topic', title: 'Paediatric fracture principles', body: 'Salter-Harris, remodelling and acceptable deformity by age, buckle and greenstick care, forearm casting, and child abuse red flags.', to: '/topic/paediatric-fracture-principles' },

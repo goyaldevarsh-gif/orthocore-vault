@@ -183,6 +183,28 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Shoulder Dislocation (Glenohumeral)
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 14 Shoulder Dislocation. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Thoracolumbar Spine Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 10 Thoracic and Lumbar Spine Fractures and Dislocations. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## MRI for Orthopaedics: Sequences, Reading Order and the Spine
 Department: Imaging & Radiology · Status: **draft** · Updated 2026-12-04
 
@@ -342,6 +364,28 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Paediatric Fractures: Principles & Salter-Harris
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 42 Pediatric Orthopaedic Surgery: General Principles; Ch. 43 Pediatric Shoulder; Ch. 45 Pediatric Forearm. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Cervical Spine Fractures & Dislocations
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 8 Cervical Spine Injuries. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## X-ray Measurements: Angles, Indices and Normal Values
 Department: Imaging & Radiology · Status: **draft** · Updated 2026-12-04
 
@@ -478,6 +522,39 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Midfoot: Lisfranc, Navicular & Cuboid Injuries
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 41 Midfoot and Forefoot Fractures and Dislocations. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Hip Dislocation & Femoral Head Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 27 Hip Dislocations, Ch. 28 Femoral Head Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Hand Fractures: Metacarpals, Thumb & Phalanges
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 24 Metacarpal and Phalangeal Fractures and Dislocations. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## Choosing a Dressing: Wound Colour, Moisture, Change Interval
 Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
 
@@ -542,6 +619,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Perilunate & Lunate Dislocations
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 23 Wrist Fractures (Carpal instability). Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## Tibial Plateau Fractures
 Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
 
@@ -552,6 +640,41 @@ Specific checkpoints:
 
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Metatarsal & Toe Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 41 Midfoot and Forefoot Fractures and Dislocations. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## AC and SC Joint Injuries
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 12 Acromioclavicular and Sternoclavicular Joint Injuries. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Dressings Explained: One by One
+Department: Ward & Patient Management · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Application steps and change intervals for alginate, foam, hydrocolloid, hydrogel, moist saline gauze and transparent film are paraphrased from Wound Care Made Incredibly Visual, 2nd ed., Ch. 4 pp. 47 to 49. Follow your unit protocol and the manufacturer instructions.
+- [ ] Cards for dry gauze, non-adherent contact layers, antimicrobial (silver, iodine) dressings, negative pressure therapy and compression are standard nursing and surgical practice, not paraphrased from a single cited page: consultant or wound-care nurse to confirm and add local product names.
+- [ ] No dressing is a substitute for debridement, infection control, offloading or treating the cause.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams and Wilkins; 2011. (Supplied by the app owner; cited by chapter and printed page.) (2nd edition, 2011)
 
 ## Open Fractures — Emergency Management
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
@@ -590,6 +713,17 @@ Department: Fracture Management & Planning · Status: **draft** · Updated 2026-
 
 Specific checkpoints:
 - [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 21 Radius and Ulna Shaft Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Scapula Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 13 Scapula Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 
@@ -635,6 +769,17 @@ Sources:
 - Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
+## Subtrochanteric Femur Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 31 Subtrochanteric Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
 ## Neurovascular Assessment & Documentation
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
