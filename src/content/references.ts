@@ -178,6 +178,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Flatow E, Colvin AC, editors. QuickRef Orthopaedic Procedures Atlas. Rosemont, IL: American Academy of Orthopaedic Surgeons; 2015.'
   },
   {
+    id: 'werd2017', kind: 'textbook', version: '2nd edition, 2017',
+    citation: 'Werd MB, Knight EL, Langer PR, editors. Athletic Footwear and Orthoses in Sports Medicine. 2nd ed. Cham: Springer International Publishing; 2017. doi:10.1007/978-3-319-52136-7.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
