@@ -29,6 +29,7 @@ import { acetabulumPatterns } from './fixation/acetabulum-patterns';
 import { woundDressingSelection } from './ward/wound-dressing-selection';
 import { femurShaftChild } from './casualty/femur-shaft-child';
 import { whichTest } from './imaging/which-test';
+import { hipDislocation, shoulderDislocation } from './trauma/dislocations';
 import { ankleFracture, pilonFracture, calcaneusFracture, talusFracture, midfootInjury, forefootFracture } from './trauma/ankle-foot';
 import { patellaFracture, tibialPlateauFracture, tibialShaftFracture } from './trauma/knee-leg';
 import { femoralNeckFracture, intertrochantericFracture, femoralShaftFracture, distalFemurFracture } from './trauma/hip';
@@ -46,7 +47,7 @@ import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, clavicleFracture, proximalHumerusFracture, humeralShaftFracture, distalHumerusFracture, elbowDislocation, olecranonFracture, radialHeadFracture, forearmShaftFracture, distalRadiusFracture, scaphoidFracture, femoralNeckFracture, intertrochantericFracture, femoralShaftFracture, distalFemurFracture, patellaFracture, tibialPlateauFracture, tibialShaftFracture, ankleFracture, pilonFracture, calcaneusFracture, talusFracture, midfootInjury, forefootFracture, whichTest, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
+  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, clavicleFracture, proximalHumerusFracture, humeralShaftFracture, distalHumerusFracture, elbowDislocation, olecranonFracture, radialHeadFracture, forearmShaftFracture, distalRadiusFracture, scaphoidFracture, femoralNeckFracture, intertrochantericFracture, femoralShaftFracture, distalFemurFracture, patellaFracture, tibialPlateauFracture, tibialShaftFracture, ankleFracture, pilonFracture, calcaneusFracture, talusFracture, midfootInjury, forefootFracture, hipDislocation, shoulderDislocation, whichTest, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
 ].sort((a, b) => a.order - b.order);
 
 import { ASSETS } from './assets';
