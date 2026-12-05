@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DEPT_MAP, GROUPS, TOPICS, topicsIn } from '../content';
 import { CLASSIFICATIONS } from '../content/classifications';
+import { TOOLS } from '../content/tools';
 import { WORKFLOWS } from '../content/workflows';
 import { Icon } from '../components/Icon';
 import { SectionTitle, TopicRow } from '../components/ui';
@@ -17,13 +18,13 @@ export function LibraryPage() {
       <SearchBox />
       {GROUPS.map((g) => {
         const ds = g.depts.map((id) => DEPT_MAP[id]);
-        const total = ds.reduce((a, d) => a + topicsIn(d.id).length, 0);
+        const total = ds.reduce((a, d) => a + (d.id === 'toolkit' ? TOOLS.length : topicsIn(d.id).length), 0);
         return (
           <div key={g.id} className="stack">
             <SectionTitle icon={g.icon} title={`${g.num} · ${g.title}`} />
             <div className="card list">
               {ds.map((d) => {
-                const n = topicsIn(d.id).length;
+                const n = d.id === 'toolkit' ? TOOLS.length : topicsIn(d.id).length;
                 const to = d.id === 'toolkit' ? '/tools' : `/dept/${d.id}`;
                 return (
                   <Link key={d.id} to={to} className="list-item">
@@ -49,6 +50,8 @@ export function LibraryPage() {
     </div>
   );
 }
+
+const ORDER = ['Shoulder & arm', 'Elbow & forearm', 'Wrist & hand', 'Pelvis & hip', 'Thigh & knee', 'Leg & ankle', 'Foot', 'Dislocations', 'Children', 'Spine'];
 
 export function DepartmentPage() {
   const { id } = useParams();
@@ -80,6 +83,7 @@ export function DepartmentPage() {
   const base = q.trim() ? search(q, d.id).flatMap((h) => (h.kind === 'topic' ? [h.topic] : [])) : all;
   const list = base.filter((t) => (!region || t.region === region) && (!emerg || t.emergency));
 
+  const grouped = !q.trim() && !region && !emerg && regions.length > 1 && list.length > 8;
   return (
     <div className="stack">
       <div className="crumbs"><Link to="/library">Library</Link> › {d.title}</div>
@@ -99,9 +103,21 @@ export function DepartmentPage() {
         <button className={`chip${emerg ? ' on' : ''}`} onClick={() => setEmerg(!emerg)}><Icon name="Siren" size={14} /> Emergencies</button>
         {regions.map((r) => <button key={r} className={`chip${region === r ? ' on' : ''}`} onClick={() => setRegion(region === r ? null : r)}>{r}</button>)}
       </div>
-      <div className="card list">
-        {list.length ? list.map((t) => <TopicRow key={t.id} topic={t} />) : <div className="empty">No topics match these filters.</div>}
-      </div>
+      {grouped ? (
+        ORDER.filter((r) => regions.includes(r)).concat(regions.filter((r) => !ORDER.includes(r))).map((r) => {
+          const items = list.filter((t) => t.region === r);
+          return items.length ? (
+            <div key={r} className="stack" style={{ gap: 8 }}>
+              <h2 className="region-h"><span>{r}</span><span className="tiny muted">{items.length}</span></h2>
+              <div className="card list">{items.map((t) => <TopicRow key={t.id} topic={t} />)}</div>
+            </div>
+          ) : null;
+        })
+      ) : (
+        <div className="card list">
+          {list.length ? list.map((t) => <TopicRow key={t.id} topic={t} />) : <div className="empty">No topics match these filters.</div>}
+        </div>
+      )}
       {d.planned.length > 0 && (
         <details className="card pad">
           <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Coming next in this department</summary>

@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-layout3', date: '2026-12-05', kind: 'app', title: 'Fracture list grouped by body region; toolkit count fixed', body: 'The fracture department now groups cards under Shoulder and arm, Elbow and forearm, Wrist and hand, Pelvis and hip, Thigh and knee, Leg and ankle, Foot, Dislocations, Children and Spine. Library shows the real number of tools.', to: '/dept/fracture' },
   { id: 'f-layout2', date: '2026-12-05', kind: 'app', title: 'New topic layout: Key points box, numbered coloured sections', body: 'Every topic now opens with a numbered Key points box. Sections are numbered and colour-coded (assess, classify, manage, after, pitfalls), and fracture cards show real classification tables.', to: '/library' },
   { id: 'f-classify1', date: '2026-12-05', kind: 'topic', title: 'Classification tables and quick boxes in 14 fracture cards', body: 'Neer, Allman, Mason, Schatzker, Weber, Rockwood, Mayfield, Salter-Harris, Young-Burgess, Hawkins, Mayo and more now show as tables with the usual plan, plus a one-line box at the top.', to: '/library' },
   { id: 'f-quiz3', date: '2026-12-05', kind: 'topic', title: 'More Test Yourself cases in 15 topics', body: 'A third case question added to primary survey, joint exam, talus, cervical spine, shoulder exam, olecranon, pilon, Lisfranc, perilunate, forefoot, AC/SC, scapula, hip implants, subtrochanteric and tension band topics.', to: '/library' },

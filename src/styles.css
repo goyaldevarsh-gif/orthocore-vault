@@ -541,3 +541,7 @@ a.badge { text-decoration: none; cursor: pointer; }
 .tone-amber { border-left-color: #e0a030; } .tone-amber .sec-n { background: var(--amber-bg); color: var(--amber); }
 .tone-navy { border-left-color: var(--navy-2); }
 .toc .toc-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 0.74em; font-weight: 800; margin-right: 8px; }
+
+.region-h { display: flex; align-items: center; justify-content: space-between; margin: 10px 4px 0; font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-d); }
+.region-h::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--teal); margin-right: 8px; }
+.region-h span:first-child { flex: 1; }
