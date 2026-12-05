@@ -144,6 +144,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Cassar-Pullicino VN, Davies AM, editors. Measurements in Musculoskeletal Radiology. Medical Radiology: Diagnostic Imaging. Berlin: Springer-Verlag; 2020. ISBN 978-3-540-43853-3. (Supplied by the app owner; cited by chapter and printed page.)'
   },
   {
+    id: 'skaggs2021', kind: 'textbook', version: '2nd edition, 2021',
+    citation: 'Skaggs DL, Flynn JM, Kocher MS, Noonan KJ, Vitale MG, editors. Staying Out of Trouble in Pediatric Orthopaedics. 2nd ed. Philadelphia: Wolters Kluwer; 2021. ISBN 978-1-975103-95-8. (Supplied by the app owner; cited by chapter and section.)'
+  },
+  {
     id: 'who-ssi2018', kind: 'guideline', version: 'Second edition, 2018',
     citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5.',
     url: 'https://www.who.int/publications/i/item/9789241550475'
