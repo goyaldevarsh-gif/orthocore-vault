@@ -171,6 +171,19 @@ Sources:
 - Burgess AR, Eastridge BJ, Young JW, et al. Pelvic ring disruptions: effective classification system and treatment protocols. J Trauma. 1990;30(7):848-856. (1990)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 
+## Hip Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Methods follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 7 (pp. 216-237); consultant to confirm the preferred set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Open Fractures — Emergency Management
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -189,6 +202,19 @@ Sources:
 - Brumback RJ, Jones AL. Interobserver agreement in the classification of open fractures of the tibia. The results of a survey of two hundred and forty-five orthopaedic surgeons. J Bone Joint Surg Am. 1994;76(8):1162-1166. (1994)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 
+## Wrist and Hand Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Methods follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 6 (pp. 168-184); consultant to confirm the preferred set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Acute Compartment Syndrome
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -202,6 +228,19 @@ Sources:
 - British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities. London: BOA; 2014, updated July 2025. (BOAST, published July 2014, updated July 2025)
 - McQueen MM, Court-Brown CM. Compartment monitoring in tibial fractures. The pressure threshold for decompression. J Bone Joint Surg Br. 1996;78(1):99-104. (1996)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+
+## Elbow Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Methods follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 5 (pp. 118-143); consultant to confirm the preferred set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 
 ## Neurovascular Assessment & Documentation
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
