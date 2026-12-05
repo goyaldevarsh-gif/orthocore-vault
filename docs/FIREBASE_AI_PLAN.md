@@ -18,6 +18,8 @@ Until the values below exist, the app works fully on the device (reading, search
 8. **Give yourself the admin role.** Sign in once on the live site, then Firestore > `users` > your uid document > change `role` from `reader` to `admin`.
 
 ## Where to paste the values
+The project `orthocore-vault` already exists and its public web config is built into the deploy workflow. Only the reCAPTCHA key (step 5) still needs to be added as a repo Variable; the table below is for changing any value later.
+
 GitHub repo `orthocore-vault` > Settings > Secrets and variables > Actions > **Variables** tab > New repository variable. Add these five names exactly:
 
 | Variable | Value |

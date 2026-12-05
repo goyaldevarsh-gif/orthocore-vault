@@ -23,12 +23,12 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # OrthoCore's OWN Firebase project. Values come from this repo's Settings > Secrets and variables > Actions > Variables.
+          # OrthoCore's OWN Firebase project (orthocore-vault). Repo Variables override these defaults; the reCAPTCHA key is set as a Variable.
           # Public by design (access is enforced by Firestore rules). Empty = the app runs on-device only, no sign-in.
-          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY || 'AIzaSyC2G19ImV2c6gnHlm726cvBWjSHcixTd8Y' }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN || 'orthocore-vault.firebaseapp.com' }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID || 'orthocore-vault' }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID || '1:60475035837:web:0370c23ba411d08d3da7d4' }}
           VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
