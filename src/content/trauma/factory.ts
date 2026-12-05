@@ -7,7 +7,7 @@ export interface FractureSpec {
   title: string;
   summary: string;
   aliases: string[];
-  region: 'Shoulder & arm' | 'Elbow & forearm' | 'Wrist & hand' | 'Pelvis & hip' | 'Thigh & knee' | 'Leg & ankle' | 'Foot' | 'Dislocations';
+  region: 'Shoulder & arm' | 'Elbow & forearm' | 'Wrist & hand' | 'Pelvis & hip' | 'Thigh & knee' | 'Leg & ankle' | 'Foot' | 'Dislocations' | 'Children';
   order: number;
   /** Chapter in the Handbook of Fractures, e.g. 'Ch. 11 Clavicle Fractures'. */
   chapter: string;
