@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-whichtest', date: '2026-12-05', kind: 'topic', title: 'Which imaging test when', body: 'X-ray, CT, ultrasound, MRI or bone scan: what each is best for, when a normal X-ray is not enough, and the stress views.', to: '/topic/which-imaging-test' },
   { id: 'f-femchild', date: '2026-12-05', kind: 'topic', title: 'Child femur fracture: treatment by age', body: 'Pavlik, spica, traction, flexible nails or locked nail by age, acceptable deformity limits and how to apply a spica safely.', to: '/topic/femur-shaft-child' },
   { id: 'f-wounddress', date: '2026-12-05', kind: 'topic', title: 'Choosing a dressing', body: 'Red, yellow, black wound colours, which dressing for which wound, how to apply it and when to change it.', to: '/topic/wound-dressing-selection' },
   { id: 'f-acet', date: '2026-12-05', kind: 'topic', title: 'Acetabular fracture patterns + sharper quizzes', body: 'A one-table guide to reading the six main acetabular patterns, plus new case-based Test Yourself questions in pelvic trauma, polytrauma, open fractures and compartment syndrome. Quiz options now reshuffle and show a score.', to: '/topic/acetabulum-patterns' },

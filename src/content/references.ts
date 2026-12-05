@@ -160,6 +160,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Flynn JM, Skaggs DL, Waters PM, editors. Rockwood and Wilkins Fractures in Children. 9th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8654-0. (Supplied by the app owner; cited by chapter and printed page.)'
   },
   {
+    id: 'grainger-msk', kind: 'textbook', version: 'Section C, Ch. 38 (edition not stated in the extract)',
+    citation: 'Kapoor G. Current status of imaging of the musculoskeletal system. In: Grainger and Allison’s Diagnostic Radiology: A Textbook of Medical Imaging, Section C The Musculoskeletal System, Ch. 38, pp. 969-975. Elsevier. (Supplied by the app owner as an orthopaedic extract.)'
+  },
+  {
     id: 'who-ssi2018', kind: 'guideline', version: 'Second edition, 2018',
     citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5.',
     url: 'https://www.who.int/publications/i/item/9789241550475'

@@ -28,6 +28,7 @@ import { supracondylarChild } from './casualty/supracondylar-child';
 import { acetabulumPatterns } from './fixation/acetabulum-patterns';
 import { woundDressingSelection } from './ward/wound-dressing-selection';
 import { femurShaftChild } from './casualty/femur-shaft-child';
+import { whichTest } from './imaging/which-test';
 import { forearmOrif } from './ot/forearm-orif';
 import { interlockingNailing } from './fixation/interlocking-nailing';
 import { mriBasics } from './imaging/mri-basics';
@@ -39,7 +40,7 @@ import { secondarySurvey, crushInjury, immobilisation, referral, closedFracture 
 export const TOPICS: Topic[] = [
   primarySurvey, secondarySurvey, polytrauma, pelvicTrauma, openFractures, compartmentSyndrome,
   neurovascular, dislocations, reduction, spinalInjury, crushInjury, immobilisation, referral, closedFracture,
-  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
+  dressingTrolley, footwearOrthoses, slabsCasts, traction, braces, externalFixation, examApproach, kneeExam, shoulderExam, hipExam, wristHandExam, elbowExam, footAnkleExam, spineExam, otChecklist, suturing, forearmOrif, whichTest, femurShaftChild, woundDressingSelection, acetabulumPatterns, supracondylarChild, imagingMeasurements, interlockingNailing, mriBasics, hipApproaches, femurApproaches
 ].sort((a, b) => a.order - b.order);
 
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
