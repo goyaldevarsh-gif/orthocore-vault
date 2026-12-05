@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-measure', date: '2026-12-05', kind: 'topic', title: 'X-ray measurements and normal values', body: 'Cobb, centre-edge, neck-shaft angle, patellar height, limb alignment, Bohler and glenoid defect: how to draw each and the cut-offs.', to: '/topic/radiograph-measurements' },
   { id: 'f-nail', date: '2026-12-05', kind: 'topic', title: 'Interlocking nailing: tibia and femur', body: 'Entry point, reaming, nail length, distal locking with a perfect circle, rotation checks, dynamization and broken drill bit, from Tanna.', to: '/topic/interlocking-nailing' },
   { id: 'f-shoulder2', date: '2026-12-05', kind: 'topic', title: 'Shoulder: cuff signs, dislocation, frozen shoulder', body: 'More rotator cuff signs (lag, hornblower, bear-hug), the Bankart lesion and arm position after reduction, and the ISAKOS frozen shoulder terms, from Shoulderology.', to: '/topic/shoulder-examination' },
   { id: 'f-footwear', date: '2026-12-05', kind: 'topic', title: 'Footwear and foot orthoses', body: 'Shoe fit checks, which shoe suits which foot, and insole and shoe advice for common foot problems.', to: '/topic/footwear-orthoses' },
