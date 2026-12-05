@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma13', date: '2026-12-05', kind: 'topic', title: 'Spine cards: thoracolumbar and cervical', body: 'Stability, TLICS thresholds, Chance fracture, odontoid, Jefferson, hangman and facet dislocation, with when to call the spinal team.', to: '/topic/thoracolumbar-spine-fracture' },
   { id: 'f-trauma12', date: '2026-12-05', kind: 'topic', title: 'Paediatric fracture principles', body: 'Salter-Harris, remodelling and acceptable deformity by age, buckle and greenstick care, forearm casting, and child abuse red flags.', to: '/topic/paediatric-fracture-principles' },
   { id: 'f-trauma11', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: AC/SC joint and scapula', body: 'Rockwood grades, posterior SC dislocation warning, scapula and glenoid indications.', to: '/topic/ac-sc-joint-injury' },
   { id: 'f-trauma10', date: '2026-12-05', kind: 'topic', title: 'Hand fracture card', body: 'Metacarpal angulation limits, rotation check, Bennett/Rolando, PIP injuries, mallet and jersey finger, protected position.', to: '/topic/hand-fracture' },
