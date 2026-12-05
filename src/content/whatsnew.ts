@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma7', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: ankle, pilon, calcaneus, talus', body: 'Ankle: reduction, mortise measurements, Weber, syndesmosis. Pilon: staged fixation. Calcaneus and talus: when to operate, Hawkins and osteonecrosis.', to: '/topic/ankle-fracture' },
   { id: 'f-trauma6', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: patella, tibial plateau, tibia shaft', body: 'Extensor mechanism test, Schatzker types and staged fixation, acceptable cast alignment, nail technique and compartment syndrome.', to: '/topic/tibial-shaft-fracture' },
   { id: 'f-trauma5', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral shaft, distal femur', body: 'Nail or damage control, entry options, ipsilateral neck fracture, and distal femur fixation including periprosthetic fractures.', to: '/topic/femoral-shaft-fracture' },
   { id: 'f-trauma4', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral neck, intertrochanteric', body: 'Displaced versus nondisplaced decisions, stress fractures, replacement versus fixation, sliding hip screw versus nail and tip-apex distance.', to: '/topic/hip-fracture-femoral-neck' },
