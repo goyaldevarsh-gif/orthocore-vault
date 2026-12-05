@@ -280,3 +280,59 @@ export const subtrochantericFracture = fractureTopic({
     { q: 'What deformity commonly occurs in the proximal fragment?', options: ['Flexion and abduction (varus tendency)', 'Extension and adduction', 'None', 'Internal rotation only'], answer: 0, explain: 'Muscle pull flexes and abducts the proximal fragment; control it at reduction.' }
   ]
 });
+
+export const pelvicRingFracture = fractureTopic({
+  id: 'pelvic-ring-fracture',
+  title: 'Pelvic Ring Fractures: Classify and Fix',
+  summary: 'After the emergency (binder, resuscitation: see Pelvic Trauma), this is the definitive card: Young-Burgess patterns, which ones are stable, and how the ring is fixed.',
+  aliases: ['pelvic fracture', 'Young Burgess', 'APC', 'lateral compression', 'vertical shear', 'open book', 'symphysis diastasis', 'sacroiliac dislocation', 'iliosacral screw', 'sacral fracture', 'Denis', 'Tile', 'inlet outlet view', 'Morel-Lavallee', 'pubic ramus fracture'],
+  region: 'Pelvis & hip', order: 7, chapter: 'Ch. 25 Pelvic Ring Fractures',
+  related: ['pelvic-trauma', 'acetabulum-patterns', 'polytrauma'],
+  glance: [
+    'Stability comes from the posterior sacroiliac ligament complex (short and long posterior ligaments) plus the sacrotuberous and sacrospinous ligaments. The symphysis alone adds little.',
+    'Symphyseal diastasis under 2.5 cm: symphysis alone. Over 2.5 cm: sacrospinous ligaments torn too (rotationally unstable). All posterior ligaments torn: vertically unstable.',
+    'Elderly patients break the pelvis with minimal trauma (mostly rami); young patients with high energy. Mortality of unstable fractures is high (stable patients about 3%, unstable about 38%).'
+  ],
+  assess: [
+    'Emergency first: see the Pelvic Trauma card (binder at the greater trochanters, haemorrhage control, major haemorrhage protocol).',
+    'Perineum for open wounds, rectal examination, vaginal examination in women, blood at the urethral meatus or a high-riding prostate (urethral injury: retrograde urethrogram). Do not miss a missed rectal or vaginal tear.',
+    'Neurology: L5 and S1 are most commonly affected.',
+    'X-ray: AP pelvis, inlet (tube 60 degrees caudal) for anteroposterior displacement and rotation, outlet (45 degrees cephalad) for vertical displacement. CT for the posterior ring and sacrum.',
+    'Instability signs: sacroiliac displacement over 5 mm in any plane, posterior gap rather than impaction, avulsion of the L5 transverse process, lateral sacrum or ischial spine.'
+  ],
+  classify: { name: 'Young-Burgess (mechanism)', key: 'LC I sacral impaction (stable); LC II crescent iliac wing fracture; LC III windswept (contralateral open book). APC I symphysis under 2.5 cm; APC II over 2.5 cm, anterior SI joint widened (open book, vertically stable); APC III complete posterior disruption. VS vertical displacement. CM combined.' },
+  manage: {
+    head: ['Situation', 'Usual treatment'],
+    rows: [
+      ['Most LC-I and APC-I (symphysis under 2.5 cm)', 'Non-operative: protected weight bearing with a frame or crutches; serial X-rays after mobilisation. If the posterior ring displaces over 1 cm, stop weight bearing and consider surgery.'],
+      ['Absolute surgical indications', 'Open pelvic fracture or visceral perforation; open-book or vertically unstable fracture with haemodynamic instability.'],
+      ['Relative indications', 'Symphyseal diastasis over 2.5 cm, leg-length discrepancy over 1.5 cm, rotational deformity, sacral displacement over 1 cm, intractable pain.'],
+      ['Resuscitative stage', 'Binder or anterior external fixator (iliac crest pins or supra-acetabular pins) controls the ring in an unstable patient; external fixation cannot definitively treat posteriorly unstable injuries.'],
+      ['Definitive fixation', 'Symphysis: plate. Iliac wing: lag screws and neutralisation plates. Sacroiliac dislocation: iliosacral screws or anterior SI plate. Sacral fracture: noncompressive iliosacral screws or plate (transiliac bar can compress nerves). Bilateral posterior injuries: posterior screws or lumbopelvic fixation.']
+    ]
+  },
+  technique: [
+    'Percutaneous posterior fixation lowers infection risk when there is a Morel-Lavallée lesion (degloving, colonised in up to a third): debride thoroughly first.',
+    'Open injuries: priority is haemorrhage control, then rectum, anus, vagina and urogenital evaluation; colostomy if the faecal stream contacts an open wound.'
+  ],
+  aftercare: [
+    'Pulmonary hygiene and early mobilisation; VTE prophylaxis (mechanical plus chemical if allowed; caval filter in high-risk patients who cannot be anticoagulated).',
+    'Partial weight bearing on the affected side for at least 6 weeks, full weight bearing by about 12 weeks (weight bearing as tolerated is supported for low-energy LC-I).'
+  ],
+  complications: [
+    'Haemorrhage (APC injuries bleed the most), urological injury (up to 20%), neurological injury (Denis I sacral fractures 6%, II 28%, III 57%).',
+    'VTE, infection, malunion and nonunion (chronic pain, limb length difference, sitting problems), long-term sexual and urinary dysfunction.',
+    'Mortality drivers: posterior disruption (APC III, VS, LC III), head or abdominal injury, shock, transfusion volume, open injury.'
+  ],
+  pitfalls: [
+    'Rocking or springing the pelvis (re-starts bleeding).',
+    'Missing urethral, rectal or vaginal injury.',
+    'Treating "just rami fractures" in the elderly without checking the posterior ring on CT.',
+    'Using an anterior external fixator as definitive treatment for a posteriorly unstable pelvis.'
+  ],
+  quiz: [
+    { q: 'A pedestrian has symphyseal diastasis of 3.5 cm with widened anterior SI joints, posterior ligaments intact and stable haemodynamics. Which Young-Burgess type?', options: ['APC I', 'APC II (open book, vertically stable)', 'LC I', 'VS'], answer: 1, explain: 'More than 2.5 cm of diastasis with intact posterior ligaments is APC II.' },
+    { q: 'A man has blood at the meatus after a pelvic fracture. What next?', options: ['Pass a urinary catheter immediately', 'Retrograde urethrogram before catheterisation (urethral injury suspected)', 'Ignore', 'CT head'], answer: 1, explain: 'Blood at the meatus suggests urethral injury; catheterising blindly can worsen it.' },
+    { q: 'Which is NOT an indication for pelvic surgery?', options: ['Open pelvic fracture', 'Symphyseal diastasis of 4 cm', 'LC-I sacral impaction with stable ring', 'Vertically unstable fracture with shock'], answer: 2, explain: 'Most LC-I fractures are stable and managed non-operatively.' }
+  ]
+});

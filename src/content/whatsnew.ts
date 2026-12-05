@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma15', date: '2026-12-05', kind: 'topic', title: 'Pelvic ring fractures: classify and fix', body: 'Young-Burgess patterns, stability signs, which fractures are non-operative, resuscitative versus definitive fixation, urethral and neurological injuries.', to: '/topic/pelvic-ring-fracture' },
   { id: 'f-implants2', date: '2026-12-05', kind: 'topic', title: 'Implants: hip fracture implants, wires and tension band', body: 'DHS versus cephalomedullary nail versus arthroplasty with the rules that stop cutout, and K-wire, cerclage and tension band principles.', to: '/topic/hip-fracture-implants' },
   { id: 'f-implants1', date: '2026-12-05', kind: 'topic', title: 'Implants explained: plates and screws', body: 'Absolute versus relative stability, plate functions (compression, neutralisation, buttress, bridge, locking), lag screw technique and common screw patterns.', to: '/topic/plate-fixation' },
   { id: 'f-dressmat', date: '2026-12-05', kind: 'topic', title: 'Dressings explained one by one', body: 'Gauze, non-adherent, saline gauze, hydrogel, hydrocolloid, alginate, foam, film, silver/iodine, NPWT and compression: what, how to apply, pitfalls.', to: '/topic/dressing-materials' },
