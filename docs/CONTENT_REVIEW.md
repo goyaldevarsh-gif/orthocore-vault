@@ -113,7 +113,7 @@ Sources:
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
-- [ ] Specific reduction techniques (to be added with stepwise illustrations in a later update) need consultant sign-off.
+- [ ] Specific reduction techniques are in Reduction Manoeuvres; they need consultant sign-off.
 - [ ] Procedural sedation must follow local policy — this topic deliberately gives no drug doses.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
@@ -122,6 +122,21 @@ Sources:
 - Mills WJ, Barei DP, McNair P. The value of the ankle-brachial index for diagnosing arterial injury after knee dislocation: a prospective study. J Trauma. 2004;56(6):1261-1265. (2004)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
+## Reduction Manoeuvres: Step by Step
+Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Consultant to confirm the preferred manoeuvres and their order for this department.
+- [ ] Sedation and analgesia are intentionally not specified: follow local policy.
+- [ ] Add step-by-step figures once licensed or consultant-reviewed images are available.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+- Mills WJ, Barei DP, McNair P. The value of the ankle-brachial index for diagnosing arterial injury after knee dislocation: a prospective study. J Trauma. 2004;56(6):1261-1265. (2004)
 
 ## Spinal Injury — Initial Assessment
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04

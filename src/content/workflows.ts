@@ -13,7 +13,7 @@ export const WORKFLOWS: Workflow[] = [
       { label: 'Limb threats', topics: ['open-fractures', 'compartment-syndrome', 'neurovascular-assessment', 'crush-injury'] },
       { label: 'Imaging', topics: ['closed-fracture-assessment', 'spinal-injury'], note: 'Full imaging department: phase 6' },
       { label: 'Classification', topics: ['open-fractures', 'pelvic-trauma'], note: 'Classification toolkit: phase 7' },
-      { label: 'Management', topics: ['dislocations', 'open-fractures', 'polytrauma'] },
+      { label: 'Management', topics: ['dislocations', 'reduction-manoeuvres', 'open-fractures', 'polytrauma'] },
       { label: 'Immobilisation', topics: ['emergency-immobilisation'], note: 'Plaster & casts department: phase 2' },
       { label: 'Referral / Admission', topics: ['referral-escalation'] }
     ]

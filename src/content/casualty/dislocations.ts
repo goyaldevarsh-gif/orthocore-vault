@@ -14,12 +14,12 @@ export const dislocations: Topic = {
   review: {
     ...DRAFT,
     checkpoints: [
-      'Specific reduction techniques (to be added with stepwise illustrations in a later update) need consultant sign-off.',
+      'Specific reduction techniques are in Reduction Manoeuvres; they need consultant sign-off.',
       'Procedural sedation must follow local policy — this topic deliberately gives no drug doses.'
     ]
   },
   references: ['mills2004', 'rockwood10', 'campbell14'],
-  related: ['neurovascular-assessment', 'emergency-immobilisation', 'closed-fracture-assessment', 'referral-escalation'],
+  related: ['reduction-manoeuvres', 'neurovascular-assessment', 'emergency-immobilisation', 'closed-fracture-assessment', 'referral-escalation'],
   sections: [
     {
       id: 'overview',
