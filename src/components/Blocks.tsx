@@ -104,32 +104,59 @@ export function Checklist({ id, title, items }: { id: string; title: string; ite
   );
 }
 
-function Quiz({ items, keyBase }: { items: QuizItem[]; keyBase: string }) {
-  return <div className="stack">{items.map((q, i) => <QuizQ key={i} q={q} k={`quiz:${keyBase}:${i}`} />)}</div>;
+function shuffled(n: number): number[] {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
 
-function QuizQ({ q, k }: { q: QuizItem; k: string }) {
-  const [pick, setPick] = useState<number | null>(null);
+function Quiz({ items, keyBase }: { items: QuizItem[]; keyBase: string }) {
+  const [round, setRound] = useState(0);
+  const [results, setResults] = useState<Record<number, boolean>>({});
+  const answered = Object.keys(results).length;
+  const right = Object.values(results).filter(Boolean).length;
+  const finished = answered === items.length && items.length > 1;
+  return (
+    <div className="stack">
+      {items.length > 1 && <div className="muted" style={{ fontSize: 13 }}>{answered} of {items.length} answered · {right} correct</div>}
+      {items.map((q, i) => (
+        <QuizQ key={`${round}:${i}`} q={q} k={`quiz:${keyBase}:${i}`} n={i + 1} onResult={(ok) => setResults((r) => ({ ...r, [i]: ok }))} />
+      ))}
+      {finished && (
+        <div className="callout pearl">
+          <Icon name={right === items.length ? 'Check' : 'Info'} />
+          <div><b>{right} of {items.length} correct. </b>{right === items.length ? 'Solid. Options reshuffle if you go again.' : 'Reread the explanations on the ones you missed, then retry: the options reshuffle.'}
+            <div><button className="btn ghost" style={{ marginTop: 6 }} onClick={() => { setResults({}); setRound((r) => r + 1); }}><Icon name="RotateCcw" size={16} /> Retry all</button></div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function QuizQ({ q, k, n, onResult }: { q: QuizItem; k: string; n: number; onResult: (ok: boolean) => void }) {
+  const [order] = useState(() => shuffled(q.options.length));
+  const [pick, setPick] = useState<number | null>(null); // original option index
   const choose = (i: number) => {
     if (pick !== null) return;
     setPick(i);
+    onResult(i === q.answer);
     if (i === q.answer && award(k, XP_RULES.quizRight)) toast(`+${XP_RULES.quizRight} XP · correct`);
   };
   return (
     <div className="card pad">
-      <div className="quiz-q">{q.q}</div>
-      {q.options.map((o, i) => (
+      <div className="quiz-q">{n}. {q.q}</div>
+      {order.map((i) => (
         <button key={i} className={`quiz-opt${pick !== null && i === q.answer ? ' right' : ''}${pick === i && i !== q.answer ? ' wrong' : ''}`} onClick={() => choose(i)} aria-pressed={pick === i}>
-          {o}
+          {q.options[i]}
         </button>
       ))}
       {pick !== null && (
         <div className="callout pearl" style={{ marginTop: 8 }}>
           <Icon name={pick === q.answer ? 'Check' : 'Info'} />
-          <div><b>{pick === q.answer ? 'Correct. ' : 'Not quite. '}</b>{q.explain}</div>
+          <div><b>{pick === q.answer ? 'Correct. ' : `Not quite. The answer is: ${q.options[q.answer]}. `}</b>{q.explain}</div>
         </div>
       )}
-      {pick !== null && <button className="btn ghost" onClick={() => setPick(null)}>Try again</button>}
     </div>
   );
 }
