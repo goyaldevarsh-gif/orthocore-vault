@@ -13,7 +13,7 @@ export const shoulderExam: Topic = {
     ...DRAFT,
     checkpoints: ['Tests and interpretations follow Pandey & Shah, Musculoskeletal Examination 2e, Ch. 4 (pp. 91-106); consultant to confirm the preferred set.']
   },
-  references: ['pandey2022', 'rockwood10', 'campbell14'],
+  references: ['pandey2022', 'rockwood10', 'campbell14', 'itoi2023'],
   related: ['msk-exam-approach', 'reduction-manoeuvres', 'neurovascular-assessment'],
   sections: [
     {
@@ -69,6 +69,63 @@ export const shoulderExam: Topic = {
         { t: 'warning', text: 'These tests are less accurate individually than they sound. Combine several, use the history, and confirm with imaging. A massive cuff tear can cause pseudoparalysis (cannot lift the arm beyond about 40–50°).' }
       ],
       refs: ['pandey2022', 'rockwood10', 'campbell14']
+    },
+    {
+      id: 'itoi-cuff',
+      kind: 'assessment',
+      title: 'Rotator Cuff Signs (Shoulderology)',
+      quick: [
+        { t: 'p', text: 'A second source for the cuff examination: Itoi, Shoulderology, Ch. 2 (Physical Examination), section 5, PDF pp. 32-43. Paraphrased; it adds a few signs and a way to separate infraspinatus from teres minor.' },
+        { t: 'table', caption: 'Pain signs and tendon-specific signs', head: ['Sign', 'How', 'What it means'], rows: [
+          ['Painful arc', 'Pain during active elevation or lowering of the arm.', 'Mechanical impingement between acromion and cuff.'],
+          ['Impingement sign', 'Pain during passive elevation and lowering. Hold the scapula still. Neer: pain near 90° of elevation, done in internal and in external rotation to localise the site. Hawkins: internally rotate with the arm at 90° flexion (or 90° abduction).', 'Pain on passive movement. If a subacromial local anaesthetic injection abolishes it, the book calls this a positive impingement test.'],
+          ['Supraspinatus palpation', 'With the arm hanging and the shoulder extended, the tendon comes forward from under the acromion. Rotate the arm and feel for a defect.', 'The book reports palpation for a full-thickness supraspinatus tear is as accurate as MRI or ultrasound.'],
+          ['Empty can / full can', 'Both arms at 90° in the scapular plane, thumbs down (empty can) or up (full can); resist a downward push.', 'Weakness: supraspinatus tear. Full can causes less pain. Book gives accuracy 75% (full can) and 70% (empty can), no significant difference.'],
+          ['External rotation lag', 'Hold the arm in passive maximum external rotation at the side, ask the patient to keep it there.', 'Arm drifts back: infraspinatus tear.'],
+          ['Hornblower and dropping signs', 'Hornblower: the patient can only bring the hand to the mouth by lifting the elbow high with the wrist extended. Dropping: passively place the arm in abduction and external rotation, let go.', 'Positive when the teres minor is also torn. The book reads lag under 40°, negative hornblower and negative dropping as infraspinatus only; lag over 40° with both signs positive as infraspinatus plus teres minor.'],
+          ['Lift-off and internal rotation lag', 'Hand on the lumbar back; lift it off actively (lift-off) or hold it passively lifted and let go (lag).', 'Cannot lift or the hand drops back: subscapularis. Only the subscapularis works at that extreme of internal rotation, which is why the test is specific.'],
+          ['Belly press and bear-hug', 'Belly press: press the abdomen with the hand and elbow in one frontal plane. Bear-hug: palm on the opposite shoulder, resist the examiner pulling it off.', 'Use when the hand cannot reach the back. Weak subscapularis: the patient extends the shoulder and flexes the wrist to press, or the hand is pulled off easily.']
+        ] }
+      ],
+      refs: ['itoi2023']
+    },
+    {
+      id: 'itoi-instability',
+      kind: 'assessment',
+      title: 'Dislocation: Lesion Pattern and Immobilisation Position',
+      quick: [
+        { t: 'p', text: 'Source: Itoi, Shoulderology, Ch. 5 (Shoulder Instability), PDF pp. 134 and 170-177. Draft: the immobilisation position below comes from a research group\'s trials and is not yet standard practice. Follow your consultant\'s protocol.' },
+        { t: 'list', items: [
+          'Typical mechanism: a posteriorly directed force on the arm in abduction and external rotation (varies by sport, for example head-first sliding in baseball).',
+          'After a first anterior dislocation, a Bankart lesion (labrum and inferior glenohumeral ligament torn off the glenoid) is found in 96 to 97% of cases. Less often the ligament avulses from the humerus (HAGL), tears in its substance, or both (floating IGHL).',
+          'The book suggests doing the anterior apprehension test at three abduction angles to estimate the extent of the lesion: below 90° tends to extend it upward, above 90° downward.'
+        ] },
+        { t: 'table', caption: 'Position of the arm after reduction: what the book found', head: ['Finding', 'Detail'], rows: [
+          ['Length and rigidity of immobilisation', 'Rowe found no difference in recurrence with 1 to 6 weeks, or between no immobilisation, sling, strapping and cast.'],
+          ['Why position may matter', 'On cadaver and MRI studies the Bankart lesion lines up against the glenoid in external rotation but stays displaced in the usual adduction and internal rotation sling.'],
+          ['Randomised trial (198 patients, 3 weeks)', 'External rotation brace versus internal rotation sling: recurrence 26% versus 42%; compliance 72% versus 53%. Return to the pre-injury sport level was not significantly different.'],
+          ['Protection after the 3 weeks', 'A motion-restriction band for 0, 3 or 6 weeks after the brace made no significant difference.'],
+          ['Better position?', 'MRI showed best reduction in 30° abduction with 60° external rotation, then 30° and 30°. The 60° position was significantly less comfortable, so the group chose 30° abduction and 30° external rotation; a trial against the standard sling was under way when the book was written.']
+        ] },
+        { t: 'warning', text: 'The book itself says the external-rotation result is one group\'s trial and the abduction position is still being tested. Do not change the sling position on your own; ask your consultant what the unit uses.' }
+      ],
+      refs: ['itoi2023']
+    },
+    {
+      id: 'itoi-frozen',
+      kind: 'assessment',
+      title: 'Stiff Shoulder: ISAKOS Terms',
+      quick: [
+        { t: 'p', text: 'Source: Itoi, Shoulderology, Ch. 7 (Frozen Shoulder), section 1, PDF pp. 210-215.' },
+        { t: 'list', items: [
+          'ISAKOS consensus (2014): "frozen shoulder" means primary idiopathic stiff shoulder only. There is no "secondary frozen shoulder".',
+          'Secondary stiff shoulder (after trauma or another shoulder disorder) is grouped by where the problem is: intra-articular, capsular, extra-articular or neurological.',
+          'Diabetes, thyroid disease and smoking are risk factors, not proven causes. A stiff shoulder in a diabetic with no trauma and no other shoulder disorder is still a frozen shoulder.',
+          'The book argues against the terms periarthritis (no inflammation around the shoulder) and adhesive capsulitis (no adhesion between capsule and humeral head).',
+          'This differs from the older AAOS wording (primary and secondary frozen shoulder). Know both when reading old papers.'
+        ] }
+      ],
+      refs: ['itoi2023']
     },
     {
       id: 'practice',

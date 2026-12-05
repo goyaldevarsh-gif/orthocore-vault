@@ -444,6 +444,21 @@ export const CLASSIFICATIONS: Classification[] = [
     src: { ref: HF, ch: 'Ch. 25 Pelvis Fractures' }
   },
   {
+    id: 'isakos-stiff-shoulder', name: 'ISAKOS stiff shoulder (frozen shoulder terms)', also: ['frozen shoulder', 'adhesive capsulitis', 'periarthritis', 'fifties shoulder', 'stiff shoulder'],
+    region: 'upper', site: 'Shoulder',
+    use: 'Separates frozen shoulder (primary, idiopathic) from stiff shoulders that have a known cause.',
+    grades: [
+      { g: 'Primary stiff shoulder', d: 'Called frozen shoulder, and only this. No trauma and no other shoulder disorder; risk factors such as diabetes do not make it secondary.' },
+      { g: 'Secondary: intra-articular', d: 'Stiffness after trauma or a disorder inside the joint.' },
+      { g: 'Secondary: capsular', d: 'Stiffness from the capsule.' },
+      { g: 'Secondary: extra-articular', d: 'Stiffness from a cause outside the joint.' },
+      { g: 'Secondary: neurological', d: 'Stiffness from a neurological cause.' }
+    ],
+    notes: ['ISAKOS Upper Extremity Committee consensus, Amsterdam 2014; the AAOS 1993 split into primary and secondary frozen shoulder was judged contradictory to its own definition.'],
+    src: { ref: 'itoi2023', ch: 'Ch. 7 Frozen Shoulder, 1.2 (PDF p. 214)' },
+    topic: 'shoulder-examination'
+  },
+  {
     id: 'gartland', name: 'Gartland (supracondylar humerus, child)', also: ['Gartland', 'supracondylar fracture', 'paediatric elbow', 'extension type', 'flexion type'],
     region: 'paeds', site: 'Distal humerus (child)',
     use: 'Based on the degree of displacement. Extension type is 98% of supracondylar fractures in children, flexion type 2%.',

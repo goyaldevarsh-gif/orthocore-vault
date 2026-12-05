@@ -132,6 +132,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.)'
   },
   {
+    id: 'itoi2023', kind: 'textbook', version: '2023',
+    citation: 'Itoi E. Shoulderology: Searching for "Whys" Related to the Shoulder. Singapore: Springer Nature Singapore; 2023. ISBN 978-981-99-0344-3. DOI 10.1007/978-981-99-0345-0. (Supplied by the app owner; cited by chapter and PDF page.)'
+  },
+  {
     id: 'who-ssi2018', kind: 'guideline', version: 'Second edition, 2018',
     citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018. ISBN 978-92-4-155047-5.',
     url: 'https://www.who.int/publications/i/item/9789241550475'
