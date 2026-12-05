@@ -19,6 +19,6 @@ export const WORKFLOWS: Workflow[] = [
     ]
   },
   { id: 'ward', title: 'Ward pathway', dept: 'ward', phase: 2, steps: ['Admission', 'Investigations', 'Pre-op preparation', 'Daily rounds', 'Post-op management', 'Discharge'].map((label) => ({ label, topics: label === 'Daily rounds' ? ['dressing-trolley'] : [] })) },
-  { id: 'opd', title: 'OPD pathway', dept: 'opd', phase: 3, steps: ['History', 'Examination', 'Imaging', 'Differential diagnosis', 'Management', 'Follow-up'].map((label) => ({ label, topics: [] })) },
+  { id: 'opd', title: 'OPD pathway', dept: 'opd', phase: 3, steps: ['History', 'Examination', 'Imaging', 'Differential diagnosis', 'Management', 'Follow-up'].map((label) => ({ label, topics: label === 'History' || label === 'Examination' ? ['msk-exam-approach', 'shoulder-examination', 'knee-examination'] : [] })) },
   { id: 'ot', title: 'OT pathway', dept: 'ot', phase: 4, steps: ['Case preparation', 'Anatomy', 'Approach', 'Positioning', 'Procedure', 'Fixation', 'Closure', 'Post-op orders'].map((label) => ({ label, topics: [] })) }
 ];

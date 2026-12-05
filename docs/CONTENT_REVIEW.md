@@ -63,6 +63,18 @@ Sources:
 - British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
 - Giannoudis PV. Surgical priorities in damage control in polytrauma. J Bone Joint Surg Br. 2003;85(4):478-483. (2003)
 
+## Musculoskeletal Examination: The Approach
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Examination routine is standard teaching; consultant to confirm the unit's preferred order and special-test set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Secondary & Tertiary Survey
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -89,6 +101,18 @@ Sources:
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 - American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
 
+## Knee Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Special-test descriptions are standard teaching; accuracy figures are deliberately not quoted. Consultant to confirm the preferred set.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
 ## Polytrauma & Damage Control Orthopaedics
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -111,6 +135,18 @@ Department: Plaster, Casts & Braces · Status: **draft** · Updated 2026-12-04
 Specific checkpoints:
 - [ ] Indications and timing for each brace vary by unit and fracture; consultant to confirm protocol.
 - [ ] Add fitting figures when licensed or reviewed images are available.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
+## Shoulder Examination and Special Tests
+Department: OPD & Clinical Examination · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Special-test descriptions are standard teaching; accuracy figures are deliberately not quoted. Consultant to confirm the preferred set.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 

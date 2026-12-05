@@ -20,7 +20,7 @@ export const DEPARTMENTS: Department[] = [
   {
     id: 'opd', code: 'D', title: 'OPD & Clinical Examination', icon: 'Stethoscope', phase: 3,
     tagline: 'History · Examination · Special tests',
-    planned: ['Region-wise examination (shoulder to foot, paediatric)', 'Special tests with purpose, position, method and interpretation', 'Gait and deformity assessment', 'Investigation and treatment planning']
+    planned: ['Examination of the hip, spine, elbow, wrist and hand, ankle and foot, and paediatric examination', 'Special tests with purpose, position, method and interpretation', 'Gait and deformity assessment', 'Investigation and treatment planning']
   },
   {
     id: 'ot', code: 'E', title: 'OT Preparation & Surgical Skills', icon: 'Scissors', phase: 4,
