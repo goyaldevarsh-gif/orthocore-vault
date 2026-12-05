@@ -154,6 +154,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Mastenbjörk M, Meloni S. Suture Like a Surgeon: A doctor\u2019s guide to surgical knots and suturing techniques used in the departments of surgery, emergency medicine, and family medicine. Medical Creations; 2019.'
   },
   {
+    id: 'charnley4', kind: 'textbook', version: '4th edition, 1999 (first published 1950; reprinted 2009). Older text: where modern practice differs, newer sources are preferred.',
+    citation: 'Charnley J. The Closed Treatment of Common Fractures. 4th ed. Cambridge: Cambridge University Press; 1999.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'

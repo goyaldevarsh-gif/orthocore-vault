@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-charnley', date: '2026-12-05', kind: 'topic', title: 'Plaster craft and closed reduction (Charnley)', body: 'Padded vs unpadded cast, the three phases of reducing and plastering, Colles\u2019, child supracondylar and Pott\u2019s reductions. Older text, flagged where modern practice differs.', to: '/topic/slabs-and-casts' },
   { id: 'f-suture', date: '2026-12-05', kind: 'topic', title: 'Suturing: needles, material, knots, stitches', body: 'Needle and suture choice, instrument grip, bites, knots, stitch selection and removal times, from Suture Like a Surgeon.', to: '/topic/suturing' },
   { id: 'f-classif2', date: '2026-12-05', kind: 'app', title: '38 classifications now', body: 'Added spine (Anderson-D\u2019Alonzo, hangman\u2019s, Denis, AOSpine), hip dislocation and Pipkin, Gartland, Mayfield, Regan-Morrey, Milch and more. Mason type IV and the odontoid subtypes are now filled in after cross-checking.', to: '/classifications' },
   { id: 'f-classif', date: '2026-12-05', kind: 'app', title: 'Classifications, all in one place', body: 'Gustilo, Neer, Garden, Young-Burgess, Salter-Harris and more. Search by name, eponym or bone; more are being added.', to: '/classifications' },

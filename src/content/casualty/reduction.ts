@@ -22,7 +22,7 @@ export const reduction: Topic = {
       'Add step-by-step figures once licensed or consultant-reviewed images are available.'
     ]
   },
-  references: ['rockwood10', 'campbell14', 'mills2004'],
+  references: ['rockwood10', 'campbell14', 'mills2004', 'charnley4'],
   related: ['dislocations', 'neurovascular-assessment', 'emergency-immobilisation', 'referral-escalation'],
   sections: [
     {
@@ -180,6 +180,73 @@ export const reduction: Topic = {
         ] }
       ],
       refs: ['rockwood10', 'campbell14']
+    },
+    {
+      id: 'colles-charnley',
+      kind: 'management',
+      title: 'Colles\u2019 Fracture: Closed Reduction (Charnley)',
+      quick: [
+        { t: 'warning', text: 'This is Charnley\u2019s 1999 (4th ed.) closed method, an older text. Many displaced, unstable or comminuted distal radius fractures are now fixed; use it to understand the mechanics and the plaster, and follow your consultant\u2019s plan for the case in front of you.' },
+        { t: 'p', text: 'Deformity is the \u201cdinner-fork\u201d: dorsal shift, dorsal tilt and radial shift of the distal fragment (Ch. 9, p. 128). The volar periosteum is torn but the dorsal periosteum and tendon sheaths stay intact and form a soft-tissue hinge, which is what you tighten to reduce and hold the fracture.' },
+        { t: 'steps', title: 'The three movements (pp. 130 to 132)', items: [
+          { title: 'Set up', text: 'Full muscle relaxation (the book insists on anaesthesia, not light analgesia). One hand is the fixed \u201canvil\u201d with the thenar eminence under the proximal fragment; the other is the active hand with the thenar eminence on the back of the distal fragment. An assistant holds the elbow for countertraction.' },
+          { title: '1. Disimpact', text: 'Pull with the active hand and increase the dorsal angulation (dorsiflex the distal fragment) to unlock the serrated bone surfaces, like separating two gear wheels before re-meshing them.' },
+          { title: '2. Reduce', text: 'Keep the traction. Press the distal fragment volarwards and then flex the wrist, while the anvil hand pushes back on the proximal fragment.' },
+          { title: '3. Lock by pronation', text: 'Pronate the distal fragment with the active hand and deviate the wrist to the ulnar side. In full pronation the proximal fragment has nowhere further to slip, so the reduction holds without traction.' }
+        ] },
+        { t: 'steps', title: 'Plaster for it (pp. 132 to 135)', items: [
+          { title: 'Slab', text: 'Lay a quick-setting slab along the back and radial side of the forearm and bandage it while the assistant keeps the pronation.' },
+          { title: 'Hold', text: 'Grip with the fifth finger left out of the hold so that the transverse palmar arch is not flattened in the cast.' },
+          { title: 'Make it a radial slab', text: 'It must reach the midline on the volar side and be thick enough there to take your thenar impression. A thin dorsal strip cannot act as three-point fixation and the radial deviation returns.' },
+          { title: 'Shape', text: 'Slight palmar flexion and strong ulnar deviation. On the X-ray the cast edge should be straight on the radial side and slightly concave on the ulnar side.' }
+        ] },
+        { t: 'pearl', text: 'The one deformity worth worrying about is late radial deviation of the hand. Check the radial and ulnar styloid levels and the cast outline on the X-ray. In older patients, slip is often a natural result of comminution rather than a technical failure, and Charnley advises against repeated manipulation (p. 137).' },
+        { t: 'mistakes', items: [
+          'Reducing without disimpacting first.',
+          'A flat dorsal slab with thin volar edges.',
+          'Fixing the forearm in extreme pronation for weeks, which stiffens supination (p. 138).',
+          'Pulling the radius out to full length and holding it, which risks an unfilled cavity and later collapse (pp. 138 to 139).'
+        ] }
+      ],
+      refs: ['charnley4']
+    },
+    {
+      id: 'supracondylar-charnley',
+      kind: 'management',
+      title: 'Child Supracondylar Fracture: Closed Reduction (Charnley)',
+      quick: [
+        { t: 'warning', text: 'Charnley kept the elbow in hyperflexion in a collar and cuff and avoided plaster. Today, displaced fractures are usually reduced and held with percutaneous pins (see Gartland in the Classifications hub). Use this for the mechanics and the neurovascular reasoning, not as the current standard.' },
+        { t: 'p', text: 'There are three parts to the displacement: posterior, lateral or medial, and rotational (Ch. 7, p. 105). The intact tissue hinge is the dorsal periosteum with the triceps tendon over it. The first reduction is the one most likely to succeed, because swelling later blocks it.' },
+        { t: 'steps', title: 'Sequence (pp. 108 to 111)', items: [
+          { title: '1. Extend and pull', text: 'With the elbow straight, apply firm longitudinal traction at the wrist and forearm. This frees any nerve or artery caught between the fragments and brings the distal fragment into line sideways.' },
+          { title: '2. Pause and check', text: 'Confirm the sideways displacement is corrected before flexing; flexion locks whatever sideways malalignment is left.' },
+          { title: '3. Flex under traction', text: 'Keep pulling along the forearm while the other hand holds the lower humerus with the thumb on the olecranon, flexing slowly. The critical moment is at about 90 degrees; past that the triceps tendon tightens and merely locks the reduction.' },
+          { title: '4. Hold', text: 'Charnley held it in as much flexion as the radial pulse allowed.' }
+        ] },
+        { t: 'pearl', text: 'Clinical check for reduction: with the elbow flexed, the point of the elbow should lie in the axis of the humerus or slightly in front of it, even if the elbow is swollen (p. 111). Flexion that goes easily also suggests it is reduced.' },
+        { t: 'redflag', title: 'Circulation (pp. 112 to 113)', items: [
+          'Do not rely on the radial pulse alone: check warmth of the hand, severe pain, finger circulation, sensation, and whether the fingers extend passively.',
+          'Flexing a tense swollen elbow can itself obstruct the artery; if the hand is threatened, ease the flexion and escalate.'
+        ] }
+      ],
+      refs: ['charnley4']
+    },
+    {
+      id: 'potts-charnley',
+      kind: 'management',
+      title: 'Ankle Fracture-Dislocation (Pott\u2019s): Closed Reduction (Charnley)',
+      quick: [
+        { t: 'warning', text: 'Charnley\u2019s closed method is from a 1999 text. Displaced, unstable ankle fractures are usually fixed today; use this to understand the reduction and plaster, not to avoid surgery.' },
+        { t: 'p', text: 'The common Pott\u2019s fracture is really two parts: the shafts of tibia and fibula, and the whole foot together with the talus and all three malleolar fragments (Ch. 16, p. 251). So reduce the foot to the axis of the leg rather than attacking each malleolus.' },
+        { t: 'steps', title: 'Using gravity (pp. 252 to 255)', items: [
+          { title: 'Explore', text: 'With the leg held horizontally supported under the calf, the foot falls into full posterior displacement. Note how far it moves from that position to the reduced one, and the sideways range too.' },
+          { title: 'Let weight do the work', text: 'Hold the heel in the palm, foot and leg horizontal and externally rotated. The ankle falls into the reduced position without force. Reverse the support for the rare anterior displacement of the talus.' },
+          { title: 'Plaster', text: 'The surgeon puts on about three 8-inch bandages fast, enough to hold the position when set, then takes the limb from the assistant, recaptures the rehearsed reduction and holds it until set while the limb lies in about 45 degrees of external rotation.' },
+          { title: 'Finish', text: 'Pad lightly with wool, bandage the proximal part tightly, and stop at the metatarsophalangeal joints so the toes are free.' }
+        ] },
+        { t: 'pearl', text: 'To bring the foot to a right angle, draw the heel down and forwards with the hand that holds it. Forcing the forefoot up pivots at the Achilles insertion and pushes the talus back out of the mortice (pp. 256 to 258).' }
+      ],
+      refs: ['charnley4']
     },
     {
       id: 'practice',

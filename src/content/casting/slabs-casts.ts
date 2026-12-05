@@ -13,10 +13,11 @@ export const slabsCasts: Topic = {
     ...DRAFT,
     checkpoints: [
       'Layer counts and slab lengths are commonly taught ranges that differ between units; consultant to confirm the unit standard.',
+      'The Charnley section is paraphrased from a 1999 (4th ed.) text first written in 1950: compare padding, setting-time and window advice with current practice.',
       'Add step-by-step figures when licensed or reviewed images are available.'
     ]
   },
-  references: ['rockwood10', 'campbell14'],
+  references: ['rockwood10', 'campbell14', 'charnley4'],
   related: ['emergency-immobilisation', 'closed-fracture-assessment', 'neurovascular-assessment', 'compartment-syndrome'],
   sections: [
     {
@@ -119,6 +120,49 @@ export const slabsCasts: Topic = {
         { t: 'p', text: 'Wet plaster that is pressed with fingertips leaves dents which become pressure points; mould with the whole palm and keep the shape until the plaster is firm. Water that is too hot speeds setting and increases the heat given off; this is a burn risk in thick layers.' }
       ],
       refs: ['rockwood10', 'campbell14']
+    },
+    {
+      id: 'charnley-technique',
+      kind: 'surgical',
+      title: 'Plaster Craft: Charnley\u2019s Principles',
+      quick: [
+        { t: 'p', text: 'Charnley (4th ed., Ch. 5, pp. 88 to 97) holds that many failures of closed treatment come from poor plaster technique, not poor reduction: a good reduction is often lost while the plaster is being put on. This is an older text; the principles of technique below still apply, but check the choices (padding, setting times, windows) against your unit\u2019s routine and newer sources.' },
+        { t: 'table', caption: 'Three kinds of plaster (Charnley, pp. 88 to 90)', head: ['Type', 'How it is made', 'Points'], rows: [
+          ['Badly padded', 'Loose wool or lumpy padding', 'Loose on the limb, so it cannot fix the fragments'],
+          ['Unpadded (skin-tight)', 'Wet bandage rolled straight on the skin, or over stockinette only. Never pull the roll tight; lay it on the limb and push it round with the flat of the hand', 'Easier to learn; Charnley keeps it for slabs, scaphoid and Bennett fractures'],
+          ['Padded', 'Even layer of rolled wadding about half an inch thick, then plaster bandage applied under tension', 'The book\u2019s preferred general method: the wool springs back and keeps the cast snug as swelling falls']
+        ] },
+        { t: 'steps', title: 'Applying a padded cast the way the book describes (pp. 89 to 93)', items: [
+          { title: 'Prepare the wool', text: 'Roll the sheet wadding beforehand and bandage it on as a smooth even layer. Lumpy wool is the commonest padding fault.' },
+          { title: 'Push, do not pull', text: 'Press each turn round the limb with the thenar eminence at the middle of the bandage width so the edges never dig in and make a ridge.' },
+          { title: 'Tuck at the taper', text: 'At tapering parts of the limb make a small tuck with the index finger before smoothing each turn into place.' },
+          { title: 'Tension where the limb is fleshy', text: 'In a below-knee cast bandage the proximal fleshy part tighter than the ankle, or the finished cast will be loose at the top like a boot.' },
+          { title: 'Even thickness end to end', text: 'Work in a steady backward and forward rhythm and avoid putting two turns in the same place except at the ends. A cast thick over the injury and thin at the ends is functionally short.' },
+          { title: 'Smooth every layer', text: 'Strength comes from smoothing each layer onto the last, not only the first and last layers.' },
+          { title: 'Leave the toes free', text: 'Wrap each toe in a wisp of wool before the plaster so the digits can move when the wool is picked out.' }
+        ] },
+        { t: 'list', items: [
+          'Keep the first bandage soft until the last turn is on, so you can feel a mobile fracture through the plaster. Quick-setting plaster is a mistake with the padded method, which takes longer to apply.',
+          'Use wide bandages (the book names 6-inch for the forearm and 8-inch for the ankle) and few of them; many narrow bandages make the plaster set before you finish.',
+          'A cast is meant to last the whole treatment, so apply it with the intention of not changing it; changing casts can delay union (p. 92 to 94).',
+          'Windows are best avoided: oedematous tissue can herniate through. If one is used, make it with a firm lump of wool over the site that shows as a bulge to cut off (p. 96 to 97).'
+        ] },
+        { t: 'steps', title: 'Reduce and plaster in three phases (pp. 94 to 95)', items: [
+          { title: '1. Examine and rehearse', text: 'Study the displacement, work out how gravity helps or hinders, and find the key point where a small force holds the reduction. Do not start until you can reduce it in one or two decisive movements.' },
+          { title: '2. Plaster', text: 'The assistant holds the limb roughly reduced while you apply plaster fast, only enough to hold the reduction temporarily, still soft at the end. Do not try to hold a precise reduction while plastering.' },
+          { title: '3. Reduce and hold', text: 'Take the limb, repeat the rehearsed movement while the plaster is soft, and hold still without further fiddling until it sets. Finish the thickness and edges afterwards.' }
+        ] },
+        { t: 'mistakes', items: [
+          'Trying to plaster and hold a precise reduction at the same time.',
+          'Lumpy, unrolled wool.',
+          'Too loose a turn; a loose cast cannot hold fragments.',
+          'Quick-setting plaster that sets before the surgeon can feel the reduction.',
+          'Planning to change the cast later if it is poor.',
+          'Removing the cast when the patient cannot yet use the limb well in it (p. 95).'
+        ] },
+        { t: 'warning', text: 'Charnley\u2019s advice to bandage tightly over wool is for a stable limb that has been through the swelling phase. Never apply a tight circumferential cast over a fresh swollen fracture; the safety rules above apply.' }
+      ],
+      refs: ['charnley4']
     },
     {
       id: 'complications',
