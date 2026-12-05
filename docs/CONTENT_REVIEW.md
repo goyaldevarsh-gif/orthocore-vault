@@ -42,6 +42,7 @@ Specific checkpoints:
 Sources:
 - American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
 - National Institute for Health and Care Excellence. Major trauma: assessment and initial management (NG39). London: NICE; 2016. (NICE NG39, published February 2016)
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
 - Giannoudis PV. Surgical priorities in damage control in polytrauma. J Bone Joint Surg Br. 2003;85(4):478-483. (2003)
 - Weinberg DS, Narayanan AS, Moore TA, Vallier HA. Assessment of resuscitation as measured by markers of metabolic acidosis and features of injury. Bone Joint J. 2017;99-B(1):122-127. (2017)
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
