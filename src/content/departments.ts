@@ -35,7 +35,7 @@ export const DEPARTMENTS: Department[] = [
   {
     id: 'biomechanics', code: 'G', title: 'Biomechanics & Fixation Principles', icon: 'Scale', phase: 5,
     tagline: 'Why a fixation is chosen, not only how',
-    planned: ['Bone healing and stability', 'Compression, neutralisation, bridging, buttress', 'Nails, external fixation, working length']
+    planned: ['Bone healing and stability', 'Compression, neutralisation, bridging, buttress', 'Nails, working length']
   },
   {
     id: 'imaging', code: 'H', title: 'Imaging & Radiology', icon: 'ScanLine', phase: 6,

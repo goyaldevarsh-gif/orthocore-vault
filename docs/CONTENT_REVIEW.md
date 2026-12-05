@@ -48,6 +48,21 @@ Sources:
 - Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
 
+## External Fixators (Frames): Principles and Care
+Department: Biomechanics & Fixation Principles · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Safe pin corridors and frame configurations vary by site and system; consultant to confirm local practice and the specific system used.
+- [ ] Add frame figures once licensed or reviewed images are available.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+- British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017. (BOAST, December 2017)
+- Giannoudis PV. Surgical priorities in damage control in polytrauma. J Bone Joint Surg Br. 2003;85(4):478-483. (2003)
+
 ## Secondary & Tertiary Survey
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
