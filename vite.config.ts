@@ -10,13 +10,14 @@ export default defineConfig({
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
-    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10))
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+    __BUILD_ID__: JSON.stringify((process.env.GITHUB_SHA ?? 'local').slice(0, 7))
   },
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'script',
+      registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icons/*.png', 'brand/*.webp'],
       manifestFilename: 'manifest.webmanifest',
       manifest: {
@@ -42,9 +43,7 @@ export default defineConfig({
         // All app code and content is precached, so every topic works offline.
         globPatterns: ['**/*.{js,css,html,png,webp,svg,webmanifest}'],
         navigateFallback: 'index.html',
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true
+        cleanupOutdatedCaches: true
       }
     })
   ],

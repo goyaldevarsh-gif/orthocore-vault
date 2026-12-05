@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { toast } from '../components/ui';
 import { TOPICS } from '../content';
-import { saveProfile, useProfile } from '../lib/profile';
+import { displayName, saveProfile, useProfile } from '../lib/profile';
+import { useXp } from '../lib/xp';
+import { UpdateCheck } from '../components/UpdateCheck';
 import { checkSummary, localChecks, refresh, setTopicStatus, signInEmail, signInGoogle, signOutTeam, teamStatus, useTeam } from '../lib/team';
 
 function SignIn() {
@@ -33,25 +35,56 @@ function SignIn() {
   );
 }
 
-/** ☰ → My profile: details asked at first run, plus sign-in. */
+/** ☰ → My profile: who you are, how you are signed in, your progress, and the app version. */
 export function ProfilePage() {
   const [p] = useProfile();
+  const team = useTeam();
+  const x = useXp();
   const [name, setName] = useState(p.name);
   const [inst, setInst] = useState(p.institution);
+  const earned = x.medals.filter((m) => m.earned).length;
+  const signedIn = !!team.user;
   return (
     <div className="stack">
       <h1>My profile</h1>
+      <section className="card pad row" style={{ gap: 12 }}>
+        <span className="avatar" aria-hidden>{(name.trim()[0] ?? 'D').toUpperCase()}</span>
+        <span className="grow">
+          <b>{displayName({ ...p, name }) || 'Doctor'}</b>
+          <span className="small muted" style={{ display: 'block' }}>{inst.trim() || 'Hospital not set'}</span>
+          <span className={`badge ${signedIn ? 'ok' : ''}`} style={{ marginTop: 4 }}>
+            {signedIn ? `Signed in${team.role ? ` · ${team.role}` : ''}` : 'This device only'}
+          </span>
+        </span>
+      </section>
       <section className="card pad stack">
+        <h2>Details</h2>
         <label className="w-field">Your name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} /></label>
         <label className="w-field">Hospital / institute<input value={inst} onChange={(e) => setInst(e.target.value)} maxLength={80} /></label>
         <button className="btn primary" onClick={() => { saveProfile({ name: name.trim(), institution: inst.trim() }); toast('Profile saved'); }}>Save</button>
-        <p className="tiny muted" style={{ margin: 0 }}>Stored on this phone only.</p>
       </section>
       <section className="card pad stack">
-        <h2>Sign in</h2>
-        <p className="small muted" style={{ margin: 0 }}>For team verification and Expert AI written answers. Reading works without it.</p>
+        <h2>Sign-in</h2>
+        <p className="small muted" style={{ margin: 0 }}>
+          {signedIn
+            ? 'Your verification checks and Expert AI written answers are linked to this account.'
+            : 'Optional. Signing in lets you verify topics with the team and get written Expert AI answers. Reading works without it.'}
+        </p>
         <SignIn />
       </section>
+      <section className="card pad stack">
+        <h2>Your progress</h2>
+        <div className="row" style={{ gap: 16, flexWrap: 'wrap' }}>
+          <span className="small"><b>{x.xp}</b> XP</span>
+          <span className="small"><b>{x.streak}</b> day streak</span>
+          <span className="small"><b>{earned}</b>/{x.medals.length} medals</span>
+        </div>
+        <p className="tiny muted" style={{ margin: 0 }}>
+          Progress, saved topics and recents are kept on this phone, whether or not you sign in. Signing in does not move them to another device yet.
+        </p>
+        <Link to="/progress" className="btn">See progress and medals</Link>
+      </section>
+      <UpdateCheck />
     </div>
   );
 }

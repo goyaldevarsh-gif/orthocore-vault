@@ -5,6 +5,7 @@ import { ToastHost } from './ui';
 import { MenuButton, MenuDrawer } from './Menu';
 import { useApplyPrefs } from '../state/prefs';
 import { startTeam } from '../lib/team';
+import { startUpdates, updateNow, useUpdateReady } from '../lib/update';
 
 /**
  * One header on every screen (back · brand · search · ☰) and one ☰ menu for the whole app,
@@ -16,7 +17,8 @@ export function Shell() {
   const nav = useNavigate();
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/welcome';
-  useEffect(() => { startTeam(); }, []);
+  const ready = useUpdateReady();
+  useEffect(() => { startTeam(); startUpdates(); }, []);
   useEffect(() => { if (!pathname.startsWith('/topic/')) window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="shell">
@@ -34,6 +36,12 @@ export function Shell() {
       )}
       <main className={`main${home ? ' main-home' : ''}`} id="main"><Outlet /></main>
       <MenuDrawer />
+      {ready && (
+        <div className="update-bar" role="status">
+          <span>New version ready</span>
+          <button className="btn primary" onClick={() => updateNow()}>Update now</button>
+        </div>
+      )}
       <ToastHost />
     </div>
   );

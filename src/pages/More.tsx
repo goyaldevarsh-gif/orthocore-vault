@@ -3,6 +3,8 @@ import { Icon } from '../components/Icon';
 import { ASSETS, REFERENCES, TOPICS } from '../content';
 import { useXp } from '../lib/xp';
 import { KEYS, useStored } from '../lib/storage';
+import { APP_VERSION } from '../lib/update';
+import { UpdateCheck } from '../components/UpdateCheck';
 
 const ITEMS = [
   { to: '/library', icon: 'Library', label: 'Full library', sub: 'All departments and what is coming' },
@@ -28,7 +30,8 @@ export function MorePage() {
           </Link>
         ))}
       </div>
-      <p className="tiny muted">OrthoCore Vault v{__APP_VERSION__} · built {__BUILD_DATE__}</p>
+      <UpdateCheck />
+      <p className="tiny muted">OrthoCore Vault {APP_VERSION}</p>
     </div>
   );
 }
