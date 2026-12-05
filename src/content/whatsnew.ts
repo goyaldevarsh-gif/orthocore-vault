@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-exfix2', date: '2026-12-05', kind: 'topic', title: 'External fixator: parts, stiffness, conversion', body: 'Frame parts and sizes, what makes a frame stiffer, insertion steps, pin-site and conversion rules and dynamization, cross-checked with a lecture deck.', to: '/topic/external-fixation' },
   { id: 'f-stewart', date: '2026-12-05', kind: 'topic', title: 'Traction: sizing, weights, pins', body: 'Fixed vs sliding traction, Thomas splint sizing, named tractions with weights, skin traction details and skeletal pin types, from Stewart.', to: '/topic/thomas-splint-traction' },
   { id: 'f-charnley', date: '2026-12-05', kind: 'topic', title: 'Plaster craft and closed reduction (Charnley)', body: 'Padded vs unpadded cast, the three phases of reducing and plastering, Colles\u2019, child supracondylar and Pott\u2019s reductions. Older text, flagged where modern practice differs.', to: '/topic/slabs-and-casts' },
   { id: 'f-suture', date: '2026-12-05', kind: 'topic', title: 'Suturing: needles, material, knots, stitches', body: 'Needle and suture choice, instrument grip, bites, knots, stitch selection and removal times, from Suture Like a Surgeon.', to: '/topic/suturing' },

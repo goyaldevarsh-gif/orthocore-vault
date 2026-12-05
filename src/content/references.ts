@@ -162,6 +162,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Stewart JDM. Traction and Orthopaedic Appliances. Edinburgh: Churchill Livingstone; 1975.'
   },
   {
+    id: 'aljubury-exfix', kind: 'course', version: 'Lecture slide deck, undated (43 slides); text only, slide images not used',
+    citation: 'Al-Jubury AD. Principles of External Fixation. Lecture slides, Orthopedic Department, Al-Kindy Teaching Hospital (Iraqi Board, 2nd stage). Cited by slide number.'
+  },
+  {
     id: 'oxum-label', kind: 'product-label', version: 'Manufacturer information sheet (accessed 2026-12-05)',
     citation: 'Alkem Laboratories Ltd. Oxum (Super Oxidised Solution): product information for registered medical practitioners. Mumbai: Alkem Laboratories.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
