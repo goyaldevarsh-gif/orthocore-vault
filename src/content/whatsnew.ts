@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma5', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral shaft, distal femur', body: 'Nail or damage control, entry options, ipsilateral neck fracture, and distal femur fixation including periprosthetic fractures.', to: '/topic/femoral-shaft-fracture' },
   { id: 'f-trauma4', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral neck, intertrochanteric', body: 'Displaced versus nondisplaced decisions, stress fractures, replacement versus fixation, sliding hip screw versus nail and tip-apex distance.', to: '/topic/hip-fracture-femoral-neck' },
   { id: 'f-figs1', date: '2026-12-05', kind: 'app', title: 'Figure placeholders with image briefs', body: 'Fracture patterns, dressing steps and implant designs now show a placeholder with a ready-to-copy image brief. Images are added by the app owner.', to: '/library' },
   { id: 'f-trauma3', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: forearm, distal radius, scaphoid', body: 'Both-bone forearm with Monteggia and Galeazzi, distal radius (acceptable parameters, splinting, plate indications) and scaphoid (occult fracture pathway).', to: '/topic/distal-radius-fracture' },

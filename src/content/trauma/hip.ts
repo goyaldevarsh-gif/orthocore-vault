@@ -114,3 +114,120 @@ export const intertrochantericFracture = fractureTopic({
     { q: 'An 86-year-old arrives after 10 hours on the floor with a stable IT fracture. Before theatre you should:', options: ['Operate immediately without bloods', 'Resuscitate, check hydration, kidney, CK and skin, then operate promptly once stabilised', 'Wait a week', 'Discharge'], answer: 1, explain: 'Long lie causes dehydration and pressure injury; stabilise, then do not delay surgery.' }
   ]
 });
+
+export const femoralShaftFracture = fractureTopic({
+  id: 'femoral-shaft-fracture',
+  title: 'Femoral Shaft Fractures',
+  summary: 'Resuscitate, splint, then nail within 24 hours when the patient allows: antegrade or retrograde entry, static locking, and the damage-control alternative.',
+  aliases: ['femur shaft', 'femoral nail', 'IM nail', 'retrograde nail', 'Thomas splint', 'damage control', 'open femur', 'fat embolism', 'femoral neck ipsilateral', 'floating knee'],
+  region: 'Thigh & knee', order: 1, chapter: 'Ch. 32 Femoral Shaft Fractures',
+  related: ['thomas-splint-traction', 'polytrauma', 'open-fractures'],
+  glance: [
+    'High-energy injury in the young; low-energy in the elderly. Thigh swelling can hide a large blood loss.',
+    'Intramedullary nailing is the standard of care: more than 95% union, low infection, early mobilisation.',
+    'Surgery within 24 hours if the patient allows; stabilise after resuscitation. In the unstable polytrauma patient, a temporary external fixator is the damage-control option.'
+  ],
+  assess: [
+    'ATLS first. Estimate blood loss; look for shock; check the skin for an open fracture (an open femoral shaft is automatically severe).',
+    'Neurovascular exam of the limb (the artery is tethered at the adductor hiatus); compartment syndrome of the thigh is rare and needs significant bleeding.',
+    'Examine the hip and knee: ipsilateral femoral neck fracture occurs in 3 to 5% (look at the neck on a dedicated hip view or CT); ipsilateral tibial fracture ("floating knee").',
+    'X-ray: AP and lateral of the whole femur including hip and knee.'
+  ],
+  classify: { name: 'Descriptive and Winquist (hub)', key: 'Describe site (proximal, middle, distal third), pattern (transverse, oblique, spiral, comminuted, segmental), open or closed and Gustilo grade. Winquist grades the comminution.' },
+  manage: {
+    head: ['Situation', 'Usual treatment'],
+    rows: [
+      ['Initial care', 'Analgesia (femoral nerve block), splint (traction splint if available), fluids, blood as needed. Document neurovascular status before and after.'],
+      ['Stable patient, closed or open type I to IIIA', 'Reamed intramedullary nail, statically locked, within 24 hours when possible.'],
+      ['Distal fracture, ipsilateral femoral neck, pelvic or acetabular injury, bilateral femurs, obese, pregnant, periprosthetic above TKA', 'Retrograde nail (needs knee flexion over 60 degrees; avoid patella baja).'],
+      ['Polytrauma in extremis or under-resuscitated', 'Damage control: spanning external fixator in under 30 minutes, then convert to nail when stable and pin sites are clean.'],
+      ['Narrow canal, previous malunion, canal obliteration, periarticular extension, or vascular repair needing medial exposure', 'Plate fixation (long plate, 4 to 5 holes on each side of the fracture).'],
+      ['Open fracture with gross contamination', 'Urgent debridement and stabilisation as soon as the patient allows; nail if clean, external fixation if heavily contaminated.']
+    ]
+  },
+  technique: [
+    'Position: supine on a fracture table or radiolucent table with or without skeletal traction; lateral eases the piriformis start but is a problem in lung injury.',
+    'Entry: piriformis fossa (in line with the canal) or tip of the greater trochanter (easier; needs a nail with a valgus proximal bend).',
+    'Reaming is supported by most studies; it raises marrow pressures and fat embolism risk, which matters in lung injury.',
+    'Statically lock every nail to hold length and rotation. Check length, alignment and rotation before locking (lesser trochanter profile, cortical thickness match, knee flexion check).',
+    'In an ipsilateral neck fracture, protect the neck first (screws) then nail, or use a reconstruction nail; sequence varies.'
+  ],
+  aftercare: [
+    'Get out of bed early; knee range of motion from day one.',
+    'Weight bearing depends on associated injuries, implant, comminution and fracture location; the nail often allows early loading.',
+    'VTE prophylaxis; follow union on X-rays.'
+  ],
+  complications: [
+    'Fat embolism, ARDS, haemorrhage; infection under 1% in closed fractures.',
+    'Malunion (varus, internal rotation, shortening), delayed union (over 6 months), nonunion; heterotopic ossification.',
+    'Nerve injury mostly from traction (pudendal neuropraxia on a fracture table); compartment syndrome of the thigh.',
+    'Refracture after plate or ex-fix removal.'
+  ],
+  pitfalls: [
+    'Missing the ipsilateral femoral neck fracture.',
+    'Nailing a haemodynamically unstable patient with major chest injury at once instead of damage control.',
+    'Malrotation: check on the table before locking.',
+    'Leaving a nail dynamic or undersized screws in an unstable pattern.'
+  ],
+  quiz: [
+    { q: 'A 25-year-old motorcyclist has a closed femoral shaft fracture, BP low but responding to blood, with chest contusion. What is the sensible plan?', options: ['Immediate reamed nail whatever the physiology', 'Resuscitate, splint; nail within 24 hours if stable, or damage control with an external fixator if in extremis', 'Cast for 12 weeks', 'Wait one week'], answer: 1, explain: 'Stabilisation follows resuscitation; high-risk patients may get a temporary external fixator and delayed nail.' },
+    { q: 'A femoral shaft fracture is nailed. What injury must be actively looked for before and after nailing?', options: ['Ipsilateral femoral neck fracture', 'Scaphoid fracture', 'Rib fracture only', 'Clavicle fracture'], answer: 0, explain: '3 to 5% have an ipsilateral femoral neck fracture; it is easily missed.' },
+    { q: 'Which is the main reason to choose a retrograde nail?', options: ['Ipsilateral femoral neck fracture, bilateral femurs, obesity or pregnancy', 'Patella baja', 'Knee stiffness under 60 degrees', 'Isolated proximal third fracture'], answer: 0, explain: 'These are the relative indications; restricted knee flexion and patella baja are contraindications.' }
+  ]
+});
+
+export const distalFemurFracture = fractureTopic({
+  id: 'distal-femur-fracture',
+  title: 'Distal Femur Fractures',
+  summary: 'Supracondylar and intercondylar fractures: restore the joint first, then fix it to the shaft with a locked plate or retrograde nail; replacement in the frail.',
+  aliases: ['supracondylar femur', 'condylar fracture', 'Hoffa', 'periprosthetic femur', 'locking plate distal femur', 'retrograde nail', 'blade plate', 'DCS', 'distal femoral replacement', 'AO 33'],
+  region: 'Thigh & knee', order: 2, chapter: 'Ch. 33 Distal Femur Fractures',
+  glance: [
+    'Two groups: young men with high-energy injury (often intra-articular, with other injuries) and elderly women with a low-energy fall in osteoporotic bone.',
+    'Joint reconstruction with lag screws, then fixation to the shaft with a fixed-angle implant; the typical deformity is varus and extension of the distal segment.',
+    'About 2% have an arterial injury; knee motion loss is the commonest complication.'
+  ],
+  assess: [
+    'Swollen, shortened knee; check skin (open fracture can communicate with the joint) and distal pulses.',
+    'Knee ligament and patella exam when possible, and the ipsilateral hip and tibia.',
+    'X-ray: AP and lateral of the femur and knee; traction view or CT to plan the articular fracture; coronal Hoffa fragment is easily missed.',
+    'Abnormal pulses or ABI under 0.9: CT angiography or exploration (do not delay).'
+  ],
+  classify: { name: 'AO/OTA 33 (A extra-articular, B partial articular, C complete articular)', key: 'Describe the articular component and metaphyseal comminution; always look for a coronal (Hoffa) split and for a prosthesis above or below (periprosthetic).' },
+  manage: {
+    head: ['Situation', 'Usual treatment'],
+    rows: [
+      ['Undisplaced, or poor operative candidate', 'Hinged knee brace or cast-brace, partial weight bearing, close X-ray follow-up; accept some deformity in the frail.'],
+      ['Extra-articular or simple intra-articular, adequate distal bone', 'Locking plate (fixed-angle) or retrograde nail with extra distal locking options.'],
+      ['Complete articular (C types)', 'Anatomic joint reconstruction with lag screws, then fixed-angle plate to the shaft restoring length, alignment and rotation.'],
+      ['Severe osteopenia, low demand, comminuted', 'Distal femoral replacement is an option; or fixation with cement augmentation for screws.'],
+      ['Arterial injury (about 2%)', 'Temporary stabilisation (external fixator), then vascular repair, then definitive fixation; fasciotomy of the leg.'],
+      ['Periprosthetic above a TKA', 'Retrograde nail through an open-box prosthesis, locking plate, or revision if the implant is loose.']
+    ]
+  },
+  technique: [
+    'Plates: locking plates have replaced non-locking condylar buttress plates; blade plate and DCS are fixed-angle options that are harder to insert or bulkier.',
+    'Antegrade nailing is limited to supracondylar fractures with a large distal segment; retrograde nailing improves distal fixation but violates the knee joint.',
+    'In shortened fractures a tibial pin for traction or a spanning external fixator holds length while soft tissue recovers.',
+    'Bone grafting is needed less often with biological (indirect) techniques.'
+  ],
+  aftercare: [
+    'Active range of motion early; touch-down weight bearing from 2 to 3 days if fixation is stable; hinged brace to limit varus/valgus.',
+    'Advance weight bearing as X-rays show healing (6 to 12 weeks; the elderly may need longer).'
+  ],
+  complications: [
+    'Loss of knee motion (most common): anatomic reduction, early motion and pain control prevent it.',
+    'Malunion (varus), nonunion (more in elderly), fixation failure in osteoporotic bone.',
+    'Post-traumatic arthritis, infection (open fractures into the knee need formal debridement).'
+  ],
+  pitfalls: [
+    'Missing the Hoffa (coronal) fragment.',
+    'Accepting varus or extension malalignment of the distal fragment.',
+    'Delaying vascular assessment in a high-energy knee injury.'
+  ],
+  quiz: [
+    { q: 'A 78-year-old woman with a TKA has a supracondylar femoral fracture. The prosthesis is well fixed. What are the common fixation options?', options: ['Retrograde nail (if open-box design) or locking plate', 'Cast only in all cases', 'Antegrade nail only', 'Amputation'], answer: 0, explain: 'If the implant is stable, nail or plate fixation is used; loose implants may need revision.' },
+    { q: 'Which is the most common complication of distal femur fractures?', options: ['Loss of knee motion', 'Nonunion', 'Nerve palsy', 'Infection'], answer: 0, explain: 'Scarring, quadriceps damage and articular injury cause stiffness; early motion helps.' },
+    { q: 'In a high-energy distal femur fracture with an absent foot pulse, what is the usual order?', options: ['Definitive plate first, vascular later', 'Temporary stabilisation, vascular repair, then definitive fixation', 'Vascular repair without stabilising', 'Amputate'], answer: 1, explain: 'Temporary stabilisation protects the repair; fasciotomy is done.' }
+  ]
+});
