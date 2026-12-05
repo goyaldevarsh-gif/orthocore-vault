@@ -207,3 +207,99 @@ export const talusFracture = fractureTopic({
     { q: 'Which Hawkins type has the highest rate of osteonecrosis?', options: ['I', 'II', 'IV (up to 100%)', 'None differ'], answer: 2, explain: 'Risk rises with displacement: IV approaches 100%.' }
   ]
 });
+
+export const midfootInjury = fractureTopic({
+  id: 'midfoot-lisfranc-injury',
+  title: 'Midfoot: Lisfranc, Navicular & Cuboid Injuries',
+  summary: 'The easily missed midfoot injury: weight-bearing films, the second metatarsal alignment lines, and fixation when the joint is displaced over 2 mm.',
+  aliases: ['Lisfranc', 'tarsometatarsal', 'TMT', 'navicular fracture', 'cuboid fracture', 'nutcracker', 'Myerson', 'midfoot sprain', 'Chopart', 'plantar ecchymosis', 'cuneiform'],
+  region: 'Foot', order: 3, chapter: 'Ch. 41 Midfoot and Forefoot Fractures and Dislocations',
+  glance: [
+    'About 20% of Lisfranc injuries are missed at first. The second metatarsal base is the keystone, held by the Lisfranc ligament (medial cuneiform to second metatarsal base).',
+    'There is no ligament between the first and second metatarsal bases; the plantar ligaments are strong and the dorsal side is weak, so dorsal displacement is typical.',
+    'Cuboid fractures (nutcracker) often occur together with Lisfranc injuries: the lateral column is crushed between calcaneus and the lateral metatarsals.'
+  ],
+  assess: [
+    'Midfoot swelling, pain with weight bearing, pain on passive forefoot abduction and pronation. Plantar ecchymosis is nearly pathognomonic.',
+    'Dorsalis pedis artery dives between the first and second metatarsals at the joint: check the pulses and foot compartments.',
+    'X-ray: weight-bearing AP, lateral and 30-degree oblique (or stress views if unable to bear weight). Look for alignment: medial border of the second metatarsal in line with the medial cuneiform; medial border of the fourth in line with the cuboid on the oblique; a "fleck" at the second metatarsal base; dorsal displacement on the lateral. CT or MRI for subtle injuries.'
+  ],
+  classify: { name: 'Hardcastle/Myerson (hub)', key: 'Homolateral (all five metatarsals the same way), isolated (one or two), divergent (sagittal and coronal). Myerson groups A total incongruity, B partial (medial or lateral), C divergent.' },
+  manage: {
+    head: ['Situation', 'Usual treatment'],
+    rows: [
+      ['Painful but stable, under 2 mm displacement on weight-bearing films', 'Well-molded short leg cast or boot, non-weight-bearing for several weeks then progressive; confirm stability with repeat weight-bearing X-rays.'],
+      ['Displaced over 2 mm (any displacement of the Lisfranc joint)', 'ORIF (screws or plates; K-wires for the lateral column) via two longitudinal dorsal incisions, between metatarsals 1 and 2 and over the fourth. The key is reducing the second metatarsal base. Non-weight-bearing 6 to 8 weeks.'],
+      ['Navicular body or cuboid fractures with loss of length or joint displacement over 2 mm', 'ORIF; severe comminution may need calcaneocuboid or talonavicular fusion. Isolated undisplaced: non-weight-bearing 4 to 6 weeks.'],
+      ['Open or neurovascular compromise', 'Urgent reduction and debridement per the usual pathway; watch for foot compartment syndrome.']
+    ]
+  },
+  technique: [
+    'Reduce the second metatarsal base into its mortise first; lateral metatarsals usually follow the medial column and are pinned.',
+    'Stiffness is not a problem because tarsometatarsal motion is small already.'
+  ],
+  aftercare: [
+    'Protect the foot (non-weight-bearing) 6 to 8 weeks, then progressive weight bearing; implant removal timing is a consultant decision.'
+  ],
+  complications: [
+    'Post-traumatic midfoot arthritis, chronic pain, loss of arch (flatfoot), compartment syndrome, dorsalis pedis injury, infection.'
+  ],
+  pitfalls: [
+    'Calling it a midfoot sprain on non-weight-bearing X-rays.',
+    'Missing associated metatarsal, cuboid or cuneiform fractures.',
+    'Not looking for the second metatarsal base alignment.'
+  ],
+  quiz: [
+    { q: 'A footballer stepped in a hole and has midfoot pain, plantar bruising and normal non-weight-bearing X-rays. What next?', options: ['Discharge as sprain', 'Weight-bearing or stress films, and CT or MRI if still suspicious', 'Cast for 12 weeks', 'Ultrasound only'], answer: 1, explain: 'Lisfranc injuries are missed in up to 20%; weight-bearing views reveal the displacement.' },
+    { q: 'At the Lisfranc joint, which structure is the keystone?', options: ['Base of the second metatarsal', 'Cuboid', 'First MTP joint', 'Navicular tuberosity'], answer: 0, explain: 'The second metatarsal base is recessed between the cuneiforms and anchors the joint.' }
+  ]
+});
+
+export const forefootFracture = fractureTopic({
+  id: 'metatarsal-forefoot-fracture',
+  title: 'Metatarsal & Toe Fractures',
+  summary: 'Fifth metatarsal zones (tuberosity avulsion, Jones, proximal diaphyseal stress), central metatarsals, first ray and toes: what is a boot and what needs fixing.',
+  aliases: ['fifth metatarsal', 'Jones fracture', 'pseudo-Jones', 'avulsion fifth metatarsal', 'march fracture', 'metatarsal stress fracture', 'dancer fracture', 'sesamoid', 'toe fracture', 'turf toe', 'metatarsalgia', 'metatarsal shaft'],
+  region: 'Foot', order: 4, chapter: 'Ch. 41 Midfoot and Forefoot Fractures and Dislocations',
+  glance: [
+    'Metatarsals share load: shortening or dorsal angulation of a head changes weight distribution and gives metatarsalgia and plantar keratoses.',
+    'Most forefoot fractures are managed with a hard-soled shoe or short cast. Fix: displaced or sagittal malalignment, first ray, unstable multiple fractures, nonunion-prone Jones and stress fractures in athletes.',
+    'Stress fractures are typical at the second and third metatarsal necks and the proximal fifth metatarsal.'
+  ],
+  assess: [
+    'Pain, swelling, point tenderness, ability to bear weight; skin and neurovascular status.',
+    'Weight-bearing AP and lateral films if possible; MRI for occult stress fractures. Look for associated Lisfranc injury.'
+  ],
+  classify: { name: 'Fifth metatarsal zones (Lawrence-Botte) and site', key: 'Zone 1: tuberosity avulsion (peroneus brevis/plantar fascia pull, "pseudo-Jones"). Zone 2: metaphyseal-diaphyseal junction (Jones; tension on the lateral border). Zone 3: proximal diaphyseal stress fracture (within 1.5 cm). Distal spiral "dancer\'s" fractures.' },
+  manage: {
+    head: ['Injury', 'Usual treatment'],
+    rows: [
+      ['Fifth metatarsal zone 1 (pseudo-Jones)', 'Symptomatic: hard-soled shoe or boot, weight bearing as tolerated; healing is usually uneventful.'],
+      ['Zone 2 (Jones)', 'Controversial: cast non-weight-bearing or weight-bearing, or ORIF (intramedullary screw), especially in athletes; union concerns distally.'],
+      ['Zone 3 stress fracture', 'Prone to nonunion: casted non-weight-bearing up to 3 months, or surgery with graft and compression in athletes.'],
+      ['Distal spiral fifth metatarsal', 'Hard-soled shoe, symptomatic.'],
+      ['Central metatarsals (2 to 4), minimally displaced', 'Hard-soled shoe or short cast with progressive weight bearing. Fix (K-wires, plates, screws) if sagittal displacement, multiple fractures or loss of length.'],
+      ['First metatarsal', 'Larger and stronger; displaced fractures are fixed (screws or plate) because it bears most load.'],
+      ['Toes', 'Buddy taping and stiff-soled shoe; reduce displaced fractures; big toe and MTP joint injuries need attention to save motion.']
+    ]
+  },
+  technique: [
+    'Restore the plantar plane so the metatarsal heads share weight. Percutaneous K-wires are common for central metatarsals.',
+    'Salvage MTP motion: mobility of the first MTP joint is essential for gait.'
+  ],
+  aftercare: [
+    'Hard-soled shoe or boot, elevation, early mobilisation as pain allows. Review X-ray at 2 to 4 weeks for displacement.'
+  ],
+  complications: [
+    'Malunion, nonunion (zone 2 and 3 fifth metatarsal), transfer metatarsalgia, first MTP and TMT arthritis, painful hardware.'
+  ],
+  pitfalls: [
+    'Calling a Jones fracture a tuberosity avulsion (they differ in healing).',
+    'Ignoring a prodrome of pain in an athlete (stress fracture).',
+    'Missing Lisfranc injury with a base of metatarsal fracture.'
+  ],
+  quiz: [
+    { q: 'A fit sprinter has 3 weeks of lateral foot pain; X-ray shows a sclerotic line in the proximal fifth metatarsal diaphysis. What is the main risk?', options: ['Nonunion (zone 3 stress fracture)', 'Cuboid fracture', 'Lisfranc', 'None'], answer: 0, explain: 'Proximal diaphyseal stress fractures have a tendency to nonunion; athletes may need fixation.' },
+    { q: 'An avulsion fracture at the tip of the fifth metatarsal tuberosity after inversion is usually treated with:', options: ['Hard-soled shoe or boot, symptomatic', 'ORIF', 'Long leg cast', 'Amputation'], answer: 0, explain: 'Zone 1 avulsion (pseudo-Jones) heals uneventfully with symptomatic care.' }
+  ]
+});
