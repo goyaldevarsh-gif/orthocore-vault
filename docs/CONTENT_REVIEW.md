@@ -555,6 +555,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Paediatric Elbow: Lateral Condyle, Medial Epicondyle, Radial Neck, Pulled Elbow
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 44 Pediatric Elbow. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## Plates Explained: Compression, Locking, Bridge, Buttress
 Department: Implants & Prosthesis · Status: **draft** · Updated 2026-12-04
 
@@ -579,6 +590,17 @@ Specific checkpoints:
 
 Sources:
 - Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams and Wilkins; 2011. (Supplied by the app owner; cited by chapter and printed page.) (2nd edition, 2011)
+
+## Surgical Approaches to the Shoulder and Humerus
+Department: Anatomy & Surgical Approaches · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Hoppenfeld, deBoer and Buckley, Surgical Exposures in Orthopaedics 4e, Ch. 1 (shoulder) and Ch. 2 (humerus). The deltoid-split distances and the humeral shaft planes are standard teaching, not checked against a cited page: consultant to confirm against the unit's technique.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.) (4th edition, 2009)
 
 ## Pelvic Ring Injury — Emergency Management
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
@@ -701,6 +723,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Approaches to the Elbow, Forearm and Wrist
+Department: Anatomy & Surgical Approaches · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Planes follow Hoppenfeld, deBoer and Buckley, Surgical Exposures in Orthopaedics 4e, Chs 3, 4 and 5 (paraphrased, no page-level check). Pronation and supination rules for protecting the posterior interosseous nerve and the olecranon osteotomy detail are standard teaching: consultant to confirm.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.) (4th edition, 2009)
+
 ## Open Fractures — Emergency Management
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -779,6 +812,17 @@ Specific checkpoints:
 Sources:
 - Osgood G. Trauma: High Yield Content Review. Polytrauma, Pelvis, Acetabulum, Compartment Syndrome. AAOS Review Course slides, 2015. (Supplied by the app owner; cited by slide number.) (2015)
 
+## Approaches to the Knee, Tibia and Pelvis
+Department: Anatomy & Surgical Approaches · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Planes follow Hoppenfeld, deBoer and Buckley, Surgical Exposures in Orthopaedics 4e (knee, tibia, pelvis chapters), paraphrased without page-level check. Pelvic approach selection is a summary: consultant to confirm against the unit's protocol before use.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.) (4th edition, 2009)
+
 ## Acute Compartment Syndrome
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -829,6 +873,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Approaches to the Spine
+Department: Anatomy & Surgical Approaches · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Planes follow Hoppenfeld, deBoer and Buckley, Surgical Exposures in Orthopaedics 4e, spine chapters, paraphrased from the contents only and general teaching; no page-level check. Spine surgery is specialist work: this card is orientation, consultant to confirm every point.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009. ISBN 978-0-7817-7623-3. (Supplied by the app owner; cited by chapter and page.) (4th edition, 2009)
+
 ## Neurovascular Assessment & Documentation
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -855,6 +910,17 @@ Specific checkpoints:
 Sources:
 - Pandey V, Shah H. Musculoskeletal Examination. 2nd ed. New Delhi: Jaypee Brothers Medical Publishers; 2022. ISBN 978-93-5465-198-4. (Supplied by the app owner; cited by chapter and page.) (2nd edition, 2022)
 - Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+
+## Pelvic Ring Fractures: Classify and Fix
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 25 Pelvic Ring Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
 ## Dislocations & Emergency Reduction
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
