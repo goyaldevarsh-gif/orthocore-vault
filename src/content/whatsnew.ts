@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-home', date: '2026-12-05', kind: 'app', title: 'Cleaner home', body: 'Search, Expert AI, two bedside shortcuts and your recent topics. Everything else is in the Menu.' },
   { id: 'f-ot', date: '2026-12-05', kind: 'topic', title: 'OT safety checklist and positioning', body: 'The WHO three pauses for orthopaedics, then positioning and padding by position.', to: '/topic/ot-checklist-positioning' },
   { id: 'f-spine', date: '2026-12-05', kind: 'topic', title: 'Spine examination', body: 'Schober, Spurling, upper limb tension, straight leg raise and the other nerve root tests.', to: '/topic/spine-examination' },
   { id: 'f-foot', date: '2026-12-05', kind: 'topic', title: 'Foot and ankle examination', body: 'Ankle stability, flatfoot and cavus tests, Achilles, calf tightness, ranges and nerve roots.', to: '/topic/foot-ankle-examination' },
