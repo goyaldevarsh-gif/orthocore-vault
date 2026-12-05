@@ -37,3 +37,6 @@ Written answers use `gemini-3.5-flash-lite`. On the free tier there is no charge
 
 ## Not built yet
 Cloud sync of progress and saved topics: needs a `userData/{uid}` document with owner-only rules, tested in the Firebase emulator first.
+
+## Option B: Cloudflare Workers AI instead of Gemini
+`cloudflare/ai-worker.js` is a separate worker (`orthocore-ai`) that accepts only signed-in OrthoCore users (it checks the Firebase ID token for project `orthocore-vault`). Deploy: `cd cloudflare && npx wrangler deploy`, then add the worker URL as GitHub variable `VITE_AI_URL` (and add it to the deploy workflow env). The free Workers AI allowance (10,000 neurons a day, about 250 answers) is per Cloudflare account and per day in total, not per doctor, and it is shared with any other worker on the same account.
