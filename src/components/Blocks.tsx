@@ -140,11 +140,12 @@ function Figure({ id }: { id: string }) {
   const [show, setShow] = useState(prefs.images === 'show');
   const [brief, setBrief] = useState(false);
   if (!a) return null;
-  if (a.file && (a.status === 'licensed' || a.status === 'reviewed')) {
+  if (a.file && (a.status === 'licensed' || a.status === 'reviewed' || a.status === 'generated-unreviewed')) {
     return show ? (
-      <figure style={{ margin: 0 }}>
-        <a href={a.file} target="_blank" rel="noreferrer" title="Open full size to zoom"><img src={a.file} alt={a.alt} loading="lazy" style={{ borderRadius: 12 }} /></a>
-        <figcaption className="small muted">{a.title}. Source: {a.source}. Licence: {a.licence}.</figcaption>
+      <figure style={{ margin: 0 }} className="fig">
+        {a.status === 'generated-unreviewed' && <p className="fig-warn small"><Icon name="AlertTriangle" size={14} /> AI-generated illustration, not yet checked by a consultant. Use as a guide only.</p>}
+        <a href={a.file} target="_blank" rel="noreferrer" title="Open full size to zoom"><img src={a.file} alt={a.alt} loading="lazy" style={{ borderRadius: 12, width: '100%', height: 'auto', background: '#fff' }} /></a>
+        <figcaption className="small muted">{a.title}. Tap to zoom. Source: {a.source}. Licence: {a.licence}.</figcaption>
       </figure>
     ) : <button className="btn" onClick={() => setShow(true)}><Icon name="ImageIcon" size={16} /> Show image: {a.title}</button>;
   }

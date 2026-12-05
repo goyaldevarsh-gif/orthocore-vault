@@ -1,45 +1,39 @@
-import { NavLink, Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Icon } from './Icon';
 import { ToastHost } from './ui';
+import { MenuButton, MenuDrawer } from './Menu';
 import { useApplyPrefs } from '../state/prefs';
 
-const NAV = [
-  { to: '/', label: 'Home', icon: 'Home', end: true },
-  { to: '/library', label: 'Library', icon: 'Library' },
-  { to: '/bookmarks', label: 'Bookmarks', icon: 'Bookmark' },
-  { to: '/more', label: 'More', icon: 'LayoutGrid' }
-];
-
+/**
+ * One header on every screen (back · brand · search · ☰) and one ☰ menu for the whole app,
+ * UpToDate / ObGynVault style. No bottom tab bar: reading gets the full screen.
+ * Home has no bar at all — just the ☰ in the top-right corner.
+ */
 export function Shell() {
   useApplyPrefs();
   const nav = useNavigate();
   const { pathname } = useLocation();
-  // New page → start at the top (topic pages restore their own position).
+  const home = pathname === '/';
   useEffect(() => { if (!pathname.startsWith('/topic/')) window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="shell">
-      <header className="topbar">
-        {pathname !== '/' && (
+      {home ? (
+        <div className="home-top"><MenuButton /></div>
+      ) : (
+        <header className="topbar">
           <button className="icon-btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back"><Icon name="ChevronLeft" /></button>
-        )}
-        <Link to="/" className="brand" aria-label="OrthoCore Vault home">
-          <img src="./icons/icon-192.png" alt="" width={30} height={30} />
-          <span>OrthoCore <b>Vault</b></span>
-        </Link>
-        <span className="spacer" />
-        <Link to="/search" className="icon-btn" aria-label="Search"><Icon name="Search" /></Link>
-        <Link to="/settings" className="icon-btn" aria-label="Reading & display settings"><Icon name="Settings" /></Link>
-      </header>
-      <main className="main" id="main"><Outlet /></main>
-      <nav className="bottomnav" aria-label="Main">
-        {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'active' : '')}>
-            <Icon name={n.icon} size={22} />
-            {n.label}
-          </NavLink>
-        ))}
-      </nav>
+          <Link to="/" className="brand" aria-label="OrthoCore Vault home">
+            <img src="./icons/icon-192.png" alt="" width={28} height={28} />
+            <span>OrthoCore <b>Vault</b></span>
+          </Link>
+          <span className="spacer" />
+          {pathname !== '/search' && <Link to="/search" className="icon-btn" aria-label="Search"><Icon name="Search" /></Link>}
+          <MenuButton />
+        </header>
+      )}
+      <main className={`main${home ? ' main-home' : ''}`} id="main"><Outlet /></main>
+      <MenuDrawer />
       <ToastHost />
     </div>
   );

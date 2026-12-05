@@ -5,7 +5,7 @@ These illustrations have no licensed image yet. Generate each with ChatGPT using
 ## Cross-section of the mid-leg: four compartments
 - ID: `fig-leg-compartments` · Folder: `anatomy` · Topic: `compartment-syndrome`
 - Size: 1600 × 1200 px (4:3), PNG/WebP
-- Status: brief-ready
+- Status: generated-unreviewed
 - Alt text: Axial cross-section of the right mid-leg showing anterior, lateral, superficial posterior and deep posterior compartments with their nerves and vessels.
 
 ```text
@@ -15,7 +15,7 @@ Axial cross-section of the RIGHT mid-leg viewed from below (standard radiologica
 ## Pelvic binder placement at the greater trochanters
 - ID: `fig-pelvic-binder` · Folder: `clinical` · Topic: `pelvic-trauma`
 - Size: 1600 × 1000 px (16:10), PNG/WebP
-- Status: brief-ready
+- Status: generated-unreviewed
 - Alt text: Supine patient with pelvic skeleton overlay showing a pelvic binder centred over the greater trochanters, with incorrect placement over the iliac crests crossed out.
 
 ```text
@@ -29,5 +29,5 @@ Two side-by-side panels of a supine adult (anterior view, neutral body, no face 
 - Alt text: Anterior and posterior body outlines with dermatomes C2 to S4-5 labelled, including ISNCSCI key sensory points.
 
 ```text
-Licensed source preferred: the ASIA/ISNCSCI worksheet (2019) dermatome diagram — request permission from ASIA before use. If generating instead: anterior and posterior neutral adult body outlines side by side, each dermatome a distinct light tint with a clear label (C2–C8, T1–T12, L1–L5, S1–S4-5). Mark ISNCSCI key sensory points with small navy dots (e.g. C6 thumb dorsal proximal phalanx, C7 middle finger, C8 little finger, T4 nipple line, T10 umbilicus, L4 medial malleolus, L5 dorsum of foot at third MTP joint, S1 lateral heel). Accuracy MUST be checked against the ISNCSCI 2019 worksheet before publication. Flat, clean medical illustration; background #F4F8FA; navy #102A43 2 px outlines; muted anatomical colours (muscle #C8695A, bone #EDE6D6, nerve #E8C547, artery #C0392B, vein #2E5C8A); teal #20A69A accents; sans-serif labels with thin leader lines; no shadows, no gradients, no watermark; anatomically accurate.
+Licensed source preferred: the ASIA/ISNCSCI worksheet (2019) dermatome diagram — request permission from ASIA before use. If generating instead: anterior and posterior neutral adult body outlines side by side, each dermatome a distinct light tint with a clear label (C2–C8, T1–T12, L1–L5, S1–S4-5). Mark ISNCSCI key sensory points with small navy dots (e.g. C6 thumb dorsal proximal phalanx, C7 middle finger, C8 little finger, T4 nipple line, T10 umbilicus, L4 medial malleolus, L5 dorsum of foot at third MTP joint, S1 lateral heel). Do NOT label the face with any spinal dermatome (face = trigeminal nerve; C2 starts at the back of the scalp/angle of jaw). Posterior calf and sole = S1/S2, not L4/L5. T1 = medial arm/forearm strip only. Accuracy MUST be checked against the ISNCSCI 2019 worksheet before publication. Flat, clean medical illustration; background #F4F8FA; navy #102A43 2 px outlines; muted anatomical colours (muscle #C8695A, bone #EDE6D6, nerve #E8C547, artery #C0392B, vein #2E5C8A); teal #20A69A accents; sans-serif labels with thin leader lines; no shadows, no gradients, no watermark; anatomically accurate.
 ```

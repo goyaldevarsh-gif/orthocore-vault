@@ -1,116 +1,81 @@
-import { Link } from 'react-router-dom';
-import { HOME_TILES, DEPT_MAP, TOPIC_MAP, TOPICS } from '../content';
-import { TOOLS } from '../content/tools';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { DEPT_MAP, TOPIC_MAP } from '../content';
 import { Icon } from '../components/Icon';
-import { SearchBox } from '../components/SearchBox';
-import { SectionTitle, TopicRow } from '../components/ui';
-import { useStored, KEYS, type Recent } from '../lib/storage';
-import { useXp } from '../lib/xp';
-import type { Level } from '../content/types';
+import { KEYS, useStored, type Recent } from '../lib/storage';
 
-const LEVELS: Level[] = ['JR1', 'JR2', 'JR3', 'SR'];
+/** Shown under "Start here" before anything has been read. */
+const STARTERS = ['primary-survey', 'open-fractures', 'compartment-syndrome', 'pelvic-trauma'];
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+function Row({ id }: { id: string }) {
+  const t = TOPIC_MAP[id];
+  const [bookmarks, setBookmarks] = useStored<string[]>(KEYS.bookmarks, []);
+  if (!t) return null;
+  const saved = bookmarks.includes(id);
+  return (
+    <li className="read-row">
+      <Link to={`/topic/${id}`} className="grow">
+        <span className="title">{t.title}</span>
+        <span className="tiny muted" style={{ display: 'block' }}>{DEPT_MAP[t.dept].title}</span>
+      </Link>
+      <button className="icon-btn" aria-label={saved ? `Remove ${t.title} from saved` : `Save ${t.title}`} aria-pressed={saved}
+        onClick={() => setBookmarks(saved ? bookmarks.filter((b) => b !== id) : [id, ...bookmarks])}>
+        <Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={19} style={{ color: saved ? 'var(--teal)' : 'var(--muted)' }} />
+      </button>
+      <Link to={`/topic/${id}`} tabIndex={-1} aria-hidden className="muted"><Icon name="ChevronRight" size={18} /></Link>
+    </li>
+  );
 }
 
+/**
+ * Home, UpToDate-style (pattern from ObGynVault): brand, one search, one Expert AI, and your reading.
+ * Everything else lives in the ☰ menu.
+ */
 export function HomePage() {
-  const [level, setLevel] = useStored<Level>(KEYS.level, 'JR1');
+  const nav = useNavigate();
   const [recent] = useStored<Recent[]>(KEYS.recentTopics, []);
   const [bookmarks] = useStored<string[]>(KEYS.bookmarks, []);
-  const [positions] = useStored<Record<string, { section: string; pct: number }>>(KEYS.position, {});
-  const [readSet] = useStored<string[]>(KEYS.read, []);
-  const xp = useXp();
-  const last = recent.map((r) => TOPIC_MAP[r.id]).find(Boolean);
-  const lastPos = last ? positions[last.id] : undefined;
-  const startHere = TOPICS.find((t) => t.startHere);
+  const [tab, setTab] = useState<'recent' | 'saved'>('recent');
+  const recentIds = recent.map((r) => r.id).filter((id) => TOPIC_MAP[id]).slice(0, 5);
+  const rows = tab === 'recent' ? (recentIds.length ? recentIds : STARTERS) : bookmarks.slice(0, 5);
 
   return (
-    <div className="stack">
-      <section className="hero">
-        <h1>{greeting()}, Doctor</h1>
+    <div className="home">
+      <section className="home-brand">
+        <img src="./icons/icon-192.png" alt="" width={64} height={64} />
+        <h1>OrthoCore <span>Vault</span></h1>
         <p>The Orthopaedic Resident&apos;s Handbook</p>
-        <div className="level" role="radiogroup" aria-label="Your level">
-          {LEVELS.map((l) => <button key={l} className={l === level ? 'on' : ''} onClick={() => setLevel(l)} role="radio" aria-checked={l === level}>{l}</button>)}
-        </div>
-        <SearchBox />
       </section>
 
-      {last ? (
-        <Link to={`/topic/${last.id}${lastPos ? `?s=${lastPos.section}` : ''}`} className="card pad" style={{ color: 'inherit' }}>
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <span className="row small" style={{ fontWeight: 700, color: 'var(--teal-d)' }}><Icon name="BookOpen" size={16} /> Continue reading</span>
-            <span className="small" style={{ color: 'var(--teal-d)', fontWeight: 700 }}>Resume →</span>
-          </div>
-          <div style={{ fontWeight: 800, margin: '6px 0' }}>{last.title}</div>
-          <div className="progress"><i style={{ width: `${lastPos?.pct ?? 0}%` }} /></div>
-        </Link>
-      ) : startHere && (
-        <Link to={`/topic/${startHere.id}`} className="card pad" style={{ color: 'inherit', borderLeft: '4px solid var(--red)' }}>
-          <span className="badge red">Start here</span>
-          <div style={{ fontWeight: 800, margin: '6px 0 2px' }}>{startHere.title}</div>
-          <div className="small muted">{startHere.summary}</div>
-        </Link>
-      )}
+      <button className="home-search" onClick={() => nav('/search')} aria-label="Search">
+        <Icon name="Search" size={22} style={{ color: 'var(--teal)' }} />
+        <span>Search fractures, procedures, scores</span>
+      </button>
 
-      <div>
-        <SectionTitle icon="LayoutGrid" title="Quick access" />
-        <div className="tiles">
-          {HOME_TILES.map((t) => {
-            const d = t.dept ? DEPT_MAP[t.dept] : undefined;
-            const ready = !d || d.phase === 1;
-            return (
-              <Link key={t.label} to={t.to} className={`card tile${t.dept === 'casualty' ? ' emergency' : ''}`}>
-                <span className="ico"><Icon name={t.icon} /></span>
-                <span>
-                  <span className="label">{t.label}</span>
-                  <span className="sub" style={{ display: 'block' }}>{ready ? (d ? `${TOPICS.filter((x) => x.dept === d.id).length} topics` : `${TOOLS.length} tools`) : `Coming · phase ${d!.phase}`}</span>
-                </span>
-              </Link>
-            );
-          })}
-          <Link to="/workflow/casualty" className="card tile">
-            <span className="ico"><Icon name="Route" /></span>
-            <span><span className="label">Casualty pathway</span><span className="sub" style={{ display: 'block' }}>Step-by-step workflow</span></span>
-          </Link>
-        </div>
-      </div>
-
-      <div>
-        <SectionTitle icon="Calculator" title="Resident toolkit" action={<Link to="/tools" className="small" style={{ fontWeight: 700 }}>View all →</Link>} />
-        <div className="tiles">
-          {TOOLS.map((t) => (
-            <Link key={t.id} to={`/tools/${t.id}`} className="card tile">
-              <span className="ico"><Icon name="Calculator" /></span>
-              <span><span className="label">{t.title}</span><span className="sub" style={{ display: 'block' }}>{t.short}</span></span>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      <Link to="/progress" className="card pad row" style={{ color: 'inherit' }}>
-        <span className="ico"><Icon name="Star" /></span>
-        <span className="grow" style={{ flex: 1 }}>
-          <b>Level {xp.level} · {xp.xp} XP</b>
-          <span className="small muted" style={{ display: 'block' }}>{xp.streak > 0 ? `🔥 ${xp.streak}-day streak` : 'Read a topic today to start a streak'} · {readSet.length}/{TOPICS.length} topics read · {xp.medals.filter((m) => m.earned).length} medals</span>
+      <Link to="/ai" className="ai-btn">
+        <span className="ai-ico"><Icon name="Sparkles" size={18} /></span>
+        <span className="grow">
+          <b>Ask OrthoCore Expert AI</b>
+          <span className="small muted" style={{ display: 'block' }}>Answers from the app&apos;s cited topics</span>
         </span>
-        <Icon name="ChevronRight" className="muted" />
+        <Icon name="ChevronRight" style={{ color: 'var(--teal)' }} />
       </Link>
 
-      {recent.length > 0 && (
-        <div>
-          <SectionTitle icon="Clock" title="Recently viewed" action={<Link to="/bookmarks?tab=recent" className="small" style={{ fontWeight: 700 }}>View all →</Link>} />
-          <div className="card list">{recent.slice(0, 3).map((r) => TOPIC_MAP[r.id] && <TopicRow key={r.id} topic={TOPIC_MAP[r.id]} />)}</div>
+      <section className="home-reading">
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
+          <div className="tabs" role="tablist" aria-label="Your reading">
+            <button role="tab" aria-selected={tab === 'recent'} className={tab === 'recent' ? 'on' : ''} onClick={() => setTab('recent')}>{recentIds.length ? 'Recent' : 'Start here'}</button>
+            <button role="tab" aria-selected={tab === 'saved'} className={tab === 'saved' ? 'on' : ''} onClick={() => setTab('saved')}>Saved{bookmarks.length ? ` (${bookmarks.length})` : ''}</button>
+          </div>
+          <Link to={tab === 'recent' ? '/bookmarks?tab=recent' : '/bookmarks'} className="small" style={{ fontWeight: 700, paddingBottom: 4 }}>See all</Link>
         </div>
-      )}
-      {bookmarks.length > 0 && (
-        <div>
-          <SectionTitle icon="Bookmark" title="Bookmarks" action={<Link to="/bookmarks" className="small" style={{ fontWeight: 700 }}>View all →</Link>} />
-          <div className="card list">{bookmarks.slice(0, 3).map((id) => TOPIC_MAP[id] && <TopicRow key={id} topic={TOPIC_MAP[id]} />)}</div>
-        </div>
-      )}
-      <p className="disclaimer">Educational reference for orthopaedic residents. Not a substitute for consultant judgement or institutional protocols. Content marked “Draft” has not yet been reviewed by a consultant. <Link to="/about">Read more</Link></p>
+        {rows.length ? (
+          <ul className="read-list">{rows.map((id) => <Row key={id} id={id} />)}</ul>
+        ) : (
+          <p className="card pad small muted">Tap the bookmark on any topic to keep it here. <Link to="/library" style={{ fontWeight: 700 }}>Open Library</Link></p>
+        )}
+      </section>
+      <p className="tiny muted" style={{ textAlign: 'center', marginTop: 8 }}>Educational reference · not a substitute for consultant judgement or local protocols · <Link to="/about">About</Link></p>
     </div>
   );
 }

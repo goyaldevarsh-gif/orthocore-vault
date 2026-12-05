@@ -1,0 +1,169 @@
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { Icon } from './Icon';
+import { DEPARTMENTS, topicsIn } from '../content';
+
+/* ---------- open/close store ---------- */
+let isOpen = false;
+const subs = new Set<() => void>();
+const set = (v: boolean) => { isOpen = v; subs.forEach((s) => s()); };
+export const menu = { open: () => set(true), close: () => set(false) };
+const useMenuOpen = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => isOpen);
+
+interface Item { to: string; label: string; icon: string; hint?: string; tone?: 'alert' | 'ai' }
+
+/** The ☰ menu: every screen in one place, grouped the way a resident looks for it (pattern from ObGynVault). */
+const GROUPS: { label?: string; items: Item[] }[] = [
+  { items: [
+    { to: '/', label: 'Home', icon: 'Home' },
+    { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'ai' }
+  ] },
+  { label: 'Bedside', items: [
+    { to: '/dept/casualty', label: 'Casualty & Emergency', icon: 'Siren', tone: 'alert', hint: 'ATLS · open fractures · compartment syndrome' },
+    { to: '/workflow/casualty', label: 'Casualty pathway', icon: 'Route', hint: 'Assessment → … → referral' },
+    { to: '/tools', label: 'Calculators & scores', icon: 'Calculator', hint: 'GCS · Shock Index' }
+  ] },
+  { label: 'My reading', items: [
+    { to: '/bookmarks', label: 'Saved', icon: 'Bookmark' },
+    { to: '/bookmarks?tab=notes', label: 'Notes', icon: 'StickyNote' },
+    { to: '/bookmarks?tab=recent', label: 'History', icon: 'Clock' },
+    { to: '/progress', label: 'Progress & medals', icon: 'Star' }
+  ] },
+  { label: 'App', items: [
+    { to: '/settings', label: 'Reading & display', icon: 'Settings' },
+    { to: '/sources', label: 'Sources & image register', icon: 'BookOpen' },
+    { to: '/about', label: 'Help & About', icon: 'Info' }
+  ] }
+];
+
+function isActive(pathname: string, search: string, to: string) {
+  const [p, q = ''] = to.split('?');
+  if (q) return pathname === p && new URLSearchParams(search).toString() === q;
+  if (p === '/' || p === '/bookmarks') return pathname === p && !new URLSearchParams(search).get('tab');
+  return pathname === p || pathname.startsWith(p + '/');
+}
+
+/** Library inside the menu: Department › Topic, opening in place. */
+function ContentsTree({ pathname }: { pathname: string }) {
+  const current = pathname.match(/^\/topic\/(.+)/)?.[1];
+  const deptOfCurrent = DEPARTMENTS.find((d) => topicsIn(d.id).some((t) => t.id === current))?.id;
+  const [open, setOpen] = useState<string | undefined>(deptOfCurrent);
+  return (
+    <ul className="tree">
+      {DEPARTMENTS.map((d) => {
+        const topics = topicsIn(d.id);
+        const o = open === d.id;
+        if (!topics.length) {
+          return (
+            <li key={d.id}>
+              <Link to={`/dept/${d.id}`} className="tree-row muted" onClick={menu.close}>
+                <span className="ico sm" style={{ opacity: 0.55 }}><Icon name={d.icon} size={16} /></span>
+                <span className="grow">{d.title}</span>
+                <span className="tiny">Phase {d.phase}</span>
+              </Link>
+            </li>
+          );
+        }
+        return (
+          <li key={d.id}>
+            <button className={`tree-row${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpen(o ? undefined : d.id)}>
+              <span className={`ico sm${d.id === 'casualty' ? ' red' : ''}`}><Icon name={d.icon} size={16} /></span>
+              <span className="grow" style={{ fontWeight: 700 }}>{d.title}</span>
+              <span className="tiny muted">{topics.length}</span>
+              <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
+            </button>
+            {o && (
+              <ul className="tree-sub">
+                {topics.map((t) => (
+                  <li key={t.id}>
+                    <Link to={`/topic/${t.id}`} className={`tree-leaf${current === t.id ? ' on' : ''}`} onClick={menu.close}>{t.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function MenuDrawer() {
+  const open = useMenuOpen();
+  const { pathname, search, key } = useLocation();
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => menu.close(), [key]);
+  useEffect(() => { panel.current?.toggleAttribute('inert', !open); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && menu.close();
+    document.addEventListener('keydown', k);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    panel.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
+    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = prev; };
+  }, [open]);
+
+  return createPortal(
+    <div className={`drawer-wrap${open ? ' open' : ''}`} aria-hidden={!open}>
+      <div className="drawer-bg" onClick={menu.close} />
+      <div className="drawer" ref={panel} role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="drawer-head">
+          <span className="row" style={{ gap: 8 }}>
+            <img src="./icons/icon-192.png" alt="" width={30} height={30} style={{ borderRadius: 8 }} />
+            <span style={{ fontWeight: 800 }}>OrthoCore <span style={{ color: 'var(--teal)' }}>Vault</span></span>
+          </span>
+          <button className="icon-btn" data-autofocus onClick={menu.close} aria-label="Close menu"><Icon name="X" /></button>
+        </div>
+        <nav className="drawer-body" aria-label="All screens">
+          {GROUPS.map((g, gi) => (
+            <Fragment key={gi}>
+              {gi === 1 && (
+                <div className="drawer-group">
+                  <p className="drawer-label row" style={{ justifyContent: 'space-between' }}>
+                    <span>Contents</span>
+                    <Link to="/library" onClick={menu.close} className="small" style={{ fontWeight: 700, textTransform: 'none', letterSpacing: 0 }}>Open Library ›</Link>
+                  </p>
+                  <ContentsTree pathname={pathname} />
+                </div>
+              )}
+              <div className={gi ? 'drawer-group' : ''}>
+                {g.label && <p className="drawer-label">{g.label}</p>}
+                <ul className="tree">
+                  {g.items.map((i) => {
+                    const a = isActive(pathname, search, i.to);
+                    return (
+                      <li key={i.to}>
+                        <Link to={i.to} className={`tree-row${a ? ' on' : ''}`} aria-current={a ? 'page' : undefined} onClick={menu.close}>
+                          <Icon name={i.icon} size={20} style={{ color: i.tone === 'alert' ? 'var(--red)' : i.tone === 'ai' ? 'var(--teal)' : 'var(--muted)', flex: 'none' }} />
+                          <span className="grow">
+                            <span style={{ display: 'block', fontWeight: 600, color: i.tone === 'alert' ? 'var(--red)' : undefined }}>{i.label}</span>
+                            {i.hint && <span className="tiny muted">{i.hint}</span>}
+                          </span>
+                          <Icon name="ChevronRight" size={16} className="muted" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </Fragment>
+          ))}
+        </nav>
+        <p className="drawer-foot"><Icon name="Check" size={14} /> Works offline: every topic and tool is saved on this device</p>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+export function MenuButton() {
+  const open = useMenuOpen();
+  return (
+    <button className="icon-btn" onClick={menu.open} aria-label="Open menu" aria-expanded={open}>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+  );
+}

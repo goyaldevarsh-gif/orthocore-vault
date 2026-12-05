@@ -28,3 +28,16 @@ describe('search', () => {
   it('empty query', () => expect(search('   ')).toEqual([]));
   it('suggestions', () => expect(suggest('comp').some((s) => s.to === '/topic/compartment-syndrome')).toBe(true));
 });
+
+import { findPassages } from './search';
+describe('expert AI passages (local)', () => {
+  it('finds the antibiotic timing passage for open fractures', () => {
+    const p = findPassages('When should antibiotics be given in an open fracture?');
+    expect(p[0].topic.id).toBe('open-fractures');
+    expect(p.some((x) => /1 hour/.test(x.text))).toBe(true);
+  });
+  it('finds binder placement', () => {
+    expect(findPassages('where to place pelvic binder trochanters')[0].topic.id).toBe('pelvic-trauma');
+  });
+  it('returns nothing for unrelated questions', () => expect(findPassages('best pizza in town')).toEqual([]));
+});

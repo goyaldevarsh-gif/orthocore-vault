@@ -1,5 +1,5 @@
 import { DEPT_MAP, TOPICS } from '../content';
-import type { Topic } from '../content/types';
+import type { Block, Topic } from '../content/types';
 import { TOOLS, type ToolDef } from '../content/tools';
 import { blockText, sectionBlocks, topicText } from './text';
 
@@ -133,3 +133,55 @@ export function suggest(raw: string, max = 6): { label: string; to: string }[] {
 }
 
 export const COMMON_SEARCHES = ['ATLS', 'Open fracture', 'Compartment syndrome', 'Pelvic binder', 'GCS', 'Knee dislocation'];
+
+/* ---------- Expert AI (local preview): best cited passages for a question ---------- */
+
+const STOP = new Set(['given', 'give', 'used', 'use', 'get', 'need', 'needed', 'done', 'what', 'which', 'when', 'where', 'how', 'why', 'who', 'is', 'are', 'the', 'a', 'an', 'of', 'in', 'on', 'for', 'to', 'and', 'or', 'do', 'does', 'i', 'should', 'can', 'with', 'my', 'me', 'be', 'it', 'at', 'after', 'before', 'patient', 'patients', 'manage', 'management', 'treat', 'treatment']);
+
+export interface Passage { topic: Topic; section: string; anchor: string; text: string; score: number; refs: string[] }
+
+/** Individual statements of a block: list items, steps, table rows, or sentences. */
+function pieces(b: Block): string[] {
+  switch (b.t) {
+    case 'list': case 'mistakes': case 'checklist': return b.items;
+    case 'redflag': return b.items;
+    case 'steps': return b.items.map((i) => `${i.title}: ${i.text ?? ''}`);
+    case 'table': return b.rows.map((r) => r.join(' — '));
+    case 'flow': return b.flow.nodes.map((n) => `${n.text}${n.detail ? ' ' + n.detail : ''}`);
+    case 'concept': return [b.c.understand, b.c.why, ...(b.c.principles ?? []), b.c.application, b.c.correlation].filter(Boolean) as string[];
+    case 'quiz': case 'tool': case 'link': case 'figure': case 'template': return [];
+    default: return blockText(b).split(/(?<=[.;])\s+/);
+  }
+}
+
+const has = (n: string, term: string) => alts(term).some((a) => (a.length <= 2 ? n.split(/\s+/).includes(a) : n.includes(a)));
+
+/** Splits a question into keywords, scores every statement of every topic, returns the best passages. */
+export function findPassages(question: string, max = 5): Passage[] {
+  const terms = words(question).filter((w) => !STOP.has(w) && w.length > 1);
+  if (!terms.length) return [];
+  // Question intent: favour statements that actually answer "when" / "where" / "how many".
+  const q = norm(question);
+  const intent = /^when\b|\btiming\b|\bhow soon\b/.test(q) ? /\b(hours?|within|immediately|as soon as|minutes?|days?|early|urgent)\b/
+    : /^where\b/.test(q) ? /\b(over|centre|center|level|site|at the)\b/
+    : /\bthreshold|how much|how many|value|pressure\b/.test(q) ? /\d/ : null;
+  const out: Passage[] = [];
+  for (const t of TOPICS) {
+    const ctx = norm([t.title, ...(t.aliases ?? [])].join(' '));
+    for (const s of t.sections) {
+      for (const b of sectionBlocks(s)) {
+        for (const piece of pieces(b)) {
+          const n = norm(piece);
+          let inText = 0;
+          let inTitle = 0;
+          for (const term of terms) { if (has(n, term)) inText++; else if (has(ctx, term)) inTitle++; }
+          const sc = inText + 0.6 * inTitle;
+          if (!inText || sc < Math.min(2, terms.length)) continue;
+          out.push({ topic: t, section: s.title, anchor: s.id, text: piece, score: sc + (intent && intent.test(n) ? 0.8 : 0) + (b.t === 'redflag' || b.t === 'warning' ? 0.2 : 0), refs: s.refs ?? t.references });
+        }
+      }
+    }
+  }
+  const seen = new Set<string>();
+  return out.sort((a, b) => b.score - a.score).filter((p) => (seen.has(p.text) ? false : (seen.add(p.text), true))).slice(0, max);
+}

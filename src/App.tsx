@@ -9,6 +9,7 @@ import { MorePage, AboutPage, SourcesPage, ProgressPage, NotFound } from './page
 import { SettingsPage } from './pages/Settings';
 import { ToolsPage, ToolPage } from './pages/Tools';
 import { WorkflowPage } from './pages/Workflow';
+import { AiPage } from './pages/Ai';
 
 export function App() {
   return (
@@ -26,6 +27,7 @@ export function App() {
           <Route path="tools" element={<ToolsPage />} />
           <Route path="tools/:id" element={<ToolPage />} />
           <Route path="workflow/:id" element={<WorkflowPage />} />
+          <Route path="ai" element={<AiPage />} />
           <Route path="progress" element={<ProgressPage />} />
           <Route path="sources" element={<SourcesPage />} />
           <Route path="about" element={<AboutPage />} />
