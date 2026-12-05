@@ -119,10 +119,9 @@ export const CLASSIFICATIONS: Classification[] = [
       { g: 'Type I', d: 'Undisplaced.' },
       { g: 'Type II', d: 'Marginal fracture with displacement (impaction, depression, angulation).' },
       { g: 'Type III', d: 'Comminuted fracture involving the whole head.' },
-      { g: 'Type IV', d: 'Definition not captured from the source text.' }
+      { g: 'Type IV', d: 'Radial head fracture associated with dislocation of the elbow (Johnston\u2019s addition to Mason).' }
     ],
-    notes: ['The same chapter warns that valgus instability may follow type IV fractures, so test the medial collateral ligament, and examine the distal radioulnar joint for an Essex-Lopresti lesion.'],
-    flag: 'The type IV line could not be read cleanly from the supplied text. Check it in the book before relying on it.',
+    notes: ['The type IV line is cut off in the book text we have; the definition is confirmed from the book\u2019s own figure (Fig. 20.2 shows a radial head fracture with elbow dislocation) and from the Eaton Hand Mason-Johnston page. The same chapter warns that valgus instability may follow type IV fractures, so test the medial collateral ligament, and examine the distal radioulnar joint for an Essex-Lopresti lesion.'],
     src: { ref: HF, ch: 'Ch. 20 Radial Head' }
   },
   {
@@ -165,6 +164,298 @@ export const CLASSIFICATIONS: Classification[] = [
       { g: 'Type V', d: 'Combined injury with major soft tissue involvement from high energy.' }
     ],
     src: { ref: HF, ch: 'Ch. 22 Distal Radius Fractures' }
+  },
+  {
+    id: 'allman-clavicle', name: 'Allman (clavicle)', also: ['Allman', 'Neer clavicle', 'clavicle fracture', 'distal clavicle'],
+    region: 'upper', site: 'Clavicle',
+    use: 'Divides clavicle fractures by the third of the bone involved; distal third fractures are subtyped by the coracoclavicular ligaments.',
+    grades: [
+      { g: 'Group I', d: 'Middle third (about 80%): the commonest in adults and children; the segments are held by ligament and muscle attachments.' },
+      { g: 'Group II type I', d: 'Distal third, minimal displacement: between conoid and trapezoid, or between the coracoclavicular and AC ligaments; ligaments intact.' },
+      { g: 'Group II type IIA', d: 'Distal third, displaced, fracture medial to the coracoclavicular ligaments; conoid and trapezoid both on the distal segment. Higher incidence of nonunion.' },
+      { g: 'Group II type IIB', d: 'Conoid torn, trapezoid attached to the distal segment. Higher incidence of nonunion.' },
+      { g: 'Group II type III', d: 'Articular surface of the AC joint, no ligament injury; can be mistaken for a first-degree AC separation.' },
+      { g: 'Group III', d: 'Proximal third (about 5%): minimal displacement if the costoclavicular ligaments are intact; may be an epiphyseal injury in children.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 11 Clavicle Fractures' }
+  },
+  {
+    id: 'rockwood-ac', name: 'Rockwood (acromioclavicular joint)', also: ['Rockwood', 'AC joint separation', 'AC dislocation', 'shoulder separation'],
+    region: 'upper', site: 'Acromioclavicular joint',
+    use: 'Grades ligament injury at the AC joint by which structures are torn and where the clavicle goes.',
+    grades: [
+      { g: 'Type I', d: 'Mild force; neither the AC nor the coracoclavicular ligaments are disrupted.' },
+      { g: 'Type II', d: 'AC ligaments disrupted; coracoclavicular ligaments intact.' },
+      { g: 'Type III', d: 'Both AC and coracoclavicular ligaments disrupted.' },
+      { g: 'Type IV', d: 'Ligaments disrupted and the distal clavicle displaced posteriorly into or through trapezius.' },
+      { g: 'Type V', d: 'Violent force: AC and coracoclavicular ligaments rupture and the muscle attachments are disrupted, with a major clavicle-acromion separation.' },
+      { g: 'Type VI', d: 'Inferior dislocation of the distal clavicle below the coracoid and behind biceps and coracobrachialis; ligaments disrupted.' }
+    ],
+    notes: ['Treatment in the book: type I rest 7 to 10 days, ice, sling, full activity once painless with full motion (about 2 weeks). Type II sling for 1 to 2 weeks with early gentle motion; avoid heavy activity for 6 weeks. More than half of type I and II injuries remain symptomatic long term.'],
+    src: { ref: HF, ch: 'Ch. 12 Acromioclavicular and Sternoclavicular Injuries' }
+  },
+  {
+    id: 'lauge-hansen', name: 'Lauge-Hansen (ankle)', also: ['Lauge Hansen', 'SER', 'SAD', 'PER', 'PAB', 'supination external rotation', 'supination adduction', 'pronation abduction', 'pronation external rotation', 'ankle fracture'],
+    region: 'lower', site: 'Ankle',
+    use: 'Mechanism system: the position of the foot at injury plus the direction of the deforming force. Four patterns, each in stages of increasing severity. Based on cadaver studies, so patterns may not always match real injuries.',
+    grades: [
+      { g: 'Supination-adduction (10 to 20%)', d: 'Stage I: transverse avulsion fracture of the fibula below the joint, or lateral collateral ligament rupture. Stage II: vertical medial malleolus fracture. The only pattern with medial displacement of the talus.' },
+      { g: 'Supination-external rotation (40 to 75%)', d: 'Stage I: anterior tibiofibular ligament disruption (with or without avulsion). Stage II: spiral distal fibula fracture from anteroinferior to posterosuperior. Stage III: posterior tibiofibular ligament rupture or posterior malleolus fracture. Stage IV: transverse medial malleolus avulsion or deltoid rupture.' },
+      { g: 'Pronation-abduction (5 to 20%)', d: 'Stage I: transverse medial malleolus fracture or deltoid rupture. Stage II: syndesmotic ligament rupture or avulsion. Stage III: transverse or short oblique distal fibula fracture at or above the syndesmosis, with lateral comminution or a butterfly fragment.' },
+      { g: 'Pronation-external rotation (5 to 20%)', d: 'Stage I: transverse medial malleolus fracture or deltoid rupture. Stage II: anterior tibiofibular ligament disruption. Stage III: spiral fibula fracture at or above the syndesmosis, anterosuperior to posteroinferior. Stage IV: posterior tibiofibular ligament rupture or posterior malleolus fracture.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 38 Injuries about the Ankle' }
+  },
+  {
+    id: 'danis-weber', name: 'Danis-Weber (ankle)', also: ['Weber', 'Weber A', 'Weber B', 'Weber C', 'AO ankle', 'Maisonneuve'],
+    region: 'lower', site: 'Ankle',
+    use: 'Based on the level of the fibula fracture: the more proximal, the greater the risk of syndesmotic disruption and instability.',
+    grades: [
+      { g: 'Type A', d: 'Fibula fracture below the plafond (infrasyndesmotic): an avulsion from supination; may have an oblique or vertical medial malleolus fracture. Equivalent to Lauge-Hansen supination-adduction.' },
+      { g: 'Type B', d: 'Oblique or spiral fibula fracture at or near the syndesmosis from external rotation; 50% have anterior syndesmotic ligament disruption, the posterior ligament stays attached to the distal fragment; there may be medial or posterior malleolus injury. Equivalent to supination-eversion (external rotation).' },
+      { g: 'Type C', d: 'Fibula fracture above the syndesmosis (suprasyndesmotic) with syndesmosis disruption, almost always with medial injury. Includes Maisonneuve-type injuries; corresponds to pronation-eversion or pronation-abduction stage III.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 38 Injuries about the Ankle' }
+  },
+  {
+    id: 'schatzker-plateau', name: 'Schatzker (tibial plateau)', also: ['Schatzker', 'tibial plateau fracture', 'bicondylar'],
+    region: 'lower', site: 'Tibial plateau',
+    use: 'Six types by the plateau involved and the pattern. Types I to III are low energy; IV to VI are high energy.',
+    grades: [
+      { g: 'Type I', d: 'Lateral plateau, split fracture. Usually younger patients; associated with medial collateral ligament injury.' },
+      { g: 'Type II', d: 'Lateral plateau, split-depression fracture (the commonest).' },
+      { g: 'Type III', d: 'Lateral plateau, depression fracture. Extremely rare; older or osteopenic patients.' },
+      { g: 'Type IV', d: 'Medial plateau fracture.' },
+      { g: 'Type V', d: 'Bicondylar plateau fracture.' },
+      { g: 'Type VI', d: 'Plateau fracture with separation of the metaphysis from the diaphysis.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 36 Tibial Plateau Fractures' }
+  },
+  {
+    id: 'hohl-moore', name: 'Hohl and Moore (tibial plateau)', also: ['Hohl Moore', 'tibial plateau fracture-dislocation'],
+    region: 'lower', site: 'Tibial plateau',
+    use: 'An alternative plateau classification covering fracture-dislocation patterns.',
+    grades: [
+      { g: 'Type I', d: 'Split fracture of the medial plateau in the coronal plane.' },
+      { g: 'Type II', d: 'Entire condyle fracture, the line starting in the opposite compartment and crossing the tibial eminence.' },
+      { g: 'Type III', d: 'Rim avulsion fracture; high rate of associated neurovascular injury.' },
+      { g: 'Type IV', d: 'Rim compression injury; usually with contralateral ligament injury.' },
+      { g: 'Type V', d: 'Four-part fracture with the tibial eminence separated from the condyles and the shaft.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 36 Tibial Plateau Fractures' }
+  },
+  {
+    id: 'sanders-calcaneus', name: 'Sanders (calcaneus, CT)', also: ['Sanders', 'calcaneal fracture', 'Essex-Lopresti', 'tongue type', 'joint depression'],
+    region: 'lower', site: 'Calcaneus',
+    use: 'CT classification by the number and position of articular fragments of the posterior facet on the coronal image showing its widest surface. Lines A, B and C are lateral, middle and medial; up to four pieces (lateral, central, medial, sustentaculum tali).',
+    grades: [
+      { g: 'Type I', d: 'All nondisplaced fractures, however many fracture lines.' },
+      { g: 'Type II', d: 'Two-part posterior facet fractures: IIA, IIB, IIC by the location of the primary line.' },
+      { g: 'Type III', d: 'Three-part fractures with a centrally depressed fragment: IIIAB, IIIAC, IIIBC.' },
+      { g: 'Type IV', d: 'Four-part, highly comminuted articular fracture.' }
+    ],
+    notes: ['Essex-Lopresti (mechanism): the talus splits the calcaneus through the posterior facet into sustentacular and tuberosity fragments. A secondary line beneath the facet exiting through the tuberosity gives the tongue-type; one just behind the facet gives the joint depression type.'],
+    src: { ref: HF, ch: 'Ch. 39 Calcaneus Fractures' }
+  },
+  {
+    id: 'evans-intertrochanteric', name: 'Evans (intertrochanteric)', also: ['Evans', 'stable unstable intertrochanteric', 'reverse oblique', 'intertrochanteric fracture'],
+    region: 'lower', site: 'Intertrochanteric femur',
+    use: 'Based on stability before and after reduction: whether an unstable pattern can be converted to a stable reduction.',
+    grades: [
+      { g: 'Stable', d: 'Posteromedial cortex intact or minimally comminuted, so a stable reduction can be obtained and held.' },
+      { g: 'Unstable', d: 'Greater posteromedial comminution; inherently unstable but can become stable if medial cortical opposition is obtained.' },
+      { g: 'Reverse oblique', d: 'Inherently unstable because of the tendency for medial displacement of the femoral shaft.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 30 Intertrochanteric Fractures' }
+  },
+  {
+    id: 'russell-taylor', name: 'Russell-Taylor (subtrochanteric, historical)', also: ['Russell Taylor', 'subtrochanteric fracture', 'piriformis fossa'],
+    region: 'lower', site: 'Subtrochanteric femur',
+    use: 'Created as a guide to implant choice for first and second generation interlocked and cephalomedullary nails. The book notes it may now be obsolete.',
+    grades: [
+      { g: 'Type IA', d: 'Piriformis fossa intact; lesser trochanter attached to the proximal fragment.' },
+      { g: 'Type IB', d: 'Piriformis fossa intact; lesser trochanter detached from the proximal fragment.' },
+      { g: 'Type IIA', d: 'Extends into the piriformis fossa with a stable medial construct (posteromedial cortex).' },
+      { g: 'Type IIB', d: 'Comminution of the piriformis fossa and lesser trochanter, with varying shaft comminution.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 31 Subtrochanteric Fractures' }
+  },
+  {
+    id: 'schenck-knee-dislocation', name: 'Modified Schenck (knee dislocation)', also: ['Schenck', 'KD I', 'KD II', 'KD III', 'KD IV', 'KD V', 'knee dislocation'],
+    region: 'lower', site: 'Knee',
+    use: 'Anatomic classification: it makes you focus on what is torn, guides treatment, and allows comparison of similar injuries.',
+    grades: [
+      { g: 'KD I', d: 'PCL-intact knee dislocation with a working PCL and variable collateral involvement (usually lateral).' },
+      { g: 'KD II', d: 'Complete bicruciate injury with both collaterals intact (uncommon).' },
+      { g: 'KD III', d: 'Both cruciates plus one collateral, medial or lateral.' },
+      { g: 'KD IV', d: 'Both cruciates and both collaterals.' },
+      { g: 'KD V', d: 'Knee dislocation with a periarticular fracture.' }
+    ],
+    notes: ['The book also classes knee dislocations descriptively by the direction the tibia moves relative to the femur. Immediate closed reduction is essential, even in the field, and the popliteal space should not be pressed on during or after reduction.'],
+    src: { ref: HF, ch: 'Ch. 34 Knee Dislocation (Femorotibial)' }
+  },
+  {
+    id: 'regan-morrey', name: 'Regan and Morrey (coronoid)', also: ['Regan Morrey', 'coronoid fracture', 'terrible triad'],
+    region: 'upper', site: 'Coronoid process',
+    use: 'Based on the size of the coronoid fragment.',
+    grades: [
+      { g: 'Type I', d: 'Avulsion of the tip of the coronoid.' },
+      { g: 'Type II', d: 'Single or comminuted fragment involving 50% of the coronoid or less.' },
+      { g: 'Type III', d: 'Single or comminuted fragment involving more than 50% of the coronoid.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 18 Elbow Dislocation' }
+  },
+  {
+    id: 'milch-condyle', name: 'Milch (humeral condyle)', also: ['Milch', 'Jupiter low high', 'lateral condyle', 'medial condyle', 'distal humerus'],
+    region: 'upper', site: 'Distal humerus',
+    use: 'For medial and lateral condylar fractures of the distal humerus. The key is the lateral trochlear ridge. Jupiter calls these low or high by how far the fracture line extends proximally towards the supracondylar region: low is equivalent to Milch I and high to Milch II.',
+    grades: [
+      { g: 'Type I', d: 'Lateral trochlear ridge left intact with the stable part of the humerus.' },
+      { g: 'Type II', d: 'Lateral trochlear ridge is part of the condylar fragment (medial or lateral). Less stable; the radius and ulna may translocate if the capsule and ligaments are disrupted on the opposite side.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 17 Distal Humerus' }
+  },
+  {
+    id: 'mayfield-perilunate', name: 'Mayfield (perilunate instability)', also: ['Mayfield', 'perilunate dislocation', 'lunate dislocation', 'scapholunate'],
+    region: 'upper', site: 'Carpus',
+    use: 'Describes the stages through which force travels around the lunate in perilunate injury.',
+    grades: [
+      { g: 'Stage I', d: 'Starts radially, through the scaphoid body (fracture) or the scapholunate interval (dissociation); scapholunate instability.' },
+      { g: 'Stages II to IV', d: 'Force continues ulnarly through the space of Poirier between lunate and capitate, then disrupts the lunotriquetral joint, giving dorsal dislocation of the capitate and carpus relative to the lunate. If the lunate then dislocates volarly out of the lunate fossa it is a lunate dislocation, with the capitate head in the fossa.' }
+    ],
+    notes: ['Clinical clue in the book: scapholunate or perilunate injuries are tender just distal to Lister tubercle.'],
+    src: { ref: HF, ch: 'Ch. 23 Wrist Fractures' }
+  },
+  {
+    id: 'thompson-epstein', name: 'Thompson and Epstein (posterior hip dislocation)', also: ['Thompson Epstein', 'posterior hip dislocation', 'hip dislocation'],
+    region: 'lower', site: 'Hip',
+    use: 'Classifies posterior hip dislocations by the associated fracture. Hip dislocations are classified by the head-acetabulum relationship and whether a fracture is present.',
+    grades: [
+      { g: 'Type I', d: 'Simple dislocation, with or without an insignificant posterior wall fragment.' },
+      { g: 'Type II', d: 'Dislocation with a single large posterior wall fragment.' },
+      { g: 'Type III', d: 'Dislocation with a comminuted posterior wall fragment.' },
+      { g: 'Type IV', d: 'Dislocation with fracture of the acetabular floor.' },
+      { g: 'Type V', d: 'Dislocation with fracture of the femoral head (Pipkin).' }
+    ],
+    src: { ref: HF, ch: 'Ch. 27 Hip Dislocations' }
+  },
+  {
+    id: 'pipkin', name: 'Pipkin (femoral head fracture-dislocation)', also: ['Pipkin', 'femoral head fracture'],
+    region: 'lower', site: 'Femoral head',
+    use: 'Hip dislocation with a femoral head fracture, by the fracture level relative to the fovea and associated injuries.',
+    grades: [
+      { g: 'Type I', d: 'Fracture inferior to the fovea capitis.' },
+      { g: 'Type II', d: 'Fracture superior to the fovea capitis.' },
+      { g: 'Type III', d: 'Type I or II with a femoral neck fracture.' },
+      { g: 'Type IV', d: 'Type I or II with an acetabular rim fracture.' }
+    ],
+    notes: ['The book reports Pipkin types I and II have a similar prognosis to a simple dislocation (1% to 10% osteonecrosis if dislocated for under 6 hours).'],
+    src: { ref: HF, ch: 'Ch. 28 Femoral Head Fractures' }
+  },
+  {
+    id: 'levine-atlas', name: 'Levine (atlas fractures)', also: ['Jefferson fracture', 'C1 fracture', 'atlas'],
+    region: 'spine', site: 'C1',
+    use: 'Lists the patterns of atlas fracture.',
+    grades: [
+      { g: 'Apophysis', d: 'Isolated bony apophysis fracture.' },
+      { g: 'Posterior arch', d: 'Isolated posterior arch fracture.' },
+      { g: 'Anterior arch', d: 'Isolated anterior arch fracture.' },
+      { g: 'Lateral mass', d: 'Comminuted lateral mass fracture.' },
+      { g: 'Burst', d: 'Burst (Jefferson) fracture: three or more fragments.' }
+    ],
+    notes: ['Stable patterns (posterior arch, nondisplaced anterior and posterior ring) may go in a rigid cervical orthosis; less stable patterns (floating lateral mass, burst) may need prolonged halo immobilisation.'],
+    src: { ref: HF, ch: 'Ch. 9 Cervical Spine Injuries' }
+  },
+  {
+    id: 'anderson-dalonzo', name: 'Anderson and D’Alonzo (odontoid)', also: ['Anderson D\'Alonzo', 'dens fracture', 'odontoid fracture', 'Grauer'],
+    region: 'spine', site: 'C2 odontoid',
+    use: 'Three types by level. Type II is further subdivided by displacement and obliquity.',
+    grades: [
+      { g: 'Type I', d: 'Oblique avulsion of the tip (about 5%); an alar ligament avulsion. If isolated, a cervical orthosis is enough.' },
+      { g: 'Type II', d: 'Junction of body and neck (waist); high nonunion rate (36% in the book; myelopathy can follow). Risk factors: age over 50, over 5 mm displacement, posterior displacement. May need odontoid screw or C1-C2 fusion.' },
+      { g: 'Type III', d: 'Extends into the cancellous body of C2 and may reach the lateral facets (about 30%).' },
+      { g: 'Type IIA', d: 'Subtype of II (Grauer): nondisplaced, no comminution. Note: some texts use \u201cIIA\u201d for an unstable comminuted fracture at the base of the dens, so state which scheme you mean.' },
+      { g: 'Type IIB', d: 'Fracture line runs anterosuperior to posteroinferior.' },
+      { g: 'Type IIC', d: 'Fracture line runs anteroinferior to posterosuperior, or there is significant comminution.' }
+    ],
+    notes: ['Grauer IIA/IIB/IIC wording cross-checked with StatPearls (Odontoid Fractures, NCBI Bookshelf NBK441956).'],
+    src: { ref: HF, ch: 'Ch. 9 Cervical Spine Injuries' }
+  },
+  {
+    id: 'effendi-levine-hangman', name: 'Levine and Edwards (Effendi): hangman’s fracture', also: ['Effendi', 'hangman', 'traumatic spondylolisthesis of the axis', 'C2 pars'],
+    region: 'spine', site: 'C2',
+    use: 'Classifies traumatic spondylolisthesis of the axis.',
+    grades: [
+      { g: 'Type I', d: 'Nondisplaced pars fracture; translation under 3 mm; C2-C3 disc intact; relatively stable. Rigid cervical orthosis for up to 6 weeks.' },
+      { g: 'Type IA', d: 'Atypical unstable lateral bending fracture, obliquely displaced, usually one pars, running into the body on the other side.' },
+      { g: 'Type II', d: 'Significant angulation at C2-C3, translation over 3 mm; the commonest; unstable; C2-C3 disc disrupted.' },
+      { g: 'Type IIA', d: 'Avulsion of the whole C2-C3 disc in flexion, with posterior longitudinal ligament injury and the anterior ligament intact; severe angulation without translation; unstable. Traction is contraindicated.' },
+      { g: 'Type III', d: 'Rare: C2-C3 facet dislocation (uni- or bilateral) with a fractured pars; severe angulation and translation; unstable; most commonly associated with spinal cord injury.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 9 Cervical Spine Injuries' }
+  },
+  {
+    id: 'denis-three-column', name: 'Denis three-column model (thoracolumbar)', also: ['Denis', 'three column', 'burst fracture', 'seat belt', 'Chance fracture', 'fracture-dislocation'],
+    region: 'spine', site: 'Thoracolumbar spine',
+    use: 'Stability model. Instability exists when any two of the three columns are disrupted; if the middle column is intact the injury is usually stable.',
+    grades: [
+      { g: 'Anterior column', d: 'Anterior longitudinal ligament, anterior half of the body and anterior annulus.' },
+      { g: 'Middle column', d: 'Posterior half of the body, posterior annulus and posterior longitudinal ligament.' },
+      { g: 'Posterior column', d: 'Neural arches (pedicles, facets, laminae) and the posterior ligamentous complex.' },
+      { g: 'Compression fracture', d: 'Anterior compression; middle none; posterior none (or distraction in severe ones).' },
+      { g: 'Burst', d: 'Anterior and middle compression; posterior none or distraction.' },
+      { g: 'Seat belt', d: 'Anterior none or compression; middle and posterior distraction.' },
+      { g: 'Fracture-dislocation', d: 'All three columns: compression, distraction, rotation and shear.' },
+      { g: '1st degree instability', d: 'Mechanical: potential for late kyphosis (severe compression, seat belt injuries).' },
+      { g: '2nd degree', d: 'Neurologic: potential for late neurologic injury (burst fracture without deficit).' },
+      { g: '3rd degree', d: 'Mechanical and neurologic: fracture-dislocations and severe burst fractures with a deficit.' }
+    ],
+    notes: ['McAfee: signs of an unstable burst fracture are canal compromise of 50%, more than 15 to 25 degrees of kyphosis, and more than 40% loss of anterior body height.'],
+    src: { ref: HF, ch: 'Ch. 10 Thoracic and Lumbar Spine Fractures and Dislocations' }
+  },
+  {
+    id: 'aospine-thoracolumbar', name: 'AOSpine thoracolumbar', also: ['AO Spine', 'AOSpine', 'type A B C', 'A0 A1 A2 A3 A4', 'B1 B2 B3', 'Chance fracture'],
+    region: 'spine', site: 'Thoracolumbar spine',
+    use: 'Morphology in three categories of increasing instability, plus a grade for neurologic status and key modifiers.',
+    grades: [
+      { g: 'A0', d: 'Minor injuries such as spinous or transverse process fractures.' },
+      { g: 'A1', d: 'Compression fracture of one endplate, posterior cortex not involved.' },
+      { g: 'A2', d: 'Compression fracture of both endplates, posterior cortex not involved.' },
+      { g: 'A3', d: 'Incomplete burst: one endplate, fracture extends into the posterior cortex.' },
+      { g: 'A4', d: 'Complete burst: both endplates with posterior cortex extension.' },
+      { g: 'B1', d: 'Flexion-distraction through bone only (Chance fracture), all three columns.' },
+      { g: 'B2', d: 'Flexion-distraction with soft tissue posterior tension band failure; may involve two segments (disc, facet capsules, interspinous ligaments).' },
+      { g: 'B3', d: 'Hyperextension injury with anterior column distraction failure; often seen in ankylosing spondylitis.' },
+      { g: 'C', d: 'Complete disruption of all three columns, bone and soft tissue, with translation or dislocation. The most unstable.' }
+    ],
+    notes: ['Type A is generally stable: orthosis (for example a Jewett brace) and early walking, or reduction and an extension body cast. Spinal stabilisation is usually done if there is a neurologic deficit. B1 heals better without surgery than B2. Up to 50% of Chance-type injuries have associated abdominal injuries.'],
+    src: { ref: HF, ch: 'Ch. 10 Thoracic and Lumbar Spine Fractures and Dislocations' }
+  },
+  {
+    id: 'denis-sacral', name: 'Denis (sacral fractures)', also: ['sacral fracture', 'sacrum zones'],
+    region: 'pelvis', site: 'Sacrum',
+    use: 'Zones of a sacral fracture relative to the foramina; neurologic injury rises as the fracture goes more medial.',
+    grades: [
+      { g: 'Zone I', d: 'Lateral to the foramen: about 6% neurologic injury.' },
+      { g: 'Zone II', d: 'Through the foramen: about 28%.' },
+      { g: 'Zone III', d: 'Medial to the foramen: about 57%.' }
+    ],
+    notes: ['Roots L2 to S4 are possible, L5 and S1 most commonly. Recovery may take up to 3 years. Decompress the sacral foramen if neural function keeps getting worse.'],
+    src: { ref: HF, ch: 'Ch. 25 Pelvis Fractures' }
+  },
+  {
+    id: 'gartland', name: 'Gartland (supracondylar humerus, child)', also: ['Gartland', 'supracondylar fracture', 'paediatric elbow', 'extension type', 'flexion type'],
+    region: 'paeds', site: 'Distal humerus (child)',
+    use: 'Based on the degree of displacement. Extension type is 98% of supracondylar fractures in children, flexion type 2%.',
+    grades: [
+      { g: 'Extension I', d: 'Nondisplaced. Long arm cast or splint at 60 to 90 degrees of flexion for 2 to 3 weeks.' },
+      { g: 'Extension II', d: 'Displaced with the posterior cortex intact; may be angulated or rotated. Usually closed reduction and cast; fixation if unstable or if holding the reduction needs excessive flexion with neurovascular risk.' },
+      { g: 'Extension III', d: 'Completely displaced, posteromedial or posterolateral. Closed reduction and percutaneous fixation is the standard of care; open reduction for rotational instability, open fractures or neurovascular injury.' },
+      { g: 'Flexion I', d: 'Nondisplaced.' },
+      { g: 'Flexion II', d: 'Displaced with the anterior cortex intact.' },
+      { g: 'Flexion III', d: 'Completely displaced, usually anterolateral.' }
+    ],
+    src: { ref: HF, ch: 'Ch. 44 Pediatric Elbow' }
   },
   {
     id: 'garden', name: 'Garden (femoral neck)', also: ['Garden', 'femoral neck fracture', 'NOF', 'neck of femur'],
