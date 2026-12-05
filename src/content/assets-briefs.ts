@@ -74,9 +74,9 @@ export const BRIEF_ASSETS: ImageAsset[] = [
       'Four cross-sections through skin, fat, muscle and bone showing pressure injury stages 1 (non-blanching erythema), 2 (partial thickness, blister), 3 (full thickness, fat visible), 4 (muscle/bone visible), and a small panel for unstageable and deep tissue injury.']
   ]),
   ...make(3, [
-    ['fig-implant-dhs', 'implants', 'hip-fracture-implants', 'Sliding hip screw (DHS): parts and tip-apex distance', L, 'Sliding hip screw with lag screw, barrel, side plate and the tip-apex distance.',
+    ['fig-implant-dhs', 'implants', 'intertrochanteric-fracture', 'Sliding hip screw (DHS): parts and tip-apex distance', L, 'Sliding hip screw with lag screw, barrel, side plate and the tip-apex distance.',
       'Anterior view of the RIGHT proximal femur with a sliding hip screw: lag screw centre-centre in the femoral head, barrel, side plate with four cortical screws, compression screw. Show tip-apex distance (target under 25 mm) as a labelled measurement on AP and lateral and the sliding collapse arrow.'],
-    ['fig-implant-cephalomedullary', 'implants', 'hip-fracture-implants', 'Cephalomedullary nail: parts and entry', L, 'Nail with neck screw, set screw, distal locking and entry at the greater trochanter.',
+    ['fig-implant-cephalomedullary', 'implants', 'intertrochanteric-fracture', 'Cephalomedullary nail: parts and entry', L, 'Nail with neck screw, set screw, distal locking and entry at the greater trochanter.',
       'Anterior view of the RIGHT proximal femur with a short cephalomedullary nail: entry at greater trochanter tip, lag screw or helical blade into the head, set screw, distal interlocking screw, with a dashed line for the long nail option. Label "nail bend radius", "neck-shaft angle 125 to 135 degrees".'],
     ['fig-implant-locking-plate', 'implants', 'plate-fixation', 'Plate designs: compression, locking, bridge, buttress', W, 'Cross-sections and bone views of dynamic compression, locking, bridge and buttress plate function.',
       'Four panels on a long bone: neutralisation or compression plate (lag screw plus plate), locking plate with fixed-angle screws in a combi-hole, bridge plate across comminution, buttress plate on a shear fracture. Add inset on combi-hole: DC side and threaded locking side. Label "working length" and "screws on both sides of the fracture".'],

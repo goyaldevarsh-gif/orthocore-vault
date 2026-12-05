@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-trauma4', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: femoral neck, intertrochanteric', body: 'Displaced versus nondisplaced decisions, stress fractures, replacement versus fixation, sliding hip screw versus nail and tip-apex distance.', to: '/topic/hip-fracture-femoral-neck' },
   { id: 'f-figs1', date: '2026-12-05', kind: 'app', title: 'Figure placeholders with image briefs', body: 'Fracture patterns, dressing steps and implant designs now show a placeholder with a ready-to-copy image brief. Images are added by the app owner.', to: '/library' },
   { id: 'f-trauma3', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: forearm, distal radius, scaphoid', body: 'Both-bone forearm with Monteggia and Galeazzi, distal radius (acceptable parameters, splinting, plate indications) and scaphoid (occult fracture pathway).', to: '/topic/distal-radius-fracture' },
   { id: 'f-trauma2', date: '2026-12-05', kind: 'topic', title: 'Fracture cards: elbow', body: 'Distal humerus, elbow dislocation and terrible triad, olecranon, radial head and neck.', to: '/topic/distal-humerus-fracture' },

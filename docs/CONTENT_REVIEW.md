@@ -139,6 +139,17 @@ Specific checkpoints:
 Sources:
 - Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
 
+## Femoral Neck Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 29 Femoral Neck Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
 ## MRI for Orthopaedics: Sequences, Reading Order and the Spine
 Department: Imaging & Radiology · Status: **draft** · Updated 2026-12-04
 
@@ -248,6 +259,17 @@ Department: Fracture Management & Planning · Status: **draft** · Updated 2026-
 
 Specific checkpoints:
 - [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 23 Wrist Fractures (Scaphoid). Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Philadelphia: Wolters Kluwer; 2020. ISBN 978-1-4963-8485-0. (Supplied by the app owner; cited by chapter.) (6th edition, 2020)
+
+## Intertrochanteric Fractures
+Department: Fracture Management & Planning · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Paraphrased from Egol, Koval and Zuckerman, Handbook of Fractures, 6th edition (2020), Ch. 30 Intertrochanteric Fractures. Page numbers were not available in the supplied text, so citations are to the chapter. Consultant to confirm treatment thresholds.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 

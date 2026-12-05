@@ -36,8 +36,8 @@ The assistant does not draw figures. Each figure below shows as a placeholder in
 | 22 | `fig-compression-bandage` | wound-dressing-selection | 1600 × 1000 px (16:10) | `public/assets/casting/fig-compression-bandage.webp` |
 | 23 | `fig-negative-pressure-dressing` | wound-dressing-selection | 1600 × 1000 px (16:10) | `public/assets/clinical/fig-negative-pressure-dressing.webp` |
 | 24 | `fig-ulcer-pressure-staging` | wound-dressing-selection | 1600 × 1200 px (4:3) | `public/assets/clinical/fig-ulcer-pressure-staging.webp` |
-| 25 | `fig-implant-dhs` | hip-fracture-implants | 1600 × 1000 px (16:10) | `public/assets/implants/fig-implant-dhs.webp` |
-| 26 | `fig-implant-cephalomedullary` | hip-fracture-implants | 1600 × 1000 px (16:10) | `public/assets/implants/fig-implant-cephalomedullary.webp` |
+| 25 | `fig-implant-dhs` | intertrochanteric-fracture | 1600 × 1000 px (16:10) | `public/assets/implants/fig-implant-dhs.webp` |
+| 26 | `fig-implant-cephalomedullary` | intertrochanteric-fracture | 1600 × 1000 px (16:10) | `public/assets/implants/fig-implant-cephalomedullary.webp` |
 | 27 | `fig-implant-locking-plate` | plate-fixation | 1600 × 1200 px (4:3) | `public/assets/implants/fig-implant-locking-plate.webp` |
 | 28 | `fig-implant-screws` | screw-fixation | 1600 × 1200 px (4:3) | `public/assets/implants/fig-implant-screws.webp` |
 | 29 | `fig-implant-ex-fix` | external-fixation | 1600 × 1000 px (16:10) | `public/assets/implants/fig-implant-ex-fix.webp` |
@@ -291,7 +291,7 @@ Four cross-sections through skin, fat, muscle and bone showing pressure injury s
 # Priority 3: Implant designs
 
 ## #25 Sliding hip screw (DHS): parts and tip-apex distance
-- ID: `fig-implant-dhs` · Topic: `hip-fracture-implants` · Save as: `public/assets/implants/fig-implant-dhs.webp`
+- ID: `fig-implant-dhs` · Topic: `intertrochanteric-fracture` · Save as: `public/assets/implants/fig-implant-dhs.webp`
 - Size: 1600 × 1000 px (16:10), PNG/WebP
 - Status: brief-ready
 - Alt text: Sliding hip screw with lag screw, barrel, side plate and the tip-apex distance.
@@ -301,7 +301,7 @@ Anterior view of the RIGHT proximal femur with a sliding hip screw: lag screw ce
 ```
 
 ## #26 Cephalomedullary nail: parts and entry
-- ID: `fig-implant-cephalomedullary` · Topic: `hip-fracture-implants` · Save as: `public/assets/implants/fig-implant-cephalomedullary.webp`
+- ID: `fig-implant-cephalomedullary` · Topic: `intertrochanteric-fracture` · Save as: `public/assets/implants/fig-implant-cephalomedullary.webp`
 - Size: 1600 × 1000 px (16:10), PNG/WebP
 - Status: brief-ready
 - Alt text: Nail with neck screw, set screw, distal locking and entry at the greater trochanter.
