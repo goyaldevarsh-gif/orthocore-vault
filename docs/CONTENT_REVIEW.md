@@ -58,6 +58,20 @@ Sources:
 - American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
 - American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 10th ed. Chicago, IL: American College of Surgeons; 2018. (10th edition, 2018)
 
+## Thomas Splint & Traction (Skin and Skeletal)
+Department: Plaster, Casts & Braces · Status: **draft** · Updated 2026-12-04
+
+Specific checkpoints:
+- [ ] Weights, pin sites and splint measurements are standard teaching; consultant to confirm the unit's protocol before use on a patient.
+- [ ] Add step-by-step figures when licensed or reviewed images are available.
+- [ ] All statements match the cited sources
+- [ ] Agrees with local institutional protocol
+
+Sources:
+- Tornetta P III, et al., eds. Rockwood and Green's Fractures in Adults. 10th ed. Philadelphia, PA: Wolters Kluwer; 2024. (10th edition, 2024)
+- Azar FM, Beaty JH, eds. Campbell's Operative Orthopaedics. 14th ed. Philadelphia, PA: Elsevier; 2021. (14th edition, 2021)
+- American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS). 11th ed. Chicago, IL: American College of Surgeons; 2025. (11th edition, 2025)
+
 ## Polytrauma & Damage Control Orthopaedics
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
@@ -197,7 +211,7 @@ Sources:
 Department: Casualty & Emergency · Status: **draft** · Updated 2026-12-04
 
 Specific checkpoints:
-- [ ] Stepwise slab and cast techniques arrive in the Plaster, Casts & Braces department (phase 2).
+- [ ] Slab and traction techniques are in the Plaster, Casts & Braces department; consultant to confirm.
 - [ ] All statements match the cited sources
 - [ ] Agrees with local institutional protocol
 

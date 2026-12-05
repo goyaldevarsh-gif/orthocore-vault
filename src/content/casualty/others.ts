@@ -133,9 +133,9 @@ export const immobilisation: Topic = {
   aliases: ['splint', 'backslab', 'traction splint', 'Thomas splint', 'immobilisation', 'sling', 'temporary splintage'],
   tags: ['splint', 'casting', 'emergency', 'pain'],
   order: 11,
-  review: { ...DRAFT, checkpoints: ['Stepwise slab and cast techniques arrive in the Plaster, Casts & Braces department (phase 2).'] },
+  review: { ...DRAFT, checkpoints: ['Slab and traction techniques are in the Plaster, Casts & Braces department; consultant to confirm.'] },
   references: ['boast-open', 'nice-ng37', 'rockwood10'],
-  related: ['closed-fracture-assessment', 'open-fractures', 'neurovascular-assessment', 'compartment-syndrome'],
+  related: ['slabs-and-casts', 'thomas-splint-traction', 'closed-fracture-assessment', 'open-fractures', 'neurovascular-assessment', 'compartment-syndrome'],
   sections: [
     {
       id: 'overview',
