@@ -49,6 +49,11 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.nice.org.uk/guidance/ng41'
   },
   {
+    id: 'nice-ng89', kind: 'guideline', version: 'NICE NG89, published March 2018, updated 2019 and 2021',
+    citation: 'National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018.',
+    url: 'https://www.nice.org.uk/guidance/ng89'
+  },
+  {
     id: 'boast-open', kind: 'guideline', version: 'BOAST, December 2017',
     citation: 'British Orthopaedic Association. BOAST – Open Fractures. London: BOA; December 2017.',
     url: 'https://www.boa.ac.uk/resource/boast-4-pdf.html'
