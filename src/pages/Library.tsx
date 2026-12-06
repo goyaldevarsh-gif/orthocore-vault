@@ -51,7 +51,7 @@ export function LibraryPage() {
   );
 }
 
-const ORDER = ['Shoulder & arm', 'Elbow & forearm', 'Wrist & hand', 'Pelvis & hip', 'Thigh & knee', 'Leg & ankle', 'Foot', 'Dislocations', 'Children', 'Spine'];
+const ORDER = ['Shoulder & arm', 'Elbow & forearm', 'Wrist & hand', 'Pelvis & hip', 'Thigh & knee', 'Leg & ankle', 'Foot', 'Dislocations', 'Children', 'Spine', 'General principles'];
 
 export function DepartmentPage() {
   const { id } = useParams();

@@ -14,6 +14,7 @@ export interface FeedItem {
 }
 
 export const FEED: FeedItem[] = [
+  { id: 'f-nonunion1', date: '2026-12-06', kind: 'topic', title: 'Nonunion and malunion', body: 'Hypertrophic, atrophic and infected nonunion with the usual plan for each, a work-up checklist and the malunions that matter.', to: '/topic/nonunion-malunion' },
   { id: 'f-vte1', date: '2026-12-06', kind: 'topic', title: 'VTE prophylaxis in orthopaedic patients', body: 'Who gets drugs, stockings or compression, how long after hip fracture, joint replacement and casts, and a stocking safety checklist from NICE NG89. No doses.', to: '/topic/vte-prophylaxis' },
   { id: 'f-healing1', date: '2026-12-05', kind: 'topic', title: 'Fracture healing and stability', body: 'Primary versus secondary healing, how much motion a fracture tolerates, what delays union and when to suspect nonunion.', to: '/topic/fracture-healing-stability' },
   { id: 'f-layout3', date: '2026-12-05', kind: 'app', title: 'Fracture list grouped by body region; toolkit count fixed', body: 'The fracture department now groups cards under Shoulder and arm, Elbow and forearm, Wrist and hand, Pelvis and hip, Thigh and knee, Leg and ankle, Foot, Dislocations, Children and Spine. Library shows the real number of tools.', to: '/dept/fracture' },
