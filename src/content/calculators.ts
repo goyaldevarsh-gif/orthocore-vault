@@ -1,0 +1,309 @@
+/**
+ * Working calculators, scores and decision rules.
+ *
+ * Every cut-off, point value and probability here was checked against the
+ * original paper (or a peer-reviewed reproduction of its table) on 2026-12-10.
+ * Each tool cites its source ids from references.ts. Do not add a tool whose
+ * numbers have not been checked against a named source.
+ */
+
+export interface ChoiceOption { label: string; sub?: string; value: number }
+
+interface FieldBase { id: string; label: string; help?: string; /** Show only when this returns true. */ showIf?: (v: Values) => boolean }
+
+export type Field =
+  | (FieldBase & { kind: 'choice'; options: ChoiceOption[] })
+  | (FieldBase & { kind: 'yesno' })
+  | (FieldBase & { kind: 'number'; unit: string; step?: number });
+
+/** Values keyed by field id. A choice stores the option's value, yes/no stores 1 or 0. */
+export type Values = Record<string, number | undefined>;
+
+export type Tone = 'ok' | 'warn' | 'op';
+
+export interface CalcResult {
+  /** Big line, e.g. "MESS 8". */
+  value?: string;
+  headline: string;
+  tone: Tone;
+  lines: string[];
+}
+
+export type CalcGroup = 'trauma' | 'infection' | 'oncology' | 'fixation' | 'imaging';
+
+export interface Calculator {
+  id: string;
+  title: string;
+  sub: string;
+  group: CalcGroup;
+  fields: Field[];
+  /** Returns null until every needed answer is given. */
+  compute: (v: Values) => CalcResult | null;
+  refs: string[];
+  /** Short caveat shown under the result. */
+  caveat?: string;
+  topic?: string;
+}
+
+export const CALC_GROUPS: { id: CalcGroup; title: string }[] = [
+  { id: 'trauma', title: 'Trauma and emergency' },
+  { id: 'infection', title: 'Infection' },
+  { id: 'fixation', title: 'Fixation and reduction' },
+  { id: 'oncology', title: 'Oncology' },
+  { id: 'imaging', title: 'When to X-ray' }
+];
+
+const allSet = (v: Values, ids: string[]) => ids.every((id) => v[id] !== undefined && !Number.isNaN(v[id]));
+const sum = (v: Values, ids: string[]) => ids.reduce((s, id) => s + (v[id] ?? 0), 0);
+
+// ---------------------------------------------------------------- MESS
+export function mess(v: Values): CalcResult | null {
+  if (!allSet(v, ['injury', 'ischaemia', 'shock', 'age'])) return null;
+  const isch = (v.ischaemia ?? 0) * (v.ischaemia6h ? 2 : 1);
+  const total = (v.injury ?? 0) + isch + (v.shock ?? 0) + (v.age ?? 0);
+  const high = total >= 7;
+  return {
+    value: `MESS ${total}`,
+    headline: high ? 'Score of 7 or more: in the original series this predicted amputation' : 'Score under 7: salvage was achieved in the original series',
+    tone: high ? 'warn' : 'ok',
+    lines: [
+      `Skeletal/soft tissue ${v.injury} + ischaemia ${isch}${v.ischaemia6h ? ' (doubled, over 6 h)' : ''} + shock ${v.shock} + age ${v.age}`,
+      high
+        ? 'Use it to frame a senior and multidisciplinary discussion. Do not amputate on a score alone.'
+        : 'A low score does not guarantee a functional limb. Reassess after debridement and revascularisation.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- Gustilo–Anderson
+export function gustilo(v: Values): CalcResult | null {
+  if (v.highEnergy === undefined) return null;
+  const high = v.highEnergy === 1;
+  if (!high) {
+    if (v.wound === undefined) return null;
+    if (v.wound === 1) return { value: 'Type I', headline: 'Wound under 1 cm, clean, low energy', tone: 'ok', lines: ['Usually a simple fracture pattern with minimal soft-tissue damage.', 'Final grade is given at the first debridement, not in the ED.'] };
+    return { value: 'Type II', headline: 'Wound over 1 cm without extensive soft-tissue damage', tone: 'ok', lines: ['No flaps, avulsion or crush.', 'Final grade is given at the first debridement, not in the ED.'] };
+  }
+  if (v.vascular === undefined) return null;
+  if (v.vascular === 1) return { value: 'Type IIIC', headline: 'Arterial injury that needs repair', tone: 'warn', lines: ['Urgent vascular surgery input and a shunt or repair. Debride, stabilise and restore flow as one plan.'] };
+  if (v.cover === undefined) return null;
+  if (v.cover === 1) return { value: 'Type IIIB', headline: 'Periosteal stripping and exposed bone: needs a flap', tone: 'warn', lines: ['Plan definitive soft-tissue cover early, ideally at an orthoplastic centre.'] };
+  return { value: 'Type IIIA', headline: 'Extensive soft-tissue damage, but bone can be covered', tone: 'op', lines: ['High energy, segmental, heavily contaminated or gunshot injuries are type III whatever the wound size.'] };
+}
+
+// ---------------------------------------------------------------- Mirels
+export function mirels(v: Values): CalcResult | null {
+  const ids = ['site', 'pain', 'lesion', 'size'];
+  if (!allSet(v, ids)) return null;
+  const t = sum(v, ids);
+  if (t >= 9) return { value: `Mirels ${t}`, headline: 'Prophylactic fixation is indicated', tone: 'warn', lines: ['Score 9 or more: high fracture risk. Plan fixation, then radiotherapy.'] };
+  if (t === 8) return { value: `Mirels ${t}`, headline: 'Borderline: clinical judgement', tone: 'op', lines: ['Score 8: consider fixation, especially for the peritrochanteric femur or with functional pain.'] };
+  return { value: `Mirels ${t}`, headline: 'Non-operative care with radiotherapy', tone: 'ok', lines: ['Score 7 or less: low fracture risk. Radiotherapy and observation.'] };
+}
+
+// ---------------------------------------------------------------- LRINEC
+export function lrinec(v: Values): CalcResult | null {
+  const ids = ['crp', 'wbc', 'hb', 'na', 'creat', 'glu'];
+  if (!allSet(v, ids)) return null;
+  const p = {
+    crp: (v.crp ?? 0) >= 150 ? 4 : 0,
+    wbc: (v.wbc ?? 0) > 25 ? 2 : (v.wbc ?? 0) >= 15 ? 1 : 0,
+    hb: (v.hb ?? 0) < 11 ? 2 : (v.hb ?? 0) <= 13.5 ? 1 : 0,
+    na: (v.na ?? 0) < 135 ? 2 : 0,
+    creat: (v.creat ?? 0) > 141 ? 2 : 0,
+    glu: (v.glu ?? 0) > 10 ? 1 : 0
+  };
+  const t = Object.values(p).reduce((a, b) => a + b, 0);
+  const band = t >= 8 ? 'High risk' : t >= 6 ? 'Intermediate risk' : 'Low risk';
+  return {
+    value: `LRINEC ${t}`,
+    headline: `${band} of necrotising fasciitis`,
+    tone: t >= 6 ? 'warn' : 'ok',
+    lines: [
+      `CRP ${p.crp} · WBC ${p.wbc} · Hb ${p.hb} · Na ${p.na} · creatinine ${p.creat} · glucose ${p.glu}`,
+      t >= 6 ? 'Get an urgent senior surgical review. Exploration settles the diagnosis.' : 'A low score does not exclude necrotising fasciitis. If clinical suspicion is high (pain out of proportion, rapid spread, systemic toxicity), explore.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- Kocher
+const KOCHER_P = ['under 0.2%', '3.0%', '40.0%', '93.1%', '99.6%'];
+export function kocher(v: Values): CalcResult | null {
+  const ids = ['nwb', 'fever', 'esr', 'wbc'];
+  if (!allSet(v, ids)) return null;
+  const n = sum(v, ids);
+  return {
+    value: `${n} of 4`,
+    headline: `Predicted probability of septic arthritis: ${KOCHER_P[n]}`,
+    tone: n >= 3 ? 'warn' : n === 2 ? 'op' : 'ok',
+    lines: [
+      n >= 2 ? 'Image the hip (ultrasound for effusion) and aspirate under senior guidance.' : 'Transient synovitis is more likely. Safety-net, and review if the child worsens.',
+      'Probabilities come from the derivation cohort and were lower in later validation studies.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- Compartment ΔP
+export function deltaP(v: Values): CalcResult | null {
+  if (!allSet(v, ['dia', 'icp'])) return null;
+  const d = (v.dia ?? 0) - (v.icp ?? 0);
+  const low = d < 30;
+  return {
+    value: `ΔP ${d} mmHg`,
+    headline: low ? 'Under 30 mmHg: consistent with compartment syndrome' : '30 mmHg or more: perfusion pressure above the decompression threshold',
+    tone: low ? 'warn' : 'ok',
+    lines: [
+      'ΔP = diastolic blood pressure − compartment pressure.',
+      low ? 'With a clinical picture of compartment syndrome, proceed to fasciotomy without delay.' : 'Keep reassessing. Clinical signs, especially rising pain on passive stretch, override a single reading.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- Tip–apex distance
+export function tad(v: Values): CalcResult | null {
+  const ids = ['xap', 'dap', 'xlat', 'dlat', 'dtrue'];
+  if (!allSet(v, ids) || !v.dap || !v.dlat) return null;
+  const d = (v.xap ?? 0) * ((v.dtrue ?? 0) / v.dap) + (v.xlat ?? 0) * ((v.dtrue ?? 0) / v.dlat);
+  const r = Math.round(d * 10) / 10;
+  const high = r > 25;
+  return {
+    value: `TAD ${r} mm`,
+    headline: high ? 'Over 25 mm: higher risk of lag screw cut-out' : '25 mm or less: acceptable position',
+    tone: high ? 'warn' : 'ok',
+    lines: [
+      'TAD = Xap × (Dtrue ÷ Dap) + Xlat × (Dtrue ÷ Dlat), which corrects each view for magnification.',
+      high ? 'Consider repositioning the lag screw or blade, aiming centre-centre or slightly inferior on the AP view.' : 'Also check that the screw is central on the lateral view.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- Ottawa ankle and foot
+export function ottawa(v: Values): CalcResult | null {
+  if (!allSet(v, ['malleolar', 'midfoot', 'wb'])) return null;
+  const ankle = v.malleolar === 1 && (v.latMall === 1 || v.medMall === 1 || v.wb === 1);
+  const foot = v.midfoot === 1 && (v.mt5 === 1 || v.navicular === 1 || v.wb === 1);
+  if (!v.malleolar && !v.midfoot) return { headline: 'No pain in the malleolar or midfoot zone: rules not met', tone: 'ok', lines: ['X-ray is not indicated by the Ottawa rules. Use clinical judgement for other injuries.'] };
+  const out: string[] = [];
+  if (ankle) out.push('Ankle X-ray series indicated.');
+  if (foot) out.push('Foot X-ray series indicated.');
+  if (!ankle && !foot) return { headline: 'No X-ray needed by the Ottawa rules', tone: 'ok', lines: ['Adults only. Exclude intoxication, multiple injuries, reduced sensation and re-presentation, where the rules do not apply.'] };
+  return { headline: out.join(' '), tone: 'op', lines: ['Bone tenderness means the posterior edge or tip of the malleolus over its distal 6 cm, the base of the 5th metatarsal or the navicular. Weight-bearing means 4 steps, both straight after the injury and in the ED.'] };
+}
+
+const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => boolean): Field => ({ id, kind: 'yesno', label, help, showIf });
+
+export const CALCULATORS: Calculator[] = [
+  {
+    id: 'mess', title: 'Mangled Extremity Severity Score (MESS)', sub: 'Salvage or amputation discussion in severe limb trauma', group: 'trauma',
+    fields: [
+      { id: 'injury', kind: 'choice', label: 'Skeletal and soft-tissue injury', options: [
+        { label: 'Low energy', sub: 'Stab, simple closed fracture, low-velocity gunshot', value: 1 },
+        { label: 'Medium energy', sub: 'Open or multilevel fracture, dislocation, moderate crush', value: 2 },
+        { label: 'High energy', sub: 'Close-range shotgun, high-velocity gunshot, crush', value: 3 },
+        { label: 'Very high energy', sub: 'As above plus gross contamination or soft-tissue avulsion', value: 4 }
+      ] },
+      { id: 'ischaemia', kind: 'choice', label: 'Limb ischaemia', options: [
+        { label: 'None', sub: 'Pulses present, perfused', value: 0 },
+        { label: 'Mild', sub: 'Pulse reduced or absent, perfusion normal', value: 1 },
+        { label: 'Moderate', sub: 'Pulseless, paraesthesia, slow capillary refill', value: 2 },
+        { label: 'Advanced', sub: 'Pulseless, cool, paralysed, numb, no refill', value: 3 }
+      ] },
+      YES('ischaemia6h', 'Ischaemia time over 6 hours?', 'Doubles the ischaemia points'),
+      { id: 'shock', kind: 'choice', label: 'Shock', options: [
+        { label: 'Normotensive throughout', value: 0 },
+        { label: 'Transient hypotension', sub: 'Responds to IV fluid', value: 1 },
+        { label: 'Persistent hypotension', sub: 'SBP under 90 in the field, responds only in theatre', value: 2 }
+      ] },
+      { id: 'age', kind: 'choice', label: 'Age', options: [
+        { label: 'Under 30', value: 0 }, { label: '30 to 50', value: 1 }, { label: 'Over 50', value: 2 }
+      ] }
+    ],
+    compute: mess, refs: ['johansen-mess-1990', 'boast-open-2017'],
+    caveat: 'Later studies found that injury severity scores like MESS predict amputation poorly. They support a decision, they do not make it.'
+  },
+  {
+    id: 'gustilo', title: 'Gustilo–Anderson open fracture grade', sub: 'Answer three questions to grade the injury', group: 'trauma',
+    fields: [
+      YES('highEnergy', 'High energy, segmental, farmyard or gunshot injury, or extensive soft-tissue damage?'),
+      { id: 'wound', kind: 'choice', label: 'Wound size', options: [{ label: 'Under 1 cm, clean', value: 1 }, { label: 'Over 1 cm', value: 2 }], showIf: (v) => v.highEnergy === 0 },
+      YES('vascular', 'Arterial injury that needs repair?', undefined, (v) => v.highEnergy === 1),
+      YES('cover', 'Periosteal stripping, with exposed bone that will need a flap?', undefined, (v) => v.highEnergy === 1 && v.vascular === 0)
+    ],
+    compute: gustilo, refs: ['gustilo-1976', 'gustilo-1984', 'boast-open-2017'],
+    caveat: 'Interobserver agreement is only moderate. Grade at the first debridement, not from the ED photo.'
+  },
+  {
+    id: 'ottawa-ankle', title: 'Ottawa ankle and foot rules', sub: 'Does this ankle injury need an X-ray?', group: 'imaging',
+    fields: [
+      YES('malleolar', 'Pain in the malleolar zone?'),
+      YES('latMall', 'Bone tenderness at the posterior edge or tip of the lateral malleolus?', undefined, (v) => v.malleolar === 1),
+      YES('medMall', 'Bone tenderness at the posterior edge or tip of the medial malleolus?', undefined, (v) => v.malleolar === 1),
+      YES('midfoot', 'Pain in the midfoot zone?'),
+      YES('mt5', 'Bone tenderness at the base of the 5th metatarsal?', undefined, (v) => v.midfoot === 1),
+      YES('navicular', 'Bone tenderness at the navicular?', undefined, (v) => v.midfoot === 1),
+      YES('wb', 'Unable to take 4 steps, both straight after the injury and in the ED?')
+    ],
+    compute: ottawa, refs: ['stiell-ottawa-1993']
+  },
+  {
+    id: 'compartment', title: 'Compartment perfusion pressure (ΔP)', sub: 'Diastolic pressure minus compartment pressure', group: 'trauma',
+    fields: [
+      { id: 'dia', kind: 'number', label: 'Diastolic blood pressure', unit: 'mmHg' },
+      { id: 'icp', kind: 'number', label: 'Compartment pressure', unit: 'mmHg' }
+    ],
+    compute: deltaP, refs: ['mcqueen-1996'],
+    caveat: 'Under anaesthesia the diastolic pressure falls, so use the pre-operative value when you can.'
+  },
+  {
+    id: 'lrinec', title: 'LRINEC score', sub: 'Laboratory risk of necrotising fasciitis', group: 'infection',
+    fields: [
+      { id: 'crp', kind: 'number', label: 'CRP', unit: 'mg/L' },
+      { id: 'wbc', kind: 'number', label: 'White cell count', unit: '×10⁹/L', step: 0.1 },
+      { id: 'hb', kind: 'number', label: 'Haemoglobin', unit: 'g/dL', step: 0.1 },
+      { id: 'na', kind: 'number', label: 'Sodium', unit: 'mmol/L' },
+      { id: 'creat', kind: 'number', label: 'Creatinine', unit: 'µmol/L', help: '141 µmol/L is 1.6 mg/dL' },
+      { id: 'glu', kind: 'number', label: 'Glucose', unit: 'mmol/L', step: 0.1, help: '10 mmol/L is 180 mg/dL' }
+    ],
+    compute: lrinec, refs: ['wong-lrinec-2004'],
+    caveat: 'Validation studies show poor sensitivity. Necrotising fasciitis is a clinical diagnosis confirmed at surgery.'
+  },
+  {
+    id: 'kocher', title: 'Kocher criteria: septic hip in a child', sub: 'Septic arthritis versus transient synovitis', group: 'infection',
+    fields: [
+      YES('nwb', 'Unable to bear weight?'),
+      YES('fever', 'History of fever (over 38.5 °C)?'),
+      YES('esr', 'ESR 40 mm/h or more?'),
+      YES('wbc', 'White cell count over 12 ×10⁹/L?')
+    ],
+    compute: kocher, refs: ['kocher-1999'],
+    caveat: 'Many units add CRP over 20 mg/L as a fifth predictor (Caird 2006).'
+  },
+  {
+    id: 'tad', title: 'Tip–apex distance (TAD)', sub: 'Lag screw position in trochanteric fractures', group: 'fixation',
+    fields: [
+      { id: 'xap', kind: 'number', label: 'Xap: tip to apex on AP view', unit: 'mm', step: 0.5 },
+      { id: 'dap', kind: 'number', label: 'Dap: screw shaft diameter on AP view', unit: 'mm', step: 0.1 },
+      { id: 'xlat', kind: 'number', label: 'Xlat: tip to apex on lateral view', unit: 'mm', step: 0.5 },
+      { id: 'dlat', kind: 'number', label: 'Dlat: screw shaft diameter on lateral view', unit: 'mm', step: 0.1 },
+      { id: 'dtrue', kind: 'number', label: 'Dtrue: true screw diameter', unit: 'mm', step: 0.1 }
+    ],
+    compute: tad, refs: ['baumgaertner-1995']
+  },
+  {
+    id: 'drf-check', title: 'Distal radius: acceptable reduction?', sub: 'AAOS/ASSH thresholds by age', group: 'fixation',
+    fields: [], compute: () => null, refs: ['aaos-drf-2020'], topic: 'distal-radius-fracture'
+  },
+  {
+    id: 'mirels', title: 'Mirels score', sub: 'Impending pathological fracture in a metastatic long bone', group: 'oncology',
+    fields: [
+      { id: 'site', kind: 'choice', label: 'Site', options: [{ label: 'Upper limb', value: 1 }, { label: 'Lower limb', value: 2 }, { label: 'Peritrochanteric', value: 3 }] },
+      { id: 'pain', kind: 'choice', label: 'Pain', options: [{ label: 'Mild', value: 1 }, { label: 'Moderate', value: 2 }, { label: 'Functional', sub: 'Pain on using the limb', value: 3 }] },
+      { id: 'lesion', kind: 'choice', label: 'Lesion type', options: [{ label: 'Blastic', value: 1 }, { label: 'Mixed', value: 2 }, { label: 'Lytic', value: 3 }] },
+      { id: 'size', kind: 'choice', label: 'Size (fraction of cortical width)', options: [{ label: 'Under 1/3', value: 1 }, { label: '1/3 to 2/3', value: 2 }, { label: 'Over 2/3', value: 3 }] }
+    ],
+    compute: mirels, refs: ['mirels-1989'],
+    caveat: 'Specificity is low, so some fixed lesions would not have fractured. Discuss in the oncology MDT.'
+  }
+];
+
+export const CALC_MAP: Record<string, Calculator> = Object.fromEntries(CALCULATORS.map((c) => [c.id, c]));

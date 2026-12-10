@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';
 import { drfCheck } from '../lib/drfCheck';
+import { CALCULATORS, CALC_GROUPS } from '../content/calculators';
 
 function Num({ label, unit, value, onChange }: { label: string; unit: string; value: number; onChange: (n: number) => void }) {
   return (
@@ -45,9 +46,6 @@ export function DrfCheckTool() {
 }
 
 const SECTIONS = [
-  { id: 'calculators', title: 'Orthopaedic Calculators', icon: 'Calculator', items: [
-    { to: '/tools/drf-check', title: 'Distal radius: acceptable reduction?', sub: 'AAOS/ASSH thresholds by age' }
-  ], planned: ['Gustilo–Anderson helper', 'MESS score', 'Caprini VTE risk'] },
   { id: 'classifications', title: 'Classifications & Scores', icon: 'ListTree', items: [
     { to: '/topic/distal-radius-fracture', title: 'AO/OTA 2R3: distal radius', sub: 'Inside Distal Radius Fracture, section 04' },
     { to: '/topic/acl-injury', title: 'ACL injury types and laxity grades', sub: 'Inside ACL Injury, section 04' }
@@ -69,6 +67,19 @@ export function ToolsPage() {
   return (
     <div className="page">
       <PageHead title="Clinical Tools" sub="Scores, classifications, calculators, measurements and decision aids." />
+      <section id="t-calculators" className={s === 'calculators' ? 'highlight' : ''}>
+        <h2 className="h2"><Icon name="Calculator" size={18} /> Calculators and scores</h2>
+        {CALC_GROUPS.map((g) => {
+          const list = CALCULATORS.filter((c) => c.group === g.id);
+          if (!list.length) return null;
+          return (
+            <div key={g.id} className="calc-group">
+              <p className="drawer-label">{g.title}</p>
+              <div className="list-card">{list.map((c) => <RowLink key={c.id} to={`/tools/${c.id}`} title={c.title} sub={c.sub} />)}</div>
+            </div>
+          );
+        })}
+      </section>
       {SECTIONS.map((sec) => (
         <section key={sec.id} id={`t-${sec.id}`} className={s === sec.id ? 'highlight' : ''}>
           <h2 className="h2"><Icon name={sec.icon} size={18} /> {sec.title}</h2>

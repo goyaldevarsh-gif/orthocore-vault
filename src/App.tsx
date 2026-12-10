@@ -1,3 +1,4 @@
+import { CalcPage } from './pages/Calc';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { HomePage } from './pages/Home';
@@ -34,6 +35,7 @@ export function App() {
           <Route path="pathways/:id" element={<PathwayPage />} />
           <Route path="tools" element={<ToolsPage />} />
           <Route path="tools/drf-check" element={<DrfCheckTool />} />
+          <Route path="tools/:id" element={<CalcPage />} />
           <Route path="saved" element={<SavedPage />} />
           <Route path="workspace" element={<WorkspacePage />} />
           <Route path="profile" element={<ProfilePage />} />

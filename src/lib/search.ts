@@ -1,8 +1,9 @@
+import { CALCULATORS } from '../content/calculators';
 import { TOPICS, GUIDELINES, PATHWAYS, REFERENCES, EVIDENCE, CATEGORY_MAP } from '../content';
 
 export type Hit = { group: Group; id: string; title: string; sub: string; to: string; score: number; stub?: boolean };
-export type Group = 'Conditions' | 'Pathways' | 'Guidelines' | 'Evidence' | 'References';
-export const GROUP_ORDER: Group[] = ['Conditions', 'Pathways', 'Guidelines', 'Evidence', 'References'];
+export type Group = 'Conditions' | 'Tools' | 'Pathways' | 'Guidelines' | 'Evidence' | 'References';
+export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Pathways', 'Guidelines', 'Evidence', 'References'];
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -17,6 +18,7 @@ function build(): Doc[] {
       primary: norm([t.title, ...(t.aliases ?? [])].join(' ')),
       secondary: norm([t.region, CATEGORY_MAP[t.category].title, t.summary, ...(t.keyPoints ?? [])].join(' '))
     })),
+    ...CALCULATORS.map((c) => ({ group: 'Tools' as const, id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} calculator score`) })),
     ...PATHWAYS.map((p) => ({ group: 'Pathways' as const, id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) })),
     ...GUIDELINES.map((g) => ({ group: 'Guidelines' as const, id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) })),
     ...EVIDENCE.map((e) => ({ group: 'Evidence' as const, id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) })),
