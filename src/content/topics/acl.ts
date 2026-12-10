@@ -130,7 +130,7 @@ export const acl: Topic = {
           { title: 'Anatomic tunnels', text: 'Femoral and tibial tunnels within the native footprints; avoid a vertical, high femoral tunnel.' },
           { title: 'Pass, tension, fix', text: 'Cycle the knee, fix the graft (interference screw, suspensory device); check for notch impingement in extension.' }
         ] },
-        { t: 'figneed', what: 'Anatomic femoral and tibial tunnel positions (footprints) for ACL reconstruction', suggest: 'Any sports-knee atlas or the AAOS/ESSKA teaching figure; an arthroscopic or radiographic footprint image works' },
+        { t: 'figure', src: 'figures/hughes-2019-acl-anatomic-tunnels.webp', caption: 'Anatomic ACL reconstruction, left knee. A: about 3–4 mm of posterior wall left after reaming the femoral tunnel. B: femoral tunnel in its anatomic position within the footprint (anteromedial portal view). C: tibial aimer tip centred in the tibial footprint (anterolateral portal view). D: final reconstruction.', credit: 'Courtesy: Hughes JD, Rauer T, Gibbs CM, Musahl V. Diagnosis and treatment of rotatory knee instability. J Exp Orthop. 2019;6. Figure 5. doi:10.1186/s40634-019-0217-1. CC BY 4.0, resized.' },
         { t: 'p', text: 'STABILITY (high-risk patients aged 25 or under, hamstring graft): adding LET reduced graft rupture from 11% to 4% at 2 years (NNT ≈ 14).' }
       ],
       refs: ['aaos-acl-2022', 'stability-2020', 'apley10-knee']

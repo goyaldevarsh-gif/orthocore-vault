@@ -97,7 +97,7 @@ export const distalRadius: Topic = {
           credit: 'Classification: AO/OTA Fracture and Dislocation Classification Compendium 2018, via AO Surgery Reference.'
         },
         { t: 'p', text: 'Describe it in words too: extra- or intra-articular, direction of displacement (dorsal or volar), shortening, comminution, and associated ulnar styloid fracture.' },
-        { t: 'figneed', what: 'AO/OTA 2R3 classification diagram (types A, B, C with groups)', suggest: 'AO/OTA Fracture and Dislocation Classification Compendium 2018 (J Orthop Trauma 2018;32 Suppl 1), distal radius page, or the AO Surgery Reference diagram' }
+        { t: 'figure', src: 'figures/bergvall-2021-ao-2r3-classification.webp', caption: 'AO/OTA classification of distal radius fractures: A extra-articular, B partial articular, C complete articular. Within each type, groups 1 to 3 run from simpler to more complex (green, orange, red). The diagram uses the 2007 code 23; the 2018 compendium writes the distal radius as 2R3.', credit: 'Courtesy: Bergvall M, Bergdahl C, Ekholm C, Wennergren D. Validity of classification of distal radial fractures in the Swedish fracture register. BMC Musculoskelet Disord. 2021. Figure 1, as shown in the Swedish Fracture Register. doi:10.1186/s12891-021-04473-5. CC BY 4.0, resized.' }
       ],
       detailed: [
         { t: 'p', text: 'Eponyms are still common in handover: Colles (dorsal angulation, extra-articular), Smith (volar angulation), Barton (volar or dorsal rim shear with carpal subluxation), chauffeur (radial styloid). They are imprecise, so add the AO code or a clear description in notes.' },
