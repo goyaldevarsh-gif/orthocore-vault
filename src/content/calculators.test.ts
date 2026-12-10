@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CALCULATORS, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad } from './calculators';
+import { CALCULATORS, cts6, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad } from './calculators';
 import { REF_MAP } from './references';
 
 describe('calculator registry', () => {
@@ -89,4 +89,16 @@ describe('Ottawa', () => {
   it('lateral malleolus tenderness: ankle series', () => expect(ottawa({ ...none, malleolar: 1, latMall: 1 })?.headline).toMatch(/Ankle/));
   it('5th MT base: foot series', () => expect(ottawa({ ...none, midfoot: 1, mt5: 1 })?.headline).toMatch(/Foot/));
   it('pain but no tenderness and walking: no X-ray', () => expect(ottawa({ ...none, malleolar: 1, latMall: 0, medMall: 0 })?.headline).toMatch(/No X-ray/));
+});
+
+describe('CTS-6', () => {
+  it('sums the Graham weights with a cut-off of 12', () => {
+    const none = { sens: 0, noct: 0, thenar: 0, phalen: 0, tpd: 0, tinel: 0 };
+    expect(cts6({ ...none, sens: 1 })).toBeTruthy();
+    expect(cts6({ ...none, sens: 1, noct: 1 })?.value).toBe('CTS-6 7.5 of 26');
+    expect(cts6({ ...none, sens: 1, noct: 1, tinel: 1 })?.headline).toMatch(/less likely/);
+    expect(cts6({ ...none, sens: 1, noct: 1, phalen: 1 })?.headline).toMatch(/likely \(12/);
+    expect(cts6({ sens: 1, noct: 1, thenar: 1, phalen: 1, tpd: 1, tinel: 1 })?.value).toBe('CTS-6 26 of 26');
+    expect(cts6({ sens: 1 })).toBeNull();
+  });
 });

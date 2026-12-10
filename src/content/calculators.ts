@@ -29,7 +29,7 @@ export interface CalcResult {
   lines: string[];
 }
 
-export type CalcGroup = 'trauma' | 'infection' | 'oncology' | 'fixation' | 'imaging';
+export type CalcGroup = 'trauma' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic';
 
 export interface Calculator {
   id: string;
@@ -50,7 +50,8 @@ export const CALC_GROUPS: { id: CalcGroup; title: string }[] = [
   { id: 'infection', title: 'Infection' },
   { id: 'fixation', title: 'Fixation and reduction' },
   { id: 'oncology', title: 'Oncology' },
-  { id: 'imaging', title: 'When to X-ray' }
+  { id: 'imaging', title: 'When to X-ray' },
+  { id: 'clinic', title: 'Clinic diagnosis' }
 ];
 
 const allSet = (v: Values, ids: string[]) => ids.every((id) => v[id] !== undefined && !Number.isNaN(v[id]));
@@ -139,6 +140,26 @@ export function kocher(v: Values): CalcResult | null {
     lines: [
       n >= 2 ? 'Image the hip (ultrasound for effusion) and aspirate under senior guidance.' : 'Transient synovitis is more likely. Safety-net, and review if the child worsens.',
       'Probabilities come from the derivation cohort and were lower in later validation studies.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- CTS-6
+const CTS6_POINTS: Record<string, number> = { sens: 3.5, noct: 4, thenar: 5, phalen: 5, tpd: 4.5, tinel: 4 };
+export function cts6(v: Values): CalcResult | null {
+  const ids = Object.keys(CTS6_POINTS);
+  if (!allSet(v, ids)) return null;
+  const n = ids.reduce((s, id) => s + (v[id] ? CTS6_POINTS[id] : 0), 0);
+  const likely = n >= 12;
+  return {
+    value: `CTS-6 ${n} of 26`,
+    headline: likely ? 'Carpal tunnel syndrome is likely (12 or more)' : 'Carpal tunnel syndrome is less likely (under 12)',
+    tone: likely ? 'warn' : 'ok',
+    lines: [
+      likely
+        ? 'AAOS 2024: the CTS-6 can be used to diagnose CTS instead of routine nerve conduction studies or ultrasound.'
+        : 'If you still suspect CTS clinically, nerve conduction studies or ultrasound can help (AAOS 2024).',
+      'Check for other causes: cervical radiculopathy, proximal median nerve compression, polyneuropathy.'
     ]
   };
 }
@@ -277,6 +298,19 @@ export const CALCULATORS: Calculator[] = [
     ],
     compute: kocher, refs: ['kocher-1999'],
     caveat: 'Many units add CRP over 20 mg/L as a fifth predictor (Caird 2006).'
+  },
+  {
+    id: 'cts6', title: 'CTS-6: carpal tunnel syndrome', sub: 'Six clinical findings, no nerve studies needed', group: 'clinic',
+    fields: [
+      YES('sens', 'Numbness or tingling mainly in the median nerve territory?'),
+      YES('noct', 'Numbness at night that wakes the patient?'),
+      YES('thenar', 'Thenar wasting or weakness?'),
+      YES('phalen', 'Positive Phalen test?'),
+      YES('tpd', 'Loss of two-point discrimination (cannot tell points 5 mm or less apart) in median digits?'),
+      YES('tinel', 'Positive Tinel sign over the carpal tunnel, tingling into median digits?')
+    ],
+    compute: cts6, refs: ['graham-cts6-2006', 'aaos-cts-2024'], topic: 'carpal-tunnel',
+    caveat: 'Scores of 12 or more were associated with a high probability of CTS in the derivation study. A clinical aid, not a substitute for examination.'
   },
   {
     id: 'tad', title: 'Tip–apex distance (TAD)', sub: 'Lag screw position in trochanteric fractures', group: 'fixation',

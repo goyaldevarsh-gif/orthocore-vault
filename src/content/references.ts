@@ -182,6 +182,43 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-ch23-open', short: 'Apley 10e, ch. 23 (open fractures)', kind: 'textbook', year: 2018,
     citation: 'Principles of fractures: open fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 23, pp. 727–731, Table 23.1.'
+  },
+  {
+    id: 'nice-ng226', short: 'NICE NG226', kind: 'guideline', year: 2022,
+    citation: 'National Institute for Health and Care Excellence. Osteoarthritis in over 16s: diagnosis and management. NICE guideline NG226. London: NICE; 19 October 2022.',
+    url: 'https://www.nice.org.uk/guidance/ng226/chapter/Recommendations'
+  },
+  {
+    id: 'kellgren-1957', short: 'Kellgren & Lawrence 1957', kind: 'review', year: 1957,
+    citation: 'Kellgren JH, Lawrence JS. Radiological assessment of osteo-arthrosis. Ann Rheum Dis. 1957;16(4):494–502. doi:10.1136/ard.16.4.494.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1006995/'
+  },
+  {
+    id: 'apley10-knee-oa', short: 'Apley 10e, ch. 5 and 20', kind: 'textbook', year: 2018,
+    citation: 'Osteoarthritis (chapter 5, p. 95) and The knee (chapter 20, pp. 595–597). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
+    id: 'nice-ng59', short: 'NICE NG59', kind: 'guideline', year: 2020,
+    citation: 'National Institute for Health and Care Excellence. Low back pain and sciatica in over 16s: assessment and management. NICE guideline NG59. London: NICE; November 2016, last updated December 2020.',
+    url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations'
+  },
+  {
+    id: 'apley10-ch18', short: 'Apley 10e, ch. 18', kind: 'textbook', year: 2018,
+    citation: 'The back. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 18, pp. 514–518, Boxes 18.1 and 18.3.'
+  },
+  {
+    id: 'aaos-cts-2024', short: 'AAOS CTS CPG 2024', kind: 'guideline', year: 2024,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Carpal Tunnel Syndrome: Evidence-Based Clinical Practice Guideline. Rosemont, IL: AAOS; 18 May 2024.',
+    url: 'https://www.aaos.org/cts2cpg'
+  },
+  {
+    id: 'graham-cts6-2006', short: 'Graham, J Hand Surg 2006 (CTS-6)', kind: 'review', year: 2006,
+    citation: 'Graham B, Regehr G, Naglie G, Wright JG. Development and validation of diagnostic criteria for carpal tunnel syndrome. J Hand Surg Am. 2006;31(6):919–924.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16886290/'
+  },
+  {
+    id: 'apley10-ch11', short: 'Apley 10e, ch. 11', kind: 'textbook', year: 2018,
+    citation: 'Peripheral nerve disorders: carpal tunnel syndrome. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 11, pp. 303–304.'
   }
 ];
 

@@ -7,9 +7,12 @@ import { dressings } from './topics/dressings';
 import { hipFracture } from './topics/hip-fracture';
 import { ankleFracture } from './topics/ankle-fracture';
 import { openFractures } from './topics/open-fractures';
+import { kneeOA } from './topics/knee-oa';
+import { lumbarDisc } from './topics/lumbar-disc';
+import { carpalTunnel } from './topics/carpal-tunnel';
 import { STUB_TOPICS, CATEGORIES, CATEGORY_MAP } from './taxonomy';
 
-export const FULL_TOPICS: Topic[] = [distalRadius, hipFracture, ankleFracture, openFractures, acl, castsAndSlabs, traction, dressings];
+export const FULL_TOPICS: Topic[] = [distalRadius, hipFracture, ankleFracture, openFractures, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings];
 const fullIds = new Set(FULL_TOPICS.map((t) => t.id));
 export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))];
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

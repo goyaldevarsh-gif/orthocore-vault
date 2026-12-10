@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-10-cold1', date: '2026-12-10', kind: 'New topic', title: 'Knee OA, sciatica and carpal tunnel', text: 'Three cold pathways: knee osteoarthritis (NICE NG226, Kellgren–Lawrence), lumbar disc herniation and sciatica (NICE NG59, cauda equina) and carpal tunnel syndrome (AAOS 2024). New CTS-6 calculator in Clinical Tools.', topic: 'knee-osteoarthritis' },
   { id: 'n-2026-12-10-trauma3', date: '2026-12-10', kind: 'New topic', title: 'Hip, ankle and open fractures', text: 'Three full pathways: hip fracture (NICE CG124, HEALTH trial, Garden and Kyle figures), ankle fracture (BOAST 2016, AIM trial, Weber figure) and open fractures (BOAST 2017 timings, Gustilo, antibiotic table).', topic: 'neck-of-femur-fracture' },
   { id: 'n-2026-12-10-essentials', date: '2026-12-10', kind: 'New topic', title: 'Practical Essentials', text: 'Three step-by-step guides with figures from McRae and Apley: backslabs, casts and slings; traction and the Thomas splint; wound dressings and the dressing round (NICE NG125).', topic: 'casts-and-slabs' },
   { id: 'n-2026-12-10-calc', date: '2026-12-10', kind: 'App', title: '8 working calculators', text: 'MESS, Gustilo–Anderson, Ottawa ankle rules, compartment ΔP, LRINEC, Kocher criteria, tip–apex distance and Mirels score. Each one cites its source paper.' },
