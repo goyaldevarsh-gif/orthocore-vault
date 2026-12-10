@@ -12,6 +12,9 @@ export const dressings: Topic = {
   aliases: ['dressing', 'dressing trolley', 'wound care', 'saline', 'betadine', 'povidone iodine', 'hydrogen peroxide', 'H2O2', 'chlorhexidine', 'Oxum', 'hypochlorous', 'Placentrex', 'alginate', 'foam dressing', 'hydrocolloid', 'hydrogel', 'silver dressing', 'NPWT', 'VAC', 'pin site care', 'suture removal'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Oxum and Placentrex information comes from manufacturer listings, not independent trials.'
+  ],
   updated: '2026-12-10',
   badges: ['Practical guide', 'NICE NG125'],
   keyPoints: [

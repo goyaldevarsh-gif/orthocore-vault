@@ -14,6 +14,9 @@ export const traction: Topic = {
   aliases: ['skin traction', 'skeletal traction', 'Buck traction', 'Bucks', 'Thomas splint', 'tibial pin', 'Steinmann pin', 'Denham pin', 'Hamilton Russell', 'balanced traction', 'fixed traction', 'gallows traction', 'Bryant traction', 'femur fracture traction'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Traction weights and pin sites follow Apley ch. 23 and McRae ch. 18; confirm against local protocol.'
+  ],
   updated: '2026-12-10',
   badges: ['Practical guide', 'Step by step'],
   keyPoints: [

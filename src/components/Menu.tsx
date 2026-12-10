@@ -47,6 +47,7 @@ const GROUPS_MENU: { label?: string; items: Item[] }[] = [
     { to: '/profile', label: 'Doctor profile & sign-in', icon: 'UserRound' },
     { to: '/settings', label: 'Settings', icon: 'Settings', hint: 'Reading mode, theme' },
     { to: '/team', label: 'Team verification', icon: 'ShieldCheck' },
+    { to: '/review', label: 'Review checklist', icon: 'CircleCheck', hint: 'What to check in each topic and tool' },
     { to: '/sources', label: 'Sources & Methodology', icon: 'BookOpen' },
     { to: '/about', label: 'About', icon: 'Info' }
   ] }

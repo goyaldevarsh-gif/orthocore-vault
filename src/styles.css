@@ -853,3 +853,7 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .flow-result.pending { border-left-color: var(--line); background: var(--card); }
 .calc-caveat { margin: 0; }
 .calc-group + .calc-group { margin-top: 6px; }
+
+/* Review checklist */
+.review-item input[type='checkbox'] { accent-color: var(--teal); width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.review-item .review-box { width: 22px; height: 22px; }

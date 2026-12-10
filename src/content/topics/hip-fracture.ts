@@ -13,6 +13,11 @@ export const hipFracture: Topic = {
   aliases: ['neck of femur', 'NOF', 'fracture neck of femur', 'NOF fracture', 'intracapsular', 'extracapsular', 'intertrochanteric', 'trochanteric', 'subtrochanteric', 'Garden', 'hemiarthroplasty', 'DHS', 'sliding hip screw', 'PFN', 'cephalomedullary nail'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Garden alignment index 155–180° AP and within 20° of 180° lateral: standard teaching, not from NICE.',
+    'Complication figures (re-operation 46%, non-union 30%, osteonecrosis 14%) are from Apley ch. 30.',
+    'Rehab line: screw fixation in younger patients protected for about 6 weeks is common practice, surgeon-dependent.'
+  ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE CG124'],
   keyPoints: [

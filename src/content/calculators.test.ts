@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CALCULATORS, cts6, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad } from './calculators';
+import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad } from './calculators';
 import { REF_MAP } from './references';
 
 describe('calculator registry', () => {
@@ -100,5 +100,34 @@ describe('CTS-6', () => {
     expect(cts6({ ...none, sens: 1, noct: 1, phalen: 1 })?.headline).toMatch(/likely \(12/);
     expect(cts6({ sens: 1, noct: 1, thenar: 1, phalen: 1, tpd: 1, tinel: 1 })?.value).toBe('CTS-6 26 of 26');
     expect(cts6({ sens: 1 })).toBeNull();
+  });
+});
+
+describe('spine tools', () => {
+  it('TLICS bands at 3, 4 and 5', () => {
+    expect(tlics({ morph: 1, neuro: 0, plc: 2 })?.headline).toBe('Non-operative');
+    expect(tlics({ morph: 2, neuro: 2, plc: 0 })?.value).toBe('TLICS 4');
+    expect(tlics({ morph: 2, neuro: 0, plc: 3 })?.headline).toBe('Operative');
+    expect(tlics({ morph: 2, neuro: 0 })).toBeNull();
+  });
+  it('ASIA impairment scale A to E', () => {
+    expect(asiaAis({ normal: 1 })?.value).toBe('AIS E');
+    expect(asiaAis({ normal: 0, sens: 0, vac: 0 })?.value).toBe('AIS A');
+    expect(asiaAis({ normal: 0, sens: 1, vac: 0, below3: 0 })?.value).toBe('AIS B');
+    expect(asiaAis({ normal: 0, sens: 1, vac: 1, half: 0 })?.value).toBe('AIS C');
+    expect(asiaAis({ normal: 0, sens: 1, vac: 0, below3: 1, half: 1 })?.value).toBe('AIS D');
+    expect(asiaAis({ normal: 0, sens: 1, vac: 0 })).toBeNull();
+  });
+  it('SINS bands 0–6, 7–12, 13–18', () => {
+    const base = { loc: 1, pain: 0, bone: 2, align: 0, collapse: 2, post: 1 };
+    expect(sins(base)?.headline).toBe('Stable');
+    expect(sins({ ...base, pain: 1 })?.headline).toMatch(/Indeterminate/);
+    expect(sins({ loc: 3, pain: 3, bone: 2, align: 2, collapse: 3, post: 0 })?.headline).toBe('Unstable');
+  });
+  it('Canadian C-spine rule', () => {
+    expect(ccr({ high: 1 })?.headline).toBe('Imaging indicated');
+    expect(ccr({ high: 0, low: 0 })?.headline).toBe('Imaging indicated');
+    expect(ccr({ high: 0, low: 1, rot: 1 })?.headline).toBe('No imaging needed');
+    expect(ccr({ high: 0, low: 1 })).toBeNull();
   });
 });

@@ -13,6 +13,11 @@ export const ankleFracture: Topic = {
   aliases: ['malleolar fracture', 'bimalleolar', 'trimalleolar', 'Weber', 'Danis-Weber', 'Lauge-Hansen', 'syndesmosis', 'diastasis', 'Maisonneuve', 'medial clear space', 'posterior malleolus', 'fracture dislocation ankle'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Syndesmosis fixation with screw or suture button: standard practice, not a BOAST statement.',
+    'Wound check at about 2 weeks and cast for about 6 weeks: common practice.',
+    'Weight-bearing or gravity stress view to assess stability of an isolated fibular fracture.'
+  ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   keyPoints: [
