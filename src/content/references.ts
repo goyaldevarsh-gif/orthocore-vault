@@ -391,6 +391,30 @@ export const REFERENCES: Reference[] = [
     id: 'icmr-stw-2022', short: 'ICMR STW (India)', kind: 'guideline', year: 2022,
     citation: 'Department of Health Research and Indian Council of Medical Research, Ministry of Health and Family Welfare, Government of India. Standard Treatment Workflows of India, 2022 edition, Volume III: Supracondylar fracture of humerus in children (ICD-10 S42.413A); Septic (pyogenic) arthritis (M00). Workflow pages dated July 2020.',
     url: 'https://icmr.gov.in/icmrobject/uploads/STWs/1728474670_orthopaedics_all.pdf'
+  },
+  {
+    id: 'stiell-ottawa-knee-1997', short: 'Stiell, JAMA 1997', kind: 'trial', year: 1997,
+    citation: 'Stiell IG, Wells GA, Hoag RH, et al. Implementation of the Ottawa knee rule for the use of radiography in acute knee injuries. JAMA. 1997;278(23):2075–2079.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9403421/'
+  },
+  {
+    id: 'wells-dvt-2003', short: 'Wells, NEJM 2003', kind: 'trial', year: 2003,
+    citation: 'Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227–1235.',
+    url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa023153'
+  },
+  {
+    id: 'beighton-1973', short: 'Beighton, Ann Rheum Dis 1973', kind: 'review', year: 1973,
+    citation: 'Beighton P, Solomon L, Soskolne CL. Articular mobility in an African population. Ann Rheum Dis. 1973;32(5):413–418.'
+  },
+  {
+    id: 'malfait-eds-2017', short: 'Malfait, AJMG 2017', kind: 'consensus', year: 2017,
+    citation: 'Malfait F, Francomano C, Byers P, et al. The 2017 international classification of the Ehlers–Danlos syndromes. Am J Med Genet C Semin Med Genet. 2017;175(1):8–26.',
+    url: 'https://doi.org/10.1002/ajmg.c.31552'
+  },
+  {
+    id: 'maxwell-nhfs-2008', short: 'Maxwell, BJA 2008', kind: 'review', year: 2008,
+    citation: 'Maxwell MJ, Moran CG, Moppett IK. Development and validation of a preoperative scoring system to predict 30 day mortality in patients undergoing hip fracture surgery. Br J Anaesth. 2008;101(4):511–517.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/18723517/'
   }
 ];
 
