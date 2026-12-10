@@ -239,6 +239,47 @@ export const REFERENCES: Reference[] = [
     id: 'stiell-ccr-2001', short: 'Stiell, JAMA 2001 (Canadian C-spine)', kind: 'review', year: 2001,
     citation: 'Stiell IG, Wells GA, Vandemheen KL, et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841–1848. doi:10.1001/jama.286.15.1841.',
     url: 'https://jamanetwork.com/journals/jama/fullarticle/194296'
+  },
+  {
+    id: 'nice-ng39', short: 'NICE NG39', kind: 'guideline', year: 2016,
+    citation: 'National Institute for Health and Care Excellence. Major trauma: assessment and initial management. NICE guideline NG39. London: NICE; February 2016, updated November 2020.',
+    url: 'https://www.nice.org.uk/guidance/ng39/chapter/Recommendations'
+  },
+  {
+    id: 'nice-ng41', short: 'NICE NG41', kind: 'guideline', year: 2016,
+    citation: 'National Institute for Health and Care Excellence. Spinal injury: assessment and initial management. NICE guideline NG41. London: NICE; February 2016 (minor update May 2021).',
+    url: 'https://www.nice.org.uk/guidance/ng41/chapter/Recommendations'
+  },
+  {
+    id: 'boast-pelvic-2018', short: 'BOAST Pelvic Fractures 2018', kind: 'guideline', year: 2018,
+    citation: 'British Orthopaedic Association. BOAST: The Management of Patients with Pelvic Fractures. London: BOA; January 2018.',
+    url: 'https://www.boa.ac.uk/resource/boast-3-pdf.html'
+  },
+  {
+    id: 'boast-acs-2025', short: 'BOAST Compartment Syndrome 2025', kind: 'guideline', year: 2025,
+    citation: 'British Orthopaedic Association. BOAST: Diagnosis and Management of Compartment Syndrome of the Extremities. London: BOA; first published July 2014, updated July 2025.',
+    url: 'https://www.boa.ac.uk/resource/boast-10-pdf.html'
+  },
+  {
+    id: 'apley10-ch22', short: 'Apley 10e, ch. 22', kind: 'textbook', year: 2018,
+    citation: 'The management of major injuries. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 22, pp. 688 and 706–707.'
+  },
+  {
+    id: 'apley10-ch23-acs', short: 'Apley 10e, ch. 23 (compartment syndrome)', kind: 'textbook', year: 2018,
+    citation: 'Principles of fractures: compartment syndrome. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 23, pp. 730 and 735–736.'
+  },
+  {
+    id: 'apley10-ch28', short: 'Apley 10e, ch. 28', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the spine. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 28, pp. 853–858.'
+  },
+  {
+    id: 'apley10-ch29', short: 'Apley 10e, ch. 29', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the pelvis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 29, pp. 865–871.'
+  },
+  {
+    id: 'weinberg-eac-2015', short: 'Weinberg, JOSR 2015 (Early Appropriate Care)', kind: 'review', year: 2015,
+    citation: 'Weinberg DS, Narayanan AS, Moore TA, Vallier HA. Prolonged resuscitation of metabolic acidosis after trauma is associated with more complications. J Orthop Surg Res. 2015. Describes the Early Appropriate Care protocol of Vallier et al. (J Orthop Trauma, 2013).',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4581441/'
   }
 ];
 
