@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { GUIDELINES, TOPIC_MAP } from '../content';
+import { GUIDELINES, TOPIC_MAP, SOURCE_ORGS } from '../content';
 import type { Guideline } from '../content';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
@@ -25,6 +25,26 @@ export function GuidelinesPage() {
   return (
     <div className="page">
       <PageHead title="Guidelines Library" sub="Society guidelines, audit standards and consensus statements. Each links to the original document." />
+      <details className="sources-reg">
+        <summary><b>Sources Registry</b> · {SOURCE_ORGS.length} organisations this app draws on</summary>
+        <div className="cards">
+          {SOURCE_ORGS.map((o) => {
+            const n = GUIDELINES.filter((g) => o.orgs.includes(g.org)).length;
+            return (
+              <div key={o.id} className="gcard">
+                <div className="row between"><span className="org">{o.short}</span><span className={`pill ${n ? 'teal' : ''}`}>{n ? `${n} document${n > 1 ? 's' : ''} used` : 'None used yet'}</span></div>
+                <b>{o.name}</b>
+                <small className="muted">{o.country} · {o.publishes}</small>
+                <small>{o.note}</small>
+                <div className="row gap wrap">
+                  <a className="btn small" href={o.url} target="_blank" rel="noopener noreferrer">Official site <Icon name="ExternalLink" size={13} /></a>
+                  {n > 0 && <button className="btn small ghost" onClick={() => set('q', o.orgs[0])}>Show documents</button>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </details>
       <div className="search-bar small">
         <Icon name="Search" size={16} />
         <input value={p.get('q') ?? ''} onChange={(e) => set('q', e.target.value)} placeholder="Filter by title or society" aria-label="Filter guidelines" />
@@ -41,7 +61,7 @@ export function GuidelinesPage() {
         ))}
         {active && <button className="chip" onClick={() => setP({}, { replace: true })}>Clear</button>}
       </div>
-      <p className="tiny muted">{list.length} of {GUIDELINES.length} documents · status as listed on the publisher site on 10 Dec 2026 · Indian society guidelines will be added as they are reviewed.</p>
+      <p className="tiny muted">{list.length} of {GUIDELINES.length} documents · status as listed on the publisher site on 10 Dec 2026 · only documents that were opened and read are listed; Indian bodies appear only where a real document exists.</p>
       <div className="cards">
         {list.map((g) => (
           <div key={g.id} className="gcard">

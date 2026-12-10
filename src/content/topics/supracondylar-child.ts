@@ -18,7 +18,7 @@ export const supracondylarChild: Topic = {
     'The Gartland subtypes (IIA, IIB, IV) follow Apley 10e.'
   ],
   updated: '2026-12-10',
-  badges: ['BOAST 2020', 'AAOS', 'Gartland'],
+  badges: ['BOAST 2020', 'AAOS', 'ICMR India', 'Gartland'],
   keyPoints: [
     'Document radial pulse, capillary refill and radial, median (including AIN) and ulnar nerves at presentation and again just before surgery (BOAST).',
     'Absent radial pulse, poor hand perfusion, open injury or threatened skin: operate urgently (BOAST).',
@@ -26,7 +26,7 @@ export const supracondylarChild: Topic = {
     'Fix with at least two 2 mm K-wires engaging the proximal cortex. Lateral divergent wires protect the ulnar nerve; crossed wires hold reduction better (BOAST).',
     'Still ischaemic after reduction: explore the brachial artery (BOAST).'
   ],
-  refs: ['boast-supracondylar-2020', 'aaos-pshf-2011', 'apley10-supracondylar'],
+  refs: ['boast-supracondylar-2020', 'aaos-pshf-2011', 'icmr-stw-2022', 'apley10-supracondylar'],
   sections: [
     {
       kind: 'fundamentals',
@@ -87,6 +87,17 @@ export const supracondylarChild: Topic = {
         { t: 'rec', org: 'BOAST 2020', strength: 'Standard', text: 'Operate on the day of injury. Operate urgently if the radial pulse is absent, hand perfusion is impaired, the injury is open or the skin is threatened.', ref: 'boast-supracondylar-2020', always: true },
         { t: 'rec', org: 'BOAST 2020', strength: 'Standard', text: 'Most vascular problems resolve with reduction. A hand without signs of ischaemia does not need brachial artery exploration, with or without a radial pulse.', ref: 'boast-supracondylar-2020' },
         { t: 'rec', org: 'AAOS 2011', strength: 'Consensus', text: 'Reduce displaced fractures as an emergency when hand perfusion is decreased. Explore the antecubital fossa when the wrist pulse is absent and the hand is not perfused after reduction.', ref: 'aaos-pshf-2011' },
+        { t: 'table', head: ['Gartland type', 'India: ICMR Standard Treatment Workflow (higher centre)'], rows: [
+          ['I', 'Above-elbow padded cast, elbow 90°, 3 weeks; X-ray at 1 week for displacement'],
+          ['II', 'One attempt at closed reduction under anaesthesia with imaging; if stable, above-elbow cast with elbow flexed (about 10° short of where the radial pulse is lost), forearm pronated; observe 24 hours; X-ray at 5 days. If it fails: open reduction and pinning'],
+          ['III, no neurovascular deficit', 'Closed reduction and percutaneous pinning'],
+          ['III, with deficit', 'Open reduction and pinning; nerve injury without vascular injury: reduce and observe 3 weeks'],
+          ['Suspected or proven vascular injury', 'Refer to a tertiary centre. Emergent closed reduction if hand perfusion is reduced']
+        ], credit: 'Paraphrased from DHR-ICMR Standard Treatment Workflows of India, 2022 ed., Vol. III (workflow dated July 2020).' },
+        { t: 'list', items: [
+          'ICMR red flags for urgent referral: pain on passive stretch, pallor, paraesthesia, pulselessness, paralysis (think compartment syndrome).',
+          'ICMR primary-care steps for an open fracture: tetanus toxoid and analgesia, saline irrigation, remove visible debris, sterile dressing and splint, first broad-spectrum antibiotic dose, refer. Closed fracture without X-ray: analgesia, splint as found, refer.'
+        ] },
         { t: 'table', head: ['Type', 'Plan (Apley)'], rows: [
           ['I', 'Splint or cast at 90°, neutral rotation, sling. X-ray at 5–7 days. 3 weeks'],
           ['IIA', 'Closed reduction under GA; K-wires if flexion threatens circulation or reduction is unstable'],
@@ -94,7 +105,7 @@ export const supracondylarChild: Topic = {
           ['Open reduction', 'Irreducible, open fracture, or vascular injury']
         ] }
       ],
-      refs: ['aaos-pshf-2011', 'boast-supracondylar-2020', 'apley10-supracondylar']
+      refs: ['aaos-pshf-2011', 'boast-supracondylar-2020', 'icmr-stw-2022', 'apley10-supracondylar']
     },
     {
       kind: 'surgical',
@@ -147,10 +158,11 @@ export const supracondylarChild: Topic = {
       quick: [
         { t: 'list', items: [
           'BOAST: Supracondylar Fractures of the Humerus in Children (BOA, October 2020).',
+          'ICMR Standard Treatment Workflow: Supracondylar fracture of humerus in children (India, 2022 edition).',
           'AAOS: Treatment of Pediatric Supracondylar Humerus Fractures (2011). Several AAOS questions were inconclusive (pin removal timing, physiotherapy, time to reduction) and are not shown.'
         ] }
       ],
-      refs: ['boast-supracondylar-2020', 'aaos-pshf-2011']
+      refs: ['boast-supracondylar-2020', 'aaos-pshf-2011', 'icmr-stw-2022']
     },
     { kind: 'references', quick: [] }
   ]

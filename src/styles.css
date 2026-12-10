@@ -857,3 +857,7 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 /* Review checklist */
 .review-item input[type='checkbox'] { accent-color: var(--teal); width: 18px; height: 18px; flex: none; margin-top: 2px; }
 .review-item .review-box { width: 22px; height: 22px; }
+
+.sources-reg { margin: 12px 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.sources-reg > summary { cursor: pointer; padding: 4px 0; }
+.sources-reg[open] > summary { margin-bottom: 10px; }

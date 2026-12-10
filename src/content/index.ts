@@ -42,6 +42,8 @@ export const topicsIn = (category: string) => TOPICS.filter((t) => t.category ==
 export { CATEGORIES, CATEGORY_MAP };
 export { REFERENCES, REF_MAP } from './references';
 export { GUIDELINES } from './guidelines';
+export { SOURCE_ORGS } from './sources';
+export type { SourceOrg } from './sources';
 export { EVIDENCE } from './evidence';
 export { PATHWAYS, PATHWAY_MAP } from './pathways';
 export * from './types';
