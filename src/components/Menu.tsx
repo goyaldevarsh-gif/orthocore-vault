@@ -130,7 +130,7 @@ export function MenuDrawer() {
       <div className="drawer" ref={panel} role="dialog" aria-modal="true" aria-label="Menu">
         <div className="drawer-head">
           <span className="row" style={{ gap: 8 }}>
-            <img src="./icons/icon-192.png" alt="" width={30} height={30} style={{ borderRadius: 8 }} />
+            <img src="./brand/mark.webp" alt="" width={30} height={30} />
             <span style={{ fontWeight: 800 }}>OrthoCore <span style={{ color: 'var(--teal)' }}>Vault</span></span>
           </span>
           <button className="icon-btn" data-autofocus onClick={menu.close} aria-label="Close menu"><Icon name="X" /></button>

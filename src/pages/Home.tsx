@@ -41,7 +41,7 @@ export function HomePage() {
       <header className="h3-bar">
         <MenuButton />
         <Link to="/" className="h3-logo" aria-label="OrthoCore Vault home">
-          <img src="./icons/icon-192.png" alt="" width={40} height={40} />
+          <img src="./brand/mark.webp" alt="" width={40} height={40} />
           <span className="h3-sep" />
           <span>OrthoCore <b>Vault</b></span>
         </Link>
@@ -61,7 +61,7 @@ export function HomePage() {
       <div className="home-search h3-search">
         <button type="button" className="hs-main" onClick={() => nav('/search')} aria-label="Search">
           <Icon name="Search" size={22} style={{ color: 'var(--muted)' }} />
-          <span className="h3-ph">Search condition, fracture, guideline, procedure…</span>
+          <span className="h3-ph">Search fractures, guidelines…</span>
         </button>
         <VoiceButton onText={(t) => nav(`/search?q=${encodeURIComponent(t)}`)} />
       </div>
