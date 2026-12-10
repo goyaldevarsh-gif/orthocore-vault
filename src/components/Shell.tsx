@@ -32,7 +32,7 @@ export function Shell() {
           <MenuButton />
           <button className="icon-btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back"><Icon name="ChevronLeft" /></button>
           <Link to="/" className="brand" aria-label="OrthoCore Vault home">
-            <img src="./icons/icon-192.png" alt="" width={28} height={28} />
+            <img src="./brand/mark.webp" alt="" width={28} height={28} />
             <span>OrthoCore <b>Vault</b></span>
           </Link>
           <span className="spacer" />

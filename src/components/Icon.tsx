@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import {
-  Activity, AlignVerticalSpaceAround, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
+  Activity, AlignVerticalSpaceAround, ClipboardCheck, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
   Calculator, ChevronLeft, ChevronRight, CircleCheck, CircleDot, Clock, Compass, Disc, Download, ExternalLink,
   FileText, FlaskConical, Footprints, Gauge, Hand, History, House, Info, Layers, Library, Lightbulb, ListTree, Menu,
   Microscope, Moon, PersonStanding, RefreshCw, Route, ScanLine, Search, Settings, Shield, Siren, Sun, TriangleAlert,
@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 const ICONS: Record<string, LucideIcon> = {
-  Activity, AlignVerticalSpaceAround, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
+  Activity, AlignVerticalSpaceAround, ClipboardCheck, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
   Calculator, ChevronLeft, ChevronRight, CircleCheck, CircleDot, Clock, Compass, Disc, Download, ExternalLink,
   FileText, FlaskConical, Footprints, Gauge, Hand, History, House, Info, Layers, Library, Lightbulb, ListTree, Menu,
   Microscope, Moon, PersonStanding, RefreshCw, Route, ScanLine, Search, Settings, Shield, Siren, Sun, TriangleAlert,
