@@ -1,39 +1,70 @@
-import { REF_MAP } from '../content';
-import type { Topic } from '../content/types';
-import { search, type TopicHit } from './search';
-import { blockText, sectionBlocks } from './text';
+import { FULL_TOPICS, REF_MAP, SECTION_TITLES } from '../content';
+import type { Block, Topic } from '../content';
 
-/** Short source label, e.g. "ATLS 10th ed" → first sentence of the citation, trimmed. */
-export const refLabel = (id: string) => {
-  const r = REF_MAP[id];
-  if (!r) return id;
-  const first = r.citation.split('.')[0].replace(/\s+/g, ' ').trim();
-  return `${first}${r.version ? `, ${r.version}` : ''}`.slice(0, 90);
-};
+/** Plain text of a block, for search passages and the Expert AI context. */
+export function blockText(b: Block): string {
+  switch (b.t) {
+    case 'p': case 'warn': case 'pearl': case 'why': return b.text;
+    case 'list': return b.items.join('; ');
+    case 'table': return [b.caption, b.head.join(' | '), ...b.rows.map((r) => r.join(' | '))].filter(Boolean).join('\n');
+    case 'rec': return `${b.org}${b.strength ? ` (${b.strength})` : ''}: ${b.text}`;
+    case 'steps': return b.items.map((s) => `${s.title}${s.text ? `: ${s.text}` : ''}`).join('; ');
+    default: return '';
+  }
+}
+
+export interface Passage { topic: Topic; section: string; anchor: string; text: string; refs: string[]; score: number }
+
+const STOP = /\b(what|when|where|how|why|should|the|is|are|in|an|a|of|for|do|i|to|and|with|after|be)\b/gi;
+const terms = (q: string) => q.toLowerCase().replace(STOP, ' ').split(/[^a-z0-9>.]+/).filter((t) => t.length > 1);
+
+/** Exact cited passages from the topics that best match a question (no generation). */
+export function findPassages(q: string, max = 5): Passage[] {
+  const ts = terms(q);
+  if (!ts.length) return [];
+  const out: Passage[] = [];
+  for (const t of FULL_TOPICS) {
+    const topicHit = ts.some((x) => [t.title, ...(t.aliases ?? [])].join(' ').toLowerCase().includes(x)) ? 2 : 0;
+    for (const s of t.sections ?? []) {
+      for (const b of [...s.quick, ...(s.detailed ?? [])]) {
+        const text = blockText(b);
+        if (!text) continue;
+        const low = text.toLowerCase();
+        const score = ts.reduce((a, x) => a + (low.includes(x) ? 1 : 0), 0);
+        if (score === 0) continue;
+        out.push({ topic: t, section: SECTION_TITLES[s.kind], anchor: s.kind, text, refs: b.t === 'rec' ? [b.ref] : s.refs ?? t.refs ?? [], score: score + topicHit });
+      }
+    }
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, max);
+}
+
+export const refLabel = (id: string) => REF_MAP[id]?.short ?? id;
 
 /** Picks the topics most relevant to a question and turns them into plain text for the model. */
-export function buildAiContext(question: string, max = 3): { topics: Topic[]; context: string } {
-  const topics = search(question).filter((h): h is TopicHit => h.kind === 'topic').slice(0, max).map((h) => h.topic);
+export function buildAiContext(question: string, max = 2): { topics: Topic[]; context: string } {
+  const seen = new Set<string>();
+  const topics = findPassages(question, 20).map((p) => p.topic).filter((t) => !seen.has(t.id) && seen.add(t.id)).slice(0, max);
   const context = topics.map((t) => [
-    `### TOPIC: ${t.title} (status: draft, awaiting consultant review)`,
+    `### TOPIC: ${t.title} (status: draft, awaiting review)`,
     t.summary,
-    ...t.sections.flatMap((s) => {
-      const refs = (s.refs?.length ? s.refs : t.references).map(refLabel).join('; ');
-      const body = sectionBlocks(s).map(blockText).filter(Boolean).join('\n- ');
-      return body ? [`Section: ${s.title} [Sources: ${refs}]`, `- ${body}`] : [];
+    ...(t.sections ?? []).flatMap((s) => {
+      const refs = (s.refs?.length ? s.refs : t.refs ?? []).map(refLabel).join('; ');
+      const body = [...s.quick, ...(s.detailed ?? [])].map((b) => (b.t === 'rec' ? `${blockText(b)} [${refLabel(b.ref)}]` : blockText(b))).filter(Boolean).join('\n- ');
+      return body ? [`Section: ${SECTION_TITLES[s.kind]} [Sources: ${refs}]`, `- ${body}`] : [];
     })
   ].join('\n')).join('\n\n').slice(0, 60000);
   return { topics, context };
 }
 
-export const AI_SYSTEM = (context: string) => `You are OrthoCore Expert AI, for orthopaedic residents in India.
+export const AI_SYSTEM = (context: string) => `You are OrthoCore Expert AI, for orthopaedic surgeons and residents in India.
 Answer ONLY from the OrthoCore topic text below. Do not use outside knowledge.
 - If the answer is not in the text, say: "OrthoCore does not cover this yet." and stop.
 - Never invent doses, thresholds, classifications, implant sizes or recommendations. Copy numbers exactly as written.
-- After each statement give its source in square brackets using the section's Sources, e.g. [BOAST Open Fractures, 2017].
+- After each statement give its source in square brackets, e.g. [AAOS/ASSH 2020].
 - Be brief and practical: short bullet points, the action first, then the reason.
 - Flag emergencies and red flags first if relevant.
-- All content is a draft awaiting consultant review; end with one line: "Draft content: check against the cited source, your consultant and local protocol."
+- All content is a draft awaiting review; end with one line: "Draft content: check against the cited source, your consultant and local protocol."
 
 OrthoCore topic text:
 ${context || '(no matching topics)'}`;

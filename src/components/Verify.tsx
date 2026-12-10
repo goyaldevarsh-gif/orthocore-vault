@@ -12,7 +12,7 @@ export function useTopicStatus(topic: Topic) {
   const team = useTeam();
   const r = teamStatus(team, topic.id);
   if (r?.status === 'verified') return { verified: true, by: r.reviewerName, on: r.at.slice(0, 10) };
-  if (topic.review.status === 'consultant-reviewed') return { verified: true, by: topic.review.reviewer ?? null, on: topic.review.reviewedOn ?? '' };
+  if (topic.review?.status === 'consultant-reviewed') return { verified: true, by: topic.review.reviewer ?? null, on: topic.review.reviewedOn ?? '' };
   return { verified: false, by: null, on: '' };
 }
 

@@ -2,84 +2,100 @@ import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'rea
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
-import { DEPT_MAP, GROUPS, TOPIC_MAP, topicsIn } from '../content';
-import { CLASSIFICATIONS } from '../content/classifications';
-import { useUnreadCount } from '../lib/whatsnew';
+import { CATEGORIES, TOPIC_MAP, topicsIn } from '../content';
+import { WHATS_NEW } from '../content/whatsnew';
+import { useStore } from '../lib/store';
 
 /* ---------- open/close store ---------- */
 let isOpen = false;
 const subs = new Set<() => void>();
 const set = (v: boolean) => { isOpen = v; subs.forEach((s) => s()); };
 export const menu = { open: () => set(true), close: () => set(false) };
-const useMenuOpen = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => isOpen);
+const useMenuOpen = () => useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, () => isOpen);
 
-interface Item { to: string; label: string; icon: string; hint?: string; tone?: 'alert' | 'ai' }
+export function useUnread() {
+  const seen = useStore((s) => s.newsSeen);
+  const i = WHATS_NEW.findIndex((n) => n.id === seen);
+  return i === -1 ? WHATS_NEW.length : i;
+}
 
-/** The ☰ menu: every screen in one place, grouped the way a resident looks for it (pattern from ObGynVault). */
+interface Item { to: string; label: string; icon: string; hint?: string; tone?: 'alert' | 'teal' }
+
+/** The ☰ menu: every screen in one place (pattern from ObGynVault). */
 const GROUPS_MENU: { label?: string; items: Item[] }[] = [
   { items: [
-    { to: '/', label: 'Home', icon: 'Home' },
-    { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'ai' },
-    { to: '/classifications', label: 'Classifications', icon: 'ListTree', hint: `${CLASSIFICATIONS.length} named classifications` }
+    { to: '/', label: 'Home', icon: 'House' },
+    { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'teal' },
+    { to: '/whats-new', label: "What's new", icon: 'Newspaper', hint: 'Guideline changes, checked twice a month' },
+    { to: '/pathways', label: 'Clinical Pathways', icon: 'Route', hint: 'Decision-making algorithms' }
   ] },
-  { label: 'Bedside', items: [
-    { to: '/dept/casualty', label: 'Casualty & Emergency', icon: 'Siren', tone: 'alert', hint: 'ATLS · open fractures · compartment syndrome' },
-    { to: '/workflow/casualty', label: 'Casualty pathway', icon: 'Route', hint: 'Assessment → … → referral' },
-    { to: '/tools', label: 'Calculators & scores', icon: 'Calculator', hint: 'GCS · Shock Index' }
+  { label: 'Knowledge', items: [
+    { to: '/guidelines', label: 'Guidelines Library', icon: 'Library', hint: 'AAOS · BOA · NICE · ESSKA · AO' },
+    { to: '/evidence', label: 'Evidence & Research', icon: 'FlaskConical', hint: 'Trials and consensus' }
+  ] },
+  { label: 'Clinical tools', items: [
+    { to: '/tools?s=calculators', label: 'Orthopaedic Calculators', icon: 'Calculator' },
+    { to: '/tools?s=classifications', label: 'Classifications & Scores', icon: 'ListTree' },
+    { to: '/tools?s=rehab', label: 'Rehabilitation Protocols', icon: 'Dumbbell' },
+    { to: '/tools?s=imaging', label: 'Imaging & Investigation Guide', icon: 'ScanLine' }
   ] },
   { label: 'My library', items: [
-    { to: '/bookmarks', label: 'Saved', icon: 'Bookmark' },
-    { to: '/bookmarks?tab=notes', label: 'Notes', icon: 'StickyNote' },
-    { to: '/bookmarks?tab=recent', label: 'History', icon: 'Clock' },
-    { to: '/progress', label: 'Progress & medals', icon: 'Star' },
-    { to: '/whats-new', label: 'What\'s new', icon: 'Sparkles' },
-    { to: '/sources', label: 'Sources & image register', icon: 'BookOpen' }
+    { to: '/saved', label: 'Bookmarks', icon: 'Bookmark' },
+    { to: '/workspace', label: 'Recently viewed', icon: 'History' },
   ] },
   { label: 'Account', items: [
     { to: '/profile', label: 'Doctor profile & sign-in', icon: 'UserRound' },
-    { to: '/settings', label: 'Settings', icon: 'Settings', hint: 'Reading, display, theme' },
-    { to: '/about', label: 'About & help', icon: 'Info' },
-    { to: '/team', label: 'Team verification', icon: 'ShieldCheck' }
+    { to: '/settings', label: 'Settings', icon: 'Settings', hint: 'Reading mode, theme' },
+    { to: '/team', label: 'Team verification', icon: 'ShieldCheck' },
+    { to: '/sources', label: 'Sources & Methodology', icon: 'BookOpen' },
+    { to: '/about', label: 'About', icon: 'Info' }
   ] }
 ];
 
 function isActive(pathname: string, search: string, to: string) {
   const [p, q = ''] = to.split('?');
   if (q) return pathname === p && new URLSearchParams(search).toString() === q;
-  if (p === '/' || p === '/bookmarks') return pathname === p && !new URLSearchParams(search).get('tab');
+  if (p === '/') return pathname === '/';
   return pathname === p || pathname.startsWith(p + '/');
 }
 
-/** Contents in the menu: four groups with topic counts; each opens to its departments that have content. */
+/** Contents: Trauma and Cold, each opening to its categories with topic counts. */
 function ContentsTree({ pathname }: { pathname: string }) {
   const current = pathname.match(/^\/topic\/(.+)/)?.[1];
-  const currentDept = current ? TOPIC_MAP[current]?.dept : pathname.match(/^\/dept\/(.+)/)?.[1];
-  const groupOfCurrent = GROUPS.find((g) => g.depts.includes(currentDept as never))?.id;
-  const [open, setOpen] = useState<string | undefined>(groupOfCurrent);
+  const currentCat = current ? TOPIC_MAP[current]?.category : pathname.match(/^\/c\/(.+)/)?.[1];
+  const areaOfCurrent = CATEGORIES.find((c) => c.id === currentCat)?.area;
+  const [open, setOpen] = useState<string | undefined>(areaOfCurrent);
+  const groups = [
+    { id: 'trauma', title: 'Trauma Orthopaedics', icon: 'Bone', red: true },
+    { id: 'cold', title: 'Cold Orthopaedics', icon: 'Activity', red: false }
+  ];
   return (
     <ul className="tree">
-      {GROUPS.map((g) => {
-        const ds = g.depts.map((id) => ({ d: DEPT_MAP[id], n: topicsIn(id).length })).filter((x) => x.n > 0);
-        const total = ds.reduce((a, x) => a + x.n, 0);
-        if (!total) return null;
+      {groups.map((g) => {
+        const cats = CATEGORIES.filter((c) => c.area === g.id);
+        const total = cats.reduce((a, c) => a + topicsIn(c.id).filter((t) => t.status === 'full').length, 0);
         const o = open === g.id;
         return (
           <li key={g.id}>
             <button className={`tree-row${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpen(o ? undefined : g.id)}>
-              <span className={`ico sm${g.id === 'emergency' ? ' red' : ''}`}><Icon name={g.icon} size={16} /></span>
+              <span className={`ico sm${g.red ? ' red' : ''}`}><Icon name={g.icon} size={16} /></span>
               <span className="grow" style={{ fontWeight: 700 }}>{g.title}</span>
               <span className="tiny muted">{total}</span>
               <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
             </button>
             {o && (
               <ul className="tree-sub">
-                {ds.map(({ d, n }) => (
-                  <li key={d.id}>
-                    <Link to={`/dept/${d.id}`} className={`tree-leaf${currentDept === d.id ? ' on' : ''}`} onClick={menu.close}>
-                      <span className="row" style={{ justifyContent: 'space-between' }}><span>{d.title}</span><span className="tiny muted">{n}</span></span>
-                    </Link>
-                  </li>
-                ))}
+                <li><Link to={`/${g.id}`} className="tree-leaf" onClick={menu.close}><b>All {g.id === 'trauma' ? 'trauma' : 'subspecialties'}</b></Link></li>
+                {cats.map((c) => {
+                  const n = topicsIn(c.id).filter((t) => t.status === 'full').length;
+                  return (
+                    <li key={c.id}>
+                      <Link to={`/c/${c.id}`} className={`tree-leaf${currentCat === c.id ? ' on' : ''}`} onClick={menu.close}>
+                        <span className="row" style={{ justifyContent: 'space-between' }}><span>{c.title}</span><span className="tiny muted">{n || ''}</span></span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </li>
@@ -91,7 +107,7 @@ function ContentsTree({ pathname }: { pathname: string }) {
 
 export function MenuDrawer() {
   const open = useMenuOpen();
-  const unread = useUnreadCount();
+  const unread = useUnread();
   const { pathname, search, key } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
 
@@ -123,10 +139,7 @@ export function MenuDrawer() {
             <Fragment key={gi}>
               {gi === 1 && (
                 <div className="drawer-group">
-                  <p className="drawer-label row" style={{ justifyContent: 'space-between' }}>
-                    <span>Contents</span>
-                    <Link to="/library" onClick={menu.close} className="small" style={{ fontWeight: 700, textTransform: 'none', letterSpacing: 0 }}>Open Library ›</Link>
-                  </p>
+                  <p className="drawer-label">Contents</p>
                   <ContentsTree pathname={pathname} />
                 </div>
               )}
@@ -138,9 +151,9 @@ export function MenuDrawer() {
                     return (
                       <li key={i.to}>
                         <Link to={i.to} className={`tree-row${a ? ' on' : ''}`} aria-current={a ? 'page' : undefined} onClick={menu.close}>
-                          <Icon name={i.icon} size={20} style={{ color: i.tone === 'alert' ? 'var(--red)' : i.tone === 'ai' ? 'var(--teal)' : 'var(--muted)', flex: 'none' }} />
+                          <Icon name={i.icon} size={20} style={{ color: i.tone === 'alert' ? 'var(--red)' : i.tone === 'teal' ? 'var(--teal)' : 'var(--muted)', flex: 'none' }} />
                           <span className="grow">
-                            <span style={{ display: 'block', fontWeight: 600, color: i.tone === 'alert' ? 'var(--red)' : undefined }}>{i.label}</span>
+                            <span style={{ display: 'block', fontWeight: 600 }}>{i.label}</span>
                             {i.hint && <span className="tiny muted">{i.hint}</span>}
                           </span>
                           {i.to === '/whats-new' && unread > 0 && <span className="news-count">{unread}</span>}
@@ -154,7 +167,7 @@ export function MenuDrawer() {
             </Fragment>
           ))}
         </nav>
-        <p className="drawer-foot"><Icon name="Check" size={14} /> Works offline: every topic and tool is saved on this device</p>
+        <p className="drawer-foot"><Icon name="Check" size={14} /> Works offline: every topic is saved on this device</p>
       </div>
     </div>,
     document.body
@@ -163,7 +176,7 @@ export function MenuDrawer() {
 
 export function MenuButton({ label }: { label?: boolean } = {}) {
   const open = useMenuOpen();
-  const unread = useUnreadCount();
+  const unread = useUnread();
   return (
     <button className={label ? 'menu-pill' : 'icon-btn'} onClick={menu.open} aria-label="Open menu" aria-expanded={open}>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>

@@ -6,9 +6,9 @@ import { isBackendConfigured } from '../lib/backend';
 import { signInEmail, signInGoogle, startTeam, useTeam } from '../lib/team';
 
 const SLIDES = [
-  { icon: 'Siren', title: 'Manage emergencies with confidence', text: 'Stepwise, cited protocols for trauma, polytrauma and orthopaedic emergencies. Quick Mode for the bedside, Detailed Mode for the why.' },
-  { icon: 'Stethoscope', title: 'Learn and perform the essentials', text: 'Casts, splints, traction, reductions and procedures, explained step by step with the principle behind each step.' },
-  { icon: 'Route', title: 'From ward to OT, one companion', text: 'Casualty, ward, OPD and OT organised the way you work, with checklists, calculators and Expert AI that answers only from the app’s sources.' }
+  { icon: 'Library', title: 'Built on guidelines and evidence', text: 'Every recommendation is summarised from a named guideline or trial (AAOS, BOA, NICE, ESSKA, AO) with a link to the source.' },
+  { icon: 'Bone', title: 'Trauma and Cold orthopaedics', text: 'Conditions organised by region and subspecialty. Quick Mode for the bedside, Detailed Mode for the why.' },
+  { icon: 'Route', title: 'Decide with pathways', text: 'Interactive clinical pathways, tools and Expert AI that answers only from the app’s cited sources.' }
 ] as const;
 
 /**
@@ -51,13 +51,10 @@ export function WelcomePage() {
   if (step === 0) {
     return (
       <div className="welcome light">
-        <img className="w-lockup" src="./icons/icon-192.png" alt="" width={84} height={84} />
-        <h1 className="w-title">OrthoCore <span>Vault</span></h1>
-        <p className="w-tag">The Orthopaedic Resident&apos;s Handbook</p>
-        <img className="w-knee" src="./brand/welcome-knee.webp" alt="" />
-        <p className="w-pillars">Learn <i>·</i> Manage <i>·</i> Operate <i>·</i> Master</p>
+        <img className="w-logo" src="./brand/logo-lockup.webp" alt="OrthoCore Vault: Master the Fundamentals. Practice with Evidence." />
+        <p className="w-pillars">Fundamentals <i>·</i> Guidelines <i>·</i> Evidence <i>·</i> Practice</p>
         <button className="w-cta" onClick={() => setStep(1)}>Get started <Icon name="ArrowRight" size={20} /></button>
-        <p className="w-foot">A practical companion for <b>orthopaedic residents</b></p>
+        <p className="w-foot">A clinical knowledge platform for <b>orthopaedic surgeons and residents</b></p>
       </div>
     );
   }

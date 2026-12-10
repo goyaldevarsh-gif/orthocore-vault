@@ -1,54 +1,49 @@
-import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
-import type { Review, Topic } from '../content/types';
-import { DEPT_MAP } from '../content';
 
-export function ReviewBadge({ review }: { review: Review }) {
-  return review.status === 'consultant-reviewed'
-    ? <span className="badge ok"><Icon name="Check" size={13} /> Consultant reviewed {review.reviewedOn}</span>
-    : <span className="badge draft" title="Written from cited sources; awaiting consultant review"><Icon name="AlertTriangle" size={13} /> Draft · awaiting consultant review</span>;
+export function PageHead({ eyebrow, title, sub, back, right }: { eyebrow?: string; title: string; sub?: string; back?: boolean; right?: ReactNode }) {
+  void back; // the top bar carries the back button
+  return (
+    <div className="page-head">
+      {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+      <div className="row between"><h1>{title}</h1>{right}</div>
+      {sub && <p className="muted">{sub}</p>}
+    </div>
+  );
 }
 
-export function TopicRow({ topic, right, sub }: { topic: Topic; right?: ReactNode; sub?: ReactNode }) {
+export function SearchLink({ placeholder }: { placeholder: string }) {
   return (
-    <Link to={`/topic/${topic.id}`} className="list-item">
-      <span className={`ico${topic.emergency ? ' red' : ''}`}><Icon name={DEPT_MAP[topic.dept].icon} size={19} /></span>
-      <span className="grow">
-        <span className="title">{topic.title}</span>
-        {topic.startHere && <span className="badge red" style={{ marginLeft: 6 }}>Start here</span>}
-        <span className="small muted" style={{ display: 'block' }}>{sub ?? topic.summary}</span>
-      </span>
-      {right ?? <Icon name="ChevronRight" size={18} className="muted" />}
+    <Link to="/search" className="search-field" role="search">
+      <Icon name="Search" size={18} /><span>{placeholder}</span>
     </Link>
   );
 }
 
-export function SectionTitle({ icon, title, action }: { icon?: string; title: string; action?: ReactNode }) {
+export function RowLink({ to, icon, title, sub, badge, muted }: { to: string; icon?: string; title: string; sub?: string; badge?: string; muted?: boolean }) {
+  return (
+    <Link to={to} className={`rowlink ${muted ? 'is-muted' : ''}`}>
+      {icon && <span className="rowlink-icon"><Icon name={icon} size={20} /></span>}
+      <span className="rowlink-body"><b>{title}</b>{sub && <small>{sub}</small>}</span>
+      {badge && <span className="badge">{badge}</span>}
+      <Icon name="ChevronRight" size={18} className="chev" />
+    </Link>
+  );
+}
+
+export function SectionTitle({ children, to, action }: { children: ReactNode; to?: string; action?: string }) {
   return (
     <div className="section-title">
-      <h2>{icon && <Icon name={icon} size={18} />} {title}</h2>
-      {action}
+      <h2>{children}</h2>
+      {to && <Link to={to}>{action ?? 'View all'} <Icon name="ArrowRight" size={14} /></Link>}
     </div>
   );
 }
 
-export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+export function Empty({ icon, title, text }: { icon: string; title: string; text: string }) {
   return (
-    <div className="sheet-bg" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="sheet" onClick={(e) => e.stopPropagation()}>
-        <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}>
-          <h3>{title}</h3>
-          <button className="icon-btn" onClick={onClose} aria-label="Close"><Icon name="X" /></button>
-        </div>
-        {children}
-      </div>
-    </div>
+    <div className="empty"><Icon name={icon} size={28} /><b>{title}</b><span>{text}</span></div>
   );
 }
 
@@ -59,11 +54,6 @@ export function ToastHost() {
   useEffect(() => { toastSet = setMsg; return () => { toastSet = null; }; }, []);
   useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(null), 1800); return () => clearTimeout(t); }, [msg]);
   return msg ? <div className="toast" role="status">{msg}</div> : null;
-}
-
-export async function copyText(text: string) {
-  try { await navigator.clipboard.writeText(text); toast('Copied'); }
-  catch { toast('Copy not available on this device'); }
 }
 
 export function Highlight({ text, q }: { text: string; q: string }) {

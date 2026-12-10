@@ -2,9 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { toast } from '../components/ui';
-import { TOPICS } from '../content';
+import { FULL_TOPICS as TOPICS } from '../content';
 import { displayName, saveProfile, useProfile } from '../lib/profile';
-import { useXp } from '../lib/xp';
 import { UpdateCheck } from '../components/UpdateCheck';
 import { checkSummary, localChecks, refresh, setTopicStatus, signInEmail, signInGoogle, signOutTeam, teamStatus, useTeam } from '../lib/team';
 
@@ -39,10 +38,8 @@ function SignIn() {
 export function ProfilePage() {
   const [p] = useProfile();
   const team = useTeam();
-  const x = useXp();
   const [name, setName] = useState(p.name);
   const [inst, setInst] = useState(p.institution);
-  const earned = x.medals.filter((m) => m.earned).length;
   const signedIn = !!team.user;
   return (
     <div className="stack">
@@ -71,18 +68,6 @@ export function ProfilePage() {
             : 'Optional. Signing in lets you verify topics with the team and get written Expert AI answers. Reading works without it.'}
         </p>
         <SignIn />
-      </section>
-      <section className="card pad stack">
-        <h2>Your progress</h2>
-        <div className="row" style={{ gap: 16, flexWrap: 'wrap' }}>
-          <span className="small"><b>{x.xp}</b> XP</span>
-          <span className="small"><b>{x.streak}</b> day streak</span>
-          <span className="small"><b>{earned}</b>/{x.medals.length} medals</span>
-        </div>
-        <p className="tiny muted" style={{ margin: 0 }}>
-          Progress, saved topics and recents are kept on this phone, whether or not you sign in. Signing in does not move them to another device yet.
-        </p>
-        <Link to="/progress" className="btn">See progress and medals</Link>
       </section>
       <UpdateCheck />
     </div>

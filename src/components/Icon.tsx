@@ -1,20 +1,21 @@
+import type { CSSProperties } from 'react';
 import {
-  Siren, BedDouble, Bandage, Stethoscope, Scissors, Bone, Scale, ScanLine, ClipboardList, Wrench, Calculator,
-  Home, Library, Bookmark, BookmarkCheck, LayoutGrid, Search, X, ChevronRight, ChevronLeft, AlertTriangle, ShieldAlert,
-  Lightbulb, BookOpen, Copy, Check, ListTree, ArrowUp, Settings, Info, FileText, Clock, Star, StarOff, Image as ImageIcon,
-  RotateCcw, Route, StickyNote, Trash2, ExternalLink, Activity, Brain, HeartPulse, Printer, Share2, GitBranch, Sparkles, Mic, ArrowRight, GraduationCap, CheckCircle2, LogIn, LogOut, Mail, Users, Flag, RefreshCw, ShieldCheck, UserRound, Send
+  Activity, AlignVerticalSpaceAround, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
+  Calculator, ChevronLeft, ChevronRight, CircleCheck, CircleDot, Clock, Compass, Disc, Download, ExternalLink,
+  FileText, FlaskConical, Footprints, Gauge, Hand, History, House, Info, Layers, Library, Lightbulb, ListTree, Menu,
+  Microscope, Moon, PersonStanding, RefreshCw, Route, ScanLine, Search, Settings, Shield, Siren, Sun, TriangleAlert,
+  User, X, Zap, Dumbbell, Quote, Scale, Stethoscope, Mic, Check, Sparkles, Newspaper, AlertTriangle, CheckCircle2, Flag, LogIn, LogOut, Mail, Send, ShieldCheck, Users, UserRound, Bell, type LucideIcon
 } from 'lucide-react';
-import type { LucideProps } from 'lucide-react';
-import type { ComponentType } from 'react';
 
-const ICONS: Record<string, ComponentType<LucideProps>> = {
-  Siren, BedDouble, Bandage, Stethoscope, Scissors, Bone, Scale, ScanLine, ClipboardList, Wrench, Calculator,
-  Home, Library, Bookmark, BookmarkCheck, LayoutGrid, Search, X, ChevronRight, ChevronLeft, AlertTriangle, ShieldAlert,
-  Lightbulb, BookOpen, Copy, Check, ListTree, ArrowUp, Settings, Info, FileText, Clock, Star, StarOff, ImageIcon,
-  RotateCcw, Route, StickyNote, Trash2, ExternalLink, Activity, Brain, HeartPulse, Printer, Share2, GitBranch, Sparkles, Mic, ArrowRight, GraduationCap, CheckCircle2, LogIn, LogOut, Mail, Users, Flag, RefreshCw, ShieldCheck, UserRound, Send
+const ICONS: Record<string, LucideIcon> = {
+  Activity, AlignVerticalSpaceAround, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
+  Calculator, ChevronLeft, ChevronRight, CircleCheck, CircleDot, Clock, Compass, Disc, Download, ExternalLink,
+  FileText, FlaskConical, Footprints, Gauge, Hand, History, House, Info, Layers, Library, Lightbulb, ListTree, Menu,
+  Microscope, Moon, PersonStanding, RefreshCw, Route, ScanLine, Search, Settings, Shield, Siren, Sun, TriangleAlert,
+  User, X, Zap, Dumbbell, Quote, Scale, Stethoscope, Mic, Check, Sparkles, Newspaper, AlertTriangle, CheckCircle2, Flag, LogIn, LogOut, Mail, Send, ShieldCheck, Users, UserRound, Bell
 };
 
-export function Icon({ name, size = 20, ...rest }: { name: string } & LucideProps) {
-  const C = ICONS[name] ?? Info;
-  return <C size={size} strokeWidth={2} aria-hidden {...rest} />;
+export function Icon({ name, size = 20, className, strokeWidth = 1.8, style }: { name: string; size?: number; className?: string; strokeWidth?: number; style?: CSSProperties }) {
+  const C = ICONS[name] ?? CircleDot;
+  return <C size={size} className={className} strokeWidth={strokeWidth} style={style} aria-hidden="true" />;
 }

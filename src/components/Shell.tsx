@@ -1,26 +1,30 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Icon } from './Icon';
-import { ToastHost } from './ui';
 import { MenuButton, MenuDrawer } from './Menu';
-import { useApplyPrefs } from '../state/prefs';
+import { updateNow, useUpdateReady } from '../lib/update';
+import { ToastHost } from './ui';
 import { startTeam } from '../lib/team';
-import { initNewsSeen } from '../lib/whatsnew';
-import { startUpdates, updateNow, useUpdateReady } from '../lib/update';
 
 /**
  * One header on every screen (back · brand · search · ☰) and one ☰ menu for the whole app,
  * UpToDate / ObGynVault style. No bottom tab bar: reading gets the full screen.
- * Home has no bar at all — just the ☰ in the top-right corner.
+ * Home has no bar at all, just the ☰ in the top-right corner.
  */
 export function Shell() {
-  useApplyPrefs();
   const nav = useNavigate();
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/welcome';
   const ready = useUpdateReady();
-  useEffect(() => { initNewsSeen(); startTeam(); startUpdates(); }, []);
-  useEffect(() => { if (!pathname.startsWith('/topic/')) window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { startTeam(); }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); nav('/search'); }
+    };
+    addEventListener('keydown', k);
+    return () => removeEventListener('keydown', k);
+  }, [nav]);
   return (
     <div className="shell">
       {home ? null : (

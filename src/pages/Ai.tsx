@@ -3,13 +3,12 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Highlight } from '../components/ui';
-import { findPassages, type Passage } from '../lib/search';
 import { REF_MAP } from '../content';
 import { getBackend } from '../lib/backend';
-import { AI_SYSTEM, buildAiContext } from '../lib/aiContext';
+import { AI_SYSTEM, buildAiContext, findPassages, type Passage } from '../lib/aiContext';
 import { startTeam, useTeam } from '../lib/team';
 
-const EXAMPLES = ['When should antibiotics be given in an open fracture?', 'Where do I place a pelvic binder?', 'What is the delta pressure threshold for compartment syndrome?'];
+const EXAMPLES = ['When should a distal radius fracture be fixed in a patient under 65?', 'Hamstring or patellar tendon graft for ACL reconstruction?', 'What are the MRI signs of an ACL tear?'];
 
 interface Turn { q: string; passages: Passage[]; answer?: string; error?: string; loading?: boolean }
 
@@ -103,7 +102,7 @@ export function AiPage() {
             <Link key={j} to={`/topic/${p.topic.id}?s=${p.anchor}`} className="passage">
               <span className="tiny muted" style={{ fontWeight: 700 }}>{p.topic.title} › {p.section}</span>
               <span style={{ display: 'block', color: 'var(--text)' }}><Highlight text={p.text} q={t.q.replace(/\b(what|when|where|how|why|should|the|is|are|in|an|a|of|for|do|i)\b/gi, '')} /></span>
-              <span className="tiny muted">Source: {p.refs.slice(0, 2).map((r) => REF_MAP[r]?.citation.split('.')[0]).filter(Boolean).join('; ')}</span>
+              <span className="tiny muted">Source: {p.refs.slice(0, 2).map((r) => REF_MAP[r]?.short).filter(Boolean).join('; ')}</span>
             </Link>
           ))}
         </section>
