@@ -154,6 +154,34 @@ export const REFERENCES: Reference[] = [
     id: 'placentrex-label', short: 'Placentrex gel listing', kind: 'reference', year: 2024,
     citation: 'Placentrex Gel (human placenta extract): product listing, Apollo Pharmacy India. Manufacturer information, not an independent trial.',
     url: 'https://www.apollopharmacy.in/medicine/placentrex-20gm-gel'
+  },
+  {
+    id: 'nice-cg124', short: 'NICE CG124', kind: 'guideline', year: 2023,
+    citation: 'National Institute for Health and Care Excellence. Hip fracture: management. Clinical guideline CG124. London: NICE; June 2011, last updated January 2023.',
+    url: 'https://www.nice.org.uk/guidance/cg124/chapter/recommendations'
+  },
+  {
+    id: 'health-2019', short: 'HEALTH trial, NEJM 2019', kind: 'trial', year: 2019,
+    citation: 'HEALTH Investigators; Bhandari M, Einhorn TA, Guyatt G, et al. Total hip arthroplasty or hemiarthroplasty for hip fracture. N Engl J Med. 2019;381(23):2199–2208. doi:10.1056/NEJMoa1906190.',
+    url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa1906190'
+  },
+  {
+    id: 'apley10-ch32', short: 'Apley 10e, ch. 32', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the ankle and foot. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 32, pp. 941–946.'
+  },
+  {
+    id: 'boast-ankle-2016', short: 'BOAST Ankle Fractures 2016', kind: 'guideline', year: 2016,
+    citation: 'British Orthopaedic Association. BOAST: The Management of Ankle Fractures. London: BOA; August 2016.',
+    url: 'https://www.boa.ac.uk/resource/boast-12-pdf.html'
+  },
+  {
+    id: 'aim-2016', short: 'AIM trial, JAMA 2016', kind: 'trial', year: 2016,
+    citation: 'Willett K, Keene DJ, Mistry D, et al. Close contact casting vs surgery for initial treatment of unstable ankle fractures in older adults: a randomized clinical trial. JAMA. 2016;316(14):1455–1463. doi:10.1001/jama.2016.14719.',
+    url: 'https://jamanetwork.com/journals/jama/fullarticle/2565269'
+  },
+  {
+    id: 'apley10-ch23-open', short: 'Apley 10e, ch. 23 (open fractures)', kind: 'textbook', year: 2018,
+    citation: 'Principles of fractures: open fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 23, pp. 727–731, Table 23.1.'
   }
 ];
 
