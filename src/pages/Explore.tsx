@@ -2,7 +2,12 @@ import { Link } from 'react-router-dom';
 import { CATEGORIES, topicsIn } from '../content';
 import { Icon } from '../components/Icon';
 import { PageHead, RowLink, SearchLink, SectionTitle } from '../components/ui';
-import { EXPLORE_CARDS } from './Home';
+const EXPLORE_CARDS = [
+  { to: '/trauma', title: 'Trauma', sub: 'Fractures, fixation, polytrauma', icon: 'Bone' },
+  { to: '/cold', title: 'Cold Orthopaedics', sub: 'Arthroscopy, arthroplasty, spine', icon: 'Activity' },
+  { to: '/guidelines', title: 'Guidelines', sub: 'AAOS, AO, BOA, NICE, ESSKA', icon: 'Library' },
+  { to: '/evidence', title: 'Evidence Hub', sub: 'Trials, reviews, consensus', icon: 'FlaskConical' }
+];
 
 export function ExplorePage() {
   return (

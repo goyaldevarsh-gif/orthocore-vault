@@ -36,11 +36,12 @@ export type Block =
   | { t: 'pearl'; text: string; always?: boolean }
   /** "Why it matters": fundamentals tied to a clinical decision. */
   | { t: 'why'; text: string; always?: boolean }
-  | { t: 'figure'; figure: FigureId; caption: string; credit: string; always?: boolean }
+  /** A figure from a published source, stored in public/figures/. Credit line is mandatory. */
+  | { t: 'figure'; src: string; caption: string; credit: string; always?: boolean }
+  /** A figure we still need: shown as a clear placeholder until the owner supplies it. */
+  | { t: 'figneed'; what: string; suggest: string; always?: boolean }
   | { t: 'steps'; items: { title: string; text?: string }[]; always?: boolean }
   | { t: 'pathway'; id: string; label: string; always?: boolean };
-
-export type FigureId = 'drf-parameters' | 'acl-anatomy';
 
 export interface Section {
   /** Stable id, one of SECTION_KINDS. */
@@ -93,6 +94,8 @@ export interface Topic {
   keyPoints?: string[];
   sections?: Section[];
   refs?: string[];
+  /** Built-in review flag; a team editor's "Verified" (Verify card) overrides it. */
+  review?: { status: 'draft' | 'consultant-reviewed'; reviewer?: string; reviewedOn?: string };
 }
 
 export interface Category {

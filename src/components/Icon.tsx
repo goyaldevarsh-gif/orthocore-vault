@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react';
 import {
   Activity, AlignVerticalSpaceAround, ArrowRight, Baby, Bandage, Bolt, Bone, BookOpen, Bookmark, BookmarkCheck,
   Calculator, ChevronLeft, ChevronRight, CircleCheck, CircleDot, Clock, Compass, Disc, Download, ExternalLink,
   FileText, FlaskConical, Footprints, Gauge, Hand, History, House, Info, Layers, Library, Lightbulb, ListTree, Menu,
   Microscope, Moon, PersonStanding, RefreshCw, Route, ScanLine, Search, Settings, Shield, Siren, Sun, TriangleAlert,
-  User, X, Zap, Dumbbell, Quote, Scale, Stethoscope, type LucideIcon
+  User, X, Zap, Dumbbell, Quote, Scale, Stethoscope, Mic, Check, Sparkles, Newspaper, AlertTriangle, CheckCircle2, Flag, LogIn, LogOut, Mail, Send, ShieldCheck, Users, UserRound, Bell, type LucideIcon
 } from 'lucide-react';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -11,10 +12,10 @@ const ICONS: Record<string, LucideIcon> = {
   Calculator, ChevronLeft, ChevronRight, CircleCheck, CircleDot, Clock, Compass, Disc, Download, ExternalLink,
   FileText, FlaskConical, Footprints, Gauge, Hand, History, House, Info, Layers, Library, Lightbulb, ListTree, Menu,
   Microscope, Moon, PersonStanding, RefreshCw, Route, ScanLine, Search, Settings, Shield, Siren, Sun, TriangleAlert,
-  User, X, Zap, Dumbbell, Quote, Scale, Stethoscope
+  User, X, Zap, Dumbbell, Quote, Scale, Stethoscope, Mic, Check, Sparkles, Newspaper, AlertTriangle, CheckCircle2, Flag, LogIn, LogOut, Mail, Send, ShieldCheck, Users, UserRound, Bell
 };
 
-export function Icon({ name, size = 20, className, strokeWidth = 1.8 }: { name: string; size?: number; className?: string; strokeWidth?: number }) {
+export function Icon({ name, size = 20, className, strokeWidth = 1.8, style }: { name: string; size?: number; className?: string; strokeWidth?: number; style?: CSSProperties }) {
   const C = ICONS[name] ?? CircleDot;
-  return <C size={size} className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+  return <C size={size} className={className} strokeWidth={strokeWidth} style={style} aria-hidden="true" />;
 }

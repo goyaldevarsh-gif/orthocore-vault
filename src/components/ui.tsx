@@ -1,12 +1,11 @@
-import { Link, useNavigate } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
 export function PageHead({ eyebrow, title, sub, back, right }: { eyebrow?: string; title: string; sub?: string; back?: boolean; right?: ReactNode }) {
-  const nav = useNavigate();
+  void back; // the top bar carries the back button
   return (
     <div className="page-head">
-      {back && <button className="back" onClick={() => (history.length > 1 ? nav(-1) : nav('/'))}><Icon name="ChevronLeft" size={18} /> Back</button>}
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
       <div className="row between"><h1>{title}</h1>{right}</div>
       {sub && <p className="muted">{sub}</p>}
@@ -46,4 +45,20 @@ export function Empty({ icon, title, text }: { icon: string; title: string; text
   return (
     <div className="empty"><Icon name={icon} size={28} /><b>{title}</b><span>{text}</span></div>
   );
+}
+
+let toastSet: ((s: string | null) => void) | null = null;
+export function toast(msg: string) { toastSet?.(msg); }
+export function ToastHost() {
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => { toastSet = setMsg; return () => { toastSet = null; }; }, []);
+  useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(null), 1800); return () => clearTimeout(t); }, [msg]);
+  return msg ? <div className="toast" role="status">{msg}</div> : null;
+}
+
+export function Highlight({ text, q }: { text: string; q: string }) {
+  const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+  if (!terms.length) return <>{text}</>;
+  const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return <>{text.split(re).map((p, i) => (i % 2 === 1 ? <mark key={i}>{p}</mark> : <span key={i}>{p}</span>))}</>;
 }

@@ -1,6 +1,6 @@
 # OrthoCore Vault
 
-**Clinical Knowledge Platform.** A mobile-first, installable PWA for orthopaedic surgeons and residents:
+**Master the Fundamentals. Practice with Evidence.** A mobile-first, installable PWA for orthopaedic surgeons and residents:
 guideline- and evidence-linked condition pathways for Trauma and Cold orthopaedics, with Quick and Detailed reading modes.
 
 > Educational reference. Recommendations are summarised in our own words from named guidelines and trials, each with a link to the source. It does not replace clinical judgement or local protocols.
@@ -9,7 +9,9 @@ guideline- and evidence-linked condition pathways for Trauma and Cold orthopaedi
 
 | Area | State |
 |---|---|
-| Shell: Home dashboard, 5 bottom tabs (Home, Explore, Pathways, Saved, Profile), hamburger drawer on mobile, persistent left sidebar on desktop | Done |
+| Home dashboard (header with menu, logo, What's new bell, profile; hero; search with voice; Trauma / Cold cards; Guidelines, Pathways, Evidence, Tools) and the ☰ menu with every screen (ObGynVault-style, no bottom tabs) | Done |
+| What's new feed on Home; a scheduled check on the 1st and 16th of each month opens a PR with new, sourced guideline entries | Done |
+| Verify / Review flow (Matches source / Found a problem, editor verification, Team verification page), doctor profile and Firebase sign-in, Expert AI (answers only from cited topics) | Restored from v1 |
 | Global search grouped by Conditions, Pathways, Guidelines, Evidence, References (`/` shortcut on desktop) | Done |
 | Trauma hierarchy (anatomical categories first, then other trauma categories) and Cold subspecialty cards | Done |
 | Condition page: Quick / Detailed modes, key points, 11 numbered sections, "Why it matters" fundamentals, cited recommendation cards | Done |
@@ -26,7 +28,7 @@ guideline- and evidence-linked condition pathways for Trauma and Cold orthopaedi
 - Every `rec` block (a treatment recommendation) must cite a reference id in `src/content/references.ts`; tests fail otherwise.
 - References are checked against the publisher or PubMed page before they are added. Never invent a citation.
 - Guideline text is paraphrased, never copied. Strength labels are the issuing body's own.
-- Fundamentals and classification may draw on textbooks (cited by chapter). Figures and tables from any source carry a credit line.
+- Fundamentals and classification may draw on textbooks (cited by chapter). Figures come from published books or papers (in `public/figures/`) and always carry a "Courtesy:" line; we do not draw our own diagrams. Where no suitable figure is available a `figneed` placeholder names the figure needed.
 
 ## Code map
 
@@ -54,8 +56,12 @@ npm test         # content integrity + search + calculator tests
 npm run build    # typecheck + production build (PWA, offline precache)
 ```
 
-Stack: Vite 5, React 18, TypeScript, vite-plugin-pwa, lucide-react, HashRouter (works from any sub-path). Deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`.
+Stack: Vite 5, React 18, TypeScript, vite-plugin-pwa, lucide-react, Firebase (optional sign-in, verification, Expert AI; see docs/FIREBASE_AI_PLAN.md), HashRouter (works from any sub-path). Deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`.
 
 ## Archive
 
 The v1 "Resident Handbook" (88 draft topics, image briefs, review checklists) is preserved under `archive/`. `archive/V1_CONTENT.md` has every v1 topic in one markdown file.
+
+## Brand
+
+Primary logo with tagline: `assets/branding/orthocore-logo-primary-tagline.png` (app icons are cut from its shield). Alternate (lock shield, no tagline): `assets/branding/orthocore-logo-alternate-lock.png`.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
 import { TOPICS, FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
 import type { Block } from './types';
 
@@ -30,7 +31,10 @@ describe('content integrity', () => {
     }
   });
   it('every figure and table from elsewhere shows a credit line', () => {
-    for (const t of FULL_TOPICS) for (const b of blocksOf(t)) if (b.t === 'figure') expect(b.credit.length).toBeGreaterThan(5);
+    for (const t of FULL_TOPICS) for (const b of blocksOf(t)) if (b.t === 'figure') {
+      expect(b.credit, b.src).toMatch(/^Courtesy: /);
+      expect(existsSync(`public/${b.src}`), b.src).toBe(true);
+    }
   });
   it('pathways are well formed and cite their recommendations', () => {
     for (const p of PATHWAYS) {

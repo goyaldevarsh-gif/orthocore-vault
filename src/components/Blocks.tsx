@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import type { Block } from '../content';
 import { REF_MAP, PATHWAY_MAP } from '../content';
 import { Icon } from './Icon';
-import { Figure } from './Figures';
 
 export function RefLink({ id }: { id: string }) {
   const r = REF_MAP[id];
@@ -46,7 +45,20 @@ export function BlockView({ b }: { b: Block }) {
     case 'warn': return <div className="callout warn"><Icon name="TriangleAlert" size={18} /><p>{b.text}</p></div>;
     case 'pearl': return <div className="callout pearl"><Icon name="Lightbulb" size={18} /><p>{b.text}</p></div>;
     case 'why': return <div className="callout why"><span className="why-label">Why it matters</span><p>{b.text}</p></div>;
-    case 'figure': return <Figure id={b.figure} caption={b.caption} credit={b.credit} />;
+    case 'figure':
+      return (
+        <figure className="figure">
+          <div className="figure-art"><img src={b.src} alt={b.caption} loading="lazy" /></div>
+          <figcaption>{b.caption}<small className="credit">{b.credit}</small></figcaption>
+        </figure>
+      );
+    case 'figneed':
+      return (
+        <div className="figneed">
+          <Icon name="FileText" size={18} />
+          <span><b>Figure needed: {b.what}</b><small>Suggested source: {b.suggest}</small></span>
+        </div>
+      );
     case 'steps':
       return <ol className="steps">{b.items.map((s, i) => <li key={i}><b>{s.title}</b>{s.text && <span>{s.text}</span>}</li>)}</ol>;
     case 'pathway': {

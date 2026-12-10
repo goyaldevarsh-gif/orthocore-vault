@@ -18,13 +18,13 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icons/*.png'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icons/*.png', 'brand/*.webp'],
       manifestFilename: 'manifest.webmanifest',
       manifest: {
         id: './',
         name: 'OrthoCore Vault',
         short_name: 'OrthoCore',
-        description: 'Clinical Knowledge Platform: guideline- and evidence-linked orthopaedics',
+        description: 'Master the Fundamentals. Practice with Evidence.',
         start_url: './',
         scope: './',
         display: 'standalone',
@@ -41,7 +41,7 @@ export default defineConfig({
       },
       workbox: {
         // All app code and content is precached, so every topic works offline.
-        globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,webp,svg,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true
       }

@@ -10,6 +10,7 @@ export const acl: Topic = {
   summary: 'Clinical pathway · Evidence · Rehabilitation',
   aliases: ['anterior cruciate ligament', 'ACL tear', 'ACL reconstruction', 'ACLR', 'pivot shift', 'Lachman', 'LET', 'ALL'],
   status: 'full',
+  review: { status: 'draft' },
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
   keyPoints: [
@@ -24,7 +25,7 @@ export const acl: Topic = {
     {
       kind: 'fundamentals',
       quick: [
-        { t: 'figure', figure: 'acl-anatomy', caption: 'ACL course and its two functional bundles (schematic, right knee, lateral view).', credit: 'Illustration: OrthoCore Vault. Bundle behaviour after Apley & Solomon 10e, Fig. 31.2.' },
+        { t: 'figure', src: 'figures/apley-31-2-cruciate-bundles.webp', caption: 'ACL bundles: the anteromedial (AM) bundle is taut in 90° of flexion; the posterolateral (PL) bundle tightens in extension.', credit: 'Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure 31.2(a), p. 914.' },
         { t: 'table', head: ['Feature', 'Key fact'],
           rows: [
             ['Course', 'Lateral femoral condyle (medial wall, posterior) to anterior tibial plateau between the spines'],
@@ -52,6 +53,7 @@ export const acl: Topic = {
           'Pivot shift: specific for rotational instability; often only possible under anaesthesia.',
           'Always examine collaterals, PCL, posterolateral corner, menisci and neurovascular status.'
         ] },
+        { t: 'figure', src: 'figures/apley-31-4c-lachman.webp', caption: 'Lachman test: knee in about 15–20° of flexion, one hand stabilises the femur, the other draws the tibia forwards. More sensitive than the drawer test.', credit: 'Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure 31.4(c), p. 915.' },
         { t: 'rec', org: 'AAOS', strength: 'Strong', ref: 'aaos-acl-2022', text: 'Take a relevant history and perform a focused lower-limb musculoskeletal examination when assessing for ACL injury.' },
         { t: 'rec', org: 'AAOS', strength: 'Consensus', ref: 'aaos-acl-2022', text: 'Aspiration may be considered for a painful, tense effusion after knee injury.' },
         { t: 'warn', always: true, text: 'A knee that is locked (cannot fully extend) suggests a displaced bucket-handle meniscal tear: needs urgent MRI and surgical review.' }
@@ -72,7 +74,8 @@ export const acl: Topic = {
             ['Abnormal course / angle (flat ACL)', 'Anterior tibial translation >5 mm; buckled PCL'],
             ['', 'Segond fracture; meniscal tears']
           ],
-          credit: 'Adapted from Khanna (ed.), MRI for Orthopaedic Surgeons, Table 8.3.' }
+          credit: 'Adapted from Khanna (ed.), MRI for Orthopaedic Surgeons, Table 8.3.' },
+        { t: 'figure', src: 'figures/apley-31-7b-acl-tear-mri.webp', caption: 'Sagittal MRI: intra-substance ACL tear with a large joint effusion.', credit: 'Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure 31.7(b), p. 916.' }
       ],
       detailed: [
         { t: 'p', text: 'The "kissing" bone bruise pattern (lateral femoral condyle and posterolateral tibial plateau) reflects the pivot-shift event at the moment of injury. In skeletally immature patients the ACL may avulse the tibial spine instead of tearing: CT shows fragment displacement better than X-ray because the cartilage cap is radiolucent.' }
@@ -127,6 +130,7 @@ export const acl: Topic = {
           { title: 'Anatomic tunnels', text: 'Femoral and tibial tunnels within the native footprints; avoid a vertical, high femoral tunnel.' },
           { title: 'Pass, tension, fix', text: 'Cycle the knee, fix the graft (interference screw, suspensory device); check for notch impingement in extension.' }
         ] },
+        { t: 'figneed', what: 'Anatomic femoral and tibial tunnel positions (footprints) for ACL reconstruction', suggest: 'Any sports-knee atlas or the AAOS/ESSKA teaching figure; an arthroscopic or radiographic footprint image works' },
         { t: 'p', text: 'STABILITY (high-risk patients aged 25 or under, hamstring graft): adding LET reduced graft rupture from 11% to 4% at 2 years (NNT ≈ 14).' }
       ],
       refs: ['aaos-acl-2022', 'stability-2020', 'apley10-knee']

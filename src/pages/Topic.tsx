@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { GUIDELINES, REF_MAP, SECTION_TITLES, TOPIC_MAP, CATEGORY_MAP } from '../content';
 import type { Block, Section, Topic } from '../content';
 import { BlockView } from '../components/Blocks';
@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
 import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
+import { StatusBadge, VerifyCard } from '../components/Verify';
 
 const visible = (s: Section, mode: 'quick' | 'detailed'): Block[] =>
   mode === 'detailed' ? [...s.quick, ...(s.detailed ?? [])] : [...s.quick, ...(s.detailed ?? []).filter((b) => b.always)];
@@ -70,7 +71,10 @@ export function TopicPage() {
   const topic = TOPIC_MAP[id];
   const mode = useStore((s) => s.mode);
   const saved = useStore((s) => s.saved.includes(id));
+  const [params] = useSearchParams();
+  const jump = params.get('s');
   useEffect(() => { if (topic) markViewed(topic.id); }, [topic]);
+  useEffect(() => { if (jump) setTimeout(() => scrollToSection(jump), 50); }, [jump]);
   if (!topic) return <NotFound />;
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
   const sections = topic.sections ?? [];
@@ -82,6 +86,7 @@ export function TopicPage() {
           <PageHead back eyebrow={topic.crumb} title={topic.title}
             right={<button className={`icon-btn save ${saved ? 'on' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove bookmark' : 'Bookmark'} onClick={() => toggleSaved(topic.id)}><Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={22} /></button>} />
           <div className="badges">
+            <StatusBadge topic={topic} />
             {topic.badges?.map((b) => <span key={b} className="pill teal">{b}</span>)}
             <Link to={`/c/${topic.category}`} className="pill">{CATEGORY_MAP[topic.category].title}</Link>
             {topic.updated && <span className="pill">Updated {topic.updated}</span>}
@@ -124,6 +129,8 @@ export function TopicPage() {
               )}
             </section>
           ))}
+
+          <VerifyCard topic={topic} />
 
           <p className="disclaimer">
             Educational reference for clinicians. Recommendations are summarised in our own words from the cited sources; read the source before acting and follow local protocols and senior advice. <Link to="/sources">Sources &amp; methodology</Link>.

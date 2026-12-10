@@ -1,0 +1,23 @@
+/**
+ * What's new feed, newest FIRST. Shown on Home and at /whats-new.
+ *
+ * Auto-update: a scheduled check on the 1st and 16th of each month looks for new or
+ * changed guidelines (AAOS, BOA/BOAST, NICE, ESSKA, AO, Indian societies) on the topics
+ * in the app and opens a pull request adding entries here. Every entry must link to the
+ * publisher's page. Nothing is added without a real source.
+ */
+export interface NewsItem {
+  id: string;
+  date: string;
+  kind: 'Guideline' | 'Trial' | 'Consensus' | 'New topic' | 'App';
+  title: string;
+  text: string;
+  url?: string;
+  topic?: string;
+}
+
+export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-10-acl', date: '2026-12-10', kind: 'New topic', title: 'ACL Injury', text: 'Full clinical pathway built on AAOS 2022, the Panther consensus, KANON and STABILITY.', topic: 'acl-injury' },
+  { id: 'n-2026-12-10-drf', date: '2026-12-10', kind: 'New topic', title: 'Distal Radius Fracture', text: 'Full clinical pathway built on AAOS/ASSH 2020, BOAST 2017, DRAFFT and CROSSFIRE.', topic: 'distal-radius-fracture' },
+  { id: 'n-2026-12-10-v2', date: '2026-12-10', kind: 'App', title: 'OrthoCore Vault 2.0', text: 'Guideline-based content: Trauma and Cold libraries, Guidelines Library, Evidence Updates and interactive pathways. Guideline changes now appear here on the 1st and 16th of each month.' }
+];

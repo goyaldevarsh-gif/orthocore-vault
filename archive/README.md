@@ -10,7 +10,7 @@ In December 2026 the app pivoted to a guideline- and evidence-based clinical ref
 | `v1/docs/` | v1 consultant review checklist, image briefs, handover notes, Firebase plan |
 | `v1/assets/`, `v1/public/assets/` | v1 image library and the few generated figures |
 | `v1/scripts/` | v1 doc generators and the script that produced `V1_CONTENT.md` |
-| `v1/cloudflare/`, `v1/firestore.rules` | v1 backend experiments (unused by the new app) |
+| `v1/cloudflare/` | v1 Cloudflare worker experiment (unused). Firebase rules and the Firebase plan were moved back to the root (`firestore.rules`, `docs/`) because sign-in and verification are live again. |
 
 The archived code is not built or type-checked (it is outside `tsconfig.json` `include`).
 To rebuild `V1_CONTENT.md`, run `npx vite-node archive/v1/scripts/dump-archive.ts` from the repo root.

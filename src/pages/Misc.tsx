@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { REFERENCES, TOPIC_MAP, TOPICS } from '../content';
 import { Icon } from '../components/Icon';
 import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
-import { clearRecent, setMode, setName, setTheme, useStore } from '../lib/store';
+import { clearRecent, setMode, setTheme, useStore } from '../lib/store';
 import { APP_VERSION, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
 
 const ago = (t: number) => {
@@ -39,7 +39,7 @@ export function WorkspacePage() {
       <div className="grid3 stats">
         <div><b>{recent.length}</b><small>Viewed</small></div>
         <Link to="/saved"><b>{saved}</b><small>Bookmarks</small></Link>
-        <Link to="/profile"><b><Icon name="Settings" size={18} /></b><small>Preferences</small></Link>
+        <Link to="/settings"><b><Icon name="Settings" size={18} /></b><small>Preferences</small></Link>
       </div>
       <div className="section-title"><h2>Recently viewed</h2>{recent.length > 0 && <button className="link-btn" onClick={clearRecent}>Clear</button>}</div>
       {recent.length
@@ -49,7 +49,7 @@ export function WorkspacePage() {
   );
 }
 
-export function ProfilePage() {
+export function SettingsPage() {
   const s = useStore((x) => x);
   const ready = useUpdateReady();
   const [msg, setMsg] = useState('');
@@ -60,9 +60,8 @@ export function ProfilePage() {
   };
   return (
     <div className="page">
-      <PageHead title="Profile" sub="Preferences are stored on this device only." />
+      <PageHead title="Settings" sub="Preferences are stored on this device only." />
       <div className="form-card">
-        <label className="field"><span>Your name (optional)</span><input value={s.name ?? ''} onChange={(e) => setName(e.target.value)} placeholder="Dr …" /></label>
         <div className="field"><span>Default reading mode</span>
           <div className="segmented small">
             <button className={s.mode === 'quick' ? 'on' : ''} onClick={() => setMode('quick')}>Quick</button>
@@ -76,6 +75,7 @@ export function ProfilePage() {
         </div>
       </div>
       <div className="list-card">
+        <RowLink to="/profile" icon="UserRound" title="Doctor profile & sign-in" />
         <RowLink to="/workspace" icon="Layers" title="My Clinical Workspace" />
         <RowLink to="/sources" icon="FileText" title="Sources & Methodology" />
         <RowLink to="/about" icon="Info" title="About OrthoCore Vault" />

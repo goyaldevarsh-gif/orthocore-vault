@@ -7,7 +7,7 @@ type State = {
   recent: { id: string; at: number; section?: string }[];
   mode: 'quick' | 'detailed';
   theme: 'light' | 'dark' | 'system';
-  name?: string;
+  newsSeen?: string;
 };
 const DEFAULT: State = { saved: [], recent: [], mode: 'quick', theme: 'system' };
 
@@ -34,10 +34,11 @@ export const markViewed = (id: string, section?: string) =>
 export const clearRecent = () => set({ recent: [] });
 export const setMode = (mode: State['mode']) => set({ mode });
 export const setTheme = (theme: State['theme']) => { set({ theme }); applyTheme(); };
-export const setName = (name: string) => set({ name });
 
 export function applyTheme() {
   const t = state.theme;
   const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 }
+
+export const markNewsSeen = (id: string) => { if (state.newsSeen !== id) set({ newsSeen: id }); };

@@ -10,6 +10,7 @@ export const distalRadius: Topic = {
   summary: 'Clinical pathway · AAOS/ASSH 2020 and BOAST recommendations',
   aliases: ['DRF', 'Colles', 'Smith', 'Barton', 'wrist fracture', 'distal radial fracture', 'volar plate', 'VLP'],
   status: 'full',
+  review: { status: 'draft' },
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
   keyPoints: [
@@ -24,7 +25,7 @@ export const distalRadius: Topic = {
     {
       kind: 'fundamentals',
       quick: [
-        { t: 'figure', figure: 'drf-parameters', caption: 'Normal radiographic parameters of the distal radius (approximate adult values).', credit: 'Illustration: OrthoCore Vault. Values after Apley & Solomon 10e, Fig. 26.1.' },
+        { t: 'figure', src: 'figures/apley-26-1-drf-normal-angles.webp', caption: 'Normal angles: (a) PA view, radial inclination about 23° and radial height about 12 mm; (b) lateral view, volar tilt about 11°.', credit: 'Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure 26.1, p. 797.' },
         {
           t: 'table', head: ['Parameter', 'View', 'Normal (approx.)'],
           rows: [
@@ -73,6 +74,7 @@ export const distalRadius: Topic = {
           'CT when the joint surface is unclear or for surgical planning of intra-articular fractures.',
           'Unstable pattern treated in cast: repeat X-ray at 1–2 weeks.'
         ] },
+        { t: 'figure', src: 'figures/apley-26-2-drf-xray-reduction.webp', caption: '(a, b) Low-energy fracture displaced and angulated dorsally and radially. (c, d) After reduction the articular surface again faces distally and slightly volarwards.', credit: 'Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure 26.2, p. 798.' },
         { t: 'rec', org: 'BOAST', strength: 'Standard', ref: 'boast-drf-2017', text: 'Repeat radiographs 1–2 weeks after injury or manipulation when the pattern is unstable and further displacement would change management. No routine X-ray at cast removal unless there is a clinical concern.' },
         { t: 'rec', org: 'AAOS/ASSH', strength: 'Limited', ref: 'aaos-drf-2020', text: 'How often radiographs are taken during follow-up makes no measurable difference to outcome.' }
       ],
@@ -94,7 +96,8 @@ export const distalRadius: Topic = {
           ],
           credit: 'Classification: AO/OTA Fracture and Dislocation Classification Compendium 2018, via AO Surgery Reference.'
         },
-        { t: 'p', text: 'Describe it in words too: extra- or intra-articular, direction of displacement (dorsal or volar), shortening, comminution, and associated ulnar styloid fracture.' }
+        { t: 'p', text: 'Describe it in words too: extra- or intra-articular, direction of displacement (dorsal or volar), shortening, comminution, and associated ulnar styloid fracture.' },
+        { t: 'figneed', what: 'AO/OTA 2R3 classification diagram (types A, B, C with groups)', suggest: 'AO/OTA Fracture and Dislocation Classification Compendium 2018 (J Orthop Trauma 2018;32 Suppl 1), distal radius page, or the AO Surgery Reference diagram' }
       ],
       detailed: [
         { t: 'p', text: 'Eponyms are still common in handover: Colles (dorsal angulation, extra-articular), Smith (volar angulation), Barton (volar or dorsal rim shear with carpal subluxation), chauffeur (radial styloid). They are imprecise, so add the AO code or a clear description in notes.' },
@@ -127,6 +130,7 @@ export const distalRadius: Topic = {
             ['Volar locking plate', 'Volar-displaced, intra-articular, or fracture that cannot be held closed', 'Flexor (FPL) irritation if plate sits distal to the watershed; dorsal screw prominence (EPL)'],
             ['External fixation / bridge plate', 'Severe comminution, open fractures, polytrauma', 'Stiffness, overdistraction']
           ] },
+        { t: 'figure', src: 'figures/apley-26-3-drf-fixation.webp', caption: 'Dorsally angulated fracture (left) fixed with a volar locking plate (PA and lateral).', credit: 'Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure 26.3 (d–f), p. 798.' },
         { t: 'rec', org: 'AAOS/ASSH', strength: 'Strong', ref: 'aaos-drf-2020', text: 'No fixation technique is clearly superior for unstable or complete articular fractures; volar locking plates give faster early recovery (about 3 months) only.' },
         { t: 'rec', org: 'BOAST', strength: 'Standard', ref: 'boast-drf-2017', text: 'If closed manipulation reduces the radiocarpal joint, offer K-wire fixation; if not, consider open reduction and internal fixation.' },
         { t: 'rec', org: 'BOAST', strength: 'Standard', ref: 'boast-drf-2017', text: 'Timing: intra-articular fractures within 72 hours; extra-articular within 1 week; redisplacement within 72 hours of the decision to operate.' }

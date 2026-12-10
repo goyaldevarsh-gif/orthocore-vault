@@ -10,7 +10,11 @@ import { GuidelinesPage } from './pages/Guidelines';
 import { EvidencePage } from './pages/Evidence';
 import { PathwaysPage, PathwayPage } from './pages/Pathways';
 import { ToolsPage, DrfCheckTool } from './pages/Tools';
-import { AboutPage, NotFound, ProfilePage, SavedPage, SourcesPage, WorkspacePage } from './pages/Misc';
+import { AboutPage, NotFound, SavedPage, SettingsPage, SourcesPage, WorkspacePage } from './pages/Misc';
+import { ProfilePage, TeamPage } from './pages/Team';
+import { WelcomePage } from './pages/Welcome';
+import { AiPage } from './pages/Ai';
+import { WhatsNewPage } from './pages/WhatsNew';
 
 export function App() {
   return (
@@ -33,6 +37,11 @@ export function App() {
           <Route path="saved" element={<SavedPage />} />
           <Route path="workspace" element={<WorkspacePage />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="team" element={<TeamPage />} />
+          <Route path="welcome" element={<WelcomePage />} />
+          <Route path="ai" element={<AiPage />} />
+          <Route path="whats-new" element={<WhatsNewPage />} />
           <Route path="sources" element={<SourcesPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />
