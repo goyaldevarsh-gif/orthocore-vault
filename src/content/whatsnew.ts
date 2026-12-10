@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-10-polytrauma', date: '2026-12-10', kind: 'New topic', title: 'Polytrauma set', text: 'Four pathways: major trauma primary survey and damage control (NICE NG39), pelvic ring injury (BOAST 2018), acute compartment syndrome (BOAST, updated July 2025) and thoracolumbar fracture with spinal injury first care (NICE NG41).', topic: 'primary-survey' },
   { id: 'n-2026-12-10-spine-tools', date: '2026-12-10', kind: 'App', title: 'Spine scores and a review checklist', text: 'New calculators: TLICS, ASIA impairment scale (ISNCSCI 2019), SINS and the Canadian C-spine rule. Plus a Review checklist in the menu listing the sources and the points to check for every topic and tool.' },
   { id: 'n-2026-12-10-cold1', date: '2026-12-10', kind: 'New topic', title: 'Knee OA, sciatica and carpal tunnel', text: 'Three cold pathways: knee osteoarthritis (NICE NG226, Kellgren–Lawrence), lumbar disc herniation and sciatica (NICE NG59, cauda equina) and carpal tunnel syndrome (AAOS 2024). New CTS-6 calculator in Clinical Tools.', topic: 'knee-osteoarthritis' },
   { id: 'n-2026-12-10-trauma3', date: '2026-12-10', kind: 'New topic', title: 'Hip, ankle and open fractures', text: 'Three full pathways: hip fracture (NICE CG124, HEALTH trial, Garden and Kyle figures), ankle fracture (BOAST 2016, AIM trial, Weber figure) and open fractures (BOAST 2017 timings, Gustilo, antibiotic table).', topic: 'neck-of-femur-fracture' },
