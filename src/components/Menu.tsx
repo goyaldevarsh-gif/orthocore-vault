@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
@@ -19,36 +19,31 @@ export function useUnread() {
   return i === -1 ? WHATS_NEW.length : i;
 }
 
-interface Item { to: string; label: string; icon: string; hint?: string; tone?: 'alert' | 'teal' }
+interface Item { to: string; label: string; icon: string }
 
-/** The ☰ menu: every screen in one place (pattern from ObGynVault). */
-const GROUPS_MENU: { label?: string; items: Item[] }[] = [
-  { items: [
-    { to: '/', label: 'Home', icon: 'House' },
-    { to: '/ai', label: 'Expert AI', icon: 'Sparkles', tone: 'teal' },
-    { to: '/whats-new', label: "What's new", icon: 'Newspaper', hint: 'Guideline changes, checked twice a month' },
-    { to: '/pathways', label: 'Clinical Pathways', icon: 'Route', hint: 'Decision-making algorithms' }
+/** ☰ menu: a few broad sections; tap one to open it, then the topic groups inside (max 3 taps to a topic). */
+const WARD_CATS = ['ward', 'essentials'];
+const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[] = [
+  { id: 'guidelines', title: 'Guidelines & Evidence', icon: 'Library', items: [
+    { to: '/guidelines', label: 'Guidelines Library & sources', icon: 'Library' },
+    { to: '/pathways', label: 'Clinical Pathways', icon: 'Route' },
+    { to: '/evidence', label: 'Evidence & Research', icon: 'FlaskConical' },
+    { to: '/whats-new', label: "What's new", icon: 'Newspaper' },
+    { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
   ] },
-  { label: 'Knowledge', items: [
-    { to: '/guidelines', label: 'Guidelines Library', icon: 'Library', hint: 'AAOS · BOA · NICE · ESSKA · AO' },
-    { to: '/evidence', label: 'Evidence & Research', icon: 'FlaskConical', hint: 'Trials and consensus' }
+  { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
+    { to: '/tools?s=calculators', label: 'Calculators', icon: 'Calculator' },
+    { to: '/tools?s=classifications', label: 'Classifications & scores', icon: 'ListTree' },
+    { to: '/tools?s=rehab', label: 'Rehabilitation protocols', icon: 'Dumbbell' },
+    { to: '/tools?s=imaging', label: 'Imaging guide', icon: 'ScanLine' }
   ] },
-  { label: 'Clinical tools', items: [
-    { to: '/tools?s=calculators', label: 'Orthopaedic Calculators', icon: 'Calculator' },
-    { to: '/tools?s=classifications', label: 'Classifications & Scores', icon: 'ListTree' },
-    { to: '/tools?s=rehab', label: 'Rehabilitation Protocols', icon: 'Dumbbell' },
-    { to: '/tools?s=imaging', label: 'Imaging & Investigation Guide', icon: 'ScanLine' }
-  ] },
-  { label: 'My library', items: [
-    { to: '/saved', label: 'Bookmarks', icon: 'Bookmark' },
+  { id: 'me', title: 'My library & settings', icon: 'UserRound', items: [
+    { to: '/saved', label: 'Bookmarks & offline', icon: 'Bookmark' },
     { to: '/workspace', label: 'Recently viewed', icon: 'History' },
-  ] },
-  { label: 'Account', items: [
-    { to: '/profile', label: 'Doctor profile & sign-in', icon: 'UserRound' },
-    { to: '/settings', label: 'Settings', icon: 'Settings', hint: 'Reading mode, theme' },
+    { to: '/settings', label: 'Settings', icon: 'Settings' },
+    { to: '/profile', label: 'Profile & sign-in', icon: 'UserRound' },
     { to: '/team', label: 'Team verification', icon: 'ShieldCheck' },
-    { to: '/review', label: 'Review checklist', icon: 'CircleCheck', hint: 'What to check in each topic and tool' },
-    { to: '/sources', label: 'Sources & Methodology', icon: 'BookOpen' },
+    { to: '/review', label: 'Review checklist', icon: 'CircleCheck' },
     { to: '/about', label: 'About', icon: 'Info' }
   ] }
 ];
@@ -60,50 +55,20 @@ function isActive(pathname: string, search: string, to: string) {
   return pathname === p || pathname.startsWith(p + '/');
 }
 
-/** Contents: Trauma and Cold, each opening to its categories with topic counts. */
-function ContentsTree({ pathname }: { pathname: string }) {
-  const current = pathname.match(/^\/topic\/(.+)/)?.[1];
-  const currentCat = current ? TOPIC_MAP[current]?.category : pathname.match(/^\/c\/(.+)/)?.[1];
-  const areaOfCurrent = CATEGORIES.find((c) => c.id === currentCat)?.area;
-  const [open, setOpen] = useState<string | undefined>(areaOfCurrent);
-  const groups = [
-    { id: 'trauma', title: 'Trauma Orthopaedics', icon: 'Bone', red: true },
-    { id: 'cold', title: 'Cold Orthopaedics', icon: 'Activity', red: false }
+const fullCount = (catId: string) => topicsIn(catId).filter((t) => t.status === 'full').length;
+
+interface Section { id: string; title: string; icon: string; count?: number; items: (Item & { n?: number })[] }
+
+function buildSections(): Section[] {
+  const cats = (area: string, wardOnly = false) => CATEGORIES.filter((c) => c.area === area && (wardOnly ? WARD_CATS.includes(c.id) : !WARD_CATS.includes(c.id)));
+  const toItems = (list: typeof CATEGORIES) => list.map((c) => ({ to: `/c/${c.id}`, label: c.title, icon: c.icon, n: fullCount(c.id) }));
+  const trauma = cats('trauma'), cold = cats('cold'), ward = cats('trauma', true);
+  return [
+    { id: 'trauma', title: 'Trauma Orthopaedics', icon: 'Bone', count: trauma.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/trauma', label: 'All trauma', icon: 'Bone' }, ...toItems(trauma)] },
+    { id: 'cold', title: 'Cold Orthopaedics', icon: 'Activity', count: cold.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/cold', label: 'All subspecialties', icon: 'Activity' }, ...toItems(cold)] },
+    { id: 'ward', title: 'Ward & Perioperative', icon: 'Stethoscope', count: ward.reduce((a, c) => a + fullCount(c.id), 0), items: toItems(ward) },
+    ...LINK_SECTIONS
   ];
-  return (
-    <ul className="tree">
-      {groups.map((g) => {
-        const cats = CATEGORIES.filter((c) => c.area === g.id);
-        const total = cats.reduce((a, c) => a + topicsIn(c.id).filter((t) => t.status === 'full').length, 0);
-        const o = open === g.id;
-        return (
-          <li key={g.id}>
-            <button className={`tree-row${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpen(o ? undefined : g.id)}>
-              <span className={`ico sm${g.red ? ' red' : ''}`}><Icon name={g.icon} size={16} /></span>
-              <span className="grow" style={{ fontWeight: 700 }}>{g.title}</span>
-              <span className="tiny muted">{total}</span>
-              <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
-            </button>
-            {o && (
-              <ul className="tree-sub">
-                <li><Link to={`/${g.id}`} className="tree-leaf" onClick={menu.close}><b>All {g.id === 'trauma' ? 'trauma' : 'subspecialties'}</b></Link></li>
-                {cats.map((c) => {
-                  const n = topicsIn(c.id).filter((t) => t.status === 'full').length;
-                  return (
-                    <li key={c.id}>
-                      <Link to={`/c/${c.id}`} className={`tree-leaf${currentCat === c.id ? ' on' : ''}`} onClick={menu.close}>
-                        <span className="row" style={{ justifyContent: 'space-between' }}><span>{c.title}</span><span className="tiny muted">{n || ''}</span></span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
 }
 
 export function MenuDrawer() {
@@ -111,6 +76,12 @@ export function MenuDrawer() {
   const unread = useUnread();
   const { pathname, search, key } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
+  const sections = useMemo(buildSections, []);
+  const current = pathname.match(/^\/topic\/(.+)/)?.[1];
+  const currentCat = current ? TOPIC_MAP[current]?.category : pathname.match(/^\/c\/(.+)/)?.[1];
+  const home = sections.find((sec) => sec.items.some((i) => isActive(pathname, search, i.to) || (currentCat && i.to === `/c/${currentCat}`)))?.id;
+  const [openId, setOpenId] = useState<string | undefined>(home);
+  useEffect(() => { if (open) setOpenId(home); }, [open, home]);
 
   useEffect(() => menu.close(), [key]);
   useEffect(() => { panel.current?.toggleAttribute('inert', !open); }, [open]);
@@ -136,37 +107,42 @@ export function MenuDrawer() {
           <button className="icon-btn" data-autofocus onClick={menu.close} aria-label="Close menu"><Icon name="X" /></button>
         </div>
         <nav className="drawer-body" aria-label="All screens">
-          {GROUPS_MENU.map((g, gi) => (
-            <Fragment key={gi}>
-              {gi === 1 && (
-                <div className="drawer-group">
-                  <p className="drawer-label">Contents</p>
-                  <ContentsTree pathname={pathname} />
-                </div>
-              )}
-              <div className={gi ? 'drawer-group' : ''}>
-                {g.label && <p className="drawer-label">{g.label}</p>}
-                <ul className="tree">
-                  {g.items.map((i) => {
-                    const a = isActive(pathname, search, i.to);
-                    return (
-                      <li key={i.to}>
-                        <Link to={i.to} className={`tree-row${a ? ' on' : ''}`} aria-current={a ? 'page' : undefined} onClick={menu.close}>
-                          <Icon name={i.icon} size={20} style={{ color: i.tone === 'alert' ? 'var(--red)' : i.tone === 'teal' ? 'var(--teal)' : 'var(--muted)', flex: 'none' }} />
-                          <span className="grow">
-                            <span style={{ display: 'block', fontWeight: 600 }}>{i.label}</span>
-                            {i.hint && <span className="tiny muted">{i.hint}</span>}
-                          </span>
-                          {i.to === '/whats-new' && unread > 0 && <span className="news-count">{unread}</span>}
-                          <Icon name="ChevronRight" size={16} className="muted" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </Fragment>
-          ))}
+          <ul className="tree top">
+            <li><Link to="/" className={`tree-row${pathname === '/' ? ' on' : ''}`} onClick={menu.close}><Icon name="House" size={20} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>Home</span></Link></li>
+            <li><Link to="/ai" className={`tree-row${pathname === '/ai' ? ' on' : ''}`} onClick={menu.close}><Icon name="Sparkles" size={20} style={{ color: 'var(--teal)' }} /><span className="grow" style={{ fontWeight: 600 }}>Expert AI</span></Link></li>
+          </ul>
+          <div className="drawer-group">
+            <ul className="tree">
+              {sections.map((sec) => {
+                const o = openId === sec.id;
+                return (
+                  <li key={sec.id}>
+                    <button className={`tree-row sec${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpenId(o ? undefined : sec.id)}>
+                      <span className="ico sm"><Icon name={sec.icon} size={16} /></span>
+                      <span className="grow" style={{ fontWeight: 700 }}>{sec.title}</span>
+                      {sec.id === 'guidelines' && unread > 0 && <span className="news-count">{unread}</span>}
+                      {sec.count ? <span className="tiny muted">{sec.count}</span> : null}
+                      <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
+                    </button>
+                    {o && (
+                      <ul className="tree-sub">
+                        {sec.items.map((i) => {
+                          const a = isActive(pathname, search, i.to) || (i.to.startsWith('/c/') && currentCat === i.to.slice(3));
+                          return (
+                            <li key={i.to}>
+                              <Link to={i.to} className={`tree-leaf${a ? ' on' : ''}`} aria-current={a ? 'page' : undefined} onClick={menu.close}>
+                                <span className="row" style={{ justifyContent: 'space-between' }}><span>{i.label}</span><span className="tiny muted">{i.n || ''}</span></span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </nav>
         <p className="drawer-foot"><Icon name="Check" size={14} /> Works offline: every topic is saved on this device</p>
       </div>

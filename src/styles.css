@@ -899,3 +899,10 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 [data-theme='dark'] .ob-sync { mix-blend-mode: normal; background: #fff; border-radius: 16px; }
 
 @media (max-width: 360px), (max-height: 680px) { .ob-list { gap: 8px; margin-top: 14px; } .ob-list li { padding: 8px 12px; } .ob-ico { width: 44px; height: 44px; } .ob-h2 { margin-top: 16px; } .ob .w-dots { margin: 12px 0 10px; } }
+
+.tree.compact .tree-row { min-height: 40px; padding: 4px 10px; font-size: .9em; }
+.tree.compact .tree-row svg:first-child { width: 18px; height: 18px; }
+
+.tree-row.sec { min-height: 52px; }
+.tree.top { margin-bottom: 2px; }
+.tree-sub .tree-leaf { display: block; padding: 11px 10px 11px 14px; }

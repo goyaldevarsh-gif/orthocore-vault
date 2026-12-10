@@ -74,10 +74,22 @@ export function SettingsPage() {
           </div>
         </div>
       </div>
+      <SectionTitle>Account</SectionTitle>
       <div className="list-card">
         <RowLink to="/profile" icon="UserRound" title="Doctor profile & sign-in" />
-        <RowLink to="/workspace" icon="Layers" title="My Clinical Workspace" />
-        <RowLink to="/sources" icon="FileText" title="Sources & Methodology" />
+        <RowLink to="/team" icon="ShieldCheck" title="Team verification" />
+      </div>
+      <SectionTitle>My library</SectionTitle>
+      <div className="list-card">
+        <RowLink to="/saved" icon="Bookmark" title="Bookmarks & offline" />
+        <RowLink to="/workspace" icon="History" title="Recently viewed" />
+      </div>
+      <SectionTitle>Updates & quality</SectionTitle>
+      <div className="list-card">
+        <RowLink to="/whats-new" icon="Newspaper" title="What's new" />
+        <RowLink to="/review" icon="CircleCheck" title="Review checklist" />
+        <RowLink to="/sources" icon="FileText" title="Sources & methodology" />
+        <RowLink to="/guidelines" icon="Library" title="Guidelines library & registry" />
         <RowLink to="/about" icon="Info" title="About OrthoCore Vault" />
       </div>
       <div className="form-card row between">
