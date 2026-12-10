@@ -1,4 +1,4 @@
-import { FULL_TOPICS, REF_MAP, SECTION_TITLES } from '../content';
+import { FULL_TOPICS, REF_MAP, sectionTitle, sectionAnchor } from '../content';
 import type { Block, Topic } from '../content';
 
 /** Plain text of a block, for search passages and the Expert AI context. */
@@ -32,7 +32,7 @@ export function findPassages(q: string, max = 5): Passage[] {
         const low = text.toLowerCase();
         const score = ts.reduce((a, x) => a + (low.includes(x) ? 1 : 0), 0);
         if (score === 0) continue;
-        out.push({ topic: t, section: SECTION_TITLES[s.kind], anchor: s.kind, text, refs: b.t === 'rec' ? [b.ref] : s.refs ?? t.refs ?? [], score: score + topicHit });
+        out.push({ topic: t, section: sectionTitle(s), anchor: sectionAnchor(s), text, refs: b.t === 'rec' ? [b.ref] : s.refs ?? t.refs ?? [], score: score + topicHit });
       }
     }
   }
@@ -51,7 +51,7 @@ export function buildAiContext(question: string, max = 2): { topics: Topic[]; co
     ...(t.sections ?? []).flatMap((s) => {
       const refs = (s.refs?.length ? s.refs : t.refs ?? []).map(refLabel).join('; ');
       const body = [...s.quick, ...(s.detailed ?? [])].map((b) => (b.t === 'rec' ? `${blockText(b)} [${refLabel(b.ref)}]` : blockText(b))).filter(Boolean).join('\n- ');
-      return body ? [`Section: ${SECTION_TITLES[s.kind]} [Sources: ${refs}]`, `- ${body}`] : [];
+      return body ? [`Section: ${sectionTitle(s)} [Sources: ${refs}]`, `- ${body}`] : [];
     })
   ].join('\n')).join('\n\n').slice(0, 60000);
   return { topics, context };

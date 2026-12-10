@@ -18,8 +18,18 @@ describe('content integrity', () => {
     }
   });
   it('full topics use the standard numbered sections, in order', () => {
-    for (const t of FULL_TOPICS) {
+    for (const t of FULL_TOPICS.filter((x) => x.format !== 'guide')) {
       expect((t.sections ?? []).map((s) => s.kind), t.id).toEqual(SECTION_ORDER);
+    }
+  });
+  it('guides have titled sections with unique anchors and end with references', () => {
+    for (const t of FULL_TOPICS.filter((x) => x.format === 'guide')) {
+      const secs = t.sections ?? [];
+      expect(secs.length, t.id).toBeGreaterThan(2);
+      expect(secs[secs.length - 1].kind, t.id).toBe('references');
+      for (const s of secs.slice(0, -1)) { expect(s.kind).toBe('guide'); expect(s.title, t.id).toBeTruthy(); expect(s.id, t.id).toMatch(/^[a-z0-9-]+$/); }
+      const ids = secs.map((s) => s.id ?? s.kind);
+      expect(new Set(ids).size, t.id).toBe(ids.length);
     }
   });
   it('every recommendation carries a real reference', () => {

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { GUIDELINES, REF_MAP, SECTION_TITLES, TOPIC_MAP, CATEGORY_MAP } from '../content';
+import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP, CATEGORY_MAP } from '../content';
 import type { Block, Section, Topic } from '../content';
 import { BlockView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
@@ -114,13 +114,13 @@ export function TopicPage() {
           <nav className="toc toc-inline" aria-label="Topic navigation">
             <div className="toc-title">Topic navigation</div>
             {sections.map((s, i) => (
-              <button key={s.kind} onClick={() => scrollToSection(s.kind)}><span className="toc-num">{num(i)}</span>{SECTION_TITLES[s.kind]}<Icon name="ChevronRight" size={16} className="chev" /></button>
+              <button key={sectionAnchor(s)} onClick={() => scrollToSection(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
             ))}
           </nav>
 
           {sections.map((s, i) => (
-            <section key={s.kind} id={`s-${s.kind}`} className="tsection">
-              <h2><span className="toc-num">{num(i)}</span>{SECTION_TITLES[s.kind]}</h2>
+            <section key={sectionAnchor(s)} id={`s-${sectionAnchor(s)}`} className="tsection">
+              <h2><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</h2>
               {s.kind === 'references'
                 ? <References topic={topic} />
                 : visible(s, mode).map((b, j) => <BlockView key={j} b={b} />)}
@@ -140,7 +140,7 @@ export function TopicPage() {
         <aside className="toc toc-rail" aria-label="On this page">
           <div className="toc-title">On this page</div>
           {sections.map((s, i) => (
-            <button key={s.kind} onClick={() => scrollToSection(s.kind)}><span className="toc-num">{num(i)}</span>{SECTION_TITLES[s.kind]}</button>
+            <button key={sectionAnchor(s)} onClick={() => scrollToSection(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</button>
           ))}
         </aside>
       </div>

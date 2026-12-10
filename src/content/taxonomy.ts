@@ -7,6 +7,7 @@ export const CATEGORIES: Category[] = [
   { id: 'pelvis', area: 'trauma', title: 'Pelvis & Acetabulum', subtitle: 'Pelvic trauma', icon: 'Shield', regions: ['Pelvis'] },
   { id: 'spine-trauma', area: 'trauma', title: 'Spine Trauma', subtitle: 'Cervical to sacral', icon: 'AlignVerticalSpaceAround', regions: ['Spine'] },
   // Trauma: other categories
+  { id: 'essentials', area: 'trauma', title: 'Practical Essentials', subtitle: 'Casts · Traction · Dressings', icon: 'Layers', secondary: true, regions: ['Casts & Splints', 'Traction', 'Wounds & Dressings'] },
   { id: 'polytrauma', area: 'trauma', title: 'Polytrauma & Emergency', subtitle: 'Initial assessment, damage control', icon: 'Siren', secondary: true, regions: ['Emergency'] },
   { id: 'open-fractures', area: 'trauma', title: 'Open Fractures', subtitle: 'Classification, antibiotics, fixation', icon: 'Bandage', secondary: true, regions: ['Open fractures'] },
   { id: 'complications', area: 'trauma', title: 'Complications', subtitle: 'Non-union, malunion, infection', icon: 'TriangleAlert', secondary: true, regions: ['Complications'] },
