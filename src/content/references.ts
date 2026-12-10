@@ -320,6 +320,37 @@ export const REFERENCES: Reference[] = [
     id: 'ao-forearm-orif', short: 'AO Surgery Reference: forearm shaft, compression plating', kind: 'reference', year: 2026,
     citation: 'AO Foundation. AO Surgery Reference. Forearm shaft, simple fracture of the radius and the ulna: ORIF, compression plating. Accessed 10 December 2026.',
     url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/simple-fracture-of-the-radius-and-the-ulna/orif-compression-plating'
+  },
+  {
+    id: 'boast-supracondylar-2020', short: 'BOAST Supracondylar 2020', kind: 'guideline', year: 2020,
+    citation: 'British Orthopaedic Association. BOAST: Supracondylar Fractures of the Humerus in Children. London: BOA; October 2020.',
+    url: 'https://www.boa.ac.uk/resource/boast-11-pdf.html'
+  },
+  {
+    id: 'aaos-pshf-2011', short: 'AAOS Paediatric Supracondylar CPG 2011', kind: 'guideline', year: 2011,
+    citation: 'American Academy of Orthopaedic Surgeons. The Treatment of Pediatric Supracondylar Humerus Fractures: Evidence-Based Clinical Practice Guideline. Rosemont, IL: AAOS; September 2011. Recommendations and strengths as listed on OrthoGuidelines.',
+    url: 'https://www.orthoguidelines.org/topic?id=1010&tab=all_guidelines'
+  },
+  {
+    id: 'nice-cg89', short: 'NICE CG89', kind: 'guideline', year: 2017,
+    citation: 'National Institute for Health and Care Excellence. Child maltreatment: when to suspect maltreatment in under 18s. Clinical guideline CG89. London: NICE; July 2009, last updated October 2017.',
+    url: 'https://www.nice.org.uk/guidance/cg89'
+  },
+  {
+    id: 'apley10-physis', short: 'Apley 10e, ch. 23 (physeal injuries)', kind: 'textbook', year: 2018,
+    citation: 'Principles of fractures: injuries of the physis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 23, pp. 749–751.'
+  },
+  {
+    id: 'apley10-supracondylar', short: 'Apley 10e, ch. 25 (supracondylar)', kind: 'textbook', year: 2018,
+    citation: 'Watts A, Warwick D (children’s sections: Uglow M, Thomas J). Injuries of the elbow and forearm: supracondylar fractures in children. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 25, pp. 781–785.'
+  },
+  {
+    id: 'apley10-child-wrist', short: 'Apley 10e, ch. 26 (children’s wrist)', kind: 'textbook', year: 2018,
+    citation: 'Warwick D, Watts A (children’s sections: Thomas J). Injuries of the wrist: distal forearm fractures in children. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 26, pp. 803–804.'
+  },
+  {
+    id: 'apley10-nai', short: 'Apley 10e, ch. 30 (NAI warning signs)', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the hip and femur: hip fractures in children, warning signs of non-accidental injury. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 30, p. 895.'
   }
 ];
 

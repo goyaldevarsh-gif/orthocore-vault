@@ -20,9 +20,13 @@ import { humeralShaft } from './topics/humeral-shaft';
 import { forearmShaft } from './topics/forearm-shaft';
 import { clavicle } from './topics/clavicle';
 import { scaphoid } from './topics/scaphoid';
+import { supracondylarChild } from './topics/supracondylar-child';
+import { physealInjury } from './topics/physeal-injury';
+import { paedsForearm } from './topics/paeds-forearm';
+import { nai } from './topics/nai';
 import { STUB_TOPICS, CATEGORIES, CATEGORY_MAP } from './taxonomy';
 
-export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings];
+export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings];
 const fullIds = new Set(FULL_TOPICS.map((t) => t.id));
 export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))];
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
