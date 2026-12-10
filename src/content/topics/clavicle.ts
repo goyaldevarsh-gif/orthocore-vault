@@ -14,19 +14,18 @@ export const clavicle: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from Apley 10e ch. 24. NICE NG38 does not cover clavicle fractures and no BOAST standard was found.',
-    'The trend to fix displaced midshaft fractures is described in Apley as a trend, not a firm rule; indications vary between surgeons.'
+    'Recommendations are from the AAOS clavicle guideline (2023); background, classification and complication rates are from Apley 10e.'
   ],
   updated: '2026-12-10',
-  badges: ['Textbook based', 'Neer'],
+  badges: ['AAOS 2023', 'Neer'],
   keyPoints: [
     'Midshaft 69–82%, lateral 21–28%, medial 2–3% of clavicle fractures (Apley).',
     'X-ray: AP plus 30° cephalic tilt.',
     'Undisplaced midshaft: sling for comfort 1–3 weeks, then move as pain allows. No figure-of-eight bandage.',
-    'Shortening over 2 cm, severe displacement or fragmentation: consider fixation.',
+    'Displaced midshaft in adults: surgery gives higher union and better early outcomes (AAOS, strong). Shortening over 2 cm raises malunion and non-union risk (Apley).',
     'Displaced lateral fractures (coracoclavicular ligaments torn) are unstable with higher non-union.'
   ],
-  refs: ['apley10-ch24-shaft'],
+  refs: ['aaos-clavicle-2023', 'apley10-ch24-shaft'],
   sections: [
     {
       kind: 'fundamentals',
@@ -90,20 +89,27 @@ export const clavicle: Topic = {
           ['Lateral, displaced (CC torn)', 'Fixation often advised; or treat only symptomatic non-union'],
           ['Medial', 'Non-operative unless displacement threatens mediastinal structures']
         ], always: true },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Strong', text: 'Adults with an isolated displaced midshaft fracture: operative treatment gives higher union rates and better early patient-reported outcomes than non-operative care.', ref: 'aaos-clavicle-2023', always: true },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Limited', text: 'Adolescents (18 or under): operative treatment may offer no benefit over non-operative treatment.', ref: 'aaos-clavicle-2023' },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Consensus', text: 'Displaced lateral clavicle fractures may benefit from operative repair.', ref: 'aaos-clavicle-2023' },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Moderate', text: 'Do not use low-intensity pulsed ultrasound for non-operative care of acute midshaft fractures.', ref: 'aaos-clavicle-2023' },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Consensus', text: 'A sling is preferred in most cases for immobilising acute clavicle fractures.', ref: 'aaos-clavicle-2023', always: true },
         { t: 'warn', text: 'Do not use a figure-of-eight bandage: no benefit, and it can cause pressure sores, nerve harm and possibly non-union (Apley).', always: true }
       ],
-      refs: ['apley10-ch24-shaft']
+      refs: ['aaos-clavicle-2023', 'apley10-ch24-shaft']
     },
     {
       kind: 'surgical',
       quick: [
+        { t: 'rec', org: 'AAOS 2023', strength: 'Moderate', text: 'Intramedullary nails and single plates give equivalent long-term outcomes with similar complication rates for shaft fractures.', ref: 'aaos-clavicle-2023', always: true },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Moderate', text: 'Lateral (Neer II) fractures: lateral locking plates may have fewer complications and better function than hook plates.', ref: 'aaos-clavicle-2023', always: true },
         { t: 'list', items: [
           'Midshaft: contoured locking plates or intramedullary fixation.',
           'Lateral: coracoclavicular screw, hook plate, suture or graft sling, lateral locking plate. No method is proven best; complication rates are higher.',
           'Medial: avoid K-wires (migration into the mediastinum).'
         ], always: true }
       ],
-      refs: ['apley10-ch24-shaft']
+      refs: ['aaos-clavicle-2023', 'apley10-ch24-shaft']
     },
     {
       kind: 'postop',
@@ -127,16 +133,17 @@ export const clavicle: Topic = {
           ['Non-union, lateral', '11.5–40%; excise small fragment or fix and graft'],
           ['Malunion', 'Usually silent; periscapular pain more likely with shortening over 1.5 cm'],
           ['Shoulder stiffness', 'Common, usually temporary']
-        ], always: true }
+        ], always: true },
+        { t: 'rec', org: 'AAOS 2023', strength: 'Limited', text: 'Smoking increases the rate of non-union.', ref: 'aaos-clavicle-2023' }
       ],
-      refs: ['apley10-ch24-shaft']
+      refs: ['apley10-ch24-shaft', 'aaos-clavicle-2023']
     },
     {
       kind: 'guidelines',
       quick: [
-        { t: 'p', text: 'NICE NG38 does not cover clavicle fractures and no BOAST standard was found. Content follows Apley 10e.' }
+        { t: 'list', items: ['AAOS Clinical Practice Guideline on the Treatment of Clavicle Fractures (January 2023).', 'NICE NG38 does not cover clavicle fractures; no BOAST standard exists.'] }
       ],
-      refs: ['apley10-ch24-shaft']
+      refs: ['aaos-clavicle-2023']
     },
     { kind: 'references', quick: [] }
   ]

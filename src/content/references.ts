@@ -305,6 +305,21 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-ch31-tibia', short: 'Apley 10e, ch. 31 (tibial shaft)', kind: 'textbook', year: 2018,
     citation: 'Injuries of the knee and leg: tibia and fibula shaft fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 31, pp. 929–932.'
+  },
+  {
+    id: 'aaos-clavicle-2023', short: 'AAOS Clavicle CPG 2023', kind: 'guideline', year: 2023,
+    citation: 'American Academy of Orthopaedic Surgeons. Clinical Practice Guideline on the Treatment of Clavicle Fractures. Rosemont, IL: AAOS; published January 2023. Recommendations and strengths as listed on OrthoGuidelines.',
+    url: 'https://www.orthoguidelines.org/topic?id=1043&tab=all_guidelines'
+  },
+  {
+    id: 'ao-humeral-shaft-nonop', short: 'AO Surgery Reference: humeral shaft, nonoperative', kind: 'reference', year: 2026,
+    citation: 'AO Foundation. AO Surgery Reference. Humeral shaft, simple spiral fracture: nonoperative treatment. Accessed 10 December 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/simple-fracture-spiral/nonoperative-treatment'
+  },
+  {
+    id: 'ao-forearm-orif', short: 'AO Surgery Reference: forearm shaft, compression plating', kind: 'reference', year: 2026,
+    citation: 'AO Foundation. AO Surgery Reference. Forearm shaft, simple fracture of the radius and the ulna: ORIF, compression plating. Accessed 10 December 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/simple-fracture-of-the-radius-and-the-ulna/orif-compression-plating'
   }
 ];
 
