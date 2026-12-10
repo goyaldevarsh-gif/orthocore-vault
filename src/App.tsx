@@ -1,19 +1,16 @@
-import { ClassificationsPage } from './pages/Classifications';
-import { WhatsNewPage } from './pages/WhatsNew';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { HomePage } from './pages/Home';
-import { LibraryPage, DepartmentPage } from './pages/Library';
+import { ExplorePage } from './pages/Explore';
+import { AreaPage } from './pages/Area';
+import { CategoryPage } from './pages/Category';
 import { TopicPage } from './pages/Topic';
 import { SearchPage } from './pages/Search';
-import { BookmarksPage } from './pages/Bookmarks';
-import { MorePage, AboutPage, SourcesPage, ProgressPage, NotFound } from './pages/More';
-import { SettingsPage } from './pages/Settings';
-import { ToolsPage, ToolPage } from './pages/Tools';
-import { WorkflowPage } from './pages/Workflow';
-import { AiPage } from './pages/Ai';
-import { WelcomePage } from './pages/Welcome';
-import { TeamPage, ProfilePage } from './pages/Team';
+import { GuidelinesPage } from './pages/Guidelines';
+import { EvidencePage } from './pages/Evidence';
+import { PathwaysPage, PathwayPage } from './pages/Pathways';
+import { ToolsPage, DrfCheckTool } from './pages/Tools';
+import { AboutPage, NotFound, ProfilePage, SavedPage, SourcesPage, WorkspacePage } from './pages/Misc';
 
 export function App() {
   return (
@@ -21,24 +18,22 @@ export function App() {
       <Routes>
         <Route element={<Shell />}>
           <Route index element={<HomePage />} />
-          <Route path="library" element={<LibraryPage />} />
-          <Route path="dept/:id" element={<DepartmentPage />} />
+          <Route path="explore" element={<ExplorePage />} />
+          <Route path="trauma" element={<AreaPage area="trauma" />} />
+          <Route path="cold" element={<AreaPage area="cold" />} />
+          <Route path="c/:id" element={<CategoryPage />} />
           <Route path="topic/:id" element={<TopicPage />} />
           <Route path="search" element={<SearchPage />} />
-          <Route path="bookmarks" element={<BookmarksPage />} />
-          <Route path="more" element={<MorePage />} />
-          <Route path="settings" element={<SettingsPage />} />
+          <Route path="guidelines" element={<GuidelinesPage />} />
+          <Route path="evidence" element={<EvidencePage />} />
+          <Route path="pathways" element={<PathwaysPage />} />
+          <Route path="pathways/:id" element={<PathwayPage />} />
           <Route path="tools" element={<ToolsPage />} />
-          <Route path="tools/:id" element={<ToolPage />} />
-          <Route path="workflow/:id" element={<WorkflowPage />} />
-          <Route path="ai" element={<AiPage />} />
-          <Route path="welcome" element={<WelcomePage />} />
-          <Route path="team" element={<TeamPage />} />
+          <Route path="tools/drf-check" element={<DrfCheckTool />} />
+          <Route path="saved" element={<SavedPage />} />
+          <Route path="workspace" element={<WorkspacePage />} />
           <Route path="profile" element={<ProfilePage />} />
-          <Route path="progress" element={<ProgressPage />} />
           <Route path="sources" element={<SourcesPage />} />
-          <Route path="classifications" element={<ClassificationsPage />} />
-          <Route path="whats-new" element={<WhatsNewPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

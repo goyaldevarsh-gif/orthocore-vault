@@ -1,71 +1,61 @@
 # OrthoCore Vault
 
-**The Orthopaedic Resident's Handbook** — a fast, offline-first PWA for orthopaedic residents: casualty, ward, OPD and OT in one organised, searchable reference.
+**Clinical Knowledge Platform.** A mobile-first, installable PWA for orthopaedic surgeons and residents:
+guideline- and evidence-linked condition pathways for Trauma and Cold orthopaedics, with Quick and Detailed reading modes.
 
-> **Educational reference only.** Not a substitute for consultant judgement or institutional protocols. Every topic shows its sources and review status; content marked *Draft* has not yet been reviewed by a consultant.
+> Educational reference. Recommendations are summarised in our own words from named guidelines and trials, each with a link to the source. It does not replace clinical judgement or local protocols.
 
-## Status — Phase 1 (core app + Casualty & Emergency)
+## What's in v2 (December 2026 pivot)
 
 | Area | State |
 |---|---|
-| Navigation: Home, Library, Bookmarks, More; workflow tiles; casualty pathway | Done |
-| Universal search (abbreviations, UK/US spelling, snippet → jumps to section, predictive suggestions, history, department filter) | Done |
-| Quick / Detailed mode — global, remembered, keeps reading position | Done |
-| Reading & display settings (font, heading size, line spacing, density, light/dark/system, images) | Done |
-| Topic page: contents outline, collapsible sections, checklists, flowcharts (step-through + full chart), knowledge checks, copyable templates, references, review panel, related, prev/next, notes, bookmarks, share, print | Done |
-| Casualty & Emergency: 13 topics | Draft — awaiting consultant review |
-| Toolkit: GCS, Shock Index (unit-tested) | Done (draft review) |
-| XP, daily streak, medals (on-device only) | Done |
-| PWA: manifest, service worker, offline for all content | Done |
-| Phases 2–7 (ward, casting, OPD, OT, anatomy, biomechanics, implants, imaging, full toolkit) | Planned — listed honestly in the Library, no placeholder content |
+| Shell: Home dashboard, 5 bottom tabs (Home, Explore, Pathways, Saved, Profile), hamburger drawer on mobile, persistent left sidebar on desktop | Done |
+| Global search grouped by Conditions, Pathways, Guidelines, Evidence, References (`/` shortcut on desktop) | Done |
+| Trauma hierarchy (anatomical categories first, then other trauma categories) and Cold subspecialty cards | Done |
+| Condition page: Quick / Detailed modes, key points, 11 numbered sections, "Why it matters" fundamentals, cited recommendation cards | Done |
+| Full topics: **Distal Radius Fracture**, **ACL Injury** | Done |
+| Interactive pathways: distal radius treatment decision, ACL rehab-first vs reconstruct | Done |
+| Guidelines Library with filters (society, subspecialty, country, year, type, status) | Done (14 documents) |
+| Evidence Updates feed (landmark trials + guideline changes) | Done (7 items) |
+| Clinical Tools: distal radius reduction check (AAOS/BOAST thresholds) | Done; other tools listed as planned |
+| Workspace, bookmarks, recently viewed, theme, default reading mode (on device) | Done |
+| ~50 other conditions | Navigable stubs ("Coming soon") |
+
+## Content rules
+
+- Every `rec` block (a treatment recommendation) must cite a reference id in `src/content/references.ts`; tests fail otherwise.
+- References are checked against the publisher or PubMed page before they are added. Never invent a citation.
+- Guideline text is paraphrased, never copied. Strength labels are the issuing body's own.
+- Fundamentals and classification may draw on textbooks (cited by chapter). Figures and tables from any source carry a credit line.
+
+## Code map
+
+```
+src/content/types.ts         content model (topics, sections, blocks, guidelines, pathways)
+src/content/topics/*.ts      full topics (distal-radius.ts, acl.ts)
+src/content/taxonomy.ts      Trauma / Cold categories + planned stub topics
+src/content/references.ts    verified reference registry
+src/content/guidelines.ts    Guideline Library entries
+src/content/evidence.ts      Evidence Updates feed
+src/content/pathways.ts      interactive decision pathways
+src/components/              Shell (tabs, drawer, sidebar), blocks, figures
+src/pages/                   screens
+archive/                     everything from v1 (see archive/README.md)
+```
+
+Adding a topic: copy `src/content/topics/acl.ts`, keep the 11 sections in order, register it in `src/content/index.ts`, remove its stub from `taxonomy.ts`, run `npm test`.
 
 ## Develop
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm test           # unit + content-integrity tests
-npm run build      # type-check + production build → dist/
-npm run preview    # serve the build (service worker active)
+npm ci
+npm run dev      # local dev server
+npm test         # content integrity + search + calculator tests
+npm run build    # typecheck + production build (PWA, offline precache)
 ```
 
-## Deploy
+Stack: Vite 5, React 18, TypeScript, vite-plugin-pwa, lucide-react, HashRouter (works from any sub-path). Deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`.
 
-`.github/workflows/deploy.yml` runs the tests, builds and publishes to GitHub Pages on every push to `main`.
-GitHub Pages for a **private** repository needs a paid GitHub plan; otherwise make the repository public, or deploy `dist/` to Netlify / Vercel / Cloudflare Pages (static, no server needed). In *Settings → Pages* set **Source: GitHub Actions**.
-The build uses a relative base and hash routing, so it works under any sub-path.
+## Archive
 
-## Content architecture
-
-```
-src/content/
-  types.ts          shared model: Topic → Section → { safety, quick, detailed } blocks
-  references.ts     verified reference library (no citation from memory)
-  assets.ts         illustration register + image-generation briefs
-  departments.ts    11 departments (10 from the brief + Implants & Prosthesis)
-  workflows.ts      Casualty / Ward / OPD / OT pathways
-  tools.ts          toolkit registry
-  casualty/*.ts     phase-1 topics
-```
-
-* **One content database, two presentation depths.** Each section has `quick` blocks (what to do) and `detailed` blocks (why and how). `safety` blocks show in **both** modes so warnings can never be hidden.
-* Block types: paragraph, list, steps, interactive checklist, red flags, warning, pearl, evidence note, common mistakes, table, flowchart, concept block (Understand → Why → Principles → Application → Correlation), knowledge check, figure, copyable template, tool link.
-* `src/content/content.test.ts` fails the build if any reference, related topic, tool, figure or flowchart link is broken, a table is not rectangular, a flowchart has unreachable nodes, or a topic is missing review metadata.
-
-## Adding a topic
-
-1. Create `src/content/<dept>/<topic>.ts` exporting a `Topic` (copy an existing one).
-2. Add every source to `references.ts` with full citation and edition/version — verified, never from memory.
-3. Register it in `src/content/index.ts`.
-4. `npm test` — fix anything the integrity tests report.
-5. Keep `review.status: 'draft'` until a consultant reviews it; then set `consultant-reviewed`, `reviewer`, `reviewedOn`.
-
-## Images
-
-No image is invented. Missing illustrations show a labelled placeholder with a ChatGPT image-generation brief (see `docs/IMAGE_BRIEFS.md`). Put finished files in `public/assets/<folder>/`, then update the asset entry (`file`, `source`, `licence`, `status`). Generated images stay `generated-unreviewed` until checked.
-
-See also `docs/CONTENT_REVIEW.md` for the consultant review checklist.
-
-## Credits
-
-Patterns for search, topic contents and integrity tests adapted from the author's ObGynVault project. Icons: [Lucide](https://lucide.dev) (ISC). Logo and brand assets: approved OrthoCore Vault brand (`assets/branding/`).
+The v1 "Resident Handbook" (88 draft topics, image briefs, review checklists) is preserved under `archive/`. `archive/V1_CONTENT.md` has every v1 topic in one markdown file.

@@ -1,163 +1,151 @@
 /**
- * Shared content model.
+ * OrthoCore Vault content model (v2, guideline-based).
  *
- * One topic = one set of sections. Each section carries `quick` blocks
- * (on-duty reference) and `detailed` blocks (conceptual learning) side by side,
- * plus `safety` blocks that are shown in BOTH modes, so warnings can never be
- * hidden by the mode switch. There is no second database per mode.
+ * Every condition uses the same numbered section list so a reader always knows
+ * where to look. Each section has Quick blocks (rapid clinical reference) and
+ * optional Detailed blocks (comprehensive learning). Blocks marked `always`
+ * show in both modes, so safety points never disappear with the mode switch.
+ *
+ * Rule: a treatment recommendation is written as a `rec` block and MUST carry
+ * a reference id that exists in references.ts. Tests enforce this.
  */
 
-export type DeptId =
-  | 'casualty' | 'ward' | 'casting' | 'opd' | 'ot' | 'anatomy'
-  | 'biomechanics' | 'imaging' | 'fracture' | 'implants' | 'toolkit';
+export type Area = 'trauma' | 'cold';
 
-
-export type ReviewStatus =
-  /** Written from cited sources, not yet checked by a consultant. */
-  | 'draft'
-  /** Checked by a named consultant on a stated date. */
-  | 'consultant-reviewed';
-
-export interface Review {
-  status: ReviewStatus;
-  /** ISO date the content was last written or updated. */
-  updated: string;
-  reviewer?: string;
-  reviewedOn?: string;
-  /** Things a reviewer must specifically check (doses, thresholds, local policy). */
-  checkpoints?: string[];
-}
+export type RefKind = 'guideline' | 'trial' | 'review' | 'consensus' | 'textbook' | 'reference';
 
 export interface Reference {
   id: string;
-  /** Formatted citation exactly as published. */
+  /** Short label shown inline, e.g. "AAOS/ASSH 2020". */
+  short: string;
   citation: string;
-  /** Edition / version / publication date of the source. */
-  version: string;
+  kind: RefKind;
+  year: number;
   url?: string;
-  /** What kind of source this is. */
-  kind: 'guideline' | 'textbook' | 'paper' | 'course' | 'product-label';
 }
 
-export interface FlowNode {
-  id: string;
-  kind: 'start' | 'action' | 'decision' | 'end';
-  text: string;
-  /** Expandable explanation for the node. */
-  detail?: string;
-  /** Shows the node with a red warning style. */
-  warn?: boolean;
-  next?: string;
-  yes?: string;
-  no?: string;
-}
-
-export interface Flowchart {
-  id: string;
-  title: string;
-  start: string;
-  nodes: FlowNode[];
-  refs?: string[];
-}
-
-export interface Concept {
-  understand?: string;
-  why?: string;
-  principles?: string[];
-  application?: string;
-  correlation?: string;
-}
-
-export interface QuizItem {
-  q: string;
-  options: string[];
-  answer: number;
-  explain: string;
-}
+export type Strength = 'Strong' | 'Moderate' | 'Limited' | 'Consensus' | 'Standard' | 'Expert consensus';
 
 export type Block =
-  | { t: 'p'; text: string }
-  | { t: 'list'; items: string[]; ordered?: boolean }
-  | { t: 'steps'; title?: string; items: { title: string; text?: string }[] }
-  | { t: 'checklist'; id: string; title: string; items: string[] }
-  | { t: 'redflag'; title?: string; items: string[] }
-  | { t: 'warning'; text: string }
-  | { t: 'pearl'; text: string }
-  | { t: 'mistakes'; items: string[] }
-  | { t: 'table'; caption?: string; head: string[]; rows: string[][] }
-  | { t: 'flow'; flow: Flowchart }
-  | { t: 'concept'; c: Concept }
-  | { t: 'quiz'; items: QuizItem[] }
-  | { t: 'figure'; asset: string }
-  | { t: 'template'; title: string; text: string }
-  | { t: 'tool'; tool: string; label: string }
-  | { t: 'link'; topic: string; label?: string }
-  | { t: 'evidence'; text: string };
+  | { t: 'p'; text: string; always?: boolean }
+  | { t: 'list'; items: string[]; ordered?: boolean; always?: boolean }
+  | { t: 'table'; caption?: string; head: string[]; rows: string[][]; credit?: string; always?: boolean }
+  /** A recommendation from a named guideline or trial, in our own words. */
+  | { t: 'rec'; org: string; strength?: Strength; text: string; ref: string; always?: boolean }
+  | { t: 'warn'; text: string; always?: boolean }
+  | { t: 'pearl'; text: string; always?: boolean }
+  /** "Why it matters": fundamentals tied to a clinical decision. */
+  | { t: 'why'; text: string; always?: boolean }
+  | { t: 'figure'; figure: FigureId; caption: string; credit: string; always?: boolean }
+  | { t: 'steps'; items: { title: string; text?: string }[]; always?: boolean }
+  | { t: 'pathway'; id: string; label: string; always?: boolean };
 
-export type SectionKind =
-  | 'overview' | 'concepts' | 'anatomy' | 'assessment' | 'investigations'
-  | 'classification' | 'management' | 'pathway' | 'checklist' | 'surgical'
-  | 'complications' | 'rehab' | 'mistakes' | 'takeaways' | 'detail';
+export type FigureId = 'drf-parameters' | 'acl-anatomy';
 
 export interface Section {
-  id: string;
+  /** Stable id, one of SECTION_KINDS. */
   kind: SectionKind;
-  title: string;
-  quick?: Block[];
+  quick: Block[];
   detailed?: Block[];
-  /** Shown in both modes, always first in the section. */
-  safety?: Block[];
   refs?: string[];
 }
+
+export type SectionKind =
+  | 'fundamentals' | 'evaluation' | 'imaging' | 'classification' | 'decision'
+  | 'surgical' | 'postop' | 'rehab' | 'complications' | 'guidelines' | 'references';
+
+export const SECTION_TITLES: Record<SectionKind, string> = {
+  fundamentals: 'Fundamentals & Anatomy',
+  evaluation: 'Clinical Evaluation',
+  imaging: 'Investigations & Imaging',
+  classification: 'Classification',
+  decision: 'Treatment Decision',
+  surgical: 'Surgical Management',
+  postop: 'Postoperative Protocol',
+  rehab: 'Rehabilitation',
+  complications: 'Complications',
+  guidelines: 'Guidelines & Evidence',
+  references: 'References & Further Reading'
+};
+
+export const SECTION_ORDER: SectionKind[] = [
+  'fundamentals', 'evaluation', 'imaging', 'classification', 'decision',
+  'surgical', 'postop', 'rehab', 'complications', 'guidelines', 'references'
+];
 
 export interface Topic {
   id: string;
-  dept: DeptId;
   title: string;
-  /** One-line summary for lists and search results. */
+  area: Area;
+  /** Category id from taxonomy.ts (e.g. 'upper-limb', 'sports'). */
+  category: string;
+  /** Region / group inside the category (e.g. 'Wrist', 'Knee'). */
+  region: string;
+  /** Breadcrumb label, e.g. "Cold Orthopaedics / Knee / Sports". */
+  crumb: string;
   summary: string;
-  /** Abbreviations and alternative names for search. */
   aliases?: string[];
-  tags?: string[];
-  region?: string;
-  /** Order within department. */
-  order: number;
-  /** Marks a topic that must be found first (e.g. ATLS). */
-  startHere?: boolean;
-  /** Emergency topics get a red marker in lists. */
-  emergency?: boolean;
-  sections: Section[];
-  related?: string[];
-  references: string[];
-  review: Review;
+  /** 'full' topics have content; 'stub' topics are planned placeholders. */
+  status: 'full' | 'stub';
+  updated?: string;
+  /** Short tags shown under the title on cards. */
+  badges?: string[];
+  keyPoints?: string[];
+  sections?: Section[];
+  refs?: string[];
 }
 
-export interface Department {
-  id: DeptId;
-  code: string;
-  title: string;
-  tagline: string;
-  icon: string;
-  /** Development phase in which the content is planned. */
-  phase: number;
-  planned: string[];
-}
-
-export interface ImageAsset {
+export interface Category {
   id: string;
-  folder: 'anatomy' | 'radiology' | 'fractures' | 'surgical-approaches' | 'casting'
-    | 'biomechanics' | 'implants' | 'flowcharts' | 'branding' | 'clinical';
+  area: Area;
+  title: string;
+  subtitle: string;
+  icon: string;
+  /** Regions in display order; topics are grouped by these. */
+  regions?: string[];
+  /** Secondary ("Other trauma categories") list. */
+  secondary?: boolean;
+}
+
+export interface Guideline {
+  id: string;
+  org: string;
+  title: string;
+  year: number;
+  country: string;
+  subspecialty: string;
+  type: 'Clinical practice guideline' | 'Audit standard' | 'Consensus statement' | 'Guideline';
+  status: 'Current' | 'Under review' | 'Superseded';
+  url: string;
+  topics?: string[];
+  ref?: string;
+}
+
+export interface EvidenceItem {
+  id: string;
+  date: string;
+  kind: 'Trial' | 'Guideline' | 'Consensus';
+  title: string;
+  takeaway: string;
+  ref: string;
+  topics: string[];
+}
+
+export interface PathNode {
+  id: string;
+  q?: string;
+  options?: { label: string; to: string }[];
+  /** End node. */
+  result?: string;
+  tone?: 'ok' | 'warn' | 'op';
+  ref?: string;
+}
+
+export interface Pathway {
+  id: string;
   title: string;
   topic: string;
-  /** Production priority: 1 trauma, 2 dressings, 3 implants, 4 other. */
-  priority?: 1 | 2 | 3 | 4;
-  /** File under /public/assets when available; absent = placeholder. */
-  file?: string;
-  source?: string;
-  licence?: string;
-  dimensions: string;
-  status: 'needed' | 'brief-ready' | 'generated-unreviewed' | 'licensed' | 'reviewed';
-  /** Image-generation brief to hand to ChatGPT when no licensed image exists. */
-  brief: string;
-  alt: string;
+  summary: string;
+  start: string;
+  nodes: PathNode[];
 }

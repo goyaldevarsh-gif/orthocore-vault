@@ -18,19 +18,19 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icons/*.png', 'brand/*.webp'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icons/*.png'],
       manifestFilename: 'manifest.webmanifest',
       manifest: {
         id: './',
         name: 'OrthoCore Vault',
         short_name: 'OrthoCore',
-        description: "The Orthopaedic Resident's Handbook",
+        description: 'Clinical Knowledge Platform: guideline- and evidence-linked orthopaedics',
         start_url: './',
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#F4F8FA',
-        theme_color: '#102A43',
+        background_color: '#F7F8FA',
+        theme_color: '#102C43',
         lang: 'en',
         categories: ['medical', 'education', 'reference'],
         icons: [
@@ -41,7 +41,7 @@ export default defineConfig({
       },
       workbox: {
         // All app code and content is precached, so every topic works offline.
-        globPatterns: ['**/*.{js,css,html,png,webp,svg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true
       }

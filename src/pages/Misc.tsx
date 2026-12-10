@@ -1,0 +1,128 @@
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { REFERENCES, TOPIC_MAP, TOPICS } from '../content';
+import { Icon } from '../components/Icon';
+import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
+import { clearRecent, setMode, setName, setTheme, useStore } from '../lib/store';
+import { APP_VERSION, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
+
+const ago = (t: number) => {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+};
+
+export function SavedPage() {
+  const saved = useStore((s) => s.saved).filter((id) => TOPIC_MAP[id]);
+  const [p] = useSearchParams();
+  const full = TOPICS.filter((t) => t.status === 'full');
+  return (
+    <div className="page">
+      <PageHead title="Saved" sub="Bookmarks and offline content" />
+      <SectionTitle>Bookmarks</SectionTitle>
+      {saved.length
+        ? <div className="list-card">{saved.map((id) => <RowLink key={id} to={`/topic/${id}`} icon="Bookmark" title={TOPIC_MAP[id].title} sub={TOPIC_MAP[id].crumb} />)}</div>
+        : <Empty icon="Bookmark" title="No bookmarks yet" text="Tap the bookmark icon on any topic to keep it here." />}
+      <div id="offline" className={p.get('s') === 'offline' ? 'highlight' : ''}>
+        <SectionTitle>Offline library</SectionTitle>
+        <div className="placeholder-card"><Icon name="Download" size={20} /><span><b>Everything is available offline</b><small>Install the app (Add to Home Screen). All {full.length} complete topics, pathways and the guideline index are stored on this device after the first visit.</small></span></div>
+      </div>
+    </div>
+  );
+}
+
+export function WorkspacePage() {
+  const recent = useStore((s) => s.recent).filter((r) => TOPIC_MAP[r.id]);
+  const saved = useStore((s) => s.saved).length;
+  return (
+    <div className="page">
+      <PageHead title="My Clinical Workspace" sub="Recently viewed, bookmarks, reading history and preferences." />
+      <div className="grid3 stats">
+        <div><b>{recent.length}</b><small>Viewed</small></div>
+        <Link to="/saved"><b>{saved}</b><small>Bookmarks</small></Link>
+        <Link to="/profile"><b><Icon name="Settings" size={18} /></b><small>Preferences</small></Link>
+      </div>
+      <div className="section-title"><h2>Recently viewed</h2>{recent.length > 0 && <button className="link-btn" onClick={clearRecent}>Clear</button>}</div>
+      {recent.length
+        ? <div className="list-card">{recent.map((r) => <RowLink key={r.id} to={`/topic/${r.id}`} icon="Clock" title={TOPIC_MAP[r.id].title} sub={`${TOPIC_MAP[r.id].crumb} · ${ago(r.at)}`} />)}</div>
+        : <Empty icon="History" title="Nothing yet" text="Topics you open appear here so you can resume quickly." />}
+    </div>
+  );
+}
+
+export function ProfilePage() {
+  const s = useStore((x) => x);
+  const ready = useUpdateReady();
+  const [msg, setMsg] = useState('');
+  const check = async () => {
+    setMsg('Checking…');
+    const r = await checkForUpdate();
+    setMsg(r === 'update' ? 'New version ready' : r === 'latest' ? 'You have the latest version' : r === 'offline' ? 'Offline: try again later' : 'Updates work in the installed app');
+  };
+  return (
+    <div className="page">
+      <PageHead title="Profile" sub="Preferences are stored on this device only." />
+      <div className="form-card">
+        <label className="field"><span>Your name (optional)</span><input value={s.name ?? ''} onChange={(e) => setName(e.target.value)} placeholder="Dr …" /></label>
+        <div className="field"><span>Default reading mode</span>
+          <div className="segmented small">
+            <button className={s.mode === 'quick' ? 'on' : ''} onClick={() => setMode('quick')}>Quick</button>
+            <button className={s.mode === 'detailed' ? 'on' : ''} onClick={() => setMode('detailed')}>Detailed</button>
+          </div>
+        </div>
+        <div className="field"><span>Appearance</span>
+          <div className="segmented small">
+            {(['light', 'system', 'dark'] as const).map((t) => <button key={t} className={s.theme === t ? 'on' : ''} onClick={() => setTheme(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+          </div>
+        </div>
+      </div>
+      <div className="list-card">
+        <RowLink to="/workspace" icon="Layers" title="My Clinical Workspace" />
+        <RowLink to="/sources" icon="FileText" title="Sources & Methodology" />
+        <RowLink to="/about" icon="Info" title="About OrthoCore Vault" />
+      </div>
+      <div className="form-card row between">
+        <span><b>App version</b><small className="muted block">{APP_VERSION}</small>{msg && <small className="block">{msg}</small>}</span>
+        {ready ? <button className="btn primary" onClick={() => updateNow()}>Update now</button> : <button className="btn" onClick={check}><Icon name="RefreshCw" size={15} /> Check</button>}
+      </div>
+    </div>
+  );
+}
+
+export function SourcesPage() {
+  return (
+    <div className="page">
+      <PageHead back title="Sources & Methodology" />
+      <div className="prose">
+        <p><b>How content is written.</b> Every treatment recommendation comes from a named, current guideline, consensus statement or trial, and is summarised in our own words with a link to the original. Guideline text is never copied. Strength labels (Strong, Moderate, Limited, Consensus) are those given by the issuing body.</p>
+        <p><b>Fundamentals</b> (anatomy, biomechanics, classification) draw on standard textbooks and the AO Surgery Reference, cited by chapter.</p>
+        <p><b>Figures and tables</b> carry a credit line naming their source. Schematic figures are drawn for OrthoCore Vault.</p>
+        <p><b>Review.</b> Content is checked against the sources on the date shown on each topic. It is an educational reference and does not replace clinical judgement, senior advice or local protocols.</p>
+      </div>
+      <SectionTitle>Reference registry ({REFERENCES.length})</SectionTitle>
+      <ol className="refs">
+        {REFERENCES.map((r) => (
+          <li key={r.id}><span className={`kind k-${r.kind}`}>{r.kind}</span><span>{r.citation}</span>{r.url && <a href={r.url} target="_blank" rel="noopener noreferrer">Open source <Icon name="ExternalLink" size={12} /></a>}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function AboutPage() {
+  return (
+    <div className="page">
+      <PageHead back title="About OrthoCore Vault" />
+      <div className="prose">
+        <p>OrthoCore Vault is a clinical knowledge platform for orthopaedic surgeons and residents: guideline- and evidence-linked condition pathways for Trauma and Cold orthopaedics, with Quick and Detailed reading modes.</p>
+        <p>It is an installable app (PWA) that works offline once opened. No account is needed; bookmarks and history stay on your device.</p>
+        <p className="muted">{APP_VERSION}</p>
+      </div>
+    </div>
+  );
+}
+
+export function NotFound() {
+  return (
+    <div className="page"><Empty icon="Compass" title="Page not found" text="That page does not exist." /><Link className="btn" to="/">Go home</Link></div>
+  );
+}
