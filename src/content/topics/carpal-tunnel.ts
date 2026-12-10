@@ -13,6 +13,11 @@ export const carpalTunnel: Topic = {
   aliases: ['CTS', 'median nerve compression', 'carpal tunnel release', 'CTR', 'Phalen', 'Tinel', 'Durkan', 'thenar wasting', 'night numbness', 'CTS-6', 'nerve conduction study'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Mild, moderate and severe grouping is clinical teaching, not an AAOS grading.',
+    'Incision line in line with the ring finger, ulnar to the thenar crease.',
+    'Endoscopic release has a higher complication rate per Apley; AAOS 2024 found equal patient-reported outcomes.'
+  ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'AAOS 2024'],
   keyPoints: [

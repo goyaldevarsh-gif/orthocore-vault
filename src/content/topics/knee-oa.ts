@@ -13,6 +13,11 @@ export const kneeOA: Topic = {
   aliases: ['OA knee', 'osteoarthritis knee', 'degenerative knee', 'gonarthrosis', 'Kellgren Lawrence', 'KL grade', 'HTO', 'high tibial osteotomy', 'knee replacement', 'TKR', 'UKA', 'hyaluronic acid', 'viscosupplementation'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Kellgren–Lawrence wording as commonly reproduced from the 1957 paper.',
+    'HTO age cut-off (about 55) and TKR after 3 months of non-operative care are from Apley ch. 20, not NICE.',
+    'Complications list for replacement and osteotomy is standard teaching.'
+  ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG226'],
   keyPoints: [

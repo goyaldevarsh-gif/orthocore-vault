@@ -104,6 +104,8 @@ export interface Topic {
   keyPoints?: string[];
   sections?: Section[];
   refs?: string[];
+  /** Points the reviewing consultant should check first (shown on the Review checklist). */
+  verify?: string[];
   /** Built-in review flag; a team editor's "Verified" (Verify card) overrides it. */
   review?: { status: 'draft' | 'consultant-reviewed'; reviewer?: string; reviewedOn?: string };
 }

@@ -29,7 +29,7 @@ export interface CalcResult {
   lines: string[];
 }
 
-export type CalcGroup = 'trauma' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic';
+export type CalcGroup = 'trauma' | 'spine' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic';
 
 export interface Calculator {
   id: string;
@@ -40,6 +40,8 @@ export interface Calculator {
   /** Returns null until every needed answer is given. */
   compute: (v: Values) => CalcResult | null;
   refs: string[];
+  /** What a consultant should double-check (shown on the Review checklist). */
+  check?: string[];
   /** Short caveat shown under the result. */
   caveat?: string;
   topic?: string;
@@ -47,6 +49,7 @@ export interface Calculator {
 
 export const CALC_GROUPS: { id: CalcGroup; title: string }[] = [
   { id: 'trauma', title: 'Trauma and emergency' },
+  { id: 'spine', title: 'Spine' },
   { id: 'infection', title: 'Infection' },
   { id: 'fixation', title: 'Fixation and reduction' },
   { id: 'oncology', title: 'Oncology' },
@@ -162,6 +165,70 @@ export function cts6(v: Values): CalcResult | null {
       'Check for other causes: cervical radiculopathy, proximal median nerve compression, polyneuropathy.'
     ]
   };
+}
+
+// ---------------------------------------------------------------- TLICS
+export function tlics(v: Values): CalcResult | null {
+  if (!allSet(v, ['morph', 'neuro', 'plc'])) return null;
+  const n = sum(v, ['morph', 'neuro', 'plc']);
+  const band = n <= 3 ? 'Non-operative' : n === 4 ? 'Operative or non-operative (surgeon’s judgement)' : 'Operative';
+  return {
+    value: `TLICS ${n}`,
+    headline: band,
+    tone: n <= 3 ? 'ok' : n === 4 ? 'warn' : 'op',
+    lines: [
+      'Score only the worst morphology. 3 or less: non-operative; 4: either; 5 or more: surgery.',
+      v.neuro === 3 ? 'Incomplete cord, conus or cauda equina injury: the authors favour an anterior decompression when compression is anterior.' : 'Approach depends on neurology and PLC status.'
+    ]
+  };
+}
+
+// ---------------------------------------------------------------- ASIA Impairment Scale
+export function asiaAis(v: Values): CalcResult | null {
+  if (v.normal === undefined) return null;
+  if (v.normal === 1) return { value: 'AIS E', headline: 'Normal sensory and motor function', tone: 'ok', lines: ['Grade E applies only to someone who had a documented deficit before.'] };
+  if (v.sens === undefined || v.vac === undefined) return null;
+  if (!v.sens && !v.vac) return {
+    value: 'AIS A', headline: 'Complete: no sensory or motor function in S4–S5', tone: 'op',
+    lines: ['Record the zone of partial preservation (the lowest segments with some function) on each side.', 'Do not call it complete until spinal shock has resolved (bulbocavernosus reflex back).']
+  };
+  if (!v.vac && v.below3 === undefined) return null;
+  const motorIncomplete = v.vac === 1 || v.below3 === 1;
+  if (!motorIncomplete) return {
+    value: 'AIS B', headline: 'Sensory incomplete', tone: 'op',
+    lines: ['Sensation is preserved at S4–S5 but no motor function more than three levels below the motor level on either side.']
+  };
+  if (v.half === undefined) return null;
+  return v.half === 1
+    ? { value: 'AIS D', headline: 'Motor incomplete: half or more of key muscles below the neurological level are grade 3 or more', tone: 'warn', lines: ['Best prognosis for walking among incomplete injuries.'] }
+    : { value: 'AIS C', headline: 'Motor incomplete: fewer than half of key muscles below the neurological level are grade 3 or more', tone: 'warn', lines: ['Repeat the full examination: grades often change in the first days.'] };
+}
+
+// ---------------------------------------------------------------- SINS
+export function sins(v: Values): CalcResult | null {
+  const ids = ['loc', 'pain', 'bone', 'align', 'collapse', 'post'];
+  if (!allSet(v, ids)) return null;
+  const n = sum(v, ids);
+  const band = n <= 6 ? 'Stable' : n <= 12 ? 'Indeterminate (possibly impending instability)' : 'Unstable';
+  return {
+    value: `SINS ${n} of 18`,
+    headline: band,
+    tone: n <= 6 ? 'ok' : n <= 12 ? 'warn' : 'op',
+    lines: [n >= 7 ? 'A score of 7 or more warrants a spine surgical consultation.' : 'Stable: surgical stabilisation is not needed for instability alone.', 'SINS rates mechanical instability only. Neurology and the oncological plan are separate decisions.']
+  };
+}
+
+// ---------------------------------------------------------------- Canadian C-spine rule
+export function ccr(v: Values): CalcResult | null {
+  if (v.high === undefined) return null;
+  const image = { headline: 'Imaging indicated', tone: 'op' as Tone };
+  if (v.high === 1) return { ...image, value: 'High risk', lines: ['Keep immobilised and image (CT in most adults).'] };
+  if (v.low === undefined) return null;
+  if (v.low === 0) return { ...image, value: 'No low-risk factor', lines: ['Range of motion cannot be safely assessed. Image.'] };
+  if (v.rot === undefined) return null;
+  return v.rot === 1
+    ? { value: 'Rotates 45° both ways', headline: 'No imaging needed', tone: 'ok', lines: ['Clinically clear the cervical spine.'] }
+    : { ...image, value: 'Cannot rotate 45°', lines: ['Image the cervical spine.'] };
 }
 
 // ---------------------------------------------------------------- Compartment ΔP
@@ -310,7 +377,66 @@ export const CALCULATORS: Calculator[] = [
       YES('tinel', 'Positive Tinel sign over the carpal tunnel, tingling into median digits?')
     ],
     compute: cts6, refs: ['graham-cts6-2006', 'aaos-cts-2024'], topic: 'carpal-tunnel',
+    check: ['Point weights and the cut-off of 12 from Graham 2006; AAOS 2024 endorses CTS-6 for diagnosis.'],
     caveat: 'Scores of 12 or more were associated with a high probability of CTS in the derivation study. A clinical aid, not a substitute for examination.'
+  },
+  {
+    id: 'tlics', title: 'TLICS: thoracolumbar injury', sub: 'Morphology, neurology and posterior ligaments', group: 'spine',
+    fields: [
+      { id: 'morph', kind: 'choice', label: 'Injury morphology (score the worst)', options: [
+        { label: 'Compression', value: 1 }, { label: 'Burst', sub: 'compression with retropulsion', value: 2 },
+        { label: 'Translation or rotation', value: 3 }, { label: 'Distraction', value: 4 }] },
+      { id: 'neuro', kind: 'choice', label: 'Neurological status', options: [
+        { label: 'Intact', value: 0 }, { label: 'Nerve root injury', value: 2 }, { label: 'Complete cord or conus injury', value: 2 },
+        { label: 'Incomplete cord or conus injury', value: 3 }, { label: 'Cauda equina syndrome', value: 3 }] },
+      { id: 'plc', kind: 'choice', label: 'Posterior ligamentous complex', help: 'Judge on MRI (T2/STIR) and widening of interspinous distance on X-ray or CT.', options: [
+        { label: 'Intact', value: 0 }, { label: 'Suspected or indeterminate', value: 2 }, { label: 'Injured', value: 3 }] }
+    ],
+    compute: tlics, refs: ['vaccaro-tlics-2005'],
+    check: ['Thresholds 3 / 4 / 5 match Vaccaro 2005 Table 5; many units now use the AO Spine thoracolumbar system alongside it.']
+  },
+  {
+    id: 'asia', title: 'ASIA Impairment Scale (AIS)', sub: 'Grade a spinal cord injury A to E (ISNCSCI)', group: 'spine',
+    fields: [
+      YES('normal', 'Is sensation and power completely normal in all segments?', 'E is only used for someone who previously had a deficit.'),
+      YES('sens', 'Any sacral sensory sparing?', 'Light touch or pin prick at S4–S5, or deep anal pressure.', (v) => v.normal === 0),
+      YES('vac', 'Voluntary anal contraction present?', undefined, (v) => v.normal === 0),
+      YES('below3', 'Any motor function more than three levels below the motor level, on either side?', undefined, (v) => v.normal === 0 && v.vac === 0 && v.sens === 1),
+      YES('half', 'Are at least half of the key muscles below the neurological level grade 3 or more?', undefined, (v) => v.normal === 0 && (v.vac === 1 || v.below3 === 1))
+    ],
+    compute: asiaAis, refs: ['isncsci-2019'],
+    caveat: 'Needs a full ISNCSCI examination: 10 key muscles and 28 dermatomes on each side, plus the anorectal exam.',
+    check: ['Definitions follow the 2019 ISNCSCI revision (Rupp et al.).']
+  },
+  {
+    id: 'sins', title: 'SINS: spinal metastasis stability', sub: 'Spinal Instability Neoplastic Score', group: 'oncology',
+    fields: [
+      { id: 'loc', kind: 'choice', label: 'Location', options: [
+        { label: 'Junctional', sub: 'Occiput–C2, C7–T2, T11–L1, L5–S1', value: 3 }, { label: 'Mobile spine', sub: 'C3–C6, L2–L4', value: 2 },
+        { label: 'Semi-rigid', sub: 'T3–T10', value: 1 }, { label: 'Rigid', sub: 'S2–S5', value: 0 }] },
+      { id: 'pain', kind: 'choice', label: 'Pain', options: [
+        { label: 'Mechanical pain', sub: 'better lying down, worse with movement or loading', value: 3 },
+        { label: 'Occasional, not mechanical', value: 1 }, { label: 'Pain-free lesion', value: 0 }] },
+      { id: 'bone', kind: 'choice', label: 'Bone lesion', options: [{ label: 'Lytic', value: 2 }, { label: 'Mixed lytic and blastic', value: 1 }, { label: 'Blastic', value: 0 }] },
+      { id: 'align', kind: 'choice', label: 'Radiographic alignment', options: [
+        { label: 'Subluxation or translation', value: 4 }, { label: 'New deformity (kyphosis or scoliosis)', value: 2 }, { label: 'Normal', value: 0 }] },
+      { id: 'collapse', kind: 'choice', label: 'Vertebral body collapse', options: [
+        { label: 'More than 50% collapse', value: 3 }, { label: 'Less than 50% collapse', value: 2 },
+        { label: 'No collapse, but more than 50% of the body involved', value: 1 }, { label: 'None of these', value: 0 }] },
+      { id: 'post', kind: 'choice', label: 'Posterolateral involvement', help: 'Facet, pedicle or costovertebral joint fracture or tumour replacement.', options: [
+        { label: 'Bilateral', value: 3 }, { label: 'Unilateral', value: 1 }, { label: 'None', value: 0 }] }
+    ],
+    compute: sins, refs: ['fisher-sins-2010']
+  },
+  {
+    id: 'c-spine', title: 'Canadian C-spine rule', sub: 'Who needs neck imaging after trauma', group: 'imaging',
+    fields: [
+      YES('high', 'Any high-risk factor?', 'Age 65 or over; dangerous mechanism (fall from 1 m or 5 stairs, axial load to head, high-speed or rollover crash, ejection, motorised recreational vehicle, bicycle collision); or paraesthesia in the limbs.'),
+      YES('low', 'Any low-risk factor that allows safe range-of-motion testing?', 'Simple rear-end car crash, sitting up in the emergency department, walked at any time, delayed onset of neck pain, or no midline cervical tenderness.', (v) => v.high === 0),
+      YES('rot', 'Can the patient actively rotate the neck 45° to the left and to the right?', undefined, (v) => v.high === 0 && v.low === 1)
+    ],
+    compute: ccr, refs: ['stiell-ccr-2001'],
+    caveat: 'Only for alert (GCS 15), stable adults with neck trauma. Not for under 16s, penetrating trauma, known spine disease or new paralysis.'
   },
   {
     id: 'tad', title: 'Tip–apex distance (TAD)', sub: 'Lag screw position in trochanteric fractures', group: 'fixation',

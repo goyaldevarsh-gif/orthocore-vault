@@ -14,6 +14,9 @@ export const castsAndSlabs: Topic = {
   aliases: ['plaster', 'POP', 'plaster of Paris', 'backslab', 'back slab', 'below knee slab', 'BK slab', 'AK slab', 'above knee slab', 'Colles slab', 'U slab', 'cast', 'fibreglass', 'collar and cuff', 'broad arm sling', 'Bradford sling', 'tight cast', 'cast saw'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Slab lengths, padding layers and positions follow McRae 4e ch. 4; adjust to local plaster room practice.'
+  ],
   updated: '2026-12-10',
   badges: ['Practical guide', 'Step by step'],
   keyPoints: [

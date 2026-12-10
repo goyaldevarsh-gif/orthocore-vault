@@ -219,6 +219,26 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-ch11', short: 'Apley 10e, ch. 11', kind: 'textbook', year: 2018,
     citation: 'Peripheral nerve disorders: carpal tunnel syndrome. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 11, pp. 303–304.'
+  },
+  {
+    id: 'vaccaro-tlics-2005', short: 'Vaccaro, Spine 2005 (TLICS)', kind: 'review', year: 2005,
+    citation: 'Vaccaro AR, Lehman RA Jr, Hurlbert RJ, et al. A new classification of thoracolumbar injuries: the importance of injury morphology, the integrity of the posterior ligamentous complex, and neurologic status. Spine. 2005;30(20):2325–2333.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16227897/'
+  },
+  {
+    id: 'isncsci-2019', short: 'ISNCSCI 2019 (ASIA)', kind: 'consensus', year: 2021,
+    citation: 'Rupp R, Biering-Sørensen F, Burns SP, et al. International Standards for Neurological Classification of Spinal Cord Injury: revised 2019. Top Spinal Cord Inj Rehabil. 2021;27(2):1–22. doi:10.46292/sci2702-1.',
+    url: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/'
+  },
+  {
+    id: 'fisher-sins-2010', short: 'Fisher, Spine 2010 (SINS)', kind: 'consensus', year: 2010,
+    citation: 'Fisher CG, DiPaola CP, Ryken TC, et al. A novel classification system for spinal instability in neoplastic disease: an evidence-based approach and expert consensus from the Spine Oncology Study Group. Spine. 2010;35(22):E1221–E1229. doi:10.1097/BRS.0b013e3181e16ae2.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/20562730/'
+  },
+  {
+    id: 'stiell-ccr-2001', short: 'Stiell, JAMA 2001 (Canadian C-spine)', kind: 'review', year: 2001,
+    citation: 'Stiell IG, Wells GA, Vandemheen KL, et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841–1848. doi:10.1001/jama.286.15.1841.',
+    url: 'https://jamanetwork.com/journals/jama/fullarticle/194296'
   }
 ];
 

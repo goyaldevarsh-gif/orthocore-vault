@@ -1,4 +1,5 @@
 import { CalcPage } from './pages/Calc';
+import { ReviewPage } from './pages/Review';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { HomePage } from './pages/Home';
@@ -41,6 +42,7 @@ export function App() {
           <Route path="profile" element={<ProfilePage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="team" element={<TeamPage />} />
+          <Route path="review" element={<ReviewPage />} />
           <Route path="welcome" element={<WelcomePage />} />
           <Route path="ai" element={<AiPage />} />
           <Route path="whats-new" element={<WhatsNewPage />} />

@@ -11,6 +11,11 @@ export const openFractures: Topic = {
   aliases: ['compound fracture', 'open fracture', 'Gustilo', 'Gustilo-Anderson', 'debridement', 'orthoplastic', 'wound cover', 'flap', 'antibiotics open fracture', 'BOAST 4'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'Antibiotic table is the 2009 BOA/BAPRAS regimen quoted in Apley; BOAST 2017 asks each network to publish its own. No doses given.',
+    'Pearl that any segmental, farmyard or high-energy injury is type III regardless of wound size: standard teaching.',
+    'Tetanus advice is from Apley; align with the local immunisation schedule.'
+  ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   keyPoints: [

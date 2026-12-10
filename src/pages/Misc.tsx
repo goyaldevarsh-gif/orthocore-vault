@@ -95,7 +95,7 @@ export function SourcesPage() {
       <div className="prose">
         <p><b>How content is written.</b> Every treatment recommendation comes from a named, current guideline, consensus statement or trial, and is summarised in our own words with a link to the original. Guideline text is never copied. Strength labels (Strong, Moderate, Limited, Consensus) are those given by the issuing body.</p>
         <p><b>Fundamentals</b> (anatomy, biomechanics, classification) draw on standard textbooks and the AO Surgery Reference, cited by chapter.</p>
-        <p><b>Figures and tables</b> carry a credit line naming their source. Schematic figures are drawn for OrthoCore Vault.</p>
+        <p><b>Figures and tables</b> come from named textbooks or open-access papers and carry a Courtesy line naming the source, figure and page. We do not draw our own clinical diagrams.</p>
         <p><b>Review.</b> Content is checked against the sources on the date shown on each topic. It is an educational reference and does not replace clinical judgement, senior advice or local protocols.</p>
       </div>
       <SectionTitle>Reference registry ({REFERENCES.length})</SectionTitle>

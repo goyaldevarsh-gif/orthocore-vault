@@ -13,6 +13,11 @@ export const lumbarDisc: Topic = {
   aliases: ['PIVD', 'prolapsed intervertebral disc', 'slipped disc', 'sciatica', 'radiculopathy', 'disc prolapse', 'cauda equina', 'CES', 'microdiscectomy', 'discectomy', 'SLR', 'straight leg raise', 'low back pain'],
   status: 'full',
   review: { status: 'draft' },
+  verify: [
+    'L4, L5 and S1 root table is standard teaching.',
+    'Disc surgery complications list is standard teaching.',
+    'Far lateral disc at L4/5 affects the exiting L4 root.'
+  ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG59'],
   keyPoints: [
