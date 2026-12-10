@@ -29,6 +29,7 @@ export function Shell() {
     <div className="shell">
       {home ? null : (
         <header className="topbar">
+          <MenuButton />
           <button className="icon-btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back"><Icon name="ChevronLeft" /></button>
           <Link to="/" className="brand" aria-label="OrthoCore Vault home">
             <img src="./icons/icon-192.png" alt="" width={28} height={28} />
@@ -36,7 +37,6 @@ export function Shell() {
           </Link>
           <span className="spacer" />
           {pathname !== '/search' && <Link to="/search" className="icon-btn" aria-label="Search"><Icon name="Search" /></Link>}
-          <MenuButton />
         </header>
       )}
       <main className={`main${home ? ' main-home' : ''}`} id="main"><Outlet /></main>

@@ -63,6 +63,56 @@ export const REFERENCES: Reference[] = [
   {
     id: 'khanna-mri', short: 'Khanna, MRI for Orthopaedic Surgeons', kind: 'textbook', year: 2010,
     citation: 'Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 8 (The Knee), Table 8.3.'
+  },
+  // ---------- Calculators and scores ----------
+  {
+    id: 'johansen-mess-1990', short: 'Johansen, J Trauma 1990', kind: 'review', year: 1990,
+    citation: 'Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma. 1990;30(5):568–572.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/2342140/'
+  },
+  {
+    id: 'gustilo-1976', short: 'Gustilo & Anderson, JBJS 1976', kind: 'review', year: 1976,
+    citation: 'Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones: retrospective and prospective analyses. J Bone Joint Surg Am. 1976;58(4):453–458.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/773941/'
+  },
+  {
+    id: 'gustilo-1984', short: 'Gustilo, J Trauma 1984', kind: 'review', year: 1984,
+    citation: 'Gustilo RB, Mendoza RM, Williams DN. Problems in the management of type III (severe) open fractures: a new classification of type III open fractures. J Trauma. 1984;24(8):742–746.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/6471139/'
+  },
+  {
+    id: 'boast-open-2017', short: 'BOAST Open Fractures 2017', kind: 'guideline', year: 2017,
+    citation: 'British Orthopaedic Association, British Association of Plastic, Reconstructive and Aesthetic Surgeons. BOAST: Open Fractures. London: BOA; December 2017.',
+    url: 'https://www.boa.ac.uk/resource/boast-4-pdf.html'
+  },
+  {
+    id: 'stiell-ottawa-1993', short: 'Stiell, JAMA 1993', kind: 'trial', year: 1993,
+    citation: 'Stiell IG, Greenberg GH, McKnight RD, et al. Decision rules for the use of radiography in acute ankle injuries: refinement and prospective validation. JAMA. 1993;269(9):1127–1132.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/8433468/'
+  },
+  {
+    id: 'mcqueen-1996', short: 'McQueen, JBJS Br 1996', kind: 'review', year: 1996,
+    citation: 'McQueen MM, Court-Brown CM. Compartment monitoring in tibial fractures: the pressure threshold for decompression. J Bone Joint Surg Br. 1996;78(1):99–104.',
+    url: 'https://doi.org/10.1302/0301-620X.78B1.0780099'
+  },
+  {
+    id: 'wong-lrinec-2004', short: 'Wong, Crit Care Med 2004', kind: 'review', year: 2004,
+    citation: 'Wong CH, Khin LW, Heng KS, Tan KC, Low CO. The LRINEC (Laboratory Risk Indicator for Necrotizing Fasciitis) score: a tool for distinguishing necrotizing fasciitis from other soft tissue infections. Crit Care Med. 2004;32(7):1535–1541.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/15241098/'
+  },
+  {
+    id: 'kocher-1999', short: 'Kocher, JBJS 1999', kind: 'review', year: 1999,
+    citation: 'Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81(12):1662–1670.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/10608376/'
+  },
+  {
+    id: 'baumgaertner-1995', short: 'Baumgaertner, JBJS 1995', kind: 'review', year: 1995,
+    citation: 'Baumgaertner MR, Curtin SL, Lindskog DM, Keggi JM. The value of the tip-apex distance in predicting failure of fixation of peritrochanteric fractures of the hip. J Bone Joint Surg Am. 1995;77(7):1058–1064.'
+  },
+  {
+    id: 'mirels-1989', short: 'Mirels, CORR 1989', kind: 'review', year: 1989,
+    citation: 'Mirels H. Metastatic disease in long bones: a proposed scoring system for diagnosing impending pathologic fractures. Clin Orthop Relat Res. 1989;(249):256–264.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/2684463/'
   }
 ];
 
