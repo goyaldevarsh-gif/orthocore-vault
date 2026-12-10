@@ -44,8 +44,12 @@ export type Block =
   | { t: 'pathway'; id: string; label: string; always?: boolean };
 
 export interface Section {
-  /** Stable id, one of SECTION_KINDS. */
+  /** Stable id, one of SECTION_KINDS. Practical guides use 'guide' with their own id and title. */
   kind: SectionKind;
+  /** Guides only: anchor id (kebab-case). */
+  id?: string;
+  /** Guides only: section heading. */
+  title?: string;
   quick: Block[];
   detailed?: Block[];
   refs?: string[];
@@ -53,7 +57,7 @@ export interface Section {
 
 export type SectionKind =
   | 'fundamentals' | 'evaluation' | 'imaging' | 'classification' | 'decision'
-  | 'surgical' | 'postop' | 'rehab' | 'complications' | 'guidelines' | 'references';
+  | 'surgical' | 'postop' | 'rehab' | 'complications' | 'guidelines' | 'references' | 'guide';
 
 export const SECTION_TITLES: Record<SectionKind, string> = {
   fundamentals: 'Fundamentals & Anatomy',
@@ -66,8 +70,12 @@ export const SECTION_TITLES: Record<SectionKind, string> = {
   rehab: 'Rehabilitation',
   complications: 'Complications',
   guidelines: 'Guidelines & Evidence',
-  references: 'References & Further Reading'
+  references: 'References & Further Reading',
+  guide: 'Section'
 };
+
+export const sectionTitle = (s: Section) => s.title ?? SECTION_TITLES[s.kind];
+export const sectionAnchor = (s: Section) => s.id ?? s.kind;
 
 export const SECTION_ORDER: SectionKind[] = [
   'fundamentals', 'evaluation', 'imaging', 'classification', 'decision',
@@ -86,6 +94,8 @@ export interface Topic {
   crumb: string;
   summary: string;
   aliases?: string[];
+  /** 'condition' (default) uses the 11 numbered sections; 'guide' is a practical how-to with its own sections. */
+  format?: 'condition' | 'guide';
   /** 'full' topics have content; 'stub' topics are planned placeholders. */
   status: 'full' | 'stub';
   updated?: string;

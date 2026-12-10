@@ -113,6 +113,47 @@ export const REFERENCES: Reference[] = [
     id: 'mirels-1989', short: 'Mirels, CORR 1989', kind: 'review', year: 1989,
     citation: 'Mirels H. Metastatic disease in long bones: a proposed scoring system for diagnosing impending pathologic fractures. Clin Orthop Relat Res. 1989;(249):256–264.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/2684463/'
+  },
+  // ---------- Practical essentials ----------
+  {
+    id: 'mcrae4-ch4', short: 'McRae 4e, ch. 4', kind: 'textbook', year: 2024,
+    citation: 'Closed management of fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 4, pp. 62–82.'
+  },
+  {
+    id: 'mcrae4-ch18', short: 'McRae 4e, ch. 18', kind: 'textbook', year: 2024,
+    citation: 'Femur: femoral shaft fractures, traction. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 18, pp. 391–397.'
+  },
+  {
+    id: 'apley10-ch23', short: 'Apley 10e, ch. 23', kind: 'textbook', year: 2018,
+    citation: 'Principles of fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 23, pp. 720–722.'
+  },
+  {
+    id: 'apley10-ch30', short: 'Apley 10e, ch. 30', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the hip and femur. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 30, p. 899.'
+  },
+  {
+    id: 'nice-ng125', short: 'NICE NG125', kind: 'guideline', year: 2019,
+    citation: 'National Institute for Health and Care Excellence. Surgical site infections: prevention and treatment. NICE guideline NG125. London: NICE; April 2019, updated August 2020. Recommendations 1.3.22 and 1.4.1–1.4.6.',
+    url: 'https://www.nice.org.uk/guidance/ng125/chapter/Recommendations'
+  },
+  {
+    id: 'who-ssi-2018', short: 'WHO SSI 2018', kind: 'guideline', year: 2018,
+    citation: 'World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: WHO; 2018.',
+    url: 'https://www.who.int/publications/i/item/9789241550475'
+  },
+  {
+    id: 'wcmiv2', short: 'Wound Care Made Incredibly Visual', kind: 'textbook', year: 2012,
+    citation: 'Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams & Wilkins; 2012: Wound care products, Dressings, pp. 167–184.'
+  },
+  {
+    id: 'alkem-oxum', short: 'Oxum product information', kind: 'reference', year: 2024,
+    citation: 'Alkem Laboratories Ltd. Oxum (super-oxidised solution): product information for registered medical practitioners. Manufacturer information, not an independent trial.',
+    url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
+  },
+  {
+    id: 'placentrex-label', short: 'Placentrex gel listing', kind: 'reference', year: 2024,
+    citation: 'Placentrex Gel (human placenta extract): product listing, Apollo Pharmacy India. Manufacturer information, not an independent trial.',
+    url: 'https://www.apollopharmacy.in/medicine/placentrex-20gm-gel'
   }
 ];
 
