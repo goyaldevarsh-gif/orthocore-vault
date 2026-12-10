@@ -386,6 +386,11 @@ export const REFERENCES: Reference[] = [
     id: 'li-fever-2022', short: 'Li 2022 (fever after arthroplasty)', kind: 'review', year: 2022,
     citation: 'Li M, Lyu C, Fang Y, Shao Z, Liu K, Liu N. Characteristics and risk factors of fever after total joint arthroplasty: a single-center retrospective study. BMC Musculoskelet Disord. 2022. doi:10.1186/s12891-022-05940-3.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9652972'
+  },
+  {
+    id: 'icmr-stw-2022', short: 'ICMR STW (India)', kind: 'guideline', year: 2022,
+    citation: 'Department of Health Research and Indian Council of Medical Research, Ministry of Health and Family Welfare, Government of India. Standard Treatment Workflows of India, 2022 edition, Volume III: Supracondylar fracture of humerus in children (ICD-10 S42.413A); Septic (pyogenic) arthritis (M00). Workflow pages dated July 2020.',
+    url: 'https://icmr.gov.in/icmrobject/uploads/STWs/1728474670_orthopaedics_all.pdf'
   }
 ];
 
