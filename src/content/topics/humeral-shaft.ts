@@ -12,11 +12,11 @@ export const humeralShaft: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from Apley 10e ch. 24 (no NICE or BOAST guideline found for humeral shaft fractures).',
+    'No NICE, BOAST or AAOS guideline exists for humeral shaft fractures. Content is from Apley 10e, cross-checked against the AO Surgery Reference; the two agree.',
     'Exploring a radial nerve palsy that is present from injury (not after manipulation) varies between surgeons; Apley advises exploration if no recovery by 12 weeks.'
   ],
   updated: '2026-12-10',
-  badges: ['Textbook based'],
+  badges: ['AO Surgery Reference'],
   keyPoints: [
     'Most humeral shaft fractures unite without surgery (Apley).',
     'Test radial nerve function before and after any treatment: active MCP joint extension.',
@@ -24,7 +24,7 @@ export const humeralShaft: Topic = {
     'New palsy after manipulation: explore. Palsy from injury with no recovery by 12 weeks: explore.',
     'Child under 3 with a humeral fracture: consider abuse.'
   ],
-  refs: ['apley10-ch24-shaft'],
+  refs: ['apley10-ch24-shaft', 'ao-humeral-shaft-nonop'],
   sections: [
     {
       kind: 'fundamentals',
@@ -99,9 +99,17 @@ export const humeralShaft: Topic = {
           { title: 'Hanging cast', text: 'Shoulder to wrist, elbow at 90°, forearm slung from the neck. It must not be too heavy.' },
           { title: 'At 2–3 weeks', text: 'Change to a short (shoulder-to-elbow) cast or functional brace for about 6 more weeks.' },
           { title: 'Watch', text: 'Supervise for excessive angulation; upper-third fractures tend to angulate at the top of a short cast.' }
-        ], always: true }
+        ], always: true },
+        { t: 'table', head: ['AO Surgery Reference', 'Detail'], rows: [
+          ['Acceptable', 'Angulation and malrotation 20–30°, shortening up to 3 cm'],
+          ['Start', 'Padded U-slab, arm to chest; brace once swelling settles'],
+          ['Not for bracing', 'Proximal or distal shaft fractures'],
+          ['X-rays', 'At 3 and 6 weeks, then monthly'],
+          ['Stop brace', 'Pain-free active abduction to 90° and no movement at the fracture'],
+          ['Not united by 3 months', 'Usually operative fixation ± graft']
+        ], credit: 'AO Surgery Reference, humeral shaft nonoperative treatment.' }
       ],
-      refs: ['apley10-ch24-shaft']
+      refs: ['apley10-ch24-shaft', 'ao-humeral-shaft-nonop']
     },
     {
       kind: 'rehab',
@@ -130,7 +138,7 @@ export const humeralShaft: Topic = {
     {
       kind: 'guidelines',
       quick: [
-        { t: 'p', text: 'No NICE or BOAST guideline specific to humeral shaft fractures was found. Content follows Apley 10e.' },
+        { t: 'p', text: 'No NICE, BOAST or AAOS guideline exists for humeral shaft fractures. Content follows Apley 10e and the AO Surgery Reference.' },
         { t: 'list', items: ['Children: collar and cuff for 3–4 weeks usually suffices; under 3 years, examine tactfully for other injuries (Apley).'] }
       ],
       refs: ['apley10-ch24-shaft']

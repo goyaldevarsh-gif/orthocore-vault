@@ -14,11 +14,11 @@ export const forearmShaft: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from Apley 10e ch. 25 (no NICE or BOAST guideline found for adult forearm shaft fractures).',
+    'No NICE, BOAST or AAOS guideline exists for forearm shaft fractures. Content is from Apley 10e, with adult plating and aftercare cross-checked against the AO Surgery Reference.',
     'Children’s acceptable angulation (20°/15°/10° distal/middle/proximal third with 2 or more years of growth, 100% translation with under 1 cm shortening) is Apley’s guide; local paediatric protocols may differ.'
   ],
   updated: '2026-12-10',
-  badges: ['Textbook based'],
+  badges: ['AO Surgery Reference', 'Monteggia', 'Galeazzi'],
   keyPoints: [
     'Treat the forearm as a ring joint: one broken bone with displacement means a dislocated radioulnar joint. Always X-ray elbow and wrist (Apley).',
     'Adults: open reduction and compression plating; union in 8–12 weeks.',
@@ -26,7 +26,7 @@ export const forearmShaft: Topic = {
     'Monteggia: restore ulnar length and plate it; the radial head usually reduces.',
     'Galeazzi: plate the radius, then test the DRUJ.'
   ],
-  refs: ['apley10-ch25-forearm'],
+  refs: ['apley10-ch25-forearm', 'ao-forearm-orif'],
   sections: [
     {
       kind: 'fundamentals',
@@ -105,9 +105,14 @@ export const forearmShaft: Topic = {
           'Proximal-third radius: the posterior interosseous nerve is at risk under the supinator. The anterior (Henry) approach is safest.',
           'Leave the deep fascia open; close skin only.',
           'Open fractures: antibiotics and tetanus early, debride, plate if clean; external fixator for major soft-tissue loss; defer bone graft until wounds heal.'
-        ], always: true }
+        ], always: true },
+        { t: 'list', items: [
+          'AO: fix the simpler fracture first; if similar, start with the ulna. Do not finalise the first bone until the second is reduced.',
+          'AO: separate approaches for each bone (less heterotopic ossification). Henry approach for the proximal radius.',
+          'AO: check full rotation and DRUJ stability against the other side before leaving theatre.'
+        ] }
       ],
-      refs: ['apley10-ch25-forearm']
+      refs: ['apley10-ch25-forearm', 'ao-forearm-orif']
     },
     {
       kind: 'postop',
@@ -116,10 +121,11 @@ export const forearmShaft: Topic = {
           'Elevate until swelling settles; active hand exercises.',
           'Reliable patient, non-comminuted fracture: early range of motion, no lifting or sport.',
           'Comminuted fracture or unreliable patient: plaster is safer.',
-          'Monteggia: if elbow fully stable, move early; if in doubt, plaster with elbow flexed for 6 weeks.'
+          'Monteggia: if elbow fully stable, move early; if in doubt, plaster with elbow flexed for 6 weeks.',
+          'AO (adult plating): bulky padded splint 10–14 days, avoid circular casts; then active-assisted rotation; no lifting until X-ray healing. X-rays at 1, 2 and 4 weeks, healing films from 6–8 weeks.'
         ], always: true }
       ],
-      refs: ['apley10-ch25-forearm']
+      refs: ['apley10-ch25-forearm', 'ao-forearm-orif']
     },
     {
       kind: 'rehab',
@@ -137,15 +143,15 @@ export const forearmShaft: Topic = {
           ['Delayed or non-union', 'Usually the ulna; graft and fix'],
           ['Malunion, cross-union', 'Restricts rotation; osteotomy if no cross-union'],
           ['Missed radial head dislocation', 'Persisting dislocation limits flexion'],
-          ['Plate removal', 'Not trivial: nerve and vessel injury, infection, fracture through a screw hole']
+          ['Plate removal', 'Not routine (AO): only if symptomatic, not before 2 years, both bones at least 6 months apart. Risks: nerve and vessel injury, infection, refracture']
         ], always: true }
       ],
-      refs: ['apley10-ch25-forearm']
+      refs: ['apley10-ch25-forearm', 'ao-forearm-orif']
     },
     {
       kind: 'guidelines',
       quick: [
-        { t: 'p', text: 'No NICE or BOAST guideline specific to forearm shaft fractures was found. Content follows Apley 10e.' }
+        { t: 'p', text: 'No NICE, BOAST or AAOS guideline exists for forearm shaft fractures. Content follows Apley 10e and the AO Surgery Reference.' }
       ],
       refs: ['apley10-ch25-forearm']
     },

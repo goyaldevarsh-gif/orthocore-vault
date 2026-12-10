@@ -15,7 +15,6 @@ export const femoralShaft: Topic = {
   review: { status: 'draft' },
   verify: [
     'All adult management lines are from Apley 10e ch. 30; NICE NG38 covers only analgesia, pre-hospital splinting and children.',
-    'Children’s age and weight bands are from NICE NG38 rec 1.4.9 as summarised from the NICE PDF; please check the exact bands against the guideline.',
     'Union “within 20 weeks” after nailing and “under 5 months” in general are Apley figures.'
   ],
   updated: '2026-12-10',
@@ -93,6 +92,7 @@ export const femoralShaft: Topic = {
           ['4–12 years, up to 50 kg', 'Elastic intramedullary nails'],
           ['11 years to maturity, over 50 kg', 'Elastic nails with end caps, lateral-entry antegrade rigid nail, or submuscular plate']
         ], credit: 'NICE NG38, rec 1.4.9 (admit all children with femoral shaft fractures).' },
+        { t: 'rec', org: 'NICE NG38', strength: 'Standard', text: 'Address non-accidental injury before discharge in every child with a femoral fracture, especially children who are not yet walking or talking.', ref: 'nice-ng38' },
         { t: 'pearl', text: 'Floating knee: fix the femur first. A retrograde femoral nail and antegrade tibial nail can go through one incision over the patellar tendon (Apley).' }
       ],
       refs: ['nice-ng38', 'apley10-ch30-shaft']
