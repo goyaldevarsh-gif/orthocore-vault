@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
+import { CopyrightFooter } from '../components/ui';
 import { saveProfile, useProfile } from '../lib/profile';
 import { isBackendConfigured } from '../lib/backend';
 import { signInEmail, signInGoogle, startTeam, useTeam } from '../lib/team';
@@ -78,6 +79,7 @@ export function WelcomePage() {
         {dots(0)}
         <button className="w-cta ob-cta" onClick={() => setStep(1)}>Get started <Icon name="ArrowRight" size={20} /></button>
         <button className="w-link ob-link" onClick={() => setStep(2)}>I already have an account</button>
+        <CopyrightFooter className="in-welcome" />
       </div>
     );
   }
@@ -95,6 +97,7 @@ export function WelcomePage() {
         </ul>
         {dots(1)}
         <button className="w-cta ob-cta" onClick={() => setStep(2)}>Next <Icon name="ArrowRight" size={20} /></button>
+        <CopyrightFooter className="in-welcome" />
       </div>
     );
   }
@@ -121,6 +124,7 @@ export function WelcomePage() {
         </div>
         <p className="ob-disc"><Icon name="Info" size={18} /> <span>Educational reference. Not a substitute for clinical judgement.</span></p>
         {dots(2)}
+        <CopyrightFooter className="in-welcome" />
       </div>
     );
   }

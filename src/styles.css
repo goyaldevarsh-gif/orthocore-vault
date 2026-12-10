@@ -906,3 +906,8 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .tree-row.sec { min-height: 52px; }
 .tree.top { margin-bottom: 2px; }
 .tree-sub .tree-leaf { display: block; padding: 11px 10px 11px 14px; }
+
+.copyright { margin: 28px 0 8px; padding: 14px 8px 0; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .78em; line-height: 1.5; }
+.copyright p { margin: 0; }
+.copyright p:first-child { font-weight: 650; color: var(--text); opacity: .8; }
+.copyright.in-welcome { border-top: 0; margin: 10px 0 0; padding-top: 0; max-width: 320px; }

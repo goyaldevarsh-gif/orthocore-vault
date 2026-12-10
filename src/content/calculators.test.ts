@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad } from './calculators';
+import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad, ottawaKnee, wellsDvt, beighton, nhfs } from './calculators';
 import { REF_MAP } from './references';
 
 describe('calculator registry', () => {
@@ -129,5 +129,27 @@ describe('spine tools', () => {
     expect(ccr({ high: 0, low: 0 })?.headline).toBe('Imaging indicated');
     expect(ccr({ high: 0, low: 1, rot: 1 })?.headline).toBe('No imaging needed');
     expect(ccr({ high: 0, low: 1 })).toBeNull();
+  });
+  it('Ottawa knee rule', () => {
+    const none = { age55: 0, fibula: 0, patella: 0, flex: 0, weight: 0 };
+    expect(ottawaKnee(none)?.headline).toBe('No knee X-ray needed');
+    expect(ottawaKnee({ ...none, flex: 1 })?.headline).toBe('Knee X-ray indicated');
+    expect(ottawaKnee({ age55: 0 })).toBeNull();
+  });
+  it('Wells DVT', () => {
+    const z = { cancer: 0, paresis: 0, bed: 0, tender: 0, swollen: 0, calf: 0, pitting: 0, collateral: 0, prior: 0, alt: 0 };
+    expect(wellsDvt({ ...z, alt: 1 })?.value).toBe('Wells -2');
+    expect(wellsDvt({ ...z, cancer: 1, tender: 1 })?.headline).toBe('Moderate probability');
+    expect(wellsDvt({ ...z, cancer: 1, tender: 1, swollen: 1 })?.headline).toBe('DVT likely');
+  });
+  it('Beighton cut-offs by age', () => {
+    const b = { lpinky: 1, rpinky: 1, lthumb: 1, rthumb: 1, lelbow: 1, relbow: 0, lknee: 0, rknee: 0, palms: 0 };
+    expect(beighton({ ...b, age: 1 })?.headline).toMatch(/Generalised/);
+    expect(beighton({ ...b, age: 0 })?.headline).toMatch(/Below/);
+    expect(beighton(b)).toBeNull();
+  });
+  it('NHFS sums to a maximum of 10', () => {
+    expect(nhfs({ age: 4, male: 1, hb: 1, amts: 1, inst: 1, comorb: 1, malig: 1 })?.value).toBe('NHFS 10 of 10');
+    expect(nhfs({ age: 3, male: 0, hb: 0, amts: 0, inst: 0, comorb: 0, malig: 0 })?.value).toBe('NHFS 3 of 10');
   });
 });

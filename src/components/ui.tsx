@@ -62,3 +62,13 @@ export function Highlight({ text, q }: { text: string; q: string }) {
   const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
   return <>{text.split(re).map((p, i) => (i % 2 === 1 ? <mark key={i}>{p}</mark> : <span key={i}>{p}</span>))}</>;
 }
+
+/** Copyright and educational-use line shown at the bottom of every page and the welcome screens. */
+export function CopyrightFooter({ className = '' }: { className?: string }) {
+  return (
+    <footer className={`copyright ${className}`.trim()}>
+      <p>© OrthoCore Vault. Dr. Devarsh Goyal. All rights reserved.</p>
+      <p>Educational reference. Not a substitute for clinical judgement, senior advice or local protocols.</p>
+    </footer>
+  );
+}

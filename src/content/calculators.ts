@@ -105,6 +105,49 @@ export function mirels(v: Values): CalcResult | null {
   return { value: `Mirels ${t}`, headline: 'Non-operative care with radiotherapy', tone: 'ok', lines: ['Score 7 or less: low fracture risk. Radiotherapy and observation.'] };
 }
 
+// ---------------------------------------------------------------- Ottawa knee rule
+export function ottawaKnee(v: Values): CalcResult | null {
+  const ids = ['age55', 'fibula', 'patella', 'flex', 'weight'];
+  if (!allSet(v, ids)) return null;
+  const hits = ids.filter((id) => v[id] === 1).length;
+  return hits > 0
+    ? { value: `${hits} of 5`, headline: 'Knee X-ray indicated', tone: 'warn', lines: ['At least one criterion is present. In the validation work the rule did not miss a knee fracture, but it is deliberately not specific, so most positive knees have no fracture.'] }
+    : { value: '0 of 5', headline: 'No knee X-ray needed', tone: 'ok', lines: ['No criterion is present, so a clinically important fracture is very unlikely. Soft-tissue injury can still be present: examine the ligaments and review if symptoms persist.'] };
+}
+
+// ---------------------------------------------------------------- Wells DVT
+export function wellsDvt(v: Values): CalcResult | null {
+  const plus = ['cancer', 'paresis', 'bed', 'tender', 'swollen', 'calf', 'pitting', 'collateral', 'prior'];
+  if (!allSet(v, [...plus, 'alt'])) return null;
+  const t = sum(v, plus) - 2 * (v.alt ?? 0);
+  const next = t >= 3 ? 'Wells score 3 or more: DVT likely. Proceed straight to diagnostic ultrasound.' : t >= 1 ? 'Wells score 1 to 2: moderate probability. A high-sensitivity D-dimer is used first; if positive, ultrasound.' : 'Wells score 0 or less: DVT unlikely. D-dimer first; a negative result excludes DVT.';
+  return { value: `Wells ${t}`, headline: t >= 3 ? 'DVT likely' : t >= 1 ? 'Moderate probability' : 'DVT unlikely', tone: t >= 3 ? 'warn' : t >= 1 ? 'op' : 'ok', lines: [next, 'Local pathways differ on the exact D-dimer and imaging steps. Follow your hospital protocol.'] };
+}
+
+// ---------------------------------------------------------------- Beighton
+export function beighton(v: Values): CalcResult | null {
+  const ids = ['age', 'lpinky', 'rpinky', 'lthumb', 'rthumb', 'lelbow', 'relbow', 'lknee', 'rknee', 'palms'];
+  if (!allSet(v, ids)) return null;
+  const t = sum(v, ids.slice(1));
+  const age = v.age ?? 1;
+  const cut = age === 0 ? 6 : age === 2 ? 4 : 5;
+  return {
+    value: `${t} of 9`, headline: t >= cut ? `Generalised joint hypermobility (cut-off ${cut} or more)` : `Below the cut-off of ${cut}`, tone: t >= cut ? 'op' : 'ok',
+    lines: ['Cut-offs used in the 2017 hypermobile Ehlers–Danlos criteria: 6 before puberty, 5 from puberty to age 50, 4 after 50. A score one point below the cut-off can still count when the clinician’s five-question history is positive.', 'The score describes mobility. It is not by itself a diagnosis of a hypermobility disorder.']
+  };
+}
+
+// ---------------------------------------------------------------- Nottingham Hip Fracture Score
+export function nhfs(v: Values): CalcResult | null {
+  const ids = ['age', 'male', 'hb', 'amts', 'inst', 'comorb', 'malig'];
+  if (!allSet(v, ids)) return null;
+  const t = sum(v, ids);
+  return {
+    value: `NHFS ${t} of 10`, headline: 'Higher scores predict higher 30-day mortality', tone: 'op',
+    lines: ['Maximum score is 10. In the original series 30-day mortality rose steadily with each point; see the paper for the figure at each score.', 'Use the score to inform consent, level of care and ortho-geriatric input, not to withhold surgery.']
+  };
+}
+
 // ---------------------------------------------------------------- LRINEC
 export function lrinec(v: Values): CalcResult | null {
   const ids = ['crp', 'wbc', 'hb', 'na', 'creat', 'glu'];
@@ -463,6 +506,64 @@ export const CALCULATORS: Calculator[] = [
     ],
     compute: mirels, refs: ['mirels-1989'],
     caveat: 'Specificity is low, so some fixed lesions would not have fractured. Discuss in the oncology MDT.'
+  },
+  {
+    id: 'ottawa-knee', title: 'Ottawa knee rule', sub: 'Does this acute knee injury need an X-ray?', group: 'imaging',
+    fields: [
+      YES('age55', 'Age 55 years or older?'),
+      YES('fibula', 'Tenderness at the head of the fibula?'),
+      YES('patella', 'Isolated tenderness of the patella?', 'Patellar tenderness with no other bony tenderness in the knee.'),
+      YES('flex', 'Unable to flex the knee to 90°?'),
+      YES('weight', 'Unable to bear weight both immediately and in the emergency department?', 'Four steps, whether or not limping.')
+    ],
+    compute: ottawaKnee, refs: ['stiell-ottawa-knee-1997'],
+    caveat: 'Derived and validated for acute knee injuries in adults. Check the paper for the exclusion criteria before relying on it in other settings.'
+  },
+  {
+    id: 'wells-dvt', title: 'Wells score for DVT', sub: 'Pre-test probability of deep vein thrombosis', group: 'trauma',
+    fields: [
+      YES('cancer', 'Active cancer (treatment or palliation within 6 months)?'),
+      YES('paresis', 'Paralysis, paresis or recent plaster immobilisation of the leg?'),
+      YES('bed', 'Bedridden over 3 days, or major surgery within 12 weeks?'),
+      YES('tender', 'Localised tenderness along the deep venous system?'),
+      YES('swollen', 'Entire leg swollen?'),
+      YES('calf', 'Calf swelling over 3 cm more than the other leg?', 'Measured 10 cm below the tibial tuberosity.'),
+      YES('pitting', 'Pitting oedema confined to the symptomatic leg?'),
+      YES('collateral', 'Collateral superficial veins (not varicose)?'),
+      YES('prior', 'Previously documented DVT?'),
+      YES('alt', 'Alternative diagnosis at least as likely as DVT?', 'Scores minus 2.')
+    ],
+    compute: wellsDvt, refs: ['wells-dvt-2003']
+  },
+  {
+    id: 'beighton', title: 'Beighton score', sub: 'Generalised joint hypermobility, 9 points', group: 'clinic',
+    fields: [
+      { id: 'age', kind: 'choice', label: 'Age group', options: [{ label: 'Before puberty', value: 0 }, { label: 'Puberty to 50', value: 1 }, { label: 'Over 50', value: 2 }] },
+      YES('lpinky', 'Left little finger bends back past 90°?'),
+      YES('rpinky', 'Right little finger bends back past 90°?'),
+      YES('lthumb', 'Left thumb touches the forearm?', 'Passive, wrist flexed.'),
+      YES('rthumb', 'Right thumb touches the forearm?', 'Passive, wrist flexed.'),
+      YES('lelbow', 'Left elbow extends more than 10° past straight?'),
+      YES('relbow', 'Right elbow extends more than 10° past straight?'),
+      YES('lknee', 'Left knee extends more than 10° past straight?'),
+      YES('rknee', 'Right knee extends more than 10° past straight?'),
+      YES('palms', 'Palms flat on the floor with knees straight?')
+    ],
+    compute: beighton, refs: ['beighton-1973', 'malfait-eds-2017']
+  },
+  {
+    id: 'nhfs', title: 'Nottingham Hip Fracture Score', sub: '30-day mortality risk after hip fracture surgery', group: 'trauma',
+    fields: [
+      { id: 'age', kind: 'choice', label: 'Age', options: [{ label: 'Under 66', value: 0 }, { label: '66 to 85', value: 3 }, { label: '86 or over', value: 4 }] },
+      YES('male', 'Male sex?'),
+      YES('hb', 'Admission haemoglobin 10 g/dL (100 g/L) or less?'),
+      YES('amts', 'Abbreviated Mental Test Score 6 or less (out of 10)?'),
+      YES('inst', 'Living in an institution?'),
+      YES('comorb', 'Two or more comorbidities?'),
+      YES('malig', 'Malignancy (active or within the past 20 years)?')
+    ],
+    compute: nhfs, refs: ['maxwell-nhfs-2008'], topic: 'neck-of-femur-fracture',
+    check: ['Confirm Hb and comorbidity thresholds against Maxwell 2008 full text (three secondary reproductions agree on the points but word two thresholds differently).']
   }
 ];
 

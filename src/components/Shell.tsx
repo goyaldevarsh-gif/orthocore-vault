@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Icon } from './Icon';
 import { MenuButton, MenuDrawer } from './Menu';
 import { updateNow, useUpdateReady } from '../lib/update';
-import { ToastHost } from './ui';
+import { CopyrightFooter, ToastHost } from './ui';
 import { startTeam } from '../lib/team';
 
 /**
@@ -39,7 +39,7 @@ export function Shell() {
           {pathname !== '/search' && <Link to="/search" className="icon-btn" aria-label="Search"><Icon name="Search" /></Link>}
         </header>
       )}
-      <main className={`main${home ? ' main-home' : ''}`} id="main"><Outlet /></main>
+      <main className={`main${home ? ' main-home' : ''}`} id="main"><Outlet />{pathname !== '/welcome' && <CopyrightFooter />}</main>
       <MenuDrawer />
       {ready && (
         <div className="update-bar" role="status">
