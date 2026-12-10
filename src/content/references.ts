@@ -280,6 +280,31 @@ export const REFERENCES: Reference[] = [
     id: 'weinberg-eac-2015', short: 'Weinberg, JOSR 2015 (Early Appropriate Care)', kind: 'review', year: 2015,
     citation: 'Weinberg DS, Narayanan AS, Moore TA, Vallier HA. Prolonged resuscitation of metabolic acidosis after trauma is associated with more complications. J Orthop Surg Res. 2015. Describes the Early Appropriate Care protocol of Vallier et al. (J Orthop Trauma, 2013).',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4581441/'
+  },
+  {
+    id: 'nice-ng38', short: 'NICE NG38', kind: 'guideline', year: 2016,
+    citation: 'National Institute for Health and Care Excellence. Fractures (non-complex): assessment and management. NICE guideline NG38. London: NICE; February 2016, last updated June 2025.',
+    url: 'https://www.nice.org.uk/guidance/ng38'
+  },
+  {
+    id: 'apley10-ch24-shaft', short: 'Apley 10e, ch. 24', kind: 'textbook', year: 2018,
+    citation: 'Cole A. Injuries of the shoulder and upper arm: fractures of the clavicle (pp. 755–757) and fractured shaft of humerus (pp. 770–772). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 24.'
+  },
+  {
+    id: 'apley10-ch25-forearm', short: 'Apley 10e, ch. 25', kind: 'textbook', year: 2018,
+    citation: 'Watts A, Warwick D. Injuries of the elbow and forearm: fractures of the shafts of the radius and ulna, Monteggia and Galeazzi fracture-dislocations. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 25, pp. 789–795.'
+  },
+  {
+    id: 'apley10-ch26-scaphoid', short: 'Apley 10e, ch. 26 (scaphoid)', kind: 'textbook', year: 2018,
+    citation: 'Warwick D, Watts A. Injuries of the wrist: fractured scaphoid. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 26, pp. 807–808.'
+  },
+  {
+    id: 'apley10-ch30-shaft', short: 'Apley 10e, ch. 30 (femoral shaft)', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the hip and femur: femoral shaft fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 30, pp. 897–902.'
+  },
+  {
+    id: 'apley10-ch31-tibia', short: 'Apley 10e, ch. 31 (tibial shaft)', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the knee and leg: tibia and fibula shaft fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 31, pp. 929–932.'
   }
 ];
 
