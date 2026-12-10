@@ -24,9 +24,15 @@ import { supracondylarChild } from './topics/supracondylar-child';
 import { physealInjury } from './topics/physeal-injury';
 import { paedsForearm } from './topics/paeds-forearm';
 import { nai } from './topics/nai';
+import { wardRound } from './topics/ward-round';
+import { vteProphylaxis } from './topics/vte-prophylaxis';
+import { pressureUlcers } from './topics/pressure-ulcers';
+import { pinSiteCare } from './topics/pin-site-care';
+import { npwt } from './topics/npwt';
+import { postopFever } from './topics/postop-fever';
 import { STUB_TOPICS, CATEGORIES, CATEGORY_MAP } from './taxonomy';
 
-export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings];
+export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
 const fullIds = new Set(FULL_TOPICS.map((t) => t.id));
 export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))];
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

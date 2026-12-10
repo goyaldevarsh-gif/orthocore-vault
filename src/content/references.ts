@@ -351,6 +351,41 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-nai', short: 'Apley 10e, ch. 30 (NAI warning signs)', kind: 'textbook', year: 2018,
     citation: 'Injuries of the hip and femur: hip fractures in children, warning signs of non-accidental injury. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 30, p. 895.'
+  },
+  {
+    id: 'nice-ng89', short: 'NICE NG89', kind: 'guideline', year: 2018,
+    citation: 'National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism. NICE guideline NG89. London: NICE; March 2018, with later updates. Recommendations 1.1, 1.3.1 and 1.11.',
+    url: 'https://www.nice.org.uk/guidance/ng89'
+  },
+  {
+    id: 'nice-cg179', short: 'NICE CG179', kind: 'guideline', year: 2014,
+    citation: 'National Institute for Health and Care Excellence. Pressure ulcers: prevention and management. Clinical guideline CG179. London: NICE; April 2014, minor changes February 2019.',
+    url: 'https://www.nice.org.uk/guidance/cg179'
+  },
+  {
+    id: 'edsberg-npiap-2016', short: 'NPIAP staging 2016', kind: 'consensus', year: 2016,
+    citation: 'Edsberg LE, Black JM, Goldberg M, McNichol L, Moore L, Sieggreen M. Revised National Pressure Ulcer Advisory Panel pressure injury staging system. J Wound Ostomy Continence Nurs. 2016;43(6):585–597. doi:10.1097/WON.0000000000000281.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5098472'
+  },
+  {
+    id: 'rcn-pinsite-2022', short: 'RCN Pin Site Care 2022', kind: 'consensus', year: 2022,
+    citation: 'Barnard K, Judd J, Little D, Moore P, Mykona N, Garrett D, on behalf of the RCN Society of Orthopaedic and Trauma Nursing. Guidance on pin site care. London: Royal College of Nursing; February 2022 (publication 009 907). Expert consensus with a 30-person survey.',
+    url: 'https://www.rcn.org.uk/-/media/Royal-College-Of-Nursing/Documents/Publications/2022/February/009-907.pdf'
+  },
+  {
+    id: 'nice-mtg43', short: 'NICE MTG43 (PICO)', kind: 'guideline', year: 2019,
+    citation: 'National Institute for Health and Care Excellence. PICO negative pressure wound dressings for closed surgical incisions. Medical technologies guidance MTG43. London: NICE; May 2019, updated August 2019.',
+    url: 'https://www.nice.org.uk/guidance/mtg43'
+  },
+  {
+    id: 'rcp-ward-round-2021', short: 'RCP Modern ward rounds 2021', kind: 'consensus', year: 2021,
+    citation: 'Royal College of Physicians, Royal College of Nursing, Royal Pharmaceutical Society, Chartered Society of Physiotherapy, NHS England. Modern ward rounds: good practice for multidisciplinary inpatient review. London: RCP; 9 June 2021.',
+    url: 'https://www.rcp.ac.uk/resources/modern-ward-rounds/'
+  },
+  {
+    id: 'li-fever-2022', short: 'Li 2022 (fever after arthroplasty)', kind: 'review', year: 2022,
+    citation: 'Li M, Lyu C, Fang Y, Shao Z, Liu K, Liu N. Characteristics and risk factors of fever after total joint arthroplasty: a single-center retrospective study. BMC Musculoskelet Disord. 2022. doi:10.1186/s12891-022-05940-3.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9652972'
   }
 ];
 

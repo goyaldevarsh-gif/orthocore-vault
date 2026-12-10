@@ -9,6 +9,7 @@ export const CATEGORIES: Category[] = [
   // Trauma: other categories
   { id: 'essentials', area: 'trauma', title: 'Practical Essentials', subtitle: 'Casts · Traction · Dressings', icon: 'Layers', secondary: true, regions: ['Casts & Splints', 'Traction', 'Wounds & Dressings'] },
   { id: 'polytrauma', area: 'trauma', title: 'Polytrauma & Emergency', subtitle: 'Initial assessment, damage control', icon: 'Siren', secondary: true, regions: ['Emergency'] },
+  { id: 'ward', area: 'trauma', title: 'Ward & Perioperative Care', subtitle: 'Ward round · VTE · Wounds · Pressure care', icon: 'Stethoscope', secondary: true, regions: ['Ward'] },
   { id: 'open-fractures', area: 'trauma', title: 'Open Fractures', subtitle: 'Classification, antibiotics, fixation', icon: 'Bandage', secondary: true, regions: ['Open fractures'] },
   { id: 'complications', area: 'trauma', title: 'Complications', subtitle: 'Non-union, malunion, infection', icon: 'TriangleAlert', secondary: true, regions: ['Complications'] },
   { id: 'paeds-trauma', area: 'trauma', title: 'Paediatric Trauma', subtitle: 'Physeal and paediatric fractures', icon: 'Baby', secondary: true, regions: ['Paediatric'] },
