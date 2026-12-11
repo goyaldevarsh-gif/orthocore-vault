@@ -586,6 +586,20 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.aaos.org/pediatricddh/'
   },
   {
+    id: 'arco-aaos-onfh-2026', short: 'ARCO/AAOS ONFH guideline 2026', kind: 'guideline', year: 2026,
+    citation: 'Association Research Circulation Osseous (ARCO). Management of Nontraumatic Osteonecrosis of the Femoral Head: Evidence-Based Clinical Practice Guideline. Executive committee: Cheng EY (chair), Cui Q, Goodman SB, Mont MA, Jones LC. Adopted by ARCO 20 January 2026; endorsed by AAOS 4 June 2026.',
+    url: 'https://new.aaos.org/globalassets/quality-and-practice-resources/external-quality-products/arco/arco-management-of-nontraumatic-osteonecrosis-ot-the-femoral-head.pdf'
+  },
+  {
+    id: 'arco-staging-2019', short: 'ARCO revised staging 2019', kind: 'consensus', year: 2020,
+    citation: 'ARCO 2019 revised staging system of osteonecrosis of the femoral head. J Arthroplasty. 2020;35(4):933–940. doi:10.1016/j.arth.2019.11.029.',
+    url: 'https://doi.org/10.1016/j.arth.2019.11.029'
+  },
+  {
+    id: 'apley10-ch6', short: 'Apley 10e, ch. 6', kind: 'textbook', year: 2018,
+    citation: 'Osteonecrosis and osteochondritis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 6, pp. 107–114.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
