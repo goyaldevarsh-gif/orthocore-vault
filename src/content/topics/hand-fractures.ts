@@ -14,6 +14,7 @@ export const handFractures: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, ASSH-graded, BOA or NICE guideline was read for hand fractures; content is McRae 4e (book only), no evidence levels. Check ASSH and BSSH (BEST guidelines) for a graded source.',
     'All content is from one textbook chapter (McRae 4e, chapter 13, pp. 263–288). No ASSH, BSSH or other guideline was opened.',
     'Angulation limits (20° and 45°) are the book’s ED rules. Hand surgeons may accept different limits.',
     'Not covered: flexor tendon injuries, nailbed injuries, fight bite treatment, hand infections and the carpus. Fight bite is only named as a warning.',

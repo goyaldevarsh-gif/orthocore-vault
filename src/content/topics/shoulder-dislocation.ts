@@ -15,6 +15,7 @@ export const shoulderDislocation: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, BOA, NICE or ESSKA graded guideline was found for first-time shoulder dislocation (not on the AAOS CPG list). Evidence shown is a 2023 trial and Apley; no body grade exists.',
     'Posterior dislocation frequency: McRae says under 10% of shoulder dislocations, Apley says under 2%; both quoted.',
     'Time limit for closed reduction of a neglected dislocation: Apley says worth trying up to 6 weeks; McRae says after about 3 weeks it may be impossible. Both quoted.',
     'Recurrence after first dislocation (17–96%, higher in the young) is from Apley; the underlying studies were not opened.',

@@ -14,6 +14,7 @@ export const elbowFracturesDislocation: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, OTA, BOA or NICE graded guideline was found for adult elbow fractures and dislocations; content is McRae 4e (book only), no evidence levels.',
     'All content is from one textbook chapter (McRae 4e, chapter 10, pp. 182–216). No AAOS, BOA or AO guideline for the adult elbow was opened.',
     'Distal humerus fractures are not covered here. The distal humerus stub remains in the app.',
     'The two-column PDF text was read; if any numeric detail looks odd (for example the Mayo age cut-off of 70 years), check it in the book.',
