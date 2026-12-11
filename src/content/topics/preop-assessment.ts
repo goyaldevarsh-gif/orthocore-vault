@@ -13,6 +13,7 @@ export const preopAssessment: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE NG45 only (no per-recommendation grade). No AAOS, BOA or ESSKA graded source was read.',
     'Content is from NICE NG45 (2016) only. It covers adults over 16 having elective surgery; trauma, emergency surgery, pregnancy, cardiothoracic and neurosurgery are excluded.',
     'ASA grade definitions, anticoagulant and antiplatelet stopping times, diabetes drug changes and frailty or cardiac risk scores are not given: no source was opened. Follow the anaesthetic team and local protocol.',
     'NG45 is UK guidance. Local practice in India often orders more tests; this topic states what the guideline recommends, not what is customary.'

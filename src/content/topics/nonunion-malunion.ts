@@ -15,6 +15,7 @@ export const nonunionMalunion: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Apley only. No AAOS, AO, OTA or BOA graded guideline was read for nonunion.',
     'All content comes from one textbook (Apley 10e, chapter 23, pp. 713 and 738–741). No fracture-union guideline (for example AAOS, NICE or an FRI consensus) was opened.',
     'Union time is a rough guide only. The book says so too.',
     'The non-union definition (9 months, and no progress in the last 3 months) is the book’s; other definitions exist.',

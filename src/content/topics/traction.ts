@@ -15,6 +15,7 @@ export const traction: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Practical guide; no body guideline with grades was found for traction technique.',
     'Traction weights and pin sites follow Apley ch. 23 and McRae ch. 18; confirm against local protocol.'
   ],
   updated: '2026-12-10',

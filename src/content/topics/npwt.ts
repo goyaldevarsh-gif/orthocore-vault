@@ -15,6 +15,7 @@ export const npwt: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE MTG43 and CG179 only; no AAOS or BOA graded source was read for NPWT settings.',
     'Pressure settings (mmHg), change interval and contraindications are deliberately not given: they were not found in a source opened for this topic. Use the device manual and your unit’s protocol.',
     'The application steps are from a nursing textbook illustration, not a guideline.'
   ],

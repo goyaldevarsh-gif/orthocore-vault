@@ -13,6 +13,7 @@ export const vteProphylaxis: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE NG89 only (no per-recommendation grade). AAOS, ACCP and ICM VTE guidance was not read; check before using for arthroplasty.',
     'This topic follows UK NICE NG89. Drug availability and local protocols in India differ: confirm the agent and duration with your unit’s policy.',
     'NG89 also lists rivaroxaban, apixaban and dabigatran as options for hip and knee replacement; doses are not given here and must come from the product label or local protocol.'
   ],
