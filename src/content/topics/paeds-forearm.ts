@@ -12,10 +12,11 @@ export const paedsForearm: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'BOAST 2021 paediatric forearm: only the web summary of the standards was read, not the full PDF. BOAST gives no evidence grade and no accepted-angulation table, so acceptable angulation by age is still from Apley only. Check the BOAST PDF.',
     'Torus fractures: NICE NG38 says no rigid cast and discharge after first assessment; Apley suggests removing the splint at 3–4 weeks. Both are shown; NICE is the newer guidance.'
   ],
   updated: '2026-12-10',
-  badges: ['NICE NG38'],
+  badges: ['BOAST 2021', 'NICE NG38'],
   quickCard: {
     look: [
       "Painful swollen wrist, sometimes dinner-fork deformity; check pulse, hand circulation and nerves. Pain out of proportion means compartment syndrome.",
@@ -42,7 +43,7 @@ export const paedsForearm: Topic = {
     'Shaft fractures with 100% displacement: fix (elastic nails or wires) even if they reduce (Apley).',
     'Always X-ray elbow and wrist; look for Monteggia in a child with an ulnar fracture.'
   ],
-  refs: ['nice-ng38', 'apley10-child-wrist', 'apley10-ch25-forearm'],
+  refs: ['boast-paeds-forearm-2021', 'nice-ng38', 'apley10-child-wrist', 'apley10-ch25-forearm'],
   sections: [
     {
       kind: 'fundamentals',
@@ -98,6 +99,18 @@ export const paedsForearm: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'table', head: ['BOAST 2021: early management of the paediatric forearm fracture'], rows: [
+          ['Have a protocol for early manipulation and casting without admission (analgesia, sedation, timely response).'],
+          ['On arrival, record radial pulse, capillary refill and radial, median and ulnar nerve function.'],
+          ['Give effective analgesia at first assessment and record pain scores often.'],
+          ['Get orthogonal (two-view) X-rays before and after manipulation.'],
+          ['Get consent from the child if competent, and from carers; document it.'],
+          ['Manipulate in a suitable monitored place, by a competent orthopaedic practitioner as defined locally.'],
+          ['Recheck and record neurovascular status before discharge.'],
+          ['Give take-home analgesia and a leaflet. Fracture clinic within 7 days of injury.'],
+          ['Consultant review of the case and images within 48 hours of injury.'],
+          ['Audit regularly, including the rate of admission for further limb procedures.']
+        ], credit: 'Courtesy: British Orthopaedic Association. BOAST Early management of the paediatric forearm fracture, May 2021 (Standards for Practice, wording shortened). BOAST states no evidence grade and gives no angulation limits; the full PDF was not read.', always: true },
         { t: 'rec', org: 'NICE NG38', strength: 'Standard', text: 'Do not use a rigid cast for torus fractures of the distal radius. Discharge after the first assessment and tell parents that further review is not usually needed.', ref: 'nice-ng38', always: true },
         { t: 'rec', org: 'NICE NG38', strength: 'Standard', text: 'Dorsally displaced distal radius fractures (including physeal) after manipulation: consider a below-elbow cast, or K-wire fixation if completely displaced (off-ended).', ref: 'nice-ng38', always: true },
         { t: 'table', head: ['Fracture', 'Plan (Apley)'], rows: [
@@ -108,7 +121,7 @@ export const paedsForearm: Topic = {
           ['Shaft 100% displaced or unstable', 'Flexible intramedullary nails or wires']
         ] }
       ],
-      refs: ['nice-ng38', 'apley10-child-wrist', 'apley10-ch25-forearm']
+      refs: ['boast-paeds-forearm-2021', 'nice-ng38', 'apley10-child-wrist', 'apley10-ch25-forearm']
     },
     {
       kind: 'surgical',
