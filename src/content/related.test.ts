@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RELATED, relatedLinks, topicsUsingCalc } from './related';
+import { RELATED, topicsUsingCalc } from './related';
 import { CALC_MAP } from './calculators';
 import { INJURY_MAP } from './immobilisation';
 import { PATHWAY_MAP } from './pathways';
