@@ -506,6 +506,15 @@ export const REFERENCES: Reference[] = [
     citation: 'The hip: osteoarthritis of the hip joint, femoroacetabular impingement, total hip arthroplasty. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 19, pp. 553–567.'
   },
   {
+    id: 'who-ssc-2009', short: 'WHO Safe Surgery Checklist', kind: 'guideline', year: 2009,
+    citation: 'World Health Organization. WHO Surgical Safety Checklist. Geneva: WHO; 2009 (Safe Surgery Saves Lives programme). Item summary read from the version 6 hospital copy (21 March 2017).',
+    url: 'https://iris.who.int/bitstream/handle/10665/44186/9789241598590_eng_Checklist.pdf'
+  },
+  {
+    id: 'apley10-ch12', short: 'Apley 10e, ch. 12', kind: 'textbook', year: 2018,
+    citation: 'Orthopaedic operations: bloodless field and tourniquet, radiation exposure, measures to reduce risk of infection. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 12, pp. 316–322.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

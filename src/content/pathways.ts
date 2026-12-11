@@ -107,6 +107,19 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'tourniquet-pathway', title: 'Can I use a tourniquet?', topic: 'theatre-safety-tourniquet',
+    summary: 'Checks before inflating, then pressure and time.', start: 'need',
+    nodes: [
+      { id: 'need', q: 'Is a tourniquet really needed to do this operation safely?', options: [{ label: 'Yes', to: 'circ' }, { label: 'No', to: 'none' }] },
+      { id: 'none', result: 'Do not use one. A tourniquet that is not needed adds swelling and risk. For hand surgery consider WALANT.', tone: 'ok', ref: 'apley10-ch12' },
+      { id: 'circ', q: 'Poor limb circulation, an arterial stent, graft or prosthesis in the limb, or a limb that is already badly swollen?', options: [{ label: 'Yes', to: 'avoid' }, { label: 'No', to: 'limb' }] },
+      { id: 'avoid', result: 'Avoid the tourniquet. Stents and grafts may not reopen fully after deflation. Plan surgery without a bloodless field or ask the vascular team.', tone: 'warn', ref: 'apley10-ch12' },
+      { id: 'limb', q: 'Which limb?', options: [{ label: 'Leg', to: 'leg' }, { label: 'Arm', to: 'arm' }] },
+      { id: 'leg', result: 'Wide pneumatic cuff over padding, edges sealed with a drape. Pressure 150 mmHg above systolic (a little more if hypertensive, obese or very muscular). Record the time. Aim for under 2 hours. Never more than 2.5 hours.', tone: 'op', ref: 'apley10-ch12' },
+      { id: 'arm', result: 'Wide pneumatic cuff over padding, edges sealed with a drape. Pressure 80 to 100 mmHg above systolic (a little more if hypertensive, obese or very muscular). Record the time. Aim for under 2 hours. Never more than 2.5 hours.', tone: 'op', ref: 'apley10-ch12' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
