@@ -651,6 +651,11 @@ export const REFERENCES: Reference[] = [
     citation: 'Tuberculosis of the cervical spine (chapter 17, The neck) and Tuberculosis of the spine, Pott paraplegia (chapter 18, The back, pp. 507–511). Tuberculosis in general: chapter 2, Infection, pp. 53–57. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
   },
   {
+    id: 'aaos-knee-surgical-2022', short: 'AAOS surgical management of knee OA 2022', kind: 'guideline', year: 2022,
+    citation: 'American Academy of Orthopaedic Surgeons. Surgical Management of Osteoarthritis of the Knee: Clinical Practice Guideline. Published 2 December 2022 (replaces the 2015 edition).',
+    url: 'https://aaos.org/smoak2cpg'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
