@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { TOPICS } from './index';
+import { hasDetailedContent, quickSummary, sectionHasMore, visibleBlocks } from './mode';
+
+const full = TOPICS.filter((t) => t.status === 'full');
+
+describe('reading modes', () => {
+  it('every section has something to show in Quick and in Detailed', () => {
+    for (const t of full) for (const s of t.sections ?? []) {
+      if (s.kind === 'references') continue;
+      expect(visibleBlocks(s, 'quick').length, `${t.id}/${s.kind}`).toBeGreaterThan(0);
+      expect(visibleBlocks(s, 'detailed').length, `${t.id}/${s.kind}`).toBeGreaterThanOrEqual(visibleBlocks(s, 'quick').length);
+    }
+  });
+  it('Detailed shows more than Quick wherever the toggle is offered', () => {
+    for (const t of full) {
+      if (!hasDetailedContent(t)) continue;
+      const q = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'quick').length, 0);
+      const d = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'detailed').length, 0);
+      expect(d, t.id).toBeGreaterThan(q);
+    }
+  });
+  it('Quick summary keeps recommendations, warnings and steps, drops prose and plain tables', () => {
+    const s = { kind: 'fundamentals', quick: [{ t: 'p', text: 'a' }, { t: 'list', items: ['x'] }, { t: 'warn', text: 'w' }, { t: 'table', head: ['h'], rows: [['r']] }, { t: 'p', text: 'b' }] } as never;
+    expect(quickSummary(s).map((b) => b.t)).toEqual(['warn']);
+    const c = { ...(s as object), kind: 'classification' } as never;
+    expect(quickSummary(c).map((b) => b.t)).toEqual(['warn', 'table']);
+    expect(sectionHasMore(s)).toBe(true);
+  });
+  it('topics with a real quick/detailed split keep their own detailed blocks', () => {
+    const s = { kind: 'fundamentals', quick: [{ t: 'p', text: 'q' }], detailed: [{ t: 'p', text: 'd' }] } as never;
+    expect(visibleBlocks(s, 'quick')).toHaveLength(1);
+    expect(visibleBlocks(s, 'detailed')).toHaveLength(2);
+  });
+});
