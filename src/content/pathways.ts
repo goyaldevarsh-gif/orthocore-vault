@@ -314,6 +314,32 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'calcaneus-pathway', title: 'Heel injury after a fall: what next?', topic: 'calcaneus-fracture',
+    summary: 'Skin first, then displacement.', start: 'skin',
+    nodes: [
+      { id: 'skin', q: 'Is the heel skin blanched, discoloured or tented by a fragment, or is it an Achilles avulsion or tongue-type fracture?', options: [{ label: 'Yes', to: 'urgent' }, { label: 'No', to: 'disp' }] },
+      { id: 'urgent', result: 'Urgent surgery (reduce and fix, often percutaneously). The skin may ulcerate and is very hard to reconstruct.', tone: 'warn', ref: 'mcrae4-ch22' },
+      { id: 'disp', q: 'On lateral X-ray and CT: is the fracture displaced or intra-articular with a flat Böhler angle?', options: [{ label: 'No, extra-articular or undisplaced', to: 'boot' }, { label: 'Yes, displaced', to: 'who' }] },
+      { id: 'boot', result: 'Below-knee backslab then boot and crutches. Non-weight-bearing until union at 6 to 10 weeks. Fracture clinic.', tone: 'ok', ref: 'mcrae4-ch22' },
+      { id: 'who', q: 'Young, healthy non-smoker without diabetes or vascular disease?', options: [{ label: 'Yes', to: 'surg' }, { label: 'No', to: 'risk' }] },
+      { id: 'surg', result: 'Surgery is likely to give a better outcome. Backslab, elevate and wait 5 to 14 days until skin wrinkles. Then fix by extended lateral or sinus tarsi approach.', tone: 'op', ref: 'mcrae4-ch22' },
+      { id: 'risk', result: 'Higher risk of wound problems. Discuss with the foot and ankle surgeon: boot or surgery. Consider primary fusion if the posterior facet is very comminuted.', tone: 'op', ref: 'mcrae4-ch22' }
+    ]
+  },
+  {
+    id: 'lisfranc-pathway', title: 'Painful midfoot after a twist: Lisfranc injury?', topic: 'lisfranc-injury',
+    summary: 'From the examination to boot or surgery.', start: 'deform',
+    nodes: [
+      { id: 'deform', q: 'Is there gross deformity of the midfoot?', options: [{ label: 'Yes', to: 'red' }, { label: 'No', to: 'xr' }] },
+      { id: 'red', result: 'Reduce under sedation (traction on the forefoot, pressure on the metatarsal bases), backslab, and refer to orthopaedics.', tone: 'warn', ref: 'mcrae4-ch22' },
+      { id: 'xr', q: 'Do the foot X-rays show displacement at the tarsometatarsal joint or a fleck at the second metatarsal base?', options: [{ label: 'Clear displacement', to: 'ortho' }, { label: 'Fleck or doubt', to: 'sus' }, { label: 'Normal, and no sole bruising', to: 'sprain' }] },
+      { id: 'ortho', result: 'Refer to orthopaedics. Operative: reduce, medial column screws, lateral column wires.', tone: 'op', ref: 'mcrae4-ch22' },
+      { id: 'sus', q: 'Stress view, CT or MRI: is there instability or displacement?', options: [{ label: 'Yes', to: 'ortho' }, { label: 'No', to: 'boot' }] },
+      { id: 'boot', result: 'Non-weight-bearing boot with regular X-ray review. Repeat films before weight-bearing.', tone: 'ok', ref: 'mcrae4-ch22' },
+      { id: 'sprain', result: 'Midfoot sprain. Symptomatic care in a boot. Return if pain persists. Remember sole bruising or inability to weight-bear means look again.', tone: 'ok', ref: 'mcrae4-ch22' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
