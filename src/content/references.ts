@@ -516,6 +516,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-ch2', short: 'Apley 10e, ch. 2', kind: 'textbook', year: 2018,
     citation: 'Infection: acute osteomyelitis, subacute osteomyelitis, acute suppurative arthritis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 2, pp. 33–50.'
+  },
+  {
+    id: 'apley10-ch31', short: 'Apley 10e, ch. 31', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the knee and leg: tibial plateau fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 31, pp. 924–929.'
   }
 ];
 
