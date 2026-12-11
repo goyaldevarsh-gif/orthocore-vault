@@ -14,6 +14,7 @@ export const lisfrancInjury: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, AOFAS, OTA, BOA or NICE graded guideline was found for Lisfranc injury; content is McRae 4e (book only).',
     'All content is from one textbook chapter (McRae 4e, chapter 22, pp. 548–554). No AO, AOFAS or other guideline was opened.',
     'The book gives no measurements for X-ray diastasis (for example the gap between the first and second metatarsal). The thresholds some surgeons use are not included.',
     'Metatarsal fractures and fifth metatarsal base zones are not covered here.',

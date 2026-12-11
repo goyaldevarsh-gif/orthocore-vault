@@ -14,6 +14,7 @@ export const calcaneusFracture: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, AOFAS, OTA, BOA or NICE graded guideline was found for calcaneus fractures; content is McRae 4e (book only).',
     'All content is from one textbook chapter (McRae 4e, chapter 22, pp. 531–548). No AO, BOA or other guideline was opened.',
     'The book says indications for surgery remain somewhat controversial. No trial data are quoted. The surgical indication is shown as the book gives it.',
     'Bohler normal value: the text says more than 20°, the figure shows 20 to 40°. Both are shown.',
