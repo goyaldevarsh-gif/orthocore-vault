@@ -508,6 +508,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
+  },
+  {
+    id: 'mcrae4-ch14', short: 'McRae 4e, ch. 14', kind: 'textbook', year: 2024,
+    citation: 'Spine: principles of management of major spinal trauma; clearing the cervical spine; radiological assessment; atlanto-occipital, atlanto-axial and subaxial cervical injuries. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 14, pp. 294–312.'
   }
 ];
 

@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-cspine', date: '2026-12-11', kind: 'New topic', title: 'Cervical spine injury', text: 'Neck injury pathway (clear, image or refer), how to read the lateral film, C1, C2 and C3 to C7 injury types and treatment, with McRae figures.', topic: 'cervical-spine-injury' },
   { id: 'n-2026-12-11-hipoa', date: '2026-12-11', kind: 'New topic', title: 'Hip osteoarthritis and total hip replacement', text: 'Hip pain pathway, when to refer for replacement, causes (dysplasia, impingement), cemented vs uncemented, bearings, complications; NICE NG226 and Apley figures.', topic: 'hip-osteoarthritis-tha' },
   { id: 'n-2026-12-11-nails', date: '2026-12-11', kind: 'New topic', title: 'Intramedullary nails: types and how they work', text: 'Tibial, femoral, proximal femoral and humeral nails; static vs dynamic locking; reaming tips; which-nail pathway with Tanna figures. Single textbook source, flagged in the Review checklist.', topic: 'intramedullary-nails' },
   { id: 'n-2026-12-11-nails', date: '2026-12-11', kind: 'New topic', title: 'Intramedullary nails: types and how they work', text: 'Tibial, femoral, proximal femoral and humeral nails; static vs dynamic locking; reaming tips; which-nail pathway with Tanna figures. Single textbook source, flagged in the Review checklist.', topic: 'intramedullary-nails' },
