@@ -1007,9 +1007,9 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 }
 
 /* Related tools / topics ("Use now") */
-.related { margin: 14px 0; }
+.related { margin: 14px 0; min-width: 0; max-width: 100%; }
 .related-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #5b6b7a); margin-bottom: 6px; }
-.related-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.related-row { min-width: 0; max-width: 100%; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .related-row::-webkit-scrollbar { display: none; }
 .related-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line, #d6dde3); background: var(--card, #fff); color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .related-chip.k-tool, .related-chip.k-pathway { border-color: var(--teal); color: var(--teal); }
@@ -1020,3 +1020,4 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .ai-fab { position: fixed; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 30; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--teal-d); color: #fff; font-weight: 700; font-size: .92rem; box-shadow: 0 4px 14px rgb(13 148 136 / .35); }
 .ai-fab.up { bottom: calc(env(safe-area-inset-bottom) + 76px); }
 [data-theme='dark'] .ai-fab { background: var(--teal); color: #062925; }
+@media (max-width: 360px) { .readbar { gap: 2px; padding: 4px; } .readbar .rb-sep { margin: 0; } .readbar button { min-width: 32px; padding: 0 4px; } }
