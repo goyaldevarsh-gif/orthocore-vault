@@ -4,6 +4,7 @@ import { RefLink } from '../components/Blocks';
 import { PageHead } from '../components/ui';
 import { CALC_MAP, type Field, type Values } from '../content/calculators';
 import { TOPIC_MAP } from '../content';
+import { topicsUsingCalc } from '../content/related';
 
 function FieldView({ f, v, set }: { f: Field; v: Values; set: (id: string, n: number | undefined) => void }) {
   if (f.kind === 'number') {
@@ -42,7 +43,7 @@ export function CalcPage() {
   const set = (k: string, n: number | undefined) => setV((old) => ({ ...old, [k]: n }));
   const shown = c.fields.filter((f) => !f.showIf || f.showIf(v));
   const r = c.compute(v);
-  const topic = c.topic ? TOPIC_MAP[c.topic] : undefined;
+  const usedIn = [...new Set([...(c.topic ? [c.topic] : []), ...topicsUsingCalc(c.id)])].filter((t) => TOPIC_MAP[t]);
   return (
     <div className="page">
       <PageHead eyebrow="Clinical tool" title={c.title} sub={c.sub} />
@@ -60,8 +61,13 @@ export function CalcPage() {
       {c.caveat && <p className="tiny muted calc-caveat">{c.caveat}</p>}
       <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
         <button className="btn ghost" onClick={() => setV({})}>Reset</button>
-        {topic && <Link className="btn ghost" to={`/topic/${topic.id}`}>Read {topic.title}</Link>}
       </div>
+      {usedIn.length > 0 && (
+        <nav className="related" aria-label="Used in">
+          <div className="related-title">Used in</div>
+          <div className="related-row">{usedIn.map((t) => <Link key={t} to={`/topic/${t}`} className="related-chip k-topic">{TOPIC_MAP[t].title}</Link>)}</div>
+        </nav>
+      )}
       <p className="tiny muted">A decision aid, not a substitute for clinical judgement. Check against local protocol.</p>
     </div>
   );
