@@ -1022,3 +1022,11 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 [data-theme='dark'] .ai-fab { background: var(--teal); color: #062925; }
 @media (max-width: 360px) { .readbar { gap: 2px; padding: 4px; } .readbar .rb-sep { margin: 0; } .readbar button { min-width: 32px; padding: 0 4px; } }
 .search-bar .icon-btn.on { background: var(--teal); color: #fff; border-radius: 999px; }
+
+/* Lighter Home: no eyebrow/subline, compact small cards in one row each */
+.home3 .h3-hero { padding: 22px 20px 42px; }
+.home3 .h3-hero h1 { margin: 0; }
+.home3 .h3-small { gap: 10px; }
+.home3 .h3-small a { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 14px 12px; text-align: left; }
+.home3 .h3-small svg { margin: 0; flex: none; }
+.home3 .h3-small b { font-size: .88rem; }

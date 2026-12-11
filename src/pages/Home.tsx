@@ -51,9 +51,7 @@ export function HomePage() {
       </header>
 
       <section className="h3-hero">
-        <div className="h3-eyebrow">The orthopaedic knowledge vault</div>
         <h1>Evidence. Knowledge. Practice.</h1>
-        <p>Trauma | Arthroscopy | Arthroplasty | Subspecialties</p>
       </section>
 
       <div className="home-search h3-search">
