@@ -16,7 +16,7 @@ export const antibioticProphylaxisTxa: Topic = {
     'NICE NG125 says to use the local antibiotic formulary: no antibiotic names or doses are given here. Use your hospital protocol.',
     'The TXA guideline covers primary hip and knee replacement only. It does not give doses. It is not evidence for trauma, spine or revision surgery.',
     'Consent for surgery is not covered: no source was opened. The WHO safe surgery checklist is a separate planned topic.',
-    'WHO 2018 SSI guidelines were not opened for this topic; only NICE NG125 statements are used.'
+    'WHO 2018 surgical site infection (SSI) guidelines were not opened for this topic; only NICE NG125 statements are used.'
   ],
   updated: '2026-12-11',
   badges: ['NICE NG125', 'AAHKS TXA'],
@@ -34,7 +34,7 @@ export const antibioticProphylaxisTxa: Topic = {
     ],
     flags: [
       'Do not use wound irrigation or intracavity lavage to reduce infection.',
-      'TXA: no extra VTE risk in patients without a clot history. With prior VTE, MI, stroke or stent: decide individually with the team.'
+      'TXA: no extra venous thromboembolism (VTE) risk in patients without a clot history. With prior VTE, myocardial infarction (MI), stroke or stent: decide individually with the team.'
     ],
     numbers: [
       'Antibiotic dose is repeated only if surgery runs past the half-life.',
@@ -82,7 +82,7 @@ export const antibioticProphylaxisTxa: Topic = {
           ['Single or multiple doses?', 'Multiple IV or oral doses do not change blood loss or transfusion compared with one dose', 'Strong'],
           ['Timing?', 'IV TXA before incision probably reduces blood loss and transfusion more than after incision; evidence inconsistent', 'Moderate'],
           ['Clot risk, no history?', 'TXA does not increase VTE risk compared with placebo', 'Strong'],
-          ['Clot risk, prior VTE, heart attack, stroke, TIA or stent?', 'High-quality data are scarce and do not show higher risk. Decide for each patient with a multidisciplinary team', 'Moderate'],
+          ['Clot risk, prior VTE, heart attack, stroke, transient ischaemic attack (TIA) or stent?', 'High-quality data are scarce and do not show higher risk. Decide for each patient with a multidisciplinary team', 'Moderate'],
           ['Arterial events?', 'No evidence of increase compared with placebo; data limited', 'Moderate']
         ], credit: 'Tranexamic acid use in total joint arthroplasty, clinical practice guideline (AAHKS, ASRA, AAOS, Hip Society, Knee Society), J Arthroplasty 2018;33:3065–3069.', always: true }
       ],

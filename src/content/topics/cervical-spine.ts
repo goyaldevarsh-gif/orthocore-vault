@@ -104,7 +104,7 @@ export const cervicalSpine: Topic = {
       ],
       detailed: [
         { t: 'figure', src: 'figures/mcrae-14-22-facet-dislocation.webp', caption: 'C6/C7 facet joint dislocation: abnormal lateral view, and the same film with lines showing loss of facet alignment and of the anterior vertebral line.', credit: MCRAE('14.22', '311') },
-        { t: 'p', text: 'In an unconscious adult, the spine can be cleared with a fine-slice (2–3 mm) helical CT reported by a consultant musculoskeletal or neuroradiologist. In children under 16 CT alone is not adequate because ligament injuries are more common (McRae, SCIWORA).' }
+        { t: 'p', text: 'In an unconscious adult, the spine can be cleared with a fine-slice (2–3 mm) helical CT reported by a consultant musculoskeletal or neuroradiologist. In children under 16 CT alone is not adequate because ligament injuries are more common (McRae, spinal cord injury without radiographic abnormality (SCIWORA)).' }
       ],
       refs: ['mcrae4-ch14']
     },

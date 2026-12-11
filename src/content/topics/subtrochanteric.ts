@@ -146,7 +146,7 @@ export const subtrochanteric: Topic = {
     {
       kind: 'postop',
       quick: [
-        { t: 'rec', org: 'AAOS 2021', strength: 'Strong', text: 'Give tranexamic acid to reduce blood loss and transfusion. Use VTE prophylaxis.', ref: 'aaos-hip-2021', always: true },
+        { t: 'rec', org: 'AAOS 2021', strength: 'Strong', text: 'Give tranexamic acid to reduce blood loss and transfusion. Use venous thromboembolism (VTE) prophylaxis.', ref: 'aaos-hip-2021', always: true },
         { t: 'rec', org: 'NICE CG124', strength: 'Standard', text: 'Operate so that the patient can bear full weight without restriction straight after surgery.', ref: 'nice-cg124' },
         { t: 'list', items: [
           'Check haemoglobin and fluids (more blood loss than other hip fractures).',
@@ -173,7 +173,7 @@ export const subtrochanteric: Topic = {
           ['Non-union, implant failure', 'Risk of delayed or non-union 7–20%; higher in bisphosphonate-related fractures. Needs correction of deformity, renewed fixation and grafting'],
           ['Malunion', 'Prevented by anatomical reduction before fixation'],
           ['Fracture at the tip of a short nail', 'One reason long nails are preferred'],
-          ['General', 'Delirium, pneumonia, DVT/PE, pressure sores; delay beyond 24–36 h raises mortality']
+          ['General', 'Delirium, pneumonia, deep vein thrombosis (DVT)/PE, pressure sores; delay beyond 24–36 h raises mortality']
         ], credit: 'Apley & Solomon 10e, ch. 30.', always: true }
       ],
       refs: ['apley10-ch30']

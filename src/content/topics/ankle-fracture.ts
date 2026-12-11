@@ -21,6 +21,7 @@ export const ankleFracture: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   quickCard: {
+    basis: 'BOAST ankle fractures 2016 · AIM trial 2016 · Ottawa ankle rules (Stiell 1993) · Apley 10e',
     look: [
       "Twisting injury. Note diabetes, neuropathy, smoking, vascular disease. Check skin (tenting, blisters), pulses and sensation before and after reduction; palpate both malleoli, the whole fibula and the 5th metatarsal base.",
       "True lateral and mortise views; image the whole leg if Maisonneuve is possible; CT for a posterior malleolar fragment."
@@ -36,7 +37,7 @@ export const ankleFracture: Topic = {
     ],
     numbers: [
       "Medial clear space wider than the space above the talus (about 4 mm) means deltoid injury.",
-      "AIM trial (over 60): casting vs surgery gave the same function; wound problems 1% vs 10%, malunion 15% vs 3%."
+      "Ankle Injury Management (AIM) trial (over 60): casting vs surgery gave the same function; wound problems 1% vs 10%, malunion 15% vs 3%."
     ]
   },
   keyPoints: [

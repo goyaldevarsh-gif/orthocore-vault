@@ -86,7 +86,7 @@ export const halluxValgus: Topic = {
           { title: 'Take a standing X-ray', text: 'Weight-bearing views show the true angles.' },
           { title: 'Intermetatarsal angle (IMA)', text: 'Draw a line along the middle of the first metatarsal and one along the middle of the second metatarsal. The angle between them is the IMA. Normal is under 9°.' },
           { title: 'Hallux valgus angle (HVA)', text: 'Draw a line along the middle of the proximal phalanx of the big toe and compare it with the first metatarsal line. Normal is under 15°.' },
-          { title: 'Check congruence', text: 'Draw a line across each articular surface of the first MTP joint. Parallel and centred means congruent. Tilted or off-centre means incongruent or subluxed.' }
+          { title: 'Check congruence', text: 'Draw a line across each articular surface of the first metatarsophalangeal (MTP) joint. Parallel and centred means congruent. Tilted or off-centre means incongruent or subluxed.' }
         ], always: true },
         { t: 'figure', src: 'figures/apley-21-23-hallux-valgus-xray.webp', caption: 'Hallux valgus on X-ray. (a) The intermetatarsal angle and the hallux valgus angle. (b) Normal joint surfaces. (c) Congruent hallux valgus. (d) Deviated type. (e) Subluxed type.', credit: APLEY('21.23', '627'), always: true }
       ],

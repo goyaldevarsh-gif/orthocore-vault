@@ -14,8 +14,9 @@ export const acl: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
   quickCard: {
+    basis: 'AAOS ACL guideline 2022 · Panther consensus 2020 · KANON trial 2010 · STABILITY trial 2020 · Apley 10e',
     look: [
-      "Non-contact twisting or landing injury, a pop, haemarthrosis within hours. Lachman is the most useful acute test (compare sides); pivot shift is specific but often needs anaesthesia. Examine collaterals, PCL, posterolateral corner, menisci.",
+      "Non-contact twisting or landing injury, a pop, haemarthrosis within hours. Lachman is the most useful acute test (compare sides); pivot shift is specific but often needs anaesthesia. Examine collaterals, posterior cruciate ligament (PCL), posterolateral corner, menisci.",
       "X-ray for fracture, Segond fracture, tibial spine avulsion; MRI confirms the tear and shows menisci, cartilage and the lateral femoral condyle/posterolateral tibia bone bruise."
     ],
     act: [
@@ -109,7 +110,7 @@ export const acl: Topic = {
             ['Complete tear', 'Ligament discontinuous; usually functionally incompetent'],
             ['Partial tear', 'One bundle or partial thickness; stability depends on the remaining fibres'],
             ['Bony avulsion', 'Tibial spine avulsion, typical in adolescents; displaced = fix'],
-            ['Isolated vs combined', 'Combined with meniscus, MCL, PLC or multiligament injury']
+            ['Isolated vs combined', 'Combined with meniscus, medial collateral ligament (MCL), posterior ligamentous complex (PLC) or multiligament injury']
           ] },
         { t: 'p', text: 'Clinical laxity is often graded by side-to-side Lachman translation (grade 1 ≈ 3–5 mm, 2 ≈ 6–10 mm, 3 >10 mm). Combined and multiligament injuries change the plan more than any grade.' }
       ],
@@ -144,7 +145,7 @@ export const acl: Topic = {
       detailed: [
         { t: 'steps', items: [
           { title: 'Examination under anaesthesia', text: 'Lachman, pivot shift, collaterals and posterolateral corner before inflating the tourniquet.' },
-          { title: 'Graft harvest', text: 'Hamstring (semitendinosus ± gracilis), BPTB or quadriceps tendon; aim for adequate diameter.' },
+          { title: 'Graft harvest', text: 'Hamstring (semitendinosus ± gracilis), bone–patellar tendon–bone (BPTB) or quadriceps tendon; aim for adequate diameter.' },
           { title: 'Diagnostic arthroscopy', text: 'Treat meniscal and chondral lesions; repair menisci where possible.' },
           { title: 'Anatomic tunnels', text: 'Femoral and tibial tunnels within the native footprints; avoid a vertical, high femoral tunnel.' },
           { title: 'Pass, tension, fix', text: 'Cycle the knee, fix the graft (interference screw, suspensory device); check for notch impingement in extension.' }
@@ -173,7 +174,7 @@ export const acl: Topic = {
         { t: 'table', head: ['Phase', 'Goals'],
           rows: [
             ['0–2 weeks', 'Full extension, quads control, swelling down'],
-            ['2–12 weeks', 'Normal gait, ROM, closed-chain strengthening, balance'],
+            ['2–12 weeks', 'Normal gait, range of movement (ROM), closed-chain strengthening, balance'],
             ['3–6 months', 'Running, strength symmetry, plyometrics'],
             ['6–9+ months', 'Sport-specific drills, hop testing, return-to-sport decision']
           ],

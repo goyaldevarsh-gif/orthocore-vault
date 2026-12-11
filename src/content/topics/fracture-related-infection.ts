@@ -57,7 +57,7 @@ export const fractureRelatedInfection: Topic = {
           ['Fistula, sinus or wound breakdown with a connection to the bone or implant', 'Redness, swelling, warmth'],
           ['Pus from the wound, or pus seen at surgery', 'Fever of 38.3°C or more'],
           ['The same bacteria from 2 or more separate deep tissue or implant samples', 'New, increasing or persistent wound drainage after the first few days'],
-          ['Bacteria seen in deep tissue on a special stain', 'Raised white cell count, CRP or ESR'],
+          ['Bacteria seen in deep tissue on a special stain', 'Raised white cell count, C-reactive protein (CRP) or ESR'],
           ['More than 5 polymorphs per high-power field on histology', 'Implant loosening, bone lysis, non-union, sequestrum or periosteal new bone on imaging']
         ], credit: 'Govaert GAM, Kuehl R, Atkins BL, et al. Diagnosing fracture-related infection: current concepts and recommendations. J Orthop Trauma 2020;34:8–17 (CC BY 4.0). Summarised.', always: true },
         { t: 'warn', text: 'Suggestive signs alone do not prove infection. Many are normal in the first days after surgery. Look for signs that continue or are new after the first few days.', always: true }

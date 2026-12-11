@@ -117,7 +117,7 @@ export const hipOaTha: Topic = {
       quick: [
         { t: 'pathway', id: 'hip-oa-treatment', label: 'Hip OA: non-surgical care or replacement?', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not exclude anyone from referral for joint replacement because of age, sex, smoking, comorbidities or weight. Explain that these change the surgical risk.', ref: 'nice-ng226', always: true },
-        { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not offer: glucosamine, strong opioids, hyaluronan injections, acupuncture or dry needling, TENS, ultrasound, interferential, laser or shortwave therapy, or arthroscopic lavage and debridement.', ref: 'nice-ng226', always: true },
+        { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not offer: glucosamine, strong opioids, hyaluronan injections, acupuncture or dry needling, transcutaneous electrical nerve stimulation (TENS), ultrasound, interferential, laser or shortwave therapy, or arthroscopic lavage and debridement.', ref: 'nice-ng226', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Warn that pain may rise at first when starting exercise, but regular long-term exercise reduces pain and improves function. Consider supervised sessions and structured programmes with education.', ref: 'nice-ng226' },
         { t: 'pearl', text: 'Hip OA often responds well to exercise and a walking stick in the opposite hand. It can also worsen quickly, so review. Occasionally severe hip OA settles by itself, but this cannot be predicted (Apley).' }
       ],
@@ -181,7 +181,7 @@ export const hipOaTha: Topic = {
           'Aseptic loosening: start-up pain in the groin or thigh when first putting weight on the leg; X-ray shows progressive lucency around the implant, cement fracture or change in position. Under 10% at 15 years with modern fixation.',
           'Osteolysis is bone loss from wear particles and can be silent: check the X-ray.',
           'Periprosthetic fracture: fix if the implant is still fixed; revise if the fracture loosens the implant.',
-          'Heterotopic bone: in high-risk patients (diffuse idiopathic skeletal hyperostosis, ankylosing spondylitis) consider an NSAID course or a single dose of radiotherapy.'
+          'Heterotopic bone: in high-risk patients (diffuse idiopathic skeletal hyperostosis, ankylosing spondylitis) consider a non-steroidal anti-inflammatory drug (NSAID) course or a single dose of radiotherapy.'
         ], always: true }
       ],
       refs: ['apley10-ch19']

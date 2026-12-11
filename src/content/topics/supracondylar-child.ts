@@ -20,6 +20,7 @@ export const supracondylarChild: Topic = {
   updated: '2026-12-10',
   badges: ['BOAST 2020', 'AAOS', 'ICMR India', 'Gartland'],
   quickCard: {
+    basis: 'BOAST supracondylar 2020 · AAOS paediatric supracondylar guideline 2011 · ICMR STW 2022 · Apley 10e',
     look: [
       "Swollen elbow, S-shaped deformity if displaced backwards. Document radial pulse, capillary refill and radial, median (including AIN) and ulnar nerve function at presentation and before surgery. Pain on passive finger extension suggests ischaemia.",
       "Lateral view shows it best; the anterior humeral line should pass through the middle of the capitellum. Gartland I undisplaced, II angulated, III completely displaced, IV anterior."
@@ -119,7 +120,7 @@ export const supracondylarChild: Topic = {
         ] },
         { t: 'table', head: ['Type', 'Plan (Apley)'], rows: [
           ['I', 'Splint or cast at 90°, neutral rotation, sling. X-ray at 5–7 days. 3 weeks'],
-          ['IIA', 'Closed reduction under GA; K-wires if flexion threatens circulation or reduction is unstable'],
+          ['IIA', 'Closed reduction under general anaesthesia (GA); K-wires if flexion threatens circulation or reduction is unstable'],
           ['IIB, III', 'Closed reduction under GA as soon as possible and percutaneous K-wires'],
           ['Open reduction', 'Irreducible, open fracture, or vascular injury']
         ] }

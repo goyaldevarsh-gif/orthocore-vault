@@ -20,12 +20,13 @@ export const forearmShaft: Topic = {
   updated: '2026-12-10',
   badges: ['AO Surgery Reference', 'Monteggia', 'Galeazzi'],
   quickCard: {
+    basis: 'Apley 10e (ch. 25) · AO Surgery Reference (forearm shaft plating)',
     look: [
       "Check pulse, hand circulation and nerves; repeat checks for compartment syndrome (pain out of proportion; a pulse does not exclude it). Monteggia: lateral elbow pain; Galeazzi: prominent tender distal ulna.",
       "Include elbow and wrist on every forearm X-ray; the radial head should point to the capitellum in every view. Tender ulna with a normal film: repeat in 1–2 weeks."
     ],
     act: [
-      "Adult both-bone fracture: ORIF with compression plates, separate approach for each bone. Isolated displaced radius: plate.",
+      "Adult both-bone fracture: open reduction and internal fixation (ORIF) with compression plates, separate approach for each bone. Isolated displaced radius: plate.",
       "Child both-bone: above-elbow cast with the elbow at 90°; flexible nails if 100% displaced or unstable.",
       "Monteggia (adult or complete ulnar fracture): plate the ulna to full length; open the radial head only if it stays out. Galeazzi: plate the radius, then test the DRUJ."
     ],
@@ -112,7 +113,7 @@ export const forearmShaft: Topic = {
         { t: 'table', head: ['DRUJ after plating radius (Galeazzi)', 'Action'], rows: [
           ['Reduced and stable', 'Rest a few days, then active movement; check DRUJ over 6 weeks'],
           ['Reduced but unstable', 'Above-elbow cast in position of stability (usually supination) ± transverse K-wire, 6 weeks; fix large ulnar styloid fragment'],
-          ['Irreducible', 'Open reduction, remove interposed tissue, repair TFCC and capsule, immobilise 6 weeks']
+          ['Irreducible', 'Open reduction, remove interposed tissue, repair triangular fibrocartilage complex (TFCC) and capsule, immobilise 6 weeks']
         ], credit: 'Apley & Solomon 10e, p. 795.' }
       ],
       refs: ['apley10-ch25-forearm']

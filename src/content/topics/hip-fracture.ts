@@ -165,7 +165,7 @@ export const hipFracture: Topic = {
       kind: 'postop',
       quick: [
         { t: 'rec', org: 'NICE CG124', strength: 'Standard', text: 'Operate so that the patient can bear full weight without restriction straight after surgery.', ref: 'nice-cg124', always: true },
-        { t: 'rec', org: 'AAOS 2021', strength: 'Strong', text: 'Give tranexamic acid to reduce blood loss and transfusion. Use VTE prophylaxis. Spinal or general anaesthesia are both appropriate.', ref: 'aaos-hip-2021' },
+        { t: 'rec', org: 'AAOS 2021', strength: 'Strong', text: 'Give tranexamic acid to reduce blood loss and transfusion. Use venous thromboembolism (VTE) prophylaxis. Spinal or general anaesthesia are both appropriate.', ref: 'aaos-hip-2021' },
         { t: 'list', items: [
           'In asymptomatic patients a transfusion threshold no higher than 8 g/dL is suggested (AAOS, moderate).',
           'Paracetamol regularly, opioids as needed; continue delirium screening, pressure-area, bowel and bladder care.',
@@ -194,7 +194,7 @@ export const hipFracture: Topic = {
           ['Osteonecrosis', 'About 30% after displaced and 10% after undisplaced fractures; X-ray changes may take up to 18 months. Over 45 years: joint replacement'],
           ['Non-union', 'More than 30% of femoral neck fractures; higher when severely displaced. Young: osteotomy, or revise fixation with bone graft. Elderly: joint replacement'],
           ['After arthroplasty', 'Dislocation (2–20% after total hip), infection, periprosthetic fracture, embolism, acetabular erosion'],
-          ['General', 'Delirium, pneumonia, DVT/PE, pressure sores. About half of survivors over 80 do not regain independent walking']
+          ['General', 'Delirium, pneumonia, deep vein thrombosis (DVT)/PE, pressure sores. About half of survivors over 80 do not regain independent walking']
         ], credit: 'Apley & Solomon 10e, ch. 30.', always: true }
       ],
       refs: ['apley10-ch30']

@@ -19,6 +19,7 @@ export const pressureUlcers: Topic = {
   updated: '2026-12-10',
   badges: ['NICE CG179', 'NPIAP'],
   quickCard: {
+    basis: 'NICE CG179 (2014) · NPIAP staging 2016',
     look: [
       "Document a risk assessment on admission (Braden, Waterlow or Norton with clinical judgement); check pressure areas for colour change, heat, firmness and moisture; test non-blanching erythema.",
       "Categorise any ulcer (NPUAP-EPUAP) at each assessment; record surface area and depth."

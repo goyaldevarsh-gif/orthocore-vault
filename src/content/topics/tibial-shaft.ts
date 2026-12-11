@@ -18,6 +18,7 @@ export const tibialShaft: Topic = {
   updated: '2026-12-10',
   badges: ['Tscherne', 'Gustilo'],
   quickCard: {
+    basis: 'Apley 10e (ch. 31). Textbook only; no tibial-shaft guideline opened',
     look: [
       "Look for bruising, severe swelling, tented or crushed skin and wounds. Pulses, sensation and toe movement; note deformity before splinting; always think compartment syndrome.",
       "X-ray the whole tibia and fibula with knee and ankle; record level, angulation and displacement. Grade closed injuries (Tscherne) and open ones (Gustilo)."
@@ -52,7 +53,7 @@ export const tibialShaft: Topic = {
           'Twisting force: spiral fractures of both bones at different levels. Angulation: transverse or short oblique at the same level.',
           'Direct high-energy injury (often motorcycle) crushes or splits the skin.',
           'Long oblique fractures shorten; butterfly fragments angulate towards the butterfly; comminuted fractures are least stable.',
-          'Patient factors (comorbidity, smoking, BMI, function) also shape the decision.'
+          'Patient factors (comorbidity, smoking, body mass index (BMI), function) also shape the decision.'
         ], always: true }
       ],
       refs: ['apley10-ch31-tibia']
@@ -78,7 +79,7 @@ export const tibialShaft: Topic = {
     {
       kind: 'classification',
       quick: [
-        { t: 'table', head: ['Tscherne (closed)', 'Skin lesion'], rows: [
+        { t: 'table', head: ['Tscherne grade (closed fracture; IC = integument closed)', 'Skin lesion'], rows: [
           ['IC1', 'No skin lesion'],
           ['IC2', 'Contusion, no laceration'],
           ['IC3', 'Circumscribed degloving'],
@@ -118,7 +119,7 @@ export const tibialShaft: Topic = {
         ], always: true },
         { t: 'list', items: [
           'Open fractures: antibiotics until soft-tissue closure or 72 hours maximum, whichever is sooner.',
-          'Photograph the wound in ED, then cover it with a sterile dressing.',
+          'Photograph the wound in the emergency department (ED), then cover it with a sterile dressing.',
           'Gustilo I, II, IIIA: locked nail is acceptable if definitive cover is achieved at debridement.',
           'More severe: temporary spanning fixator or plate; convert to nail at definitive cover, ideally within 5 days.'
         ] }

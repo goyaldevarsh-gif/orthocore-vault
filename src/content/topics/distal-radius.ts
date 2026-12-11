@@ -14,8 +14,9 @@ export const distalRadius: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
   quickCard: {
+    basis: 'AAOS/ASSH distal radius guideline 2020 · BOAST 2017 · DRAFFT 2014 · CROSSFIRE 2021',
     look: [
-      "Fall on outstretched hand or high energy. Check skin (a wound means open fracture), median nerve and pulse before and after reduction; look at scaphoid, elbow and DRUJ.",
+      "Fall on outstretched hand or high energy. Check skin (a wound means open fracture), median nerve and pulse before and after reduction; look at scaphoid, elbow and distal radioulnar joint (DRUJ).",
       "PA and true lateral wrist; CT if the joint surface is unclear. Repeat X-ray at 1–2 weeks if the pattern is unstable."
     ],
     act: [
@@ -60,7 +61,7 @@ export const distalRadius: Topic = {
       ],
       detailed: [
         { t: 'p', text: 'The common low-energy pattern breaks at the corticocancellous junction about 2–3 cm above the joint. The distal fragment collapses into dorsal tilt, dorsal displacement, radial deviation and shortening: the "dinner-fork" deformity. In young adults the same region fails through high-energy axial loading, so the joint surface (lunate and scaphoid facets, sigmoid notch) is more often split or impacted.' },
-        { t: 'p', text: 'Think of the wrist as three columns. The radial column (radial styloid) is the buttress for the carpus; the intermediate column (lunate facet and sigmoid notch) carries load and forms the DRUJ; the ulnar column (ulna, TFCC) is the pivot for rotation. A volar-ulnar lunate facet fragment is small but critical: if it is not captured, the carpus subluxes volarly.' },
+        { t: 'p', text: 'Think of the wrist as three columns. The radial column (radial styloid) is the buttress for the carpus; the intermediate column (lunate facet and sigmoid notch) carries load and forms the DRUJ; the ulnar column (ulna, triangular fibrocartilage complex (TFCC)) is the pivot for rotation. A volar-ulnar lunate facet fragment is small but critical: if it is not captured, the carpus subluxes volarly.' },
         { t: 'pearl', text: 'Ligament injuries (scapholunate, TFCC) travel with distal radius fractures and are easily missed because the radiographs may look normal once the fracture is reduced. Re-examine the carpus on every check film.' }
       ],
       refs: ['apley10-wrist', 'ao-sr-distal-forearm']
@@ -156,7 +157,7 @@ export const distalRadius: Topic = {
       ],
       detailed: [
         { t: 'steps', items: [
-          { title: 'Approach (modified Henry)', text: 'Through the floor of the FCR sheath, radial artery retracted radially, median nerve and palmar cutaneous branch protected ulnarly. Release pronator quadratus from its radial border.' },
+          { title: 'Approach (modified Henry)', text: 'Through the floor of the flexor carpi radialis (FCR) sheath, radial artery retracted radially, median nerve and palmar cutaneous branch protected ulnarly. Release pronator quadratus from its radial border.' },
           { title: 'Reduce', text: 'Restore length and radial inclination first (traction, radial styloid), then volar tilt (plate as reduction tool or intrafocal wire).' },
           { title: 'Fix', text: 'Plate proximal to the watershed line; distal locking screws just under subchondral bone; check lengths on tangential (skyline) dorsal views so screw tips do not breach the dorsal cortex.' },
           { title: 'Check', text: 'DRUJ stability after fixation; true lateral and 20°-tilted lateral to clear the joint.' }
@@ -185,7 +186,7 @@ export const distalRadius: Topic = {
       quick: [
         { t: 'rec', org: 'AAOS/ASSH', strength: 'Limited', ref: 'aaos-drf-2020', text: 'A home exercise programme gives outcomes similar to supervised therapy; refer to a therapist for stiffness or slow progress.' },
         { t: 'list', items: [
-          'Weeks 0–6: tendon gliding, finger and thumb ROM, forearm rotation as allowed.',
+          'Weeks 0–6: tendon gliding, finger and thumb range of movement (ROM), forearm rotation as allowed.',
           'After union or plate stability: wrist ROM, then grip strengthening.',
           'Return to driving, work and sport depends on fixation and grip; explain expected recovery.'
         ] },

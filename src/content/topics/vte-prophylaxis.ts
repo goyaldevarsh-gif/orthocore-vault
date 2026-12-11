@@ -8,7 +8,7 @@ export const vteProphylaxis: Topic = {
   category: 'ward',
   region: 'Ward',
   crumb: 'Trauma / Ward & Perioperative Care',
-  summary: 'Assess VTE and bleeding risk, then choose prophylaxis by operation',
+  summary: 'Assess venous thromboembolism (VTE) and bleeding risk, then choose prophylaxis by operation',
   aliases: ['DVT prophylaxis', 'blood thinners', 'LMWH', 'enoxaparin', 'fondaparinux', 'aspirin after knee replacement', 'rivaroxaban', 'anti-embolism stockings', 'TED stockings', 'pneumatic compression', 'thromboprophylaxis', 'immobilisation VTE'],
   status: 'full',
   review: { status: 'draft' },
@@ -19,6 +19,7 @@ export const vteProphylaxis: Topic = {
   updated: '2026-12-10',
   badges: ['NICE NG89', 'Ward'],
   quickCard: {
+    basis: 'NICE NG89 (VTE in over-16s, 2018)',
     look: [
       "Assess VTE and bleeding risk for every surgical and trauma patient as soon as possible after admission or by the first consultant review, with a validated tool. Reassess when the condition changes.",
       "Balance VTE against bleeding risk; start drug prophylaxis within 14 hours of the decision to admit unless a specific rule says otherwise."

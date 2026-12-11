@@ -17,6 +17,7 @@ export const paedsForearm: Topic = {
   updated: '2026-12-10',
   badges: ['NICE NG38'],
   quickCard: {
+    basis: 'NICE NG38 · Apley 10e (children’s wrist and forearm)',
     look: [
       "Painful swollen wrist, sometimes dinner-fork deformity; check pulse, hand circulation and nerves. Pain out of proportion means compartment syndrome.",
       "Include elbow and wrist; the radial head must point to the capitellum in every view. A bowed ulna on the lateral suggests plastic deformation."

@@ -19,6 +19,7 @@ export const pinSiteCare: Topic = {
   updated: '2026-12-10',
   badges: ['RCN 2022', 'Ward'],
   quickCard: {
+    basis: 'RCN pin site care consensus 2022',
     look: [
       "Spreading redness, increasing pin site pain, reduced movement or weight bearing, increased swelling or discharge (frank pus is not always present).",
       "Swabs are not useful for diagnosing pin site infection."

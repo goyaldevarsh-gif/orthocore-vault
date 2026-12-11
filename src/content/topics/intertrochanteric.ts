@@ -154,7 +154,7 @@ export const intertrochanteric: Topic = {
       kind: 'postop',
       quick: [
         { t: 'rec', org: 'NICE CG124', strength: 'Standard', text: 'Operate so that the patient can bear full weight without restriction straight after surgery.', ref: 'nice-cg124', always: true },
-        { t: 'rec', org: 'AAOS 2021', strength: 'Strong', text: 'Give tranexamic acid to reduce blood loss and transfusion, and use VTE prophylaxis. Suggested transfusion threshold no higher than 8 g/dL in asymptomatic patients (moderate).', ref: 'aaos-hip-2021' },
+        { t: 'rec', org: 'AAOS 2021', strength: 'Strong', text: 'Give tranexamic acid to reduce blood loss and transfusion, and use venous thromboembolism (VTE) prophylaxis. Suggested transfusion threshold no higher than 8 g/dL in asymptomatic patients (moderate).', ref: 'aaos-hip-2021' },
         { t: 'list', items: [
           'Paracetamol regularly, opioids as needed; delirium screening; check haemoglobin, fluids and electrolytes.',
           'Pressure-area, bowel and bladder care; bone health and falls assessment before discharge.'
@@ -180,7 +180,7 @@ export const intertrochanteric: Topic = {
           ['Failed fixation, cut-out', 'Poor reduction or malpositioned screw in osteoporotic bone; the implant may break if union is delayed. Redo reduction and fixation'],
           ['Malunion', 'Varus and external rotation are common, seldom severe, and rarely affect function'],
           ['Delayed or non-union', 'Seldom fails to unite; if not healing by about 6 months, reposition, refix, graft. Overall risk 7–20%, higher in bisphosphonate-related fractures'],
-          ['General', 'Delirium, pneumonia, DVT/PE, pressure sores; delay beyond 24–36 h raises mortality']
+          ['General', 'Delirium, pneumonia, deep vein thrombosis (DVT)/PE, pressure sores; delay beyond 24–36 h raises mortality']
         ], credit: 'Apley & Solomon 10e, ch. 30; Fig. 30.18 shows failed fixation.', always: true }
       ],
       refs: ['apley10-ch30']

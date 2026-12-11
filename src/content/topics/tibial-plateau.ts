@@ -108,7 +108,7 @@ export const tibialPlateau: Topic = {
       kind: 'decision',
       quick: [
         { t: 'table', head: ['Type', 'Plan'], rows: [
-          ['1, undisplaced', 'Non-operative: when pain and swelling settle (usually within a week) fit a hinged cast-brace or ROM brace for early movement; restricted weight-bearing at first'],
+          ['1, undisplaced', 'Non-operative: when pain and swelling settle (usually within a week) fit a hinged cast-brace or range of movement (ROM) brace for early movement; restricted weight-bearing at first'],
           ['1, displaced', 'Open reduction and fixation. Free any trapped meniscus. Lag screws, with or without a buttress plate'],
           ['2', 'Depression under 5 mm and stable knee, or old frail osteoporotic patient: non-operative, aiming for movement rather than perfect anatomy. Younger patient or central depression over 5 mm: elevate, graft, raft screws, buttress plate'],
           ['3', 'Similar to type 2, usually more stable. Elevate the depressed part through a window in the metaphysis; support with bone graft and raft screws. Check reduction on X-ray or arthroscopy'],

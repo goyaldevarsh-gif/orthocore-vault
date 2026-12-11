@@ -17,6 +17,7 @@ export const nai: Topic = {
   updated: '2026-12-10',
   badges: ['NICE CG89', 'NICE NG38'],
   quickCard: {
+    basis: 'NICE CG89 (child maltreatment, 2009, updated 2017) · NICE NG38 · Apley 10e',
     look: [
       "Fractures without a bone condition, with no explanation or an unsuitable one, of different ages, or occult on X-ray. Hand, ligature or implement-shaped bruises; bruising on non-bony areas; unexplained burns or scalds.",
       "Look on every X-ray for other fractures of different ages, severe metaphyseal change, periosteal new bone. Repeated attendances or a distant unit; history that does not fit the mechanism."

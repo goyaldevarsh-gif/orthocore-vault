@@ -20,6 +20,7 @@ export const castsAndSlabs: Topic = {
   updated: '2026-12-10',
   badges: ['Practical guide', 'Step by step'],
   quickCard: {
+    basis: 'McRae 4e (ch. 4) · Apley 10e (ch. 23). Textbook-based practical guide; no guideline',
     look: [
       "Before: check the X-ray, side and neurovascular status and write them down; remove rings; analgesia; lay out everything because plaster sets within minutes; measure the slab on the uninjured limb.",
       "After: colour, capillary refill and sensation in each nerve territory, all joints free that should move, and a check X-ray after every slab or cast."
@@ -78,7 +79,7 @@ export const castsAndSlabs: Topic = {
           ['Above-elbow backslab', 'Distal humerus fracture, elbow dislocation, forearm fracture'],
           ['Wrist (Colles) backslab', 'Distal radius fracture, scaphoid fracture'],
           ['Volar hand slab', 'Metacarpal and phalangeal fractures'],
-          ['Thumb spica', 'Fracture at the base of the thumb, thumb MCP joint injury'],
+          ['Thumb spica', 'Fracture at the base of the thumb, thumb metacarpophalangeal (MCP) joint injury'],
           ['Above-knee backslab', 'Tibial plateau fracture, tibial shaft fracture, knee dislocation'],
           ['Below-knee backslab', 'Ankle fracture, foot injury']
         ], credit: 'Adapted from McRae’s Orthopaedic Trauma, 4th ed., Table 4.1.', always: true }
@@ -169,7 +170,7 @@ export const castsAndSlabs: Topic = {
       quick: [
         { t: 'table', head: ['Support', 'Use for', 'Key point'], rows: [
           ['Collar-and-cuff', 'Proximal humerus fracture (the arm’s weight gives gentle traction)', 'Keep the hand above the elbow; avoid a dependent hand'],
-          ['Broad arm sling', 'Clavicle fracture, ACJ injury', 'Supports the elbow; reef knot behind the neck'],
+          ['Broad arm sling', 'Clavicle fracture, acromioclavicular joint (ACJ) injury', 'Supports the elbow; reef knot behind the neck'],
           ['Elevation sling', 'Hand injuries', 'Hand rests on the opposite shoulder'],
           ['Bradford sling', 'Inpatients with hand, wrist or forearm swelling', 'A pillowcase tied to a drip stand'],
           ['Pillows or Braun frame', 'Lower limb injuries', 'Foot above the level of the heart, in bed or chair']

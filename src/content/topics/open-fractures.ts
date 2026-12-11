@@ -19,6 +19,7 @@ export const openFractures: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   quickCard: {
+    basis: 'BOAST open fractures 2017 · Gustilo and Anderson 1976/1984 · Apley 10e',
     look: [
       "ATLS first. Record pulses, capillary refill, motor and sensory function; repeat after every reduction or splint. Watch for compartment syndrome.",
       "X-ray the bone with the joint above and below; angiography if the limb is ischaemic or pulses are asymmetric after realignment. Photograph the wound once."

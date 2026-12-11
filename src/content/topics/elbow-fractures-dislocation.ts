@@ -121,7 +121,7 @@ export const elbowFracturesDislocation: Topic = {
       kind: 'decision',
       quick: [
         { t: 'table', head: ['Injury', 'Management'], rows: [
-          ['Radial head, Mason I and II', 'Advice, reassurance, simple exercises. Move the arm freely within comfort. Expect to lose the last 5–10° of extension. Mason I or an isolated sail sign: direct discharge from ED with fracture clinic follow-up and written information.'],
+          ['Radial head, Mason I and II', 'Advice, reassurance, simple exercises. Move the arm freely within comfort. Expect to lose the last 5–10° of extension. Mason I or an isolated sail sign: direct discharge from the emergency department (ED) with fracture clinic follow-up and written information.'],
           ['Radial head, Mason II or III', 'Trauma clinic. Surgery if forearm rotation is persistently lost, or there is persistent radiocapitellar crepitus or pain.'],
           ['Radial head surgery', 'Excision only for displaced fractures with poor rotation that do not recover, and never with an Essex-Lopresti or Monteggia injury. Two large fragments: fixation. Comminuted: radial head replacement. If the elbow is unstable, fix or replace.'],
           ['Essex-Lopresti (radial head fracture + distal radio-ulnar joint injury)', 'Inpatient referral. Usually surgical. Pain at the distal radio-ulnar joint suggests it.'],

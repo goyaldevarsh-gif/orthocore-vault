@@ -37,7 +37,7 @@ export const frozenShoulder: Topic = {
     ],
     numbers: [
       'Oxford Shoulder Score at 12 months: capsular release vs manipulation 2.01 points; vs physiotherapy with injection 3.06. None reached the clinically important level.',
-      'Manipulation was the most cost-effective option (£6,984 per QALY); capsular release cost most and carried the most risk.'
+      'Manipulation was the most cost-effective option (£6,984 per quality-adjusted life year (QALY)); capsular release cost most and carried the most risk.'
     ]
   },
   keyPoints: [

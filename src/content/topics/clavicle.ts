@@ -19,9 +19,10 @@ export const clavicle: Topic = {
   updated: '2026-12-10',
   badges: ['AAOS 2023', 'Neer'],
   quickCard: {
+    basis: 'AAOS clavicle guideline 2023 · Apley 10e',
     look: [
       "Arm held to the chest, subcutaneous lump; check the skin over any sharp fragment and the pulse. Pneumothorax, vessel and plexus injury are very rare.",
-      "AP plus 30° cephalic tilt; extra views for the lateral third; image the SC joint (CT) for medial fractures."
+      "AP plus 30° cephalic tilt; extra views for the lateral third; image the sternoclavicular (SC) joint (CT) for medial fractures."
     ],
     act: [
       "Midshaft, undisplaced: sling 1–3 weeks then mobilise. Do not use a figure-of-eight bandage.",
@@ -30,7 +31,7 @@ export const clavicle: Topic = {
     ],
     flags: [
       "Medial fracture with displacement threatening mediastinal structures.",
-      "Lateral third can be confused with ACJ injury; displacement is underestimated without extra views."
+      "Lateral third can be confused with acromioclavicular joint (ACJ) injury; displacement is underestimated without extra views."
     ],
     numbers: [
       "Midshaft undisplaced non-union under 5%; displaced 1–15%; lateral 11.5–40%.",

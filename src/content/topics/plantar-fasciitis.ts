@@ -57,7 +57,7 @@ export const plantarFasciitis: Topic = {
       quick: [
         { t: 'p', text: 'The plantar fascia is a thick band that starts at the calcaneum and runs to the toes. It stiffens with age. In plantar fasciitis it is probably not truly inflamed beyond the first week or two. It thickens and may have micro-tears. It can be associated with inflammatory disease such as gout or ankylosing spondylitis.', always: true },
         { t: 'list', items: [
-          'Risk factors (JOSPT, grade B): limited ankle dorsiflexion, higher BMI in people who are not athletes, running, and work that is spent on the feet.',
+          'Risk factors (JOSPT, grade B): limited ankle dorsiflexion, higher body mass index (BMI) in people who are not athletes, running, and work that is spent on the feet.',
           'It often follows a sudden rise in sport, new shoes or a new running surface.'
         ], always: true }
       ],

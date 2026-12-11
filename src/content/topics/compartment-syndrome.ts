@@ -20,6 +20,7 @@ export const compartmentSyndrome: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   quickCard: {
+    basis: 'BOAST compartment syndrome 2025 · Apley 10e',
     look: [
       "Pain out of proportion or a bursting feeling (earliest sign), pain on passive stretch of the compartment muscles, later altered sensation and weakness. Pallor and absent pulses are late or absent.",
       "It is a clinical diagnosis. Inconclusive: repeat hourly, measure pressure with a simultaneous blood pressure, get senior review."

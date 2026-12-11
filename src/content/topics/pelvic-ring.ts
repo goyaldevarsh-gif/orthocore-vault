@@ -20,6 +20,7 @@ export const pelvicRing: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   quickCard: {
+    basis: 'BOAST pelvic fractures 2018 · NICE NG39 · Apley 10e',
     look: [
       "Perineal, scrotal or vulval bruising, blood at the meatus, wounds of groin, perineum, rectum or vagina; record lumbosacral plexus neurology. Do not spring the pelvis.",
       "Suspected high-energy fracture: contrast CT head to pelvis with scanogram. Every polytrauma patient also needs a post-binder pelvic X-ray."
@@ -27,10 +28,10 @@ export const pelvicRing: Topic = {
     act: [
       "Pelvic binder at the greater trochanters, ideally before hospital; IV tranexamic acid within an hour; massive transfusion protocol if unstable; unstable patients go to a major trauma centre.",
       "Still bleeding: exclude chest, abdomen and external sources, then pre-peritoneal packing or angioembolisation. External fixation if early definitive surgery is not possible.",
-      "Stable (Tile A, LC I): non-operative, weight bear as tolerated. Unstable ring: reconstruct within 72 hours of physiological stability."
+      "Stable (Tile A, lateral compression (LC) I): non-operative, weight bear as tolerated. Unstable ring: reconstruct within 72 hours of physiological stability."
     ],
     flags: [
-      "APC III, LC III, vertical shear and combined patterns bleed massively.",
+      "Anteroposterior compression (APC) III, LC III, vertical shear and combined patterns bleed massively.",
       "Open wound of perineum, anus or rectum: urgent surgical assessment, possible defunctioning stoma."
     ],
     numbers: [
@@ -149,7 +150,7 @@ export const pelvicRing: Topic = {
       kind: 'rehab',
       quick: [
         { t: 'list', items: [
-          'Avoid prolonged bed rest or traction where possible: VTE, chest infection and pressure sores (Apley).',
+          'Avoid prolonged bed rest or traction where possible: venous thromboembolism (VTE), chest infection and pressure sores (Apley).',
           'Stable injuries: walking aids, partial weight bearing as tolerated on the injured side (Apley).'
         ], always: true },
         { t: 'rec', org: 'BOAST 2018', strength: 'Standard', text: 'Follow up in a specialist pelvic or rehabilitation clinic for pain, physical, psychological and urological problems; give written advice on sexual dysfunction to patients who may be sexually active.', ref: 'boast-pelvic-2018' }
