@@ -515,6 +515,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Orthopaedic operations: bloodless field and tourniquet, radiation exposure, measures to reduce risk of infection. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 12, pp. 316–322.'
   },
   {
+    id: 'tips-imaging-2018', short: 'Tips & Tricks Imaging', kind: 'textbook', year: 2018,
+    citation: 'Ricci WM. Introduction (chapter 1) and Appendix 1, Fluoroscope movements. In: Mamczak CN, Smith CS, Gardner MJ, eds. Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery. Philadelphia: Wolters Kluwer; 2018.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
