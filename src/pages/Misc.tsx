@@ -61,6 +61,7 @@ export function SettingsPage() {
   return (
     <div className="page">
       <PageHead title="Settings" sub="Preferences are stored on this device only." />
+      <SectionTitle>Reading</SectionTitle>
       <div className="form-card">
         <div className="field"><span>Default reading mode</span>
           <div className="segmented small">
@@ -81,23 +82,25 @@ export function SettingsPage() {
           </div>
         </div>
       </div>
+      <SectionTitle>Offline & saved</SectionTitle>
+      <div className="list-card">
+        <RowLink to="/saved" icon="Bookmark" title="Bookmarks & offline" sub="Everything works offline once opened" />
+        <RowLink to="/workspace" icon="History" title="Recently viewed" />
+      </div>
       <SectionTitle>Account</SectionTitle>
       <div className="list-card">
         <RowLink to="/profile" icon="UserRound" title="Doctor profile & sign-in" />
-        <RowLink to="/team" icon="ShieldCheck" title="Team verification" />
       </div>
-      <SectionTitle>My library</SectionTitle>
-      <div className="list-card">
-        <RowLink to="/saved" icon="Bookmark" title="Bookmarks & offline" />
-        <RowLink to="/workspace" icon="History" title="Recently viewed" />
-      </div>
-      <SectionTitle>Updates & quality</SectionTitle>
+      <SectionTitle>About</SectionTitle>
       <div className="list-card">
         <RowLink to="/whats-new" icon="Newspaper" title="What's new" />
-        <RowLink to="/review" icon="CircleCheck" title="Review checklist" />
         <RowLink to="/sources" icon="FileText" title="Sources & methodology" />
-        <RowLink to="/guidelines" icon="Library" title="Guidelines library & registry" />
         <RowLink to="/about" icon="Info" title="About OrthoCore Vault" />
+      </div>
+      <SectionTitle>For reviewers</SectionTitle>
+      <div className="list-card">
+        <RowLink to="/team" icon="ShieldCheck" title="Team verification" />
+        <RowLink to="/review" icon="CircleCheck" title="Review checklist" />
       </div>
       <div className="form-card row between">
         <span><b>App version</b><small className="muted block">{APP_VERSION}</small>{msg && <small className="block">{msg}</small>}</span>

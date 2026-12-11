@@ -49,15 +49,15 @@ const SECTIONS = [
   { id: 'classifications', title: 'Classifications & Scores', icon: 'ListTree', items: [
     { to: '/topic/distal-radius-fracture', title: 'AO/OTA 2R3: distal radius', sub: 'Inside Distal Radius Fracture, section 04' },
     { to: '/topic/acl-injury', title: 'ACL injury types and laxity grades', sub: 'Inside ACL Injury, section 04' }
-  ], planned: ['Garden / Pauwels', 'Lauge-Hansen / Weber', 'Schatzker'] },
+  ] },
   { id: 'rehab', title: 'Rehabilitation Protocols', icon: 'Dumbbell', items: [
     { to: '/topic/acl-injury', title: 'ACL reconstruction rehabilitation', sub: 'Phases and return-to-sport criteria' },
     { to: '/topic/distal-radius-fracture', title: 'Distal radius rehabilitation', sub: 'Home programme and milestones' }
-  ], planned: ['Rotator cuff repair', 'Total knee arthroplasty'] },
+  ] },
   { id: 'imaging', title: 'Imaging & Investigation Guide', icon: 'ScanLine', items: [
     { to: '/topic/distal-radius-fracture', title: 'Distal radius: normal X-ray parameters', sub: 'Inclination, height, volar tilt, variance' },
     { to: '/topic/acl-injury', title: 'MRI signs of ACL tear', sub: 'Primary and secondary signs' }
-  ], planned: ['Which test when (X-ray, CT, MRI, USG)'] }
+  ] }
 ];
 
 export function ToolsPage() {
@@ -89,7 +89,6 @@ export function ToolsPage() {
           <h2 className="h2"><Icon name={sec.icon} size={18} /> {sec.title}</h2>
           <div className="list-card">
             {sec.items.map((i) => <RowLink key={i.title} to={i.to} title={i.title} sub={i.sub} />)}
-            {sec.planned.map((x) => <div key={x} className="rowlink is-muted static"><span className="rowlink-body"><b>{x}</b><small>Coming soon</small></span></div>)}
           </div>
         </section>
       ))}
