@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-nails', date: '2026-12-11', kind: 'New topic', title: 'Intramedullary nails: types and how they work', text: 'Tibial, femoral, proximal femoral and humeral nails; static vs dynamic locking; reaming tips; which-nail pathway with Tanna figures. Single textbook source, flagged in the Review checklist.', topic: 'intramedullary-nails' },
   { id: 'n-2026-12-11-usable2', date: '2026-12-11', kind: 'App', title: 'Faster to the answer: voice search and copy result', text: 'Search by voice (mic in the search bar, where the phone supports it). Every calculator has a Copy result button for the case note. Calculators remember your last answers while the app is open.' },
   { id: 'n-2026-12-11-usable', date: '2026-12-11', kind: 'App', title: 'Use now links and smarter search', text: 'Each topic shows its calculators, splint finder entry, pathway and related topics in a Use now row. Search understands abbreviations (NOF, DHS, TKA, ORIF, CTEV, POP, DVT) and forgives typos, and finds splints. Recent and bookmarked topics show on the search screen.' },
   { id: 'n-2026-12-11-cuff', date: '2026-12-11', kind: 'New topic', title: 'Rotator cuff tear and frozen shoulder', text: 'Shoulder-pain pathway, cuff tear decision pathway (AAOS 2025 guideline), frozen shoulder diagnosis and treatment ladder (UK FROST trial), with Apley figures.', topic: 'rotator-cuff-tear' },
