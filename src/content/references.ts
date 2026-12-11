@@ -500,6 +500,14 @@ export const REFERENCES: Reference[] = [
   {
     id: 'tanna3-interlocking', short: 'Tanna, Interlocking Nailing 3e', kind: 'textbook', year: 2010,
     citation: 'Tanna DD. Interlocking Nailing. 3rd ed. New Delhi: Jaypee Brothers Medical Publishers; 2010. Chapters 1, 2, 5, 8, 12, 13 and 15.'
+  },
+  {
+    id: 'apley10-ch19', short: 'Apley 10e, ch. 19', kind: 'textbook', year: 2018,
+    citation: 'The hip: osteoarthritis of the hip joint, femoroacetabular impingement, total hip arthroplasty. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 19, pp. 553–567.'
+  },
+  {
+    id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
+    citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   }
 ];
 
