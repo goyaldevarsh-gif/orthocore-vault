@@ -441,6 +441,18 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'gout-ra-pathway', title: 'Hot swollen joint: gout, sepsis or other?', topic: 'gout-ra',
+    summary: 'Aspirate, read the fluid, then treat the flare and decide on long-term urate lowering.', start: 'asp',
+    nodes: [
+      { id: 'asp', q: 'Aspirate the joint urgently. Send crystals, Gram stain and culture. What does the fluid show?', options: [{ label: 'Needle-shaped, strongly negatively birefringent crystals', to: 'gout' }, { label: 'Pus or organisms', to: 'septic' }, { label: 'No crystals and no organisms yet', to: 'wait' }] },
+      { id: 'septic', result: 'Treat as septic arthritis: urgent drainage and antibiotics. See the septic arthritis topic. Rheumatoid patients and those on steroids are more prone to infection.', tone: 'warn', ref: 'apley10-ch3-4' },
+      { id: 'wait', result: 'No crystals does not rule out gout (Apley), and sepsis is not ruled out until cultures are back. Look for calcium pyrophosphate crystals. Treat by the clinical picture and review. Cellulitis that fails antibiotics can be gout.', tone: 'op', ref: 'apley10-ch3-4' },
+      { id: 'gout', q: 'Gout. Treat the flare with oral colchicine (low dose), an NSAID or a glucocorticoid (oral, intra-articular or IM) (ACR, strong, high certainty). Does the patient have tophi, X-ray damage or two or more flares a year?', options: [{ label: 'Yes', to: 'ult' }, { label: 'No, first flare', to: 'first' }] },
+      { id: 'ult', result: 'Start urate-lowering therapy (ACR, strong). Allopurinol first choice, starting at 100 mg a day or less. Aim for urate under 6 mg/dL. Give anti-inflammatory prophylaxis for 3 to 6 months.', tone: 'op', ref: 'acr-gout-2020' },
+      { id: 'first', result: 'Do not start urate-lowering therapy after a first flare unless kidney disease stage 3 or worse, urate over 9 mg/dL or kidney stones (ACR, conditional). Advise on alcohol, weight and medicines such as diuretics.', tone: 'ok', ref: 'acr-gout-2020' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
