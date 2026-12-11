@@ -120,6 +120,34 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'fluoro-image-pathway', title: 'C-arm image too dark or too bright?', topic: 'c-arm-fluoroscopy',
+    summary: 'What to change, in order.', start: 'look',
+    nodes: [
+      { id: 'look', q: 'What is wrong with the picture?', options: [{ label: 'Too dark, bone hard to see', to: 'dark' }, { label: 'Too bright or washed out near metal', to: 'metal' }, { label: 'Fine, but I need to judge alignment of a long bone', to: 'long' }] },
+      { id: 'dark', q: 'Is much of the round field air, outside the limb?', options: [{ label: 'Yes', to: 'centre' }, { label: 'No, tissue fills the field', to: 'thick' }] },
+      { id: 'centre', result: 'Move the machine so tissue fills most of the field. The machine reads air as thin tissue and lowers the dose, so the bone is under-exposed. Centring fixed it in the book example.', tone: 'op', ref: 'tips-imaging-2018' },
+      { id: 'thick', result: 'Thick tissue needs more exposure. The machine raises kVp by itself. Collimate to the area you need, then retake the shot.', tone: 'ok', ref: 'tips-imaging-2018' },
+      { id: 'metal', result: 'Dense metal such as a plate or nail can make the machine over-expose the image. Move or collimate so less metal is in the field, then retake.', tone: 'op', ref: 'tips-imaging-2018' },
+      { id: 'long', result: 'The fluoroscopy field is small and round. For the alignment of a long bone, use a plain X-ray or a long-view check, not a single C-arm image.', tone: 'warn', ref: 'tips-imaging-2018' }
+    ]
+  },
+  {
+    id: 'fixation-choice-pathway', title: 'Which fixation for this fracture?', topic: 'fracture-fixation-principles',
+    summary: 'From soft tissues to implant, using Apley’s guide.', start: 'soft',
+    nodes: [
+      { id: 'soft', q: 'Severe soft-tissue damage, open or contaminated wound, or very swollen limb? Or a patient too sick for a long operation?', options: [{ label: 'Yes', to: 'ex' }, { label: 'No', to: 'child' }] },
+      { id: 'ex', result: 'External fixator first. It holds the fracture safely, keeps the wound open to inspect, and can be converted to definitive fixation when the soft tissues recover.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'child', q: 'Is the patient a child with a long-bone shaft fracture?', options: [{ label: 'Yes', to: 'flex' }, { label: 'No, adult', to: 'where' }] },
+      { id: 'flex', result: 'Flexible intramedullary nails, inserted so as not to damage the growth plates, especially for femur and forearm. They work as internal splints until callus takes over.', tone: 'op', ref: 'apley10-ch12' },
+      { id: 'where', q: 'Where is the fracture?', options: [{ label: 'Femur or tibia shaft', to: 'nail' }, { label: 'End of the femur (proximal or distal)', to: 'dcs' }, { label: 'Around the elbow or wrist', to: 'kw' }, { label: 'Olecranon or patella', to: 'tbw' }, { label: 'Forearm shaft, joint or metaphysis', to: 'plate' }] },
+      { id: 'nail', result: 'Interlocking nail. Ideal for adult long-bone shaft fractures. Ream wider than the nail. Locking screws control rotation and length.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'dcs', result: 'Dynamic compression screw and plate. Ideal for the proximal and distal ends of the femur.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'kw', result: 'Simple K-wires.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'tbw', result: 'Tension-band wiring. Wires on the tension side turn the pull of muscle into compression.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'plate', result: 'Plate and screws. For a simple fracture use a lag screw and a compression or neutralisation plate. For a comminuted fracture use a bridge plate that leaves the haematoma and periosteum alone.', tone: 'op', ref: 'apley10-ch12' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
