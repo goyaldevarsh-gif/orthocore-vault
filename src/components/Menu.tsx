@@ -32,6 +32,7 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
   ] },
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
+    { to: '/finder', label: 'Splint, cast or brace finder', icon: 'Layers' },
     { to: '/tools?s=calculators', label: 'Calculators', icon: 'Calculator' },
     { to: '/tools?s=classifications', label: 'Classifications & scores', icon: 'ListTree' },
     { to: '/tools?s=rehab', label: 'Rehabilitation protocols', icon: 'Dumbbell' },
@@ -66,7 +67,7 @@ function buildSections(): Section[] {
   return [
     { id: 'trauma', title: 'Trauma Orthopaedics', icon: 'Bone', count: trauma.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/trauma', label: 'All trauma', icon: 'Bone' }, ...toItems(trauma)] },
     { id: 'cold', title: 'Cold Orthopaedics', icon: 'Activity', count: cold.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/cold', label: 'All subspecialties', icon: 'Activity' }, ...toItems(cold)] },
-    { id: 'ward', title: 'Ward & Perioperative', icon: 'Stethoscope', count: ward.reduce((a, c) => a + fullCount(c.id), 0), items: toItems(ward) },
+    { id: 'ward', title: 'Ward & Perioperative', icon: 'Stethoscope', count: ward.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/finder', label: 'Which splint, cast or brace?', icon: 'Layers' }, ...toItems(ward)] },
     ...LINK_SECTIONS
   ];
 }

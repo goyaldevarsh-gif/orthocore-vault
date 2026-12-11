@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FULL_TOPICS, REF_MAP } from '../content';
 import { CALCULATORS } from '../content/calculators';
+import { INJURIES } from '../content/immobilisation';
 import { Icon } from '../components/Icon';
 import { PageHead, SectionTitle } from '../components/ui';
 
@@ -15,6 +16,14 @@ const TOPIC_ITEMS: Item[] = FULL_TOPICS.map((t) => ({
   id: `t:${t.id}`, title: t.title, to: `/topic/${t.id}`, kind: t.format === 'guide' ? 'Guide' : 'Topic',
   sources: (t.refs ?? []).map((r) => REF_MAP[r]?.short ?? r), flags: t.verify ?? []
 }));
+const FINDER_ITEMS: Item[] = [
+  { id: 'f:general', title: 'Splint, cast or brace finder (all entries)', to: '/finder', kind: 'Tool', sources: ['McRae 4e', 'Apley 10e', 'BOAST', 'NICE NG38', 'AAOS'], flags: [
+    'Slab sizes, plaster layers, positions and times follow McRae 4e ch. 4, 9, 10, 12, 13, 19 and 20; confirm against local plaster room practice.',
+    'Functional brace, hinged knee brace, extension splint and Bennett’s cast: McRae names them but gives no fitting steps, so the finder says to follow the product instructions.',
+    'Foot injuries have one line from McRae Table 4.1 only; a fuller foot module is still to come.'
+  ] },
+  ...INJURIES.filter((i) => i.flags?.length).map((i) => ({ id: `f:${i.id}`, title: `Finder: ${i.name}`, to: `/finder/${i.id}`, kind: 'Tool', sources: i.refs.map((r) => REF_MAP[r]?.short ?? r), flags: i.flags ?? [] }))
+];
 const TOOL_ITEMS: Item[] = CALCULATORS.map((c) => ({
   id: `c:${c.id}`, title: c.title, to: `/tools/${c.id}`, kind: 'Tool',
   sources: c.refs.map((r) => REF_MAP[r]?.short ?? r), flags: c.check ?? []
@@ -32,7 +41,7 @@ export function ReviewPage() {
     setChecks(next);
     localStorage.setItem(KEY, JSON.stringify(next));
   };
-  const all = [...TOPIC_ITEMS, ...TOOL_ITEMS];
+  const all = [...TOPIC_ITEMS, ...FINDER_ITEMS, ...TOOL_ITEMS];
   const done = all.filter((i) => checks[i.id]).length;
 
   const render = (i: Item) => {
@@ -76,6 +85,8 @@ export function ReviewPage() {
       <span className="badge ok" style={{ alignSelf: 'flex-start' }}>{done}/{all.length} checked</span>
       <SectionTitle>Topics and guides ({TOPIC_ITEMS.length})</SectionTitle>
       {TOPIC_ITEMS.map(render)}
+      <SectionTitle>Splint and cast finder ({FINDER_ITEMS.length})</SectionTitle>
+      {FINDER_ITEMS.map(render)}
       <SectionTitle>Calculators and scores ({TOOL_ITEMS.length})</SectionTitle>
       {TOOL_ITEMS.map(render)}
     </div>

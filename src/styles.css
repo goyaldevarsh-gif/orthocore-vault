@@ -923,3 +923,23 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
   .tbl td::before { content: attr(data-label); display: block; font-size: .72em; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-d); margin-bottom: 2px; }
   .tbl td:first-child { font-weight: 650; background: var(--surface-2); }
 }
+
+/* ---------- Splint / cast finder ---------- */
+.fd-crumb { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 560px) { .fd-grid { grid-template-columns: 1fr 1fr; } }
+.fd-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 16px; min-height: 96px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--navy); }
+.fd-card svg { color: var(--teal); }
+.fd-card b { font-size: 1.1rem; }
+.fd-card small { color: var(--muted); }
+.fd-card:active { background: var(--line-2); }
+.fd-answer { border-left: 4px solid var(--teal); }
+.fd-pick { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--teal-soft); color: var(--navy); text-decoration: none; }
+.fd-pick b { font-size: 1.02rem; }
+.fd-pick small { color: var(--muted); }
+.fd-pick.alt { background: var(--line-2); }
+.fd-facts { display: grid; grid-template-columns: 1fr; gap: 2px 0; margin: 4px 0 0; }
+.fd-facts dt { font-weight: 800; color: var(--teal-d); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; }
+.fd-facts dd { margin: 0; }
+.fd-device { scroll-margin-top: 72px; }
+.callout > div > ul { margin: 4px 0 0; }

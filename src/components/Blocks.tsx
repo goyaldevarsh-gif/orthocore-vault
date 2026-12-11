@@ -61,6 +61,12 @@ export function BlockView({ b }: { b: Block }) {
       );
     case 'steps':
       return <ol className="steps">{b.items.map((s, i) => <li key={i}><b>{s.title}</b>{s.text && <span>{s.text}</span>}</li>)}</ol>;
+    case 'link':
+      return (
+        <Link to={b.to} className="pathway-cta">
+          <Icon name="Route" size={20} /><span><b>{b.label}</b>{b.sub && <small>{b.sub}</small>}</span><Icon name="ChevronRight" size={18} />
+        </Link>
+      );
     case 'pathway': {
       const p = PATHWAY_MAP[b.id];
       return (

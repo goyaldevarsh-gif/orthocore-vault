@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-finder', date: '2026-12-11', kind: 'App', title: 'New: Which splint, cast or brace?', text: 'Pick adult or child, the region and the injury (21 so far, from clavicle to ankle). You get the support to use, position, duration, what to watch for and a step-by-step application with McRae figures. Find it under Tools, in the menu and in the Casts & Splints guide.' },
   { id: 'n-2026-12-11-fixes', date: '2026-12-11', kind: 'App', title: 'Quick and Detailed now differ; tables fit phones', text: 'Quick shows the essentials (key points, red flags, steps, graded recommendations); Detailed shows everything. Tables turn into stacked cards on phones so no column is cut off.' },
   { id: 'n-2026-12-10-tools2', date: '2026-12-10', kind: 'App', title: 'Four new scores and rules', text: 'Ottawa knee rule, Wells score for DVT, Beighton score and the Nottingham Hip Fracture Score, each from its original paper. Copyright footer added.' },
   { id: 'n-2026-12-10-welcome', date: '2026-12-10', kind: 'App', title: 'New welcome screens', text: 'A three-step welcome (what the app is, what you get, save topics) replaces the old intro. New app icon and shield mark. The menu is now a few broad sections that open into topic groups.' },

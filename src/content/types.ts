@@ -41,7 +41,9 @@ export type Block =
   /** A figure we still need: shown as a clear placeholder until the owner supplies it. */
   | { t: 'figneed'; what: string; suggest: string; always?: boolean }
   | { t: 'steps'; items: { title: string; text?: string }[]; always?: boolean }
-  | { t: 'pathway'; id: string; label: string; always?: boolean };
+  | { t: 'pathway'; id: string; label: string; always?: boolean }
+  /** A link to another screen (a tool or topic). */
+  | { t: 'link'; to: string; label: string; sub?: string; always?: boolean };
 
 export interface Section {
   /** Stable id, one of SECTION_KINDS. Practical guides use 'guide' with their own id and title. */
