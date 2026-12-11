@@ -414,6 +414,20 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'trigger-dq-pathway', title: 'Snapping finger or radial wrist pain: what next?', topic: 'trigger-finger-de-quervain',
+    summary: 'From the two clinical pictures to injection or release.', start: 'which',
+    nodes: [
+      { id: 'which', q: 'Which picture fits?', options: [{ label: 'Finger clicks or locks, nodule in the palm', to: 'tf' }, { label: 'Radial wrist pain, Finkelstein test positive', to: 'dq' }] },
+      { id: 'tf', q: 'Trigger finger: any reason not to inject, or does the patient prefer release?', options: [{ label: 'No, inject', to: 'inj' }, { label: 'Yes', to: 'rel' }] },
+      { id: 'inj', q: 'One steroid and local anaesthetic injection (BSSH, moderate evidence). Is the finger cured?', options: [{ label: 'Yes', to: 'cured' }, { label: 'No, or it came back', to: 'rel' }] },
+      { id: 'cured', result: 'Review if symptoms return. Recurrence within 6 months is common, especially in younger patients and diabetes (Apley).', tone: 'ok', ref: 'bssh-trigger-2016' },
+      { id: 'rel', result: 'Release the A1 pulley, percutaneous or open depending on local expertise (BSSH, high evidence). Take care of the digital nerves, most at risk in the thumb and index finger.', tone: 'op', ref: 'bssh-trigger-2016' },
+      { id: 'dq', q: 'De Quervain: has steroid injection plus 3 to 4 weeks thumb spica been tried?', options: [{ label: 'No', to: 'dqinj' }, { label: 'Yes, failed', to: 'dqsurg' }] },
+      { id: 'dqinj', result: 'Consider corticosteroid injection followed by 3 to 4 weeks of thumb spica immobilisation as first line (network meta-analysis, low to moderate certainty). A splint alone is among the least effective options.', tone: 'ok', ref: 'challoumas-dq-2023' },
+      { id: 'dqsurg', result: 'Release the first extensor compartment. Check for duplicated tendons or sheaths, and protect the dorsal radial sensory nerve branches (Apley).', tone: 'op', ref: 'apley10-ch15-16' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [

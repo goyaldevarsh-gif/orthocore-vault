@@ -143,7 +143,7 @@ export const hipAvn: Topic = {
       kind: 'surgical',
       quick: [
         { t: 'list', items: [
-          'Procedures named by the guideline: core decompression (drilling the femoral neck into the necrotic area, with or without bone marrow concentrate), vascularised fibular graft, osteotomy, and arthroplasty (total or hemi).',
+          'Procedures named by the guideline: core decompression (drilling the femoral neck, with or without bone marrow concentrate), vascularised fibular graft, osteotomy, and arthroplasty (total or hemi).',
           'Apley shows a hip treated by drilling of the femoral neck (medullary decompression) that was still in place 8 years later, with the other hip replaced.',
           'Operative technique steps were not found in the sources opened and are not given here.'
         ], always: true }
