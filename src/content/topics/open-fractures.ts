@@ -12,12 +12,13 @@ export const openFractures: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The AAOS 2022 table (prevention of surgical site infection after major extremity trauma) was read through a web summary tool. AAOS says debridement ideally within 24 hours, while BOAST 2017 says within 12 hours for high-energy solitary injuries and immediately for gross contamination. The app keeps the BOAST timings for action and shows AAOS beside them. The AAOS 2019 limb salvage and early amputation guideline was not opened.',
     'Antibiotic table is the 2009 BOA/BAPRAS regimen quoted in Apley; BOAST 2017 asks each network to publish its own. No doses given.',
     'Pearl that any segmental, farmyard or high-energy injury is type III regardless of wound size: standard teaching.',
     'Tetanus advice is from Apley; align with the local immunisation schedule.'
   ],
   updated: '2026-12-10',
-  badges: ['Clinical pathway', 'BOAST'],
+  badges: ['BOAST 2017', 'AAOS 2022'],
   quickCard: {
     look: [
       "ATLS first. Record pulses, capillary refill, motor and sensory function; repeat after every reduction or splint. Watch for compartment syndrome.",
@@ -44,7 +45,7 @@ export const openFractures: Topic = {
     'Definitive soft tissue cover within 72 hours. Internal fixation only if cover follows at once.',
     'Gustilo grade is finalised in theatre, after debridement.'
   ],
-  refs: ['boast-open-2017', 'apley10-ch23-open', 'gustilo-1976', 'gustilo-1984'],
+  refs: ['boast-open-2017', 'aaos-ssi-trauma-2022', 'apley10-ch23-open', 'gustilo-1976', 'gustilo-1984'],
   sections: [
     {
       kind: 'fundamentals',
@@ -106,6 +107,18 @@ export const openFractures: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'table', head: ['AAOS 2022 (open fractures)', 'Evidence / strength'], rows: [
+          ['Give antibiotics early to lower deep infection risk', 'Moderate / Moderate'],
+          ['Debridement and irrigation as soon as reasonable, ideally within 24 hours', 'Moderate / Moderate'],
+          ['Cefazolin or clindamycin; add Gram-negative cover for type III (and possibly type II)', 'High / Strong'],
+          ['Saline irrigation without additives', 'High / Strong'],
+          ['Local antibiotics (vancomycin powder, tobramycin beads, gentamicin-coated nails) may help', 'Moderate / Moderate'],
+          ['Definitive fixation and primary closure may be considered in selected patients; temporary external fixation remains valid', 'High / Moderate (downgraded)'],
+          ['Soft-tissue cover within 7 days is suggested', 'Moderate / Moderate'],
+          ['Close the wound when feasible without gross contamination', 'High / Strong'],
+          ['Orthoplastic team may reduce stay, deep infection and further bone operations', 'Low / Limited'],
+          ['Hyperbaric oxygen may not help', 'Low / Limited']
+        ], credit: 'AAOS. Prevention of Surgical Site Infection After Major Extremity Trauma: Clinical Practice Guideline (2022). Selected statements, summarised. Where AAOS differs from BOAST below (for example the 12-hour debridement rule), both are shown.', always: true },
         { t: 'rec', org: 'BOAST 2017', strength: 'Standard', text: 'Open fractures of long bones, hindfoot or midfoot go directly, or are transferred, to a centre with combined orthopaedic and plastic surgery care. Hand, wrist, forefoot and digit injuries may be managed locally on the same principles.', ref: 'boast-open-2017', always: true },
         { t: 'table', head: ['Situation', 'Debridement'], rows: [
           ['Heavy contamination (agricultural, aquatic, sewage) or a devascularised limb', 'Immediately'],
