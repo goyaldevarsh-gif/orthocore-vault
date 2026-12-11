@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-heelfoot', date: '2026-12-11', kind: 'New topic', title: 'Calcaneus fracture and Lisfranc injury', text: 'Böhler and Gissane angles, Sanders classification, heel skin rules; Lisfranc signs, stress views and surgery steps, with McRae figures and pathways.', topic: 'calcaneus-fracture' },
   { id: 'n-2026-12-11-hand', date: '2026-12-11', kind: 'New topic', title: 'Hand fractures and finger dislocations', text: 'Rotation check, accepted angulation, Bennett and Rolando, mallet finger, finger joint reductions and splinting in the position of safety (McRae 4e).', topic: 'metacarpal-fracture' },
   { id: 'n-2026-12-11-acetabulum', date: '2026-12-11', kind: 'New topic', title: 'Acetabular fracture', text: 'Judet and Letournel types, AP pelvis and Judet view reading, why no binder, hip reduction, approaches and aftercare, with McRae figures.', topic: 'acetabular-fracture' },
   { id: 'n-2026-12-11-elbow', date: '2026-12-11', kind: 'New topic', title: 'Elbow injuries: radial head, olecranon, dislocation', text: 'Reading the elbow X-ray, Mason and Mayo classifications, step-by-step reduction, terrible triad, and an injured-elbow pathway, with McRae 4e figures.', topic: 'elbow-fractures-dislocation' },
