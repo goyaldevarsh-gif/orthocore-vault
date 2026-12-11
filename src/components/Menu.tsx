@@ -25,27 +25,27 @@ interface Item { to: string; label: string; icon: string }
 const WARD_CATS = ['ward', 'essentials'];
 const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[] = [
   { id: 'guidelines', title: 'Guidelines & Evidence', icon: 'Library', items: [
-    { to: '/guidelines', label: 'Guidelines Library & sources', icon: 'Library' },
-    { to: '/pathways', label: 'Clinical Pathways', icon: 'Route' },
-    { to: '/evidence', label: 'Evidence & Research', icon: 'FlaskConical' },
-    { to: '/whats-new', label: "What's new", icon: 'Newspaper' },
+    { to: '/guidelines', label: 'Guidelines', icon: 'Library' },
+    { to: '/pathways', label: 'Pathways', icon: 'Route' },
+    { to: '/evidence', label: 'Evidence', icon: 'FlaskConical' },
     { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
   ] },
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
     { to: '/finder', label: 'Splint, cast or brace finder', icon: 'Layers' },
-    { to: '/tools?s=calculators', label: 'Calculators', icon: 'Calculator' },
-    { to: '/tools?s=classifications', label: 'Classifications & scores', icon: 'ListTree' },
-    { to: '/tools?s=rehab', label: 'Rehabilitation protocols', icon: 'Dumbbell' },
-    { to: '/tools?s=imaging', label: 'Imaging guide', icon: 'ScanLine' }
+    { to: '/tools?s=calculators', label: 'Calculators & scores', icon: 'Calculator' },
+    { to: '/tools?s=classifications', label: 'Classifications, rehab & imaging', icon: 'ListTree' }
   ] },
-  { id: 'me', title: 'My library & settings', icon: 'UserRound', items: [
+  { id: 'me', title: 'My Library', icon: 'Bookmark', items: [
     { to: '/saved', label: 'Bookmarks & offline', icon: 'Bookmark' },
-    { to: '/workspace', label: 'Recently viewed', icon: 'History' },
+    { to: '/workspace', label: 'Recently viewed', icon: 'History' }
+  ] },
+  { id: 'more', title: 'Settings & More', icon: 'Settings', items: [
     { to: '/settings', label: 'Settings', icon: 'Settings' },
     { to: '/profile', label: 'Profile & sign-in', icon: 'UserRound' },
+    { to: '/whats-new', label: "What's new", icon: 'Newspaper' },
+    { to: '/about', label: 'About', icon: 'Info' },
     { to: '/team', label: 'Team verification', icon: 'ShieldCheck' },
-    { to: '/review', label: 'Review checklist', icon: 'CircleCheck' },
-    { to: '/about', label: 'About', icon: 'Info' }
+    { to: '/review', label: 'Review checklist', icon: 'CircleCheck' }
   ] }
 ];
 
@@ -121,7 +121,7 @@ export function MenuDrawer() {
                     <button className={`tree-row sec${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpenId(o ? undefined : sec.id)}>
                       <span className="ico sm"><Icon name={sec.icon} size={16} /></span>
                       <span className="grow" style={{ fontWeight: 700 }}>{sec.title}</span>
-                      {sec.id === 'guidelines' && unread > 0 && <span className="news-count">{unread}</span>}
+                      {sec.id === 'more' && unread > 0 && <span className="news-count">{unread}</span>}
                       {sec.count ? <span className="tiny muted">{sec.count}</span> : null}
                       <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
                     </button>
