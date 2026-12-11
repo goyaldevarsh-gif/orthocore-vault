@@ -17,6 +17,25 @@ export const tibialShaft: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Tscherne', 'Gustilo'],
+  quickCard: {
+    look: [
+      "Look for bruising, severe swelling, tented or crushed skin and wounds. Pulses, sensation and toe movement; note deformity before splinting; always think compartment syndrome.",
+      "X-ray the whole tibia and fibula with knee and ankle; record level, angulation and displacement. Grade closed injuries (Tscherne) and open ones (Gustilo)."
+    ],
+    act: [
+      "Low-energy, minimally displaced: long-leg cast, knee slightly flexed, ankle at 90°; accept incomplete apposition but not rotation or angulation.",
+      "Unstable, comminuted, segmental or high energy: early reamed locked nail. Plate or external fixator for metaphyseal fractures, temporary fixation in open fractures.",
+      "Open: antibiotics, debridement, stabilisation and early cover with plastic surgeons; nail acceptable for Gustilo I, II and IIIA if cover is achieved at debridement."
+    ],
+    flags: [
+      "Compartment syndrome (open or closed): swelling continues for days; two-incision four-compartment fasciotomy.",
+      "Proximal-half fractures: popliteal artery injury needs emergency exploration."
+    ],
+    numbers: [
+      "Cast: X-ray at 2 weeks; below-knee or Sarmiento cast at 4–6 weeks.",
+      "Union rarely under 12 weeks in adults; open fractures: antibiotics until closure or 72 hours at most."
+    ]
+  },
   keyPoints: [
     'The tibia is the long bone most often fractured and most often open (Apley).',
     'Soft tissues decide the outcome: Tscherne for closed, Gustilo for open.',

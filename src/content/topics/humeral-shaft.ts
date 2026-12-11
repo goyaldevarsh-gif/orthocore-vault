@@ -17,6 +17,25 @@ export const humeralShaft: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['AO Surgery Reference'],
+  quickCard: {
+    look: [
+      "Painful, bruised, swollen arm. Test the radial nerve by active MCP extension (wrist extension can mislead); check the brachial artery if perfusion is poor.",
+      "X-ray site, line and displacement; in an older patient think of a metastasis. Holstein–Lewis (middle–distal third oblique) goes with radial palsy."
+    ],
+    act: [
+      "Non-operative treatment is the default: U-slab or hanging cast, then a short cast or functional brace at 2–3 weeks for about 6 more weeks.",
+      "Fix if multiple injuries, open, segmental, intra-articular extension, pathological, floating elbow, radial palsy after manipulation or non-union.",
+      "Wrist and fingers from day one; pendulum exercises within a week; no active abduction until united."
+    ],
+    flags: [
+      "Radial palsy after manipulation: assume the nerve is trapped and explore.",
+      "Brachial artery injury is an emergency: angiography, repair or graft, fixation."
+    ],
+    numbers: [
+      "Acceptable: angulation and malrotation 20–30°, shortening up to 3 cm (AO).",
+      "Explore the nerve if no recovery by 12 weeks; not united by 3 months usually means fixation."
+    ]
+  },
   keyPoints: [
     'Most humeral shaft fractures unite without surgery (Apley).',
     'Test radial nerve function before and after any treatment: active MCP joint extension.',

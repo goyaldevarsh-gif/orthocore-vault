@@ -18,6 +18,25 @@ export const openFractures: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
+  quickCard: {
+    look: [
+      "ATLS first. Record pulses, capillary refill, motor and sensory function; repeat after every reduction or splint. Watch for compartment syndrome.",
+      "X-ray the bone with the joint above and below; angiography if the limb is ischaemic or pulses are asymmetric after realignment. Photograph the wound once."
+    ],
+    act: [
+      "IV antibiotics as soon as possible, ideally within 1 hour; tetanus cover. Remove gross contamination only, dress with saline gauze under occlusive film, realign and splint.",
+      "Debridement: immediately if heavily contaminated or devascularised; within 12 h for other high-energy fractures; within 24 h for low-energy.",
+      "Long bone, hindfoot and midfoot injuries go to a combined orthopaedic and plastic surgery centre. Definitive cover within 72 h; internal fixation only if cover can follow at once."
+    ],
+    flags: [
+      "Grade after debridement: high-energy, segmental, farmyard or gunshot injuries are type III whatever the wound size.",
+      "Cold limb or unequal pulses; if delayed primary amputation is needed, do it within 72 h."
+    ],
+    numbers: [
+      "Gustilo I under 1 cm; II over 1 cm; IIIA coverable; IIIB needs a flap; IIIC arterial repair.",
+      "Infection under 2% in type I, over 20% in type III. Antibiotics (Apley): stop by 24 h in type I, at 72 h or closure in II–III; follow your network guideline."
+    ]
+  },
   keyPoints: [
     'IV antibiotics as soon as possible, ideally within 1 hour of injury.',
     'In the emergency department: remove gross contamination, photograph, cover with saline gauze and a film. No mini-washouts.',
