@@ -16,7 +16,8 @@
         var p = JSON.parse(localStorage.getItem('ocv2') || '{}');
         var t = p.theme || 'system';
         var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = dark ? 'dark' : (t === 'sepia' ? 'sepia' : 'light');
+        document.documentElement.dataset.fs = ['sm', 'md', 'lg', 'xl', 'xxl'][p.fs == null ? 1 : p.fs] || 'md';
       } catch (e) {}
     </script>
   </head>

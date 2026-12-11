@@ -8,6 +8,7 @@ import { PageHead } from '../components/ui';
 import { hasDetailedContent, sectionHasMore, visibleBlocks } from '../content/mode';
 import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
+import { ReadBar } from '../components/ReadBar';
 import { StatusBadge, VerifyCard } from '../components/Verify';
 
 
@@ -93,6 +94,8 @@ export function TopicPage() {
             <Link to={`/c/${topic.category}`} className="pill">{CATEGORY_MAP[topic.category].title}</Link>
             {topic.updated && <span className="pill">Updated {topic.updated}</span>}
           </div>
+
+          <ReadBar title={topic.title} />
 
           {hasDetailed && <div className="mode">
             <div className="mode-label">Choose your reading mode</div>
