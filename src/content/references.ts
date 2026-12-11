@@ -477,6 +477,25 @@ export const REFERENCES: Reference[] = [
     id: 'baden-reduction-2023', short: 'Baden, Eur J Trauma 2023', kind: 'review', year: 2023,
     citation: 'Baden DN, Visser MFL, Roetman MH, et al. Effects of reduction technique for acute anterior shoulder dislocation without sedation or intra-articular pain management: a systematic review and meta-analysis. Eur J Trauma Emerg Surg. 2023. doi:10.1007/s00068-023-02242-8.',
     url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10229450/'
+  },
+  {
+    id: 'aaos-rotator-cuff-2025', short: 'AAOS 2025', kind: 'guideline', year: 2025,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Rotator Cuff Injuries: Evidence-Based Clinical Practice Guideline. Published 18 August 2025.',
+    url: 'https://www.aaos.org/rccpg2025'
+  },
+  {
+    id: 'ukfrost-hta-2020', short: 'UK FROST, HTA 2020', kind: 'trial', year: 2020,
+    citation: 'Brealey S, Armstrong A, Brooksbank K, et al. Arthroscopic capsular release versus manipulation under anaesthesia versus early structured physiotherapy with steroid injection for frozen shoulder (UK FROST): a pragmatic, three-arm, randomised trial. Health Technol Assess. 2020;24(71). doi:10.3310/hta24710.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7750869'
+  },
+  {
+    id: 'apley10-ch13', short: 'Apley 10e, ch. 13', kind: 'textbook', year: 2018,
+    citation: 'The shoulder and pectoral girdle: impingement syndrome, supraspinatus tendinitis and cuff disruption; adhesive capsulitis (frozen shoulder). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 13.'
+  },
+  {
+    id: 'itoi-shoulderology-2023', short: 'Itoi, Shoulderology 2023', kind: 'textbook', year: 2023,
+    citation: 'Itoi E. Shoulderology: Searching for “Whys” Related to the Shoulder. Singapore: Springer Nature; 2023. doi:10.1007/978-981-99-0345-0. (Chapter 2: examination of rotator cuff tear.)',
+    url: 'https://doi.org/10.1007/978-981-99-0345-0'
   }
 ];
 

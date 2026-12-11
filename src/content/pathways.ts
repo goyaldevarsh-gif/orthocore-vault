@@ -83,6 +83,52 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'shoulder-pain-pathway', title: 'Shoulder pain: from history to plan', topic: 'rotator-cuff-tear',
+    summary: 'Is it the cuff, a stiff shoulder, or not the shoulder at all?', start: 'red',
+    nodes: [
+      { id: 'red', q: 'Fever, hot swollen joint, severe injury, or pain with neck symptoms, arm numbness or chest pain?', options: [{ label: 'Yes', to: 'refer' }, { label: 'No', to: 'rom' }] },
+      { id: 'refer', result: 'Not a simple cuff problem. Examine for infection, fracture or dislocation, and the neck and chest. Refer urgently if septic arthritis or a locked dislocation is possible.', tone: 'warn', ref: 'apley10-ch13' },
+      { id: 'rom', q: 'Is passive movement as limited as active movement, in all directions?', options: [{ label: 'Yes, stiff in every direction', to: 'fs' }, { label: 'No, passive movement is better than active', to: 'weak' }] },
+      { id: 'fs', result: 'Likely frozen shoulder. See the Frozen Shoulder pathway.', tone: 'ok', ref: 'apley10-ch13' },
+      { id: 'weak', q: 'Is there weakness (empty can, external rotation lag, lift-off or belly press), or does the arm drop?', options: [{ label: 'Yes', to: 'tear' }, { label: 'No, painful arc only', to: 'impinge' }] },
+      { id: 'tear', result: 'Suspect a cuff tear. Get X-rays, then an ultrasound or MRI if it will change treatment. See the cuff tear pathway for treatment.', tone: 'op', ref: 'aaos-rotator-cuff-2025' },
+      { id: 'impinge', result: 'Subacromial pain. Start with physiotherapy and simple pain relief. One steroid injection can give short-term relief. Review at about 3 months and scan if pain or weakness persists.', tone: 'ok', ref: 'aaos-rotator-cuff-2025' }
+    ]
+  },
+  {
+    id: 'cuff-tear-decision', title: 'Cuff tear: physiotherapy or surgery?', topic: 'rotator-cuff-tear',
+    summary: 'Who needs repair and who can start with exercises.', start: 'acute',
+    nodes: [
+      { id: 'acute', q: 'Sudden loss of active abduction after a fall or dislocation?', options: [{ label: 'Yes', to: 'early' }, { label: 'No, gradual', to: 'size' }] },
+      { id: 'early', result: 'Acute tear. Scan early and refer. In a young patient with a full-thickness tear, early repair is considered (Apley). In an older patient the rupture is often painless and may be managed without repair.', tone: 'op', ref: 'apley10-ch13' },
+      { id: 'size', q: 'Is it a small or medium full-thickness tear (or a partial tear)?', options: [{ label: 'Yes', to: 'physio' }, { label: 'No, massive, several tendons, head riding up', to: 'massive' }] },
+      { id: 'physio', result: 'Physiotherapy and surgery both improve pain and function (AAOS, strong). Start with physiotherapy and consider one steroid injection. If pain or weakness has not settled after about 3 months, or the patient is young and active, discuss repair.', tone: 'ok', ref: 'aaos-rotator-cuff-2025' },
+      { id: 'massive', result: 'Massive tear. Refer to a shoulder surgeon. If the tear cannot be repaired and treatment has failed, reverse shoulder replacement may be considered (AAOS consensus).', tone: 'op', ref: 'aaos-rotator-cuff-2025' }
+    ]
+  },
+  {
+    id: 'frozen-shoulder-pathway', title: 'Stiff shoulder: is it frozen shoulder?', topic: 'frozen-shoulder',
+    summary: 'Confirm the diagnosis and rule out mimics.', start: 'unwell',
+    nodes: [
+      { id: 'unwell', q: 'Fever, hot joint, or diabetes with an unwell patient?', options: [{ label: 'Yes', to: 'inf' }, { label: 'No', to: 'prior' }] },
+      { id: 'inf', result: 'Exclude infection before anything else. Blood tests and urgent senior review.', tone: 'warn', ref: 'apley10-ch13' },
+      { id: 'prior', q: 'Earlier fracture, dislocation or surgery, or a fit or electric shock?', options: [{ label: 'Yes', to: 'mimic' }, { label: 'No', to: 'xr' }] },
+      { id: 'mimic', result: 'Look for post-traumatic stiffness or a locked posterior dislocation. Take an axillary view or CT.', tone: 'warn', ref: 'apley10-ch13' },
+      { id: 'xr', q: 'X-ray normal, with painful restriction of active and passive movement in all directions?', options: [{ label: 'Yes', to: 'fs' }, { label: 'No', to: 'other' }] },
+      { id: 'fs', result: 'Frozen shoulder. Explain the three phases and the 18-month course. Start with physiotherapy and consider a steroid injection.', tone: 'ok', ref: 'ukfrost-hta-2020' },
+      { id: 'other', result: 'Not typical. Consider arthritis, a cuff tear, calcific deposits or referred pain from the neck.', tone: 'warn', ref: 'apley10-ch13' }
+    ]
+  },
+  {
+    id: 'frozen-shoulder-treatment', title: 'Frozen shoulder: treatment ladder', topic: 'frozen-shoulder',
+    summary: 'What to offer and when to move up.', start: 'first',
+    nodes: [
+      { id: 'first', q: 'Has the patient already had early physiotherapy with a steroid injection?', options: [{ label: 'No', to: 'step1' }, { label: 'Yes, and still stiff and limited after several months', to: 'step2' }] },
+      { id: 'step1', result: 'Step 1: explain the course (about 18 months), give simple pain relief, and start structured physiotherapy with a steroid injection. This was low in cost and as effective as surgery on the shoulder score in UK FROST.', tone: 'ok', ref: 'ukfrost-hta-2020' },
+      { id: 'step2', result: 'Step 2: refer for manipulation under anaesthesia or arthroscopic capsular release. Differences at 12 months were small and below the clinically important level. Manipulation was the most cost-effective; capsular release cost most and carried the most risk.', tone: 'op', ref: 'ukfrost-hta-2020' }
+    ]
+  },
+  {
     id: 'shoulder-dislocation-pathway', title: 'Shoulder dislocation: assess, classify, reduce', topic: 'shoulder-dislocation',
     summary: 'From the first check of pulses to the right reduction method.', start: 'nv',
     nodes: [
