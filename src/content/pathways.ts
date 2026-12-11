@@ -262,6 +262,27 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'elbow-injury-pathway', title: 'Injured elbow: what is it and what next?', topic: 'elbow-fractures-dislocation',
+    summary: 'From the X-ray to the plan.', start: 'dis',
+    nodes: [
+      { id: 'dis', q: 'Is the elbow dislocated (triangle of epicondyles and olecranon disrupted, joint out on X-ray)?', options: [{ label: 'Yes', to: 'nv' }, { label: 'No', to: 'fx' }] },
+      { id: 'nv', q: 'Is the hand pale or numb, or is the injury open?', options: [{ label: 'Yes', to: 'urgent' }, { label: 'No', to: 'red' }] },
+      { id: 'urgent', result: 'Inpatient referral. Reduce and splint, recheck the pulse and nerves, and repeat the X-ray. Surgery is likely.', tone: 'warn', ref: 'mcrae4-ch10' },
+      { id: 'red', q: 'Reduce under sedation: counter-traction, in-line traction, clunk, flex to 90°, backslab at 90°. Then repeat the X-ray. Is the joint congruent, with no radial head or coronoid fracture?', options: [{ label: 'Yes, simple dislocation', to: 'simple' }, { label: 'No, fracture or redisplaced', to: 'complex' }] },
+      { id: 'simple', result: 'Backslab at 90° for 1 to 2 weeks, then early movement. Outpatient follow-up.', tone: 'ok', ref: 'mcrae4-ch10' },
+      { id: 'complex', result: 'Complex injury. Radial head and coronoid with dislocation is the terrible triad. Refer for surgery: fix or replace the radial head, repair the lateral ligament, fix the coronoid if needed.', tone: 'warn', ref: 'mcrae4-ch10' },
+      { id: 'fx', q: 'Where is the fracture?', options: [{ label: 'Radial head or neck', to: 'rh' }, { label: 'Olecranon', to: 'ol' }] },
+      { id: 'rh', q: 'Is there wrist pain at the distal radio-ulnar joint, an ulna fracture, or a locked or unstable elbow?', options: [{ label: 'Yes', to: 'unst' }, { label: 'No', to: 'mason' }] },
+      { id: 'unst', result: 'Essex-Lopresti or Monteggia. Inpatient referral. Do not excise the radial head.', tone: 'warn', ref: 'mcrae4-ch10' },
+      { id: 'mason', result: 'Mason I and II: move early within comfort, expect to lose the last 5 to 10° of extension. Mason III, or loss of rotation, crepitus or pain: trauma clinic and consider surgery.', tone: 'ok', ref: 'mcrae4-ch10' },
+      { id: 'ol', q: 'Is the fracture displaced?', options: [{ label: 'No (Mayo 1)', to: 'ol1' }, { label: 'Yes', to: 'age' }] },
+      { id: 'ol1', result: 'Collar and cuff. Free active movement.', tone: 'ok', ref: 'mcrae4-ch10' },
+      { id: 'age', q: 'Is it a fracture-dislocation (Mayo 3), or is the patient 70 or younger?', options: [{ label: 'Yes', to: 'ops' }, { label: 'No, over 70 and stable', to: 'nonop' }] },
+      { id: 'nonop', result: 'Non-operative care often gives good function even with full displacement.', tone: 'ok', ref: 'mcrae4-ch10' },
+      { id: 'ops', result: 'Surgery. Simple fracture (2A): tension band wire. Comminuted joint surface (2B) or Mayo 3: low-profile plate.', tone: 'op', ref: 'mcrae4-ch10' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [

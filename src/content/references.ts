@@ -561,6 +561,10 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.orthopt.org/uploads/content_files/files/Heel_Pain_Plantar_Fasciitis_revision_2023_1_.pdf'
   },
   {
+    id: 'mcrae4-ch10', short: 'McRae 4e, ch. 10', kind: 'textbook', year: 2024,
+    citation: 'Elbow and forearm: radial head and neck fractures, olecranon fractures, coronoid fractures, elbow dislocation and fracture-dislocation. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 10, pp. 182–216.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

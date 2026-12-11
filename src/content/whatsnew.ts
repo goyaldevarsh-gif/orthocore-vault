@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-elbow', date: '2026-12-11', kind: 'New topic', title: 'Elbow injuries: radial head, olecranon, dislocation', text: 'Reading the elbow X-ray, Mason and Mayo classifications, step-by-step reduction, terrible triad, and an injured-elbow pathway, with McRae 4e figures.', topic: 'elbow-fractures-dislocation' },
   { id: 'n-2026-12-11-cold4', date: '2026-12-11', kind: 'New topic', title: 'Tennis elbow, meniscal tear, hallux valgus, plantar fasciitis', text: 'Four common cold-ortho topics with step-by-step pathways, credited Apley figures, and guideline summaries (AAOS 2024 meniscus, ESSKA 2016, JOSPT 2023 heel pain, CSES 2022 tennis elbow).', topic: 'meniscal-tear' },
   { id: 'n-2026-12-11-rehab', date: '2026-12-11', kind: 'New topic', title: 'After fracture surgery: movement, weight-bearing, follow-up', text: 'General rules for early movement, a weight-bearing pathway, X-ray follow-up and when to remove implants (Apley 10e).', topic: 'fracture-rehab-weight-bearing' },
   { id: 'n-2026-12-11-nonunion', date: '2026-12-11', kind: 'New topic', title: 'Delayed union, non-union and malunion', text: 'Definitions, the CASS questions, hypertrophic vs atrophic non-union with a treatment pathway, and rules for when to correct a malunion (Apley 10e).', topic: 'nonunion-malunion' },
