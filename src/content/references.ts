@@ -656,6 +656,31 @@ export const REFERENCES: Reference[] = [
     url: 'https://aaos.org/smoak2cpg'
   },
   {
+    id: 'aaos-acs-2025', short: 'AAOS acute compartment syndrome CPG 2025', kind: 'guideline', year: 2025,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Acute Compartment Syndrome: Clinical Practice Guideline. Published 18 November 2025 (updates the 2018 guideline). Associated-fracture recommendation updated from Consensus to Limited.',
+    url: 'https://www.aaos.org/quality/quality-programs/acute-compartment-syndrome/'
+  },
+  {
+    id: 'boast-fri-2019', short: 'BOAST Fracture Related Infections 2019', kind: 'guideline', year: 2019,
+    citation: 'British Orthopaedic Association. BOAST: Fracture Related Infections (FRI). September 2019.',
+    url: 'https://www.boa.ac.uk/resource/boast-fracture-related-infections.html'
+  },
+  {
+    id: 'boast-children-msk-infection-2022', short: 'BOAST children MSK infection 2022', kind: 'guideline', year: 2022,
+    citation: 'British Orthopaedic Association. BOAST: The Management of Children with Acute Musculoskeletal Infection. May 2022.',
+    url: 'https://www.boa.ac.uk/resource/boast-the-management-of-children-with-acute-musculoskeletal-infection.html'
+  },
+  {
+    id: 'boast-soft-tissue-2025', short: 'BOAST soft tissue infections 2025', kind: 'guideline', year: 2025,
+    citation: 'British Orthopaedic Association. BOAST: Management of Musculoskeletal Soft Tissue Infections (necrotising fasciitis and myositis; native large joint infections; abscesses and cellulitis). July 2025.',
+    url: 'https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html'
+  },
+  {
+    id: 'aaos-ssi-trauma-2022', short: 'AAOS SSI after major extremity trauma 2022', kind: 'guideline', year: 2022,
+    citation: 'American Academy of Orthopaedic Surgeons. Prevention of Surgical Site Infection After Major Extremity Trauma: Clinical Practice Guideline. 2022.',
+    url: 'https://aaos.org/SSITraumaCPG'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

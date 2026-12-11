@@ -14,6 +14,7 @@ export const septicArthritis: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'BOAST 2022 (children) and BOAST 2025 (soft tissue infections) were read through a web summary tool from the BOA web pages. The linked PDFs were not opened. BOAST states no evidence grades, so none are shown. The adult native-joint statement only refers to the periprosthetic joint infection BOAST (October 2023), which was not opened.',
     'Empirical antibiotic choices (flucloxacillin, fusidic acid, cefotaxime and so on) are as written in Apley and reflect UK practice. No doses are given here. Use your hospital antibiogram and protocol, and microbiology advice.',
     'Durations differ between sources: Apley says IV for 4–7 days then oral for 3 weeks for septic arthritis; osteomyelitis IV until improving (usually 2–4 weeks) then oral for 3–6 weeks. ICMR STW says IV for two weeks then oral for four weeks for septic arthritis. Both are shown.',
     'The Kocher criteria calculator (separate tool) uses original derivation probabilities, lower in later validation studies.',
@@ -21,7 +22,7 @@ export const septicArthritis: Topic = {
     'Neonatal and sickle-cell specifics are one-line statements from Apley only.'
   ],
   updated: '2026-12-11',
-  badges: ['ICMR STW 2022', 'Apley 10e'],
+  badges: ['BOAST 2022', 'ICMR STW 2022', 'Apley 10e'],
   quickCard: {
     basis: 'ICMR Standard Treatment Workflow (India, 2022) · Apley 10e ch. 2 (no UK/US guideline opened)',
     look: [
@@ -51,7 +52,7 @@ export const septicArthritis: Topic = {
     'Staphylococcus aureus is the most common organism at every age.',
     'Children with a normal early X-ray still can have osteomyelitis: it takes about 10–14 days to show.'
   ],
-  refs: ['icmr-stw-2022', 'apley10-ch2'],
+  refs: ['icmr-stw-2022', 'boast-children-msk-infection-2022', 'boast-soft-tissue-2025', 'apley10-ch2'],
   sections: [
     {
       kind: 'fundamentals',
@@ -116,6 +117,21 @@ export const septicArthritis: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'table', head: ['BOAST: acute musculoskeletal infection in children (2022)', 'Standard'], rows: [
+          ['Where to treat', 'At the local hospital if staff are competent. Complex cases go to a specialist centre within 24 hours of referral. All children get inpatient orthopaedic and paediatric care'],
+          ['Bloods, in this order', 'FBC, CRP, blood cultures (at least 2 ml), ESR. Plain X-ray of the bone or joint. No single algorithm is fully reliable'],
+          ['Second-line imaging', 'MRI preferred, ideally within 48 hours unless a more urgent scan is needed. Ultrasound within the same time'],
+          ['Antibiotics', 'Start empirical IV antibiotics at once if high-risk sepsis criteria are met (NICE NG51). In a stable child with surgery planned, antibiotics may wait until deep samples are taken'],
+          ['Septic arthritis', 'Surgical drainage as soon as possible, ideally within 24 hours of diagnosis'],
+          ['Osteomyelitis, pyomyositis, discitis', 'IV antibiotics first line. Consider surgery if osteomyelitis has an abscess'],
+          ['Duration and switch', 'Use trends in temperature, CRP, ESR, white cell count and examination to guide IV duration, oral switch and total course'],
+          ['Long courses', 'Consider an early PICC line and outpatient IV antibiotics for children who cannot take oral'],
+          ['Follow-up', 'Clinical and X-ray follow-up for at least 12 months']
+        ], credit: 'British Orthopaedic Association. BOAST: The Management of Children with Acute Musculoskeletal Infection (May 2022). Summarised. BOAST states no evidence grades.', always: true },
+        { t: 'list', items: [
+          'Adults, native large-joint infection: BOAST on musculoskeletal soft tissue infections (July 2025) says to treat it by the BOAST for acute periprosthetic joint infection, because cartilage damage is time critical. Send joint fluid for crystal analysis as well as culture.',
+          'Necrotising fasciitis: BOAST 2025 says urgent surgery that must not be delayed, immediate broad-spectrum antibiotics, and review within 6 hours.'
+        ] },
         { t: 'pathway', id: 'septic-joint-treatment', label: 'Septic joint: antibiotics, drainage and review', always: true },
         { t: 'table', head: ['Step', 'ICMR STW 2022 (India)'], rows: [
           ['Primary care', 'Analgesia, immobilise the part, first dose of IV broad-spectrum antibiotic only if reaching a higher centre will take more than 2 to 3 hours. Refer immediately.'],
