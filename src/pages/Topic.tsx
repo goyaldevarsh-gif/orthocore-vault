@@ -105,7 +105,20 @@ export function TopicPage() {
             </div>
           </div>}
 
-          {topic.keyPoints && (
+          {mode === 'quick' && topic.quickCard && (
+            <div className="qcard" aria-label="Quick summary">
+              {([['look', 'Look for', 'Search'], ['act', 'Do', 'Zap'], ['flags', 'Red flags', 'TriangleAlert'], ['numbers', 'Key numbers', 'Gauge']] as const).map(([k, label, icon]) => (
+                topic.quickCard![k].length > 0 && (
+                  <div key={k} className={`qrow q-${k}`}>
+                    <div className="qlabel"><Icon name={icon} size={15} /> {label}</div>
+                    <ul>{topic.quickCard![k].map((x) => <li key={x}>{x}</li>)}</ul>
+                  </div>
+                )
+              ))}
+            </div>
+          )}
+
+          {topic.keyPoints && !(mode === 'quick' && topic.quickCard) && (
             <div className="keypoints">
               <div className="kp-title"><Icon name="CircleCheck" size={16} /> Key points</div>
               <ul>{topic.keyPoints.map((k) => <li key={k}>{k}</li>)}</ul>

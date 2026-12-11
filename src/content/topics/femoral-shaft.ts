@@ -19,6 +19,25 @@ export const femoralShaft: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE NG38', 'Winquist'],
+  quickCard: {
+    look: [
+      "Usually high energy, often with other injuries: do a secondary survey; check pulses, nerves, compartments, pelvis and the rest of the limb. Ipsilateral tibial fracture is a floating knee.",
+      "AP and lateral of the whole femur with hip and knee; X-ray the pelvis every time (an adducted proximal fragment can hide a hip dislocation)."
+    ],
+    act: [
+      "Analgesia per NICE NG38 (paracetamol, codeine, IV morphine for severe pain; no NSAIDs in frail or older adults); traction splint pre-hospital.",
+      "Adults: reamed locked intramedullary nail. Plate or external fixator for end fractures, vascular repair, bone loss or damage control.",
+      "Floating knee: fix the femur first. Child: choose by age and weight (NICE NG38) and address non-accidental injury before discharge."
+    ],
+    flags: [
+      "Over a litre can be lost into the thigh; vascular injury must not be put down to spasm.",
+      "Fat embolism and ARDS, especially with chest, head, abdominal or pelvic injury."
+    ],
+    numbers: [
+      "Nail union expected in about 20 weeks; malrotation is the commonest malunion.",
+      "Open fracture: formal debridement in theatre within 24 hours."
+    ]
+  },
   keyPoints: [
     'Over a litre of blood can be lost into the thigh. Resuscitate and splint in traction before moving the patient (Apley).',
     'X-ray the whole femur with hip and knee. An ipsilateral neck fracture occurs in about 10%: fix the neck first (Apley).',

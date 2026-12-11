@@ -32,4 +32,15 @@ describe('reading modes', () => {
     expect(visibleBlocks(s, 'quick')).toHaveLength(1);
     expect(visibleBlocks(s, 'detailed')).toHaveLength(2);
   });
+  it('quick cards are short and complete', () => {
+    for (const t of full.filter((x) => x.quickCard)) {
+      const c = t.quickCard!;
+      const lines = [...c.look, ...c.act, ...c.flags, ...c.numbers];
+      expect(c.look.length, t.id).toBeGreaterThan(0);
+      expect(c.act.length, t.id).toBeGreaterThan(0);
+      expect(c.flags.length, t.id).toBeGreaterThan(0);
+      expect(lines.length, t.id).toBeLessThanOrEqual(11);
+      for (const l of lines) expect(l.length, `${t.id}: ${l.slice(0, 30)}`).toBeLessThanOrEqual(300);
+    }
+  });
 });
