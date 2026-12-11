@@ -581,6 +581,11 @@ export const REFERENCES: Reference[] = [
     citation: 'The neck: spinal stenosis and cervical myelopathy. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 17, pp. 475–478 (Box 17.1).'
   },
   {
+    id: 'aaos-ddh-2022', short: 'AAOS DDH CPG 2014 (updated 2022)', kind: 'guideline', year: 2022,
+    citation: 'American Academy of Orthopaedic Surgeons. Detection and Nonoperative Management of Pediatric Developmental Dysplasia of the Hip in Infants up to Six Months of Age: Evidence-Based Clinical Practice Guideline. Originally published 2014; recommendations updated 21 March 2022 (AAOS Rapid Update Methodology). Companion: Management of Developmental Dysplasia of the Hip in Infants up to Six Months of Age, Appropriate Use Criteria, adopted 5 March 2018.',
+    url: 'https://www.aaos.org/pediatricddh/'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

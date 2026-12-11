@@ -384,6 +384,21 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'ddh-pathway', title: 'Infant hip: is it DDH?', topic: 'ddh',
+    summary: 'Examination, who needs imaging, and brace or refer.', start: 'exam',
+    nodes: [
+      { id: 'exam', q: 'Newborn or infant hip exam (Barlow, Ortolani, leg length, abduction): any abnormal finding?', options: [{ label: 'Yes', to: 'type' }, { label: 'No', to: 'risk' }] },
+      { id: 'risk', q: 'Breech presentation, family history of DDH, or past clinical instability?', options: [{ label: 'Yes', to: 'img' }, { label: 'No', to: 'routine' }] },
+      { id: 'img', result: 'Image before 6 months (AAOS, strong): ultrasound at about 4 to 6 weeks, or an AP pelvis X-ray from 4 months. Keep examining at later visits.', tone: 'op', ref: 'aaos-ddh-2022' },
+      { id: 'routine', result: 'Routine well-baby exams and re-examine at later visits until 6 months (AAOS, moderate). No universal ultrasound screening (AAOS, moderate).', tone: 'ok', ref: 'aaos-ddh-2022' },
+      { id: 'type', q: 'What does the hip do?', options: [{ label: 'Dislocated at rest, reduces with Ortolani', to: 'orto' }, { label: 'In place but dislocates with Barlow', to: 'barlow' }, { label: 'Stable, but ultrasound is abnormal', to: 'stable' }, { label: 'Stiff, cannot be reduced', to: 'irred' }] },
+      { id: 'orto', result: 'Start abduction bracing as soon as practical. AAOS prefers the von Rosen splint (moderate). The Pavlik harness is worn 24 hours a day for about 12 weeks. Stop it if not reduced at 3 to 4 weeks.', tone: 'op', ref: 'aaos-ddh-2022' },
+      { id: 'barlow', result: 'Brace now or after a delay of 2 to 9 weeks (AAOS, limited). Apley: many Barlow-positive hips settle within 2 weeks. If no improvement clinically or on ultrasound at 2 weeks, start treatment.', tone: 'op', ref: 'aaos-ddh-2022' },
+      { id: 'stable', result: 'A clinically stable hip with ultrasound abnormality: observe without a brace (AAOS, limited). Keep examining and repeat imaging.', tone: 'ok', ref: 'aaos-ddh-2022' },
+      { id: 'irred', result: 'Refer. Examination under anaesthesia, arthrogram and closed reduction, then open reduction if blocked.', tone: 'warn', ref: 'apley10-ch19' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
