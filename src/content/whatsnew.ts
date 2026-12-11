@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-hand', date: '2026-12-11', kind: 'New topic', title: 'Hand fractures and finger dislocations', text: 'Rotation check, accepted angulation, Bennett and Rolando, mallet finger, finger joint reductions and splinting in the position of safety (McRae 4e).', topic: 'metacarpal-fracture' },
   { id: 'n-2026-12-11-acetabulum', date: '2026-12-11', kind: 'New topic', title: 'Acetabular fracture', text: 'Judet and Letournel types, AP pelvis and Judet view reading, why no binder, hip reduction, approaches and aftercare, with McRae figures.', topic: 'acetabular-fracture' },
   { id: 'n-2026-12-11-elbow', date: '2026-12-11', kind: 'New topic', title: 'Elbow injuries: radial head, olecranon, dislocation', text: 'Reading the elbow X-ray, Mason and Mayo classifications, step-by-step reduction, terrible triad, and an injured-elbow pathway, with McRae 4e figures.', topic: 'elbow-fractures-dislocation' },
   { id: 'n-2026-12-11-cold4', date: '2026-12-11', kind: 'New topic', title: 'Tennis elbow, meniscal tear, hallux valgus, plantar fasciitis', text: 'Four common cold-ortho topics with step-by-step pathways, credited Apley figures, and guideline summaries (AAOS 2024 meniscus, ESSKA 2016, JOSPT 2023 heel pain, CSES 2022 tennis elbow).', topic: 'meniscal-tear' },
