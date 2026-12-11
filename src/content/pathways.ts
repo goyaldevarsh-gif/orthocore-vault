@@ -428,6 +428,19 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'clubfoot-pathway', title: 'Newborn foot turned in: is it clubfoot and what next?', topic: 'ctev',
+    summary: 'From the fixed foot to Ponseti casts, tenotomy and the brace.', start: 'fixed',
+    nodes: [
+      { id: 'fixed', q: 'Can the foot be corrected by gentle passive movement?', options: [{ label: 'Yes, it corrects easily', to: 'postural' }, { label: 'No, it is fixed', to: 'assoc' }] },
+      { id: 'postural', result: 'Postural foot from a crowded womb. Follows a benign course. Review to be sure it keeps correcting.', tone: 'ok', ref: 'apley10-ch21-foot' },
+      { id: 'assoc', q: 'Examine hips and spine. Is there spina bifida, hip dislocation, missing creases or other joints affected?', options: [{ label: 'Yes', to: 'syn' }, { label: 'No, isolated', to: 'start' }] },
+      { id: 'syn', result: 'Likely syndromic or teratological foot: more severe, more casts, more relapse. Refer to a clubfoot team and investigate the other condition.', tone: 'warn', ref: 'apley10-ch21-foot' },
+      { id: 'start', q: 'Score with Pirani and Diméglio. Start weekly Ponseti casts in the first 2 weeks (refer within 48 hours, at most one week). After the cavus and forefoot adduction are corrected, can the ankle dorsiflex at least 15°?', options: [{ label: 'Yes', to: 'brace' }, { label: 'No', to: 'teno' }] },
+      { id: 'teno', result: 'Percutaneous Achilles tenotomy (about 80 to 85% of feet), under local anaesthetic if possible (Dutch NOV 2017). Then a cast for 3 weeks.', tone: 'op', ref: 'besselaar-clubfoot-2017' },
+      { id: 'brace', result: 'Foot abduction brace at 70°: 23 hours a day for 3 months, then night and nap time until age 4. Not foot orthotics. Compliance decides relapse. Watch for loss of dorsiflexion.', tone: 'ok', ref: 'apley10-ch21-foot' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
