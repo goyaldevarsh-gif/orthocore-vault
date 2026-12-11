@@ -19,6 +19,14 @@ Home dashboard is owned by another thread and is not touched here.
 
 "Use now" links live in `src/content/related.ts` (not in the topic files) and a test checks that every id exists.
 
+## Changed (round 2)
+
+| # | Scenario | Before | After |
+|---|----------|--------|-------|
+| 10 | Typing in casualty with a gloved or busy hand | Keyboard only | Mic button in search (where the phone supports speech recognition; needs a connection) |
+| 11 | Put a score in the case note | Retype it | "Copy result" on every calculator |
+| 12 | Open a calculator, read the topic, come back | Form wiped | Answers kept while the app stays open |
+
 ## Checked and fine
 
 - Offline: the service worker precaches all JS, CSS, HTML, PNG and WebP (65 files, about 2.4 MB), so every topic, tool and figure opens offline after the first visit.
@@ -27,8 +35,6 @@ Home dashboard is owned by another thread and is not touched here.
 ## Remaining (ranked)
 
 1. Pre-OT / OT / post-OT checklists as one-screen tick lists (the content thread owns new topics, so this needs a go-ahead).
-2. Voice search button (the Home mock shows a mic; search page has none).
-3. Calculator inputs: remember the last values within a session; a "copy result" button for the case note.
 4. Offline indicator and "last updated" stamp in Settings.
 5. Home shortcuts for Casualty and Ward round (waiting for the Home thread).
 6. Finder result: add "Related tools" (Ottawa, compartment warning) inside the page.

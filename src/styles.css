@@ -1021,3 +1021,4 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .ai-fab.up { bottom: calc(env(safe-area-inset-bottom) + 76px); }
 [data-theme='dark'] .ai-fab { background: var(--teal); color: #062925; }
 @media (max-width: 360px) { .readbar { gap: 2px; padding: 4px; } .readbar .rb-sep { margin: 0; } .readbar button { min-width: 32px; padding: 0 4px; } }
+.search-bar .icon-btn.on { background: var(--teal); color: #fff; border-radius: 999px; }

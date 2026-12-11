@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { RefLink } from '../components/Blocks';
+import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
 import { CALC_MAP, type Field, type Values } from '../content/calculators';
 import { TOPIC_MAP } from '../content';
@@ -35,10 +36,19 @@ function FieldView({ f, v, set }: { f: Field; v: Values; set: (id: string, n: nu
   );
 }
 
+/** Answers kept while the app stays open, so leaving for the topic and coming back does not wipe the form. */
+const remembered: Record<string, Values> = {};
+
+export function resultText(title: string, r: { value?: string; headline: string; lines: string[] }) {
+  return [`${title}${r.value ? `: ${r.value}` : ''}`, r.headline, ...r.lines.map((l) => `- ${l}`)].join('\n');
+}
+
 export function CalcPage() {
   const { id = '' } = useParams();
   const c = CALC_MAP[id];
-  const [v, setV] = useState<Values>({});
+  const [v, setV] = useState<Values>(() => remembered[id] ?? {});
+  const [copied, setCopied] = useState('');
+  useEffect(() => { if (id) remembered[id] = v; }, [id, v]);
   if (!c) return <Navigate to="/tools" replace />;
   const set = (k: string, n: number | undefined) => setV((old) => ({ ...old, [k]: n }));
   const shown = c.fields.filter((f) => !f.showIf || f.showIf(v));
@@ -61,6 +71,11 @@ export function CalcPage() {
       {c.caveat && <p className="tiny muted calc-caveat">{c.caveat}</p>}
       <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
         <button className="btn ghost" onClick={() => setV({})}>Reset</button>
+        {r && <button className="btn ghost" onClick={async () => {
+          try { await navigator.clipboard.writeText(resultText(c.title, r)); setCopied('Copied'); } catch { setCopied('Copy not allowed here'); }
+          setTimeout(() => setCopied(''), 2000);
+        }}><Icon name="FileText" size={16} /> Copy result</button>}
+        {copied && <span className="small muted" role="status">{copied}</span>}
       </div>
       {usedIn.length > 0 && (
         <nav className="related" aria-label="Used in">
