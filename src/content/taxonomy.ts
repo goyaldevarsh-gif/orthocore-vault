@@ -65,7 +65,6 @@ const STUBS: Stub[] = [
   ['frozen-shoulder', 'Frozen Shoulder', 'shoulder-elbow', 'Shoulder', ['adhesive capsulitis']],
   ['tennis-elbow', 'Lateral Epicondylitis', 'shoulder-elbow', 'Elbow', ['tennis elbow']],
   ['lumbar-disc-herniation', 'Lumbar Disc Herniation', 'spine', 'Spine', ['PIVD', 'sciatica']],
-  ['spinal-tb', 'Spinal Tuberculosis', 'spine', 'Spine', ['Pott']],
   ['carpal-tunnel', 'Carpal Tunnel Syndrome', 'hand-wrist', 'Hand & Wrist'],
   ['flexor-tendon-injury', 'Flexor Tendon Injury', 'hand-wrist', 'Hand & Wrist'],
   ['hallux-valgus', 'Hallux Valgus', 'foot-ankle', 'Foot & Ankle'],

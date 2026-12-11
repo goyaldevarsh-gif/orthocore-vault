@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-spinaltb', date: '2026-12-11', kind: 'New topic', title: 'Spinal tuberculosis (Pott disease)', text: 'ICMR workflow for diagnosis, tissue and monitoring, Apley for drugs, surgery and Pott paraplegia, with MRI and surgery figures and a step-by-step pathway.', topic: 'spinal-tb' },
   { id: 'n-2026-12-11-goutra', date: '2026-12-11', kind: 'Guideline', title: 'Gout and rheumatoid arthritis for orthopaedics', text: 'Hot joint pathway (gout or sepsis), ACR 2020 gout recommendations with strength and certainty, and the 2022 ACR/AAHKS rules for anti-rheumatic drugs around joint replacement.', topic: 'gout-ra' },
   { id: 'n-2026-12-11-ctev', date: '2026-12-11', kind: 'Guideline', title: 'Clubfoot (CTEV): Dutch guideline and Ponseti steps', text: 'Pirani score, the three Ponseti corrections in order, tenotomy, the brace to age 4, relapse options, with Apley figures and a pathway.', topic: 'ctev' },
   { id: 'n-2026-12-11-trigger', date: '2026-12-11', kind: 'Guideline', title: 'Trigger finger and de Quervain', text: 'BSSH BEST trigger finger guideline with its evidence grades, a 2023 network meta-analysis for de Quervain, Finkelstein test, and release steps with nerve cautions.', topic: 'trigger-finger-de-quervain' },
