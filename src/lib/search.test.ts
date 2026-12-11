@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { search } from './search';
+import { didYouMean, search, searchWithMeta } from './search';
 
 describe('search', () => {
   it('finds a condition by alias', () => {
@@ -36,5 +36,43 @@ describe('search: real-world queries', () => {
   it('finds splints for an injury', () => {
     expect(search('boxer').some((h) => h.to.startsWith('/finder/'))).toBe(true);
     expect(search('thumb spica').some((h) => h.to.startsWith('/finder/'))).toBe(true);
+  });
+});
+
+describe('search: catchy search', () => {
+  const top = (q: string, n = 5) => search(q).slice(0, n).map((h) => h.id);
+  it('understands Hinglish and symptom words', () => {
+    expect(top('kamar dard')).toEqual(expect.arrayContaining(['lumbar-disc-herniation']));
+    expect(top('wrist pain')).toEqual(expect.arrayContaining(['distal-radius-fracture', 'scaphoid-fracture']));
+    expect(top('ghutne me dard', 8)).toContain('knee-osteoarthritis');
+    expect(top('plaster', 1)).toContain('casts-and-slabs');
+    expect(top('bachche ki haddi', 8).length).toBeGreaterThan(0);
+  });
+  it('jumps to a section inside a topic', () => {
+    const h = search('hip fracture complications');
+    expect(h.some((x) => x.group === 'Inside topics' && x.to.includes('neck-of-femur-fracture') && x.to.endsWith('s=complications'))).toBe(true);
+  });
+  it('does not list sections when only the topic is named', () => {
+    expect(search('scaphoid fracture').some((h) => h.group === 'Inside topics' && h.sub.startsWith('Scaphoid'))).toBe(false);
+  });
+  it('finds pages such as Tools and the Trauma area', () => {
+    expect(search('tools')[0].group).toBe('Browse');
+  });
+  it('suggests a spelling, handles swapped letters', () => {
+    expect(didYouMean('ankel')).toBe('ankle');
+    expect(top('ankel')).toContain('ankle-fracture');
+    expect(didYouMean('scaphoid')).toBeNull();
+  });
+  it('shows closest matches when no result has every word', () => {
+    const r = searchWithMeta('scaphoid zzzword');
+    expect(r.partial).toBe(true);
+    expect(r.hits.some((h) => h.id === 'scaphoid-fracture')).toBe(true);
+    expect(searchWithMeta('xray wrist').hits.length).toBeGreaterThan(0);
+  });
+  it('is quick enough to run on every keystroke', () => {
+    search('warm');
+    const t = performance.now();
+    for (const q of ['kamar dard', 'open fracture antibiotic', 'knee', 'gustilo']) search(q);
+    expect(performance.now() - t).toBeLessThan(400);
   });
 });

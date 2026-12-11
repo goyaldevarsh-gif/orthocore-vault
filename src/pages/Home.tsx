@@ -5,6 +5,8 @@ import { Icon } from '../components/Icon';
 import { MenuButton, useUnread } from '../components/Menu';
 import { useStore } from '../lib/store';
 import { useProfile } from '../lib/profile';
+import { DailyCard } from '../components/Daily';
+import { Tour } from '../components/Tour';
 
 type SR = new () => { lang: string; interimResults: boolean; onresult: (e: { results: { 0: { 0: { transcript: string } } } }) => void; onend: () => void; onerror: () => void; start: () => void };
 
@@ -54,7 +56,7 @@ export function HomePage() {
         <h1>Evidence. Knowledge. Practice.</h1>
       </section>
 
-      <div className="home-search h3-search">
+      <div className="home-search h3-search" data-tour="search">
         <button type="button" className="hs-main" onClick={() => nav('/search')} aria-label="Search">
           <Icon name="Search" size={22} style={{ color: 'var(--muted)' }} />
           <span className="h3-ph">Search topics, guidelines</span>
@@ -62,7 +64,7 @@ export function HomePage() {
         <VoiceButton onText={(t) => nav(`/search?q=${encodeURIComponent(t)}`)} />
       </div>
 
-      <nav aria-label="Departments" className="h3-big">
+      <nav aria-label="Departments" className="h3-big" data-tour="areas">
         <Link to="/trauma" className="h3-card trauma">
           <span className="h3-ico"><Icon name="Bone" size={30} strokeWidth={1.6} /></span>
           <span className="grow"><b>Trauma Orthopaedics</b><small>Fractures · Polytrauma</small></span>
@@ -75,12 +77,14 @@ export function HomePage() {
         </Link>
       </nav>
 
-      <nav aria-label="Knowledge and tools" className="h3-small">
+      <nav aria-label="Knowledge and tools" className="h3-small" data-tour="small">
         <Link to="/guidelines"><Icon name="BookOpen" size={26} strokeWidth={1.6} /><b>Guidelines</b></Link>
         <Link to="/pathways"><Icon name="Layers" size={26} strokeWidth={1.6} /><b>Pathways</b></Link>
         <Link to="/evidence"><Icon name="Microscope" size={26} strokeWidth={1.6} /><b>Evidence</b></Link>
         <Link to="/tools"><Icon name="Calculator" size={26} strokeWidth={1.6} /><b>Tools</b></Link>
       </nav>
+
+      <DailyCard />
 
       {recent.length > 0 && (
         <section className="home-reading" aria-label="Recent">
@@ -97,6 +101,7 @@ export function HomePage() {
           </ul>
         </section>
       )}
+      <Tour />
     </div>
   );
 }

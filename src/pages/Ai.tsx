@@ -1,6 +1,6 @@
 import { AI_DAILY_LIMIT, aiCountOne, aiLeftToday } from '../lib/aiQuota';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Highlight } from '../components/ui';
 import { REF_MAP } from '../content';
@@ -38,7 +38,8 @@ function Answer({ text }: { text: string }) {
  * best match the question, each linked to its section and source.
  */
 export function AiPage() {
-  const [q, setQ] = useState('');
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get('q') ?? '');
   const [turns, setTurns] = useState<Turn[]>([]);
   const team = useTeam();
   const [aiReady, setAiReady] = useState(false);

@@ -11,6 +11,7 @@ import { NotFound } from './Misc';
 import { ReadBar } from '../components/ReadBar';
 import { StatusBadge, VerifyCard } from '../components/Verify';
 import { relatedLinks } from '../content/related';
+import { DailyFinish } from '../components/Daily';
 
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
@@ -167,6 +168,8 @@ export function TopicPage() {
           {mode === 'quick' && hasDetailed && (
             <button className="more-link block" onClick={() => { setMode('detailed'); window.scrollTo(0, 0); }}>Read the full topic in Detailed mode <Icon name="ArrowRight" size={14} /></button>
           )}
+
+          <DailyFinish topicId={topic.id} />
 
           <VerifyCard topic={topic} />
 
