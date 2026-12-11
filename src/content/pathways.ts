@@ -451,6 +451,73 @@ export const PATHWAYS: Pathway[] = [
       { id: 'fix', result: 'Discuss fixation with a senior: locking plate (deltopectoral or deltoid-splitting approach) or locked nail. Check the calcar spike and medial hinge: a short calcar spike (under 8 mm) with a disrupted hinge predicts avascular necrosis.', tone: 'op', ref: 'apley10-ch24' },
       { id: 'old', result: 'Surgery has not been shown to beat non-operative care for most displaced surgical neck fractures (ProFHER: no difference in Oxford Shoulder Score at 2 years, higher cost). Discuss with a senior; arthroplasty (hemiarthroplasty or reverse) is considered when the head is not fixable.', tone: 'op', ref: 'profher-hta-2015' }
     ]
+  },
+  {
+    id: 'ankle-decision', title: 'Ankle fracture: cast, boot or operation?', topic: 'ankle-fracture',
+    summary: 'From the skin and the mortise to the treatment (BOAST 2016, AIM trial).', start: 'skin',
+    nodes: [
+      { id: 'skin', q: 'Open wound, tented or threatened skin, or a dislocated or visibly deformed ankle?', options: [{ label: 'Yes', to: 'emerg' }, { label: 'No', to: 'mortise' }] },
+      { id: 'emerg', result: 'Reduce and splint at once, before X-ray if the skin is threatened. Check and record pulses and sensation before and after, and take X-rays after reduction. Open unstable injuries follow open fracture principles.', tone: 'warn', ref: 'boast-ankle-2016' },
+      { id: 'mortise', q: 'On the true lateral and mortise views, is the talus square in the mortise (no talar shift, no wide tibiofibular gap, medial clear space no wider than the space above the talus)?', options: [{ label: 'Yes, stable', to: 'stable' }, { label: 'No, unstable', to: 'unstable' }, { label: 'Not sure', to: 'unsure' }] },
+      { id: 'stable', result: 'Stable fracture (isolated Weber A, or Weber B with a congruent mortise): analgesia, a support, boot or below-knee cast, and weight bearing as tolerated. Isolated Weber A needs only a firm bandage or stirrup brace. Many do not need fracture clinic follow-up.', tone: 'ok', ref: 'boast-ankle-2016' },
+      { id: 'unsure', result: 'Stability uncertain: boot or cast, and review within 2 weeks with a weight-bearing X-ray (or a gravity stress view) to see whether the talus shifts.', tone: 'op', ref: 'apley10-ch32' },
+      { id: 'unstable', q: 'Is the patient over 60, frail, or have poor skin?', options: [{ label: 'No, under 60', to: 'young' }, { label: 'Yes', to: 'old' }] },
+      { id: 'young', result: 'Reduce and splint, then fix on the day of injury or the next day. If swelling prevents it, elevate and wait. Fix the fibula first, then the medial side, then test the syndesmosis with a hook.', tone: 'op', ref: 'boast-ankle-2016' },
+      { id: 'old', result: 'Close contact casting by trained staff is an alternative to surgery if the reduction holds (BOAST). In the AIM trial (620 patients over 60) casting gave the same function at 6 months as surgery, with fewer wound problems (1% vs 10%) but more malunion (15% vs 3%). Diabetic or neuropathic patients: weigh wound and cast skin problems carefully.', tone: 'op', ref: 'aim-2016' }
+    ]
+  },
+  {
+    id: 'open-fracture-pathway', title: 'Open fracture: antibiotics, debridement and cover', topic: 'open-fracture-management',
+    summary: 'Timing of debridement by wound and energy (BOAST 2017).', start: 'limb',
+    nodes: [
+      { id: 'limb', q: 'Is the limb ischaemic: cold, pale, pulses absent or unequal, even after realigning it?', options: [{ label: 'Yes', to: 'isch' }, { label: 'No', to: 'dirty' }] },
+      { id: 'isch', result: 'Realign and splint, then get urgent vascular assessment (angiography if unclear) with the orthopaedic and plastic team. This is Gustilo IIIC. Give IV antibiotics and tetanus cover now. If a delayed primary amputation is needed, do it within 72 hours.', tone: 'warn', ref: 'boast-open-2017' },
+      { id: 'dirty', q: 'Is the wound heavily contaminated (farm, water, sewage) or is the tissue devascularised?', options: [{ label: 'Yes', to: 'now' }, { label: 'No', to: 'energy' }] },
+      { id: 'now', result: 'Debride immediately. IV antibiotics as soon as possible, ideally within 1 hour of injury, plus tetanus cover. Until theatre: remove gross contamination only, photograph the wound once, cover with saline gauze under an occlusive film, realign and splint. Long bone, hindfoot and midfoot injuries go to a combined orthopaedic and plastic surgery centre.', tone: 'warn', ref: 'boast-open-2017' },
+      { id: 'energy', q: 'High-energy injury (including segmental, gunshot or farmyard injuries)?', options: [{ label: 'Yes', to: 'h12' }, { label: 'No, low energy', to: 'l24' }] },
+      { id: 'h12', result: 'Debride within 12 hours. IV antibiotics ideally within 1 hour of injury, plus tetanus cover. Cover the wound as above and splint. Definitive soft tissue cover within 72 hours. Use internal fixation only if cover can follow at once. Grade the injury (Gustilo) after debridement: high-energy, segmental, farmyard and gunshot injuries are type III whatever the wound size.', tone: 'op', ref: 'boast-open-2017' },
+      { id: 'l24', result: 'Debride within 24 hours. IV antibiotics ideally within 1 hour of injury, plus tetanus cover. Cover the wound as above and splint. Definitive soft tissue cover within 72 hours, and internal fixation only if cover can follow at once. Grade (Gustilo) after debridement.', tone: 'op', ref: 'boast-open-2017' }
+    ]
+  },
+  {
+    id: 'compartment-pathway', title: 'Suspected compartment syndrome', topic: 'compartment-syndrome',
+    summary: 'First steps, when to decompress, and the late presenter (BOAST 2025).', start: 'sus',
+    nodes: [
+      { id: 'sus', q: 'Pain out of proportion or a bursting feeling, pain on passive stretch of the muscles, or new altered sensation or weakness in a limb?', options: [{ label: 'Yes', to: 'release' }, { label: 'No', to: 'watch' }] },
+      { id: 'watch', result: 'Compartment syndrome is not suggested now. Keep examining at-risk patients (elbow and forearm fractures, proximal tibia, crush injuries, tight casts), especially those who cannot report pain (sedated, regional block).', tone: 'ok', ref: 'boast-acs-2025' },
+      { id: 'release', q: 'Release every circumferential dressing and split padding down to skin, and elevate the limb. After 30 minutes, are the signs gone?', options: [{ label: 'Yes, clearly gone', to: 'resolved' }, { label: 'No, or unsure', to: 'diag' }] },
+      { id: 'resolved', result: 'It was probably the dressing or cast. Keep reviewing the limb regularly.', tone: 'ok', ref: 'boast-acs-2025' },
+      { id: 'diag', q: 'Is the diagnosis clear from the clinical picture?', options: [{ label: 'Yes', to: 'late' }, { label: 'No, inconclusive', to: 'unclear' }] },
+      { id: 'unclear', result: 'Review hourly, measure compartment pressure with a simultaneous blood pressure (a difference of diastolic pressure minus compartment pressure under 30 mmHg raises the risk), and get senior review.', tone: 'warn', ref: 'boast-acs-2025' },
+      { id: 'late', q: 'Late presentation or late diagnosis (many hours, muscle may be dead)?', options: [{ label: 'No', to: 'fasc' }, { label: 'Yes', to: 'lateplan' }] },
+      { id: 'fasc', result: 'Immediate surgical decompression (emergency). Open every involved compartment, using two incisions for the four leg compartments, debride dead muscle, leave the wounds open and record each compartment’s appearance. Discuss with plastic surgery within 24 hours and re-explore within 72 hours.', tone: 'op', ref: 'boast-acs-2025' },
+      { id: 'lateplan', result: 'Late fasciotomy has a high risk of complications: involve two consultants. Non-operative care with renal assessment and protection is an option. Watch for kidney failure from myoglobin.', tone: 'warn', ref: 'boast-acs-2025' }
+    ]
+  },
+  {
+    id: 'supracondylar-pathway', title: 'Child with a supracondylar humerus fracture', topic: 'supracondylar-humerus-child',
+    summary: 'Circulation first, then Gartland type to treatment.', start: 'circ',
+    nodes: [
+      { id: 'circ', q: 'Open injury, absent radial pulse, poorly perfused hand, or threatened skin?', options: [{ label: 'Yes', to: 'urgent' }, { label: 'No', to: 'type' }] },
+      { id: 'urgent', result: 'Operate urgently (BOAST). Most circulation problems settle after reduction, and a pink, warm hand needs no brachial artery exploration, with or without a pulse. If the wrist pulse is absent and the hand is not perfused after reduction, explore the antecubital fossa (AAOS consensus). Pain on passive stretch, pallor or paraesthesia: think compartment syndrome.', tone: 'warn', ref: 'boast-supracondylar-2020' },
+      { id: 'type', q: 'Gartland type on the lateral view (the anterior humeral line should pass through the middle of the capitellum)?', options: [{ label: 'I, undisplaced', to: 'g1' }, { label: 'II, angulated', to: 'g2' }, { label: 'III, completely displaced', to: 'g3' }] },
+      { id: 'g1', result: 'Non-surgical: above-elbow cast with the elbow at 90° for 3 weeks. X-ray at about 1 week to check it has not displaced.', tone: 'ok', ref: 'aaos-pshf-2011' },
+      { id: 'g2', result: 'Displaced fractures: closed reduction and pin fixation, on the day of injury (BOAST, AAOS). Apley: type IIA closed reduction under general anaesthesia, K-wires if flexion threatens circulation or the reduction is unstable; type IIB closed reduction and percutaneous K-wires as soon as possible.', tone: 'op', ref: 'boast-supracondylar-2020' },
+      { id: 'g3', result: 'Closed reduction and percutaneous pinning on the day of injury, with at least two K-wires that engage the cortex above the fracture. Record nerve function before and after. Open reduction if irreducible, open, or vascular injury. If a medial wire is used, protect the ulnar nerve; a new nerve deficit after manipulation needs exploration.', tone: 'op', ref: 'boast-supracondylar-2020' }
+    ]
+  },
+  {
+    id: 'scaphoid-pathway', title: 'Suspected scaphoid fracture', topic: 'scaphoid-fracture',
+    summary: 'From the scaphoid series to cast or screw.', start: 'xray',
+    nodes: [
+      { id: 'xray', q: 'Snuffbox or scaphoid tubercle tenderness after a fall on the hand. Does the scaphoid series (including two oblique views) show a fracture?', options: [{ label: 'Yes', to: 'where' }, { label: 'No', to: 'occult' }] },
+      { id: 'occult', result: 'Do not rule it out. Immobilise the wrist. NICE: MRI is first-line for a suspected scaphoid fracture. Otherwise repeat the X-ray at 2 weeks (Apley). CT is the most reliable test to confirm union later.', tone: 'warn', ref: 'nice-ng38' },
+      { id: 'where', q: 'Which type is it?', options: [{ label: 'Tubercle', to: 'tub' }, { label: 'Waist, undisplaced', to: 'waist' }, { label: 'Displaced', to: 'disp' }, { label: 'Proximal pole', to: 'prox' }] },
+      { id: 'tub', result: 'Cast for 4 to 6 weeks. Usually no complications; occasionally a non-union needs a small fragment excised or a larger one grafted.', tone: 'ok', ref: 'apley10-ch26-scaphoid' },
+      { id: 'waist', result: 'Cast from the upper forearm to just short of the knuckle (MCP) joints, thumb not included, for 6 to 8 weeks (about 90% heal). Or a percutaneous screw for an earlier return to work or sport. At 6 to 8 weeks: non-tender and healed on X-ray, free the wrist; still tender, 4 more weeks; delayed union, bone graft and fixation.', tone: 'op', ref: 'apley10-ch26-scaphoid' },
+      { id: 'disp', result: 'Reduce (closed if possible) and fix with a compression screw.', tone: 'op', ref: 'apley10-ch26-scaphoid' },
+      { id: 'prox', result: 'High risk of non-union and avascular necrosis. Consider early fixation through a small dorsal incision. A dense proximal fragment at 2 to 3 months suggests avascular necrosis.', tone: 'op', ref: 'apley10-ch26-scaphoid' }
+    ]
   }
 ];
 

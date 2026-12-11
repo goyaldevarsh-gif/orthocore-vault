@@ -101,6 +101,7 @@ export const scaphoid: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'pathway', id: 'scaphoid-pathway', label: 'Suspected scaphoid fracture: step-by-step', always: true },
         { t: 'steps', items: [
           { title: 'Undisplaced waist', text: 'Forearm cast from upper forearm to just short of the MCP joints, thumb not included, 6–8 weeks. Or percutaneous screw for those who want to return to work or sport sooner.' },
           { title: 'Review at 6–8 weeks', text: 'Non-tender and healed on X-ray: free the wrist. Still tender or visible line: 4 more weeks in cast.' },

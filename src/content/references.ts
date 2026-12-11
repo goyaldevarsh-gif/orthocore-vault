@@ -128,6 +128,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Humerus: proximal humeral fractures and humeral shaft fractures (immobilisation, outpatient management). In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 9.'
   },
   {
+    id: 'mcrae4-ch20', short: 'McRae 4e, ch. 20', kind: 'textbook', year: 2024,
+    citation: 'Tibia: tibial plateau fractures (classification, three-column concept, management, approaches). In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 20, pp. 448–454.'
+  },
+  {
     id: 'mcrae4-ch10', short: 'McRae 4e, ch. 10', kind: 'textbook', year: 2024,
     citation: 'Elbow: radial head and neck fractures, elbow dislocation. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 10.'
   },
@@ -410,6 +414,22 @@ export const REFERENCES: Reference[] = [
     id: 'li-fever-2022', short: 'Li 2022 (fever after arthroplasty)', kind: 'review', year: 2022,
     citation: 'Li M, Lyu C, Fang Y, Shao Z, Liu K, Liu N. Characteristics and risk factors of fever after total joint arthroplasty: a single-center retrospective study. BMC Musculoskelet Disord. 2022. doi:10.1186/s12891-022-05940-3.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9652972'
+  },
+  {
+    id: 'rockwood-children-9', short: 'Rockwood and Wilkins children 9e', kind: 'textbook', year: 2020,
+    citation: 'Waters PM, Skaggs DL, Flynn JM, eds. Rockwood and Wilkins’ Fractures in Children. 9th ed. Philadelphia, PA: Wolters Kluwer; 2020. Chapter 13, supracondylar fractures: modified Gartland classification, pp. 766–772.'
+  },
+  {
+    id: 'essential-ortho-2016', short: 'Essential Orthopedics (Varshney) 2016', kind: 'textbook', year: 2016,
+    citation: 'Varshney MK, ed. Essential Orthopedics (Principles and Practice), 2 volumes. New Delhi: Jaypee Brothers Medical Publishers; 2016. Chapter 77, Deformities of the Hallux (bunion), pp. 1275–1279.'
+  },
+  {
+    id: 'apley10-ch25-elbow', short: 'Apley 10e, ch. 25 (elbow)', kind: 'textbook', year: 2018,
+    citation: 'Watts A, Warwick D. Injuries of the elbow and forearm: radial head and neck, elbow fracture-dislocations, capitellum and olecranon. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 25, pp. 774–778.'
+  },
+  {
+    id: 'apley10-ch28-cervical', short: 'Apley 10e, ch. 28 (neck)', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the spine: cervical spine injuries (imaging, upper cervical injuries, odontoid fractures, subaxial injuries, SLIC, facet dislocation and closed reduction). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 28, pp. 842–849.'
   },
   {
     id: 'icmr-stw-2022', short: 'ICMR STW (India)', kind: 'guideline', year: 2022,

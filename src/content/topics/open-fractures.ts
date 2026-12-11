@@ -107,6 +107,7 @@ export const openFractures: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'pathway', id: 'open-fracture-pathway', label: 'Antibiotics, debridement and cover: step-by-step', always: true },
         { t: 'rec', org: 'BOAST 2017', strength: 'Standard', text: 'Open fractures of long bones, hindfoot or midfoot go directly, or are transferred, to a centre with combined orthopaedic and plastic surgery care. Hand, wrist, forefoot and digit injuries may be managed locally on the same principles.', ref: 'boast-open-2017', always: true },
         { t: 'table', head: ['Situation', 'Debridement'], rows: [
           ['Heavy contamination (agricultural, aquatic, sewage) or a devascularised limb', 'Immediately'],

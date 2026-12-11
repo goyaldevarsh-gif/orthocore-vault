@@ -14,15 +14,15 @@ export const tibialPlateau: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from Apley 10e ch. 31 only. No AO Surgery Reference page, AAOS or BOAST document was opened for this topic, so the AO/OTA 41 classification is not given.',
-    'The 5 mm depression threshold for operating in type 2 and 3 fractures is Apley’s rule of thumb; other sources use different limits.',
-    'Weight-bearing timing and brace duration after fixation are not given because no source was opened that gives them.',
-    'The three-column concept is quoted from Apley as “recently proposed”; the original paper was not opened.'
+    'Two textbooks only: Apley 10e ch. 31 and McRae 4e ch. 20 (checked 2026-12-11; they agree on the Schatzker types and the three-column idea). No AO Surgery Reference page, AAOS or BOAST document was opened, so the full AO/OTA 41 classification is not given (only the 41B3.3 fracture-dislocation McRae highlights).',
+    'Acceptable displacement: Apley uses 5 mm of depression for non-operative treatment; McRae uses a step or gap over 2 mm as the limit. Both are shown; a consultant should say which the unit follows.',
+    'Weight-bearing timing and brace duration after fixation are not given: Apley says restricted weight-bearing at first for undisplaced type 1, McRae says non-weight-bearing in a brace; neither gives weeks.',
+    'The three-column concept appears in both books; the original paper was not opened.'
   ],
   updated: '2026-12-11',
-  badges: ['Apley 10e'],
+  badges: ['Apley 10e', 'McRae 4e'],
   quickCard: {
-    basis: 'Apley & Solomon 10e ch. 31 (no formal guideline opened)',
+    basis: 'Apley & Solomon 10e ch. 31 · McRae 4e ch. 20 (two textbooks; no formal guideline opened)',
     look: [
       'Fall from height or a car hitting a pedestrian (“bumper fracture”): swollen, doughy knee (blood in the joint). Instability tests add little and hurt.',
       'Examine the leg and foot: pulses, peroneal and tibial nerves, and compartments. Record before any treatment.',
@@ -49,7 +49,7 @@ export const tibialPlateau: Topic = {
     'High-energy fractures: respect the soft tissues and stage the surgery.',
     'Look for compartment syndrome and nerve or artery injury at admission and again later.'
   ],
-  refs: ['apley10-ch31'],
+  refs: ['apley10-ch31', 'mcrae4-ch20'],
   sections: [
     {
       kind: 'fundamentals',
@@ -100,6 +100,8 @@ export const tibialPlateau: Topic = {
           ['5', 'Both condyles split, central metaphysis still joined to the shaft', 'High energy; compartment syndrome risk.'],
           ['6', 'Condylar and subcondylar fracture: shaft separated from the condyles', 'Severe comminution; high risk.']
         ], credit: 'Apley & Solomon 10e, ch. 31 (Schatzker classification).', always: true },
+        { t: 'p', text: 'Second source (McRae 4e): type 1 follows a valgus injury in young patients. Type 2 is the commonest, mostly after low-energy injury in middle-aged and older people. Type 3 is uncommon, and with routine CT most fractures that look like type 3 on plain films turn out to be type 2. Type 4 is often high-energy, from a varus load. Type 5 is rare and keeps the tibial spines. Type 6 has the highest rate of soft tissue problems.', always: true },
+        { t: 'warn', text: 'AO/OTA 41B3.3 (McRae): a medial condyle fracture that exits into the lateral compartment of the knee, a fracture-dislocation. Schatzker does not describe it. It is highly unstable and needs careful assessment and surgery.', always: true },
         { t: 'figure', src: 'figures/apley-31-14-schatzker.webp', caption: 'Schatzker classification: (a) type 1, (b) type 2, (c) type 3, (d) type 4, (e) type 5, (f) type 6.', credit: APLEY('31.14', '925'), always: true }
       ],
       refs: ['apley10-ch31']
@@ -116,7 +118,15 @@ export const tibialPlateau: Topic = {
           ['5 and 6', 'Provisional splint or external fixator, wait for the soft tissues (2 to 3 weeks), then two incisions (anterior and posteromedial) or a circular fixator']
         ], credit: 'Apley & Solomon 10e, ch. 31.', always: true }
       ],
-      refs: ['apley10-ch31']
+      detailed: [
+        { t: 'list', items: [
+          'McRae 4e (second source): the aims of surgery are to restore coronal alignment and axial stability, which has the biggest effect on outcome, and to reduce and compress the joint surface. A step or gap over 2 mm is widely taken as the limit of acceptable displacement. Apley’s 5 mm figure is for depression in the surface; the two books use different measures, so ask your senior which one your unit follows.',
+          'McRae: undisplaced or minimally displaced fractures (usually types 1 to 3) can sometimes be treated in a knee brace, non-weight-bearing. Most plateau fractures are displaced and unstable and need surgery by a surgeon with the right expertise.',
+          'McRae: a spanning external fixator first is appropriate for heavily contaminated open wounds, vascular injury, or a doubtful soft tissue envelope. After skilled fixation fewer than 5% later need salvage arthroplasty.',
+          'McRae: refer every tibial plateau fracture to the orthopaedic service. Check for compartment syndrome before and after surgery, by pressure monitoring or repeated examination.'
+        ] }
+      ],
+      refs: ['apley10-ch31', 'mcrae4-ch20']
     },
     {
       kind: 'surgical',

@@ -110,6 +110,7 @@ export const ankleFracture: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'pathway', id: 'ankle-decision', label: 'Cast, boot or operation? Step-by-step decision', always: true },
         { t: 'table', head: ['Injury', 'Treatment'], rows: [
           ['Isolated Weber A, undisplaced', 'Firm bandage or stirrup brace for comfort; weight bear'],
           ['Weber B, isolated, mortise congruent (stable)', 'Boot or below-knee cast in neutral, weight bear as tolerated'],

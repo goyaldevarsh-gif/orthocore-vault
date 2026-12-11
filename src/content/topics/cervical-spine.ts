@@ -14,15 +14,15 @@ export const cervicalSpine: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from McRae 4e ch. 14. No NICE NG41 (spinal injury) or ATLS page was opened for this topic; the NICE imaging criteria are in the Thoracolumbar topic.',
+    'Main content is from McRae 4e ch. 14; Apley 10e ch. 28 (pp. 842–849) was added on 2026-12-11 as a second source and the differences are listed in the Treatment Decision section. No NICE NG41 (spinal injury) or ATLS page was opened for this topic; the NICE imaging criteria are in the Thoracolumbar topic.',
     'Allen and Ferguson and Effendi and Anderson and D’Alonzo classifications are summarised from McRae text. The Levine atlas groups are McRae’s list.',
     'Traction weight for facet dislocation reduction (up to one-third of body weight) is as written in McRae; consult your spine unit for the exact protocol.',
     'No source on children’s cervical spine (SCIWORA, pseudosubluxation) beyond McRae’s one-line warnings was opened.'
   ],
   updated: '2026-12-11',
-  badges: ['McRae 4e'],
+  badges: ['McRae 4e', 'Apley 10e'],
   quickCard: {
-    basis: 'McRae 4e ch. 14 (no formal guideline opened)',
+    basis: 'McRae 4e ch. 14 · Apley 10e ch. 28 (two textbooks; no formal guideline opened)',
     look: [
       'Neck pain, midline tenderness, neurological signs, high-energy injury, or a head injury. Head and neck injuries often occur together.',
       'Keep the neck immobilised until it is cleared. Check the neurology and record it before anything else.'
@@ -50,7 +50,7 @@ export const cervicalSpine: Topic = {
     'Learn the lateral film routine: adequacy, five lines, soft tissue, C1 and C2, facets.',
     'Facet dislocations are often missed. Reduce with traction in a specialist unit, then stabilise.'
   ],
-  refs: ['mcrae4-ch14'],
+  refs: ['mcrae4-ch14', 'apley10-ch28-cervical'],
   sections: [
     {
       kind: 'fundamentals',
@@ -138,7 +138,35 @@ export const cervicalSpine: Topic = {
           ['Atlanto-occipital dislocation', 'Halo vest. Avoid traction: risk of over-distraction']
         ], credit: 'McRae 4e, ch. 14.', always: true }
       ],
-      refs: ['mcrae4-ch14']
+      detailed: [
+        { t: 'list', items: [
+          'Second source (Apley 10e ch. 28, pp. 842–849, added 2026-12-11). It agrees on the main plan. The differences below matter, so ask your spine team which numbers they use.',
+          'Odontoid type II: Apley says non-union is more likely if the fragment is displaced more than 4 mm, tilted more than 11°, or the patient is older or smokes (McRae uses 5 mm). In the very elderly a collar is reasonable because surgery carries a poor risk-to-benefit ratio. If non-union is expected, an anterior lag screw is an option; a reverse oblique or comminuted pattern needs a posterior C1–C2 fusion. Type III: undisplaced, halo vest for 8 to 12 weeks; in elderly patients with poor bone a collar may do, with more risk of non-union.',
+          'Hangman’s fracture: Apley treats an undisplaced fracture that is stable on supervised flexion–extension views (under 3.5 mm of C2/3 slip) in a semi-rigid collar until it unites, usually 6 to 12 weeks. More than 3.5 mm without kyphosis may need reduction in line traction, then a collar. McRae tells emergency staff not to order flexion–extension views, and Apley says they should be done only under an experienced surgeon, so do not request them yourself.',
+          'Atlas (C1): a combined overhang of the C1 masses on C2 of more than 7 mm on the open-mouth view means the transverse ligament has probably torn (Spence rule). Other neck injuries occur with atlas fractures in up to half of cases.',
+          'Occipital condyle fracture: CT is needed, because plain films miss it. Impacted or undisplaced: brace for 8 to 12 weeks.',
+          'Occipitocervical dislocation: usually fatal or very serious. On the lateral film the tip of the odontoid should be within 5 mm vertically and 1 mm horizontally of the basion; on CT the dens to clivus distance should be under 12 mm. Reduce without traction and use a halo vest until surgery.',
+          'Prevertebral soft tissue on the lateral film: Apley says under 5 mm above the level of the trachea and less than one vertebral body width below. McRae gives 50% of a body width at C1–C4 and 100% at C5–C7. Forward slip of a vertebral body by about a quarter of its width suggests a one-sided facet dislocation, and about half suggests both sides.',
+          'Facet dislocation: reduce urgently, because earlier reduction gives better neurological recovery. Apley’s closed reduction: awake, cooperative patient; skull traction starting at 5 kg and increasing in similar steps up to about 30 kg; examine the nerves and take a lateral X-ray after every step; stop if the patient worsens. Risk of permanent worsening is under 1% and of temporary worsening 2 to 4%. McRae gives up to one-third of body weight. MRI is not required first in a low-energy injury with a severe or worsening deficit. Surgery to stabilise follows on the next list.',
+          'Burst and teardrop fractures: very unstable. Apley prefers surgery (anterior corpectomy, graft and plate, sometimes plus posterior fixation) on the next available list, with traction until then. Stable wedge compression with intact back elements: semi-rigid collar for 6 to 12 weeks.'
+        ] },
+        { t: 'table', caption: 'SLIC score for sub-axial injuries (Vaccaro), as printed in Apley 10e, Table 28.3', head: ['Item', 'Finding', 'Points'], rows: [
+          ['Morphology', 'No abnormality', '0'],
+          ['Morphology', 'Compression', '1'],
+          ['Morphology', 'Burst (adds 1 to compression)', '2'],
+          ['Morphology', 'Distraction', '3'],
+          ['Morphology', 'Translation or rotation (labelled “disrupted” in Apley’s table)', '4'],
+          ['Disc and ligament complex', 'Intact', '0'],
+          ['Disc and ligament complex', 'Indeterminate', '1'],
+          ['Disc and ligament complex', 'Disrupted', '2'],
+          ['Nerve status', 'Intact', '0'],
+          ['Nerve status', 'Root injury', '1'],
+          ['Nerve status', 'Complete cord injury', '2'],
+          ['Nerve status', 'Incomplete cord injury', '3'],
+          ['Nerve status', 'Continuing cord compression with a deficit', '+1']
+        ], credit: 'Apley & Solomon 10e, ch. 28, Table 28.3, p. 846. Apley gives no treatment cut-off for the total, so none is given here.' }
+      ],
+      refs: ['mcrae4-ch14', 'apley10-ch28-cervical']
     },
     {
       kind: 'surgical',

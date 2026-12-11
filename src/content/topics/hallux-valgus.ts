@@ -14,15 +14,15 @@ export const halluxValgus: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from one textbook chapter (Apley 10e, ch. 21, pp. 626–629). No foot and ankle society guideline (AOFAS, NICE, BOFAS) was opened.',
-    'The angle limits are the book’s: normal intermetatarsal angle under 9° and hallux valgus angle under 15°. Mild, moderate and severe grades in other systems may use different limits.',
+    'Two textbooks only: Apley 10e ch. 21 (pp. 626–629, main text) and Essential Orthopedics (Varshney 2016) ch. 77 (second source, added 2026-12-11). No foot and ankle society guideline (AOFAS, NICE, BOFAS) was opened.',
+    'Angle limits differ between the two books (normal intermetatarsal angle under 9° in Apley, up to 10° or under 8° in Essential Orthopedics; hallux valgus angle under 15° in both, but up to 20° elsewhere in Essential). A consultant should say which cut-offs the unit uses.',
     'Choice of osteotomy is a surgical decision. Fixation details, rehabilitation and weight-bearing times are not given in the source and are not covered.',
     'Hallux rigidus is only named at the end. It is not covered here.'
   ],
   updated: '2026-12-11',
   badges: ['Apley 10e'],
   quickCard: {
-    basis: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (2018), chapter 21, pp. 626–629',
+    basis: 'Apley & Solomon 10e ch. 21 · Essential Orthopedics (Varshney 2016) ch. 77 (two textbooks; no guideline)',
     look: [
       'Painful bunion, trouble with shoes, or worry about the shape. Often the lesser toes and forefoot hurt too. Check pulses and sensation.',
       'Standing X-ray: intermetatarsal angle over 9° or hallux valgus angle over 15° means hallux valgus.'
@@ -50,7 +50,7 @@ export const halluxValgus: Topic = {
     'Shoes help the pain but do not correct the deformity. Strapping and night splints are not supported.',
     'Results are good for most, but not all: expect some recurrence and dissatisfaction.'
   ],
-  refs: ['apley10-ch21'],
+  refs: ['apley10-ch21', 'essential-ortho-2016'],
   sections: [
     {
       kind: 'fundamentals',
@@ -141,7 +141,17 @@ export const halluxValgus: Topic = {
           'Keller’s operation (removing the proximal third of the proximal phalanx and the bunion) was once common. It has fallen into disuse because of recurrence and problems: loss of control of the big toe, overload of the other metatarsals, metatarsalgia.'
         ], always: true }
       ],
-      refs: ['apley10-ch21']
+      detailed: [
+        { t: 'table', caption: 'Second source: Essential Orthopedics (Varshney 2016), chapter 77', head: ['Deformity', 'Operation suggested'], rows: [
+          ['Congruent joint', 'Chevron (distal metatarsal) osteotomy. If the distal metatarsal articular angle (DMAA) is increased, add a medial closing wedge to the chevron. Other options: distal soft-tissue procedure or Akin osteotomy of the proximal phalanx with removal of the medial bump'],
+          ['Incongruent joint, mild (hallux valgus angle under 30°, intermetatarsal angle under 13°)', 'Chevron osteotomy or distal soft-tissue procedure'],
+          ['Incongruent joint, moderate (hallux valgus angle up to 40°, intermetatarsal angle up to 20°)', 'Distal soft-tissue procedure plus a proximal metatarsal osteotomy (for example scarf). A chevron cannot correct this size of deformity'],
+          ['Incongruent joint, severe (over 40° and over 20°)', 'Distal soft-tissue procedure plus a proximal osteotomy, if there is little arthritis'],
+          ['Marked arthritis of the first MTP joint, or a deformity too severe for the above', 'Fusion of the joint (arthrodesis), with the toe set at about 15° of valgus and 10–15° of dorsiflexion to the ground']
+        ], credit: 'Varshney MK, ed. Essential Orthopedics, Jaypee 2016, ch. 77, pp. 1278–1279.' },
+        { t: 'p', text: 'The two books agree on the main idea: first decide whether the joint is congruent, then match the operation to the size of the deformity. They differ in numbers. Essential Orthopedics gives a normal intermetatarsal angle as up to 10° (and under 8° on its X-ray list) and a normal hallux valgus angle as under 15° (and up to 20° elsewhere in the chapter). Use the cut-offs your unit follows. For conservative care it also suggests broad, soft-soled, low-heel shoes and silicone toe spacers.' }
+      ],
+      refs: ['apley10-ch21', 'essential-ortho-2016']
     },
     {
       kind: 'postop',
