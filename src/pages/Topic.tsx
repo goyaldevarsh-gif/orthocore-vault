@@ -10,6 +10,7 @@ import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
 import { ReadBar } from '../components/ReadBar';
 import { StatusBadge, VerifyCard } from '../components/Verify';
+import { relatedLinks } from '../content/related';
 
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
@@ -78,6 +79,7 @@ export function TopicPage() {
   if (!topic) return <NotFound />;
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
   const sections = topic.sections ?? [];
+  const related = relatedLinks(topic.id);
   const hasDetailed = hasDetailedContent(topic);
   const card = !!topic.quickCard;
   const shown = sections.filter((s) => s.kind === 'references' || mode === 'detailed' || visibleBlocks(s, 'quick', card).length > 0);
@@ -95,8 +97,6 @@ export function TopicPage() {
             {topic.updated && <span className="pill">Updated {topic.updated}</span>}
           </div>
 
-          <ReadBar title={topic.title} />
-
           {hasDetailed && <div className="mode">
             <div className="mode-label">Choose your reading mode</div>
             <div className="segmented" role="tablist">
@@ -108,6 +108,19 @@ export function TopicPage() {
               </button>
             </div>
           </div>}
+
+          {related.length > 0 && (
+            <nav className="related" aria-label="Related tools and topics">
+              <div className="related-title">Use now</div>
+              <div className="related-row">
+                {related.map((l) => (
+                  <Link key={l.to} to={l.to} className={`related-chip k-${l.kind}`}>
+                    <Icon name={l.kind === 'tool' ? 'Calculator' : l.kind === 'splint' ? 'Layers' : l.kind === 'pathway' ? 'Route' : 'BookOpen'} size={15} />{l.label}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          )}
 
           {mode === 'quick' && topic.quickCard && (
             <div className="qcard" aria-label="Quick summary">
@@ -129,6 +142,8 @@ export function TopicPage() {
               <ul>{topic.keyPoints.map((k) => <li key={k}>{k}</li>)}</ul>
             </div>
           )}
+
+          <ReadBar title={topic.title} />
 
           <nav className="toc toc-inline" aria-label="Topic navigation">
             <div className="toc-title">Topic navigation</div>
