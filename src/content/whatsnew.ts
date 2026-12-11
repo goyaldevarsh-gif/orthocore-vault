@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-recheck3', date: '2026-12-11', kind: 'Guideline', title: 'Paediatric forearm and spine trauma re-checked against BOAST', text: 'BOAST 2021 standards for paediatric forearm fractures and BOAST 2025 standards for assessing the spine in trauma now sit in their topics. BOAST gives no evidence grades, so none are shown.', topic: 'paeds-forearm' },
   { id: 'n-2026-12-11-recheck2', date: '2026-12-11', kind: 'Guideline', title: 'Hip and knee osteoarthritis re-checked against AAOS', text: 'Hip OA now shows the AAOS 2023 statements and knee OA the AAOS 2021 non-surgical statements, each with its strength, beside NICE NG226. Where AAOS and NICE disagree, both are shown.', topic: 'knee-osteoarthritis' },
   { id: 'n-2026-12-11-recheck1', date: '2026-12-11', kind: 'Guideline', title: 'Infection and compartment syndrome re-checked against AAOS and BOAST', text: 'Septic arthritis, fracture-related infection, surgical site infection, open fractures and compartment syndrome now show AAOS and BOAST statements, with the evidence level and strength where the body gives one.', topic: 'compartment-syndrome' },
   { id: 'n-2026-12-11-tka', date: '2026-12-11', kind: 'Guideline', title: 'Knee replacement added to knee osteoarthritis', text: 'Which operation (osteotomy, partial, total), AAOS 2022 statements with their strength (tranexamic acid, nerve block, tourniquet, patella, design), aims of surgery and complications.', topic: 'knee-osteoarthritis' },

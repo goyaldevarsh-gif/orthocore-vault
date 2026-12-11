@@ -691,6 +691,16 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.aaos.org/quality/quality-programs/osteoarthritis-of-the-knee/'
   },
   {
+    id: 'boast-paeds-forearm-2021', short: 'BOAST paediatric forearm 2021', kind: 'guideline', year: 2021,
+    citation: 'British Orthopaedic Association. BOAST: Early management of the paediatric forearm fracture. London: BOA; May 2021.',
+    url: 'https://www.boa.ac.uk/resource/boast-early-management-of-the-paediatric-forearm-fracture.html'
+  },
+  {
+    id: 'boast-spine-2025', short: 'BOAST spine in trauma 2025', kind: 'guideline', year: 2025,
+    citation: 'British Orthopaedic Association. BOAST: Assessment of the spine in the trauma patient. London: BOA; April 2025.',
+    url: 'https://www.boa.ac.uk/resource/boast-assessment-of-the-spine-in-the-trauma-patient.html'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
