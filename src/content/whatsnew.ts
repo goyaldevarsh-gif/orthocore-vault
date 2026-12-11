@@ -17,6 +17,8 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-rehab', date: '2026-12-11', kind: 'New topic', title: 'After fracture surgery: movement, weight-bearing, follow-up', text: 'General rules for early movement, a weight-bearing pathway, X-ray follow-up and when to remove implants (Apley 10e).', topic: 'fracture-rehab-weight-bearing' },
+  { id: 'n-2026-12-11-nonunion', date: '2026-12-11', kind: 'New topic', title: 'Delayed union, non-union and malunion', text: 'Definitions, the CASS questions, hypertrophic vs atrophic non-union with a treatment pathway, and rules for when to correct a malunion (Apley 10e).', topic: 'nonunion-malunion' },
   { id: 'n-2026-12-11-fri', date: '2026-12-11', kind: 'New topic', title: 'Surgical site infection and fracture-related infection', text: 'Wound care and cellulitis steps (NICE NG125); FRI confirmatory criteria and treatment plan with a keep-or-change-implant pathway (FRI consensus group, open access).', topic: 'fracture-related-infection' },
   { id: 'n-2026-12-11-fixation', date: '2026-12-11', kind: 'New topic', title: 'Principles of fracture fixation', text: 'How fractures heal, a step-by-step guide to choosing plate, nail, screw, wire or fixator, plate types and complications (Apley 10e).', topic: 'fracture-fixation-principles' },
   { id: 'n-2026-12-11-carm', date: '2026-12-11', kind: 'New topic', title: 'C-arm imaging: better images, less radiation', text: 'Why images go dark or bright, the C-arm movements and their names, ways to lower your dose, and how far to trust fluoroscopy (Tips and Tricks for Intraoperative Imaging, 2018).', topic: 'c-arm-fluoroscopy' },
