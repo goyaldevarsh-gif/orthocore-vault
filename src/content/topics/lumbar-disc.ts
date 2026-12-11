@@ -14,6 +14,7 @@ export const lumbarDisc: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE NG59 only (no per-recommendation grade). No AAOS, BOA or IOA graded guideline was read; NASS has spine guidelines that were not opened.',
     'L4, L5 and S1 root table is standard teaching.',
     'Disc surgery complications list is standard teaching.',
     'Far lateral disc at L4/5 affects the exiting L4 root.'

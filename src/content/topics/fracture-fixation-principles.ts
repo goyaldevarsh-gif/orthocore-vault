@@ -15,6 +15,7 @@ export const fractureFixationPrinciples: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Principles from Apley only. AO principles (AO Surgery Reference) were not opened for this topic and no graded source was found.',
     'Content is from one textbook (Apley 10e, chapters 12 and 23). No AO Surgery Reference page was opened for this topic.',
     'Locking-plate indications and working-length rules are not covered. Only the one-line definition from Apley is given.',
     'No source was opened for plate screw numbers, screw density, or rules for how many cortices to fix.',

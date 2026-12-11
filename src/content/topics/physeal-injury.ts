@@ -14,6 +14,7 @@ export const physealInjury: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Textbook only (Apley, Rockwood children). No AAOS, BOA, POSNA or NICE graded guideline was read.',
     'No NICE, BOAST or AAOS guideline covers physeal injuries in general. All content is from Apley 10e ch. 23; site-specific guidance is in the individual fracture topics.'
   ],
   updated: '2026-12-10',

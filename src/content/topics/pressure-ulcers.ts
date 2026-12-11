@@ -13,6 +13,7 @@ export const pressureUlcers: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE CG179 and NPIAP only. No priority-body orthopaedic guideline applies.',
     'Stage definitions are summarised from the text of the NPIAP 2016 paper; the full wording sits in its figure boxes. Check against the NPIAP staging poster.',
     'NICE CG179 uses the “category” wording (NPUAP-EPUAP); NPIAP uses “stage”. Both are shown.'
   ],

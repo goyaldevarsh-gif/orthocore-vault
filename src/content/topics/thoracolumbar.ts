@@ -12,6 +12,7 @@ export const thoracolumbar: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE NG41 only (no per-recommendation grade). BOAST traumatic spinal cord injury 2022 was not read for this topic.',
     'Brace durations (about 12 weeks for stable burst; 8–12 weeks for wedge fractures) and the 20–40% and over 40% height-loss thresholds are from Apley ch. 28.'
   ],
   updated: '2026-12-10',

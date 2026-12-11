@@ -12,6 +12,7 @@ export const nai: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE CG89 and NG38 only (no per-recommendation grade). No AAOS, BOA or OTA graded source was read.',
     'Actions follow NICE CG89 (UK). In India, follow your hospital’s safeguarding and medico-legal protocol; reporting routes differ from UK children’s social care.'
   ],
   updated: '2026-12-10',

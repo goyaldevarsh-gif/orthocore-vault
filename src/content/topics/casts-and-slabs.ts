@@ -15,6 +15,7 @@ export const castsAndSlabs: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Practical guide; no body guideline with grades was found for casting technique.',
     'Slab lengths, padding layers and positions follow McRae 4e ch. 4; adjust to local plaster room practice.'
   ],
   updated: '2026-12-10',

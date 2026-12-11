@@ -13,6 +13,7 @@ export const fractureRehabWeightBearing: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Apley only. No AAOS, OTA or BOA graded guideline on weight-bearing after fracture was found.',
     'Source is one textbook (Apley 10e, chapter 23, pp. 713–726 and 738). It gives general rules only. It does not give a weight-bearing schedule for each fracture or implant.',
     'No physiotherapy protocol, no named exercise programme and no weeks-to-full-weight-bearing table was opened. The surgeon’s plan for each operation comes first.',
     'Implant removal timing (minimum 1 year, safer 18 to 24 months) is the book’s statement. Check with your unit.'

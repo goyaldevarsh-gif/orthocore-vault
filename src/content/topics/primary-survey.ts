@@ -12,6 +12,7 @@ export const primarySurvey: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): NICE NG39 only (no per-recommendation grade). ATLS and EAST were not opened.',
     'Early Appropriate Care thresholds (lactate, pH, base excess, 36 hours) are quoted from Weinberg 2015, which describes the Vallier 2013 protocol; the original 2013 paper was not opened.',
     'Fat embolism PaO2 threshold (below 8 kPa in the first 72 hours) is from Apley ch. 22.'
   ],

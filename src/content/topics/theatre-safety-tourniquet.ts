@@ -13,6 +13,7 @@ export const theatreSafetyTourniquet: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): WHO checklist and Apley only. No AAOS or BOA graded tourniquet guideline was read.',
     'The WHO checklist items were read from a hospital-hosted copy (version 6, 2017, which adapts the WHO 2009 original). The WHO PDF itself was not opened for the item list. Use your hospital’s own checklist form.',
     'Tourniquet pressures and times come from one textbook (Apley 10e, ch. 12). No tourniquet guideline was opened. Many units use limb-occlusion pressure: check local policy.',
     'Patient positioning on the table is not covered: no source was opened. Positioning belongs in each operation’s topic.',
