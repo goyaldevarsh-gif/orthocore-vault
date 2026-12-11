@@ -18,6 +18,25 @@ export const vteProphylaxis: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE NG89', 'Ward'],
+  quickCard: {
+    look: [
+      "Assess VTE and bleeding risk for every surgical and trauma patient as soon as possible after admission or by the first consultant review, with a validated tool. Reassess when the condition changes.",
+      "Balance VTE against bleeding risk; start drug prophylaxis within 14 hours of the decision to admit unless a specific rule says otherwise."
+    ],
+    act: [
+      "Hip, pelvis or proximal femur fragility fracture: offer for a month if risk outweighs bleeding (LMWH 6–12 h after surgery, or fondaparinux 6 h after if bleeding risk is low).",
+      "Elective hip: LMWH 10 days then aspirin 28 days, or LMWH 28 days plus stockings, or rivaroxaban. Elective knee: aspirin 14 days, or LMWH 14 days plus stockings, or rivaroxaban.",
+      "Drugs contraindicated: intermittent pneumatic compression until mobile."
+    ],
+    flags: [
+      "No stockings with peripheral arterial disease, neuropathy or sensory impairment; check skin under stockings daily.",
+      "Lower limb cast: consider LMWH or fondaparinux; consider stopping beyond 42 days."
+    ],
+    numbers: [
+      "Knee arthroscopy: usually none if anaesthesia under 90 minutes and low risk.",
+      "Pre-operative hip fracture: last LMWH dose at least 12 h before surgery, fondaparinux 24 h."
+    ]
+  },
   keyPoints: [
     'Assess VTE and bleeding risk in every surgical and trauma patient on admission or at first consultant review, and again if the condition changes.',
     'Start drug prophylaxis as soon as possible, within 14 hours of the decision to admit, unless a specific rule below says otherwise.',

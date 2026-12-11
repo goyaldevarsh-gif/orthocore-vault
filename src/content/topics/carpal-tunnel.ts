@@ -20,6 +20,25 @@ export const carpalTunnel: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'AAOS 2024'],
+  quickCard: {
+    look: [
+      "Thumb, index, middle and radial ring finger numbness, night waking, relief by shaking; late weak thumb abduction and thenar wasting. Palm spared. Tinel and Phalen. Rule out cervical radiculopathy and pronator syndrome.",
+      "Use the CTS-6 (12 or more makes CTS likely) instead of routine ultrasound or nerve studies. No MRI. Nerve studies for atypical cases or recurrence."
+    ],
+    act: [
+      "Mild: night splint (neutral wrist), steroid injection; injection relief is often temporary.",
+      "Persistent symptoms, constant numbness, wasting or weakness: carpal tunnel release; mini-open and endoscopic give the same outcomes, local anaesthetic is enough.",
+      "After release: move the fingers at once, no splint, no routine therapy; NSAID or paracetamol."
+    ],
+    flags: [
+      "Thenar wasting or constant numbness: severe, recovery may be incomplete.",
+      "Incomplete release (distal ligament) and palmar cutaneous or motor branch injury: incise ulnar to the thenar crease."
+    ],
+    numbers: [
+      "CTS-6 points: nocturnal numbness 4, thenar weakness 5, Phalen 5, reduced two-point discrimination 4.5, Tinel 4, median territory numbness 3.5.",
+      "Corticosteroid and PRP injections give no long-term improvement (AAOS 2024)."
+    ]
+  },
   keyPoints: [
     'The history makes the diagnosis: night numbness in the thumb, index and middle fingers that wakes the patient and is shaken off.',
     'CTS-6 can diagnose CTS without routine nerve studies or ultrasound (AAOS 2024, strong).',

@@ -20,6 +20,25 @@ export const lumbarDisc: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG59'],
+  quickCard: {
+    look: [
+      "Back pain then leg pain, worse on coughing; reduced straight leg raise (crossed SLR is highly specific). Roots: L4 knee jerk, L5 big toe extension, S1 ankle jerk. Always ask about bladder, bowel, saddle sensation and sexual function.",
+      "MRI is the investigation of choice; no routine imaging in non-specialist settings; disc bulges are common without symptoms."
+    ],
+    act: [
+      "No red flags: stay active, exercise, NSAID with caution (lowest dose, shortest time); review. Acute severe sciatica: consider epidural local anaesthetic and steroid.",
+      "Persistent sciatica with matching MRI: consider decompression (discectomy), whatever the BMI or smoking status.",
+      "No gabapentinoids, oral steroids, benzodiazepines, belts, traction, acupuncture or TENS for sciatica."
+    ],
+    flags: [
+      "Cauda equina: bladder or bowel dysfunction, saddle numbness, bilateral sciatica, leg weakness: emergency MRI and decompression.",
+      "Red flags: age under 20 or over 55, trauma, cancer, steroids, fever, weight loss, non-mechanical pain."
+    ],
+    numbers: [
+      "Most discs are L4/5 and L5/S1; at L4/5 a posterolateral disc hits L5, a far lateral disc hits L4.",
+      "Wrong-level surgery: check the level on fluoroscopy and document it."
+    ]
+  },
   keyPoints: [
     'About 90% of symptomatic disc herniations improve within 6 weeks whatever is done.',
     'Cauda equina (bladder or bowel change, saddle numbness, bilateral sciatica): urgent MRI, urgent surgery.',

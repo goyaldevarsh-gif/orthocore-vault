@@ -8,17 +8,24 @@ describe('reading modes', () => {
   it('every section has something to show in Quick and in Detailed', () => {
     for (const t of full) for (const s of t.sections ?? []) {
       if (s.kind === 'references') continue;
-      expect(visibleBlocks(s, 'quick').length, `${t.id}/${s.kind}`).toBeGreaterThan(0);
-      expect(visibleBlocks(s, 'detailed').length, `${t.id}/${s.kind}`).toBeGreaterThanOrEqual(visibleBlocks(s, 'quick').length);
+      const card = !!t.quickCard;
+      if (!card) expect(visibleBlocks(s, 'quick').length, `${t.id}/${s.kind}`).toBeGreaterThan(0);
+      expect(visibleBlocks(s, 'detailed').length, `${t.id}/${s.kind}`).toBeGreaterThan(0);
+      expect(visibleBlocks(s, 'detailed').length, `${t.id}/${s.kind}`).toBeGreaterThanOrEqual(visibleBlocks(s, 'quick', card).length);
     }
   });
   it('Detailed shows more than Quick wherever the toggle is offered', () => {
     for (const t of full) {
       if (!hasDetailedContent(t)) continue;
-      const q = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'quick').length, 0);
+      const q = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'quick', !!t.quickCard).length, 0);
       const d = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'detailed').length, 0);
       expect(d, t.id).toBeGreaterThan(q);
     }
+  });
+  it('with a Quick card, sections keep only warnings, pearls and classification or decision tables', () => {
+    const s = { kind: 'surgical', quick: [{ t: 'p', text: 'a' }, { t: 'warn', text: 'w' }, { t: 'table', head: ['h'], rows: [['r']] }] } as never;
+    expect(visibleBlocks(s, 'quick', true).map((b) => b.t)).toEqual(['warn']);
+    expect(visibleBlocks({ ...(s as object), kind: 'classification' } as never, 'quick', true).map((b) => b.t)).toEqual(['warn', 'table']);
   });
   it('Quick summary keeps recommendations, warnings and steps, drops prose and plain tables', () => {
     const s = { kind: 'fundamentals', quick: [{ t: 'p', text: 'a' }, { t: 'list', items: ['x'] }, { t: 'warn', text: 'w' }, { t: 'table', head: ['h'], rows: [['r']] }, { t: 'p', text: 'b' }] } as never;
@@ -42,5 +49,8 @@ describe('reading modes', () => {
       expect(lines.length, t.id).toBeLessThanOrEqual(11);
       for (const l of lines) expect(l.length, `${t.id}: ${l.slice(0, 30)}`).toBeLessThanOrEqual(300);
     }
+  });
+  it('every complete topic has a Quick card', () => {
+    expect(full.filter((t) => !t.quickCard).map((t) => t.id)).toEqual([]);
   });
 });

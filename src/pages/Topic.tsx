@@ -10,7 +10,6 @@ import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
 import { StatusBadge, VerifyCard } from '../components/Verify';
 
-const visible = visibleBlocks;
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -79,6 +78,8 @@ export function TopicPage() {
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
   const sections = topic.sections ?? [];
   const hasDetailed = hasDetailedContent(topic);
+  const card = !!topic.quickCard;
+  const shown = sections.filter((s) => s.kind === 'references' || mode === 'detailed' || visibleBlocks(s, 'quick', card).length > 0);
 
   return (
     <div className="page topic">
@@ -127,22 +128,26 @@ export function TopicPage() {
 
           <nav className="toc toc-inline" aria-label="Topic navigation">
             <div className="toc-title">Topic navigation</div>
-            {sections.map((s, i) => (
+            {shown.map((s, i) => (
               <button key={sectionAnchor(s)} onClick={() => scrollToSection(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
             ))}
           </nav>
 
-          {sections.map((s, i) => (
+          {shown.map((s, i) => (
             <section key={sectionAnchor(s)} id={`s-${sectionAnchor(s)}`} className="tsection">
               <h2><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</h2>
               {s.kind === 'references'
                 ? <References topic={topic} />
-                : visible(s, mode).map((b, j) => <BlockView key={j} b={b} />)}
-              {mode === 'quick' && sectionHasMore(s) && (
+                : visibleBlocks(s, mode, card).map((b, j) => <BlockView key={j} b={b} />)}
+              {mode === 'quick' && !card && sectionHasMore(s) && (
                 <button className="more-link" onClick={() => setMode('detailed')}>More in Detailed mode <Icon name="ArrowRight" size={14} /></button>
               )}
             </section>
           ))}
+
+          {mode === 'quick' && hasDetailed && (
+            <button className="more-link block" onClick={() => { setMode('detailed'); window.scrollTo(0, 0); }}>Read the full topic in Detailed mode <Icon name="ArrowRight" size={14} /></button>
+          )}
 
           <VerifyCard topic={topic} />
 
@@ -153,7 +158,7 @@ export function TopicPage() {
 
         <aside className="toc toc-rail" aria-label="On this page">
           <div className="toc-title">On this page</div>
-          {sections.map((s, i) => (
+          {shown.map((s, i) => (
             <button key={sectionAnchor(s)} onClick={() => scrollToSection(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</button>
           ))}
         </aside>

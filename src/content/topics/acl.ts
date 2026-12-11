@@ -13,6 +13,25 @@ export const acl: Topic = {
   review: { status: 'draft' },
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
+  quickCard: {
+    look: [
+      "Non-contact twisting or landing injury, a pop, haemarthrosis within hours. Lachman is the most useful acute test (compare sides); pivot shift is specific but often needs anaesthesia. Examine collaterals, PCL, posterolateral corner, menisci.",
+      "X-ray for fracture, Segond fracture, tibial spine avulsion; MRI confirms the tear and shows menisci, cartilage and the lateral femoral condyle/posterolateral tibia bone bruise."
+    ],
+    act: [
+      "Operative and non-operative care are both acceptable: decide with the patient. Pivoting athletes: reconstruction preferred. Persistent instability despite rehabilitation: reconstruct.",
+      "Reconstruct rather than repair; autograft over allograft; single- or double-bundle gives similar outcomes. Repair the meniscus where possible.",
+      "After surgery: full extension first, quadriceps from day 1, no routine functional brace. Return to pivoting sport not before 9–12 months."
+    ],
+    flags: [
+      "Locked knee (cannot fully extend): displaced bucket-handle meniscal tear, urgent MRI and surgical review.",
+      "Fever and effusion days to weeks after surgery: septic arthritis, urgent washout."
+    ],
+    numbers: [
+      "Lachman grades: 1 about 3–5 mm, 2 about 6–10 mm, 3 over 10 mm.",
+      "STABILITY (age 25 or under, hamstring graft): adding LET cut graft rupture from 11% to 4% at 2 years. KANON: only 23 of 59 delayed-group patients needed surgery."
+    ]
+  },
   keyPoints: [
     'Twisting injury + "pop" + swelling within hours = ACL until proven otherwise.',
     'Both rehabilitation-first and reconstruction are acceptable; decide with the patient (Panther consensus).',

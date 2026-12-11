@@ -18,6 +18,22 @@ export const pinSiteCare: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['RCN 2022', 'Ward'],
+  quickCard: {
+    look: [
+      "Spreading redness, increasing pin site pain, reduced movement or weight bearing, increased swelling or discharge (frank pus is not always present).",
+      "Swabs are not useful for diagnosing pin site infection."
+    ],
+    act: [
+      "Clean with chlorhexidine in alcohol (saline if contraindicated) using non-shedding material; weekly clean and dress, earlier if wet.",
+      "Keep covered with a non-shedding dressing and light compression; leave a crust that seals the site unless infected; no bathing, shower only just before the dressing change."
+    ],
+    flags: [
+      "Suspected infection: escalate to the orthopaedic team the same day; the RCN guidance gives no antibiotic advice."
+    ],
+    numbers: [
+      "Weekly dressing change; more often if infection is suspected."
+    ]
+  },
   keyPoints: [
     'Clean pin sites with chlorhexidine in alcohol; saline if contraindicated. Use non-shedding material, not gauze or cotton wool.',
     'Clean and dress weekly; change sooner if the dressing is wet or there is copious discharge.',
