@@ -20,6 +20,24 @@ export const kneeOA: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG226'],
+  quickCard: {
+    look: [
+      "Activity-related pain, stiffness under 30 minutes, age 45 or over: diagnose clinically without imaging. Check varus or valgus, effusion, fixed flexion, and always examine the hip.",
+      "Image only for atypical features or surgical planning (standing AP, lateral, skyline; long-leg films for osteotomy). X-ray grade correlates poorly with symptoms."
+    ],
+    act: [
+      "Everyone: tailored exercise and information; weight loss if overweight. Topical NSAID first; oral NSAID with a PPI if it fails; steroid injection for short relief.",
+      "Do not offer glucosamine, strong opioids, hyaluronan, acupuncture, arthroscopic lavage; paracetamol and weak opioids not routinely.",
+      "Refer for replacement when quality of life is substantially affected and non-surgical care has failed; do not exclude by age, weight, smoking or sex."
+    ],
+    flags: [
+      "Hot swollen joint, rest or night pain, weight loss, recent trauma or rapid decline is not routine OA: think infection, crystal or inflammatory arthritis, tumour, fracture."
+    ],
+    numbers: [
+      "Steroid injection relief lasts 2–10 weeks.",
+      "About 85% satisfied after knee replacement; up to 15% do not do well. Osteotomy: under about 55, medial disease."
+    ]
+  },
   keyPoints: [
     'Diagnose clinically, without X-ray: 45 or over, activity-related pain, morning stiffness 30 minutes or less (NICE).',
     'Core treatment for everyone: tailored exercise, weight loss if overweight (10% beats 5%), and good information.',

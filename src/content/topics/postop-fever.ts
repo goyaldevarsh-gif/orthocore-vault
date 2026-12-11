@@ -19,6 +19,21 @@ export const postopFever: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Limited evidence'],
+  quickCard: {
+    look: [
+      "Repeat the temperature (the study defined fever as axillary above 38 °C). Look for a source: wound, chest, urine, calves, drip sites, pressure areas."
+    ],
+    act: [
+      "Early fever with no source: symptomatic treatment and observation; the authors do not recommend a comprehensive work-up.",
+      "Source found: treat it and escalate."
+    ],
+    flags: [
+      "Late, persistent fever or wound signs: senior review for infection."
+    ],
+    numbers: [
+      "Knee replacement fever rate 3% (most common day 2); hip replacement 6% (day 1). Single retrospective study: only 3 periprosthetic infections, none in patients who had fever."
+    ]
+  },
   keyPoints: [
     'In this study 3% of knee and 6% of hip replacement patients had fever (axillary above 38 °C).',
     'Knee: fever peaked most often on day 2. Hip: most often on day 1.',

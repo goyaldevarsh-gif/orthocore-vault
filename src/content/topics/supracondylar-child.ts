@@ -19,6 +19,25 @@ export const supracondylarChild: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['BOAST 2020', 'AAOS', 'ICMR India', 'Gartland'],
+  quickCard: {
+    look: [
+      "Swollen elbow, S-shaped deformity if displaced backwards. Document radial pulse, capillary refill and radial, median (including AIN) and ulnar nerve function at presentation and before surgery. Pain on passive finger extension suggests ischaemia.",
+      "Lateral view shows it best; the anterior humeral line should pass through the middle of the capitellum. Gartland I undisplaced, II angulated, III completely displaced, IV anterior."
+    ],
+    act: [
+      "Splint at about 30° flexion before X-ray. Type I: above-elbow cast at 90° for 3 weeks.",
+      "Displaced: closed reduction and pinning with at least two K-wires, on the day of injury. Urgent if the pulse is absent, the hand poorly perfused, the injury open or skin threatened.",
+      "Pink, warm hand after reduction needs no brachial artery exploration, with or without a pulse."
+    ],
+    flags: [
+      "Pain on passive stretch, pallor, paraesthesia, pulselessness: think compartment syndrome (ICMR red flags).",
+      "Ulnar nerve injury from a medial pin; new nerve deficit after manipulation needs exploration."
+    ],
+    numbers: [
+      "Posterior displacement in 95%; anterior under 5%.",
+      "Nerve injury usually recovers in 3–4 months; explore if not."
+    ]
+  },
   keyPoints: [
     'Document radial pulse, capillary refill and radial, median (including AIN) and ulnar nerves at presentation and again just before surgery (BOAST).',
     'Absent radial pulse, poor hand perfusion, open injury or threatened skin: operate urgently (BOAST).',

@@ -18,6 +18,25 @@ export const physealInjury: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Salter–Harris', 'Textbook based'],
+  quickCard: {
+    look: [
+      "Pain and tenderness near a joint in a child warrants an X-ray even with little deformity. Always consider non-accidental injury.",
+      "The physis is radiolucent: compare with the normal side; look for a widened gap, joint incongruity or a tilted epiphysis. If in doubt, repeat the X-ray after 4–5 days."
+    ],
+    act: [
+      "Undisplaced: cast 2–4 weeks; for types 3 and 4 add X-rays at 4 and about 10 days.",
+      "Displaced type 1 or 2: reduce early, usually closed; splint 3–6 weeks.",
+      "Displaced type 3 or 4: anatomical reduction of joint surface and physis; open reduction with smooth K-wires if closed fails."
+    ],
+    flags: [
+      "Types 3 and 4 need perfect anatomical reduction or growth is disturbed.",
+      "Type 5 (crush) is usually diagnosed in retrospect; follow growth after types 3, 4, 5 and knee injuries."
+    ],
+    numbers: [
+      "Type 2 (Thurston–Holland fragment) is the commonest.",
+      "Bony bar under one-third of the physis width: excise and fill with fat; larger bars: no excision, corrective osteotomy."
+    ]
+  },
   keyPoints: [
     'Over 10% of children’s fractures involve the physis (Apley).',
     'Pain and tenderness near a joint after injury in a child: X-ray, and compare with the other side.',

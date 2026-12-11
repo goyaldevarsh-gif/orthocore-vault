@@ -19,6 +19,25 @@ export const compartmentSyndrome: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
+  quickCard: {
+    look: [
+      "Pain out of proportion or a bursting feeling (earliest sign), pain on passive stretch of the compartment muscles, later altered sensation and weakness. Pallor and absent pulses are late or absent.",
+      "It is a clinical diagnosis. Inconclusive: repeat hourly, measure pressure with a simultaneous blood pressure, get senior review."
+    ],
+    act: [
+      "Suspect it: release every circumferential dressing and split padding down to skin; elevate and reassess within 30 minutes.",
+      "Diagnosed: immediate surgical decompression. Open every involved compartment (two incisions for the leg's four) and leave wounds open.",
+      "After fasciotomy: discuss with plastics within 24 hours; re-explore within 72 hours."
+    ],
+    flags: [
+      "At risk: elbow and forearm fractures, proximal tibia, crush injuries, tight casts; patients who cannot report pain (sedated, regional block).",
+      "Late presentation: two-consultant decision; renal failure from myoglobin."
+    ],
+    numbers: [
+      "ΔP (diastolic minus compartment pressure) under 30 mmHg: increased risk.",
+      "Compartment pressure over 40 mmHg: consider urgent decompression; muscle dies after 4–6 hours of total ischaemia."
+    ]
+  },
   keyPoints: [
     'Pain out of proportion to the injury and pain on passive stretch are the key findings. Pulses can be present.',
     'At risk: assess hourly and document every time, positive or negative (BOAST).',

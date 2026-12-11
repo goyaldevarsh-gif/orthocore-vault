@@ -19,6 +19,25 @@ export const castsAndSlabs: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Practical guide', 'Step by step'],
+  quickCard: {
+    look: [
+      "Before: check the X-ray, side and neurovascular status and write them down; remove rings; analgesia; lay out everything because plaster sets within minutes; measure the slab on the uninjured limb.",
+      "After: colour, capillary refill and sensation in each nerve territory, all joints free that should move, and a check X-ray after every slab or cast."
+    ],
+    act: [
+      "Backslab for acute injury when swelling is expected; full cast once swelling settles. Reduce, hold, move: include only the joints the fracture needs.",
+      "Wet the slab for about 4 seconds in tepid water; no plaster on bare skin; pad the thumb base, malleoli and fibular head; mould with the heel of the hand over three points.",
+      "Give written advice: return at once for pain, swelling, colour change, pins and needles or numbness; elevate."
+    ],
+    flags: [
+      "Pain after a cast: high elevation and reassess in 15–20 minutes; if not better, split the slab or cast end to end through every layer, then urgent senior review for compartment syndrome.",
+      "No marked wrist flexion (cotton loader position: acute carpal tunnel). Burning pain under a cast: window or remove it at once. Avoid an equinus backslab."
+    ],
+    numbers: [
+      "Slab widths and layers: 15 cm and 8 layers for U-slab, above-elbow and lower limb; about 10 cm and 6–8 layers for the wrist.",
+      "Knee at 30° and ankle neutral for an above-knee slab; plaster saw: oscillates, cut straight down, lift out, move 2 cm."
+    ]
+  },
   keyPoints: [
     'Fresh injury: backslab, not a full cast. Full casts are not for acute use in the emergency department.',
     'Tepid water, about 4 seconds. Hot water sets plaster faster and can burn.',
