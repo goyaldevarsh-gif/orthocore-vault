@@ -5,6 +5,19 @@ import type { Reference } from './types';
  * page on 2026-12-10. Do not add a reference that has not been checked.
  */
 export const REFERENCES: Reference[] = [
+  // ---------- Examination guides ----------
+  {
+    id: 'hoppenfeld-1976', short: 'Hoppenfeld 1976', kind: 'textbook', year: 1976,
+    citation: 'Hoppenfeld S. Physical Examination of the Spine and Extremities. New York: Appleton-Century-Crofts; 1976. Hip and pelvis (ch. 6, pp. 143–171), knee (ch. 7, pp. 172–196).'
+  },
+  {
+    id: 'varshney-eo-2016', short: 'Essential Orthopedics 2016', kind: 'textbook', year: 2016,
+    citation: 'Varshney MK, ed. Essential Orthopedics (Principles and Practice), 2 vols. New Delhi: Jaypee Brothers Medical Publishers; 2016. Sports medicine: knee (ch. 34) and hip and thigh (ch. 36).'
+  },
+  {
+    id: 'apley10-hip-exam', short: 'Apley 10e, ch. 19 (hip)', kind: 'textbook', year: 2018,
+    citation: 'The hip (chapter 19, pp. 547–550, clinical examination). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
   // ---------- Distal radius ----------
   {
     id: 'aaos-drf-2020', short: 'AAOS/ASSH 2020', kind: 'guideline', year: 2020,

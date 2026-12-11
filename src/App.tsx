@@ -17,6 +17,7 @@ import { ProfilePage, TeamPage } from './pages/Team';
 import { WelcomePage } from './pages/Welcome';
 import { AiPage } from './pages/Ai';
 import { WhatsNewPage } from './pages/WhatsNew';
+import { ExamHubPage, ExamGuidePage } from './pages/Exam';
 import { FinderPage, FinderResultPage } from './pages/Finder';
 
 export function App() {
@@ -35,6 +36,8 @@ export function App() {
           <Route path="evidence" element={<EvidencePage />} />
           <Route path="pathways" element={<PathwaysPage />} />
           <Route path="pathways/:id" element={<PathwayPage />} />
+          <Route path="exam" element={<ExamHubPage />} />
+          <Route path="exam/:id" element={<ExamGuidePage />} />
           <Route path="finder" element={<FinderPage />} />
           <Route path="finder/:id" element={<FinderResultPage />} />
           <Route path="tools" element={<ToolsPage />} />

@@ -115,7 +115,7 @@ export function TopicPage() {
               <div className="related-row">
                 {related.map((l) => (
                   <Link key={l.to} to={l.to} className={`related-chip k-${l.kind}`}>
-                    <Icon name={l.kind === 'tool' ? 'Calculator' : l.kind === 'splint' ? 'Layers' : l.kind === 'pathway' ? 'Route' : 'BookOpen'} size={15} />{l.label}
+                    <Icon name={l.kind === 'exam' ? 'Stethoscope' : l.kind === 'tool' ? 'Calculator' : l.kind === 'splint' ? 'Layers' : l.kind === 'pathway' ? 'Route' : 'BookOpen'} size={15} />{l.label}
                   </Link>
                 ))}
               </div>

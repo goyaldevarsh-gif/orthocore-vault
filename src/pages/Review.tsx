@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FULL_TOPICS, REF_MAP } from '../content';
+import { EXAMS } from '../content/exams';
 import { CALCULATORS } from '../content/calculators';
 import { INJURIES } from '../content/immobilisation';
 import { Icon } from '../components/Icon';
@@ -15,6 +16,10 @@ interface Item { id: string; title: string; to: string; kind: string; sources: s
 const TOPIC_ITEMS: Item[] = FULL_TOPICS.map((t) => ({
   id: `t:${t.id}`, title: t.title, to: `/topic/${t.id}`, kind: t.format === 'guide' ? 'Guide' : 'Topic',
   sources: (t.refs ?? []).map((r) => REF_MAP[r]?.short ?? r), flags: t.verify ?? []
+}));
+const EXAM_ITEMS: Item[] = EXAMS.map((e) => ({
+  id: `x:${e.id}`, title: e.title, to: `/exam/${e.id}`, kind: 'Exam guide',
+  sources: e.refs.map((r) => REF_MAP[r]?.short ?? r), flags: [...e.verify, ...e.gaps.map((g) => `Not yet sourced: ${g}`)]
 }));
 const FINDER_ITEMS: Item[] = [
   { id: 'f:general', title: 'Splint, cast or brace finder (all entries)', to: '/finder', kind: 'Tool', sources: ['McRae 4e', 'Apley 10e', 'BOAST', 'NICE NG38', 'AAOS'], flags: [
@@ -41,7 +46,7 @@ export function ReviewPage() {
     setChecks(next);
     localStorage.setItem(KEY, JSON.stringify(next));
   };
-  const all = [...TOPIC_ITEMS, ...FINDER_ITEMS, ...TOOL_ITEMS];
+  const all = [...TOPIC_ITEMS, ...EXAM_ITEMS, ...FINDER_ITEMS, ...TOOL_ITEMS];
   const done = all.filter((i) => checks[i.id]).length;
 
   const render = (i: Item) => {

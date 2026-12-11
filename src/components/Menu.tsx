@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
+import { EXAMS } from '../content/exams';
 import { CATEGORIES, TOPIC_MAP, topicsIn } from '../content';
 import { WHATS_NEW } from '../content/whatsnew';
 import { useStore } from '../lib/store';
@@ -29,6 +30,10 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/pathways', label: 'Pathways', icon: 'Route' },
     { to: '/evidence', label: 'Evidence', icon: 'FlaskConical' },
     { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
+  ] },
+  { id: 'exam', title: 'Examination (OPD)', icon: 'Stethoscope', items: [
+    { to: '/exam', label: 'All examination guides', icon: 'Stethoscope' },
+    ...EXAMS.map((e) => ({ to: `/exam/${e.id}`, label: e.title, icon: 'ClipboardCheck' }))
   ] },
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
     { to: '/finder', label: 'Splint, cast or brace finder', icon: 'Layers' },
