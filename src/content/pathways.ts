@@ -466,6 +466,19 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'knee-surgery-pathway', title: 'Knee osteoarthritis: which operation?', topic: 'knee-osteoarthritis',
+    summary: 'From failed non-operative care to osteotomy, partial or total replacement.', start: 'bone',
+    nodes: [
+      { id: 'bone', q: 'Bone-on-bone osteoarthritis with moderate to severe symptoms that have not responded to at least 3 months of non-operative care?', options: [{ label: 'Yes', to: 'osteo' }, { label: 'No', to: 'nonop' }] },
+      { id: 'nonop', result: 'Continue core treatment: exercise, weight loss, topical NSAID, steroid injection if needed (NICE NG226). Refer when quality of life is substantially affected.', tone: 'ok', ref: 'nice-ng226' },
+      { id: 'osteo', q: 'Under about 55, varus knee, disease only in the medial compartment, good movement and a stable knee?', options: [{ label: 'Yes', to: 'hto' }, { label: 'No', to: 'uni' }] },
+      { id: 'hto', result: 'High tibial valgus osteotomy is the classic option (Apley). AAOS: unicompartmental replacement or osteotomy may be used (limited evidence). The accuracy of correction decides the outcome.', tone: 'op', ref: 'apley10-knee-oa' },
+      { id: 'uni', q: 'Disease mostly in one compartment, ACL intact, other compartments healthy?', options: [{ label: 'Yes', to: 'ukr' }, { label: 'No', to: 'tkr' }] },
+      { id: 'ukr', result: 'Unicompartmental replacement can be used instead of total (AAOS, moderate evidence). Expect a higher revision rate unless the surgeon does it often (Apley).', tone: 'op', ref: 'aaos-knee-surgical-2022' },
+      { id: 'tkr', result: 'Total knee replacement. AAOS (strong): give tranexamic acid, use a nerve block and periarticular infiltration, and optimise glucose. Do not exclude by age or weight alone (NICE) but warn that BMI of 40 or more raises complication risk, especially infection (AAOS, strong).', tone: 'op', ref: 'aaos-knee-surgical-2022' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
