@@ -1015,6 +1015,8 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .related-chip.k-tool, .related-chip.k-pathway { border-color: var(--teal); color: var(--teal); }
 .related-chip.k-splint { border-color: var(--navy, #102C43); }
 @media (max-width: 480px) { .readbar .rb-share-label { display: none; } .readbar { flex-wrap: nowrap; } .readbar button { min-width: 38px; padding: 0 7px; } }
-.h3-ai { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; margin-top: -6px; border-radius: 999px; color: var(--teal-d); font-size: .92rem; }
-.h3-ai svg { color: var(--teal); flex: none; }
-.h3-ai b { font-weight: 700; }
+
+.main.has-fab { padding-bottom: 84px; }
+.ai-fab { position: fixed; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 30; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--teal-d); color: #fff; font-weight: 700; font-size: .92rem; box-shadow: 0 4px 14px rgb(13 148 136 / .35); }
+.ai-fab.up { bottom: calc(env(safe-area-inset-bottom) + 76px); }
+[data-theme='dark'] .ai-fab { background: var(--teal); color: #062925; }
