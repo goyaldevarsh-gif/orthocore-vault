@@ -512,6 +512,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'mcrae4-ch14', short: 'McRae 4e, ch. 14', kind: 'textbook', year: 2024,
     citation: 'Spine: principles of management of major spinal trauma; clearing the cervical spine; radiological assessment; atlanto-occipital, atlanto-axial and subaxial cervical injuries. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 14, pp. 294–312.'
+  },
+  {
+    id: 'apley10-ch2', short: 'Apley 10e, ch. 2', kind: 'textbook', year: 2018,
+    citation: 'Infection: acute osteomyelitis, subacute osteomyelitis, acute suppurative arthritis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 2, pp. 33–50.'
   }
 ];
 
