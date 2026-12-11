@@ -15,6 +15,8 @@ export const RELATED: Record<string, Related> = {
   'compartment-syndrome': { calc: ['compartment'], topic: ['tibial-shaft-fracture', 'forearm-shaft-fracture'] },
   'pelvic-ring-injury': { topic: ['primary-survey', 'vte-prophylaxis'] },
   'neck-of-femur-fracture': { calc: ['nhfs', 'tad'], topic: ['vte-prophylaxis', 'pressure-ulcers'] },
+  'intertrochanteric-fracture': { calc: ['nhfs', 'tad'], topic: ['neck-of-femur-fracture', 'vte-prophylaxis'] },
+  'subtrochanteric-fracture': { calc: ['nhfs'], topic: ['intertrochanteric-fracture', 'femoral-shaft-fracture'] },
   'femoral-shaft-fracture': { finder: ['femoral-shaft'], topic: ['traction-thomas-splint', 'open-fracture-management'] },
   'tibial-shaft-fracture': { calc: ['gustilo'], finder: ['tibial-shaft'], topic: ['compartment-syndrome', 'open-fracture-management'] },
   'ankle-fracture': { calc: ['ottawa-ankle'], finder: ['ankle-stable'], topic: ['casts-and-slabs'] },

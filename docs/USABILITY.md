@@ -17,7 +17,7 @@ Home dashboard is owned by another thread and is not touched here.
 | 8 | Reopen what you were reading | Menu → Recently viewed | Search screen shows Recent and Bookmarked first (search icon is on every page) |
 | 9 | Topic on a phone: time to the answer | Reading bar plus mode switch pushed the Quick card about 500 px down | Reading bar is one row and sits below the Quick card; **Use now** row sits above it |
 
-"Use now" links live in `src/content/related.ts` (not in the topic files) and a test checks that every id exists and every complete topic has at least one link.
+"Use now" links live in `src/content/related.ts` (not in the topic files) and a test checks that every id exists.
 
 ## Checked and fine
 
