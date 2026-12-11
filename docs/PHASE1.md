@@ -1,77 +1,76 @@
-# Phase 1: the 51 core topics, by workflow domain
+# Phase 1: the 57 core topics, by workflow domain (revision 2)
 
-Goal: a few of the best, most-used topics from every stage of an orthopaedic day, so each workflow is proven end to end (casualty to polytrauma, ward, OPD, pre-op, OT, post-op) and every later addition is easy. 51 = 31 already built + 20 new.
+Goal: the most commonly used topics from every stage of an orthopaedic day, so each workflow is proven end to end and later additions are easy. 57 = 31 already built + 26 new (planned 51 grew by 6 because cold orthopaedics was under-represented and hip fracture is split in three).
 
-Legend: **Done** = in the app. **NEW** = to build, in the order shown (#). ✔ = tool already exists among the 18 calculators. **(S)** = outcome score owned by the scores thread. Nothing is added until read from a real source (AO Surgery Reference, AAOS, NICE, BOAST, WHO, original papers, project books); unverified items go to the Review checklist.
+Legend: **Done** = in the app. **NEW** = to build. ✔ = tool already among the 18 calculators. **(S)** = outcome score owned by the scores thread. Nothing is added until read from a real source (AO Surgery Reference, AAOS, NICE, BOAST, WHO, ESSKA, original papers, project books); unverified items go to the Review checklist. Score and classification names below are the plan; each is included only after its original is opened.
 
 | Domain | Topics | Done / New |
 |---|---|---|
 | 1. Polytrauma and emergency | 5 | 4 / 1 |
-| 2. Casualty: fractures and dislocations | 13 | 10 / 3 |
-| 3. Casualty: procedures and practical care | 3 | 3 / 0 |
-| 4. Paediatric orthopaedics and infection | 7 | 4 / 3 |
+| 2. Casualty fractures and dislocations | 14 | 9 / 5 (NOF = existing hip topic, refocused) |
+| 3. Casualty procedures | 3 | 3 / 0 |
+| 4. Paediatric trauma and infection | 5 | 4 / 1 |
 | 5. Ward | 5 | 5 / 0 |
 | 6. Pre-op | 2 | 0 / 2 |
 | 7. Intra-op (OT) | 3 | 0 / 3 |
-| 8. Post-op | 5 | 1 / 4 |
-| 9. OPD / clinic (cold) | 8 | 4 / 4 |
-| **Total** | **51** | **31 / 20** |
+| 8. Post-op | 3 | 1 / 2 |
+| 9. Cold orthopaedics (OPD / elective) | 17 | 4 / 13 |
+| **Total** | **57** | **31 / 26** |
 
 ## 1. Polytrauma and emergency (5)
-Protocol/checklist: primary survey (NICE NG39), damage control. Scores: MESS ✔, ΔP ✔, TLICS ✔, ASIA ✔, Canadian C-spine ✔.
-- Primary survey and damage control: Done
-- Pelvic ring injury (Young-Burgess, Tile): Done
-- Acute compartment syndrome (ΔP ✔): Done
-- Thoracolumbar fracture and spinal injury first care (TLICS ✔, ASIA ✔): Done
-- **NEW #5 Cervical spine injury**: Canadian C-spine ✔, ASIA ✔, SLIC, odontoid (Anderson-D'Alonzo), Hangman (Effendi)
+Done: primary survey and damage control; pelvic ring (Young-Burgess, Tile); compartment syndrome (ΔP ✔); thoracolumbar and spinal injury first care (TLICS ✔, ASIA ✔).
+NEW: **Cervical spine injury**: Canadian C-spine ✔, SLIC, odontoid (Anderson-D'Alonzo), Hangman (Effendi), ASIA ✔.
 
-## 2. Casualty: fractures and dislocations (13)
-Classifications present: AO/OTA, Neer, Garden, Winquist, Tscherne, Weber, Lauge-Hansen, Herbert. Scores: Gustilo ✔, MESS ✔, Ottawa ankle ✔, Ottawa knee ✔, NHFS ✔, TAD ✔, DRF check ✔.
-- Done (10): Distal radius, Clavicle, Hip fracture (add Pauwels, AO/OTA 31, Evans/Jensen if sourced), Femoral shaft, Tibial shaft, Ankle, Forearm shaft (Monteggia/Galeazzi; add Bado), Humeral shaft, Scaphoid, Open fracture management
-- **NEW #1 Proximal humerus fracture**: Neer, AO/OTA 11
-- **NEW #2 Shoulder dislocation (reduction methods)**: Hill-Sachs, Bankart, anterior vs posterior
-- **NEW #3 Tibial plateau fracture**: Schatzker, AO/OTA 41, compartment check ✔
+## 2. Casualty fractures and dislocations (14)
+Done (9): distal radius (AO/OTA, DRF check ✔), clavicle (Neer), femoral shaft (Winquist), tibial shaft (Tscherne, Gustilo ✔), ankle (Weber, Lauge-Hansen, Ottawa ankle ✔), forearm shaft (Monteggia, Galeazzi), humeral shaft, scaphoid (Herbert), open fractures (Gustilo ✔, MESS ✔).
+Hip fracture split in three, each with its own classification and fixation choice:
+- **Neck of femur (NOF)**: existing topic, refocused. Garden, Pauwels, AO/OTA 31B, fixation vs hemi/total arthroplasty, NHFS ✔
+- **NEW Intertrochanteric (IT)**: AO/OTA 31A, Evans/Jensen, stable vs unstable, DHS vs cephalomedullary nail, TAD ✔, NHFS ✔
+- **NEW Subtrochanteric (ST)**: Seinsheimer, Russell-Taylor, Fielding; long cephalomedullary nail, reduction pitfalls
+- **NEW Proximal humerus fracture**: Neer, AO/OTA 11
+- **NEW Shoulder dislocation (reduction methods)**: anterior vs posterior, Hill-Sachs, Bankart
 
-## 3. Casualty: procedures and practical care (3)
-Protocols: slab/cast application, Thomas splint, dressing trolley. Tool: Which splint, cast or brace? finder.
-- Casts and slabs: Done; Traction and Thomas splint: Done; Wound dressings: Done
+## 3. Casualty procedures (3), all Done
+Casts and slabs; traction and Thomas splint; wound dressings. Tool: splint/cast/brace finder.
 
-## 4. Paediatric orthopaedics and infection (7)
-Scores: Kocher ✔.
-- Done (4): Supracondylar humerus (Gartland, Baumann), Physeal injury (Salter-Harris), Paediatric forearm/wrist, Non-accidental injury
-- **NEW #6 Septic arthritis and acute osteomyelitis (child and adult)**: Kocher ✔, Caird, ICMR workflow, aspiration and antibiotic pathway
-- **NEW #14 DDH**: Graf, Tönnis, Pavlik, Barlow/Ortolani
-- **NEW #15 Clubfoot (CTEV)**: Pirani, Dimeglio, Ponseti
+## 4. Paediatric trauma and infection (5)
+Done (4): supracondylar (Gartland, Baumann), physeal injury (Salter-Harris), paediatric forearm/wrist, non-accidental injury.
+NEW: **Septic arthritis and acute osteomyelitis**: Kocher ✔, Caird, ICMR workflow, aspiration and antibiotic pathway.
 
-## 5. Ward (5)
-Protocols/checklists: ward round (RCP/RCN), VTE (NG89, Wells ✔), pressure ulcers (CG179, NPIAP), pin-site care (RCN), NPWT (MTG43). All Done.
+## 5. Ward (5), all Done
+Ward round (RCP/RCN), VTE prophylaxis (NG89, Wells ✔), pressure ulcers (CG179, NPIAP), pin-site care, NPWT.
 
-## 6. Pre-op (2)
-- **NEW #7 Pre-operative assessment and fitness for surgery**: checklist; NICE NG45 routine tests, ASA grade, NHFS ✔ for hip fracture, anticoagulant/antiplatelet handling
-- **NEW #8 Antibiotic prophylaxis, tranexamic acid and consent**: NICE NG125 / local-policy flag, timing, dose-by-source only; consent essentials
+## 6. Pre-op (2, both NEW)
+- **Pre-operative assessment and fitness**: checklist, NICE NG45 tests, ASA grade, NHFS ✔, anticoagulant/antiplatelet handling
+- **Antibiotic prophylaxis, TXA and consent**: timing and doses by source only, consent essentials
 
-## 7. Intra-op / OT (3)
-- **NEW #9 WHO surgical safety checklist, positioning and tourniquet**: WHO checklist, table setup, tourniquet pressures/time (sourced), pressure-point protection
-- **NEW #10 Principles of fracture fixation**: AO principles, absolute vs relative stability, plate/nail/screw/ex-fix choice, TAD ✔
-- **NEW #11 Intra-operative imaging (C-arm) tips**: views per region, reduction checks (Tips & Tricks book, AO)
+## 7. Intra-op / OT (3, all NEW)
+- **WHO safety checklist, positioning and tourniquet**
+- **Principles of fracture fixation** (AO: stability, plate/nail/screw/ex-fix choice)
+- **C-arm imaging tips** (views per region, reduction checks)
 
-## 8. Post-op (5)
-- Post-op fever after arthroplasty: Done
-- **NEW #12 Surgical site infection: prevention and recognition**: NICE NG125, wound review, when to re-explore, NPWT link
-- **NEW #13 Post-op care, rehab and weight-bearing**: weight-bearing terms, mobilisation, early rehab by region (hip fracture first), return to activity; sourced only
-- **NEW #16 Fracture-related infection**: consensus definition, Cierny-Mader, work-up
-- **NEW #17 Non-union and malunion**: Weber-Cech, RUST, work-up, when to revise
+## 8. Post-op (3)
+Done: post-op fever. NEW: **Surgical site infection** (NICE NG125, wound review, when to re-explore); **Post-op care, rehab and weight-bearing** (hip fracture first).
 
-## 9. OPD / clinic, cold (8)
-Scores: CTS-6 ✔, Beighton ✔, Mirels ✔, SINS ✔; (S) Oxford Knee, Constant/ASES, mJOA.
-- Done (4): Carpal tunnel (CTS-6 ✔), Knee osteoarthritis (Kellgren-Lawrence, NG226), Lumbar disc herniation (NG59), ACL injury
-- **NEW #4 Rotator cuff tear**: Cofield, Goutallier; Constant/ASES (S)
-- **NEW #18 Frozen shoulder**: stages, injection/hydrodilatation evidence
-- **NEW #19 Meniscal tear**: tear patterns, McMurray/Thessaly, ESSKA guidance
-- **NEW #20 Spinal tuberculosis (India)**: Pott paraplegia grading, Kumar/Tuli, ICMR/DHR context
+## 9. Cold orthopaedics (17)
+Done (4): knee OA (Kellgren-Lawrence, NICE NG226; add TKA basics section), lumbar disc (NG59), ACL (IKDC/Lysholm (S)), carpal tunnel (CTS-6 ✔).
+NEW (13), most-used first:
+1. **Hip OA and THA basics**: indications, approaches overview; Harris Hip, Oxford Hip (S)
+2. **Rotator cuff tear**: Cofield, Goutallier; Constant, ASES, Oxford Shoulder (S)
+3. **Frozen shoulder**: stages; Constant/ASES (S)
+4. **Tennis elbow**: PRTEE, evidence on injection vs physio
+5. **Meniscal tear**: tear patterns, McMurray/Thessaly, ESSKA; WOMAC/Oxford Knee (S)
+6. **Degenerative cervical myelopathy and lumbar canal stenosis**: mJOA/JOA, Nurick, Oswestry (S), Schizas
+7. **Trigger finger and de Quervain**: Finkelstein, injection evidence; QuickDASH (S)
+8. **Plantar fasciitis and hallux valgus**: foot OPD; AOFAS (S), hallux valgus angles
+9. **Avascular necrosis of the hip**: Ficat-Arlet, ARCO
+10. **Gout and RA basics for orthopaedics**: ACR/EULAR classification criteria
+11. **DDH**: Graf, Tönnis, Pavlik, Barlow/Ortolani
+12. **Clubfoot (CTEV)**: Pirani, Dimeglio, Ponseti
+13. **Spinal tuberculosis (India)**: Pott paraplegia grading, Kumar/Tuli, ICMR/DHR context
 
 ## Reserve (Phase 1.5)
-Elbow fractures and dislocation, acetabular fracture, metacarpal/phalangeal fractures, calcaneus and Lisfranc, bone tumour approach and GCT, limping child hip (Perthes/SCFE), cervical myelopathy and canal stenosis, tennis elbow, patella fracture, periprosthetic fracture, PCL, patellar instability, hallux valgus, plantar fasciitis, flexor tendon injury, osteoporosis, diabetic foot, primary THA/TKA, surgical approaches, implants section.
+Tibial plateau, elbow fractures and dislocation, acetabular fracture, hand fractures, calcaneus and Lisfranc, fracture-related infection, non-union and malunion, bone tumour approach and GCT, Perthes/SCFE, patella fracture, periprosthetic fracture, PCL, patellar instability, flexor tendon injury, osteoporosis, diabetic foot, approaches, implants.
 
 ## Scores thread dependency
-Scores wanted from the scores thread, each only with an opened original source: Oxford Knee/Hip, Constant-Murley, ASES, DASH/QuickDASH, mJOA, Nurick, Pirani, plus pick-the-pattern classifiers (Neer, Schatzker, Letournel). This thread links to them and does not build them.
+Wanted from the scores thread, each only with an opened original source: Oxford Hip/Knee/Shoulder, Harris Hip, WOMAC, Constant-Murley, ASES, DASH/QuickDASH, PRTEE, mJOA/JOA, Nurick, Oswestry, AOFAS, Pirani, Ficat/ARCO and ACR/EULAR criteria as pickers.
