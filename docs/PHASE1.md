@@ -80,3 +80,18 @@ Bone tumour approach and GCT, patella fracture, periprosthetic fracture, PCL, pa
 
 ## Scores thread dependency
 Wanted from the scores thread, each only with an opened original source: Oxford Hip/Knee/Shoulder, Harris Hip, WOMAC, Constant-Murley, ASES, DASH/QuickDASH, PRTEE, mJOA/JOA, Nurick, Oswestry, AOFAS, Pirani, Ficat/ARCO and ACR/EULAR criteria as pickers.
+
+## Scores, calculators and classifications: plan
+
+**Interactive tools already built (18 + finder):** MESS, Gustilo, Ottawa ankle, Ottawa knee, compartment ΔP, LRINEC, Kocher, CTS-6, TLICS, ASIA, SINS, Canadian C-spine, TAD, DRF check, Mirels, Wells DVT, Beighton, NHFS; splint/cast/brace finder.
+
+**Planned interactive (only with an opened original source):**
+- Polytrauma/emergency: GCS, NEWS2 (RCP), SLIC, shock class table
+- Paeds: Pirani, Caird septic hip, Graf type chooser
+- Pre-op: ASA (reference), RCRI, Caprini, BMI, eGFR (CKD-EPI), Clinical Frailty Scale (reference)
+- Ward: Braden, Waterlow, Wells PE, VTE risk
+- Post-op: ICM/MSIS periprosthetic joint infection criteria
+- Cold outcome scores: Harris Hip, Constant-Murley, ASES, QuickDASH/DASH, PRTEE, Oswestry, mJOA, Nurick, Lysholm, IKDC, WOMAC, Oxford Hip/Knee/Shoulder (the licensed ones, Oxford and WOMAC, need a permission check before building; free alternatives first)
+- Not built: FRAX (licensed, link only), ISS only if AIS tables are sourced
+
+**Classifications:** reference tables with credited figure for pattern-from-imaging systems (Garden, Pauwels, AO/OTA, Evans/Jensen, Seinsheimer, Neer, Schatzker, Letournel, Mason, Weber, Lauge-Hansen, Winquist, Kellgren-Lawrence, Ficat, Graf, Herring). Interactive chooser where answers decide the grade: Gustilo, Gartland, Salter-Harris, TLICS, SLIC, ASIA.
