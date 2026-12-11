@@ -14,6 +14,7 @@ export const tennisElbow: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, BOA or NICE graded guideline was found for tennis elbow. The CSES 2022 position statement is the best body source; it is shown with its own strength label.',
     'The Apley chapter (pp. 392–393) and the Canadian Shoulder and Elbow Society position statement (2022) disagree on physiotherapy and injections. Both are shown. The position statement covers non-operative care only and did not review shockwave, laser, acupuncture or braces.',
     'The position statement was read from a web page. Only the headline recommendations and evidence grades were available. Its full text, tables and references were not opened.',
     'No surgical guideline or imaging guideline was opened. Imaging advice is from Apley only.',
