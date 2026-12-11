@@ -81,6 +81,35 @@ export const PATHWAYS: Pathway[] = [
       { id: 'atypical', result: 'Image the whole femur and the other side. Treat with a long intramedullary nail, correcting the deformity accurately (an osteotomy may be needed in atypical fractures). Consider prophylactic fixation of the other side if it is painful with beaking.', tone: 'warn', ref: 'apley10-ch30' },
       { id: 'stnail', result: 'Long cephalomedullary nail (strong AAOS recommendation; NICE: nail). Achieve anatomical reduction before reaming. Not a sliding hip screw.', tone: 'op', ref: 'aaos-hip-2021' }
     ]
+  },
+  {
+    id: 'shoulder-dislocation-pathway', title: 'Shoulder dislocation: assess, classify, reduce', topic: 'shoulder-dislocation',
+    summary: 'From the first check of pulses to the right reduction method.', start: 'nv',
+    nodes: [
+      { id: 'nv', q: 'Before anything else: is the hand pulseless or cold, or is there a major nerve deficit?', options: [{ label: 'Yes', to: 'vasc' }, { label: 'No, pulses and sensation intact (or only a patch of numbness over the deltoid)', to: 'xray' }] },
+      { id: 'vasc', result: 'Possible axillary artery or brachial plexus injury. Urgent senior orthopaedic (and vascular) review. Examine for ischaemia before and after any reduction, and document the deficit before touching the arm.', tone: 'warn', ref: 'apley10-ch24' },
+      { id: 'xray', q: 'AP plus a modified axial (or scapular-Y) view. Where is the humeral head?', options: [{ label: 'In front of the glenoid, below the coracoid', to: 'fx' }, { label: 'Behind the glenoid: “light-bulb” head on the AP, arm locked in internal rotation, cannot externally rotate', to: 'post' }, { label: 'Arm stuck up in abduction (“salute”), head below the glenoid', to: 'inf' }] },
+      { id: 'fx', q: 'Is there a fracture of the humeral neck?', options: [{ label: 'Yes (fracture-dislocation)', to: 'fxd' }, { label: 'No, or only a greater tuberosity fracture', to: 'ant' }] },
+      { id: 'fxd', result: 'Do not attempt closed reduction in the emergency department. Refer to orthopaedics: three-part fracture-dislocations usually need open reduction and fixation, and the brachial plexus is at risk.', tone: 'warn', ref: 'mcrae4-ch8' },
+      { id: 'ant', result: 'Closed reduction under analgesia or sedation, as early as possible. Slow, controlled movements, no great force (fractures and plexus injuries follow force). Scapular manipulation, Milch or FARES-type techniques and traction–countertraction (Hippocratic, Stimson) each succeeded in about 80% of first attempts. After reduction: repeat X-ray, recheck pulses and nerves, test deltoid contraction, sling.', tone: 'op', ref: 'baden-reduction-2023' },
+      { id: 'post', result: 'Posterior dislocation (missed at first in up to two-thirds). Reduce under sedation or anaesthesia: traction with some internal rotation, flex and adduct, press the head forward from behind, then rotate externally gently. Do not force external rotation if locked. Use CT if the X-ray is doubtful.', tone: 'op', ref: 'mcrae4-ch8' },
+      { id: 'inf', result: 'Inferior dislocation (luxatio erecta) nearly always has a neurovascular problem. Traction in the line of the abducted arm with a sheet round the chest for counter-traction, then slowly adduct the arm. Check pulses and nerves before and after.', tone: 'warn', ref: 'mcrae4-ch8' }
+    ]
+  },
+  {
+    id: 'proximal-humerus-decision', title: 'Proximal humerus fracture: operate or not?', topic: 'proximal-humerus-fracture',
+    summary: 'Most are managed in a sling; who needs the theatre.', start: 'urgent',
+    nodes: [
+      { id: 'urgent', q: 'Open fracture, fracture-dislocation, or vascular injury?', options: [{ label: 'Yes', to: 'urg' }, { label: 'No', to: 'minimal' }] },
+      { id: 'urg', result: 'Urgent orthopaedic management (fewer than 1% of proximal humerus fractures need urgent surgery). Do not manipulate a fracture-dislocation of the head in the emergency department.', tone: 'warn', ref: 'mcrae4-ch9' },
+      { id: 'minimal', q: 'Minimally displaced (no part moved over 1 cm or angled over 45°), or an impacted surgical neck fracture without severe angulation?', options: [{ label: 'Yes', to: 'sling' }, { label: 'No, displaced', to: 'features' }] },
+      { id: 'sling', result: 'Non-operative (about 90% of fractures): collar and cuff or sling for comfort, pendular exercises and elbow, wrist and hand movement from the start, fracture-clinic review. Active shoulder exercises once united, at about 6 weeks.', tone: 'ok', ref: 'mcrae4-ch9' },
+      { id: 'features', q: 'Greater tuberosity displaced over 1 cm, articular surface tilted over 30°, an “off-ended” surgical neck fracture, or a head-split?', options: [{ label: 'Yes, one of these', to: 'who' }, { label: 'No', to: 'nonop' }] },
+      { id: 'nonop', result: 'Non-operative treatment is reasonable: two-, three- and four-part fractures with less than 30° angulation of the articular surface and good cortical contact with the shaft. Many displaced fractures treated without surgery do very well.', tone: 'ok', ref: 'mcrae4-ch9' },
+      { id: 'who', q: 'Patient: young or active with good bone, and a head that can be reconstructed?', options: [{ label: 'Yes', to: 'fix' }, { label: 'No: older, osteoporotic, comminuted head', to: 'old' }] },
+      { id: 'fix', result: 'Discuss fixation with a senior: locking plate (deltopectoral or deltoid-splitting approach) or locked nail. Check the calcar spike and medial hinge: a short calcar spike (under 8 mm) with a disrupted hinge predicts avascular necrosis.', tone: 'op', ref: 'apley10-ch24' },
+      { id: 'old', result: 'Surgery has not been shown to beat non-operative care for most displaced surgical neck fractures (ProFHER: no difference in Oxford Shoulder Score at 2 years, higher cost). Discuss with a senior; arthroplasty (hemiarthroplasty or reverse) is considered when the head is not fixable.', tone: 'op', ref: 'profher-hta-2015' }
+    ]
   }
 ];
 
