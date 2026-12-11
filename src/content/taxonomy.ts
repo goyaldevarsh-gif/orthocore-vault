@@ -35,8 +35,6 @@ const STUBS: Stub[] = [
   ['proximal-humerus-fracture', 'Proximal Humerus Fracture', 'upper-limb', 'Shoulder & Arm'],
   ['humeral-shaft-fracture', 'Humeral Shaft Fracture', 'upper-limb', 'Shoulder & Arm'],
   ['distal-humerus-fracture', 'Distal Humerus Fracture', 'upper-limb', 'Elbow'],
-  ['olecranon-fracture', 'Olecranon Fracture', 'upper-limb', 'Elbow'],
-  ['radial-head-fracture', 'Radial Head Fracture', 'upper-limb', 'Elbow'],
   ['forearm-shaft-fracture', 'Forearm Shaft Fractures', 'upper-limb', 'Forearm', ['Monteggia', 'Galeazzi']],
   ['scaphoid-fracture', 'Scaphoid Fracture', 'upper-limb', 'Wrist & Hand'],
   ['metacarpal-fracture', 'Metacarpal & Phalangeal Fractures', 'upper-limb', 'Wrist & Hand'],
