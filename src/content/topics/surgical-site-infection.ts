@@ -13,13 +13,14 @@ export const surgicalSiteInfection: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The AAOS 2022 guideline on prevention of surgical site infection after major extremity trauma was read through a web summary tool (the last 20,000 characters were not read). The AAOS 2018 guideline on management of surgical site infection was not read: only its summary page could be opened.',
     'Wound-care steps come from NICE NG125 section 1.4 (read from the NICE PDF). The guideline does not name antibiotics or doses. Use your hospital formulary.',
     'NG125 does not cover deep infection around an implant. The step “think of deep infection” is from the fracture-related infection consensus (see that topic).',
     'No source was opened for swab technique, for grading of wound infection, or for timing of suture removal.',
     'Indian local resistance patterns were not reviewed.'
   ],
   updated: '2026-12-11',
-  badges: ['NICE NG125'],
+  badges: ['NICE NG125', 'AAOS 2022'],
   quickCard: {
     basis: 'NICE NG125 Surgical site infections: prevention and treatment (2019), sections 1.1 and 1.4',
     look: [
@@ -47,7 +48,7 @@ export const surgicalSiteInfection: Topic = {
     'An open wound over an implant, or one that drains pus, may be deep infection. That needs a different plan.',
     'Tell the patient what an infection looks like and whom to contact.'
   ],
-  refs: ['nice-ng125', 'govaert-fri-diagnosis-2020'],
+  refs: ['nice-ng125', 'govaert-fri-diagnosis-2020', 'aaos-ssi-trauma-2022'],
   sections: [
     {
       kind: 'guide', id: 'what', title: 'What to do for a wound that looks wrong',
@@ -98,7 +99,28 @@ export const surgicalSiteInfection: Topic = {
         { t: 'link', to: '/topic/antibiotic-prophylaxis-txa', label: 'Antibiotic prophylaxis and skin preparation', sub: 'Before and during surgery', always: true },
         { t: 'link', to: '/topic/theatre-safety-tourniquet', label: 'Skin preparation and draping', sub: 'Theatre steps that lower infection risk', always: true }
       ],
-      refs: ['nice-ng125']
+      refs: ['nice-ng125', 'aaos-ssi-trauma-2022']
+    },
+    {
+      kind: 'guide', id: 'trauma-prevent', title: 'After major limb trauma: AAOS prevention guideline',
+      quick: [
+        { t: 'table', head: ['AAOS 2022 statement', 'Evidence / strength'], rows: [
+          ['Give antibiotics early in open fractures', 'Moderate / Moderate'],
+          ['Debride and irrigate open fractures as soon as reasonable, ideally within 24 hours', 'Moderate / Moderate'],
+          ['Cefazolin or clindamycin prophylaxis; add Gram-negative cover for type III (and possibly type II) open fractures', 'High / Strong'],
+          ['Wash open wounds with plain saline, no additives', 'High / Strong'],
+          ['Vancomycin powder, tobramycin beads or gentamicin-coated nails may help', 'Moderate / Moderate'],
+          ['Close open wounds when possible without gross contamination', 'High / Strong'],
+          ['Soft-tissue cover within 7 days of injury is suggested', 'Moderate / Moderate'],
+          ['Negative pressure wound therapy after closed fixation may lower revision or infection. After open fixation it gives no advantage over a sealed dressing', 'High / Strong'],
+          ['Silver dressings are not suggested', 'Moderate / Moderate'],
+          ['Counsel that smoking and diabetes raise infection risk', 'High / Strong'],
+          ['Obesity and heavy alcohol use (over 14 units a week) may raise risk. High-flow oxygen has not been shown to change risk', 'Moderate / Moderate'],
+          ['Low albumin and post-operative glucose over 125 mg/dL raise risk', 'Low / Limited'],
+          ['Pre-operative skin care: shower or bathe, consider nasal and full-body decolonisation, alcohol-based skin prep unless contraindicated', 'Consensus']
+        ], credit: 'AAOS. Prevention of Surgical Site Infection After Major Extremity Trauma: Clinical Practice Guideline (2022). Selected statements, summarised. AAOS gives no formal recommendation on antibiotic duration.', always: true }
+      ],
+      refs: ['aaos-ssi-trauma-2022']
     },
     { kind: 'references', quick: [] }
   ]

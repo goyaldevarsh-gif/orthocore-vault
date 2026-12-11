@@ -14,6 +14,7 @@ export const kneeOA: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'AAOS 2021 knee OA CPG: summary table read through a web tool as a paraphrase; the last 20,000 characters (later rationale and appendices) were not read, and per-item quality grades are not shown in the summary. Check the PDF (aaos.org oak3cpg.pdf) before relying on exact wording.',
     'Kellgren–Lawrence wording as commonly reproduced from the 1957 paper.',
     'HTO age cut-off (about 55) and TKR after 3 months of non-operative care are from Apley ch. 20, not NICE.',
     'Complications list for replacement and osteotomy is standard teaching.',
@@ -23,7 +24,7 @@ export const kneeOA: Topic = {
     'No figure of a knee replacement was sourced. A CC0 candidate exists on Wikimedia Commons (Mikael Häggström, “Postoperative X-ray of normal knee prosthesis”, anteroposterior and lateral views) but the download was blocked.'
   ],
   updated: '2026-12-11',
-  badges: ['AAOS 2022', 'NICE NG226'],
+  badges: ['AAOS 2021', 'AAOS 2022', 'NICE NG226'],
   quickCard: {
     basis: 'NICE NG226 (2022) for non-surgical care, AAOS surgical management of knee OA (2022) for replacement, and Apley and Solomon 10e, chapter 20',
     look: [
@@ -51,7 +52,7 @@ export const kneeOA: Topic = {
     'X-ray standing (weight-bearing) when imaging is needed; lying views underestimate cartilage loss.',
     'Refer for surgery on symptoms and function, not on X-ray grade, age or BMI.'
   ],
-  refs: ['nice-ng226', 'kellgren-1957', 'apley10-knee-oa', 'aaos-knee-surgical-2022'],
+  refs: ['nice-ng226', 'kellgren-1957', 'apley10-knee-oa', 'aaos-knee-surgical-2022', 'aaos-knee-oa-2021'],
   sections: [
     {
       kind: 'fundamentals',
@@ -117,12 +118,32 @@ export const kneeOA: Topic = {
           ['Injection', 'Intra-articular steroid if other treatment fails or to support exercise; relief lasts 2–10 weeks'],
           ['Surgery', 'Refer when symptoms substantially affect quality of life and non-surgical care has failed']
         ], credit: 'NICE NG226, 2022.', always: true },
+        { t: 'table', head: ['AAOS 2021 knee OA CPG (3rd edition)', 'Strength'], rows: [
+          ['Topical NSAIDs, when not contraindicated', 'Strong'],
+          ['Oral NSAIDs, when not contraindicated', 'Strong'],
+          ['Oral acetaminophen, when not contraindicated', 'Strong'],
+          ['Exercise (supervised, unsupervised or aquatic) over no exercise', 'Strong'],
+          ['Self-management programmes and patient education', 'Strong'],
+          ['Oral narcotics including tramadol: not effective, more adverse events', 'Strong (against)'],
+          ['Lateral wedge insoles: not recommended', 'Strong (against)'],
+          ['Canes may be used for pain and function', 'Moderate'],
+          ['Sustained weight loss if overweight or obese', 'Moderate'],
+          ['Braces may be used', 'Moderate'],
+          ['Intra-articular corticosteroid may give short-term relief', 'Moderate'],
+          ['Hyaluronic acid: not for routine use', 'Moderate (against)'],
+          ['Arthroscopic lavage or debridement for primary OA: not recommended', 'Moderate (against)'],
+          ['Partial meniscectomy for a torn meniscus with mild to moderate OA, after failed non-surgical care', 'Moderate'],
+          ['Acupuncture, TENS, laser, shockwave, massage, manual therapy with exercise, PRP, denervation, supplements (turmeric, ginger, glucosamine, chondroitin, vitamin D): may help', 'Limited'],
+          ['High tibial osteotomy in properly selected unicompartmental OA', 'Limited'],
+          ['Dry needling: unclear; free-floating interpositional device: not recommended', 'Consensus']
+        ], credit: 'Courtesy: AAOS. Management of Osteoarthritis of the Knee (Non-Arthroplasty) CPG, 3rd ed., published 31 Aug 2021, summary table pp. 7–13. Wording is a short paraphrase of each statement. Strong needs two or more high-quality studies; moderate needs two or more moderate-quality or one high; limited needs low-quality evidence; consensus means no reliable evidence.', always: true },
+        { t: 'warn', text: 'AAOS and NICE disagree. AAOS recommends oral acetaminophen (strong) and allows limited-strength options such as acupuncture, TENS and glucosamine. NICE NG226 advises against routine paracetamol and against these options. Follow your local policy and explain the choice to the patient.', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not offer: glucosamine, strong opioids, hyaluronan injections, acupuncture or dry needling, TENS, ultrasound, interferential, laser or shortwave therapy, or arthroscopic lavage and debridement.', ref: 'nice-ng226', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not routinely offer paracetamol or weak opioids. Use them only for infrequent short-term relief when other drugs are unsuitable.', ref: 'nice-ng226' },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not exclude anyone from referral for joint replacement because of age, sex, smoking, comorbidities or weight. Explain that these change the surgical risk.', ref: 'nice-ng226' },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not routinely offer insoles, braces, tape or splints. Consider them only for instability or abnormal loading, when exercise fails without them.', ref: 'nice-ng226' }
       ],
-      refs: ['nice-ng226']
+      refs: ['nice-ng226', 'aaos-knee-oa-2021']
     },
     {
       kind: 'surgical',

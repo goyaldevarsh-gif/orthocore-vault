@@ -15,10 +15,12 @@ export const compartmentSyndrome: Topic = {
   review: { status: 'draft' },
   verify: [
     'Limb position: BOAST 2025 says elevate the limb after releasing dressings and reassess within 30 minutes; Apley 10e says nurse the limb flat because elevation lowers perfusion. The app follows BOAST, the newer source. Please confirm local practice.',
-    'Apley suggests fasciotomy if soft signs do not improve within 2 hours of splitting dressings; BOAST gives no time limit but asks for hourly review and senior assessment.'
+    'Apley suggests fasciotomy if soft signs do not improve within 2 hours of splitting dressings; BOAST gives no time limit but asks for hourly review and senior assessment.',
+    'The AAOS 2025 compartment syndrome guideline was read through a web summary tool (the last 20,000 characters, including the wound-care rationale, were not read). Its summary wrote the ΔP rule as “greater than 30 mmHg” while its rationale and BOAST use “under 30 mmHg”. The app follows BOAST and the study cut-off. Check the PDF.',
+    'AAOS names no single absolute pressure cut-off and gives no formal fasciotomy timing. BOAST 2025 and Apley give the 40 mmHg and 2-hour rules; these have no AAOS grade. BOAST gives no evidence grades at all.'
   ],
-  updated: '2026-12-10',
-  badges: ['Clinical pathway', 'BOAST'],
+  updated: '2026-12-11',
+  badges: ['AAOS 2025', 'BOAST 2025'],
   quickCard: {
     look: [
       "Pain out of proportion or a bursting feeling (earliest sign), pain on passive stretch of the compartment muscles, later altered sensation and weakness. Pallor and absent pulses are late or absent.",
@@ -45,7 +47,7 @@ export const compartmentSyndrome: Topic = {
     'ΔP (diastolic minus compartment pressure) under 30 mmHg raises the risk; absolute pressure over 40 mmHg: consider urgent decompression (BOAST).',
     'Once diagnosed, decompress immediately. Leg: two incisions, all four compartments (BOAST).'
   ],
-  refs: ['boast-acs-2025', 'apley10-ch23-acs'],
+  refs: ['boast-acs-2025', 'aaos-acs-2025', 'apley10-ch23-acs'],
   sections: [
     {
       kind: 'fundamentals',
@@ -79,9 +81,18 @@ export const compartmentSyndrome: Topic = {
       quick: [
         { t: 'p', text: 'Compartment syndrome is a clinical diagnosis. Imaging does not rule it in or out. Measure pressure when the examination is inconclusive or impossible.', always: true },
         { t: 'rec', org: 'BOAST 2025', strength: 'Standard', text: 'If the assessment is inconclusive or incomplete, repeat and document it hourly, consider measuring pressure in every suspect compartment with a simultaneous blood pressure, and get a senior decision-maker to review.', ref: 'boast-acs-2025', always: true },
+        { t: 'table', head: ['AAOS 2025 diagnosis statement', 'Strength'], rows: [
+          ['Intracompartmental pressure monitoring assists in diagnosing acute compartment syndrome', 'Moderate'],
+          ['Repeated or continuous monitoring using ΔP (diastolic blood pressure minus compartment pressure) helps to rule it out. The study cut-off was ΔP under 30 mmHg for more than 2 hours', 'Moderate'],
+          ['Serial clinical examination in an awake patient helps to rule it in', 'Limited'],
+          ['Patient cannot be examined reliably: repeat or continuously measure pressure until it is diagnosed or ruled out', 'Consensus'],
+          ['Myoglobinuria and serum troponin may help in lower limb trauma', 'Limited'],
+          ['Femoral vein lactate during embolectomy in acute vascular ischaemia may help', 'Moderate'],
+          ['Myoglobinuria does not help in electrical injury', 'Limited']
+        ], credit: 'AAOS. Management of Acute Compartment Syndrome: Clinical Practice Guideline (published 18 November 2025). Limited means low-quality or conflicting evidence; Moderate means two or more consistent moderate studies or one high-quality study; Consensus means no supporting evidence.', always: true },
         { t: 'pearl', text: 'Work out ΔP with the compartment calculator in Clinical Tools.', always: true }
       ],
-      refs: ['boast-acs-2025']
+      refs: ['boast-acs-2025', 'aaos-acs-2025']
     },
     {
       kind: 'classification',
@@ -97,6 +108,14 @@ export const compartmentSyndrome: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'table', head: ['AAOS 2025 treatment statement', 'Strength'], rows: [
+          ['No formal recommendation on the timing of fasciotomy', 'No grade (two studies found no difference between early and late)'],
+          ['Technique (one or two incisions) matters less than complete decompression of every compartment', 'Consensus'],
+          ['Late or missed syndrome with irreversible damage in an adult: fasciotomy is not indicated', 'Consensus'],
+          ['Long-bone fracture with syndrome needing fasciotomy: stabilise with operative fixation (external or internal)', 'Limited (raised from Consensus in 2025)'],
+          ['Late or missed syndrome: if the fracture needs stabilising, use external fixation or casting that does not open the compartment', 'Consensus'],
+          ['Negative pressure wound therapy after fasciotomy may shorten time to closure and reduce skin grafting', 'Limited']
+        ], credit: 'AAOS. Management of Acute Compartment Syndrome: Clinical Practice Guideline (18 November 2025). Summarised. BOAST 2025 below gives no evidence grades.', always: true },
         { t: 'steps', items: [
           { title: 'Suspect', text: 'Release every circumferential dressing and split cast padding down to skin. Splitting plaster alone is useless (Apley).' },
           { title: 'Reassess within 30 minutes', text: 'BOAST: elevate the limb and reassess within 30 minutes.' },
