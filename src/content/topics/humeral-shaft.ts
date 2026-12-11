@@ -18,8 +18,9 @@ export const humeralShaft: Topic = {
   updated: '2026-12-10',
   badges: ['AO Surgery Reference'],
   quickCard: {
+    basis: 'Apley 10e (ch. 24) · AO Surgery Reference (humeral shaft, non-operative)',
     look: [
-      "Painful, bruised, swollen arm. Test the radial nerve by active MCP extension (wrist extension can mislead); check the brachial artery if perfusion is poor.",
+      "Painful, bruised, swollen arm. Test the radial nerve by active metacarpophalangeal (MCP) extension (wrist extension can mislead); check the brachial artery if perfusion is poor.",
       "X-ray site, line and displacement; in an older patient think of a metastasis. Holstein–Lewis (middle–distal third oblique) goes with radial palsy."
     ],
     act: [

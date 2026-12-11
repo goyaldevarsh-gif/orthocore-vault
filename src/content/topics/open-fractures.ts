@@ -19,6 +19,7 @@ export const openFractures: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
   quickCard: {
+    basis: 'BOAST open fractures 2017 · Gustilo and Anderson 1976/1984 · Apley 10e',
     look: [
       "ATLS first. Record pulses, capillary refill, motor and sensory function; repeat after every reduction or splint. Watch for compartment syndrome.",
       "X-ray the bone with the joint above and below; angiography if the limb is ischaemic or pulses are asymmetric after realignment. Photograph the wound once."
@@ -106,6 +107,7 @@ export const openFractures: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'pathway', id: 'open-fracture-pathway', label: 'Antibiotics, debridement and cover: step-by-step', always: true },
         { t: 'rec', org: 'BOAST 2017', strength: 'Standard', text: 'Open fractures of long bones, hindfoot or midfoot go directly, or are transferred, to a centre with combined orthopaedic and plastic surgery care. Hand, wrist, forefoot and digit injuries may be managed locally on the same principles.', ref: 'boast-open-2017', always: true },
         { t: 'table', head: ['Situation', 'Debridement'], rows: [
           ['Heavy contamination (agricultural, aquatic, sewage) or a devascularised limb', 'Immediately'],

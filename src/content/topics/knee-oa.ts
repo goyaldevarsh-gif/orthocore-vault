@@ -21,12 +21,13 @@ export const kneeOA: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG226'],
   quickCard: {
+    basis: 'NICE NG226 (2022) · Kellgren and Lawrence 1957 · Apley 10e',
     look: [
       "Activity-related pain, stiffness under 30 minutes, age 45 or over: diagnose clinically without imaging. Check varus or valgus, effusion, fixed flexion, and always examine the hip.",
       "Image only for atypical features or surgical planning (standing AP, lateral, skyline; long-leg films for osteotomy). X-ray grade correlates poorly with symptoms."
     ],
     act: [
-      "Everyone: tailored exercise and information; weight loss if overweight. Topical NSAID first; oral NSAID with a PPI if it fails; steroid injection for short relief.",
+      "Everyone: tailored exercise and information; weight loss if overweight. Topical non-steroidal anti-inflammatory drug (NSAID) first; oral NSAID with a proton pump inhibitor (PPI) if it fails; steroid injection for short relief.",
       "Do not offer glucosamine, strong opioids, hyaluronan, acupuncture, arthroscopic lavage; paracetamol and weak opioids not routinely.",
       "Refer for replacement when quality of life is substantially affected and non-surgical care has failed; do not exclude by age, weight, smoking or sex."
     ],
@@ -43,7 +44,7 @@ export const kneeOA: Topic = {
     'Core treatment for everyone: tailored exercise, weight loss if overweight (10% beats 5%), and good information.',
     'Topical NSAID first for the knee. Do not offer glucosamine, strong opioids, hyaluronan injections or arthroscopic washout (NICE).',
     'X-ray standing (weight-bearing) when imaging is needed; lying views underestimate cartilage loss.',
-    'Refer for surgery on symptoms and function, not on X-ray grade, age or BMI.'
+    'Refer for surgery on symptoms and function, not on X-ray grade, age or body mass index (BMI).'
   ],
   refs: ['nice-ng226', 'kellgren-1957', 'apley10-knee-oa'],
   sections: [
@@ -111,7 +112,7 @@ export const kneeOA: Topic = {
           ['Injection', 'Intra-articular steroid if other treatment fails or to support exercise; relief lasts 2–10 weeks'],
           ['Surgery', 'Refer when symptoms substantially affect quality of life and non-surgical care has failed']
         ], credit: 'NICE NG226, 2022.', always: true },
-        { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not offer: glucosamine, strong opioids, hyaluronan injections, acupuncture or dry needling, TENS, ultrasound, interferential, laser or shortwave therapy, or arthroscopic lavage and debridement.', ref: 'nice-ng226', always: true },
+        { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not offer: glucosamine, strong opioids, hyaluronan injections, acupuncture or dry needling, transcutaneous electrical nerve stimulation (TENS), ultrasound, interferential, laser or shortwave therapy, or arthroscopic lavage and debridement.', ref: 'nice-ng226', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not routinely offer paracetamol or weak opioids. Use them only for infrequent short-term relief when other drugs are unsuitable.', ref: 'nice-ng226' },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not exclude anyone from referral for joint replacement because of age, sex, smoking, comorbidities or weight. Explain that these change the surgical risk.', ref: 'nice-ng226' },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not routinely offer insoles, braces, tape or splints. Consider them only for instability or abnormal loading, when exercise fails without them.', ref: 'nice-ng226' }
@@ -135,7 +136,7 @@ export const kneeOA: Topic = {
       kind: 'postop',
       quick: [
         { t: 'list', items: [
-          'After knee replacement: early mobilisation, VTE prophylaxis per protocol, wound checks, and regaining full extension early.',
+          'After knee replacement: early mobilisation, venous thromboembolism (VTE) prophylaxis per protocol, wound checks, and regaining full extension early.',
           'After osteotomy: protected weight bearing as the fixation allows, and X-ray follow-up to union.'
         ] }
       ],

@@ -18,6 +18,7 @@ export const wardRound: Topic = {
   updated: '2026-12-10',
   badges: ['RCP/RCN 2021'],
   quickCard: {
+    basis: 'RCP/RCN modern ward round guidance 2021',
     look: [
       "Before: hold a board round to prioritise patients, have handover information and results ready, gather the patient’s questions, arrange translation if needed.",
       "Plan the round to avoid clashes and interruptions; tell patients what it is for and when."

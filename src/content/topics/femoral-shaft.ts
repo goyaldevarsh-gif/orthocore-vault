@@ -20,6 +20,7 @@ export const femoralShaft: Topic = {
   updated: '2026-12-10',
   badges: ['NICE NG38', 'Winquist'],
   quickCard: {
+    basis: 'Apley 10e (ch. 30) · NICE NG38 (fractures: non-complex assessment). No femoral-shaft guideline opened',
     look: [
       "Usually high energy, often with other injuries: do a secondary survey; check pulses, nerves, compartments, pelvis and the rest of the limb. Ipsilateral tibial fracture is a floating knee.",
       "AP and lateral of the whole femur with hip and knee; X-ray the pelvis every time (an adducted proximal fragment can hide a hip dislocation)."
@@ -31,7 +32,7 @@ export const femoralShaft: Topic = {
     ],
     flags: [
       "Over a litre can be lost into the thigh; vascular injury must not be put down to spasm.",
-      "Fat embolism and ARDS, especially with chest, head, abdominal or pelvic injury."
+      "Fat embolism and acute respiratory distress syndrome (ARDS), especially with chest, head, abdominal or pelvic injury."
     ],
     numbers: [
       "Nail union expected in about 20 weeks; malrotation is the commonest malunion.",

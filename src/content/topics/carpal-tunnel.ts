@@ -21,6 +21,7 @@ export const carpalTunnel: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'AAOS 2024'],
   quickCard: {
+    basis: 'AAOS carpal tunnel guideline 2024 · CTS-6 (Graham 2006) · Apley 10e',
     look: [
       "Thumb, index, middle and radial ring finger numbness, night waking, relief by shaking; late weak thumb abduction and thenar wasting. Palm spared. Tinel and Phalen. Rule out cervical radiculopathy and pronator syndrome.",
       "Use the CTS-6 (12 or more makes CTS likely) instead of routine ultrasound or nerve studies. No MRI. Nerve studies for atypical cases or recurrence."
@@ -28,7 +29,7 @@ export const carpalTunnel: Topic = {
     act: [
       "Mild: night splint (neutral wrist), steroid injection; injection relief is often temporary.",
       "Persistent symptoms, constant numbness, wasting or weakness: carpal tunnel release; mini-open and endoscopic give the same outcomes, local anaesthetic is enough.",
-      "After release: move the fingers at once, no splint, no routine therapy; NSAID or paracetamol."
+      "After release: move the fingers at once, no splint, no routine therapy; non-steroidal anti-inflammatory drug (NSAID) or paracetamol."
     ],
     flags: [
       "Thenar wasting or constant numbness: severe, recovery may be incomplete.",
@@ -78,7 +79,7 @@ export const carpalTunnel: Topic = {
     {
       kind: 'imaging',
       quick: [
-        { t: 'rec', org: 'AAOS 2024', strength: 'Strong', text: 'The CTS-6 can be used to diagnose carpal tunnel syndrome instead of routine ultrasound or nerve conduction studies and EMG.', ref: 'aaos-cts-2024', always: true },
+        { t: 'rec', org: 'AAOS 2024', strength: 'Strong', text: 'The CTS-6 can be used to diagnose carpal tunnel syndrome instead of routine ultrasound or nerve conduction studies and electromyography (EMG).', ref: 'aaos-cts-2024', always: true },
         { t: 'rec', org: 'AAOS 2024', strength: 'Moderate', text: 'Do not use MRI or upper limb neurodynamic testing to diagnose carpal tunnel syndrome.', ref: 'aaos-cts-2024', always: true },
         { t: 'list', items: [
           'Nerve conduction studies: atypical symptoms, a low CTS-6 with high suspicion, suspected other neuropathy, or recurrence after surgery.',

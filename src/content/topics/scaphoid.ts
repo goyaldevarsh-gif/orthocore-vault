@@ -20,12 +20,13 @@ export const scaphoid: Topic = {
   updated: '2026-12-10',
   badges: ['NICE NG38'],
   quickCard: {
+    basis: 'NICE NG38 · Apley 10e',
     look: [
       "Snuffbox fullness and tenderness, scaphoid tubercle tenderness, pain on axial compression; the wrist may look normal.",
       "MRI first-line for a suspected scaphoid fracture (NICE). Otherwise scaphoid series, immobilise and repeat X-ray at 2 weeks; CT to confirm union."
     ],
     act: [
-      "Undisplaced waist: cast from upper forearm to just short of the MCP joints for 6–8 weeks, or a percutaneous screw for an earlier return to work or sport.",
+      "Undisplaced waist: cast from upper forearm to just short of the metacarpophalangeal (MCP) joints for 6–8 weeks, or a percutaneous screw for an earlier return to work or sport.",
       "Review at 6–8 weeks: non-tender and healed, free the wrist; still tender, 4 more weeks. Delayed union: bone graft and fixation.",
       "Displaced: reduce and fix with a compression screw. Proximal pole: consider early fixation."
     ],
@@ -100,6 +101,7 @@ export const scaphoid: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'pathway', id: 'scaphoid-pathway', label: 'Suspected scaphoid fracture: step-by-step', always: true },
         { t: 'steps', items: [
           { title: 'Undisplaced waist', text: 'Forearm cast from upper forearm to just short of the MCP joints, thumb not included, 6–8 weeks. Or percutaneous screw for those who want to return to work or sport sooner.' },
           { title: 'Review at 6–8 weeks', text: 'Non-tender and healed on X-ray: free the wrist. Still tender or visible line: 4 more weeks in cast.' },

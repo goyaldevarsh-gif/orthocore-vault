@@ -21,14 +21,15 @@ export const lumbarDisc: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG59'],
   quickCard: {
+    basis: 'NICE NG59 (low back pain and sciatica, 2016, updated 2020) · Apley 10e',
     look: [
       "Back pain then leg pain, worse on coughing; reduced straight leg raise (crossed SLR is highly specific). Roots: L4 knee jerk, L5 big toe extension, S1 ankle jerk. Always ask about bladder, bowel, saddle sensation and sexual function.",
       "MRI is the investigation of choice; no routine imaging in non-specialist settings; disc bulges are common without symptoms."
     ],
     act: [
-      "No red flags: stay active, exercise, NSAID with caution (lowest dose, shortest time); review. Acute severe sciatica: consider epidural local anaesthetic and steroid.",
-      "Persistent sciatica with matching MRI: consider decompression (discectomy), whatever the BMI or smoking status.",
-      "No gabapentinoids, oral steroids, benzodiazepines, belts, traction, acupuncture or TENS for sciatica."
+      "No red flags: stay active, exercise, non-steroidal anti-inflammatory drug (NSAID) with caution (lowest dose, shortest time); review. Acute severe sciatica: consider epidural local anaesthetic and steroid.",
+      "Persistent sciatica with matching MRI: consider decompression (discectomy), whatever the body mass index (BMI) or smoking status.",
+      "No gabapentinoids, oral steroids, benzodiazepines, belts, traction, acupuncture or transcutaneous electrical nerve stimulation (TENS) for sciatica."
     ],
     flags: [
       "Cauda equina: bladder or bowel dysfunction, saddle numbness, bilateral sciatica, leg weakness: emergency MRI and decompression.",
@@ -151,7 +152,7 @@ export const lumbarDisc: Topic = {
     {
       kind: 'rehab',
       quick: [
-        { t: 'rec', org: 'NICE NG59', strength: 'Standard', text: 'Give self-management advice at every stage and encourage normal activity. Consider group exercise, and manual therapy or CBT only as part of a package with exercise. Support return to work.', ref: 'nice-ng59', always: true },
+        { t: 'rec', org: 'NICE NG59', strength: 'Standard', text: 'Give self-management advice at every stage and encourage normal activity. Consider group exercise, and manual therapy or cognitive behavioural therapy (CBT) only as part of a package with exercise. Support return to work.', ref: 'nice-ng59', always: true },
         { t: 'p', text: 'Use a risk tool such as STarT Back at first contact: simple advice for low-risk patients, more intensive support for high-risk patients.' }
       ],
       refs: ['nice-ng59']

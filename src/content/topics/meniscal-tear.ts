@@ -14,7 +14,7 @@ export const meniscalTear: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'Two different groups of patients are covered by two different guidelines. AAOS 2024 is for acute isolated tears (not degenerative, not with ACL injury). ESSKA 2016 is for degenerative tears (no significant injury, over 35). Check which group the patient is in.',
+    'Two different groups of patients are covered by two different guidelines. AAOS 2024 is for acute isolated tears (not degenerative, not with anterior cruciate ligament (ACL) injury). ESSKA 2016 is for degenerative tears (no significant injury, over 35). Check which group the patient is in.',
     'The AAOS 2024 recommendations were read from the AAOS web summary (short quotes only). The full PDF and eAppendices were not read. The ESSKA 2016 consensus was read from the open-access article.',
     'The ESSKA 2019 consensus on traumatic meniscus tears is in the Guidelines library (link only). It was not opened.',
     'Apley says degenerative tears are for patients over 45. ESSKA says over 35 without significant trauma.',

@@ -14,7 +14,7 @@ export const elbowFracturesDislocation: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'All content is from one textbook chapter (McRae 4e, chapter 10, pp. 182–216). No AAOS, BOA or AO guideline for the adult elbow was opened.',
+    'Main content is from McRae 4e chapter 10 (pp. 182–216); Apley 10e ch. 25 (pp. 774–778) was added on 2026-12-11 as a second source and agrees on the main plan (differences are noted in the Treatment Decision section). No AAOS, BOA or AO guideline for the adult elbow was opened.',
     'Distal humerus fractures are not covered here. The distal humerus stub remains in the app.',
     'The two-column PDF text was read; if any numeric detail looks odd (for example the Mayo age cut-off of 70 years), check it in the book.',
     'Doses for sedation or analgesia are not given. The source says procedural sedation and analgesia are usually required.',
@@ -23,7 +23,7 @@ export const elbowFracturesDislocation: Topic = {
   updated: '2026-12-11',
   badges: ['McRae 4e'],
   quickCard: {
-    basis: 'McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (2024), chapter 10',
+    basis: 'McRae 4e ch. 10 · Apley 10e ch. 25 (two textbooks; no guideline opened)',
     look: [
       'Check the inverted triangle of the two epicondyles and the olecranon. It is broken in a dislocation and kept in a supracondylar fracture.',
       'X-ray: anterior humeral line crosses the capitellum. Radiocapitellar line crosses the capitellum in every view. A raised fat pad (sail sign) means a hidden fracture, most often of the radial head or neck.'
@@ -49,7 +49,7 @@ export const elbowFracturesDislocation: Topic = {
     'Any bone injury with a dislocation is a complex injury and needs specialist care.',
     'Olecranon fracture: choose between tension band wire and plate by how comminuted the joint surface is.'
   ],
-  refs: ['mcrae4-ch10'],
+  refs: ['mcrae4-ch10', 'apley10-ch25-elbow'],
   sections: [
     {
       kind: 'fundamentals',
@@ -121,7 +121,7 @@ export const elbowFracturesDislocation: Topic = {
       kind: 'decision',
       quick: [
         { t: 'table', head: ['Injury', 'Management'], rows: [
-          ['Radial head, Mason I and II', 'Advice, reassurance, simple exercises. Move the arm freely within comfort. Expect to lose the last 5–10° of extension. Mason I or an isolated sail sign: direct discharge from ED with fracture clinic follow-up and written information.'],
+          ['Radial head, Mason I and II', 'Advice, reassurance, simple exercises. Move the arm freely within comfort. Expect to lose the last 5–10° of extension. Mason I or an isolated sail sign: direct discharge from the emergency department (ED) with fracture clinic follow-up and written information.'],
           ['Radial head, Mason II or III', 'Trauma clinic. Surgery if forearm rotation is persistently lost, or there is persistent radiocapitellar crepitus or pain.'],
           ['Radial head surgery', 'Excision only for displaced fractures with poor rotation that do not recover, and never with an Essex-Lopresti or Monteggia injury. Two large fragments: fixation. Comminuted: radial head replacement. If the elbow is unstable, fix or replace.'],
           ['Essex-Lopresti (radial head fracture + distal radio-ulnar joint injury)', 'Inpatient referral. Usually surgical. Pain at the distal radio-ulnar joint suggests it.'],
@@ -135,7 +135,16 @@ export const elbowFracturesDislocation: Topic = {
         ], credit: 'McRae 4e, chapter 10, pp. 196–216. Summarised.', always: true },
         { t: 'warn', text: 'Never excise the radial head in the presence of an Essex-Lopresti or Monteggia injury, or with an unstable elbow. It leaves wrist and elbow problems and a very unstable elbow.', always: true }
       ],
-      refs: ['mcrae4-ch10']
+      detailed: [
+        { t: 'list', items: [
+          'Second source (Apley 10e, ch. 25, pp. 774–778, added 2026-12-11). Mason I is an undisplaced partial fracture of the radial head, Mason II is a displaced (over 2 mm) partial fracture, and Mason III is comminuted. Apley calls a “type IV” (with dislocation) arbitrary, because the elbow may have gone out and back in. The best sign of an unstable elbow is loss of cortical contact of the head fragment.',
+          'Apley: a fragment larger than about a quarter of the radial head surface can go with an unstable elbow, so reduce and fix it. In every operation, repair the torn lateral ligament back to the humerus with suture anchors. A true block to rotation is the other reason to operate on a Mason II.',
+          'Apley: aspirating the joint and injecting local anaesthetic can show whether rotation is blocked by a fragment or only by pain, but it adds a small risk of infection.',
+          'Terrible triad (Apley): treatment is usually surgery with radial head fixation or replacement and lateral ligament repair. Coronoid fixation is needed only if the fracture reaches the medial facet, and opinions differ on repairing the medial ligament. McRae (above) is a little more active about the coronoid; follow your senior’s plan.',
+          'Olecranon (Apley): in the elderly or infirm, many displaced fractures do well with pain relief and movement. An undisplaced transverse fracture that does not gap in flexion needs no operation, and casting is not advised. Operate on displaced fractures and any with an unstable joint. Use a plate and screws, except for a simple transverse fracture with a stable joint, where suture repair or tension-band wiring is enough.'
+        ] }
+      ],
+      refs: ['mcrae4-ch10', 'apley10-ch25-elbow']
     },
     {
       kind: 'surgical',

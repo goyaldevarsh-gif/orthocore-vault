@@ -22,11 +22,11 @@ export const preopAssessment: Topic = {
   quickCard: {
     basis: 'NICE NG45 Routine preoperative tests for elective surgery (2016)',
     look: [
-      'Know the ASA grade (anaesthetic fitness grade 1 to 4) and the surgery grade. Joint replacement is “major or complex”; knee arthroscopy and hernia repair are “intermediate”.',
+      'Know the American Society of Anesthesiologists (ASA) grade (anaesthetic fitness grade 1 to 4) and the surgery grade. Joint replacement is “major or complex”; knee arthroscopy and hernia repair are “intermediate”.',
       'Ask about medicines, diabetes, kidney, heart and chest disease before choosing any test.'
     ],
     act: [
-      'Major surgery (joint replacement, spinal surgery): full blood count for everyone; kidney function for ASA 2 and above; ECG for ASA 2 and above.',
+      'Major surgery (joint replacement, spinal surgery): full blood count for everyone; kidney function for ASA 2 and above; electrocardiogram (ECG) for ASA 2 and above.',
       'Intermediate surgery: kidney function and ECG for ASA 3 and 4; other tests only if a specific disease needs them.',
       'Ask every woman who could be pregnant on the day. Test if in doubt, with consent.'
     ],

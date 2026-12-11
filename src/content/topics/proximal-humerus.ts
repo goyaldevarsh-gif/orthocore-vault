@@ -31,7 +31,7 @@ export const proximalHumerus: Topic = {
     ],
     act: [
       "Most fractures (about 90%) are treated non-operatively: collar and cuff or sling, pendular exercises at once, clinic review.",
-      "Fracture-dislocation, open fracture, vascular injury: urgent orthopaedic review. Do not manipulate a fracture-dislocation in the ED.",
+      "Fracture-dislocation, open fracture, vascular injury: urgent orthopaedic review. Do not manipulate a fracture-dislocation in the emergency department (ED).",
       "Displaced surgical neck fracture: surgery did not beat non-operative care at 2 years (ProFHER)."
     ],
     flags: [
@@ -121,7 +121,7 @@ export const proximalHumerus: Topic = {
           ['Two-, three- or four-part with under 30° tilt of the articular surface and good cortical contact', 'Articular surface displaced over 30°'],
           ['Frail, low-demand, many comorbidities', 'Head-splitting fractures']
         ], credit: 'McRae 4e, ch. 9 (absolute and relative indications).', always: true },
-        { t: 'rec', org: 'ProFHER trial', strength: 'Moderate', text: 'In 250 adults (mean age 66) with a displaced fracture involving the surgical neck, surgery gave no better Oxford Shoulder Score at 2 years than a sling and rehabilitation (difference 0.75 points, 95% CI −1.33 to 2.84), and cost about £1,780 more per patient.', ref: 'profher-hta-2015', always: true }
+        { t: 'rec', org: 'ProFHER trial', strength: 'Moderate', text: 'In 250 adults (mean age 66) with a displaced fracture involving the surgical neck, surgery gave no better Oxford Shoulder Score at 2 years than a sling and rehabilitation (difference 0.75 points, 95% confidence interval (CI) −1.33 to 2.84), and cost about £1,780 more per patient.', ref: 'profher-hta-2015', always: true }
       ],
       detailed: [
         { t: 'p', text: 'Many displaced fractures treated without surgery give very satisfactory function. Anatomically reduced, operated fractures often do not regain a normal shoulder: stiffness, weakness and discomfort are common (McRae). Indications for surgery remain contentious.' },

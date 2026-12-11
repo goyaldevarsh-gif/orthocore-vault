@@ -18,6 +18,7 @@ export const dressings: Topic = {
   updated: '2026-12-10',
   badges: ['Practical guide', 'NICE NG125'],
   quickCard: {
+    basis: 'NICE NG125 · WHO SSI guideline 2018 · Wound Care Made Incredibly Visual (textbook)',
     look: [
       "Same-day review if spreading redness or warmth, pus or foul smell, wound edges separating, black or dusky edges, exposed implant, bone or tendon, or fever.",
       "Match four things: wound size, moisture, infection, and the surrounding skin; re-choose at each change."

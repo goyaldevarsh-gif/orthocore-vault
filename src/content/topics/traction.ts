@@ -20,6 +20,7 @@ export const traction: Topic = {
   updated: '2026-12-10',
   badges: ['Practical guide', 'Step by step'],
   quickCard: {
+    basis: 'McRae 4e (ch. 18) · Apley 10e. Textbook-based practical guide; no guideline',
     look: [
       "Traction pulls a long bone straight and out to length; it cannot hold a fracture still. Main uses: femoral shaft fractures awaiting fixation, children’s femoral fractures, hip dislocation after reduction awaiting surgery.",
       "Every check: weights hang free, pulses, capillary refill, sensation and toe movement; skin at the ring, tapes, fibular neck and heel; pin sites clean and dry."

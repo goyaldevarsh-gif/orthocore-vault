@@ -21,6 +21,7 @@ export const npwt: Topic = {
   updated: '2026-12-10',
   badges: ['NICE MTG43', 'NICE CG179'],
   quickCard: {
+    basis: 'NICE MTG43 (PICO) · NICE CG179 · Wound Care Made Incredibly Visual · Apley 10e',
     look: [
       "Choose the foam: black polyurethane for deep acute wounds and flaps; white polyvinyl alcohol for tunnels, undermining or painful wounds.",
       "Closed surgical incisions at high risk of infection: consider PICO."

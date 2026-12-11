@@ -19,6 +19,7 @@ export const physealInjury: Topic = {
   updated: '2026-12-10',
   badges: ['Salter–Harris', 'Textbook based'],
   quickCard: {
+    basis: 'Apley 10e (physeal injuries). Textbook only; no guideline',
     look: [
       "Pain and tenderness near a joint in a child warrants an X-ray even with little deformity. Always consider non-accidental injury.",
       "The physis is radiolucent: compare with the normal side; look for a widened gap, joint incongruity or a tilted epiphysis. If in doubt, repeat the X-ray after 4–5 days."
@@ -98,7 +99,7 @@ export const physealInjury: Topic = {
           ['Undisplaced', 'Cast or close-fitting slab 2–4 weeks'],
           ['Undisplaced type 3 or 4', 'As above, plus X-ray at 4 days and about 10 days'],
           ['Displaced type 1 or 2', 'Reduce as soon as possible, usually closed; splint 3–6 weeks'],
-          ['Displaced type 3 or 4', 'Gentle manipulation under GA; cast 4–8 weeks if anatomical'],
+          ['Displaced type 3 or 4', 'Gentle manipulation under general anaesthesia (GA); cast 4–8 weeks if anatomical'],
           ['Type 3 or 4 not anatomical closed', 'Immediate open reduction and smooth K-wires; splint 4–6 weeks']
         ], always: true }
       ],

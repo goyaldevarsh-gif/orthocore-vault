@@ -20,6 +20,7 @@ export const postopFever: Topic = {
   updated: '2026-12-10',
   badges: ['Limited evidence'],
   quickCard: {
+    basis: 'Li 2022 (fever after arthroplasty). Single review; no guideline',
     look: [
       "Repeat the temperature (the study defined fever as axillary above 38 °C). Look for a source: wound, chest, urine, calves, drip sites, pressure areas."
     ],
@@ -39,7 +40,7 @@ export const postopFever: Topic = {
     'Knee: fever peaked most often on day 2. Hip: most often on day 1.',
     'The authors describe early fever as a normal physiological response that does not raise the chance of periprosthetic infection.',
     'If there is no wound, urinary or chest source, they advise symptomatic treatment and no comprehensive work-up.',
-    'Higher post-operative CRP was linked to fever; so was a fall in haemoglobin in hip patients.'
+    'Higher post-operative C-reactive protein (CRP) was linked to fever; so was a fall in haemoglobin in hip patients.'
   ],
   refs: ['li-fever-2022'],
   sections: [

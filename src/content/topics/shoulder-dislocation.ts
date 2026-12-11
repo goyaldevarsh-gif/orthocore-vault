@@ -35,7 +35,7 @@ export const shoulderDislocation: Topic = {
       "Neck fracture, irreducible, or neurovascular compromise: orthopaedic referral."
     ],
     flags: [
-      "Posterior dislocation is one of the most missed ED diagnoses: do not rely on a single AP view; CT if unsure.",
+      "Posterior dislocation is one of the most missed diagnoses in the emergency department (ED): do not rely on a single AP view; CT if unsure.",
       "Luxatio erecta (arm up in abduction) usually has a neurovascular problem."
     ],
     numbers: [

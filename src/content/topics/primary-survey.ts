@@ -18,6 +18,7 @@ export const primarySurvey: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG39'],
   quickCard: {
+    basis: 'NICE NG39 (major trauma, 2016) · Early Appropriate Care (Weinberg 2015) · Apley 10e',
     look: [
       "<C>ABCDE: catastrophic haemorrhage, airway with in-line spinal immobilisation, breathing, circulation, disability, exposure. Record whether the patient is improving or deteriorating.",
       "Blunt trauma with suspected multiple injuries: whole-body CT (vertex to mid-thigh after a scanogram); children only the areas needed."

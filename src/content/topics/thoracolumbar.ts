@@ -17,6 +17,7 @@ export const thoracolumbar: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG41'],
   quickCard: {
+    basis: 'NICE NG41 (spinal injury, 2016) · TLICS (Vaccaro 2005) · ISNCSCI/ASIA 2019',
     look: [
       "Log-roll and palpate occiput to coccyx for tenderness or a step; full neurology including rectal exam, repeated. Risk factors: age 65+, fall over 3 m, osteoporosis, other spinal fracture, neurology, midline tenderness.",
       "X-ray first, CT if abnormal or signs persist; CT if neurology; MRI for ligaments and cord. Image the rest of the spine once a fracture is found."

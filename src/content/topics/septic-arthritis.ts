@@ -15,7 +15,7 @@ export const septicArthritis: Topic = {
   review: { status: 'draft' },
   verify: [
     'Empirical antibiotic choices (flucloxacillin, fusidic acid, cefotaxime and so on) are as written in Apley and reflect UK practice. No doses are given here. Use your hospital antibiogram and protocol, and microbiology advice.',
-    'Durations differ between sources: Apley says IV for 4–7 days then oral for 3 weeks for septic arthritis; osteomyelitis IV until improving (usually 2–4 weeks) then oral for 3–6 weeks. ICMR STW says IV for two weeks then oral for four weeks for septic arthritis. Both are shown.',
+    'Durations differ between sources: Apley says IV for 4–7 days then oral for 3 weeks for septic arthritis; osteomyelitis IV until improving (usually 2–4 weeks) then oral for 3–6 weeks. The ICMR (Indian Council of Medical Research) Standard Treatment Workflow says IV for two weeks then oral for four weeks for septic arthritis. Both are shown.',
     'The Kocher criteria calculator (separate tool) uses original derivation probabilities, lower in later validation studies.',
     'No BSAC, NICE or BOAST guideline on bone and joint infection was opened.',
     'Neonatal and sickle-cell specifics are one-line statements from Apley only.'
@@ -26,7 +26,7 @@ export const septicArthritis: Topic = {
     basis: 'ICMR Standard Treatment Workflow (India, 2022) · Apley 10e ch. 2 (no UK/US guideline opened)',
     look: [
       'Child will not use a limb or bear weight, with fever and a tender, restricted joint. Infants may only be irritable and not feeding.',
-      'Bloods: white count, CRP, ESR and blood culture. Take them before antibiotics. A normal first X-ray does not exclude infection.',
+      'Bloods: white count, C-reactive protein (CRP), erythrocyte sedimentation rate (ESR) and blood culture. Take them before antibiotics. A normal first X-ray does not exclude infection.',
       'Ultrasound shows a joint effusion early. Aspirate: cloudy or purulent fluid, white count over 100,000 per mL with over 90% neutrophils in the ICMR workflow.'
     ],
     act: [
@@ -137,7 +137,7 @@ export const septicArthritis: Topic = {
           ['Osteomyelitis', 'Drainage if no improvement within 36 hours, signs of deep pus (swelling, fluctuation) or pus on aspiration. If there is no abscess, a few drill holes are acceptable but widespread drilling does harm']
         ], credit: 'Apley & Solomon 10e, ch. 2.', always: true },
         { t: 'list', items: [
-          'Empirical antibiotics (Apley, UK practice): under 6 months, flucloxacillin plus a third-generation cephalosporin; 6 months to puberty, similar, with cover for Haemophilus if unvaccinated; older children and adults, flucloxacillin and fusidic acid. Add Gram-negative cover if indicated. Sickle cell disease: Salmonella is common. If MRSA is likely, vancomycin or teicoplanin. Follow local policy.'
+          'Empirical antibiotics (Apley, UK practice): under 6 months, flucloxacillin plus a third-generation cephalosporin; 6 months to puberty, similar, with cover for Haemophilus if unvaccinated; older children and adults, flucloxacillin and fusidic acid. Add Gram-negative cover if indicated. Sickle cell disease: Salmonella is common. If methicillin-resistant Staphylococcus aureus (MRSA) is likely, vancomycin or teicoplanin. Follow local policy.'
         ], always: true }
       ],
       refs: ['apley10-ch2']

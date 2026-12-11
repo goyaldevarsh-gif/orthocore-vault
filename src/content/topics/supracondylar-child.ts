@@ -15,14 +15,15 @@ export const supracondylarChild: Topic = {
   review: { status: 'draft' },
   verify: [
     'Baumann’s angle “normally less than 80°” is Apley’s wording; other texts quote different normal ranges.',
-    'The Gartland subtypes (IIA, IIB, IV) follow Apley 10e.'
+    'Gartland type IV: Apley 10e calls it an anteriorly displaced fracture, but the widely used modified Gartland (Leitch 2006; Rockwood and Wilkins children 9e) defines type IV as unstable in both flexion and extension, found under anaesthesia. The topic now shows both; a consultant should confirm which wording the unit uses. Subtypes IIA and IIB follow Apley 10e only.'
   ],
   updated: '2026-12-10',
   badges: ['BOAST 2020', 'AAOS', 'ICMR India', 'Gartland'],
   quickCard: {
+    basis: 'BOAST supracondylar 2020 · AAOS paediatric supracondylar guideline 2011 · ICMR STW 2022 · Apley 10e',
     look: [
       "Swollen elbow, S-shaped deformity if displaced backwards. Document radial pulse, capillary refill and radial, median (including AIN) and ulnar nerve function at presentation and before surgery. Pain on passive finger extension suggests ischaemia.",
-      "Lateral view shows it best; the anterior humeral line should pass through the middle of the capitellum. Gartland I undisplaced, II angulated, III completely displaced, IV anterior."
+      "Lateral view shows it best; the anterior humeral line should pass through the middle of the capitellum. Gartland I undisplaced, II angulated, III completely displaced, IV unstable in both flexion and extension (found under anaesthesia)."
     ],
     act: [
       "Splint at about 30° flexion before X-ray. Type I: above-elbow cast at 90° for 3 weeks.",
@@ -45,7 +46,7 @@ export const supracondylarChild: Topic = {
     'Fix with at least two 2 mm K-wires engaging the proximal cortex. Lateral divergent wires protect the ulnar nerve; crossed wires hold reduction better (BOAST).',
     'Still ischaemic after reduction: explore the brachial artery (BOAST).'
   ],
-  refs: ['boast-supracondylar-2020', 'aaos-pshf-2011', 'icmr-stw-2022', 'apley10-supracondylar'],
+  refs: ['boast-supracondylar-2020', 'aaos-pshf-2011', 'icmr-stw-2022', 'apley10-supracondylar', 'rockwood-children-9'],
   sections: [
     {
       kind: 'fundamentals',
@@ -93,14 +94,16 @@ export const supracondylarChild: Topic = {
           ['IIA', 'Angulated, posterior cortex intact'],
           ['IIB', 'Angulated and malrotated, posterior cortex intact'],
           ['III', 'Completely displaced (posterior periosteum usually intact)'],
-          ['IV', 'Anteriorly displaced']
-        ], credit: 'Gartland, as modified in Apley & Solomon 10e, p. 781.', always: true }
+          ['IV', 'Unstable in both flexion and extension: the periosteal hinge is torn all round. Usually found under anaesthesia, when the capitellum lies in front of the anterior humeral line with the elbow flexed and behind it with the elbow extended (modified Gartland, Leitch 2006)'],
+          ['Anterior displacement (flexion type)', 'Rare. Apley 10e lists it as “type IV”; Rockwood and Wilkins calls it the flexion type (about 2% of supracondylar fractures), separate from the Gartland types']
+        ], credit: 'Gartland, as modified in Apley & Solomon 10e, p. 781, and Rockwood and Wilkins children 9e, ch. 13 (type IV, Leitch).', always: true }
       ],
-      refs: ['apley10-supracondylar']
+      refs: ['apley10-supracondylar', 'rockwood-children-9']
     },
     {
       kind: 'decision',
       quick: [
+        { t: 'pathway', id: 'supracondylar-pathway', label: 'Treatment by circulation and Gartland type: step-by-step', always: true },
         { t: 'rec', org: 'AAOS 2011', strength: 'Moderate', text: 'Treat Gartland type I fractures with non-surgical immobilisation.', ref: 'aaos-pshf-2011', always: true },
         { t: 'rec', org: 'AAOS 2011', strength: 'Moderate', text: 'Treat displaced fractures with closed reduction and pin fixation.', ref: 'aaos-pshf-2011', always: true },
         { t: 'rec', org: 'BOAST 2020', strength: 'Standard', text: 'Operate on the day of injury. Operate urgently if the radial pulse is absent, hand perfusion is impaired, the injury is open or the skin is threatened.', ref: 'boast-supracondylar-2020', always: true },
@@ -119,7 +122,7 @@ export const supracondylarChild: Topic = {
         ] },
         { t: 'table', head: ['Type', 'Plan (Apley)'], rows: [
           ['I', 'Splint or cast at 90°, neutral rotation, sling. X-ray at 5–7 days. 3 weeks'],
-          ['IIA', 'Closed reduction under GA; K-wires if flexion threatens circulation or reduction is unstable'],
+          ['IIA', 'Closed reduction under general anaesthesia (GA); K-wires if flexion threatens circulation or reduction is unstable'],
           ['IIB, III', 'Closed reduction under GA as soon as possible and percutaneous K-wires'],
           ['Open reduction', 'Irreducible, open fracture, or vascular injury']
         ] }
