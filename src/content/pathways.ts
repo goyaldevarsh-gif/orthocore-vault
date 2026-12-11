@@ -83,6 +83,21 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
+    summary: 'From X-ray and CT to the treatment path.', start: 'nv',
+    nodes: [
+      { id: 'nv', q: 'Pulseless or cold foot, new nerve deficit, or signs of compartment syndrome?', options: [{ label: 'Yes', to: 'urg' }, { label: 'No', to: 'ct' }] },
+      { id: 'urg', result: 'Emergency. Vascular and orthopaedic review; treat compartment syndrome by fasciotomy; stabilise the fracture with a spanning fixator if needed.', tone: 'warn', ref: 'apley10-ch31' },
+      { id: 'ct', q: 'Displaced split or depressed joint surface on X-ray and CT?', options: [{ label: 'No, undisplaced (type 1)', to: 'brace' }, { label: 'Yes', to: 'hi' }] },
+      { id: 'brace', result: 'Non-operative: when pain and swelling settle fit a hinged brace for early movement; restrict weight-bearing at first; repeat X-rays to check for displacement.', tone: 'ok', ref: 'apley10-ch31' },
+      { id: 'hi', q: 'Both condyles or shaft separated (type 5 or 6), or the soft tissues badly swollen?', options: [{ label: 'Yes', to: 'stage' }, { label: 'No', to: 'frail' }] },
+      { id: 'stage', result: 'Provisional splint or external fixator. Wait 2 to 3 weeks for the soft tissues, then fix through two incisions or with a circular fixator. Plan by columns on CT.', tone: 'op', ref: 'apley10-ch31' },
+      { id: 'frail', q: 'Depression under 5 mm, stable knee, or old frail osteoporotic patient?', options: [{ label: 'Yes', to: 'nonop' }, { label: 'No, depression over 5 mm or young patient', to: 'orif' }] },
+      { id: 'nonop', result: 'Non-operative treatment aiming for movement and function rather than perfect anatomy. Review with X-rays.', tone: 'ok', ref: 'apley10-ch31' },
+      { id: 'orif', result: 'Open reduction: elevate the depressed surface, bone graft, raft screws and buttress plate (or lag screws for a simple split). Check the surface by arthroscopy or arthrotomy. Early knee movement.', tone: 'op', ref: 'apley10-ch31' }
+    ]
+  },
+  {
     id: 'hot-joint-pathway', title: 'Hot, painful joint or limb: what to do first', topic: 'septic-arthritis-osteomyelitis',
     summary: 'From suspicion to aspiration and treatment.', start: 'sus',
     nodes: [
