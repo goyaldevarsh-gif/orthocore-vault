@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-ddh', date: '2026-12-11', kind: 'Guideline', title: 'DDH: AAOS infant hip guideline (2022 update)', text: 'Who to image, when to brace and which splint, with Barlow and Ortolani steps, the Graf ultrasound table and surgical options.', topic: 'ddh' },
   { id: 'n-2026-12-11-stenosis', date: '2026-12-11', kind: 'New topic', title: 'Cervical myelopathy and lumbar spinal stenosis', text: 'Signs of cord compression, Pavlov ratio, the JOA score table, spinal versus vascular claudication, and when to decompress, with step-by-step pathways and Apley figures.', topic: 'cervical-myelopathy' },
   { id: 'n-2026-12-11-limp', date: '2026-12-11', kind: 'New topic', title: 'Limping child: irritable hip, Perthes, SCFE', text: 'A step-by-step pathway from the septic hip check to SCFE and Perthes, with Klein line, Southwick angle, Herring and Stulberg tables and Apley figures.', topic: 'limping-child' },
   { id: 'n-2026-12-11-heelfoot', date: '2026-12-11', kind: 'New topic', title: 'Calcaneus fracture and Lisfranc injury', text: 'Böhler and Gissane angles, Sanders classification, heel skin rules; Lisfranc signs, stress views and surgery steps, with McRae figures and pathways.', topic: 'calcaneus-fracture' },
