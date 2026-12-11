@@ -496,6 +496,10 @@ export const REFERENCES: Reference[] = [
     id: 'itoi-shoulderology-2023', short: 'Itoi, Shoulderology 2023', kind: 'textbook', year: 2023,
     citation: 'Itoi E. Shoulderology: Searching for “Whys” Related to the Shoulder. Singapore: Springer Nature; 2023. doi:10.1007/978-981-99-0345-0. (Chapter 2: examination of rotator cuff tear.)',
     url: 'https://doi.org/10.1007/978-981-99-0345-0'
+  },
+  {
+    id: 'tanna3-interlocking', short: 'Tanna, Interlocking Nailing 3e', kind: 'textbook', year: 2010,
+    citation: 'Tanna DD. Interlocking Nailing. 3rd ed. New Delhi: Jaypee Brothers Medical Publishers; 2010. Chapters 1, 2, 5, 8, 12, 13 and 15.'
   }
 ];
 

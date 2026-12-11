@@ -83,6 +83,28 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'nail-choice', title: 'Which nail? Choose by site', topic: 'intramedullary-nails',
+    summary: 'From fracture site to type of nail.', start: 'site',
+    nodes: [
+      { id: 'site', q: 'Where is the fracture?', options: [{ label: 'Tibial shaft', to: 'tib' }, { label: 'Femoral shaft', to: 'fem' }, { label: 'Below or around the lesser trochanter', to: 'prox' }, { label: 'Humeral shaft', to: 'hum' }] },
+      { id: 'tib', result: 'Interlocking tibial nail with at least 2 locking holes at each end. Fractures at the ends of the bone need extra locking options. Open fractures up to grade IIIB can be nailed after debridement (Tanna).', tone: 'op', ref: 'tanna3-interlocking' },
+      { id: 'fem', q: 'Obese, floating knee, ipsilateral neck and shaft fracture, or multiple trauma?', options: [{ label: 'Yes', to: 'retro' }, { label: 'No', to: 'ante' }] },
+      { id: 'retro', result: 'Retrograde femoral nail is considered the treatment of choice (Tanna).', tone: 'op', ref: 'tanna3-interlocking' },
+      { id: 'ante', result: 'Antegrade femoral nail. Newer nails with a 6° proximal bend allow entry at the greater trochanter tip instead of the piriformis fossa. Closed nailing needs a fracture table and an image intensifier.', tone: 'op', ref: 'tanna3-interlocking' },
+      { id: 'prox', result: 'Cephalomedullary nail (Gamma, proximal femoral nail or Recon). Tanna favours a nail over a plate when the medial cortex is deficient. See the Intertrochanteric and Subtrochanteric topics for the sourced comparison with a sliding hip screw.', tone: 'op', ref: 'tanna3-interlocking' },
+      { id: 'hum', result: 'Be cautious: the humerus is not weight-bearing and nailing risks the rotator cuff and radial nerve. Lock at least one end. See the Humeral Shaft topic for indications.', tone: 'warn', ref: 'tanna3-interlocking' }
+    ]
+  },
+  {
+    id: 'nail-locking-mode', title: 'Static or dynamic locking?', topic: 'intramedullary-nails',
+    summary: 'Pick the locking mode and know when dynamization helps.', start: 'pattern',
+    nodes: [
+      { id: 'pattern', q: 'Is the fracture comminuted or unstable?', options: [{ label: 'Yes', to: 'static' }, { label: 'No, a transverse or short oblique fracture', to: 'dyn' }] },
+      { id: 'static', result: 'Static locking: screws in round holes at both ends. It holds length and rotation. There is no role for dynamization in a comminuted fracture; it leads to shortening.', tone: 'ok', ref: 'tanna3-interlocking' },
+      { id: 'dyn', result: 'Dynamic locking is possible if the nail offers oval holes or locking at one end only. Many fractures unite with static locking.', tone: 'ok', ref: 'tanna3-interlocking' }
+    ]
+  },
+  {
     id: 'shoulder-pain-pathway', title: 'Shoulder pain: from history to plan', topic: 'rotator-cuff-tear',
     summary: 'Is it the cuff, a stiff shoulder, or not the shoulder at all?', start: 'red',
     nodes: [
