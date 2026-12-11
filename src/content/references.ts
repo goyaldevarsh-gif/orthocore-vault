@@ -124,6 +124,30 @@ export const REFERENCES: Reference[] = [
     citation: 'Femur: femoral shaft fractures, traction. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 18, pp. 391–397.'
   },
   {
+    id: 'mcrae4-ch9', short: 'McRae 4e, ch. 9', kind: 'textbook', year: 2024,
+    citation: 'Humerus: proximal humeral fractures and humeral shaft fractures (immobilisation, outpatient management). In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 9.'
+  },
+  {
+    id: 'mcrae4-ch10', short: 'McRae 4e, ch. 10', kind: 'textbook', year: 2024,
+    citation: 'Elbow: radial head and neck fractures, elbow dislocation. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 10.'
+  },
+  {
+    id: 'mcrae4-ch12', short: 'McRae 4e, ch. 12', kind: 'textbook', year: 2024,
+    citation: 'Wrist: distal radius (Colles’) and scaphoid fractures, outpatient management. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 12.'
+  },
+  {
+    id: 'mcrae4-ch13', short: 'McRae 4e, ch. 13', kind: 'textbook', year: 2024,
+    citation: 'Hand: immobilisation of hand injuries, metacarpal, thumb and phalangeal fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 13, pp. 270–281.'
+  },
+  {
+    id: 'mcrae4-ch19', short: 'McRae 4e, ch. 19', kind: 'textbook', year: 2024,
+    citation: 'Knee: patellar fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 19.'
+  },
+  {
+    id: 'mcrae4-ch20', short: 'McRae 4e, ch. 20', kind: 'textbook', year: 2024,
+    citation: 'Tibia and fibula: tibial plateau and tibial shaft fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 20.'
+  },
+  {
     id: 'apley10-ch23', short: 'Apley 10e, ch. 23', kind: 'textbook', year: 2018,
     citation: 'Principles of fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 23, pp. 720–722.'
   },

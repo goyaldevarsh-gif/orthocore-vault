@@ -17,6 +17,7 @@ import { ProfilePage, TeamPage } from './pages/Team';
 import { WelcomePage } from './pages/Welcome';
 import { AiPage } from './pages/Ai';
 import { WhatsNewPage } from './pages/WhatsNew';
+import { FinderPage, FinderResultPage } from './pages/Finder';
 
 export function App() {
   return (
@@ -34,6 +35,8 @@ export function App() {
           <Route path="evidence" element={<EvidencePage />} />
           <Route path="pathways" element={<PathwaysPage />} />
           <Route path="pathways/:id" element={<PathwayPage />} />
+          <Route path="finder" element={<FinderPage />} />
+          <Route path="finder/:id" element={<FinderResultPage />} />
           <Route path="tools" element={<ToolsPage />} />
           <Route path="tools/drf-check" element={<DrfCheckTool />} />
           <Route path="tools/:id" element={<CalcPage />} />

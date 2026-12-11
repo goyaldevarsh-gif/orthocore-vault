@@ -67,6 +67,10 @@ export function ToolsPage() {
   return (
     <div className="page">
       <PageHead title="Clinical Tools" sub="Scores, classifications, calculators, measurements and decision aids." />
+      <section id="t-finder" className={s === 'finder' ? 'highlight' : ''}>
+        <h2 className="h2"><Icon name="Layers" size={18} /> Splint, cast or brace finder</h2>
+        <div className="list-card"><RowLink to="/finder" icon="Layers" title="Which splint, cast or brace?" sub="Pick the injury, get the support and how to apply it" /></div>
+      </section>
       <section id="t-calculators" className={s === 'calculators' ? 'highlight' : ''}>
         <h2 className="h2"><Icon name="Calculator" size={18} /> Calculators and scores</h2>
         {CALC_GROUPS.map((g) => {

@@ -50,6 +50,7 @@ export const castsAndSlabs: Topic = {
     {
       kind: 'guide', id: 'principles', title: 'Principles: slab or cast',
       quick: [
+        { t: 'link', to: '/finder', label: 'Which splint, cast or brace?', sub: 'Pick the injury and get the right support with step-by-step application', always: true },
         { t: 'p', text: 'Every fracture follows the sequence reduce, hold, move. A slab or cast is the "hold" for closed treatment.', always: true },
         { t: 'table', head: ['', 'Backslab', 'Full cast'], rows: [
           ['What it is', 'A shell of plaster on one side of the limb, held with a bandage', 'Plaster wound all the way round the limb'],
