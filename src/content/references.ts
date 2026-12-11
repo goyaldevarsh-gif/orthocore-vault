@@ -459,6 +459,43 @@ export const REFERENCES: Reference[] = [
     id: 'ao-pertroch-lateral-wall', short: 'AO Surgery Reference, 31A', kind: 'reference', year: 2024,
     citation: 'AO Foundation. AO Surgery Reference: proximal femur, trochanteric fracture, simple pertrochanteric (31A1/31A2; lateral wall thickness under 20.5 mm = A2, after Hsu et al. 2013). Page accessed December 2026.',
     url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-two-part/definition'
+  },
+  {
+    id: 'apley10-ch24', short: 'Apley 10e, ch. 24', kind: 'textbook', year: 2018,
+    citation: 'Injuries of the shoulder and upper arm: dislocation of the shoulder; fractures of the proximal humerus. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 24, pp. 761–769.'
+  },
+  {
+    id: 'mcrae4-ch8', short: 'McRae 4e, ch. 8', kind: 'textbook', year: 2024,
+    citation: 'Shoulder girdle: anterior, posterior and inferior shoulder dislocation, with closed reduction techniques. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 8, pp. 147–156.'
+  },
+  {
+    id: 'profher-hta-2015', short: 'ProFHER trial, HTA 2015', kind: 'trial', year: 2015,
+    citation: 'Handoll H, Brealey S, Rangan A, et al. The ProFHER (PROximal Fracture of the Humerus: Evaluation by Randomisation) trial: a pragmatic multicentre randomised controlled trial of surgical compared with non-surgical treatment for proximal fracture of the humerus in adults. Health Technol Assess. 2015;19(24):1–280. doi:10.3310/hta19240.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4781052'
+  },
+  {
+    id: 'baden-reduction-2023', short: 'Baden, Eur J Trauma 2023', kind: 'review', year: 2023,
+    citation: 'Baden DN, Visser MFL, Roetman MH, et al. Effects of reduction technique for acute anterior shoulder dislocation without sedation or intra-articular pain management: a systematic review and meta-analysis. Eur J Trauma Emerg Surg. 2023. doi:10.1007/s00068-023-02242-8.',
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10229450/'
+  },
+  {
+    id: 'aaos-rotator-cuff-2025', short: 'AAOS 2025', kind: 'guideline', year: 2025,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Rotator Cuff Injuries: Evidence-Based Clinical Practice Guideline. Published 18 August 2025.',
+    url: 'https://www.aaos.org/rccpg2025'
+  },
+  {
+    id: 'ukfrost-hta-2020', short: 'UK FROST, HTA 2020', kind: 'trial', year: 2020,
+    citation: 'Brealey S, Armstrong A, Brooksbank K, et al. Arthroscopic capsular release versus manipulation under anaesthesia versus early structured physiotherapy with steroid injection for frozen shoulder (UK FROST): a pragmatic, three-arm, randomised trial. Health Technol Assess. 2020;24(71). doi:10.3310/hta24710.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7750869'
+  },
+  {
+    id: 'apley10-ch13', short: 'Apley 10e, ch. 13', kind: 'textbook', year: 2018,
+    citation: 'The shoulder and pectoral girdle: impingement syndrome, supraspinatus tendinitis and cuff disruption; adhesive capsulitis (frozen shoulder). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 13.'
+  },
+  {
+    id: 'itoi-shoulderology-2023', short: 'Itoi, Shoulderology 2023', kind: 'textbook', year: 2023,
+    citation: 'Itoi E. Shoulderology: Searching for “Whys” Related to the Shoulder. Singapore: Springer Nature; 2023. doi:10.1007/978-981-99-0345-0. (Chapter 2: examination of rotator cuff tear.)',
+    url: 'https://doi.org/10.1007/978-981-99-0345-0'
   }
 ];
 

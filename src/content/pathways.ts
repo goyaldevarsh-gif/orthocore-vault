@@ -81,6 +81,81 @@ export const PATHWAYS: Pathway[] = [
       { id: 'atypical', result: 'Image the whole femur and the other side. Treat with a long intramedullary nail, correcting the deformity accurately (an osteotomy may be needed in atypical fractures). Consider prophylactic fixation of the other side if it is painful with beaking.', tone: 'warn', ref: 'apley10-ch30' },
       { id: 'stnail', result: 'Long cephalomedullary nail (strong AAOS recommendation; NICE: nail). Achieve anatomical reduction before reaming. Not a sliding hip screw.', tone: 'op', ref: 'aaos-hip-2021' }
     ]
+  },
+  {
+    id: 'shoulder-pain-pathway', title: 'Shoulder pain: from history to plan', topic: 'rotator-cuff-tear',
+    summary: 'Is it the cuff, a stiff shoulder, or not the shoulder at all?', start: 'red',
+    nodes: [
+      { id: 'red', q: 'Fever, hot swollen joint, severe injury, or pain with neck symptoms, arm numbness or chest pain?', options: [{ label: 'Yes', to: 'refer' }, { label: 'No', to: 'rom' }] },
+      { id: 'refer', result: 'Not a simple cuff problem. Examine for infection, fracture or dislocation, and the neck and chest. Refer urgently if septic arthritis or a locked dislocation is possible.', tone: 'warn', ref: 'apley10-ch13' },
+      { id: 'rom', q: 'Is passive movement as limited as active movement, in all directions?', options: [{ label: 'Yes, stiff in every direction', to: 'fs' }, { label: 'No, passive movement is better than active', to: 'weak' }] },
+      { id: 'fs', result: 'Likely frozen shoulder. See the Frozen Shoulder pathway.', tone: 'ok', ref: 'apley10-ch13' },
+      { id: 'weak', q: 'Is there weakness (empty can, external rotation lag, lift-off or belly press), or does the arm drop?', options: [{ label: 'Yes', to: 'tear' }, { label: 'No, painful arc only', to: 'impinge' }] },
+      { id: 'tear', result: 'Suspect a cuff tear. Get X-rays, then an ultrasound or MRI if it will change treatment. See the cuff tear pathway for treatment.', tone: 'op', ref: 'aaos-rotator-cuff-2025' },
+      { id: 'impinge', result: 'Subacromial pain. Start with physiotherapy and simple pain relief. One steroid injection can give short-term relief. Review at about 3 months and scan if pain or weakness persists.', tone: 'ok', ref: 'aaos-rotator-cuff-2025' }
+    ]
+  },
+  {
+    id: 'cuff-tear-decision', title: 'Cuff tear: physiotherapy or surgery?', topic: 'rotator-cuff-tear',
+    summary: 'Who needs repair and who can start with exercises.', start: 'acute',
+    nodes: [
+      { id: 'acute', q: 'Sudden loss of active abduction after a fall or dislocation?', options: [{ label: 'Yes', to: 'early' }, { label: 'No, gradual', to: 'size' }] },
+      { id: 'early', result: 'Acute tear. Scan early and refer. In a young patient with a full-thickness tear, early repair is considered (Apley). In an older patient the rupture is often painless and may be managed without repair.', tone: 'op', ref: 'apley10-ch13' },
+      { id: 'size', q: 'Is it a small or medium full-thickness tear (or a partial tear)?', options: [{ label: 'Yes', to: 'physio' }, { label: 'No, massive, several tendons, head riding up', to: 'massive' }] },
+      { id: 'physio', result: 'Physiotherapy and surgery both improve pain and function (AAOS, strong). Start with physiotherapy and consider one steroid injection. If pain or weakness has not settled after about 3 months, or the patient is young and active, discuss repair.', tone: 'ok', ref: 'aaos-rotator-cuff-2025' },
+      { id: 'massive', result: 'Massive tear. Refer to a shoulder surgeon. If the tear cannot be repaired and treatment has failed, reverse shoulder replacement may be considered (AAOS consensus).', tone: 'op', ref: 'aaos-rotator-cuff-2025' }
+    ]
+  },
+  {
+    id: 'frozen-shoulder-pathway', title: 'Stiff shoulder: is it frozen shoulder?', topic: 'frozen-shoulder',
+    summary: 'Confirm the diagnosis and rule out mimics.', start: 'unwell',
+    nodes: [
+      { id: 'unwell', q: 'Fever, hot joint, or diabetes with an unwell patient?', options: [{ label: 'Yes', to: 'inf' }, { label: 'No', to: 'prior' }] },
+      { id: 'inf', result: 'Exclude infection before anything else. Blood tests and urgent senior review.', tone: 'warn', ref: 'apley10-ch13' },
+      { id: 'prior', q: 'Earlier fracture, dislocation or surgery, or a fit or electric shock?', options: [{ label: 'Yes', to: 'mimic' }, { label: 'No', to: 'xr' }] },
+      { id: 'mimic', result: 'Look for post-traumatic stiffness or a locked posterior dislocation. Take an axillary view or CT.', tone: 'warn', ref: 'apley10-ch13' },
+      { id: 'xr', q: 'X-ray normal, with painful restriction of active and passive movement in all directions?', options: [{ label: 'Yes', to: 'fs' }, { label: 'No', to: 'other' }] },
+      { id: 'fs', result: 'Frozen shoulder. Explain the three phases and the 18-month course. Start with physiotherapy and consider a steroid injection.', tone: 'ok', ref: 'ukfrost-hta-2020' },
+      { id: 'other', result: 'Not typical. Consider arthritis, a cuff tear, calcific deposits or referred pain from the neck.', tone: 'warn', ref: 'apley10-ch13' }
+    ]
+  },
+  {
+    id: 'frozen-shoulder-treatment', title: 'Frozen shoulder: treatment ladder', topic: 'frozen-shoulder',
+    summary: 'What to offer and when to move up.', start: 'first',
+    nodes: [
+      { id: 'first', q: 'Has the patient already had early physiotherapy with a steroid injection?', options: [{ label: 'No', to: 'step1' }, { label: 'Yes, and still stiff and limited after several months', to: 'step2' }] },
+      { id: 'step1', result: 'Step 1: explain the course (about 18 months), give simple pain relief, and start structured physiotherapy with a steroid injection. This was low in cost and as effective as surgery on the shoulder score in UK FROST.', tone: 'ok', ref: 'ukfrost-hta-2020' },
+      { id: 'step2', result: 'Step 2: refer for manipulation under anaesthesia or arthroscopic capsular release. Differences at 12 months were small and below the clinically important level. Manipulation was the most cost-effective; capsular release cost most and carried the most risk.', tone: 'op', ref: 'ukfrost-hta-2020' }
+    ]
+  },
+  {
+    id: 'shoulder-dislocation-pathway', title: 'Shoulder dislocation: assess, classify, reduce', topic: 'shoulder-dislocation',
+    summary: 'From the first check of pulses to the right reduction method.', start: 'nv',
+    nodes: [
+      { id: 'nv', q: 'Before anything else: is the hand pulseless or cold, or is there a major nerve deficit?', options: [{ label: 'Yes', to: 'vasc' }, { label: 'No, pulses and sensation intact (or only a patch of numbness over the deltoid)', to: 'xray' }] },
+      { id: 'vasc', result: 'Possible axillary artery or brachial plexus injury. Urgent senior orthopaedic (and vascular) review. Examine for ischaemia before and after any reduction, and document the deficit before touching the arm.', tone: 'warn', ref: 'apley10-ch24' },
+      { id: 'xray', q: 'AP plus a modified axial (or scapular-Y) view. Where is the humeral head?', options: [{ label: 'In front of the glenoid, below the coracoid', to: 'fx' }, { label: 'Behind the glenoid: “light-bulb” head on the AP, arm locked in internal rotation, cannot externally rotate', to: 'post' }, { label: 'Arm stuck up in abduction (“salute”), head below the glenoid', to: 'inf' }] },
+      { id: 'fx', q: 'Is there a fracture of the humeral neck?', options: [{ label: 'Yes (fracture-dislocation)', to: 'fxd' }, { label: 'No, or only a greater tuberosity fracture', to: 'ant' }] },
+      { id: 'fxd', result: 'Do not attempt closed reduction in the emergency department. Refer to orthopaedics: three-part fracture-dislocations usually need open reduction and fixation, and the brachial plexus is at risk.', tone: 'warn', ref: 'mcrae4-ch8' },
+      { id: 'ant', result: 'Closed reduction under analgesia or sedation, as early as possible. Slow, controlled movements, no great force (fractures and plexus injuries follow force). Scapular manipulation, Milch or FARES-type techniques and traction–countertraction (Hippocratic, Stimson) each succeeded in about 80% of first attempts. After reduction: repeat X-ray, recheck pulses and nerves, test deltoid contraction, sling.', tone: 'op', ref: 'baden-reduction-2023' },
+      { id: 'post', result: 'Posterior dislocation (missed at first in up to two-thirds). Reduce under sedation or anaesthesia: traction with some internal rotation, flex and adduct, press the head forward from behind, then rotate externally gently. Do not force external rotation if locked. Use CT if the X-ray is doubtful.', tone: 'op', ref: 'mcrae4-ch8' },
+      { id: 'inf', result: 'Inferior dislocation (luxatio erecta) nearly always has a neurovascular problem. Traction in the line of the abducted arm with a sheet round the chest for counter-traction, then slowly adduct the arm. Check pulses and nerves before and after.', tone: 'warn', ref: 'mcrae4-ch8' }
+    ]
+  },
+  {
+    id: 'proximal-humerus-decision', title: 'Proximal humerus fracture: operate or not?', topic: 'proximal-humerus-fracture',
+    summary: 'Most are managed in a sling; who needs the theatre.', start: 'urgent',
+    nodes: [
+      { id: 'urgent', q: 'Open fracture, fracture-dislocation, or vascular injury?', options: [{ label: 'Yes', to: 'urg' }, { label: 'No', to: 'minimal' }] },
+      { id: 'urg', result: 'Urgent orthopaedic management (fewer than 1% of proximal humerus fractures need urgent surgery). Do not manipulate a fracture-dislocation of the head in the emergency department.', tone: 'warn', ref: 'mcrae4-ch9' },
+      { id: 'minimal', q: 'Minimally displaced (no part moved over 1 cm or angled over 45°), or an impacted surgical neck fracture without severe angulation?', options: [{ label: 'Yes', to: 'sling' }, { label: 'No, displaced', to: 'features' }] },
+      { id: 'sling', result: 'Non-operative (about 90% of fractures): collar and cuff or sling for comfort, pendular exercises and elbow, wrist and hand movement from the start, fracture-clinic review. Active shoulder exercises once united, at about 6 weeks.', tone: 'ok', ref: 'mcrae4-ch9' },
+      { id: 'features', q: 'Greater tuberosity displaced over 1 cm, articular surface tilted over 30°, an “off-ended” surgical neck fracture, or a head-split?', options: [{ label: 'Yes, one of these', to: 'who' }, { label: 'No', to: 'nonop' }] },
+      { id: 'nonop', result: 'Non-operative treatment is reasonable: two-, three- and four-part fractures with less than 30° angulation of the articular surface and good cortical contact with the shaft. Many displaced fractures treated without surgery do very well.', tone: 'ok', ref: 'mcrae4-ch9' },
+      { id: 'who', q: 'Patient: young or active with good bone, and a head that can be reconstructed?', options: [{ label: 'Yes', to: 'fix' }, { label: 'No: older, osteoporotic, comminuted head', to: 'old' }] },
+      { id: 'fix', result: 'Discuss fixation with a senior: locking plate (deltopectoral or deltoid-splitting approach) or locked nail. Check the calcar spike and medial hinge: a short calcar spike (under 8 mm) with a disrupted hinge predicts avascular necrosis.', tone: 'op', ref: 'apley10-ch24' },
+      { id: 'old', result: 'Surgery has not been shown to beat non-operative care for most displaced surgical neck fractures (ProFHER: no difference in Oxford Shoulder Score at 2 years, higher cost). Discuss with a senior; arthroplasty (hemiarthroplasty or reverse) is considered when the head is not fixable.', tone: 'op', ref: 'profher-hta-2015' }
+    ]
   }
 ];
 
