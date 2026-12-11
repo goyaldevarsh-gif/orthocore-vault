@@ -14,6 +14,7 @@ export const forearmShaft: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, OTA, BOA or NICE graded guideline was found for adult forearm shaft fractures; AO Surgery Reference gives technique, not evidence grades. Add evidence levels if one is found.',
     'No NICE, BOAST or AAOS guideline exists for forearm shaft fractures. Content is from Apley 10e, with adult plating and aftercare cross-checked against the AO Surgery Reference.',
     'Children’s acceptable angulation (20°/15°/10° distal/middle/proximal third with 2 or more years of growth, 100% translation with under 1 cm shortening) is Apley’s guide; local paediatric protocols may differ.'
   ],

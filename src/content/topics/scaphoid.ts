@@ -14,6 +14,7 @@ export const scaphoid: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Only NICE NG38 was found for scaphoid (imaging pathway). No AAOS, BOA or ESSKA graded guideline was found. Add evidence levels if one is found.',
     'Imaging line follows NICE NG38 (MRI first-line for suspected fracture). Apley 10e describes the older pathway of immobilising and repeating X-rays at 2 weeks; both are shown.',
     'Cast details, union rates and non-union options are from Apley 10e ch. 26.'
   ],
