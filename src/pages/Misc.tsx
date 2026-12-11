@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { REFERENCES, TOPIC_MAP, TOPICS } from '../content';
 import { Icon } from '../components/Icon';
 import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
-import { clearRecent, setMode, setTheme, useStore } from '../lib/store';
+import { clearRecent, FS_LABELS, setFs, setMode, setTheme, useStore } from '../lib/store';
 import { APP_VERSION, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
 
 const ago = (t: number) => {
@@ -70,7 +70,14 @@ export function SettingsPage() {
         </div>
         <div className="field"><span>Appearance</span>
           <div className="segmented small">
-            {(['light', 'system', 'dark'] as const).map((t) => <button key={t} className={s.theme === t ? 'on' : ''} onClick={() => setTheme(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+            {(['system', 'light', 'sepia', 'dark'] as const).map((t) => <button key={t} className={s.theme === t ? 'on' : ''} onClick={() => setTheme(t)}>{{ system: 'Auto', light: 'Day', sepia: 'Comfort', dark: 'Night' }[t]}</button>)}
+          </div>
+        </div>
+        <div className="field"><span>Text size: {FS_LABELS[s.fs]}</span>
+          <div className="segmented small">
+            <button aria-label="Smaller text" disabled={s.fs <= 0} onClick={() => setFs(s.fs - 1)}>A−</button>
+            <button disabled={s.fs === 1} onClick={() => setFs(1)}>Reset</button>
+            <button aria-label="Larger text" disabled={s.fs >= 4} onClick={() => setFs(s.fs + 1)}>A+</button>
           </div>
         </div>
       </div>

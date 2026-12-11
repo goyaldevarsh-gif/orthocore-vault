@@ -45,10 +45,30 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }
+[data-theme='sepia'] {
+  --bg: #f4ecd8;
+  --surface: #fbf5e6;
+  --surface-2: #efe4c8;
+  --line: #d9c9a3;
+  --text: #3b2f1e;
+  --muted: #6b5a40;
+  --navy: #3b2f1e;
+  --navy-2: #5a4930;
+  --teal: #0b6f66;
+  --teal-d: #095a53;
+  --red: #a52121;
+  --red-bg: #f6dcd2;
+  --amber: #8a4f00;
+  --amber-bg: #f3e1b8;
+  --green-bg: #dcebd6;
+  color-scheme: light;
+}
 [data-fs='sm'] { --fs: 14.5px; }
 [data-fs='md'] { --fs: 16px; }
 [data-fs='lg'] { --fs: 18px; }
 [data-fs='xl'] { --fs: 20.5px; }
+[data-fs='xxl'] { --fs: 23px; }
+html { font-size: var(--fs); }
 [data-hs='sm'] { --h-scale: 0.9; }
 [data-hs='lg'] { --h-scale: 1.15; }
 [data-ls='tight'] { --lh: 1.4; }
@@ -953,3 +973,18 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 [data-theme='dark'] .qrow.q-flags { background: #3a1613; }
 
 .more-link.block { display: flex; width: 100%; justify-content: center; margin: 14px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+
+/* Reading bar: share, text size, theme */
+.readbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.readbar .rb-group { display: inline-flex; align-items: center; gap: 2px; }
+.readbar .rb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px; }
+.readbar button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
+.readbar button:hover { background: var(--surface-2); }
+.readbar button:disabled { opacity: .35; cursor: default; }
+.readbar button.on { background: var(--teal); color: #fff; }
+[data-theme='dark'] .readbar button.on { color: #04201d; }
+.readbar .rb-share { margin-left: auto; }
+.readbar .rb-a-s { font-size: 13px; } .readbar .rb-a-l { font-size: 19px; }
+.toast-mini { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 80; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
+.swatch.light { background: #fff; } .swatch.sepia { background: #f4ecd8; } .swatch.dark { background: #0b1724; }
