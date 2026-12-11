@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-fri', date: '2026-12-11', kind: 'New topic', title: 'Surgical site infection and fracture-related infection', text: 'Wound care and cellulitis steps (NICE NG125); FRI confirmatory criteria and treatment plan with a keep-or-change-implant pathway (FRI consensus group, open access).', topic: 'fracture-related-infection' },
   { id: 'n-2026-12-11-fixation', date: '2026-12-11', kind: 'New topic', title: 'Principles of fracture fixation', text: 'How fractures heal, a step-by-step guide to choosing plate, nail, screw, wire or fixator, plate types and complications (Apley 10e).', topic: 'fracture-fixation-principles' },
   { id: 'n-2026-12-11-carm', date: '2026-12-11', kind: 'New topic', title: 'C-arm imaging: better images, less radiation', text: 'Why images go dark or bright, the C-arm movements and their names, ways to lower your dose, and how far to trust fluoroscopy (Tips and Tricks for Intraoperative Imaging, 2018).', topic: 'c-arm-fluoroscopy' },
   { id: 'n-2026-12-11-theatre', date: '2026-12-11', kind: 'New topic', title: 'Safe surgery checklist, tourniquet and theatre safety', text: 'The three WHO checklist pauses, a step-by-step tourniquet pathway with pressures and times, skin preparation and radiation protection (WHO; Apley 10e).', topic: 'theatre-safety-tourniquet' },

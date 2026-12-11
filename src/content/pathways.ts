@@ -148,6 +148,40 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'ssi-pathway', title: 'Red or draining wound after surgery', topic: 'surgical-site-infection',
+    summary: 'Superficial wound problem or deep infection?', start: 'imp',
+    nodes: [
+      { id: 'imp', q: 'Is there an implant or fixation under the wound, and is the wound draining pus, opened, or showing a sinus?', options: [{ label: 'Yes', to: 'deep' }, { label: 'No', to: 'cell' }] },
+      { id: 'deep', result: 'Possible deep infection. Use the fracture-related infection pathway: confirm the diagnosis, take deep samples before antibiotics, involve the team.', tone: 'warn', ref: 'govaert-fri-diagnosis-2020' },
+      { id: 'cell', q: 'Spreading redness, heat and pain around the wound (cellulitis)?', options: [{ label: 'Yes', to: 'abx' }, { label: 'No, wound has opened or separated', to: 'open' }, { label: 'No, wound looks normal', to: 'routine' }] },
+      { id: 'abx', result: 'Treat as surgical site infection with cellulitis. Give an antibiotic that covers the likely organisms, chosen by local resistance patterns and culture results. Do not apply topical antimicrobials to a closed wound.', tone: 'op', ref: 'nice-ng125' },
+      { id: 'open', result: 'Clean with tap water after 48 hours. Use an interactive dressing. Ask the tissue viability nurse. Do not use Eusol and gauze, moist cotton gauze or mercuric solutions.', tone: 'op', ref: 'nice-ng125' },
+      { id: 'routine', result: 'Aseptic non-touch technique for dressing changes. Sterile saline up to 48 hours. Shower after 48 hours. Tell the patient what infection looks like and whom to call.', tone: 'ok', ref: 'nice-ng125' }
+    ]
+  },
+  {
+    id: 'fri-diagnosis-pathway', title: 'Fracture-related infection: confirmed or suspected?', topic: 'fracture-related-infection',
+    summary: 'Using the consensus criteria.', start: 'conf',
+    nodes: [
+      { id: 'conf', q: 'Any confirmatory sign: sinus, fistula or wound breakdown to bone or implant; pus from the wound or at surgery; the same bacteria in 2 or more deep samples; bacteria on a tissue stain; more than 5 polymorphs per high-power field?', options: [{ label: 'Yes', to: 'yes' }, { label: 'No', to: 'sug' }] },
+      { id: 'yes', result: 'FRI is confirmed. Plan treatment with the team: debridement, implant decision, soft-tissue cover, antibiotics after sampling.', tone: 'warn', ref: 'govaert-fri-diagnosis-2020' },
+      { id: 'sug', q: 'Any suggestive sign: redness, swelling, warmth, fever of 38.3°C or more, new or persistent drainage after the first days, raised markers, loose implant, bone lysis, non-union?', options: [{ label: 'Yes', to: 'inv' }, { label: 'No', to: 'no' }] },
+      { id: 'inv', result: 'Infection is suspected, not proven. Investigate: take blood tests and imaging, and take deep samples if surgery is planned. Avoid antibiotics before sampling unless septic.', tone: 'op', ref: 'govaert-fri-diagnosis-2020' },
+      { id: 'no', result: 'No sign of FRI. Continue routine follow-up. Re-check if symptoms change.', tone: 'ok', ref: 'govaert-fri-diagnosis-2020' }
+    ]
+  },
+  {
+    id: 'fri-treatment-pathway', title: 'Keep or change the implant?', topic: 'fracture-related-infection',
+    summary: 'The implant decision in confirmed FRI.', start: 'stab',
+    nodes: [
+      { id: 'stab', q: 'Is the fracture healed?', options: [{ label: 'Yes, healed', to: 'rem' }, { label: 'No, not healed', to: 'impl' }] },
+      { id: 'rem', result: 'Debride, take samples, remove the implant, and give antibiotics.', tone: 'op', ref: 'metsemakers-fri-treatment-2020' },
+      { id: 'impl', q: 'Are the implant and fracture stable, the reduction acceptable, and the patient reasonably well?', options: [{ label: 'Yes', to: 'dair' }, { label: 'No', to: 'exch' }] },
+      { id: 'dair', result: 'DAIR: debridement, antibiotics and implant retention. Keep the implant, debride well, cover the soft tissue, give antibiotics (6 to 12 weeks is common).', tone: 'op', ref: 'metsemakers-fri-treatment-2020' },
+      { id: 'exch', result: 'Remove or exchange the implant: new internal fixation or conversion to an external fixator, in one or more stages. In rare cases of severe infection or a very weak patient, amputation or long-term suppression may be chosen.', tone: 'warn', ref: 'metsemakers-fri-treatment-2020' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
