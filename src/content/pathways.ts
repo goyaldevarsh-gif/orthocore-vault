@@ -399,6 +399,21 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'avn-pathway', title: 'Hip pain with risk factors: is it AVN?', topic: 'hip-avn',
+    summary: 'From a normal X-ray to MRI, ARCO stage and treatment direction.', start: 'xray',
+    nodes: [
+      { id: 'xray', q: 'Groin or hip pain with steroid use, alcohol, sickle cell disease, SLE or past trauma. Does the X-ray show a crescent sign, collapse or flattening?', options: [{ label: 'Yes', to: 'stage' }, { label: 'No, X-ray normal or unclear', to: 'mri' }] },
+      { id: 'mri', q: 'Get an MRI (ARCO, strong recommendation). Does it show a necrotic segment?', options: [{ label: 'Yes', to: 'stage' }, { label: 'No', to: 'other' }] },
+      { id: 'other', result: 'Not AVN on this evidence. Look for other causes of hip pain and review if pain persists.', tone: 'ok', ref: 'arco-aaos-onfh-2026' },
+      { id: 'stage', q: 'What is the ARCO stage?', options: [{ label: 'I or II: no subchondral fracture or collapse', to: 'pre' }, { label: 'III: subchondral fracture or collapse', to: 'three' }, { label: 'IV: arthritis changes', to: 'four' }] },
+      { id: 'pre', q: 'Is the hip painful?', options: [{ label: 'Yes', to: 'sympt' }, { label: 'No', to: 'asympt' }] },
+      { id: 'sympt', result: 'Joint-saving options may be considered (all weak, low or very low evidence): core decompression with or without bone marrow concentrate, vascularised fibular graft, or occasionally osteotomy. Consider alternatives to hip replacement. Do not use a non-vascularised fibular graft with core decompression.', tone: 'op', ref: 'arco-aaos-onfh-2026' },
+      { id: 'asympt', result: 'Treatment may be considered according to risk (weak, consensus). Prefer low-morbidity options. Re-image with MRI if symptoms start. Check the other hip.', tone: 'ok', ref: 'arco-aaos-onfh-2026' },
+      { id: 'three', result: 'Arthroplasty is favoured over joint saving (weak, very low evidence). If the expected lifespan is over 25 years, decide together with the patient.', tone: 'op', ref: 'arco-aaos-onfh-2026' },
+      { id: 'four', result: 'Late disease: pain control and activity change, or joint replacement, the preferred option for the hip (Apley).', tone: 'op', ref: 'apley10-ch6' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
