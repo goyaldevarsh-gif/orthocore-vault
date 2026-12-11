@@ -70,7 +70,6 @@ const STUBS: Stub[] = [
   ['flexor-tendon-injury', 'Flexor Tendon Injury', 'hand-wrist', 'Hand & Wrist'],
   ['hallux-valgus', 'Hallux Valgus', 'foot-ankle', 'Foot & Ankle'],
   ['ankle-instability', 'Chronic Ankle Instability', 'foot-ankle', 'Foot & Ankle'],
-  ['ddh', 'Developmental Dysplasia of the Hip', 'paeds', 'Paediatric', ['DDH']],
   ['ctev', 'Clubfoot (CTEV)', 'paeds', 'Paediatric', ['Ponseti']],
   ['bone-tumour-approach', 'Approach to a Bone Tumour', 'oncology', 'Oncology'],
   ['giant-cell-tumour', 'Giant Cell Tumour of Bone', 'oncology', 'Oncology', ['GCT']]
