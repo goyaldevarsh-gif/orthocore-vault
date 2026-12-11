@@ -519,6 +519,16 @@ export const REFERENCES: Reference[] = [
     citation: 'Ricci WM. Introduction (chapter 1) and Appendix 1, Fluoroscope movements. In: Mamczak CN, Smith CS, Gardner MJ, eds. Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery. Philadelphia: Wolters Kluwer; 2018.'
   },
   {
+    id: 'govaert-fri-diagnosis-2020', short: 'FRI diagnosis (Govaert)', kind: 'consensus', year: 2020,
+    citation: 'Govaert GAM, Kuehl R, Atkins BL, Trampuz A, Morgenstern M, Obremskey WT, Verhofstad MHJ, McNally MA, Metsemakers WJ; FRI Consensus Group. Diagnosing fracture-related infection: current concepts and recommendations. J Orthop Trauma. 2020;34(1):8–17. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6903359'
+  },
+  {
+    id: 'metsemakers-fri-treatment-2020', short: 'FRI treatment (Metsemakers)', kind: 'consensus', year: 2020,
+    citation: 'Metsemakers WJ, Morgenstern M, Senneville E, Borens O, Govaert GAM, Onsea J, Depypere M, Richards RG, Trampuz A, Verhofstad MHJ, Kates SL, Raschke M, McNally MA, Obremskey WT; Fracture-Related Infection group. General treatment principles for fracture-related infection: recommendations from an international expert group. Arch Orthop Trauma Surg. 2020;140(8):1013–1027. doi:10.1007/s00402-019-03287-4. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
