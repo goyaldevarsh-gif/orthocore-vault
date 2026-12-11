@@ -628,6 +628,20 @@ export const REFERENCES: Reference[] = [
     citation: 'The ankle and foot: talipes equinovarus (idiopathic club foot). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 21, pp. 614–617.'
   },
   {
+    id: 'acr-gout-2020', short: 'ACR gout guideline 2020', kind: 'guideline', year: 2020,
+    citation: 'FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res (Hoboken). 2020;72(6):744–760. doi:10.1002/acr.24180. (Also Arthritis Rheumatol 2020;72:879–895.)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/32391934/'
+  },
+  {
+    id: 'acr-aahks-periop-2022', short: 'ACR/AAHKS perioperative guideline 2022', kind: 'guideline', year: 2022,
+    citation: 'Goodman SM, Springer BD, Chen AF, et al. 2022 American College of Rheumatology/American Association of Hip and Knee Surgeons Guideline for the Perioperative Management of Antirheumatic Medication in Patients With Rheumatic Diseases Undergoing Elective Total Hip or Total Knee Arthroplasty. J Arthroplasty. 2022;37:1676–1683.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/35732511/'
+  },
+  {
+    id: 'apley10-ch3-4', short: 'Apley 10e, ch. 3–4', kind: 'textbook', year: 2018,
+    citation: 'Inflammatory rheumatic disorders (chapter 3, rheumatoid arthritis, pp. 65–72) and Crystal deposition disorders (chapter 4, gout, pp. 83–87). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
