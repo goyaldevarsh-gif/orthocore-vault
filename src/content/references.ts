@@ -529,6 +529,38 @@ export const REFERENCES: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827'
   },
   {
+    id: 'apley10-ch14', short: 'Apley 10e, ch. 14', kind: 'textbook', year: 2018,
+    citation: 'The elbow: tendinopathies around the elbow (lateral epicondylosis). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 14, pp. 392–393.'
+  },
+  {
+    id: 'apley10-ch20', short: 'Apley 10e, ch. 20', kind: 'textbook', year: 2018,
+    citation: 'The knee: tears of the meniscus, meniscal degeneration, discoid lateral meniscus, meniscal cysts. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 20, pp. 581–585.'
+  },
+  {
+    id: 'apley10-ch21', short: 'Apley 10e, ch. 21', kind: 'textbook', year: 2018,
+    citation: 'The ankle and foot: hallux valgus (pp. 626–629) and plantar fasciitis (pp. 641–643). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 21.'
+  },
+  {
+    id: 'cses-lateral-epicondylitis-2022', short: 'CSES position statement 2022', kind: 'consensus', year: 2022,
+    citation: 'Lapner P, Alfonso A, Hebert-Davies J, Pollock JW, Marsh J, King G; Canadian Shoulder and Elbow Society. Position statement: nonoperative management of lateral epicondylitis in adults. Can J Surg. 2022;65(5):E625–E629. doi:10.1503/cjs.019221. CC BY-NC-ND 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9503571'
+  },
+  {
+    id: 'aaos-meniscal-2024', short: 'AAOS Meniscal Pathology 2024', kind: 'guideline', year: 2024,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Acute Isolated Meniscal Pathology: evidence-based clinical practice guideline, first edition. Rosemont (IL): AAOS; June 10, 2024. Isolated acute tears only: excludes degenerative tears, root tears and ACL or other concomitant injury.',
+    url: 'https://aaos.org/quality/quality-programs/acute-isolated-meniscal-pathology'
+  },
+  {
+    id: 'esska-degenerative-meniscus-2017', short: 'ESSKA degenerative meniscus 2016', kind: 'consensus', year: 2017,
+    citation: 'Beaufils P, Becker R, Kopf S, Englund M, Verdonk R, Ollivier M, Seil R. Surgical management of degenerative meniscus lesions: the 2016 ESSKA meniscus consensus. Knee Surg Sports Traumatol Arthrosc. 2017;25(2):335–346. doi:10.1007/s00167-016-4407-4. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5331096'
+  },
+  {
+    id: 'jospt-heel-pain-2023', short: 'JOSPT Heel Pain 2023', kind: 'guideline', year: 2023,
+    citation: 'Koc TA Jr, Bise CG, Neville C, Carreira D, Martin RL, McDonough CM. Heel pain: plantar fasciitis. Revision 2023. J Orthop Sports Phys Ther. 2023;53(12):CPG1–CPG39. Physical therapy clinical practice guideline (APTA Academy of Orthopaedic Physical Therapy).',
+    url: 'https://www.orthopt.org/uploads/content_files/files/Heel_Pain_Plantar_Fasciitis_revision_2023_1_.pdf'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

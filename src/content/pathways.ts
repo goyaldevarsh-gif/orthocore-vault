@@ -210,6 +210,58 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'tennis-elbow-pathway', title: 'Outer elbow pain: is it tennis elbow?', topic: 'tennis-elbow',
+    summary: 'From the history to the plan.', start: 'sud',
+    nodes: [
+      { id: 'sud', q: 'Sudden painful onset after a trauma or heavy pull?', options: [{ label: 'Yes', to: 'rup' }, { label: 'No, gradual', to: 'exam' }] },
+      { id: 'rup', result: 'Suspect an acute tendon rupture. It often needs surgical repair. Refer.', tone: 'warn', ref: 'apley10-ch14' },
+      { id: 'exam', q: 'Tender in front of the lateral epicondyle, pain on resisted middle-finger extension (Maudsley) or Mill sign, with full movement?', options: [{ label: 'Yes', to: 'te' }, { label: 'No', to: 'other' }] },
+      { id: 'other', result: 'Look for another cause: radial tunnel syndrome, plica, posterolateral rotatory instability, or neck or nerve problems. Image if there is trauma, locking or extremes of age.', tone: 'warn', ref: 'apley10-ch14' },
+      { id: 'te', q: 'Has pain lasted a long time despite proper non-operative care?', options: [{ label: 'No', to: 'conservative' }, { label: 'Yes', to: 'persist' }] },
+      { id: 'conservative', result: 'Tennis elbow. 90% settle within 12 months. Explain, avoid triggers, wrist splint if it helps. Apley adds eccentric loading. The 2022 Canadian position statement found exercise and injections no better than placebo up to a year. A steroid injection helps short term but recurrence is high.', tone: 'ok', ref: 'cses-lateral-epicondylitis-2022' },
+      { id: 'persist', q: 'Is the diagnosis certain?', options: [{ label: 'Yes', to: 'surg' }, { label: 'No', to: 'scan' }] },
+      { id: 'scan', result: 'Ultrasound or MRI to confirm the diagnosis and look for radial tunnel syndrome, plica or PLRI.', tone: 'op', ref: 'apley10-ch14' },
+      { id: 'surg', result: 'Tendon debridement relieves pain in about 85%. Open: about 6 weeks recovery. Arthroscopic: about 2 weeks, with a higher risk of nerve injury.', tone: 'op', ref: 'apley10-ch14' }
+    ]
+  },
+  {
+    id: 'meniscal-tear-pathway', title: 'Knee pain, catching or locking: meniscal tear?', topic: 'meniscal-tear',
+    summary: 'Locked knee, acute tear or degenerative tear.', start: 'lock',
+    nodes: [
+      { id: 'lock', q: 'Is the knee locked (cannot straighten fully)?', options: [{ label: 'Yes', to: 'unlock' }, { label: 'No', to: 'type' }] },
+      { id: 'unlock', result: 'Gentle passive flexion and rotation. Do not force it. Wait a few days: it often unlocks itself. If it stays locked, or unlocking is very painful, arthroscopy (remove or repair the torn piece).', tone: 'op', ref: 'apley10-ch20' },
+      { id: 'type', q: 'Is it an acute injury in a younger patient (twist, swelling), or a degenerative tear (over 35 to 45, no significant injury)?', options: [{ label: 'Acute', to: 'acute' }, { label: 'Degenerative', to: 'degen' }] },
+      { id: 'acute', result: 'Examine (joint-line tenderness, McMurray, Thessaly). MRI is the preferred scan. A tear near the edge with blood supply can be repaired, and early surgery is an option for displaced or repairable tears. If surgery is needed, keep as much meniscus as possible. Otherwise non-operative care with physiotherapy.', tone: 'op', ref: 'aaos-meniscal-2024' },
+      { id: 'degen', q: 'Advanced arthritis on weight-bearing X-ray?', options: [{ label: 'Yes', to: 'oa' }, { label: 'No', to: 'dnon' }] },
+      { id: 'oa', result: 'No arthroscopy for the tear. Treat as knee osteoarthritis (see NICE NG226).', tone: 'warn', ref: 'esska-degenerative-meniscus-2017' },
+      { id: 'dnon', result: 'Non-operative first: simple pain relief, injection or exercise for 3 to 6 months. Consider partial meniscectomy only after 3 months of persistent pain or mechanical symptoms with an abnormal MRI, or earlier for a clear mechanical block.', tone: 'ok', ref: 'esska-degenerative-meniscus-2017' }
+    ]
+  },
+  {
+    id: 'hallux-valgus-pathway', title: 'Bunion: what next?', topic: 'hallux-valgus',
+    summary: 'Who needs surgery and which operation.', start: 'sym',
+    nodes: [
+      { id: 'sym', q: 'Painful bunion, trouble with shoes, or recurrent infection or ulcer, despite self-care?', options: [{ label: 'No', to: 'conservative' }, { label: 'Yes', to: 'age' }] },
+      { id: 'conservative', result: 'Shoes with a wide deep toe box, soft upper and low heel; lace-up or Velcro. Bunion pads. Podiatry for callosities. Strapping and night splints are not supported. In adolescents, reassure if the joint is congruent (type 1).', tone: 'ok', ref: 'apley10-ch21' },
+      { id: 'age', q: 'How old is the patient?', options: [{ label: 'Elderly, low demand', to: 'keller' }, { label: 'Adult or adolescent', to: 'angles' }] },
+      { id: 'keller', result: 'Shoe changes first. If they fail, excision arthroplasty (Keller) usually works. Warn about weak toe control and metatarsalgia.', tone: 'op', ref: 'apley10-ch21' },
+      { id: 'angles', q: 'Standing X-ray: hallux valgus angle under 25° and a congruent joint?', options: [{ label: 'Yes', to: 'distal' }, { label: 'No, incongruent', to: 'soft' }, { label: 'No, over 30° with intermetatarsal angle over 15°', to: 'big' }] },
+      { id: 'distal', result: 'Distal metatarsal osteotomy (for example chevron). The deformity is mostly bony.', tone: 'op', ref: 'apley10-ch21' },
+      { id: 'soft', result: 'Soft-tissue realignment: release the adductor hallucis, transverse metatarsal ligament and lateral capsule, shave the medial bump, tighten the medial capsule.', tone: 'op', ref: 'apley10-ch21' },
+      { id: 'big', result: 'Congruent joint: distal osteotomy plus Akin osteotomy. Subluxed joint: soft-tissue release plus a proximal metatarsal osteotomy (protect an open growth plate). Plan the first ray length against the lesser toes.', tone: 'op', ref: 'apley10-ch21' }
+    ]
+  },
+  {
+    id: 'heel-pain-pathway', title: 'Heel pain: plantar fasciitis or something else?', topic: 'plantar-fasciitis',
+    summary: 'Diagnose, then treat in order.', start: 'fit',
+    nodes: [
+      { id: 'fit', q: 'Pain on the first steps in the morning, medial heel tenderness, limited dorsiflexion, positive windlass test?', options: [{ label: 'Yes', to: 'sys' }, { label: 'No, or not typical', to: 'diff' }] },
+      { id: 'diff', result: 'Look for another cause: calcaneal stress fracture, inflammatory arthritis, neuropathy, nerve entrapment, fat pad pain, plantar fibroma. Lateral X-ray, blood tests, MRI as needed.', tone: 'warn', ref: 'jospt-heel-pain-2023' },
+      { id: 'sys', q: 'Features of inflammatory disease or diabetes with neuropathy?', options: [{ label: 'Yes', to: 'diff' }, { label: 'No', to: 'treat' }] },
+      { id: 'treat', result: 'Stretching of the plantar fascia and calf (A), taping (A), manual therapy (A), resistance exercise (B). Night splint for 1 to 3 months if first-step pain is constant (A). Orthoses combined with other care (C). Do not add therapeutic ultrasound to stretching. Self-limiting: 18 to 36 months or more. If care fails: weight-bearing X-ray, then ultrasound or MRI. Avoid steroid injection if possible (rupture risk). There is no reliable operation.', tone: 'ok', ref: 'jospt-heel-pain-2023' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
