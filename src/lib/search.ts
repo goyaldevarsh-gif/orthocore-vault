@@ -1,10 +1,11 @@
 import { CALCULATORS } from '../content/calculators';
 import { DEVICE_MAP, INJURIES } from '../content/immobilisation';
+import { EXAMS } from '../content/exams';
 import { TOPICS, GUIDELINES, PATHWAYS, REFERENCES, EVIDENCE, CATEGORY_MAP } from '../content';
 
 export type Hit = { group: Group; id: string; title: string; sub: string; to: string; score: number; stub?: boolean };
-export type Group = 'Conditions' | 'Tools' | 'Pathways' | 'Guidelines' | 'Evidence' | 'References';
-export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Pathways', 'Guidelines', 'Evidence', 'References'];
+export type Group = 'Conditions' | 'Examination' | 'Tools' | 'Pathways' | 'Guidelines' | 'Evidence' | 'References';
+export const GROUP_ORDER: Group[] = ['Conditions', 'Examination', 'Tools', 'Pathways', 'Guidelines', 'Evidence', 'References'];
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -18,6 +19,11 @@ function build(): Doc[] {
       to: `/topic/${t.id}`,
       primary: norm([t.title, ...(t.aliases ?? [])].join(' ')),
       secondary: norm([t.region, CATEGORY_MAP[t.category].title, t.summary, ...(t.keyPoints ?? [])].join(' '))
+    })),
+    ...EXAMS.map((e) => ({
+      group: 'Examination' as const, id: e.id, title: e.title, sub: e.summary, to: `/exam/${e.id}`,
+      primary: norm([e.title, 'examination how to examine opd clinical test', ...e.aliases, ...e.tests.flatMap((t) => [t.name, ...(t.alias ?? [])])].join(' ')),
+      secondary: norm(e.tests.map((t) => t.quick.meaning).join(' '))
     })),
     ...CALCULATORS.map((c) => ({ group: 'Tools' as const, id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} calculator score`) })),
     ...INJURIES.map((i) => ({ group: 'Tools' as const, id: `finder-${i.id}`, title: `Splint: ${i.name}`, sub: i.sub, to: `/finder/${i.id}`, primary: norm(`splint cast ${i.name}`), secondary: norm(`${i.sub} ${i.area} ${i.use.map((d) => DEVICE_MAP[d]?.name ?? '').join(' ')} backslab slab brace immobilisation`) })),

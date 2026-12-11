@@ -1013,6 +1013,7 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .related-row::-webkit-scrollbar { display: none; }
 .related-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line, #d6dde3); background: var(--card, #fff); color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .related-chip.k-tool, .related-chip.k-pathway { border-color: var(--teal); color: var(--teal); }
+.related-chip.k-exam { border-color: var(--teal); background: var(--teal); color: #fff; }
 .related-chip.k-splint { border-color: var(--navy, #102C43); }
 @media (max-width: 480px) { .readbar .rb-share-label { display: none; } .readbar { flex-wrap: nowrap; } .readbar button { min-width: 38px; padding: 0 7px; } }
 
@@ -1030,3 +1031,24 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .home3 .h3-small a { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 14px 12px; text-align: left; }
 .home3 .h3-small svg { margin: 0; flex: none; }
 .home3 .h3-small b { font-size: .88rem; }
+
+/* Examination guides */
+.exam-group { margin: 18px 0 2px; font-size: 1.1em; color: var(--navy, #102C43); border-bottom: 2px solid var(--teal); padding-bottom: 4px; }
+.exam-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+.exam-card h3 { margin: 0; font-size: 1.05em; }
+.exam-card h3 .toc-num { margin-right: 8px; }
+.exam-alias { margin: -6px 0 0; }
+.exam-quick { margin: 0; display: grid; gap: 6px; }
+.exam-quick div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: baseline; }
+.exam-quick dt { font-weight: 700; font-size: 0.8em; text-transform: uppercase; letter-spacing: .03em; color: var(--teal); }
+.exam-quick dd { margin: 0; }
+.exam-more > summary { cursor: pointer; font-weight: 700; color: var(--teal); min-height: 44px; display: flex; align-items: center; }
+.exam-body { margin-top: 6px; }
+.exam-h { margin: 6px 0 2px; font-size: 0.95em; }
+.exam-two { display: grid; gap: 10px; }
+.exam-box { border-radius: 12px; padding: 10px 12px; }
+.exam-box p { margin: 0; }
+.exam-box.pos { background: var(--amber-bg); border-left: 4px solid var(--amber); }
+.exam-box.ok { background: var(--green-bg); border-left: 4px solid var(--teal); }
+.exam-pos { margin: 0; }
+@media (max-width: 380px) { .exam-quick div { grid-template-columns: 1fr; gap: 0; } }

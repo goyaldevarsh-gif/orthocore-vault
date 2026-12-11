@@ -1,6 +1,7 @@
 import { CALC_MAP } from './calculators';
 import { INJURY_MAP } from './immobilisation';
 import { TOPIC_MAP } from './index';
+import { examForTopic } from './exams';
 
 /**
  * "Use now" links shown inside a topic: the calculators, splint-finder entries, pathways and
@@ -45,14 +46,16 @@ export const RELATED: Record<string, Related> = {
   'pin-site-care': { topic: ['wound-dressings', 'traction-thomas-splint'] }
 };
 
-export type RelatedLink = { to: string; label: string; kind: 'tool' | 'splint' | 'pathway' | 'topic' };
+export type RelatedLink = { to: string; label: string; kind: 'tool' | 'splint' | 'pathway' | 'topic' | 'exam' };
 
 const short = (s: string) => s.replace(/\s*\(.*\)\s*$/, '').replace(/:.*$/, '');
 
 export function relatedLinks(topicId: string): RelatedLink[] {
+  const exam = examForTopic(topicId).map((e) => ({ to: `/exam/${e.id}`, label: 'How to examine', kind: 'exam' as const }));
   const r = RELATED[topicId];
-  if (!r) return [];
+  if (!r) return exam;
   return [
+    ...exam,
     ...(r.calc ?? []).map((id) => ({ to: `/tools/${id}`, label: short(CALC_MAP[id].title), kind: 'tool' as const })),
     ...(r.pathway ?? []).map((id) => ({ to: `/pathways/${id}`, label: 'Decision pathway', kind: 'pathway' as const })),
     ...(r.finder ?? []).map((id) => ({ to: `/finder/${id}`, label: `Splint: ${short(INJURY_MAP[id].name)}`, kind: 'splint' as const })),
