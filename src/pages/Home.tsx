@@ -64,6 +64,12 @@ export function HomePage() {
         <VoiceButton onText={(t) => nav(`/search?q=${encodeURIComponent(t)}`)} />
       </div>
 
+      <Link to="/ai" className="h3-ai">
+        <Icon name="Sparkles" size={18} />
+        <b className="grow">Ask Expert AI</b>
+        <Icon name="ChevronRight" size={18} />
+      </Link>
+
       <nav aria-label="Departments" className="h3-big">
         <Link to="/trauma" className="h3-card trauma">
           <span className="h3-ico"><Icon name="Bone" size={30} strokeWidth={1.6} /></span>

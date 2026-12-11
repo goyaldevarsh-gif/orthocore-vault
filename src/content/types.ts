@@ -54,6 +54,8 @@ export interface QuickCard {
   flags: string[];
   /** Key numbers: cut-offs, times, doses, angles. */
   numbers: string[];
+  /** The guideline(s) and version this summary rests on, shown as a line under the card title. */
+  basis?: string;
 }
 
 export interface Section {

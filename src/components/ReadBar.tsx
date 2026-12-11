@@ -35,7 +35,7 @@ export function ReadBar({ title }: { title: string }) {
           <button key={t} aria-label={`${label} theme`} aria-pressed={shown === t} className={shown === t ? 'on' : ''} onClick={() => setTheme(shown === t ? 'system' : t)}><Icon name={icon} size={17} /></button>
         ))}
       </div>
-      <button className="rb-share" aria-label="Share this topic" onClick={share}><Icon name="Share2" size={17} /> Share</button>
+      <button className="rb-share" aria-label="Share this topic" onClick={share}><Icon name="Share2" size={17} /><span className="rb-share-label">Share</span></button>
       {toast && <div className="toast-mini" role="status">{toast}</div>}
     </div>
   );

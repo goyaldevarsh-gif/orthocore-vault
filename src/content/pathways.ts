@@ -39,6 +39,48 @@ export const PATHWAYS: Pathway[] = [
       { id: 'late', result: 'Refer for anatomic ACL reconstruction (persistent instability despite optimal rehabilitation).', tone: 'op', ref: 'panther-acl-2020' },
       { id: 'continue', result: 'Continue non-operative care with activity advice; KANON showed similar 2-year outcomes with rehab plus optional delayed reconstruction.', tone: 'ok', ref: 'kanon-2010' }
     ]
+  },
+  {
+    id: 'hip-fracture-diagnosis', title: 'Painful hip after a fall: is it a hip fracture?', topic: 'neck-of-femur-fracture',
+    summary: 'From the first X-ray to the fracture type, including the occult fracture.', start: 'who',
+    nodes: [
+      { id: 'who', q: 'Hip or groin pain after a fall (or high-energy injury in a younger patient) and unable to bear weight normally?', options: [{ label: 'Yes', to: 'xray' }, { label: 'No, walks and pain is mild', to: 'mild' }] },
+      { id: 'mild', result: 'An impacted intracapsular fracture can still walk, and frail or demented patients may not complain. If pain persists after a fall in an older patient, image the hip anyway: AP pelvis and lateral.', tone: 'warn', ref: 'apley10-ch30' },
+      { id: 'xray', q: 'AP pelvis and lateral hip. Is a fracture visible?', options: [{ label: 'Yes', to: 'site' }, { label: 'No', to: 'occult' }] },
+      { id: 'site', q: 'Where is the fracture line?', options: [{ label: 'Femoral neck, inside the capsule', to: 'nof' }, { label: 'Between the greater and lesser trochanters (or at the base of the neck)', to: 'it' }, { label: 'Through or up to 5 cm below the lesser trochanter', to: 'st' }] },
+      { id: 'nof', result: 'Neck of femur (intracapsular) fracture: grade it (Garden) and follow the NOF decision pathway. Displaced fractures cut the retinacular blood supply.', tone: 'op', ref: 'apley10-ch30' },
+      { id: 'it', result: 'Intertrochanteric fracture (basicervical fractures are managed the same way): decide stable or unstable, then choose the implant with the extracapsular decision pathway.', tone: 'op', ref: 'apley10-ch30' },
+      { id: 'st', result: 'Subtrochanteric fracture: look for lytic lesions and cortical beaking (pathological or atypical), then plan a long intramedullary nail. See the Subtrochanteric topic.', tone: 'op', ref: 'apley10-ch30' },
+      { id: 'occult', q: 'X-rays normal but pain persists and the patient cannot weight-bear normally?', options: [{ label: 'Yes', to: 'mri' }, { label: 'No', to: 'noWb' }] },
+      { id: 'mri', result: 'Suspect an occult hip fracture: MRI (most sensitive and specific). If MRI is not available within 24 hours or is contraindicated, use CT. A bone scan only if neither is available.', tone: 'warn', ref: 'nice-cg124' },
+      { id: 'noWb', result: 'No fracture seen and weight-bearing is possible: manage symptomatically and review. Re-image if pain or inability to walk persists.', tone: 'ok', ref: 'apley10-ch30' }
+    ]
+  },
+  {
+    id: 'nof-decision', title: 'Neck of femur fracture: which operation?', topic: 'neck-of-femur-fracture',
+    summary: 'Fix or replace, hemiarthroplasty or total hip.', start: 'displaced',
+    nodes: [
+      { id: 'displaced', q: 'Is the fracture displaced (Garden III or IV) on the AP and lateral views?', options: [{ label: 'Yes, displaced', to: 'young' }, { label: 'No, truly undisplaced (Garden I or II)', to: 'undisplaced' }] },
+      { id: 'undisplaced', result: 'Three parallel cannulated screws (or a sliding hip screw), with the lateral entry point above the lesser trochanter. Arthroplasty is often preferred in the frail elderly because failure rates of fixation are high in this group. Operate on the day of admission or the next day.', tone: 'op', ref: 'apley10-ch30' },
+      { id: 'young', q: 'Young or physiologically young patient, where saving the head matters most?', options: [{ label: 'Yes', to: 'fix' }, { label: 'No, older patient', to: 'thr' }] },
+      { id: 'fix', result: 'Urgent anatomical reduction and fixation to reduce the risk of osteonecrosis. If it cannot be reduced closed and the patient is under 60, open reduction through an anterior or anterolateral approach is advisable. Look at the femoral shaft too: 1 to 9% of femoral shaft fractures have an ipsilateral neck fracture, often missed.', tone: 'op', ref: 'apley10-ch30' },
+      { id: 'thr', q: 'Walked independently outdoors with no more than a stick, no condition that makes total hip replacement unsuitable, and likely to live beyond 2 years?', options: [{ label: 'Yes', to: 'tha' }, { label: 'No', to: 'hemi' }] },
+      { id: 'tha', result: 'Total hip replacement (NICE CG124). AAOS (moderate): may give a functional benefit in well-selected patients, with more complications. Use a cemented stem.', tone: 'op', ref: 'nice-cg124' },
+      { id: 'hemi', result: 'Cemented hemiarthroplasty (strong AAOS recommendation for a cemented stem; unipolar and bipolar do equally well). Full weight bearing straight away.', tone: 'op', ref: 'aaos-hip-2021' }
+    ]
+  },
+  {
+    id: 'extracapsular-decision', title: 'Trochanteric and subtrochanteric fracture: which implant?', topic: 'intertrochanteric-fracture',
+    summary: 'Sliding hip screw or cephalomedullary nail, by fracture pattern.', start: 'level',
+    nodes: [
+      { id: 'level', q: 'Where does the fracture lie?', options: [{ label: 'Between the trochanters (intertrochanteric), or basicervical', to: 'rev' }, { label: 'At or below the lesser trochanter, up to 5 cm below (subtrochanteric)', to: 'st' }] },
+      { id: 'rev', q: 'Reverse oblique pattern (line runs down from medial to lateral), or extension below the lesser trochanter?', options: [{ label: 'Yes', to: 'nail' }, { label: 'No', to: 'shs' }] },
+      { id: 'nail', result: 'Intramedullary (cephalomedullary) nail. A sliding hip screw lies parallel to a reverse oblique fracture line, so it cannot compress it and the shaft slides medially.', tone: 'op', ref: 'nice-cg124' },
+      { id: 'shs', result: 'Sliding hip screw is the NICE choice for fractures above and including the lesser trochanter. AAOS (strong) accepts a sliding hip screw or a cephalomedullary device for stable fractures. Keep the tip–apex distance under 25 mm.', tone: 'op', ref: 'nice-cg124' },
+      { id: 'st', q: 'Lytic lesion on the X-ray, or cortical thickening with beaking (bisphosphonate-related)?', options: [{ label: 'Yes', to: 'atypical' }, { label: 'No', to: 'stnail' }] },
+      { id: 'atypical', result: 'Image the whole femur and the other side. Treat with a long intramedullary nail, correcting the deformity accurately (an osteotomy may be needed in atypical fractures). Consider prophylactic fixation of the other side if it is painful with beaking.', tone: 'warn', ref: 'apley10-ch30' },
+      { id: 'stnail', result: 'Long cephalomedullary nail (strong AAOS recommendation; NICE: nail). Achieve anatomical reduction before reaming. Not a sliding hip screw.', tone: 'op', ref: 'aaos-hip-2021' }
+    ]
   }
 ];
 
