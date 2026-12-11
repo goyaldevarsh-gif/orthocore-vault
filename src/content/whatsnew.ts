@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-ctev', date: '2026-12-11', kind: 'Guideline', title: 'Clubfoot (CTEV): Dutch guideline and Ponseti steps', text: 'Pirani score, the three Ponseti corrections in order, tenotomy, the brace to age 4, relapse options, with Apley figures and a pathway.', topic: 'ctev' },
   { id: 'n-2026-12-11-trigger', date: '2026-12-11', kind: 'Guideline', title: 'Trigger finger and de Quervain', text: 'BSSH BEST trigger finger guideline with its evidence grades, a 2023 network meta-analysis for de Quervain, Finkelstein test, and release steps with nerve cautions.', topic: 'trigger-finger-de-quervain' },
   { id: 'n-2026-12-11-avn', date: '2026-12-11', kind: 'Guideline', title: 'Hip AVN: ARCO and AAOS 2026 guideline', text: 'MRI for diagnosis, ARCO staging, and what each joint-saving option is worth, with the guideline’s own evidence level and strength beside every recommendation.', topic: 'hip-avn' },
   { id: 'n-2026-12-11-ddh', date: '2026-12-11', kind: 'Guideline', title: 'DDH: AAOS infant hip guideline (2022 update)', text: 'Who to image, when to brace and which splint, with Barlow and Ortolani steps, the Graf ultrasound table and surgical options.', topic: 'ddh' },

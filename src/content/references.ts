@@ -619,6 +619,15 @@ export const REFERENCES: Reference[] = [
     citation: 'The wrist (chapter 15, de Quervain disease, pp. 422–423) and The hand (chapter 16, trigger finger, infantile trigger thumb, pp. 439–440). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
   },
   {
+    id: 'besselaar-clubfoot-2017', short: 'Dutch NOV clubfoot guideline 2017', kind: 'guideline', year: 2017,
+    citation: 'Besselaar AT, Sakkers RJB, Schuppers HA, Witbreuk MMEH, Zeegers ELCM, Visser JD, Boekestijn RA, Margés SD, van der Steen MC, Burger KNJ. Guideline on the diagnosis and treatment of primary idiopathic clubfoot. Acta Orthop. 2017;88(3):305–309. doi:10.1080/17453674.2017.1294416. Dutch Orthopaedic Association.',
+    url: 'https://doi.org/10.1080/17453674.2017.1294416'
+  },
+  {
+    id: 'apley10-ch21-foot', short: 'Apley 10e, ch. 21 (clubfoot)', kind: 'textbook', year: 2018,
+    citation: 'The ankle and foot: talipes equinovarus (idiopathic club foot). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 21, pp. 614–617.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
