@@ -83,6 +83,18 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'cervical-spine-pathway', title: 'Neck injury: clear, image or refer?', topic: 'cervical-spine-injury',
+    summary: 'Decide whether the neck can be cleared or needs imaging.', start: 'neuro',
+    nodes: [
+      { id: 'neuro', q: 'New weakness, numbness, loss of sensation, or other sign of cord injury?', options: [{ label: 'Yes', to: 'cord' }, { label: 'No', to: 'clear' }] },
+      { id: 'cord', result: 'Keep fully immobilised. Urgent scan and spinal team. Document the neurology (ASIA chart) before and after any move.', tone: 'warn', ref: 'mcrae4-ch14' },
+      { id: 'clear', q: 'Is the patient fully alert, with no head injury, no drugs or alcohol, no distracting injury, and no midline neck pain or tenderness?', options: [{ label: 'Yes', to: 'rom' }, { label: 'No, or cannot tell', to: 'image' }] },
+      { id: 'rom', q: 'Can the patient turn the chin to each shoulder and flex the neck without pain?', options: [{ label: 'Yes', to: 'cleared' }, { label: 'No', to: 'image' }] },
+      { id: 'cleared', result: 'The spine can be cleared clinically. Sit up gradually and examine again. In alert, stable adults the Canadian C-spine rule gives the same decision.', tone: 'ok', ref: 'mcrae4-ch14' },
+      { id: 'image', result: 'Image the neck. CT is the first choice. If CT is not available, take lateral, open-mouth and AP views (add a swimmer’s view if C7/T1 is not visible). Keep the collar on until the result and examination agree. Children under 16: CT alone does not clear the spine.', tone: 'op', ref: 'mcrae4-ch14' }
+    ]
+  },
+  {
     id: 'hip-pain-pathway', title: 'Adult hip or groin pain: step-by-step', topic: 'hip-osteoarthritis-tha',
     summary: 'From the first examination to the likely cause.', start: 'red',
     nodes: [
