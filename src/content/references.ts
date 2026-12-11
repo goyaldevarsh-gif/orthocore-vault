@@ -681,6 +681,16 @@ export const REFERENCES: Reference[] = [
     url: 'https://aaos.org/SSITraumaCPG'
   },
   {
+    id: 'aaos-hip-oa-2023', short: 'AAOS Hip OA CPG 2023', kind: 'guideline', year: 2023,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Osteoarthritis of the Hip: Clinical Practice Guideline. Rosemont (IL): AAOS; published 1 December 2023.',
+    url: 'https://www.aaos.org/quality/quality-programs/osteoarthritis-of-the-hip/'
+  },
+  {
+    id: 'aaos-knee-oa-2021', short: 'AAOS Knee OA CPG 2021', kind: 'guideline', year: 2021,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Osteoarthritis of the Knee (Non-Arthroplasty): Clinical Practice Guideline, 3rd ed. Rosemont (IL): AAOS; published 31 August 2021.',
+    url: 'https://www.aaos.org/quality/quality-programs/osteoarthritis-of-the-knee/'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
