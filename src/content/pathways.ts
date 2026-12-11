@@ -414,6 +414,58 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'trigger-dq-pathway', title: 'Snapping finger or radial wrist pain: what next?', topic: 'trigger-finger-de-quervain',
+    summary: 'From the two clinical pictures to injection or release.', start: 'which',
+    nodes: [
+      { id: 'which', q: 'Which picture fits?', options: [{ label: 'Finger clicks or locks, nodule in the palm', to: 'tf' }, { label: 'Radial wrist pain, Finkelstein test positive', to: 'dq' }] },
+      { id: 'tf', q: 'Trigger finger: any reason not to inject, or does the patient prefer release?', options: [{ label: 'No, inject', to: 'inj' }, { label: 'Yes', to: 'rel' }] },
+      { id: 'inj', q: 'One steroid and local anaesthetic injection (BSSH, moderate evidence). Is the finger cured?', options: [{ label: 'Yes', to: 'cured' }, { label: 'No, or it came back', to: 'rel' }] },
+      { id: 'cured', result: 'Review if symptoms return. Recurrence within 6 months is common, especially in younger patients and diabetes (Apley).', tone: 'ok', ref: 'bssh-trigger-2016' },
+      { id: 'rel', result: 'Release the A1 pulley, percutaneous or open depending on local expertise (BSSH, high evidence). Take care of the digital nerves, most at risk in the thumb and index finger.', tone: 'op', ref: 'bssh-trigger-2016' },
+      { id: 'dq', q: 'De Quervain: has steroid injection plus 3 to 4 weeks thumb spica been tried?', options: [{ label: 'No', to: 'dqinj' }, { label: 'Yes, failed', to: 'dqsurg' }] },
+      { id: 'dqinj', result: 'Consider corticosteroid injection followed by 3 to 4 weeks of thumb spica immobilisation as first line (network meta-analysis, low to moderate certainty). A splint alone is among the least effective options.', tone: 'ok', ref: 'challoumas-dq-2023' },
+      { id: 'dqsurg', result: 'Release the first extensor compartment. Check for duplicated tendons or sheaths, and protect the dorsal radial sensory nerve branches (Apley).', tone: 'op', ref: 'apley10-ch15-16' }
+    ]
+  },
+  {
+    id: 'clubfoot-pathway', title: 'Newborn foot turned in: is it clubfoot and what next?', topic: 'ctev',
+    summary: 'From the fixed foot to Ponseti casts, tenotomy and the brace.', start: 'fixed',
+    nodes: [
+      { id: 'fixed', q: 'Can the foot be corrected by gentle passive movement?', options: [{ label: 'Yes, it corrects easily', to: 'postural' }, { label: 'No, it is fixed', to: 'assoc' }] },
+      { id: 'postural', result: 'Postural foot from a crowded womb. Follows a benign course. Review to be sure it keeps correcting.', tone: 'ok', ref: 'apley10-ch21-foot' },
+      { id: 'assoc', q: 'Examine hips and spine. Is there spina bifida, hip dislocation, missing creases or other joints affected?', options: [{ label: 'Yes', to: 'syn' }, { label: 'No, isolated', to: 'start' }] },
+      { id: 'syn', result: 'Likely syndromic or teratological foot: more severe, more casts, more relapse. Refer to a clubfoot team and investigate the other condition.', tone: 'warn', ref: 'apley10-ch21-foot' },
+      { id: 'start', q: 'Score with Pirani and Diméglio. Start weekly Ponseti casts in the first 2 weeks (refer within 48 hours, at most one week). After the cavus and forefoot adduction are corrected, can the ankle dorsiflex at least 15°?', options: [{ label: 'Yes', to: 'brace' }, { label: 'No', to: 'teno' }] },
+      { id: 'teno', result: 'Percutaneous Achilles tenotomy (about 80 to 85% of feet), under local anaesthetic if possible (Dutch NOV 2017). Then a cast for 3 weeks.', tone: 'op', ref: 'besselaar-clubfoot-2017' },
+      { id: 'brace', result: 'Foot abduction brace at 70°: 23 hours a day for 3 months, then night and nap time until age 4. Not foot orthotics. Compliance decides relapse. Watch for loss of dorsiflexion.', tone: 'ok', ref: 'apley10-ch21-foot' }
+    ]
+  },
+  {
+    id: 'gout-ra-pathway', title: 'Hot swollen joint: gout, sepsis or other?', topic: 'gout-ra',
+    summary: 'Aspirate, read the fluid, then treat the flare and decide on long-term urate lowering.', start: 'asp',
+    nodes: [
+      { id: 'asp', q: 'Aspirate the joint urgently. Send crystals, Gram stain and culture. What does the fluid show?', options: [{ label: 'Needle-shaped, strongly negatively birefringent crystals', to: 'gout' }, { label: 'Pus or organisms', to: 'septic' }, { label: 'No crystals and no organisms yet', to: 'wait' }] },
+      { id: 'septic', result: 'Treat as septic arthritis: urgent drainage and antibiotics. See the septic arthritis topic. Rheumatoid patients and those on steroids are more prone to infection.', tone: 'warn', ref: 'apley10-ch3-4' },
+      { id: 'wait', result: 'No crystals does not rule out gout (Apley), and sepsis is not ruled out until cultures are back. Look for calcium pyrophosphate crystals. Treat by the clinical picture and review. Cellulitis that fails antibiotics can be gout.', tone: 'op', ref: 'apley10-ch3-4' },
+      { id: 'gout', q: 'Gout. Treat the flare with oral colchicine (low dose), an NSAID or a glucocorticoid (oral, intra-articular or IM) (ACR, strong, high certainty). Does the patient have tophi, X-ray damage or two or more flares a year?', options: [{ label: 'Yes', to: 'ult' }, { label: 'No, first flare', to: 'first' }] },
+      { id: 'ult', result: 'Start urate-lowering therapy (ACR, strong). Allopurinol first choice, starting at 100 mg a day or less. Aim for urate under 6 mg/dL. Give anti-inflammatory prophylaxis for 3 to 6 months.', tone: 'op', ref: 'acr-gout-2020' },
+      { id: 'first', result: 'Do not start urate-lowering therapy after a first flare unless kidney disease stage 3 or worse, urate over 9 mg/dL or kidney stones (ACR, conditional). Advise on alcohol, weight and medicines such as diuretics.', tone: 'ok', ref: 'acr-gout-2020' }
+    ]
+  },
+  {
+    id: 'spinal-tb-pathway', title: 'Suspected spinal TB: what next?', topic: 'spinal-tb',
+    summary: 'From MRI pattern to tissue, drugs and the indications for surgery.', start: 'mri',
+    nodes: [
+      { id: 'mri', q: 'Long back pain with fever, weight loss, kyphosis, abscess or leg weakness. MRI of the whole spine: what pattern?', options: [{ label: 'Vertebrae either side of a preserved disc, abscess, several levels', to: 'bx' }, { label: 'Disc space collapse with rapid progression over weeks', to: 'pyo' }, { label: 'Unclear', to: 'bx' }] },
+      { id: 'pyo', result: 'Favours pyogenic infection (Apley), but TB can mimic it. Get tissue before starting treatment if the patient is stable. See the septic arthritis and osteomyelitis topic.', tone: 'op', ref: 'apley10-ch18-spine' },
+      { id: 'bx', q: 'Take tissue (image-guided biopsy): NAAT, AFB stain, culture, histology. Check chest X-ray and HIV. What does the NAAT show?', options: [{ label: 'TB found, rifampicin sensitive (or high suspicion)', to: 'neuro' }, { label: 'Rifampicin resistant', to: 'mdr' }] },
+      { id: 'mdr', result: 'Culture for TB and drug sensitivity and refer to a centre with DR-TB care, following the national DR-TB guideline (ICMR). Second-line drugs usually include a fluoroquinolone and an aminoglycoside (Apley).', tone: 'warn', ref: 'icmr-stw-eptb-2022' },
+      { id: 'neuro', q: 'Neurological deficit not improving, severe or progressing kyphosis, or an abscess that can be drained?', options: [{ label: 'Yes', to: 'surg' }, { label: 'No', to: 'med' }] },
+      { id: 'surg', result: 'Start 4-drug first-line treatment and plan surgery: debridement, decompression, and fusion or reconstruction. Anterior strut graft, posterior instrumentation if posterior elements are involved (Apley). Refer to a spine centre.', tone: 'op', ref: 'apley10-ch18-spine' },
+      { id: 'med', result: 'Four-drug first-line treatment (standard 12 months). Monthly CRP and liver tests in the intensive phase, every 3 months after. Stop when clinical, blood and contrast MRI findings have healed (ICMR). Early worsening under 3 months may be a paradoxical reaction. Worsening after 4 months: suspect resistance.', tone: 'ok', ref: 'icmr-stw-eptb-2022' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
