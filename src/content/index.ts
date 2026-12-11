@@ -9,6 +9,8 @@ import { intertrochanteric } from './topics/intertrochanteric';
 import { subtrochanteric } from './topics/subtrochanteric';
 import { proximalHumerus } from './topics/proximal-humerus';
 import { shoulderDislocation } from './topics/shoulder-dislocation';
+import { preopAssessment } from './topics/preop-assessment';
+import { antibioticProphylaxisTxa } from './topics/antibiotic-prophylaxis-txa';
 import { tibialPlateau } from './topics/tibial-plateau';
 import { septicArthritis } from './topics/septic-arthritis';
 import { cervicalSpine } from './topics/cervical-spine';
@@ -43,7 +45,7 @@ import { npwt } from './topics/npwt';
 import { postopFever } from './topics/postop-fever';
 import { STUB_TOPICS, CATEGORIES, CATEGORY_MAP } from './taxonomy';
 
-export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
+export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
 const fullIds = new Set(FULL_TOPICS.map((t) => t.id));
 export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))];
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

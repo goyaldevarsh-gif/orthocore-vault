@@ -83,6 +83,30 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'preop-tests-pathway', title: 'Which pre-operative tests does this patient need?', topic: 'preoperative-assessment',
+    summary: 'Surgery grade and ASA grade decide the routine tests (NICE NG45).', start: 'grade',
+    nodes: [
+      { id: 'grade', q: 'Is this an elective operation in an adult over 16?', options: [{ label: 'Yes', to: 'size' }, { label: 'No: emergency, trauma, child or pregnant', to: 'out' }] },
+      { id: 'out', result: 'Outside NICE NG45. Decide tests with the anaesthetist from the clinical picture and the urgency of surgery.', tone: 'warn', ref: 'nice-ng45' },
+      { id: 'size', q: 'Is it major or complex surgery (for example joint replacement or spinal surgery)?', options: [{ label: 'Yes', to: 'major' }, { label: 'No, intermediate (for example arthroscopy)', to: 'inter' }] },
+      { id: 'major', result: 'Full blood count for everyone. Kidney function and ECG for ASA 2 to 4 (ASA 1: consider if at risk of kidney injury, or over 65 with no ECG in 12 months). Clotting only for ASA 3–4 with liver disease or anticoagulants. Lung function only for ASA 3–4 with lung disease, after senior anaesthetic advice.', tone: 'op', ref: 'nice-ng45' },
+      { id: 'inter', result: 'ASA 1–2: usually no routine tests (consider kidney function in ASA 2 at risk of kidney injury and ECG in ASA 2 with heart, kidney or diabetes illness). ASA 3–4: kidney function and ECG; consider full blood count and clotting only with specific disease.', tone: 'ok', ref: 'nice-ng45' }
+    ]
+  },
+  {
+    id: 'antibiotic-prophylaxis-pathway', title: 'Does this operation need antibiotic prophylaxis?', topic: 'antibiotic-prophylaxis-txa',
+    summary: 'Who gets a pre-operative dose, and when to give it.', start: 'wound',
+    nodes: [
+      { id: 'wound', q: 'Is the wound dirty or already infected?', options: [{ label: 'Yes', to: 'treat' }, { label: 'No', to: 'imp' }] },
+      { id: 'treat', result: 'Give treatment antibiotics in addition to prophylaxis (NICE NG125).', tone: 'warn', ref: 'nice-ng125' },
+      { id: 'imp', q: 'Is a prosthesis or implant being placed, or is the surgery clean-contaminated or contaminated?', options: [{ label: 'Yes', to: 'give' }, { label: 'No, clean non-prosthetic surgery', to: 'none' }] },
+      { id: 'none', result: 'Prophylaxis is not routine for clean, uncomplicated surgery without an implant.', tone: 'ok', ref: 'nice-ng125' },
+      { id: 'give', q: 'Will a tourniquet be used?', options: [{ label: 'Yes', to: 'early' }, { label: 'No', to: 'induction' }] },
+      { id: 'early', result: 'Single IV dose given earlier, so the drug is in the tissues before the tourniquet inflates. Choose from the local formulary. Repeat if surgery outlasts the drug’s half-life.', tone: 'op', ref: 'nice-ng125' },
+      { id: 'induction', result: 'Single IV dose when anaesthesia starts. Choose from the local formulary. Repeat if surgery outlasts the drug’s half-life.', tone: 'op', ref: 'nice-ng125' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
