@@ -340,6 +340,22 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'limping-child-pathway', title: 'Limping child with a hip problem: what is it?', topic: 'limping-child',
+    summary: 'Septic hip first, then SCFE, Perthes, or irritable hip.', start: 'sick',
+    nodes: [
+      { id: 'sick', q: 'Fever, refusal to bear weight, raised ESR or white count (Kocher criteria)?', options: [{ label: 'Yes, two or more', to: 'septic' }, { label: 'No, or only one', to: 'age' }] },
+      { id: 'septic', result: 'Treat as a septic hip until proved otherwise. Two criteria carry about 40% risk, all four 99.6%. Ultrasound and aspiration without delay, then washout and antibiotics. See the septic arthritis topic.', tone: 'warn', ref: 'apley10-ch19' },
+      { id: 'age', q: 'Adolescent (about 10 to 15 years) with groin, thigh or knee pain, or a short externally rotated leg?', options: [{ label: 'Yes', to: 'scfe' }, { label: 'No, younger child', to: 'xr' }] },
+      { id: 'scfe', q: 'Take AP and frog-lateral X-rays of both hips. Is there a slip (Klein line, physeal widening, Southwick angle)? Can the child weight-bear?', options: [{ label: 'Slip, can weight-bear (stable)', to: 'stable' }, { label: 'Slip, cannot weight-bear (unstable)', to: 'unstable' }, { label: 'No slip, but high suspicion', to: 'mri' }] },
+      { id: 'stable', result: 'Stable SCFE. Stop weight-bearing, refer urgently, and fix in situ with a screw. About 10% risk of AVN. Consider the other hip.', tone: 'op', ref: 'apley10-ch19' },
+      { id: 'unstable', result: 'Unstable SCFE. Urgent referral. No forced reduction. In-situ fixation or controlled open reduction. About 47% risk of AVN.', tone: 'warn', ref: 'apley10-ch19' },
+      { id: 'mri', result: 'MRI. It can show pre-slip physeal oedema and very small slips.', tone: 'op', ref: 'apley10-ch19' },
+      { id: 'xr', q: 'Child 4 to 9 years, painless limp or symptoms lasting longer than 10 days, or X-ray changes in the femoral head?', options: [{ label: 'Yes', to: 'perthes' }, { label: 'No, short acute painful limp, well child', to: 'ts' }] },
+      { id: 'perthes', result: 'Think of Perthes. Grade by Herring on AP. Under 6 years and Herring A or B: protected weight-bearing and monitoring. Older, or Herring B/C or C: refer for containment early.', tone: 'op', ref: 'apley10-ch19' },
+      { id: 'ts', result: 'Transient synovitis is a diagnosis of exclusion, after septic arthritis and Perthes are ruled out (AP and frog-lateral of both hips and blood tests). Symptom care, NSAIDs, crutches. If not settled in 2 to 3 weeks, investigate further.', tone: 'ok', ref: 'apley10-ch19' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
