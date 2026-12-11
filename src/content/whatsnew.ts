@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-limp', date: '2026-12-11', kind: 'New topic', title: 'Limping child: irritable hip, Perthes, SCFE', text: 'A step-by-step pathway from the septic hip check to SCFE and Perthes, with Klein line, Southwick angle, Herring and Stulberg tables and Apley figures.', topic: 'limping-child' },
   { id: 'n-2026-12-11-heelfoot', date: '2026-12-11', kind: 'New topic', title: 'Calcaneus fracture and Lisfranc injury', text: 'Böhler and Gissane angles, Sanders classification, heel skin rules; Lisfranc signs, stress views and surgery steps, with McRae figures and pathways.', topic: 'calcaneus-fracture' },
   { id: 'n-2026-12-11-hand', date: '2026-12-11', kind: 'New topic', title: 'Hand fractures and finger dislocations', text: 'Rotation check, accepted angulation, Bennett and Rolando, mallet finger, finger joint reductions and splinting in the position of safety (McRae 4e).', topic: 'metacarpal-fracture' },
   { id: 'n-2026-12-11-acetabulum', date: '2026-12-11', kind: 'New topic', title: 'Acetabular fracture', text: 'Judet and Letournel types, AP pelvis and Judet view reading, why no binder, hip reduction, approaches and aftercare, with McRae figures.', topic: 'acetabular-fracture' },

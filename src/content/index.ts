@@ -12,6 +12,7 @@ import { shoulderDislocation } from './topics/shoulder-dislocation';
 import { preopAssessment } from './topics/preop-assessment';
 import { antibioticProphylaxisTxa } from './topics/antibiotic-prophylaxis-txa';
 import { tennisElbow } from './topics/tennis-elbow';
+import { limpingChild } from './topics/limping-child';
 import { calcaneusFracture } from './topics/calcaneus-fracture';
 import { lisfrancInjury } from './topics/lisfranc-injury';
 import { handFractures } from './topics/hand-fractures';
@@ -61,7 +62,7 @@ import { npwt } from './topics/npwt';
 import { postopFever } from './topics/postop-fever';
 import { STUB_TOPICS, CATEGORIES, CATEGORY_MAP } from './taxonomy';
 
-export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
+export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
 const fullIds = new Set(FULL_TOPICS.map((t) => t.id));
 export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))];
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

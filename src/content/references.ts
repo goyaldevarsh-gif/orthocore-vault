@@ -503,7 +503,7 @@ export const REFERENCES: Reference[] = [
   },
   {
     id: 'apley10-ch19', short: 'Apley 10e, ch. 19', kind: 'textbook', year: 2018,
-    citation: 'The hip: osteoarthritis of the hip joint, femoroacetabular impingement, total hip arthroplasty. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 19, pp. 553–567.'
+    citation: 'The hip: irritable hip, Legg-Calvé-Perthes disease, slipped capital femoral epiphysis, osteoarthritis of the hip joint, femoroacetabular impingement, total hip arthroplasty. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 19, pp. 536–545 and 553–567.'
   },
   {
     id: 'who-ssc-2009', short: 'WHO Safe Surgery Checklist', kind: 'guideline', year: 2009,
