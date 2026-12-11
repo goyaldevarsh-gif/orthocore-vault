@@ -14,12 +14,13 @@ export const ankleFracture: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'AOFAS deltoid repair position statement (approved 10 Feb 2026) read through a web tool: it states no evidence grade, only that data are limited. Add to any surgeon-preference discussion, not as a routine step.',
     'Syndesmosis fixation with screw or suture button: standard practice, not a BOAST statement.',
     'Wound check at about 2 weeks and cast for about 6 weeks: common practice.',
     'Weight-bearing or gravity stress view to assess stability of an isolated fibular fracture.'
   ],
   updated: '2026-12-10',
-  badges: ['Clinical pathway', 'BOAST'],
+  badges: ['Clinical pathway', 'BOAST', 'AOFAS 2026'],
   quickCard: {
     look: [
       "Twisting injury. Note diabetes, neuropathy, smoking, vascular disease. Check skin (tenting, blisters), pulses and sensation before and after reduction; palpate both malleoli, the whole fibula and the 5th metatarsal base.",
@@ -46,7 +47,7 @@ export const ankleFracture: Topic = {
     'Unstable mortise under 60: fix on the day of injury or the next day. Over 60: close contact casting is an option if reduction holds (BOAST, AIM trial).',
     'After fixing the fibula, always test the syndesmosis.'
   ],
-  refs: ['boast-ankle-2016', 'apley10-ch32', 'aim-2016', 'stiell-ottawa-1993'],
+  refs: ['aofas-deltoid-2026', 'boast-ankle-2016', 'apley10-ch32', 'aim-2016', 'stiell-ottawa-1993'],
   sections: [
     {
       kind: 'fundamentals',
@@ -129,6 +130,7 @@ export const ankleFracture: Topic = {
     {
       kind: 'surgical',
       quick: [
+        { t: 'rec', org: 'AOFAS 2026', strength: 'Expert consensus', text: 'Primary repair of a ruptured deltoid ligament during ORIF of an ankle fracture is an accepted option and is not experimental. AOFAS states the data are limited (level IV case series) and that clinical superiority of repair has not been shown.', ref: 'aofas-deltoid-2026', always: true },
         { t: 'steps', items: [
           { title: 'Fibula first', text: 'Restore length and rotation. Lag screw and neutralisation plate for a spiral Weber B; plate for Weber C.' },
           { title: 'Medial side', text: 'Fix the medial malleolus with one or two screws roughly perpendicular to the fracture. If the medial clear space stays wide after fibular fixation, the deltoid may be trapped: open and free it.' },

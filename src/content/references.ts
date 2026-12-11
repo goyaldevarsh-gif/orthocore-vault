@@ -706,6 +706,16 @@ export const REFERENCES: Reference[] = [
     url: 'https://aaos.org/quality/quality-programs/pediatric-diaphyseal-femur-fractures'
   },
   {
+    id: 'aofas-mis-hv-2024', short: 'AOFAS MIS hallux valgus 2024', kind: 'consensus', year: 2024,
+    citation: 'American Orthopaedic Foot & Ankle Society. Position statement: Minimally invasive surgery for hallux valgus. Rosemont (IL): AOFAS; November 2024.',
+    url: 'https://www.aofas.org/docs/default-source/research-and-policy/position-statements/positionstatement_misforhalluxvalgus_nov2024.pdf'
+  },
+  {
+    id: 'aofas-deltoid-2026', short: 'AOFAS deltoid repair 2026', kind: 'consensus', year: 2026,
+    citation: 'American Orthopaedic Foot & Ankle Society. Position statement: Primary repair of deltoid ligament rupture during ORIF of ankle fracture. Approved by the AOFAS Board of Directors 10 February 2026.',
+    url: 'https://www.aofas.org/docs/default-source/research-and-policy/position-statements/primary-repair-of-deltoid-ligament-rupture-position-statement.pdf'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

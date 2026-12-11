@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-recheck6', date: '2026-12-11', kind: 'Consensus', title: 'Foot and ankle re-checked against AOFAS', text: 'AOFAS 2024 position on minimally invasive hallux valgus surgery and AOFAS 2026 position on deltoid repair added with the evidence the society cites. AOFAS gives no formal grade for either.', topic: 'hallux-valgus' },
   { id: 'n-2026-12-11-recheck4', date: '2026-12-11', kind: 'Guideline', title: 'Femoral shaft: AAOS 2026 paediatric guideline added', text: 'The AAOS 2026 paediatric diaphyseal femur recommendations now sit in the femoral shaft topic, with strength for each age group. Tibial, humeral, forearm shaft and scaphoid are flagged where no graded guideline was found.', topic: 'femoral-shaft' },
   { id: 'n-2026-12-11-recheck3', date: '2026-12-11', kind: 'Guideline', title: 'Paediatric forearm and spine trauma re-checked against BOAST', text: 'BOAST 2021 standards for paediatric forearm fractures and BOAST 2025 standards for assessing the spine in trauma now sit in their topics. BOAST gives no evidence grades, so none are shown.', topic: 'paeds-forearm' },
   { id: 'n-2026-12-11-recheck2', date: '2026-12-11', kind: 'Guideline', title: 'Hip and knee osteoarthritis re-checked against AAOS', text: 'Hip OA now shows the AAOS 2023 statements and knee OA the AAOS 2021 non-surgical statements, each with its strength, beside NICE NG226. Where AAOS and NICE disagree, both are shown.', topic: 'knee-osteoarthritis' },

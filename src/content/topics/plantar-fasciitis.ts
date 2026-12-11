@@ -14,6 +14,7 @@ export const plantarFasciitis: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'AOFAS has no plantar fasciitis position statement or guideline. No AAOS, BOA or NICE graded guideline was found either. The ACFAS (podiatry) heel pain guideline was seen in search but not read.',
     'The JOSPT 2023 guideline is a physical therapy guideline. It was read from a PDF; the last 20,000 characters were not read. Not read: sections on injections, shockwave, footwear, and the decision tree. No recommendation on those is given here.',
     'Apley states that steroid injection has no convincing evidence and may rupture the fascia, and that night splints lack clear evidence. JOSPT grades night splints A. The two are shown side by side.',
     'The ultrasound cut-off (fascia over 4 mm) was in the JOSPT text, not graded.',
