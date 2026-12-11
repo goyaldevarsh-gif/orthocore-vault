@@ -4,23 +4,28 @@ const APLEY = (fig: string, page: string) => `Courtesy: Apley & Solomon’s Syst
 
 export const kneeOA: Topic = {
   id: 'knee-osteoarthritis',
-  title: 'Knee Osteoarthritis',
+  title: 'Knee Osteoarthritis and Knee Replacement',
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
   crumb: 'Cold Orthopaedics / Knee Arthroplasty / Knee',
-  summary: 'Clinical diagnosis, core treatment, what not to offer, and when to refer for surgery',
-  aliases: ['OA knee', 'osteoarthritis knee', 'degenerative knee', 'gonarthrosis', 'Kellgren Lawrence', 'KL grade', 'HTO', 'high tibial osteotomy', 'knee replacement', 'TKR', 'UKA', 'hyaluronic acid', 'viscosupplementation'],
+  summary: 'Clinical diagnosis, core treatment, what not to offer, which operation (osteotomy, partial or total replacement), and AAOS guidance for replacement',
+  aliases: ['OA knee', 'osteoarthritis knee', 'degenerative knee', 'gonarthrosis', 'Kellgren Lawrence', 'KL grade', 'HTO', 'high tibial osteotomy', 'knee replacement', 'TKR', 'UKA', 'hyaluronic acid', 'viscosupplementation', 'TKA', 'total knee arthroplasty', 'partial knee replacement', 'unicompartmental knee', 'cruciate retaining', 'posterior stabilised', 'patellar resurfacing', 'AAOS knee surgery guideline'],
   status: 'full',
   review: { status: 'draft' },
   verify: [
     'Kellgren–Lawrence wording as commonly reproduced from the 1957 paper.',
     'HTO age cut-off (about 55) and TKR after 3 months of non-operative care are from Apley ch. 20, not NICE.',
-    'Complications list for replacement and osteotomy is standard teaching.'
+    'Complications list for replacement and osteotomy is standard teaching.',
+    'The knee replacement section uses the AAOS clinical practice guideline Surgical Management of Osteoarthritis of the Knee (published 2 December 2022). The page was read through a web summary tool and its last 20,000 characters (the rationale text after the patellar resurfacing statement) were not read. The page also showed an inconsistent edition label (first edition against second edition). Strengths are shown as listed on the page. Several are marked “downgraded”.',
+    'A second AAOS summary document (no year shown, possibly an earlier edition) lists some statements differently. For drains, navigation and patient-specific instruments it gives different strengths (strong or moderate) from the 2022 page. Same-day rehabilitation, no benefit from continuous passive motion, and neuraxial anaesthesia come only from that second summary. Check the original guideline for these before relying on the strength.',
+    'Operation types, indications, alignment goals and complications are from Apley 10e chapter 20 (textbook). No ESSKA, AAHKS or BOA source was opened for knee replacement. Implant type, cement technique, rehabilitation protocol and VTE drug choice are not given.',
+    'No figure of a knee replacement was sourced. A CC0 candidate exists on Wikimedia Commons (Mikael Häggström, “Postoperative X-ray of normal knee prosthesis”, anteroposterior and lateral views) but the download was blocked.'
   ],
-  updated: '2026-12-10',
-  badges: ['Clinical pathway', 'NICE NG226'],
+  updated: '2026-12-11',
+  badges: ['AAOS 2022', 'NICE NG226'],
   quickCard: {
+    basis: 'NICE NG226 (2022) for non-surgical care, AAOS surgical management of knee OA (2022) for replacement, and Apley and Solomon 10e, chapter 20',
     look: [
       "Activity-related pain, stiffness under 30 minutes, age 45 or over: diagnose clinically without imaging. Check varus or valgus, effusion, fixed flexion, and always examine the hip.",
       "Image only for atypical features or surgical planning (standing AP, lateral, skyline; long-leg films for osteotomy). X-ray grade correlates poorly with symptoms."
@@ -28,7 +33,8 @@ export const kneeOA: Topic = {
     act: [
       "Everyone: tailored exercise and information; weight loss if overweight. Topical NSAID first; oral NSAID with a PPI if it fails; steroid injection for short relief.",
       "Do not offer glucosamine, strong opioids, hyaluronan, acupuncture, arthroscopic lavage; paracetamol and weak opioids not routinely.",
-      "Refer for replacement when quality of life is substantially affected and non-surgical care has failed; do not exclude by age, weight, smoking or sex."
+      "Refer for replacement when quality of life is substantially affected and non-surgical care has failed; do not exclude by age, weight, smoking or sex.",
+      "Total knee replacement (AAOS, strong): give tranexamic acid, nerve block and local infiltration. Tourniquet, patella resurfacing and CR or PS design make no difference to outcome."
     ],
     flags: [
       "Hot swollen joint, rest or night pain, weight loss, recent trauma or rapid decline is not routine OA: think infection, crystal or inflammatory arthritis, tumour, fracture."
@@ -45,7 +51,7 @@ export const kneeOA: Topic = {
     'X-ray standing (weight-bearing) when imaging is needed; lying views underestimate cartilage loss.',
     'Refer for surgery on symptoms and function, not on X-ray grade, age or BMI.'
   ],
-  refs: ['nice-ng226', 'kellgren-1957', 'apley10-knee-oa'],
+  refs: ['nice-ng226', 'kellgren-1957', 'apley10-knee-oa', 'aaos-knee-surgical-2022'],
   sections: [
     {
       kind: 'fundamentals',
@@ -121,25 +127,61 @@ export const kneeOA: Topic = {
     {
       kind: 'surgical',
       quick: [
-        { t: 'table', head: ['Operation', 'Best for'], rows: [
-          ['High tibial (valgus) osteotomy', 'Younger patient (under about 55), varus knee, disease confined to the medial compartment'],
-          ['Unicompartmental replacement', 'Disease in one compartment with an intact ACL'],
-          ['Total knee replacement', 'Bone-on-bone disease with moderate to severe symptoms after at least 3 months of non-operative care'],
-          ['Arthrodesis', 'Salvage: previous infection or failed arthroplasty']
-        ], credit: 'Apley & Solomon 10e, ch. 20.', always: true },
-        { t: 'p', text: 'About 85% of patients are satisfied after knee replacement; up to 15% do not do well. Say this when consenting.' }
+        { t: 'pathway', id: 'knee-surgery-pathway', label: 'Which knee operation: step-by-step', always: true },
+        { t: 'table', head: ['Operation', 'Best for (Apley)'], rows: [
+          ['High tibial (valgus) osteotomy', 'Young patient (under about 55), varus knee, disease confined to the medial compartment, good movement and a stable knee. Correction accuracy is the main factor in outcome'],
+          ['Unicompartmental (partial) replacement', 'Disease mostly in one compartment, usually anteromedial. The ACL must be intact and the other compartments healthy. The revision rate is higher than total knee replacement, though a surgeon who does it often can reach the same rate'],
+          ['Total knee replacement', 'Bone-on-bone OA with moderate to severe symptoms not helped by at least 3 months of non-operative care'],
+          ['Hinged or highly constrained replacement', 'Complex revision, or after tumour excision, with marked bone loss and severe collateral ligament instability'],
+          ['Arthrodesis', 'Only if arthroplasty is strongly contraindicated (for example past infection), or to salvage a failed replacement']
+        ], credit: 'Apley 10e, chapter 20, pp. 596–606. Summarised.', always: true },
+        { t: 'rec', org: 'AAOS 2022', strength: 'Moderate', text: 'A unicompartmental replacement can be used instead of total knee replacement for mainly medial osteoarthritis. Long-term revision may be higher with unicompartmental replacement. (Strength listed as Moderate, downgraded.)', ref: 'aaos-knee-surgical-2022', always: true },
+        { t: 'rec', org: 'AAOS 2022', strength: 'Limited', text: 'Unicompartmental replacement and high tibial osteotomy: either may be used. (Strength listed as Limited, downgraded.)', ref: 'aaos-knee-surgical-2022' },
+        { t: 'table', head: ['AAOS 2022 statement on total knee replacement', 'Strength as listed'], rows: [
+          ['Give tranexamic acid when there is no contraindication', 'Strong'],
+          ['Peripheral nerve block reduces pain and opioid use', 'Strong'],
+          ['Periarticular local infiltration reduces pain', 'Strong'],
+          ['Tourniquet: no difference in outcome or transfusion', 'Strong'],
+          ['Patellar resurfacing: no difference', 'Strong'],
+          ['Cruciate-retaining and posterior-stabilised designs: similar outcomes', 'Strong'],
+          ['Do not use patient-specific technology: no significant benefit', 'Strong'],
+          ['Kinematic and mechanical alignment: no difference', 'Strong'],
+          ['BMI under 30 versus 30 to 39.9: no functional difference. At 40 or more, more complications, especially infection', 'Strong'],
+          ['Optimise perioperative glucose control in diabetes or high blood sugar', 'Strong'],
+          ['Cemented and cementless fixation (femur and tibia): similar outcomes. All cemented versus hybrid: similar', 'Moderate'],
+          ['Do not use drains', 'Moderate'],
+          ['Surgical navigation: no difference from conventional technique', 'Moderate'],
+          ['Try to stop pre-operative opioid use', 'Moderate'],
+          ['Robotics: no short-term difference (total and partial)', 'Limited'],
+          ['Bilateral at the same time: possible with caution, avoid in high heart or lung risk', 'Consensus'],
+          ['Smoking cessation before surgery', 'Consensus']
+        ], credit: 'AAOS. Surgical Management of Osteoarthritis of the Knee: Clinical Practice Guideline (published 2 December 2022). Selected statements, summarised. “Downgraded” notes in the source are omitted from this table; see Review.', always: true },
+        { t: 'steps', items: [
+          { title: 'Aims of a total knee replacement (Apley)', text: 'Replace all joint surfaces: metal on the femur, polyethylene on a metal tray on the tibia, usually polyethylene on the patella.' },
+          { title: 'Correct the deformity', text: 'The finished knee should be about 7° valgus.' },
+          { title: 'Make it stable', text: 'Cut the bone so the collateral ligaments are equally tight in flexion and in extension.' },
+          { title: 'Allow rotation', text: 'Otherwise cemented components tend to loosen.' },
+          { title: 'Fixation and defects', text: 'The tibial and patellar components are usually cemented. The femoral component is usually cemented but may be press-fit. Fill bone defects with bone graft, metal wedges or cement.' },
+          { title: 'Designs', text: 'Most modern designs give up the ACL. They keep the posterior cruciate (cruciate retaining) or replace it with a post (posterior stabilised).' }
+        ], always: true },
+        { t: 'p', text: 'About 85% of patients are satisfied after knee replacement. Up to 15% do not do well, and some are dissatisfied. Say this when consenting (Apley).' }
       ],
-      refs: ['apley10-knee-oa']
+      refs: ['apley10-knee-oa', 'aaos-knee-surgical-2022']
     },
     {
       kind: 'postop',
       quick: [
         { t: 'list', items: [
-          'After knee replacement: early mobilisation, VTE prophylaxis per protocol, wound checks, and regaining full extension early.',
-          'After osteotomy: protected weight bearing as the fixation allows, and X-ray follow-up to union.'
-        ] }
+          'After knee replacement: early mobilisation, wound checks, and regaining full extension early.',
+          'Deep vein thrombosis is common after knee operations with a tourniquet. Use drug or mechanical prophylaxis (Apley). See the VTE topic for the local protocol.',
+          'AAOS: discharge home, with or without services, gave fewer adverse events than discharge to rehabilitation or skilled nursing facilities (Limited).',
+          'A second AAOS summary lists, without a year: rehabilitation started on the day of surgery shortens hospital stay (strong), and continuous passive motion does not improve outcome (strong). Check the original guideline.',
+          'After osteotomy: protected weight bearing as the fixation allows, and X-ray follow-up to union. Check the calf closely for compartment syndrome in the early days (Apley).'
+        ] },
+        { t: 'link', to: '/topic/vte-prophylaxis', label: 'VTE prophylaxis', sub: 'Drug and mechanical options', always: true },
+        { t: 'link', to: '/topic/antibiotic-prophylaxis-txa', label: 'Antibiotic prophylaxis and tranexamic acid', sub: 'Before incision', always: true }
       ],
-      refs: ['apley10-knee-oa']
+      refs: ['apley10-knee-oa', 'aaos-knee-surgical-2022']
     },
     {
       kind: 'rehab',
@@ -158,7 +200,8 @@ export const kneeOA: Topic = {
         { t: 'table', head: ['Problem', 'Notes'], rows: [
           ['Oral NSAID harm', 'GI bleeding, renal and cardiovascular risk: use a PPI and review regularly'],
           ['Steroid injection', 'Relief lasts only 2–10 weeks (NICE); small infection risk'],
-          ['After replacement', 'Infection, stiffness, VTE, persistent pain, instability, periprosthetic fracture'],
+          ['After replacement', 'Infection (treat by debridement and antibiotics or one- or two-stage exchange), loosening (aseptic loosening comes from faulty design, bone shaping or placement), stiffness, VTE, persistent pain, instability, periprosthetic fracture'],
+          ['Patella after replacement', 'Subluxation or dislocation needing realignment; loosening of the resurfaced patella, fracture of the remaining bone, soft-tissue catching (Apley)'],
           ['After osteotomy', 'Under- or over-correction, non-union, peroneal nerve injury']
         ], always: true }
       ],
@@ -169,10 +212,11 @@ export const kneeOA: Topic = {
       quick: [
         { t: 'list', items: [
           'NICE NG226 Osteoarthritis in over 16s: diagnosis and management (October 2022).',
+          'AAOS Surgical Management of Osteoarthritis of the Knee clinical practice guideline (2 December 2022).',
           'Kellgren & Lawrence (1957): radiographic grading.'
         ] }
       ],
-      refs: ['nice-ng226', 'kellgren-1957']
+      refs: ['nice-ng226', 'kellgren-1957', 'aaos-knee-surgical-2022']
     },
     { kind: 'references', quick: [] }
   ]
