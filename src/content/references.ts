@@ -600,6 +600,25 @@ export const REFERENCES: Reference[] = [
     citation: 'Osteonecrosis and osteochondritis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 6, pp. 107–114.'
   },
   {
+    id: 'bssh-trigger-2016', short: 'BSSH BEST adult trigger digits 2016', kind: 'guideline', year: 2016,
+    citation: 'British Society for Surgery of the Hand. BSSH Evidence for Surgical Treatment (BEST): Evidence based management of adult trigger digits. Amirfeyz R (lead), McNinch R, Watts A, Glassey N, Bullock J, Rodrigues J, Davis T. Published October 2016; review date October 2021.',
+    url: 'https://www.bssh.ac.uk/_userfiles/pages/files/professionals/BEST%20Guidelines/BEST%20trigger%20finger%20PUBLISHED(1).pdf'
+  },
+  {
+    id: 'challoumas-dq-2023', short: 'Challoumas 2023, de Quervain meta-analysis', kind: 'review', year: 2023,
+    citation: 'Challoumas D, Ramasubbu R, Rooney E, Seymour-Jackson E, Putti A, Millar NL. Management of de Quervain tenosynovitis: a systematic review and network meta-analysis. JAMA Netw Open. 2023;6(10):e2337001.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995/'
+  },
+  {
+    id: 'handguide-dq-2014', short: 'HANDGUIDE de Quervain consensus 2014', kind: 'consensus', year: 2014,
+    citation: 'Huisstede BMA, Coert JH, Fridén J, Hoogvliet P; European HANDGUIDE Group. Consensus on a multidisciplinary treatment guideline for de Quervain disease: results from the European HANDGUIDE study. Phys Ther. 2014;94(8):1095–1110.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24700135/'
+  },
+  {
+    id: 'apley10-ch15-16', short: 'Apley 10e, ch. 15–16', kind: 'textbook', year: 2018,
+    citation: 'The wrist (chapter 15, de Quervain disease, pp. 422–423) and The hand (chapter 16, trigger finger, infantile trigger thumb, pp. 439–440). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
