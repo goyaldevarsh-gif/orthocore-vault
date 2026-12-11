@@ -453,6 +453,19 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'spinal-tb-pathway', title: 'Suspected spinal TB: what next?', topic: 'spinal-tb',
+    summary: 'From MRI pattern to tissue, drugs and the indications for surgery.', start: 'mri',
+    nodes: [
+      { id: 'mri', q: 'Long back pain with fever, weight loss, kyphosis, abscess or leg weakness. MRI of the whole spine: what pattern?', options: [{ label: 'Vertebrae either side of a preserved disc, abscess, several levels', to: 'bx' }, { label: 'Disc space collapse with rapid progression over weeks', to: 'pyo' }, { label: 'Unclear', to: 'bx' }] },
+      { id: 'pyo', result: 'Favours pyogenic infection (Apley), but TB can mimic it. Get tissue before starting treatment if the patient is stable. See the septic arthritis and osteomyelitis topic.', tone: 'op', ref: 'apley10-ch18-spine' },
+      { id: 'bx', q: 'Take tissue (image-guided biopsy): NAAT, AFB stain, culture, histology. Check chest X-ray and HIV. What does the NAAT show?', options: [{ label: 'TB found, rifampicin sensitive (or high suspicion)', to: 'neuro' }, { label: 'Rifampicin resistant', to: 'mdr' }] },
+      { id: 'mdr', result: 'Culture for TB and drug sensitivity and refer to a centre with DR-TB care, following the national DR-TB guideline (ICMR). Second-line drugs usually include a fluoroquinolone and an aminoglycoside (Apley).', tone: 'warn', ref: 'icmr-stw-eptb-2022' },
+      { id: 'neuro', q: 'Neurological deficit not improving, severe or progressing kyphosis, or an abscess that can be drained?', options: [{ label: 'Yes', to: 'surg' }, { label: 'No', to: 'med' }] },
+      { id: 'surg', result: 'Start 4-drug first-line treatment and plan surgery: debridement, decompression, and fusion or reconstruction. Anterior strut graft, posterior instrumentation if posterior elements are involved (Apley). Refer to a spine centre.', tone: 'op', ref: 'apley10-ch18-spine' },
+      { id: 'med', result: 'Four-drug first-line treatment (standard 12 months). Monthly CRP and liver tests in the intensive phase, every 3 months after. Stop when clinical, blood and contrast MRI findings have healed (ICMR). Early worsening under 3 months may be a paradoxical reaction. Worsening after 4 months: suspect resistance.', tone: 'ok', ref: 'icmr-stw-eptb-2022' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [

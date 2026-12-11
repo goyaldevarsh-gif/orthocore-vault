@@ -642,6 +642,15 @@ export const REFERENCES: Reference[] = [
     citation: 'Inflammatory rheumatic disorders (chapter 3, rheumatoid arthritis, pp. 65–72) and Crystal deposition disorders (chapter 4, gout, pp. 83–87). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
   },
   {
+    id: 'icmr-stw-eptb-2022', short: 'ICMR STW: adult musculoskeletal TB 2022', kind: 'guideline', year: 2022,
+    citation: 'Indian Council of Medical Research and Department of Health Research, Ministry of Health and Family Welfare, Government of India. Standard Treatment Workflow for the Management of Adult Musculoskeletal Tuberculosis (ICD-10 A18.0). March 2022.',
+    url: 'https://icmr.gov.in/icmrobject/uploads/STWs/1725964689_3_eptb-musculoskeletal_18032022.pdf'
+  },
+  {
+    id: 'apley10-ch18-spine', short: 'Apley 10e, ch. 17–18 (spinal TB)', kind: 'textbook', year: 2018,
+    citation: 'Tuberculosis of the cervical spine (chapter 17, The neck) and Tuberculosis of the spine, Pott paraplegia (chapter 18, The back, pp. 507–511). Tuberculosis in general: chapter 2, Infection, pp. 53–57. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
