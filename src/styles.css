@@ -990,3 +990,13 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .toast-mini { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 80; }
 .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
 .swatch.light { background: #fff; } .swatch.sepia { background: #f4ecd8; } .swatch.dark { background: #0b1724; }
+
+/* Related tools / topics ("Use now") */
+.related { margin: 14px 0; }
+.related-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #5b6b7a); margin-bottom: 6px; }
+.related-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.related-row::-webkit-scrollbar { display: none; }
+.related-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line, #d6dde3); background: var(--card, #fff); color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.related-chip.k-tool, .related-chip.k-pathway { border-color: var(--teal); color: var(--teal); }
+.related-chip.k-splint { border-color: var(--navy, #102C43); }
+@media (max-width: 480px) { .readbar .rb-share-label { display: none; } .readbar { flex-wrap: nowrap; } .readbar button { min-width: 38px; padding: 0 7px; } }
