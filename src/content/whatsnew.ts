@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-preop', date: '2026-12-11', kind: 'New topic', title: 'Pre-operative tests; antibiotic prophylaxis and tranexamic acid', text: 'Which tests before elective surgery (NICE NG45), who needs antibiotic prophylaxis (NICE NG125) and what the AAHKS guideline says about tranexamic acid.', topic: 'preoperative-assessment' },
   { id: 'n-2026-12-11-plateau', date: '2026-12-11', kind: 'New topic', title: 'Tibial plateau fracture', text: 'Schatzker types with figures, plateau decision pathway, raft screws and three-column fixation (Apley 10e).', topic: 'tibial-plateau-fracture' },
   { id: 'n-2026-12-11-septic', date: '2026-12-11', kind: 'New topic', title: 'Septic arthritis and acute osteomyelitis', text: 'Hot-joint pathway, treatment steps from the ICMR Standard Treatment Workflow (India, 2022) and Apley, with imaging figures; links to the Kocher criteria tool.', topic: 'septic-arthritis-osteomyelitis' },
   { id: 'n-2026-12-11-cspine', date: '2026-12-11', kind: 'New topic', title: 'Cervical spine injury', text: 'Neck injury pathway (clear, image or refer), how to read the lateral film, C1, C2 and C3 to C7 injury types and treatment, with McRae figures.', topic: 'cervical-spine-injury' },

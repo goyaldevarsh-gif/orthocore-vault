@@ -157,7 +157,7 @@ export const REFERENCES: Reference[] = [
   },
   {
     id: 'nice-ng125', short: 'NICE NG125', kind: 'guideline', year: 2019,
-    citation: 'National Institute for Health and Care Excellence. Surgical site infections: prevention and treatment. NICE guideline NG125. London: NICE; April 2019, updated August 2020. Recommendations 1.3.22 and 1.4.1–1.4.6.',
+    citation: 'National Institute for Health and Care Excellence. Surgical site infections: prevention and treatment. NICE guideline NG125. London: NICE; April 2019, updated August 2020. Recommendations 1.2 (preoperative phase), 1.3 (intraoperative phase) and 1.4 (postoperative phase).',
     url: 'https://www.nice.org.uk/guidance/ng125/chapter/Recommendations'
   },
   {
@@ -520,6 +520,16 @@ export const REFERENCES: Reference[] = [
   {
     id: 'apley10-ch31', short: 'Apley 10e, ch. 31', kind: 'textbook', year: 2018,
     citation: 'Injuries of the knee and leg: tibial plateau fractures. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 31, pp. 924–929.'
+  },
+  {
+    id: 'nice-ng45', short: 'NICE NG45', kind: 'guideline', year: 2016,
+    citation: 'National Institute for Health and Care Excellence. Routine preoperative tests for elective surgery. NICE guideline NG45. London: NICE; April 2016. Adults over 16 having elective surgery; excludes pregnancy, cardiothoracic surgery and neurosurgery.',
+    url: 'https://www.nice.org.uk/guidance/ng45'
+  },
+  {
+    id: 'aahks-txa-2018', short: 'AAHKS TXA CPG, J Arthroplasty 2018', kind: 'guideline', year: 2018,
+    citation: 'Tranexamic acid use in total joint arthroplasty: clinical practice guideline endorsed by AAHKS, ASRA, AAOS, the Hip Society and the Knee Society. J Arthroplasty. 2018;33:3065–3069. Accessed from the AAHKS-hosted PDF, December 2026.',
+    url: 'https://www.aahks.org/wp-content/uploads/2026/03/Tranexamic-Acid-CPG.pdf'
   }
 ];
 
