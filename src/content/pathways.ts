@@ -83,6 +83,28 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'hot-joint-pathway', title: 'Hot, painful joint or limb: what to do first', topic: 'septic-arthritis-osteomyelitis',
+    summary: 'From suspicion to aspiration and treatment.', start: 'sus',
+    nodes: [
+      { id: 'sus', q: 'Fever, hot tender joint or bone, refuses to bear weight or use the limb?', options: [{ label: 'Yes', to: 'bloods' }, { label: 'No, well child with a stiff joint', to: 'syn' }] },
+      { id: 'syn', result: 'Think of transient synovitis, trauma or another cause. Use the Kocher criteria. Safety-net and review the child in 24 hours.', tone: 'ok', ref: 'apley10-ch2' },
+      { id: 'bloods', q: 'Take blood count, CRP, ESR and blood culture, and give analgesia. Is there a joint effusion on examination or ultrasound?', options: [{ label: 'Yes, effusion', to: 'asp' }, { label: 'No effusion, bone tender (metaphysis)', to: 'osteo' }] },
+      { id: 'asp', result: 'Aspirate the joint (ultrasound-guided at the hip) and send cell count, Gram stain and culture. If pus or turbid fluid, or white count over 100,000 per mL with over 90% neutrophils, treat as septic arthritis: IV antibiotics and drainage (arthrotomy and washout, especially at the hip or in infants).', tone: 'op', ref: 'icmr-stw-2022' },
+      { id: 'osteo', result: 'Suspect osteomyelitis. X-ray (often normal early), MRI or ultrasound for a subperiosteal collection, aspirate any collection. Start IV antibiotics once samples are taken. Drain if no improvement within 36 hours, deep pus signs or pus on aspiration.', tone: 'op', ref: 'apley10-ch2' }
+    ]
+  },
+  {
+    id: 'septic-joint-treatment', title: 'Septic joint: antibiotics, drainage and review', topic: 'septic-arthritis-osteomyelitis',
+    summary: 'Treatment steps once septic arthritis is likely.', start: 'cult',
+    nodes: [
+      { id: 'cult', q: 'Joint fluid and blood cultures taken?', options: [{ label: 'Not yet', to: 'take' }, { label: 'Yes', to: 'abx' }] },
+      { id: 'take', result: 'Aspirate and take blood cultures first, but do not delay antibiotics for results. If a higher centre is more than 2 to 3 hours away, give the first IV dose and refer (ICMR).', tone: 'warn', ref: 'icmr-stw-2022' },
+      { id: 'abx', q: 'Hip involved, very young infant, thick pus, or no improvement in 48 hours?', options: [{ label: 'Yes', to: 'drain' }, { label: 'No, early case at another joint', to: 'aspir' }] },
+      { id: 'drain', result: 'Open drainage and washout under anaesthesia. Continue IV antibiotics (ICMR: 2 weeks, then oral for 4 weeks), changing by culture. Splint the hip abducted and flexed on traction.', tone: 'op', ref: 'apley10-ch2' },
+      { id: 'aspir', result: 'Start IV antibiotics. Repeated closed aspiration may be enough in an older child with early disease (under 3 days). If there is no improvement within 48 hours, drain it open. Monitor CRP and ESR; step down to oral when improving.', tone: 'ok', ref: 'apley10-ch2' }
+    ]
+  },
+  {
     id: 'cervical-spine-pathway', title: 'Neck injury: clear, image or refer?', topic: 'cervical-spine-injury',
     summary: 'Decide whether the neck can be cleared or needs imaging.', start: 'neuro',
     nodes: [
