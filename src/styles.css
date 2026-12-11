@@ -988,3 +988,18 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .toast-mini { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 80; }
 .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
 .swatch.light { background: #fff; } .swatch.sepia { background: #f4ecd8; } .swatch.dark { background: #0b1724; }
+
+/* Home calm pass: flatter, roomier, one action per card */
+.home3 { gap: 18px; }
+.home3 .h3-search { box-shadow: 0 2px 10px rgb(16 42 67 / .12); }
+.home3 .h3-card, .home3 .h3-small a { box-shadow: none; }
+.home3 .h3-card { padding: 20px 16px; }
+.home3 .h3-small { gap: 12px; }
+.home3 .h3-small a { padding: 20px 8px; gap: 6px; }
+.home3 .home-reading { padding-top: 6px; }
+.home3 .recent-row { min-height: 52px; }
+.h3-logo { white-space: nowrap; }
+@media (max-width: 360px) {
+  .h3-logo { font-size: .88rem; gap: 6px; } .h3-logo img { width: 30px; height: 30px; } .h3-sep { display: none; }
+  .home3 .h3-card { gap: 10px; padding: 18px 12px; } .h3-card .grow { padding-left: 10px; } .h3-card b { font-size: .98rem; }
+}
