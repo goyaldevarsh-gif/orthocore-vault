@@ -63,7 +63,6 @@ const STUBS: Stub[] = [
   ['patellar-instability', 'Patellar Instability', 'sports', 'Knee'],
   ['shoulder-instability', 'Shoulder Instability', 'sports', 'Shoulder', ['Bankart']],
   ['cartilage-defects', 'Cartilage Defects', 'sports', 'Cartilage'],
-  ['primary-tha', 'Primary Total Hip Arthroplasty', 'hip-arthroplasty', 'Hip', ['THA', 'THR']],
   ['revision-tha', 'Revision Hip Arthroplasty', 'hip-arthroplasty', 'Hip'],
   ['primary-tka', 'Primary Total Knee Arthroplasty', 'knee-arthroplasty', 'Knee', ['TKA', 'TKR']],
   ['uka', 'Unicompartmental Knee Arthroplasty', 'knee-arthroplasty', 'Knee', ['UKA']],

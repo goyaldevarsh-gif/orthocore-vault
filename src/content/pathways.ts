@@ -83,6 +83,30 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'hip-pain-pathway', title: 'Adult hip or groin pain: step-by-step', topic: 'hip-osteoarthritis-tha',
+    summary: 'From the first examination to the likely cause.', start: 'red',
+    nodes: [
+      { id: 'red', q: 'Fever, night sweats, recent injury, a hot hip, or very severe pain at rest?', options: [{ label: 'Yes', to: 'urgent' }, { label: 'No', to: 'rom' }] },
+      { id: 'urgent', result: 'Not simple OA. Think of infection, fracture, avascular necrosis or tumour. Examine, X-ray and arrange urgent review.', tone: 'warn', ref: 'apley10-ch19' },
+      { id: 'rom', q: 'Is internal rotation lost, and does the end of range reproduce the groin pain?', options: [{ label: 'Yes', to: 'xr' }, { label: 'No, hip moves freely and the pain is elsewhere', to: 'other' }] },
+      { id: 'other', result: 'Look outside the hip: spine, sacroiliac joint, trochanteric bursa or gluteal tendon, hernia, referred pain.', tone: 'ok', ref: 'apley10-ch19' },
+      { id: 'xr', q: 'X-ray: narrowed joint space, osteophytes, sclerosis or cysts?', options: [{ label: 'Yes', to: 'oa' }, { label: 'No, X-ray normal but the hip is clearly the source', to: 'early' }] },
+      { id: 'oa', result: 'Hip OA. Look at the shape for a cause: dysplasia, impingement bump or deep socket, old Perthes or slip, old fracture, avascular necrosis. Then follow the treatment pathway.', tone: 'ok', ref: 'apley10-ch19' },
+      { id: 'early', result: 'Early or mechanical hip pain, for example femoroacetabular impingement, a labral tear or early avascular necrosis. Refer for MRI and specialist opinion.', tone: 'op', ref: 'apley10-ch19' }
+    ]
+  },
+  {
+    id: 'hip-oa-treatment', title: 'Hip OA: non-surgical care or replacement?', topic: 'hip-osteoarthritis-tha',
+    summary: 'When to refer for a hip replacement.', start: 'core',
+    nodes: [
+      { id: 'core', q: 'Has the patient had education, exercise, weight advice, a walking stick and physiotherapy?', options: [{ label: 'No', to: 'start' }, { label: 'Yes', to: 'impact' }] },
+      { id: 'start', result: 'Start the basic treatments first: education, exercise (strength, range, pelvic stability), weight loss if needed, stick in the opposite hand, check leg length and footwear. Add pain relief step by step.', tone: 'ok', ref: 'nice-ng226' },
+      { id: 'impact', q: 'Is there severe pain on movement, pain at rest or at night, loss of sleep, reduced walking distance or limited daily activity?', options: [{ label: 'Yes, unacceptable despite treatment', to: 'tha' }, { label: 'No, manageable', to: 'review' }] },
+      { id: 'review', result: 'Continue non-surgical care and review. Hip OA can worsen quickly over weeks to months, so ask the patient to return if symptoms change.', tone: 'ok', ref: 'apley10-ch5' },
+      { id: 'tha', result: 'Refer for hip replacement. Do not exclude anyone because of age, sex, smoking, comorbidity or weight; explain that these change the risk. Discuss realistic expectations and that younger patients face a higher chance of revision (1 in 3 under 50, 1 in 20 at 70 and over).', tone: 'op', ref: 'apley10-ch19' }
+    ]
+  },
+  {
     id: 'nail-choice', title: 'Which nail? Choose by site', topic: 'intramedullary-nails',
     summary: 'From fracture site to type of nail.', start: 'site',
     nodes: [
