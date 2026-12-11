@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP, CATEGORY_MAP } from '../content';
-import type { Block, Section, Topic } from '../content';
+import type { Topic } from '../content';
 import { BlockView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
+import { hasDetailedContent, sectionHasMore, visibleBlocks } from '../content/mode';
 import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
 import { StatusBadge, VerifyCard } from '../components/Verify';
 
-const visible = (s: Section, mode: 'quick' | 'detailed'): Block[] =>
-  mode === 'detailed' ? [...s.quick, ...(s.detailed ?? [])] : [...s.quick, ...(s.detailed ?? []).filter((b) => b.always)];
+const visible = visibleBlocks;
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -78,6 +78,7 @@ export function TopicPage() {
   if (!topic) return <NotFound />;
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
   const sections = topic.sections ?? [];
+  const hasDetailed = hasDetailedContent(topic);
 
   return (
     <div className="page topic">
@@ -92,7 +93,7 @@ export function TopicPage() {
             {topic.updated && <span className="pill">Updated {topic.updated}</span>}
           </div>
 
-          <div className="mode">
+          {hasDetailed && <div className="mode">
             <div className="mode-label">Choose your reading mode</div>
             <div className="segmented" role="tablist">
               <button role="tab" aria-selected={mode === 'quick'} className={mode === 'quick' ? 'on' : ''} onClick={() => setMode('quick')}>
@@ -102,7 +103,7 @@ export function TopicPage() {
                 <Icon name="BookOpen" size={16} /><span><b>Detailed</b><small>Comprehensive learning</small></span>
               </button>
             </div>
-          </div>
+          </div>}
 
           {topic.keyPoints && (
             <div className="keypoints">
@@ -124,7 +125,7 @@ export function TopicPage() {
               {s.kind === 'references'
                 ? <References topic={topic} />
                 : visible(s, mode).map((b, j) => <BlockView key={j} b={b} />)}
-              {mode === 'quick' && (s.detailed?.some((b) => !b.always) ?? false) && (
+              {mode === 'quick' && sectionHasMore(s) && (
                 <button className="more-link" onClick={() => setMode('detailed')}>More in Detailed mode <Icon name="ArrowRight" size={14} /></button>
               )}
             </section>

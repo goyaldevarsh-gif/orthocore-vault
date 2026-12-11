@@ -25,7 +25,7 @@ export function BlockView({ b }: { b: Block }) {
           <div className="tbl-scroll">
             <table>
               <thead><tr>{b.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-              <tbody>{b.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+              <tbody>{b.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} data-label={b.head[j]}>{c}</td>)}</tr>)}</tbody>
             </table>
           </div>
           {b.credit && <small className="credit">{b.credit}</small>}
