@@ -19,6 +19,25 @@ export const pelvicRing: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
+  quickCard: {
+    look: [
+      "Perineal, scrotal or vulval bruising, blood at the meatus, wounds of groin, perineum, rectum or vagina; record lumbosacral plexus neurology. Do not spring the pelvis.",
+      "Suspected high-energy fracture: contrast CT head to pelvis with scanogram. Every polytrauma patient also needs a post-binder pelvic X-ray."
+    ],
+    act: [
+      "Pelvic binder at the greater trochanters, ideally before hospital; IV tranexamic acid within an hour; massive transfusion protocol if unstable; unstable patients go to a major trauma centre.",
+      "Still bleeding: exclude chest, abdomen and external sources, then pre-peritoneal packing or angioembolisation. External fixation if early definitive surgery is not possible.",
+      "Stable (Tile A, LC I): non-operative, weight bear as tolerated. Unstable ring: reconstruct within 72 hours of physiological stability."
+    ],
+    flags: [
+      "APC III, LC III, vertical shear and combined patterns bleed massively.",
+      "Open wound of perineum, anus or rectum: urgent surgical assessment, possible defunctioning stoma."
+    ],
+    numbers: [
+      "Binder off ideally within 24 hours of injury.",
+      "APC I symphysis widening under 2.5 cm; APC II over 2.5 cm with posterior ligaments intact."
+    ]
+  },
   keyPoints: [
     'Suspected pelvic bleeding: binder at the level of the greater trochanters, ideally before hospital (BOAST, Apley).',
     'Tranexamic acid within an hour if possible; unstable patients get blood under the massive transfusion protocol (BOAST).',

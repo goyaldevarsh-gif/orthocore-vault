@@ -17,6 +17,25 @@ export const dressings: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Practical guide', 'NICE NG125'],
+  quickCard: {
+    look: [
+      "Same-day review if spreading redness or warmth, pus or foul smell, wound edges separating, black or dusky edges, exposed implant, bone or tendon, or fever.",
+      "Match four things: wound size, moisture, infection, and the surrounding skin; re-choose at each change."
+    ],
+    act: [
+      "Use aseptic non-touch technique; clean post-operative wounds first, infected ones last; one swab one wipe, saline for cleaning.",
+      "Clean closed incision: simple absorbent dressing, leave alone if dry; shower from 48 hours; cavity or heavy exudate: alginate; moderate exudate: foam; dry or sloughy: hydrogel.",
+      "Open fracture: remove gross contamination only, photograph, saline gauze and occlusive film."
+    ],
+    flags: [
+      "No topical antimicrobials on primary-intention wounds; no Eusol and gauze or mercuric antiseptics.",
+      "Hydrogen peroxide never into a closed cavity or sinus; chlorhexidine not into open wounds."
+    ],
+    numbers: [
+      "Saline for the first 48 hours; tap water after 48 hours only if the wound has separated or was opened to drain pus.",
+      "Hydrocolloid can stay up to 7 days."
+    ]
+  },
   keyPoints: [
     'Clean wounds first, infected wounds last. Aseptic non-touch technique for every change.',
     'Saline is the cleaning fluid for the first 48 hours; patients may shower after 48 hours (NICE).',

@@ -18,6 +18,24 @@ export const pressureUlcers: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE CG179', 'NPIAP'],
+  quickCard: {
+    look: [
+      "Document a risk assessment on admission (Braden, Waterlow or Norton with clinical judgement); check pressure areas for colour change, heat, firmness and moisture; test non-blanching erythema.",
+      "Categorise any ulcer (NPUAP-EPUAP) at each assessment; record surface area and depth."
+    ],
+    act: [
+      "Reposition at least every 6 hours if at risk and every 4 hours if high risk; high-specification foam mattress; offload heels.",
+      "Warm, moist healing dressings for category 2–4; autolytic debridement; nutritional supplements only for a deficiency.",
+      "Antibiotics only for systemic sepsis, spreading cellulitis or osteomyelitis."
+    ],
+    flags: [
+      "No skin massage; no gauze, routine antiseptics, electrotherapy or hyperbaric oxygen.",
+      "Do not remove stable eschar on a heel or ischaemic limb; deep tissue injury may evolve."
+    ],
+    numbers: [
+      "NPIAP stages: 1 non-blanchable, 2 partial thickness, 3 full thickness, 4 exposed deeper structures, plus unstageable and deep tissue injury."
+    ]
+  },
   keyPoints: [
     'Assess risk on admission and whenever the condition changes. Use a validated scale (Braden, Waterlow or Norton) with clinical judgement.',
     'Reposition at least every 6 hours if at risk and at least every 4 hours if high risk, and record the frequency.',

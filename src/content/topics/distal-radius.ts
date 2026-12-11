@@ -13,6 +13,25 @@ export const distalRadius: Topic = {
   review: { status: 'draft' },
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
+  quickCard: {
+    look: [
+      "Fall on outstretched hand or high energy. Check skin (a wound means open fracture), median nerve and pulse before and after reduction; look at scaphoid, elbow and DRUJ.",
+      "PA and true lateral wrist; CT if the joint surface is unclear. Repeat X-ray at 1–2 weeks if the pattern is unstable."
+    ],
+    act: [
+      "Stable and undisplaced: removable support or cast, early movement. Displaced: closed reduction under regional anaesthesia and a moulded cast, then decide from the check film.",
+      "Under 65: fix if shortening >3 mm, dorsal tilt >10° or articular step >2 mm. 65 and over: fixation does not improve long-term outcome (AAOS/ASSH).",
+      "Volar-displaced fractures are unstable: consider plating. Fracture clinic within 72 h."
+    ],
+    flags: [
+      "Increasing median nerve symptoms after injury or reduction: acute carpal tunnel, urgent senior review and decompression.",
+      "Later: cannot lift the thumb (EPL rupture); pain out of proportion (CRPS)."
+    ],
+    numbers: [
+      "Normal: radial inclination ~23°, radial height ~12 mm, volar tilt ~11°, ulnar variance about neutral.",
+      "Operate within 72 h for intra-articular and within 1 week for extra-articular fractures."
+    ]
+  },
   keyPoints: [
     'Measure four things on the X-ray: radial height, radial inclination, volar (palmar) tilt and articular step.',
     'Under 65: operate if shortening >3 mm, dorsal tilt >10° or step-off >2 mm (AAOS/ASSH, moderate).',

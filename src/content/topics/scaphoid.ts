@@ -19,6 +19,25 @@ export const scaphoid: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE NG38'],
+  quickCard: {
+    look: [
+      "Snuffbox fullness and tenderness, scaphoid tubercle tenderness, pain on axial compression; the wrist may look normal.",
+      "MRI first-line for a suspected scaphoid fracture (NICE). Otherwise scaphoid series, immobilise and repeat X-ray at 2 weeks; CT to confirm union."
+    ],
+    act: [
+      "Undisplaced waist: cast from upper forearm to just short of the MCP joints for 6–8 weeks, or a percutaneous screw for an earlier return to work or sport.",
+      "Review at 6–8 weeks: non-tender and healed, free the wrist; still tender, 4 more weeks. Delayed union: bone graft and fixation.",
+      "Displaced: reduce and fix with a compression screw. Proximal pole: consider early fixation."
+    ],
+    flags: [
+      "Proximal pole: high risk of non-union and avascular necrosis; a dense proximal fragment at 2–3 months suggests AVN.",
+      "Non-union signs: ring sign on PA and DISI on the lateral."
+    ],
+    numbers: [
+      "Undisplaced waist: about 90% heal in plaster.",
+      "Tubercle fractures heal with 4–6 weeks of cast."
+    ]
+  },
   keyPoints: [
     'About 75% of carpal fractures (Apley). The first X-ray is often normal.',
     'Examine: snuffbox fullness and tenderness, tubercle tenderness, pain on axial compression.',

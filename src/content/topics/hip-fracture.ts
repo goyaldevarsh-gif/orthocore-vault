@@ -20,6 +20,25 @@ export const hipFracture: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE CG124'],
+  quickCard: {
+    look: [
+      "Fall, groin or hip pain, cannot weight-bear; displaced means a short, externally rotated leg. Ask why they fell.",
+      "AP pelvis and lateral hip; MRI if suspected but X-rays are normal (CT if MRI is not available within 24 h)."
+    ],
+    act: [
+      "Immediate analgesia (paracetamol, opioids, consider a fascia iliaca block). No NSAIDs. Screen for delirium.",
+      "Operate on the day of admission or the next day. Displaced intracapsular: arthroplasty. Trochanteric: sliding hip screw. Reverse oblique and subtrochanteric: nail.",
+      "Full weight bearing straight after surgery; physiotherapy the day after."
+    ],
+    flags: [
+      "Subtrochanteric fracture: think pathological or atypical (bisphosphonate) fracture.",
+      "Young patient with a displaced neck fracture: urgent anatomical reduction and fixation."
+    ],
+    numbers: [
+      "Mortality rises when surgery is delayed beyond 24–36 h.",
+      "Tip–apex distance under 25 mm; Garden alignment index 155–180° on the AP view."
+    ]
+  },
   keyPoints: [
     'Operate on the day of admission or the day after; fix what is correctable without delaying surgery (NICE).',
     'Displaced intracapsular: arthroplasty. Total hip replacement for the independent, active patient expected to live beyond 2 years (NICE).',

@@ -17,6 +17,23 @@ export const wardRound: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['RCP/RCN 2021'],
+  quickCard: {
+    look: [
+      "Before: hold a board round to prioritise patients, have handover information and results ready, gather the patient’s questions, arrange translation if needed.",
+      "Plan the round to avoid clashes and interruptions; tell patients what it is for and when."
+    ],
+    act: [
+      "RCP 2021 steps: roles, confirm diagnosis and problems, address the patient’s concerns, review progress, confirm escalation plans, check safety including medication review, summarise, act, teach, revise the plan with the patient, record.",
+      "At eye level with the patient; confirm understanding; give a short written summary; protect privacy and dignity."
+    ],
+    flags: [
+      "Escalation plans and safety checks (including medication review) are part of every review.",
+      "Friday: senior-led, longer round with documented weekend plans; senior handover when consultant responsibility rotates."
+    ],
+    numbers: [
+      "Afternoon huddle to find patients who can go home today or tomorrow."
+    ]
+  },
   keyPoints: [
     'Prepare first: results ready, questions from the patient gathered, a board round to prioritise.',
     'Keep rounds to about 120–150 minutes or build in breaks.',

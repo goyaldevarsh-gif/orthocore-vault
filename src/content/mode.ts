@@ -15,22 +15,34 @@ const KEEP_RECS: Section['kind'][] = ['guidelines'];
  */
 export function quickSummary(s: Section): Block[] {
   const all = s.quick;
-  if (all.length <= 1 || s.kind === 'guide') return all; // practical guides are already step-by-step
+  if (all.length <= 1) return all;
   const keep = all.filter((b) => ESSENTIAL.includes(b.t) || (b.t === 'rec' && KEEP_RECS.includes(s.kind)) || ((b.t === 'figure' || b.t === 'table') && KEEP_VISUALS.includes(s.kind)));
   return keep.length ? keep : all.slice(0, 1);
 }
 
 const hasOwnDetailed = (s: Section) => (s.detailed ?? []).length > 0;
 
+/**
+ * Quick view when the topic opens with a Quick card: the card is the summary, so each section keeps
+ * only red-flag boxes (warnings, pearls) and the tables and figures of classification and decision
+ * sections. Sections with nothing left are hidden.
+ */
+function underCard(s: Section): Block[] {
+  const all = [...s.quick, ...(hasOwnDetailed(s) ? (s.detailed ?? []).filter((b) => b.always) : [])];
+  return all.filter((b) => b.t === 'warn' || b.t === 'pearl' || ((b.t === 'figure' || b.t === 'table') && KEEP_VISUALS.includes(s.kind)));
+}
+
 /** Blocks of a section shown in a reading mode. */
-export const visibleBlocks = (s: Section, mode: 'quick' | 'detailed'): Block[] => {
+export const visibleBlocks = (s: Section, mode: 'quick' | 'detailed', hasCard = false): Block[] => {
+  if (mode === 'quick' && hasCard && s.kind !== 'references') return underCard(s);
   if (hasOwnDetailed(s)) return mode === 'detailed' ? [...s.quick, ...(s.detailed ?? [])] : [...s.quick, ...(s.detailed ?? []).filter((b) => b.always)];
   return mode === 'detailed' ? s.quick : quickSummary(s);
 };
 
 /** Section has something extra to show in Detailed. */
-export const sectionHasMore = (s: Section): boolean =>
-  hasOwnDetailed(s) ? (s.detailed ?? []).some((b) => !b.always) : quickSummary(s).length < s.quick.length;
+export const sectionHasMore = (s: Section, hasCard = false): boolean =>
+  hasCard ? underCard(s).length < s.quick.length + (s.detailed ?? []).length
+  : hasOwnDetailed(s) ? (s.detailed ?? []).some((b) => !b.always) : quickSummary(s).length < s.quick.length;
 
 /** True when switching to Detailed would show something more somewhere in the topic. */
-export const hasDetailedContent = (t: Pick<Topic, 'sections'>): boolean => (t.sections ?? []).some(sectionHasMore);
+export const hasDetailedContent = (t: Pick<Topic, 'sections' | 'quickCard'>): boolean => (t.sections ?? []).some((s) => sectionHasMore(s, !!t.quickCard));

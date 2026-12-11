@@ -18,6 +18,25 @@ export const clavicle: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['AAOS 2023', 'Neer'],
+  quickCard: {
+    look: [
+      "Arm held to the chest, subcutaneous lump; check the skin over any sharp fragment and the pulse. Pneumothorax, vessel and plexus injury are very rare.",
+      "AP plus 30° cephalic tilt; extra views for the lateral third; image the SC joint (CT) for medial fractures."
+    ],
+    act: [
+      "Midshaft, undisplaced: sling 1–3 weeks then mobilise. Do not use a figure-of-eight bandage.",
+      "Adult isolated displaced midshaft: fixation gives higher union and better early outcomes (AAOS 2023, strong). Nail and single plate give equivalent results.",
+      "Lateral displaced (CC torn): fixation often advised; lateral locking plate may do better than a hook plate. Medial: usually non-operative; avoid K-wires."
+    ],
+    flags: [
+      "Medial fracture with displacement threatening mediastinal structures.",
+      "Lateral third can be confused with ACJ injury; displacement is underestimated without extra views."
+    ],
+    numbers: [
+      "Midshaft undisplaced non-union under 5%; displaced 1–15%; lateral 11.5–40%.",
+      "Consider fixation when shortened over 2 cm. Smoking raises non-union; no ultrasound (LIPUS) for acute fractures."
+    ]
+  },
   keyPoints: [
     'Midshaft 69–82%, lateral 21–28%, medial 2–3% of clavicle fractures (Apley).',
     'X-ray: AP plus 30° cephalic tilt.',

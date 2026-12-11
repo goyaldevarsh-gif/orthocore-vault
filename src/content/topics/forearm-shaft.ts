@@ -19,6 +19,25 @@ export const forearmShaft: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['AO Surgery Reference', 'Monteggia', 'Galeazzi'],
+  quickCard: {
+    look: [
+      "Check pulse, hand circulation and nerves; repeat checks for compartment syndrome (pain out of proportion; a pulse does not exclude it). Monteggia: lateral elbow pain; Galeazzi: prominent tender distal ulna.",
+      "Include elbow and wrist on every forearm X-ray; the radial head should point to the capitellum in every view. Tender ulna with a normal film: repeat in 1–2 weeks."
+    ],
+    act: [
+      "Adult both-bone fracture: ORIF with compression plates, separate approach for each bone. Isolated displaced radius: plate.",
+      "Child both-bone: above-elbow cast with the elbow at 90°; flexible nails if 100% displaced or unstable.",
+      "Monteggia (adult or complete ulnar fracture): plate the ulna to full length; open the radial head only if it stays out. Galeazzi: plate the radius, then test the DRUJ."
+    ],
+    flags: [
+      "Compartment syndrome is harder to diagnose under plaster.",
+      "Proximal radius: the posterior interosseous nerve is at risk under the supinator; the Henry approach is safest."
+    ],
+    numbers: [
+      "Children with 2 or more years of growth left: accept up to 20° (distal third), 15° (middle), 10° (proximal) angulation.",
+      "Adults unite in 8–12 weeks; plate removal not before 2 years, and only if symptomatic."
+    ]
+  },
   keyPoints: [
     'Treat the forearm as a ring joint: one broken bone with displacement means a dislocated radioulnar joint. Always X-ray elbow and wrist (Apley).',
     'Adults: open reduction and compression plating; union in 8–12 weeks.',

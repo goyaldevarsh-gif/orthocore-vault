@@ -16,6 +16,25 @@ export const paedsForearm: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE NG38'],
+  quickCard: {
+    look: [
+      "Painful swollen wrist, sometimes dinner-fork deformity; check pulse, hand circulation and nerves. Pain out of proportion means compartment syndrome.",
+      "Include elbow and wrist; the radial head must point to the capitellum in every view. A bowed ulna on the lateral suggests plastic deformation."
+    ],
+    act: [
+      "Torus (buckle) of the distal radius: no rigid cast, discharge after the first assessment (NICE).",
+      "Displaced distal radius: reduce, below-elbow cast, K-wire if off-ended. Greenstick beyond limits: three-point moulded cast and X-ray at 1 week.",
+      "Both-bone shaft: full-length cast with the elbow at 90°; flexible nails if 100% displaced or unstable."
+    ],
+    flags: [
+      "Greenstick fractures redisplace in the cast in about 10%: re-X-ray at 1 week.",
+      "Missed Monteggia (chronic radial head subluxation); avoid repeated forceful manipulation."
+    ],
+    numbers: [
+      "With 2 or more years of growth left: accept 20° distal, 15° middle, 10° proximal third; 100% translation if shortening is under 1 cm.",
+      "Greenstick distal: up to 30° under 10 years, 15° over 10 years."
+    ]
+  },
   keyPoints: [
     'Torus (buckle) fracture: no rigid cast; discharge after first assessment with advice (NICE NG38).',
     'Dorsally displaced distal radius after manipulation: below-elbow cast, or K-wires if completely off-ended (NICE NG38).',

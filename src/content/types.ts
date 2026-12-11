@@ -45,6 +45,17 @@ export type Block =
   /** A link to another screen (a tool or topic). */
   | { t: 'link'; to: string; label: string; sub?: string; always?: boolean };
 
+export interface QuickCard {
+  /** What to look for: history, examination, imaging. */
+  look: string[];
+  /** What to do. */
+  act: string[];
+  /** Red flags: when to escalate. */
+  flags: string[];
+  /** Key numbers: cut-offs, times, doses, angles. */
+  numbers: string[];
+}
+
 export interface Section {
   /** Stable id, one of SECTION_KINDS. Practical guides use 'guide' with their own id and title. */
   kind: SectionKind;
@@ -104,6 +115,8 @@ export interface Topic {
   /** Short tags shown under the title on cards. */
   badges?: string[];
   keyPoints?: string[];
+  /** Quick view: a purpose-written bedside summary, 7-8 lines in four labelled rows. Every line restates something already in the topic. */
+  quickCard?: QuickCard;
   sections?: Section[];
   refs?: string[];
   /** Points the reviewing consultant should check first (shown on the Review checklist). */

@@ -20,6 +20,22 @@ export const npwt: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE MTG43', 'NICE CG179'],
+  quickCard: {
+    look: [
+      "Choose the foam: black polyurethane for deep acute wounds and flaps; white polyvinyl alcohol for tunnels, undermining or painful wounds.",
+      "Closed surgical incisions at high risk of infection: consider PICO."
+    ],
+    act: [
+      "PICO dressings are an option for closed incisions at high risk of surgical site infection (NICE MTG43).",
+      "Open tibial fractures: used for temporary cover of exposed bone before definitive cover (Apley)."
+    ],
+    flags: [
+      "Do not routinely use NPWT for pressure ulcers unless it is needed to reduce dressing changes (NICE CG179)."
+    ],
+    numbers: [
+      "Pressure settings and change intervals are not stated here: follow the device manufacturer and local protocol."
+    ]
+  },
   keyPoints: [
     'A foam dressing sealed with a drape, a tube and a pump lowers pressure over the wound, removes exudate and reduces oedema.',
     'Black foam suits deep acute wounds, deep pressure ulcers and flaps. White foam suits wounds with tunnels, superficial or painful wounds.',

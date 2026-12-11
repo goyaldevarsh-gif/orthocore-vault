@@ -17,6 +17,25 @@ export const primarySurvey: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'NICE NG39'],
+  quickCard: {
+    look: [
+      "<C>ABCDE: catastrophic haemorrhage, airway with in-line spinal immobilisation, breathing, circulation, disability, exposure. Record whether the patient is improving or deteriorating.",
+      "Blunt trauma with suspected multiple injuries: whole-body CT (vertex to mid-thigh after a scanogram); children only the areas needed."
+    ],
+    act: [
+      "Control bleeding with direct pressure; tourniquet only if pressure fails; pelvic binder for suspected pelvic bleeding; IV tranexamic acid as soon as possible.",
+      "Restrict fluids; no crystalloid for active bleeding in hospital; start blood products 1:1 plasma to red cells.",
+      "Unstable and not responding: damage control surgery. Normal haemodynamics: definitive surgery."
+    ],
+    flags: [
+      "Fat embolism within 72 hours of long-bone fractures: breathlessness, confusion, petechiae.",
+      "Crush injury: myoglobinuric renal failure and hyperkalaemia."
+    ],
+    numbers: [
+      "Tranexamic acid not after 3 hours unless hyperfibrinolysis.",
+      "Ready for definitive fixation (Early Appropriate Care): lactate under 4.0 mmol/L, pH 7.25 or more, base excess −5.5 or better."
+    ]
+  },
   keyPoints: [
     'Catastrophic bleeding first: direct pressure, then a tourniquet for a limb if pressure fails; a purpose-made pelvic binder for suspected pelvic bleeding (NICE).',
     'IV tranexamic acid as soon as possible; not after 3 hours unless there is hyperfibrinolysis (NICE).',

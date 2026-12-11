@@ -19,6 +19,24 @@ export const traction: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Practical guide', 'Step by step'],
+  quickCard: {
+    look: [
+      "Traction pulls a long bone straight and out to length; it cannot hold a fracture still. Main uses: femoral shaft fractures awaiting fixation, children’s femoral fractures, hip dislocation after reduction awaiting surgery.",
+      "Every check: weights hang free, pulses, capillary refill, sensation and toe movement; skin at the ring, tapes, fibular neck and heel; pin sites clean and dry."
+    ],
+    act: [
+      "Skin traction: tapes on both sides, spreader bar about 10 cm beyond the heel, pad the malleoli; short term only. Skeletal traction for more than a few days or heavier weights.",
+      "Tibial pin: 2 cm posterior to the tibial tuberosity, lateral side, drive lateral to medial; keep the supporting hand away from the exit.",
+      "Thomas splint: size to the uninjured thigh plus 5 cm, seat the ring at the ischial tuberosity, medial cord under and lateral cord over the bar."
+    ],
+    flags: [
+      "Foot drop and numb first web space: common peroneal nerve; do not let the limb roll into external rotation.",
+      "Never use gallows traction over 12 kg body weight; do not use skin traction on broken skin."
+    ],
+    numbers: [
+      "Skin traction maximum 4–5 kg; adult femur skeletal 8–10 kg; Thomas splint on the ward about 3 kg; infant gallows no more than 2 kg."
+    ]
+  },
   keyPoints: [
     'Today traction is mostly a bridge to fixation: it eases pain and bleeding and holds length, but cannot hold a fracture still.',
     'Skin traction takes no more than 4–5 kg. Heavier pull, or traction for more than a few days, needs a skeletal pin.',

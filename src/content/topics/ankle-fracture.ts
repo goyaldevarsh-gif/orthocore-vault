@@ -20,6 +20,25 @@ export const ankleFracture: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST'],
+  quickCard: {
+    look: [
+      "Twisting injury. Note diabetes, neuropathy, smoking, vascular disease. Check skin (tenting, blisters), pulses and sensation before and after reduction; palpate both malleoli, the whole fibula and the 5th metatarsal base.",
+      "True lateral and mortise views; image the whole leg if Maisonneuve is possible; CT for a posterior malleolar fragment."
+    ],
+    act: [
+      "Reduce and splint a deformed ankle urgently; repeat the neurovascular check and X-ray afterwards.",
+      "Stable (isolated Weber A, or Weber B with a congruent mortise): support or boot, weight bear as tolerated.",
+      "Unstable and under 60: fix on the day of injury or the next day (elevate and wait if swollen). Over 60: close contact casting is an alternative if the reduction holds."
+    ],
+    flags: [
+      "Tented skin or an open wound is an emergency; open unstable injuries follow open fracture principles.",
+      "Diabetes or neuropathy: more wound and cast skin problems."
+    ],
+    numbers: [
+      "Medial clear space wider than the space above the talus (about 4 mm) means deltoid injury.",
+      "AIM trial (over 60): casting vs surgery gave the same function; wound problems 1% vs 10%, malunion 15% vs 3%."
+    ]
+  },
   keyPoints: [
     'The question is stability: is the talus square in the mortise and does it stay there?',
     'A dislocated or visibly deformed ankle is reduced and splinted at once, before X-ray if the skin is threatened.',

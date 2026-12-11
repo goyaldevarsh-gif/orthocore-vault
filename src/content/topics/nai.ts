@@ -16,6 +16,24 @@ export const nai: Topic = {
   ],
   updated: '2026-12-10',
   badges: ['NICE CG89', 'NICE NG38'],
+  quickCard: {
+    look: [
+      "Fractures without a bone condition, with no explanation or an unsuitable one, of different ages, or occult on X-ray. Hand, ligature or implement-shaped bruises; bruising on non-bony areas; unexplained burns or scalds.",
+      "Look on every X-ray for other fractures of different ages, severe metaphyseal change, periosteal new bone. Repeated attendances or a distant unit; history that does not fit the mechanism."
+    ],
+    act: [
+      "Consider: discuss with a more experienced colleague or community paediatrician, gather information from other agencies, arrange a review.",
+      "Suspect: refer to children’s social care under local safeguarding arrangements.",
+      "Treat the fracture as usual; safeguarding runs alongside. Document every action and outcome."
+    ],
+    flags: [
+      "Femoral fracture in a child who is not yet walking or talking: address NAI before discharge.",
+      "Humeral fracture under 3 years; diaphyseal femur fracture in any child."
+    ],
+    numbers: [
+      "NICE CG89: consider means one possible explanation; suspect means serious concern, not proof."
+    ]
+  },
   keyPoints: [
     'Suspect maltreatment with any fracture when there is no bone-fragility condition and the explanation is absent or does not fit (NICE CG89).',
     'Red flags: fractures of different ages, occult fractures on X-ray, a story that does not match the injury, non-walking child with a long-bone fracture.',
