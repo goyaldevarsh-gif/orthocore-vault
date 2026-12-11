@@ -46,7 +46,6 @@ const STUBS: Stub[] = [
   ['ankle-fracture', 'Ankle Fracture', 'lower-limb', 'Ankle & Foot'],
   ['calcaneus-fracture', 'Calcaneus Fracture', 'lower-limb', 'Ankle & Foot'],
   ['pelvic-ring-injury', 'Pelvic Ring Injury', 'pelvis', 'Pelvis'],
-  ['acetabular-fracture', 'Acetabular Fracture', 'pelvis', 'Pelvis'],
   ['cervical-spine-injury', 'Cervical Spine Injury', 'spine-trauma', 'Spine'],
   ['thoracolumbar-fracture', 'Thoracolumbar Fracture', 'spine-trauma', 'Spine'],
   ['primary-survey', 'Primary Survey & Damage Control', 'polytrauma', 'Emergency', ['ATLS']],
