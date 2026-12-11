@@ -283,6 +283,21 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'acetabular-pathway', title: 'Acetabular fracture: what to do', topic: 'acetabular-fracture',
+    summary: 'From the first look to the plan.', start: 'dis',
+    nodes: [
+      { id: 'dis', q: 'Is the hip dislocated, or is the leg short and internally rotated?', options: [{ label: 'Yes', to: 'red' }, { label: 'No', to: 'shock' }] },
+      { id: 'red', result: 'Reduce the hip urgently. Check the sciatic nerve before and after. Then image (AP pelvis and CT) and refer.', tone: 'warn', ref: 'mcrae4-ch16' },
+      { id: 'shock', q: 'Is the patient in shock?', options: [{ label: 'Yes', to: 'binder' }, { label: 'No', to: 'disp' }] },
+      { id: 'binder', result: 'Resuscitate. Look for other injuries. A binder is not for an isolated acetabular fracture, but is acceptable if there is a combined pelvic ring injury with instability.', tone: 'warn', ref: 'mcrae4-ch16' },
+      { id: 'disp', q: 'On AP pelvis, Judet views and CT: is the fracture undisplaced or minimally displaced, or a both-column fracture with secondary congruence?', options: [{ label: 'Yes', to: 'cons' }, { label: 'No, displaced', to: 'age' }] },
+      { id: 'cons', result: 'Conservative care. Refer to orthopaedics. Review at 2, 6 and 12 weeks and 6 months with AP pelvis and Judet views.', tone: 'ok', ref: 'mcrae4-ch16' },
+      { id: 'age', q: 'Is the patient young, with a displaced fracture and a reconstructable joint?', options: [{ label: 'Yes', to: 'orif' }, { label: 'No, elderly with severe displacement', to: 'tha' }] },
+      { id: 'orif', result: 'Surgery to restore the joint and pelvic stability. Pick the approach by the main displacement: front (Stoppa or ilio-inguinal) or back (Kocher–Langenbeck).', tone: 'op', ref: 'mcrae4-ch16' },
+      { id: 'tha', result: 'Consider fixing the major elements and a total hip replacement, in one stage or two.', tone: 'op', ref: 'mcrae4-ch16' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
