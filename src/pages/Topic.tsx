@@ -111,6 +111,7 @@ export function TopicPage() {
 
           {mode === 'quick' && topic.quickCard && (
             <div className="qcard" aria-label="Quick summary">
+              {topic.quickCard.basis && <div className="qbasis"><Icon name="ShieldCheck" size={14} style={{ verticalAlign: "-2px", marginRight: 4 }} /><b>Guideline summary</b> · {topic.quickCard.basis}</div>}
               {([['look', 'Look for', 'Search'], ['act', 'Do', 'Zap'], ['flags', 'Red flags', 'TriangleAlert'], ['numbers', 'Key numbers', 'Gauge']] as const).map(([k, label, icon]) => (
                 topic.quickCard![k].length > 0 && (
                   <div key={k} className={`qrow q-${k}`}>

@@ -439,6 +439,26 @@ export const REFERENCES: Reference[] = [
     id: 'maxwell-nhfs-2008', short: 'Maxwell, BJA 2008', kind: 'review', year: 2008,
     citation: 'Maxwell MJ, Moran CG, Moppett IK. Development and validation of a preoperative scoring system to predict 30 day mortality in patients undergoing hip fracture surgery. Br J Anaesth. 2008;101(4):511–517.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/18723517/'
+  },
+  {
+    id: 'aaos-hip-2021', short: 'AAOS Hip Fracture CPG 2021', kind: 'guideline', year: 2021,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Hip Fractures in Older Adults: evidence-based clinical practice guideline. Rosemont (IL): AAOS; December 3, 2021. Strong and moderate recommendations as listed in the AAOS OrthoGuidelines infographic.',
+    url: 'https://www.aaos.org/quality/quality-programs/hip-fractures-in-older-adults/'
+  },
+  {
+    id: 'shen-pauwels-2016', short: 'Shen, JOSR 2016', kind: 'review', year: 2016,
+    citation: 'Shen M, Wang C, Chen H, Rui YF, Zhao S. An update on the Pauwels classification. J Orthop Surg Res. 2016;11:161. doi:10.1186/s13018-016-0498-3. Open access, CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085'
+  },
+  {
+    id: 'rizkalla-rt-2019', short: 'Rizkalla, CORR 2019', kind: 'review', year: 2019,
+    citation: 'Rizkalla JM, Nimmons SJB, Jones AL. Classifications in Brief: The Russell-Taylor classification of subtrochanteric hip fracture. Clin Orthop Relat Res. 2019;477(1):257–261. doi:10.1097/CORR.0000000000000505. Also describes the Seinsheimer classification (1978).',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6345285'
+  },
+  {
+    id: 'ao-pertroch-lateral-wall', short: 'AO Surgery Reference, 31A', kind: 'reference', year: 2024,
+    citation: 'AO Foundation. AO Surgery Reference: proximal femur, trochanteric fracture, simple pertrochanteric (31A1/31A2; lateral wall thickness under 20.5 mm = A2, after Hsu et al. 2013). Page accessed December 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-two-part/definition'
   }
 ];
 
