@@ -356,6 +356,34 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'cervical-myelopathy-pathway', title: 'Clumsy hands, stiff legs: cervical myelopathy?', topic: 'cervical-myelopathy',
+    summary: 'From the signs to MRI and the decision to decompress.', start: 'signs',
+    nodes: [
+      { id: 'signs', q: 'Hand clumsiness, unsteady gait, or numbness, with upper motor neuron signs (brisk reflexes, clonus, Hoffmann or Trömner sign)?', options: [{ label: 'Yes', to: 'acute' }, { label: 'Symptoms but no clear signs', to: 'mri' }] },
+      { id: 'acute', q: 'Is it acute and severe, or rapidly getting worse?', options: [{ label: 'Yes', to: 'emerg' }, { label: 'No, slow', to: 'mri' }] },
+      { id: 'emerg', result: 'Surgical emergency. Urgent MRI and immediate decompression. Do not manipulate or apply traction.', tone: 'warn', ref: 'apley10-ch17' },
+      { id: 'mri', q: 'MRI (X-ray canal under 11 mm or Pavlov ratio under 0.8 suggests stenosis). Is there cord compression?', options: [{ label: 'Yes, and progressing', to: 'surg' }, { label: 'Yes, mild and stable', to: 'cons' }, { label: 'No', to: 'other' }] },
+      { id: 'surg', result: 'Consider decompression (anterior or posterior). It usually stops further decline and improves neurological outcome.', tone: 'op', ref: 'apley10-ch17' },
+      { id: 'cons', result: 'Conservative care: analgesics, collar, isometric exercises, gait training. Track with the JOA score. Avoid manipulation and traction. Watch closely: progression is unpredictable.', tone: 'ok', ref: 'apley10-ch17' },
+      { id: 'other', result: 'Look for another cause: multiple sclerosis (episodic), ALS (purely motor), syringomyelia, spinal cord tumour. Consider nerve conduction studies.', tone: 'warn', ref: 'apley10-ch17' }
+    ]
+  },
+  {
+    id: 'lumbar-stenosis-pathway', title: 'Leg pain on walking: lumbar stenosis?', topic: 'lumbar-spinal-stenosis',
+    summary: 'Spinal or vascular claudication, then the plan.', start: 'rel',
+    nodes: [
+      { id: 'rel', q: 'Is the pain relieved only by sitting, squatting or leaning forward, and easier going uphill?', options: [{ label: 'Yes', to: 'pulse' }, { label: 'No, relieved by a short rest standing', to: 'vasc' }] },
+      { id: 'vasc', result: 'Think of vascular claudication (also worse uphill or on a stationary bicycle). Check pedal pulses and trophic skin changes. Also exclude hip disease and peripheral neuropathy.', tone: 'warn', ref: 'apley10-ch18' },
+      { id: 'pulse', q: 'Pedal pulses present and no trophic skin changes?', options: [{ label: 'Yes', to: 'img' }, { label: 'No', to: 'both' }] },
+      { id: 'both', result: 'The older patient may have both spinal and arterial claudication. Assess both before surgery.', tone: 'warn', ref: 'apley10-ch18' },
+      { id: 'img', q: 'AP and lateral lumbar and AP pelvis X-rays, then MRI. Is there stenosis that fits the symptoms?', options: [{ label: 'Yes', to: 'sev' }, { label: 'No', to: 'rethink' }] },
+      { id: 'rethink', result: 'Canal size alone does not correlate reliably with symptoms. Re-examine for hip disease, neuropathy and vascular causes.', tone: 'warn', ref: 'apley10-ch18' },
+      { id: 'sev', q: 'Short symptoms with moderate pain?', options: [{ label: 'Yes', to: 'cons' }, { label: 'No: failed conservative care, lost daily activities or severe neurological symptoms', to: 'op' }] },
+      { id: 'cons', result: 'Reassure and educate, paracetamol and NSAIDs, non-impact exercise, activity change, epidural steroid injection.', tone: 'ok', ref: 'apley10-ch18' },
+      { id: 'op', result: 'Posterior decompression (laminectomy for central stenosis, undercutting facetectomy for lateral recess). Add fusion for slip, scoliosis, kyphosis, foraminal stenosis or instability. Excise under 50% of the facet.', tone: 'op', ref: 'apley10-ch18' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [

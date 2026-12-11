@@ -228,7 +228,7 @@ export const REFERENCES: Reference[] = [
   },
   {
     id: 'apley10-ch18', short: 'Apley 10e, ch. 18', kind: 'textbook', year: 2018,
-    citation: 'The back. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 18, pp. 514–518, Boxes 18.1 and 18.3.'
+    citation: 'The back. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 18, pp. 514–518 (Boxes 18.1 and 18.3) and 524–526 (spinal stenosis).'
   },
   {
     id: 'aaos-cts-2024', short: 'AAOS CTS CPG 2024', kind: 'guideline', year: 2024,
@@ -575,6 +575,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'mcrae4-ch22', short: 'McRae 4e, ch. 22', kind: 'textbook', year: 2024,
     citation: 'Foot: radiographic assessment, calcaneal fractures, midfoot fractures and tarsometatarsal (Lisfranc) injuries. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 22, pp. 531–554.'
+  },
+  {
+    id: 'apley10-ch17', short: 'Apley 10e, ch. 17', kind: 'textbook', year: 2018,
+    citation: 'The neck: spinal stenosis and cervical myelopathy. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 17, pp. 475–478 (Box 17.1).'
   },
   {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
