@@ -298,6 +298,22 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'hand-fracture-pathway', title: 'Hand or finger injury: what next?', topic: 'metacarpal-fracture',
+    summary: 'Open or rotated, joint injury, then splint and follow-up.', start: 'open',
+    nodes: [
+      { id: 'open', q: 'Is the injury open, or is there a wound over the knuckle (possible fight bite), or a tendon or nerve injury?', options: [{ label: 'Yes', to: 'ortho' }, { label: 'No', to: 'rot' }] },
+      { id: 'ortho', result: 'Refer to orthopaedics or the hand service. Clean the wound, check tendon and nerve function, and splint.', tone: 'warn', ref: 'mcrae4-ch13' },
+      { id: 'rot', q: 'With the fingers flexed, does any finger point away from the scaphoid (or do the nails sit at different angles)?', options: [{ label: 'Yes, rotated', to: 'rotres' }, { label: 'No', to: 'joint' }] },
+      { id: 'rotres', result: 'Rotational deformity. Refer to orthopaedics. It usually needs reduction and fixation.', tone: 'warn', ref: 'mcrae4-ch13' },
+      { id: 'joint', q: 'Is a joint dislocated or is the fracture into a joint?', options: [{ label: 'Dislocated joint', to: 'dis' }, { label: 'Fracture into the joint', to: 'art' }, { label: 'Neither', to: 'angle' }] },
+      { id: 'dis', result: 'Reduce under a block (traction and push the base of the phalanx back). Repeat the X-ray. Stable and congruent: buddy strap 2 weeks, then active movement. Not congruent or irreducible: refer.', tone: 'op', ref: 'mcrae4-ch13' },
+      { id: 'art', result: 'Thumb base (Bennett or Rolando) or phalanx condylar fracture. Minimal displacement: splint, fracture clinic. Displaced: orthopaedics for k-wires, screws or plates.', tone: 'op', ref: 'mcrae4-ch13' },
+      { id: 'angle', q: 'Metacarpal fracture: angulation within the limit (neck: index and middle 20°, ring and little 45°; shaft: about 20°)?', options: [{ label: 'Yes, or a phalanx or tuft fracture', to: 'mob' }, { label: 'No, more angulated', to: 'red' }] },
+      { id: 'mob', result: 'Buddy strap or position-of-safety splint. Early movement. Review at 1 week. Mallet finger: continuous mallet splint 6 weeks.', tone: 'ok', ref: 'mcrae4-ch13' },
+      { id: 'red', result: 'Reduce under a metacarpal block (flex the MCP and push the head). Position-of-safety splint 3 weeks, sling, fracture clinic. If it will not hold or residual angulation over 20°, refer.', tone: 'op', ref: 'mcrae4-ch13' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [

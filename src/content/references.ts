@@ -569,6 +569,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Acetabulum: anatomy, assessment, Judet and Letournel classification, management, surgical approaches and complications. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 16, pp. 343–352.'
   },
   {
+    id: 'mcrae4-ch13', short: 'McRae 4e, ch. 13', kind: 'textbook', year: 2024,
+    citation: 'Hand: examination, immobilisation of hand injuries, metacarpal and phalangeal fractures, mallet and rugger jersey finger, thumb and finger joint dislocations. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 13, pp. 263–288.'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },
