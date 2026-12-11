@@ -701,6 +701,11 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.boa.ac.uk/resource/boast-assessment-of-the-spine-in-the-trauma-patient.html'
   },
   {
+    id: 'aaos-peds-femur-2026', short: 'AAOS Paediatric Femur CPG 2026', kind: 'guideline', year: 2026,
+    citation: 'American Academy of Orthopaedic Surgeons. Clinical Practice Guideline on the Treatment of Pediatric Diaphyseal Femur Fractures. Rosemont (IL): AAOS; published 24 August 2026.',
+    url: 'https://aaos.org/quality/quality-programs/pediatric-diaphyseal-femur-fractures'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

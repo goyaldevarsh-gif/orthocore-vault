@@ -12,6 +12,7 @@ export const tibialShaft: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, AO, OTA, BOA or NICE guideline with graded recommendations was found for adult tibial shaft fractures; content rests on the book source and the open-fracture standards (BOAST 2017, AAOS 2022 in the open-fracture topic). Add evidence levels if a guideline is found.',
     'All management lines are from Apley 10e ch. 31. For open fractures, the BOAST open fracture standard (see Open Fracture Management) takes priority.',
     'Antibiotic choice (first or second generation cephalosporin or co-amoxiclav, max 72 hours) is as written in Apley; check your local antibiotic policy.'
   ],
