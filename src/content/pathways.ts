@@ -182,6 +182,34 @@ export const PATHWAYS: Pathway[] = [
     ]
   },
   {
+    id: 'nonunion-pathway', title: 'Fracture not healing: what next?', topic: 'nonunion-malunion',
+    summary: 'From the X-ray picture to treatment.', start: 'inf',
+    nodes: [
+      { id: 'inf', q: 'Any sign of infection (pus, sinus, loose implant, raised markers)?', options: [{ label: 'Yes, or possible', to: 'fri' }, { label: 'No', to: 'when' }] },
+      { id: 'fri', result: 'Septic non-union. Use the fracture-related infection pathway before treating the non-union.', tone: 'warn', ref: 'apley10-ch23' },
+      { id: 'when', q: 'Is it delayed union (slow, ends not sclerosed) or non-union (9 months since surgery, no progress for 3 months)?', options: [{ label: 'Delayed union', to: 'delay' }, { label: 'Non-union', to: 'type' }] },
+      { id: 'delay', result: 'Remove the cause. Immobilise enough to stop shear, but encourage muscle exercise and at least partial weight-bearing in the cast or brace. If no callus after 6 months, fix and graft.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'type', q: 'What does the X-ray show at the bone ends?', options: [{ label: 'Exuberant callus, ends enlarged (hypertrophic)', to: 'hyper' }, { label: 'Ends tapered or rounded, no new bone (atrophic)', to: 'atro' }] },
+      { id: 'hyper', result: 'More rigid fixation alone (internal or external) may unite it, if there is no deformity. Functional bracing, prolonged splinting, pulsed electromagnetic fields or low-frequency ultrasound can also be used. Not all need surgery.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'atro', q: 'Is there a large bone gap (die-back)?', options: [{ label: 'No', to: 'graft' }, { label: 'Yes', to: 'iliz' }] },
+      { id: 'graft', result: 'Fixation plus bone graft. Excise the fibrous tissue and the hard sclerotic bone ends, then pack bone graft around the fracture.', tone: 'op', ref: 'apley10-ch23' },
+      { id: 'iliz', result: 'Excise the dead bone and fill the gap by bone advancement (transport), for example with the Ilizarov method.', tone: 'op', ref: 'apley10-ch23' }
+    ]
+  },
+  {
+    id: 'weight-bearing-pathway', title: 'Weight-bearing after fracture surgery', topic: 'fracture-rehab-weight-bearing',
+    summary: 'General rules, to be read with the surgeon’s plan.', start: 'pain',
+    nodes: [
+      { id: 'pain', q: 'Is there increasing pain at the fracture site, or new deformity?', options: [{ label: 'Yes', to: 'inv' }, { label: 'No', to: 'load' }] },
+      { id: 'inv', result: 'Danger signal. Stop loading, take an X-ray and investigate: loss of fixation, implant failure, non-union or infection.', tone: 'warn', ref: 'apley10-ch23' },
+      { id: 'load', q: 'Can the implant carry the full load of normal activity?', options: [{ label: 'Yes, surgeon says so', to: 'early' }, { label: 'No, or not sure', to: 'prot' }] },
+      { id: 'early', result: 'Early movement and weight-bearing as planned by the surgeon. Muscle work and loading stimulate healing. Keep checking X-rays.', tone: 'ok', ref: 'apley10-ch23' },
+      { id: 'prot', q: 'Is there callus or another X-ray sign of healing, and no pain on palpation or loading?', options: [{ label: 'Yes', to: 'prog' }, { label: 'Not yet', to: 'wait' }] },
+      { id: 'prog', result: 'Progress loading. Full stress without a splint is allowed when there is clinical and X-ray evidence of consolidation.', tone: 'ok', ref: 'apley10-ch23' },
+      { id: 'wait', result: 'Protected or partial weight-bearing. Keep the muscles and free joints moving. Repeat X-rays. If healing is slow, look for the cause.', tone: 'op', ref: 'apley10-ch23' }
+    ]
+  },
+  {
     id: 'tibial-plateau-decision', title: 'Plateau fracture: brace, fix or stage?', topic: 'tibial-plateau-fracture',
     summary: 'From X-ray and CT to the treatment path.', start: 'nv',
     nodes: [
