@@ -13,7 +13,7 @@ export function PathwaysPage() {
       <div className="list-card">
         {PATHWAYS.map((p) => <RowLink key={p.id} to={`/pathways/${p.id}`} icon="Route" title={p.title} sub={p.summary} />)}
       </div>
-      <p className="tiny muted">More pathways (hip fracture, open fracture, ankle fracture) are planned.</p>
+      <p className="tiny muted">More pathways are added with each new topic.</p>
     </div>
   );
 }
