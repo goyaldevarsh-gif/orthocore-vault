@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-11-search-tour', date: '2026-12-11', kind: 'App', title: 'Smarter search, app tour and Topic of Today', text: 'Search now shows results as you type, understands short forms, typos and Hinglish (try “kamar dard”), jumps into sections, and remembers recent searches. A 5-step tour shows where everything is (replay in Settings). Topic of Today gives one topic a day with points, a streak and medals; switch it off in Settings.' },
   { id: 'n-2026-12-11-recheck7', date: '2026-12-11', kind: 'App', title: 'Evidence sources flagged on 20 more topics', text: 'Ward, pre-op, theatre, spine and casting topics now state in the Review list which body backs them and where no graded guideline was read.', topic: 'vte-prophylaxis' },
   { id: 'n-2026-12-11-recheck6', date: '2026-12-11', kind: 'Consensus', title: 'Foot and ankle re-checked against AOFAS', text: 'AOFAS 2024 position on minimally invasive hallux valgus surgery and AOFAS 2026 position on deltoid repair added with the evidence the society cites. AOFAS gives no formal grade for either.', topic: 'hallux-valgus' },
   { id: 'n-2026-12-11-recheck4', date: '2026-12-11', kind: 'Guideline', title: 'Femoral shaft: AAOS 2026 paediatric guideline added', text: 'The AAOS 2026 paediatric diaphyseal femur recommendations now sit in the femoral shaft topic, with strength for each age group. Tibial, humeral, forearm shaft and scaphoid are flagged where no graded guideline was found.', topic: 'femoral-shaft' },

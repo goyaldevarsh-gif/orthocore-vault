@@ -1,53 +1,110 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { GROUP_ORDER, search } from '../lib/search';
-import { FULL_TOPICS, TOPIC_MAP } from '../content';
+import { GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit } from '../lib/search';
+import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
+import { useStored } from '../lib/storage';
 
-const SUGGEST = ['NOF', 'Open fracture', 'Compartment', 'Splint', 'DVT', 'Fever', 'Ottawa', 'Pelvic binder'];
+const TRY = ['Fracture NOF', 'kamar dard', 'wrist pain', 'plaster', 'Gustilo', 'DVT', 'tight cast', 'bachche ki haddi'];
+const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
+const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Tools & splints', 'Inside topics': 'Inside topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
+const RECENT_KEY = 'recent.searches';
 
 type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: () => void };
 const SpeechCtor: (new () => Rec) | undefined = typeof window === 'undefined' ? undefined
   : (window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec }).SpeechRecognition
     ?? (window as unknown as { webkitSpeechRecognition?: new () => Rec }).webkitSpeechRecognition;
 
+/** Bold the parts of a title that match what was typed. */
+function Mark({ text, terms }: { text: string; terms: string[] }) {
+  if (!terms.length) return <>{text}</>;
+  const esc = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const parts = text.split(new RegExp(`(\\b(?:${esc}))`, 'ig'));
+  return <>{parts.map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}</>;
+}
+
 export function SearchPage() {
+  const nav = useNavigate();
   const [listening, setListening] = useState(false);
   const recRef = useRef<Rec | null>(null);
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => { ref.current?.focus(); }, []);
-  const recent = useStore((s) => s.recent).filter((r) => TOPIC_MAP[r.id]).slice(0, 5);
-  const saved = useStore((s) => s.saved).filter((id) => TOPIC_MAP[id]).slice(0, 5);
+  const [active, setActive] = useState(0);
+  const [recentQ, setRecentQ] = useStored<string[]>(RECENT_KEY, []);
+  useEffect(() => { ref.current?.focus(); warmSearch(); }, []);
+  const recent = useStore((s) => s.recent).filter((r) => TOPIC_MAP[r.id]).slice(0, 4);
+  const saved = useStore((s) => s.saved).filter((id) => TOPIC_MAP[id]).slice(0, 4);
+  const setQ = (v: string) => { setActive(0); setParams(v ? { q: v } : {}, { replace: true }); };
+  const remember = () => {
+    const t = q.trim();
+    if (t.length >= 2) setRecentQ((r) => [t, ...r.filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 8));
+  };
   const speak = () => {
     if (!SpeechCtor) return;
     if (listening) { recRef.current?.stop(); return; }
     const rec = new SpeechCtor();
     rec.lang = 'en-IN'; rec.interimResults = false;
-    rec.onresult = (e) => { const t = e.results[0]?.[0]?.transcript; if (t) setParams({ q: t.replace(/[.,]+$/, '') }, { replace: true }); };
+    rec.onresult = (e) => { const t = e.results[0]?.[0]?.transcript; if (t) setQ(t.replace(/[.,]+$/, '')); };
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
     recRef.current = rec; setListening(true); rec.start();
   };
-  const hits = useMemo(() => search(q), [q]);
-  const groups = GROUP_ORDER.map((g) => [g, hits.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
+
+  const { hits, partial } = useMemo(() => searchWithMeta(q), [q]);
+  const terms = useMemo(() => highlightTerms(q), [q]);
+  const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
+  const best: Hit | undefined = hits[0] && hits[0].score >= 10 && !partial ? hits[0] : undefined;
+  const rest = best ? hits.slice(1) : hits;
+  const groups = GROUP_ORDER.map((g) => [g, rest.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
+  const flat: Hit[] = [...(best ? [best] : []), ...groups.flatMap(([, l]) => l)];
+  const idx = Math.min(active, Math.max(0, flat.length - 1));
+
+  useEffect(() => { document.getElementById('sr-active')?.scrollIntoView({ block: 'nearest' }); }, [idx, q]);
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown' && flat.length) { e.preventDefault(); setActive((idx + 1) % flat.length); }
+    else if (e.key === 'ArrowUp' && flat.length) { e.preventDefault(); setActive((idx - 1 + flat.length) % flat.length); }
+    else if (e.key === 'Enter' && flat.length) { e.preventDefault(); remember(); nav(flat[idx].to); }
+    else if (e.key === 'Escape' && q) { e.preventDefault(); setQ(''); }
+  };
+  const rowFor = (h: Hit, big = false): ReactNode => {
+    const on = flat[idx] === h;
+    return (
+      <Link key={h.group + h.id} id={on ? 'sr-active' : undefined} to={h.to} onClick={remember} role="option" aria-selected={on}
+        className={`rowlink sr-row${big ? ' sr-best' : ''}${on ? ' on' : ''}${h.stub ? ' is-muted' : ''}`}>
+        <span className="sr-ico"><Icon name={GROUP_ICON[h.group]} size={big ? 22 : 18} /></span>
+        <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp">{h.group === 'Inside topics' ? `Jumps to this section in ${h.sub}` : h.sub}</small></span>
+        <Icon name="ChevronRight" size={18} className="chev" />
+      </Link>
+    );
+  };
+  const chips = (list: string[]) => <div className="chips wrap">{list.map((s) => <button key={s} className="chip" onClick={() => setQ(s)}>{s}</button>)}</div>;
 
   return (
-    <div className="page">
-      <div className="search-bar">
-        <Icon name="Search" size={18} />
-        <input ref={ref} value={q} onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
-          placeholder="Search topics, tools, splints…" aria-label="Search" enterKeyHint="search" />
+    <div className="page search-page">
+      <div className="search-bar big">
+        <Icon name="Search" size={20} />
+        <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
+          placeholder="NOF, kamar dard, plaster…" aria-label="Search" enterKeyHint="go" role="combobox" aria-expanded={flat.length > 0} aria-controls="sr-list"
+          autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} inputMode="search" />
         {SpeechCtor && <button className={`icon-btn${listening ? ' on' : ''}`} aria-label={listening ? 'Stop listening' : 'Search by voice'} aria-pressed={listening} onClick={speak}><Icon name="Mic" size={18} /></button>}
-        {q && <button className="icon-btn" aria-label="Clear" onClick={() => setParams({}, { replace: true })}><Icon name="X" size={18} /></button>}
+        {q && <button className="icon-btn" aria-label="Clear" onClick={() => { setQ(''); ref.current?.focus(); }}><Icon name="X" size={18} /></button>}
       </div>
 
       {!q && (
         <>
-          <div className="chips">{SUGGEST.map((s) => <button key={s} className="chip" onClick={() => setParams({ q: s })}>{s}</button>)}</div>
-          {[['Recent', recent.map((r) => r.id)], ['Bookmarked', saved]].map(([label, ids]) => (ids as string[]).length > 0 && (
+          <p className="sr-hint">Search topics, sections, calculators, splints and guidelines. English, short forms and Hinglish all work.</p>
+          {recentQ.length > 0 && (
+            <>
+              <div className="row between"><h2 className="h2">Recent searches</h2><button className="linkbtn" onClick={() => setRecentQ([])}>Clear</button></div>
+              {chips(recentQ)}
+            </>
+          )}
+          <h2 className="h2">Try</h2>
+          {chips(TRY)}
+          {[['Continue reading', recent.map((r) => r.id)], ['Bookmarked', saved]].map(([label, ids]) => (ids as string[]).length > 0 && (
             <div key={label as string}>
               <h2 className="h2">{label as string}</h2>
               <div className="list-card">
@@ -57,30 +114,45 @@ export function SearchPage() {
               </div>
             </div>
           ))}
-          <h2 className="h2">Complete topics</h2>
-          <div className="list-card">
-            {FULL_TOPICS.map((t) => (
-              <Link key={t.id} to={`/topic/${t.id}`} className="rowlink"><span className="rowlink-body"><b>{t.title}</b><small>{t.crumb}</small></span><Icon name="ChevronRight" size={18} className="chev" /></Link>
-            ))}
+          <h2 className="h2">Browse</h2>
+          <div className="sr-browse">
+            <Link to="/trauma" className="btn"><Icon name="Bone" size={16} /> Trauma</Link>
+            <Link to="/cold" className="btn"><Icon name="Activity" size={16} /> Cold</Link>
+            <Link to="/tools" className="btn"><Icon name="Calculator" size={16} /> Tools</Link>
+            <Link to="/finder" className="btn"><Icon name="Layers" size={16} /> Splints</Link>
           </div>
         </>
       )}
 
-      {q && !hits.length && <p className="muted center">No results for “{q}”. Check the spelling or try an abbreviation such as NOF, DVT or TKA.</p>}
+      {q && dym && <p className="sr-dym">Did you mean <button className="linkbtn" onClick={() => setQ(dym)}>{dym}</button>?</p>}
 
-      {groups.map(([g, list]) => (
-        <div key={g}>
-          <h2 className="h2">{g} <span className="count">{list.length}</span></h2>
-          <div className="list-card">
-            {list.map((h) => (
-              <Link key={h.group + h.id} to={h.to} className={`rowlink ${h.stub ? 'is-muted' : ''}`}>
-                <span className="rowlink-body"><b>{h.title}</b><small className="clamp">{h.sub}</small></span>
-                <Icon name="ChevronRight" size={18} className="chev" />
-              </Link>
-            ))}
+      {q && !hits.length && (
+        <div className="sr-empty">
+          <Icon name="Search" size={28} />
+          <b>Nothing found for “{q}”</b>
+          <span>Try one key word, a short form (NOF, DVT, TKA) or a body part.</span>
+          {chips(TRY.slice(0, 5))}
+          <div className="sr-browse">
+            <Link to={`/ai?q=${encodeURIComponent(q)}`} className="btn primary"><Icon name="Sparkles" size={16} /> Ask Expert AI</Link>
+            <Link to="/trauma" className="btn">Trauma</Link>
+            <Link to="/cold" className="btn">Cold</Link>
           </div>
         </div>
-      ))}
+      )}
+
+      {q && hits.length > 0 && (
+        <div id="sr-list" role="listbox" aria-label="Search results">
+          <p className="sr-count" aria-live="polite">{partial ? `No result has every word. Closest matches (${hits.length}):` : `${hits.length} result${hits.length === 1 ? '' : 's'}`}<span className="sr-keys"> · ↑ ↓ then Enter</span></p>
+          {best && (<div className="list-card sr-bestcard"><div className="sr-label">Top match</div>{rowFor(best, true)}</div>)}
+          {groups.map(([g, list]) => (
+            <div key={g}>
+              <h2 className="h2">{GROUP_LABEL[g]} <span className="count">{list.length}</span></h2>
+              <div className="list-card">{list.map((h) => rowFor(h))}</div>
+            </div>
+          ))}
+          <p className="sr-ai">Not what you need? <Link to={`/ai?q=${encodeURIComponent(q)}`}>Ask Expert AI</Link></p>
+        </div>
+      )}
     </div>
   );
 }

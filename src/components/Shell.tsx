@@ -43,7 +43,7 @@ export function Shell() {
       <main className={`main${home ? ' main-home' : ''}${fab ? ' has-fab' : ''}`} id="main"><Outlet />{pathname !== '/welcome' && <CopyrightFooter />}</main>
       <MenuDrawer />
       {fab && (
-        <Link to="/ai" className={`ai-fab${ready ? ' up' : ''}`} aria-label="Ask Expert AI">
+        <Link to="/ai" data-tour="ai" className={`ai-fab${ready ? ' up' : ''}`} aria-label="Ask Expert AI">
           <Icon name="Sparkles" size={18} /><span>Ask AI</span>
         </Link>
       )}

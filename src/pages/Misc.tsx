@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { REFERENCES, TOPIC_MAP, TOPICS } from '../content';
 import { Icon } from '../components/Icon';
 import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
 import { clearRecent, FS_LABELS, setFs, setMode, setTheme, useStore } from '../lib/store';
+import { dateKey, medalsFor, setDailyHidden, setTourDone, streakOf, useDaily } from '../lib/daily';
 import { APP_VERSION, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
 
 const ago = (t: number) => {
@@ -51,6 +52,8 @@ export function WorkspacePage() {
 
 export function SettingsPage() {
   const s = useStore((x) => x);
+  const [daily] = useDaily();
+  const nav = useNavigate();
   const ready = useUpdateReady();
   const [msg, setMsg] = useState('');
   const check = async () => {
@@ -80,6 +83,19 @@ export function SettingsPage() {
             <button disabled={s.fs === 1} onClick={() => setFs(1)}>Reset</button>
             <button aria-label="Larger text" disabled={s.fs >= 4} onClick={() => setFs(s.fs + 1)}>A+</button>
           </div>
+        </div>
+      </div>
+      <SectionTitle>Daily reading & tour</SectionTitle>
+      <div className="form-card">
+        <div className="field"><span>Topic of Today on Home</span>
+          <div className="segmented small">
+            <button className={!daily.hidden ? 'on' : ''} onClick={() => setDailyHidden(false)}>On</button>
+            <button className={daily.hidden ? 'on' : ''} onClick={() => setDailyHidden(true)}>Off</button>
+          </div>
+        </div>
+        <div className="field"><span>{daily.points} points · {streakOf(daily.days, dateKey())}-day streak{medalsFor(daily.best).length ? ` · ${medalsFor(daily.best).map((m) => m.name).join(', ')} medal` : ''}<small className="muted block">Finish a topic of the day for 10 points. Medals at 3, 7, 14 and 30 days in a row. Stored on this device only.</small></span></div>
+        <div className="field"><span>App tour<small className="muted block">A 5-step walk through Home</small></span>
+          <button className="btn" onClick={() => { setTourDone(false); nav('/'); }}><Icon name="Compass" size={15} /> Replay</button>
         </div>
       </div>
       <SectionTitle>Offline & saved</SectionTitle>
