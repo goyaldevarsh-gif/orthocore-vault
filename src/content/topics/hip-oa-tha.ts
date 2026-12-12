@@ -14,6 +14,7 @@ export const hipOaTha: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'AAOS 2023 hip OA CPG: only the infographic was readable. Strength and quality grades for limited and consensus items, and the full text, were not read. Check orthoguidelines.org before relying on the table.',
     'General osteoarthritis recommendations are from NICE NG226 (2022) and are the same statements used in the Knee OA topic; no hip-specific NICE or AAOS hip OA document was opened.',
     'Lifetime revision risk by age at first replacement (1 in 3 under 50, 1 in 5 at 50–59, 1 in 10 at 60–69, 1 in 20 at 70 and over) is quoted by Apley from a Mayo Clinic study; the study was not opened.',
     'Rule for subtrochanteric shortening osteotomy in severe adult DDH (leg-length discrepancy over 4 cm) is Apley’s general rule only.',
@@ -21,7 +22,7 @@ export const hipOaTha: Topic = {
     'NICE hip replacement guidance (NG157 joint replacement) was not opened.'
   ],
   updated: '2026-12-11',
-  badges: ['NICE NG226', 'Apley 10e'],
+  badges: ['AAOS 2023', 'NICE NG226', 'Apley 10e'],
   quickCard: {
     basis: 'NICE NG226 (2022) general OA recommendations · Apley 10e ch. 5 and 19',
     look: [
@@ -119,9 +120,18 @@ export const hipOaTha: Topic = {
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not exclude anyone from referral for joint replacement because of age, sex, smoking, comorbidities or weight. Explain that these change the surgical risk.', ref: 'nice-ng226', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Do not offer: glucosamine, strong opioids, hyaluronan injections, acupuncture or dry needling, TENS, ultrasound, interferential, laser or shortwave therapy, or arthroscopic lavage and debridement.', ref: 'nice-ng226', always: true },
         { t: 'rec', org: 'NICE NG226', strength: 'Standard', text: 'Warn that pain may rise at first when starting exercise, but regular long-term exercise reduces pain and improves function. Consider supervised sessions and structured programmes with education.', ref: 'nice-ng226' },
+        { t: 'table', head: ['AAOS 2023 hip OA CPG (as labelled on the AAOS infographic)', 'Evidence label'], rows: [
+          ['Oral NSAIDs, when not contraindicated, to reduce pain and improve function', 'Strong'],
+          ['Consider tranexamic acid in total hip replacement to cut blood loss and transfusion', 'Strong'],
+          ['Physical therapy can be considered for mild to moderate symptomatic hip OA', 'Moderate'],
+          ['Intra-articular corticosteroid can be considered for short-term pain and function', 'Moderate'],
+          ['Cemented femoral stem can be considered in older adults (lower periprosthetic fracture risk)', 'Moderate'],
+          ['Formal physical therapy or unsupervised home exercise are both acceptable after hip replacement', 'Moderate'],
+          ['No preferred surgical approach for hip replacement', 'Moderate']
+        ], credit: 'Courtesy: AAOS. Management of Osteoarthritis of the Hip CPG, published 1 Dec 2023 (infographic). The infographic shows only “Strong” or “Moderate” evidence labels; limited and consensus items and quality grades are on OrthoGuidelines.org.', always: true },
         { t: 'pearl', text: 'Hip OA often responds well to exercise and a walking stick in the opposite hand. It can also worsen quickly, so review. Occasionally severe hip OA settles by itself, but this cannot be predicted (Apley).' }
       ],
-      refs: ['nice-ng226', 'apley10-ch5']
+      refs: ['nice-ng226', 'aaos-hip-oa-2023', 'apley10-ch5']
     },
     {
       kind: 'surgical',

@@ -586,6 +586,136 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.aaos.org/pediatricddh/'
   },
   {
+    id: 'arco-aaos-onfh-2026', short: 'ARCO/AAOS ONFH guideline 2026', kind: 'guideline', year: 2026,
+    citation: 'Association Research Circulation Osseous (ARCO). Management of Nontraumatic Osteonecrosis of the Femoral Head: Evidence-Based Clinical Practice Guideline. Executive committee: Cheng EY (chair), Cui Q, Goodman SB, Mont MA, Jones LC. Adopted by ARCO 20 January 2026; endorsed by AAOS 4 June 2026.',
+    url: 'https://new.aaos.org/globalassets/quality-and-practice-resources/external-quality-products/arco/arco-management-of-nontraumatic-osteonecrosis-ot-the-femoral-head.pdf'
+  },
+  {
+    id: 'arco-staging-2019', short: 'ARCO revised staging 2019', kind: 'consensus', year: 2020,
+    citation: 'ARCO 2019 revised staging system of osteonecrosis of the femoral head. J Arthroplasty. 2020;35(4):933–940. doi:10.1016/j.arth.2019.11.029.',
+    url: 'https://doi.org/10.1016/j.arth.2019.11.029'
+  },
+  {
+    id: 'apley10-ch6', short: 'Apley 10e, ch. 6', kind: 'textbook', year: 2018,
+    citation: 'Osteonecrosis and osteochondritis. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 6, pp. 107–114.'
+  },
+  {
+    id: 'bssh-trigger-2016', short: 'BSSH BEST adult trigger digits 2016', kind: 'guideline', year: 2016,
+    citation: 'British Society for Surgery of the Hand. BSSH Evidence for Surgical Treatment (BEST): Evidence based management of adult trigger digits. Amirfeyz R (lead), McNinch R, Watts A, Glassey N, Bullock J, Rodrigues J, Davis T. Published October 2016; review date October 2021.',
+    url: 'https://www.bssh.ac.uk/_userfiles/pages/files/professionals/BEST%20Guidelines/BEST%20trigger%20finger%20PUBLISHED(1).pdf'
+  },
+  {
+    id: 'challoumas-dq-2023', short: 'Challoumas 2023, de Quervain meta-analysis', kind: 'review', year: 2023,
+    citation: 'Challoumas D, Ramasubbu R, Rooney E, Seymour-Jackson E, Putti A, Millar NL. Management of de Quervain tenosynovitis: a systematic review and network meta-analysis. JAMA Netw Open. 2023;6(10):e2337001.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995/'
+  },
+  {
+    id: 'handguide-dq-2014', short: 'HANDGUIDE de Quervain consensus 2014', kind: 'consensus', year: 2014,
+    citation: 'Huisstede BMA, Coert JH, Fridén J, Hoogvliet P; European HANDGUIDE Group. Consensus on a multidisciplinary treatment guideline for de Quervain disease: results from the European HANDGUIDE study. Phys Ther. 2014;94(8):1095–1110.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24700135/'
+  },
+  {
+    id: 'apley10-ch15-16', short: 'Apley 10e, ch. 15–16', kind: 'textbook', year: 2018,
+    citation: 'The wrist (chapter 15, de Quervain disease, pp. 422–423) and The hand (chapter 16, trigger finger, infantile trigger thumb, pp. 439–440). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
+    id: 'besselaar-clubfoot-2017', short: 'Dutch NOV clubfoot guideline 2017', kind: 'guideline', year: 2017,
+    citation: 'Besselaar AT, Sakkers RJB, Schuppers HA, Witbreuk MMEH, Zeegers ELCM, Visser JD, Boekestijn RA, Margés SD, van der Steen MC, Burger KNJ. Guideline on the diagnosis and treatment of primary idiopathic clubfoot. Acta Orthop. 2017;88(3):305–309. doi:10.1080/17453674.2017.1294416. Dutch Orthopaedic Association.',
+    url: 'https://doi.org/10.1080/17453674.2017.1294416'
+  },
+  {
+    id: 'apley10-ch21-foot', short: 'Apley 10e, ch. 21 (clubfoot)', kind: 'textbook', year: 2018,
+    citation: 'The ankle and foot: talipes equinovarus (idiopathic club foot). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 21, pp. 614–617.'
+  },
+  {
+    id: 'acr-gout-2020', short: 'ACR gout guideline 2020', kind: 'guideline', year: 2020,
+    citation: 'FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res (Hoboken). 2020;72(6):744–760. doi:10.1002/acr.24180. (Also Arthritis Rheumatol 2020;72:879–895.)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/32391934/'
+  },
+  {
+    id: 'acr-aahks-periop-2022', short: 'ACR/AAHKS perioperative guideline 2022', kind: 'guideline', year: 2022,
+    citation: 'Goodman SM, Springer BD, Chen AF, et al. 2022 American College of Rheumatology/American Association of Hip and Knee Surgeons Guideline for the Perioperative Management of Antirheumatic Medication in Patients With Rheumatic Diseases Undergoing Elective Total Hip or Total Knee Arthroplasty. J Arthroplasty. 2022;37:1676–1683.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/35732511/'
+  },
+  {
+    id: 'apley10-ch3-4', short: 'Apley 10e, ch. 3–4', kind: 'textbook', year: 2018,
+    citation: 'Inflammatory rheumatic disorders (chapter 3, rheumatoid arthritis, pp. 65–72) and Crystal deposition disorders (chapter 4, gout, pp. 83–87). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
+    id: 'icmr-stw-eptb-2022', short: 'ICMR STW: adult musculoskeletal TB 2022', kind: 'guideline', year: 2022,
+    citation: 'Indian Council of Medical Research and Department of Health Research, Ministry of Health and Family Welfare, Government of India. Standard Treatment Workflow for the Management of Adult Musculoskeletal Tuberculosis (ICD-10 A18.0). March 2022.',
+    url: 'https://icmr.gov.in/icmrobject/uploads/STWs/1725964689_3_eptb-musculoskeletal_18032022.pdf'
+  },
+  {
+    id: 'apley10-ch18-spine', short: 'Apley 10e, ch. 17–18 (spinal TB)', kind: 'textbook', year: 2018,
+    citation: 'Tuberculosis of the cervical spine (chapter 17, The neck) and Tuberculosis of the spine, Pott paraplegia (chapter 18, The back, pp. 507–511). Tuberculosis in general: chapter 2, Infection, pp. 53–57. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
+    id: 'aaos-knee-surgical-2022', short: 'AAOS surgical management of knee OA 2022', kind: 'guideline', year: 2022,
+    citation: 'American Academy of Orthopaedic Surgeons. Surgical Management of Osteoarthritis of the Knee: Clinical Practice Guideline. Published 2 December 2022 (replaces the 2015 edition).',
+    url: 'https://aaos.org/smoak2cpg'
+  },
+  {
+    id: 'aaos-acs-2025', short: 'AAOS acute compartment syndrome CPG 2025', kind: 'guideline', year: 2025,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Acute Compartment Syndrome: Clinical Practice Guideline. Published 18 November 2025 (updates the 2018 guideline). Associated-fracture recommendation updated from Consensus to Limited.',
+    url: 'https://www.aaos.org/quality/quality-programs/acute-compartment-syndrome/'
+  },
+  {
+    id: 'boast-fri-2019', short: 'BOAST Fracture Related Infections 2019', kind: 'guideline', year: 2019,
+    citation: 'British Orthopaedic Association. BOAST: Fracture Related Infections (FRI). September 2019.',
+    url: 'https://www.boa.ac.uk/resource/boast-fracture-related-infections.html'
+  },
+  {
+    id: 'boast-children-msk-infection-2022', short: 'BOAST children MSK infection 2022', kind: 'guideline', year: 2022,
+    citation: 'British Orthopaedic Association. BOAST: The Management of Children with Acute Musculoskeletal Infection. May 2022.',
+    url: 'https://www.boa.ac.uk/resource/boast-the-management-of-children-with-acute-musculoskeletal-infection.html'
+  },
+  {
+    id: 'boast-soft-tissue-2025', short: 'BOAST soft tissue infections 2025', kind: 'guideline', year: 2025,
+    citation: 'British Orthopaedic Association. BOAST: Management of Musculoskeletal Soft Tissue Infections (necrotising fasciitis and myositis; native large joint infections; abscesses and cellulitis). July 2025.',
+    url: 'https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html'
+  },
+  {
+    id: 'aaos-ssi-trauma-2022', short: 'AAOS SSI after major extremity trauma 2022', kind: 'guideline', year: 2022,
+    citation: 'American Academy of Orthopaedic Surgeons. Prevention of Surgical Site Infection After Major Extremity Trauma: Clinical Practice Guideline. 2022.',
+    url: 'https://aaos.org/SSITraumaCPG'
+  },
+  {
+    id: 'aaos-hip-oa-2023', short: 'AAOS Hip OA CPG 2023', kind: 'guideline', year: 2023,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Osteoarthritis of the Hip: Clinical Practice Guideline. Rosemont (IL): AAOS; published 1 December 2023.',
+    url: 'https://www.aaos.org/quality/quality-programs/osteoarthritis-of-the-hip/'
+  },
+  {
+    id: 'aaos-knee-oa-2021', short: 'AAOS Knee OA CPG 2021', kind: 'guideline', year: 2021,
+    citation: 'American Academy of Orthopaedic Surgeons. Management of Osteoarthritis of the Knee (Non-Arthroplasty): Clinical Practice Guideline, 3rd ed. Rosemont (IL): AAOS; published 31 August 2021.',
+    url: 'https://www.aaos.org/quality/quality-programs/osteoarthritis-of-the-knee/'
+  },
+  {
+    id: 'boast-paeds-forearm-2021', short: 'BOAST paediatric forearm 2021', kind: 'guideline', year: 2021,
+    citation: 'British Orthopaedic Association. BOAST: Early management of the paediatric forearm fracture. London: BOA; May 2021.',
+    url: 'https://www.boa.ac.uk/resource/boast-early-management-of-the-paediatric-forearm-fracture.html'
+  },
+  {
+    id: 'boast-spine-2025', short: 'BOAST spine in trauma 2025', kind: 'guideline', year: 2025,
+    citation: 'British Orthopaedic Association. BOAST: Assessment of the spine in the trauma patient. London: BOA; April 2025.',
+    url: 'https://www.boa.ac.uk/resource/boast-assessment-of-the-spine-in-the-trauma-patient.html'
+  },
+  {
+    id: 'aaos-peds-femur-2026', short: 'AAOS Paediatric Femur CPG 2026', kind: 'guideline', year: 2026,
+    citation: 'American Academy of Orthopaedic Surgeons. Clinical Practice Guideline on the Treatment of Pediatric Diaphyseal Femur Fractures. Rosemont (IL): AAOS; published 24 August 2026.',
+    url: 'https://aaos.org/quality/quality-programs/pediatric-diaphyseal-femur-fractures'
+  },
+  {
+    id: 'aofas-mis-hv-2024', short: 'AOFAS MIS hallux valgus 2024', kind: 'consensus', year: 2024,
+    citation: 'American Orthopaedic Foot & Ankle Society. Position statement: Minimally invasive surgery for hallux valgus. Rosemont (IL): AOFAS; November 2024.',
+    url: 'https://www.aofas.org/docs/default-source/research-and-policy/position-statements/positionstatement_misforhalluxvalgus_nov2024.pdf'
+  },
+  {
+    id: 'aofas-deltoid-2026', short: 'AOFAS deltoid repair 2026', kind: 'consensus', year: 2026,
+    citation: 'American Orthopaedic Foot & Ankle Society. Position statement: Primary repair of deltoid ligament rupture during ORIF of ankle fracture. Approved by the AOFAS Board of Directors 10 February 2026.',
+    url: 'https://www.aofas.org/docs/default-source/research-and-policy/position-statements/primary-repair-of-deltoid-ligament-rupture-position-statement.pdf'
+  },
+  {
     id: 'apley10-ch5', short: 'Apley 10e, ch. 5', kind: 'textbook', year: 2018,
     citation: 'Osteoarthritis: principles of management. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 5, pp. 101–103.'
   },

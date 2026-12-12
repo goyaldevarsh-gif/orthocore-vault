@@ -15,6 +15,7 @@ export const cArmFluoroscopy: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Technique topic from a book (Tips and Tricks 2018). No body guideline applies; no grade exists.',
     'All content comes from one textbook (Tips and Tricks for Intraoperative Imaging in Fracture Surgery, 2018, chapter 1 and appendix 1). No radiation-protection guideline was opened.',
     'The surgeon dose figures come from studies of 1993 to 1998 quoted in the book. Newer machines give less dose. Use your hospital radiation-safety rules and dosimeter.',
     'The book’s view-by-view tips (for example for the hip, pelvis, ankle) are not covered here. They will be added to each fracture topic.',

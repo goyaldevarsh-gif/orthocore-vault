@@ -13,6 +13,7 @@ export const wardRound: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): RCP/RCN 2021 only. No orthopaedic body guideline applies.',
     'This is the UK multidisciplinary good practice guide (RCP 2021). It is not orthopaedic-specific; add your unit’s orthopaedic checks (neurovascular status, wound, drain, weight bearing) from the individual topics.'
   ],
   updated: '2026-12-10',

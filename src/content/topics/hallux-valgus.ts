@@ -14,13 +14,14 @@ export const halluxValgus: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'AOFAS MIS hallux valgus position statement (Nov 2024) read through a web tool; it gives levels of evidence for the studies but no grade of recommendation. No AAOS, ESSKA or NICE guideline for hallux valgus was found; the rest of the topic is Apley and Essential Orthopedics.',
     'All content is from one textbook chapter (Apley 10e, ch. 21, pp. 626–629). No foot and ankle society guideline (AOFAS, NICE, BOFAS) was opened.',
     'The angle limits are the book’s: normal intermetatarsal angle under 9° and hallux valgus angle under 15°. Mild, moderate and severe grades in other systems may use different limits.',
     'Choice of osteotomy is a surgical decision. Fixation details, rehabilitation and weight-bearing times are not given in the source and are not covered.',
     'Hallux rigidus is only named at the end. It is not covered here.'
   ],
   updated: '2026-12-11',
-  badges: ['Apley 10e'],
+  badges: ['AOFAS 2024', 'Apley 10e'],
   quickCard: {
     basis: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (2018), chapter 21, pp. 626–629',
     look: [
@@ -50,7 +51,7 @@ export const halluxValgus: Topic = {
     'Shoes help the pain but do not correct the deformity. Strapping and night splints are not supported.',
     'Results are good for most, but not all: expect some recurrence and dissatisfaction.'
   ],
-  refs: ['apley10-ch21'],
+  refs: ['apley10-ch21', 'aofas-mis-hv-2024'],
   sections: [
     {
       kind: 'fundamentals',
@@ -128,6 +129,7 @@ export const halluxValgus: Topic = {
     {
       kind: 'surgical',
       quick: [
+        { t: 'rec', org: 'AOFAS 2024', strength: 'Expert consensus', text: 'Minimally invasive hallux valgus surgery is a viable option for mild to moderately severe deformity and is not experimental. Surgery is for when non-surgical care has failed. Best support is one Level I meta-analysis (6 trials, 395 feet): no difference from open surgery in outcome, complications or operating time. No formal grade of recommendation is given. Expect a learning curve of about 35 cases; one series had recurrence in 3 of 9 feet with a severe deformity (angle over 40°).', ref: 'aofas-mis-hv-2024', always: true },
         { t: 'figure', src: 'figures/apley-21-24-hallux-valgus-surgery.webp', caption: 'Operations: (a) distal metatarsal osteotomy (chevron); (b) double metatarsal osteotomy (scarf); (c) basal realignment and fusion (Lapidus). Many modifications exist.', credit: APLEY('21.24', '628'), always: true },
         { t: 'table', head: ['Deformity', 'Operation in the text'], rows: [
           ['Mild (adolescent text), hallux valgus angle under 25°, congruent joint', 'Distal metatarsal osteotomy. The deformity is largely bony'],

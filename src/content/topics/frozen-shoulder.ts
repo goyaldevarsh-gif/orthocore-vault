@@ -14,6 +14,7 @@ export const frozenShoulder: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, BOA or NICE graded guideline was found for frozen shoulder. Evidence shown is the UK FROST trial plus Apley; no body grade exists.',
     'Natural history (about 18 months, up to 40% with mild to moderate symptoms) is from Apley; the underlying studies were not opened.',
     'Hydrodilatation volume (50–200 mL) and the steroid injection advice are from Apley; no guideline body document on frozen shoulder was opened.',
     'UK FROST compared three treatments at 12 months; the trial did not include hydrodilatation.'

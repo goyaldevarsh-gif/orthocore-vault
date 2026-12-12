@@ -15,6 +15,7 @@ export const proximalHumerus: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, OTA, BOA or NICE graded guideline was found for proximal humerus fractures (the AAOS CPG list has none). The evidence level shown is the ProFHER trial plus Apley; no body grade exists in this topic.',
     'No guideline body (AAOS, NICE, BOAST) document for proximal humerus fracture was opened; the Quick card rests on McRae 4e, Apley 10e and the ProFHER trial.',
     'Neer displacement criteria (1 cm, 45°) are from Apley and McRae; Neer himself called them arbitrary.',
     'Calcar spike under 8 mm plus disrupted medial hinge (98% positive predictive value for avascular necrosis) is quoted from Apley; the original study was not opened.',

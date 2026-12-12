@@ -14,6 +14,7 @@ export const tibialPlateau: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): Apley and McRae only. No AAOS, AO, OTA or BOA graded guideline was read.',
     'All content is from Apley 10e ch. 31 only. No AO Surgery Reference page, AAOS or BOAST document was opened for this topic, so the AO/OTA 41 classification is not given.',
     'The 5 mm depression threshold for operating in type 2 and 3 fractures is Apley’s rule of thumb; other sources use different limits.',
     'Weight-bearing timing and brace duration after fixation are not given because no source was opened that gives them.',

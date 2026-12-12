@@ -13,6 +13,7 @@ export const antibioticProphylaxisTxa: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): AAHKS TXA and NICE NG125 are the only bodies used. No AAOS, AO, OTA or BOA graded source for this topic was read. NICE gives no evidence grade per recommendation.',
     'NICE NG125 says to use the local antibiotic formulary: no antibiotic names or doses are given here. Use your hospital protocol.',
     'The TXA guideline covers primary hip and knee replacement only. It does not give doses. It is not evidence for trauma, spine or revision surgery.',
     'Consent for surgery is not covered: no source was opened. The WHO safe surgery checklist is a separate planned topic.',

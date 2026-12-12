@@ -14,13 +14,14 @@ export const cervicalSpine: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS or NICE spine-trauma guideline was added here: BOAST 2025 spine assessment (web summary only, no grades, collar duration not stated) is the only guideline body shown; the rest is McRae 4e only.',
     'All content is from McRae 4e ch. 14. No NICE NG41 (spinal injury) or ATLS page was opened for this topic; the NICE imaging criteria are in the Thoracolumbar topic.',
     'Allen and Ferguson and Effendi and Anderson and D’Alonzo classifications are summarised from McRae text. The Levine atlas groups are McRae’s list.',
     'Traction weight for facet dislocation reduction (up to one-third of body weight) is as written in McRae; consult your spine unit for the exact protocol.',
     'No source on children’s cervical spine (SCIWORA, pseudosubluxation) beyond McRae’s one-line warnings was opened.'
   ],
   updated: '2026-12-11',
-  badges: ['McRae 4e'],
+  badges: ['BOAST 2025', 'McRae 4e'],
   quickCard: {
     basis: 'McRae 4e ch. 14 (no formal guideline opened)',
     look: [
@@ -50,7 +51,7 @@ export const cervicalSpine: Topic = {
     'Learn the lateral film routine: adequacy, five lines, soft tissue, C1 and C2, facets.',
     'Facet dislocations are often missed. Reduce with traction in a specialist unit, then stabilise.'
   ],
-  refs: ['mcrae4-ch14'],
+  refs: ['mcrae4-ch14', 'boast-spine-2025'],
   sections: [
     {
       kind: 'fundamentals',
@@ -128,6 +129,17 @@ export const cervicalSpine: Topic = {
     {
       kind: 'decision',
       quick: [
+        { t: 'table', head: ['BOAST 2025: assessment of the spine in the trauma patient'], rows: [
+          ['Have an immobilisation protocol across the network (prehospital and hospital): collars, log roll, transfers.'],
+          ['Assume spinal injury in every trauma patient. Keep precautions until clinical assessment and imaging exclude it.'],
+          ["Ankylosing spondylitis with neck kyphosis: immobilise in the patient's usual position, supported in line."],
+          ['Document: age and comorbidity, mechanism, pain or neurological symptoms on sitting, standing or walking, inability to rotate the neck 45 degrees, pain or tenderness supine and log rolled.'],
+          ['Abnormal general or neurological assessment: keep precautions until discussed with the regional spinal service.'],
+          ['CT first (multidetector). Slices 0.5 mm for the neck, 0.5 to 1.0 mm for the rest of the spine. Fracture, subluxation or ligament injury in the neck: CT angiography (Denver criteria).'],
+          ['MRI if CT cannot be used (for example pregnancy), injury cannot be excluded clinically (for example unconscious), CT is unclear, neurological signs, or ankylosis with pain.'],
+          ['Reports: first report within 1 hour, definitive report within 24 hours of injury.'],
+          ['Non-operative fracture: write the stability, the plan, collar or brace use and duration, and care instructions.']
+        ], credit: 'Courtesy: British Orthopaedic Association. BOAST Assessment of the spine in the trauma patient, April 2025 (wording shortened). BOAST gives no evidence grade; the full PDF was not read.', always: true },
         { t: 'table', head: ['Injury', 'Usual plan'], rows: [
           ['Stable C1 or C2 fractures, most elderly peg fractures', 'Rigid collar, non-operative for about 12 weeks'],
           ['Unstable C1, young high-energy patient', 'Halo vest (poorly tolerated in the elderly); traction first for some displaced C1 fractures'],

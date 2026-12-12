@@ -13,13 +13,14 @@ export const fractureRelatedInfection: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'BOAST Fracture Related Infections (2019) was read through a web summary tool from the BOA web page. The linked PDF was not opened. BOAST gives standards without evidence grades, so none are shown. The 5-sample rule and 2-week antibiotic-free period match the consensus papers.',
     'Both sources are international expert-group consensus papers (open access, CC BY 4.0), not a national guideline. Diagnosis: Govaert 2020 (J Orthop Trauma). Treatment: Metsemakers 2020 (Arch Orthop Trauma Surg). The last 2,717 characters of the diagnosis paper and the last 20,000 of the treatment paper were not read.',
     'No antibiotic names, doses or route are given here. The paper says durations of 6 to 12 weeks are common, decided by a multidisciplinary team. Use your hospital protocol and an infectious disease or microbiology opinion.',
     'The paper’s own classification by time (early, delayed, late) is shown only to explain the debate. The authors say there is no strong evidence for a time-based rule.',
     'Imaging and serum marker cut-offs are not given: no source with numbers was opened.'
   ],
   updated: '2026-12-11',
-  badges: ['FRI consensus'],
+  badges: ['BOAST FRI 2019', 'FRI consensus'],
   quickCard: {
     basis: 'FRI Consensus Group: diagnosis (Govaert et al., J Orthop Trauma 2020) and general treatment principles (Metsemakers et al., Arch Orthop Trauma Surg 2020)',
     look: [
@@ -47,7 +48,7 @@ export const fractureRelatedInfection: Topic = {
     'Debride well, cover the soft tissue, and treat with a team.',
     'This is not a one-surgeon problem: involve microbiology and plastics.'
   ],
-  refs: ['govaert-fri-diagnosis-2020', 'metsemakers-fri-treatment-2020'],
+  refs: ['govaert-fri-diagnosis-2020', 'metsemakers-fri-treatment-2020', 'boast-fri-2019'],
   sections: [
     {
       kind: 'guide', id: 'diagnose', title: 'Is it infected? The consensus criteria',
@@ -73,9 +74,20 @@ export const fractureRelatedInfection: Topic = {
           'Where possible avoid antibiotics for at least 2 weeks before sampling. If infection is suspected, give antibiotics only after samples are taken.',
           'Give antibiotics straight away only if the patient is septic, and take blood cultures first.',
           'Send tissue for culture and also for histology.'
-        ], always: true }
+        ], always: true },
+        { t: 'table', head: ['BOAST Fracture Related Infections (2019)', 'Standard'], rows: [
+          ['Septic patient', 'Medical assessment and blood cultures at once. Do not delay parenteral antibiotics'],
+          ['Early infection, patient not systemically unwell', 'Consultant clinic review within 48 hours. No antibiotics before that review'],
+          ['Samples at debridement', '5 microbiology samples around the fracture, each with a separate sterile instrument and no-touch technique. 2 histology samples in chronic infection or if an acute case is doubtful'],
+          ['Antibiotic-free period before sampling', 'Agree with microbiology. At least 2 weeks in non-acute cases'],
+          ['Empirical antibiotics without a work-up', 'Should not be given. Stop any already started'],
+          ['After sampling', 'Start broad-spectrum antibiotics, review at 48 hours, narrow to culture-specific treatment as soon as possible'],
+          ['Late, recurrent or non-responding infection, infected non-union, large bone or soft-tissue defect', 'Discuss with a bone infection multidisciplinary team'],
+          ['Inpatients with proven or suspected infection', 'Weekly multidisciplinary review'],
+          ['Any re-operation for non-union or delayed union', 'Think of infection and take the same samples, unless the fracture is soundly united and the surgery is elective metal removal']
+        ], credit: 'British Orthopaedic Association. BOAST: Fracture Related Infections (September 2019). Summarised. BOAST states no evidence grades.', always: true }
       ],
-      refs: ['govaert-fri-diagnosis-2020', 'metsemakers-fri-treatment-2020']
+      refs: ['govaert-fri-diagnosis-2020', 'metsemakers-fri-treatment-2020', 'boast-fri-2019']
     },
     {
       kind: 'guide', id: 'treat', title: 'Treatment plan',

@@ -14,11 +14,12 @@ export const femoralShaft: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'AAOS 2026 paediatric femur CPG read through a web tool: summary table only; rationale, evidence tables and the last 4,800 characters were not read. The flexible nail recommendation is Strong in the summary but the rationale says it was downgraded to Limited: check the PDF. No AAOS, AO or OTA guideline with grades was found for adult femoral shaft: adult lines are Apley only.',
     'All adult management lines are from Apley 10e ch. 30; NICE NG38 covers only analgesia, pre-hospital splinting and children.',
     'Union “within 20 weeks” after nailing and “under 5 months” in general are Apley figures.'
   ],
   updated: '2026-12-10',
-  badges: ['NICE NG38', 'Winquist'],
+  badges: ['AAOS 2026', 'NICE NG38', 'Winquist'],
   quickCard: {
     look: [
       "Usually high energy, often with other injuries: do a secondary survey; check pulses, nerves, compartments, pelvis and the rest of the limb. Ipsilateral tibial fracture is a floating knee.",
@@ -45,7 +46,7 @@ export const femoralShaft: Topic = {
     'Children: admit all femoral shaft fractures; treatment depends on age and weight (NICE NG38).',
     'Watch for compartment syndrome, vascular injury and fat embolism.'
   ],
-  refs: ['apley10-ch30-shaft', 'nice-ng38'],
+  refs: ['apley10-ch30-shaft', 'nice-ng38', 'aaos-peds-femur-2026'],
   sections: [
     {
       kind: 'fundamentals',
@@ -111,6 +112,15 @@ export const femoralShaft: Topic = {
           ['4–12 years, up to 50 kg', 'Elastic intramedullary nails'],
           ['11 years to maturity, over 50 kg', 'Elastic nails with end caps, lateral-entry antegrade rigid nail, or submuscular plate']
         ], credit: 'NICE NG38, rec 1.4.9 (admit all children with femoral shaft fractures).' },
+        { t: 'table', head: ['AAOS 2026 paediatric diaphyseal femur CPG', 'Strength'], rows: [
+          ['Under 36 months: evaluate for child abuse', 'Strong'],
+          ['6 months or younger: Pavlik harness or spica cast (similar outcomes)', 'Limited'],
+          ['6 months to 5 years, shortening under 2 cm: early spica, or traction then delayed spica', 'Moderate'],
+          ['5 to 11 years: flexible intramedullary nails (summary says Strong; the full rationale says the group downgraded it to Limited)', 'Strong in summary, Limited in rationale'],
+          ['11 years to skeletal maturity: rigid trochanteric-entry nail, submuscular plate or flexible nails; avoid piriformis or near-piriformis entry rigid nail', 'Limited'],
+          ['Regional pain block supports comfort around surgery', 'Limited'],
+          ['Waterproof cast liner for spica is an option', 'Limited']
+        ], credit: 'Courtesy: AAOS. Treatment of Pediatric Diaphyseal Femur Fractures CPG, 2026 update (summary of recommendations; wording shortened). Strong needs two or more high-quality studies; moderate needs moderate-quality; limited is low-quality or conflicting.', always: true },
         { t: 'rec', org: 'NICE NG38', strength: 'Standard', text: 'Address non-accidental injury before discharge in every child with a femoral fracture, especially children who are not yet walking or talking.', ref: 'nice-ng38' },
         { t: 'pearl', text: 'Floating knee: fix the femur first. A retrograde femoral nail and antegrade tibial nail can go through one incision over the patellar tendon (Apley).' }
       ],

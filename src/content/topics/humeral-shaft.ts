@@ -12,6 +12,7 @@ export const humeralShaft: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'No AAOS, OTA, BOA or NICE graded guideline was found for humeral shaft fractures; AO Surgery Reference is a technique source and gives no evidence grades. Add evidence levels if one is found.',
     'No NICE, BOAST or AAOS guideline exists for humeral shaft fractures. Content is from Apley 10e, cross-checked against the AO Surgery Reference; the two agree.',
     'Exploring a radial nerve palsy that is present from injury (not after manipulation) varies between surgeons; Apley advises exploration if no recovery by 12 weeks.'
   ],

@@ -13,6 +13,7 @@ export const pinSiteCare: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Priority-body re-check (AAOS, AO, OTA, BOA, ESSKA, IOA, ISAKOS, AOFAS): RCN 2022 only. No AAOS, OTA or BOA graded guideline on pin-site care was read.',
     'This is expert consensus (RCN 2022, 30 respondents), not trial evidence. The guidance itself leaves open the chlorhexidine strength (0.5% or 2% in alcohol is used), the best dressing type and the timing of the first dressing.',
     'No pin site infection grading table is reproduced in this guidance; Checketts–Otterburn grading is not shown here because it was not opened.'
   ],
