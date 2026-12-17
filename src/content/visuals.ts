@@ -168,5 +168,174 @@ export const GLANCE: Record<string, Glance> = {
         { icon: 'Bone', title: 'Fragility fracture', text: 'Every one is a bone-health and falls referral.', tone: 'info' }
       ] }
     ]
+  },
+
+  'intertrochanteric-fracture': {
+    tagline: 'These unite readily. Fix them well, up on the first day. The only real choice: screw or nail.',
+    from: 'Key points and Quick card (AAOS Hip Fractures CPG 2021, NICE CG124).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: 'Day 0–1', l: 'Operate on the day of admission or the next day', tone: 'op' },
+        { v: '< 25 mm', l: 'Tip–apex distance (AP + lateral) reduces cut-out', tone: 'danger' },
+        { v: '< 20.5 mm', l: 'Lateral wall on AP = AO 31A2 (thin wall)', tone: 'warn' },
+        { v: 'Day 1', l: 'Full weight bearing at once; physiotherapy the next day', tone: 'ok' }
+      ] },
+      { k: 'flow', title: 'Screw or nail?', steps: [
+        { q: 'AP pelvis and lateral hip: stable or unstable?', note: 'Unstable = reverse oblique, posteromedial comminution, subtrochanteric extension, four-part', branches: [
+          { label: 'Stable, at or above the lesser trochanter', text: 'Sliding hip screw (NICE). Screw central in the head.', tone: 'ok' },
+          { label: 'Reverse oblique or unstable pattern', text: 'Cephalomedullary nail (NICE; AAOS strong). A sliding hip screw lies parallel to a reverse oblique fracture line and fails.', tone: 'danger' }
+        ] }
+      ] },
+      { k: 'dodont', do: [
+        'Nerve block for pain',
+        'Tranexamic acid (AAOS, strong)',
+        'Operate on the day of admission or the next',
+        'Screw central in the head, tip–apex distance under 25 mm',
+        'Full weight bearing at once'
+      ], dont: [
+        'No NSAIDs',
+        'No preoperative traction',
+        'Do not rely on traction to reduce a superolateral shaft displacement (iliopsoas pulls the lesser trochanter)',
+        'No sliding hip screw for a reverse oblique fracture'
+      ] },
+      { k: 'cards', title: 'Look for', items: [
+        { icon: 'Search', title: 'Leg position', text: 'Shortened and externally rotated. Cannot weight-bear.', tone: 'info' },
+        { icon: 'Flame', title: 'Blood loss', text: 'Heavy bruising and blood loss into the thigh.', tone: 'warn' },
+        { icon: 'AlertTriangle', title: 'Irreducible fracture', text: 'Superolateral shaft displacement: the lesser trochanter is pulled by iliopsoas.', tone: 'danger' }
+      ] }
+    ]
+  },
+
+  'clavicle-fracture': {
+    tagline: 'Most are mid-shaft and settle in a sling. Know the three that do not: displaced midshaft, displaced lateral, and medial with mediastinal risk.',
+    from: 'Key points and Quick card (AAOS 2023, Apley 10e).',
+    blocks: [
+      { k: 'stats', title: 'Where it breaks', items: [
+        { v: '69–82%', l: 'Midshaft', tone: 'ok' },
+        { v: '21–28%', l: 'Lateral third', tone: 'warn' },
+        { v: '2–3%', l: 'Medial third', tone: 'info' },
+        { v: '> 2 cm', l: 'Shortening: consider fixation', tone: 'danger' }
+      ] },
+      { k: 'flow', title: 'Which treatment?', steps: [
+        { q: 'Which part is broken?', note: 'X-ray: AP plus 30° cephalic tilt. Extra views for the lateral third.', branches: [
+          { label: 'Midshaft, undisplaced', text: 'Sling 1–3 weeks, then mobilise as pain allows. No figure-of-eight bandage.', tone: 'ok' },
+          { label: 'Midshaft, displaced (adult)', text: 'Fixation gives higher union and better early outcomes (AAOS 2023, strong). Nail and single plate give equivalent results.', tone: 'op' },
+          { label: 'Lateral, displaced (CC ligaments torn)', text: 'Unstable, higher non-union. Fixation often advised; a lateral locking plate may do better than a hook plate.', tone: 'op' },
+          { label: 'Medial', text: 'Usually non-operative. Avoid K-wires. CT of the SC joint.', tone: 'info' }
+        ] }
+      ] },
+      { k: 'stats', title: 'Non-union risk', items: [
+        { v: '< 5%', l: 'Midshaft, undisplaced', tone: 'ok' },
+        { v: '1–15%', l: 'Midshaft, displaced', tone: 'warn' },
+        { v: '11.5–40%', l: 'Lateral third', tone: 'danger' }
+      ] },
+      { k: 'dodont', do: [
+        'Check the skin over any sharp fragment and the pulse',
+        'Take extra views of the lateral third',
+        'CT the SC joint for medial fractures'
+      ], dont: [
+        'No figure-of-eight bandage',
+        'No K-wires for medial fractures',
+        'No ultrasound (LIPUS) for acute fractures',
+        'Do not trust one view for a lateral fracture: displacement is underestimated'
+      ] },
+      { k: 'cards', title: 'Red flags', items: [
+        { icon: 'TriangleAlert', title: 'Medial, displaced', text: 'Displacement threatening mediastinal structures.', tone: 'danger' },
+        { icon: 'Search', title: 'Lateral third', text: 'Can be confused with an ACJ injury.', tone: 'warn' },
+        { icon: 'Flame', title: 'Smoking', text: 'Raises the risk of non-union.', tone: 'warn' }
+      ] }
+    ]
+  },
+
+  'supracondylar-humerus-child': {
+    tagline: 'Check the hand, splint, and pin displaced fractures the same day. Pink and warm hand: leave the artery alone.',
+    from: 'Key points and Quick card (BOAST 2020, AAOS, ICMR India).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '95%', l: 'Displace backwards (anterior under 5%)', tone: 'info' },
+        { v: '≥ 2', l: 'K-wires, 2 mm, engaging the proximal cortex', tone: 'op' },
+        { v: '3 weeks', l: 'Above-elbow cast at 90° for type I', tone: 'ok' },
+        { v: '3–4 mths', l: 'Nerve injury usually recovers; explore if not', tone: 'warn' }
+      ] },
+      { k: 'flow', title: 'From the elbow X-ray to treatment', steps: [
+        { q: 'Before anything: document the hand', note: 'Radial pulse, capillary refill, radial, median (including AIN) and ulnar nerves. Again just before surgery. Splint at about 30° flexion before X-ray.', branches: [
+          { label: 'Gartland I, undisplaced', text: 'Above-elbow cast at 90° for 3 weeks.', tone: 'ok' },
+          { label: 'Gartland II, III, IV', text: 'Closed reduction and pinning with at least two K-wires, on the day of injury.', tone: 'op' },
+          { label: 'Pulse absent, hand poorly perfused, open injury or skin threatened', text: 'Operate urgently.', tone: 'danger' }
+        ] },
+        { q: 'After reduction: how is the hand?', branches: [
+          { label: 'Pink and warm', text: 'No brachial artery exploration, with or without a pulse.', tone: 'ok' },
+          { label: 'Still ischaemic', text: 'Explore the brachial artery.', tone: 'danger' }
+        ] }
+      ] },
+      { k: 'dodont', do: [
+        'Record nerves and pulses at presentation and before surgery',
+        'Lateral divergent wires protect the ulnar nerve',
+        'Crossed wires hold the reduction better',
+        'Operate on the day of injury'
+      ], dont: [
+        'No night surgery without a documented reason (BOAST)',
+        'No exploration of a pink, warm hand',
+        'Do not ignore a new nerve deficit after manipulation: explore'
+      ] },
+      { k: 'cards', title: 'Red flags', items: [
+        { icon: 'TriangleAlert', title: 'Compartment syndrome', text: 'Pain on passive stretch, pallor, paraesthesia, pulselessness (ICMR).', tone: 'danger' },
+        { icon: 'Hand', title: 'Passive finger extension', text: 'Pain on passive finger extension suggests ischaemia.', tone: 'danger' },
+        { icon: 'Zap', title: 'Ulnar nerve', text: 'Injury from a medial pin.', tone: 'warn' },
+        { icon: 'Search', title: 'Anterior humeral line', text: 'On the lateral view it should pass through the middle of the capitellum.', tone: 'info' }
+      ] }
+    ]
+  },
+
+  'shoulder-dislocation': {
+    tagline: 'Check the nerve and pulse, reduce early and slowly, re-check. Never miss a posterior dislocation.',
+    from: 'Key points and Quick card (McRae 4e ch. 8, Apley 10e ch. 24, Baden 2023 meta-analysis; no formal guideline opened).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '~90%', l: 'Are anterior', tone: 'info' },
+        { v: '~80%', l: 'Of unsedated first reduction attempts succeed', tone: 'ok' },
+        { v: '17–96%', l: 'Recurrence after a traumatic dislocation, highest in the young', tone: 'danger' },
+        { v: '3 wk / 1 wk', l: 'Sling under 30 / over 30', tone: 'op' }
+      ] },
+      { k: 'flow', title: 'From injury to reduction', steps: [
+        { q: 'Check the axillary nerve and the pulse first', note: 'Regimental-badge sensation, deltoid. X-ray: AP plus axillary or scapular-Y.', branches: [
+          { label: 'No humeral neck fracture', text: 'Closed reduction early with analgesia or sedation. Slow, controlled movement; no great force.', tone: 'ok' },
+          { label: 'Neck fracture, irreducible, or neurovascular compromise', text: 'Orthopaedic referral.', tone: 'danger' }
+        ] }
+      ] },
+      { k: 'sequence', title: 'After reduction', items: ['Repeat X-ray', 'Pulses and nerves', 'Deltoid contraction', 'Sling', 'Orthopaedic follow-up'] },
+      { k: 'cards', title: 'Do not miss', items: [
+        { icon: 'AlertTriangle', title: 'Posterior dislocation', text: 'Arm locked in internal rotation, cannot externally rotate, light-bulb head on the AP. Missed in up to two-thirds at first.', more: 'Do not rely on a single AP view. Get an axillary view, or CT if unsure.', tone: 'danger' },
+        { icon: 'Siren', title: 'Luxatio erecta', text: 'Arm up in abduction. Usually has a neurovascular problem.', tone: 'danger' },
+        { icon: 'Activity', title: 'Rotator cuff tear', text: 'In 40% of patients over 40 and 60% over 60 (McRae).', tone: 'warn' },
+        { icon: 'Dumbbell', title: 'Young, contact sports', text: 'High recurrence. Discuss stabilisation after the first or second dislocation.', tone: 'warn' }
+      ] }
+    ]
+  },
+
+  'tibial-shaft-fracture': {
+    tagline: 'The soft tissues decide the outcome. Cast if low-energy and aligned, nail if not, and watch for compartment syndrome.',
+    from: 'Key points and Quick card (Apley 10e ch. 31).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '> 95%', l: 'Union of diaphyseal fractures with a reamed locked nail', tone: 'ok' },
+        { v: '2 weeks', l: 'X-ray in the cast', tone: 'info' },
+        { v: '4–6 wks', l: 'Below-knee or Sarmiento cast', tone: 'info' },
+        { v: '> 12 wks', l: 'Union rarely sooner in adults', tone: 'warn' }
+      ] },
+      { k: 'flow', title: 'Which treatment?', steps: [
+        { q: 'Grade the soft tissues', note: 'Tscherne for closed, Gustilo for open. X-ray the whole tibia and fibula with knee and ankle.', branches: [
+          { label: 'Low-energy, minimally displaced', text: 'Long-leg cast, knee slightly flexed, ankle at 90°. Accept incomplete apposition, but not rotation or angulation.', tone: 'ok' },
+          { label: 'Unstable, comminuted, segmental or high energy', text: 'Early reamed locked nail. Plate or external fixator for metaphyseal fractures.', tone: 'op' },
+          { label: 'Open', text: 'Antibiotics, debridement, stabilisation and early cover with plastic surgeons. Nail acceptable for Gustilo I, II and IIIA if cover is achieved at debridement. Temporary fixation if not.', tone: 'danger' }
+        ] }
+      ] },
+      { k: 'cards', title: 'Red flags', items: [
+        { icon: 'TriangleAlert', title: 'Compartment syndrome', text: 'Open or closed. Swelling continues for days. Two-incision, four-compartment fasciotomy.', tone: 'danger' },
+        { icon: 'Activity', title: 'Proximal half', text: 'Popliteal artery injury needs emergency exploration.', tone: 'danger' },
+        { icon: 'Search', title: 'Skin', text: 'Look for bruising, severe swelling, tented or crushed skin and wounds. Note deformity before splinting.', tone: 'warn' }
+      ] },
+      { k: 'chips', title: 'Remember', items: ['Most often fractured and most often open long bone', 'Open: antibiotics until closure or 72 hours at most', 'Check pulses, sensation, toe movement'], tone: 'info' }
+    ]
   }
 };
