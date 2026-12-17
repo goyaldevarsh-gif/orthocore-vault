@@ -82,3 +82,17 @@ describe('visual summaries', () => {
     }
   });
 });
+
+describe('figure hotspots', () => {
+  it('point at real figures, stay inside the picture and carry text', async () => {
+    const { HOTSPOTS } = await import('./hotspots');
+    for (const [src, hs] of Object.entries(HOTSPOTS)) {
+      expect(existsSync(`public/${src}`), src).toBe(true);
+      expect(hs.length, src).toBeGreaterThanOrEqual(2);
+      for (const h of hs) {
+        expect(h.x >= 0 && h.y >= 0 && h.x + h.w <= 100.01 && h.y + h.h <= 100.01, `${src} ${h.tag}`).toBe(true);
+        expect(h.title && h.text, src).toBeTruthy();
+      }
+    }
+  });
+});
