@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP, CATEGORY_MAP } from '../content';
 import type { Topic } from '../content';
@@ -12,8 +12,13 @@ import { ReadBar } from '../components/ReadBar';
 import { StatusBadge, VerifyCard } from '../components/Verify';
 import { relatedLinks } from '../content/related';
 import { DailyFinish } from '../components/Daily';
+import { ScrollProgress } from '../components/Interactive';
 
 
+const SEC_ICON: Record<string, string> = {
+  fundamentals: 'Bone', evaluation: 'Stethoscope', imaging: 'ScanLine', classification: 'ListTree', decision: 'Route',
+  surgical: 'Scale', postop: 'ClipboardCheck', rehab: 'Dumbbell', complications: 'TriangleAlert', guidelines: 'ShieldCheck', references: 'Library', guide: 'Layers'
+};
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
 function scrollToSection(kind: string) {
@@ -75,9 +80,21 @@ export function TopicPage() {
   const saved = useStore((s) => s.saved.includes(id));
   const [params] = useSearchParams();
   const jump = params.get('s');
+  const [closed, setClosed] = useState<string[]>([]);
   useEffect(() => { if (topic) markViewed(topic.id); }, [topic]);
-  useEffect(() => { if (jump) setTimeout(() => scrollToSection(jump), 50); }, [jump]);
+  // Detailed mode is long: start with only the first section open. Quick mode is short: everything open.
+  useEffect(() => {
+    const anchors = (topic?.sections ?? []).map(sectionAnchor);
+    setClosed(mode === 'detailed' && !jump ? anchors.slice(1).filter((a) => a !== 'references') : []);
+  }, [topic, mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!jump) return;
+    setClosed((c) => c.filter((a) => a !== jump));
+    setTimeout(() => scrollToSection(jump), 80);
+  }, [jump]);
   if (!topic) return <NotFound />;
+  const openAndGo = (a: string) => { setClosed((c) => c.filter((x) => x !== a)); setTimeout(() => scrollToSection(a), 60); };
+  const toggle = (a: string) => setClosed((c) => (c.includes(a) ? c.filter((x) => x !== a) : [...c, a]));
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
   const sections = topic.sections ?? [];
   const related = relatedLinks(topic.id);
@@ -87,6 +104,7 @@ export function TopicPage() {
 
   return (
     <div className="page topic">
+      <ScrollProgress />
       <div className="topic-layout">
         <article className="topic-main">
           <PageHead back eyebrow={topic.crumb} title={topic.title}
@@ -147,20 +165,31 @@ export function TopicPage() {
           <ReadBar title={topic.title} />
 
           <nav className="toc toc-inline" aria-label="Topic navigation">
-            <div className="toc-title">Topic navigation</div>
+            <div className="toc-title">Topic navigation
+              <button type="button" className="toc-all" onClick={() => setClosed(closed.length ? [] : shown.map(sectionAnchor))}>{closed.length ? 'Open all' : 'Close all'}</button>
+            </div>
             {shown.map((s, i) => (
-              <button key={sectionAnchor(s)} onClick={() => scrollToSection(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
+              <button key={sectionAnchor(s)} onClick={() => openAndGo(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
             ))}
           </nav>
 
           {shown.map((s, i) => (
-            <section key={sectionAnchor(s)} id={`s-${sectionAnchor(s)}`} className="tsection">
-              <h2><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</h2>
-              {s.kind === 'references'
-                ? <References topic={topic} />
-                : visibleBlocks(s, mode, card).map((b, j) => <BlockView key={j} b={b} />)}
-              {mode === 'quick' && !card && sectionHasMore(s) && (
-                <button className="more-link" onClick={() => setMode('detailed')}>More in Detailed mode <Icon name="ArrowRight" size={14} /></button>
+            <section key={sectionAnchor(s)} id={`s-${sectionAnchor(s)}`} className={`tsection${closed.includes(sectionAnchor(s)) ? ' shut' : ''}`}>
+              <h2>
+                <button type="button" className="tsec-toggle" aria-expanded={!closed.includes(sectionAnchor(s))} aria-controls={`b-${sectionAnchor(s)}`} onClick={() => toggle(sectionAnchor(s))}>
+                  <span className="toc-num">{num(i)}</span><Icon name={SEC_ICON[s.kind] ?? 'FileText'} size={18} className="tsec-ico" /><span className="grow">{sectionTitle(s)}</span>
+                  <Icon name="ChevronDown" size={18} className="tsec-chev" />
+                </button>
+              </h2>
+              {!closed.includes(sectionAnchor(s)) && (
+                <div className="tsec-body" id={`b-${sectionAnchor(s)}`}>
+                  {s.kind === 'references'
+                    ? <References topic={topic} />
+                    : visibleBlocks(s, mode, card).map((b, j) => <BlockView key={j} b={b} />)}
+                  {mode === 'quick' && !card && sectionHasMore(s) && (
+                    <button className="more-link" onClick={() => setMode('detailed')}>More in Detailed mode <Icon name="ArrowRight" size={14} /></button>
+                  )}
+                </div>
               )}
             </section>
           ))}
@@ -181,7 +210,7 @@ export function TopicPage() {
         <aside className="toc toc-rail" aria-label="On this page">
           <div className="toc-title">On this page</div>
           {shown.map((s, i) => (
-            <button key={sectionAnchor(s)} onClick={() => scrollToSection(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</button>
+            <button key={sectionAnchor(s)} onClick={() => openAndGo(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</button>
           ))}
         </aside>
       </div>

@@ -1082,3 +1082,52 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .tour-actions { display: flex; align-items: center; gap: 8px; }
 .tour-actions .spacer { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }
+
+/* ---------- Interactive reading (collapsible sections, step walkthrough, zoomable figures) ---------- */
+.scrollbar { position: fixed; left: 0; right: 0; top: var(--topbar, 56px); height: 3px; z-index: 40; pointer-events: none; }
+.scrollbar i { display: block; height: 100%; background: var(--teal); transform-origin: left; transition: transform 0.08s linear; }
+.tsection h2 { padding: 0; border-bottom: 0; }
+.tsection .tsec-body { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line-2); }
+.tsection.shut { padding-top: 0; padding-bottom: 0; }
+.tsec-toggle { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 0; cursor: pointer; min-height: 48px; font: inherit; color: inherit; }
+.tsec-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
+.tsec-chev { color: var(--muted); transition: transform 0.15s; flex: none; }
+.tsec-toggle[aria-expanded='false'] .tsec-chev { transform: rotate(-90deg); }
+.toc-title { display: flex; align-items: center; justify-content: space-between; }
+.toc-all { all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 700; color: var(--teal-d); padding: 4px 8px; border-radius: 8px; }
+.toc-all:hover { background: var(--green-bg); }
+
+.tick-steps { gap: 6px; }
+.tick-steps li { padding-left: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.tick-steps li::before { display: none; }
+.tick-head { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 12px; align-items: center; padding: 10px 12px; min-height: 48px; cursor: pointer; }
+.tick-head b { flex: 1; display: block; line-height: 1.35; }
+.tick-head:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 12px; }
+.tick-head .tsec-chev { transform: rotate(-90deg); }
+.tick-steps li.open .tick-head .tsec-chev { transform: none; }
+.tick-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-size: 0.78rem; font-weight: 700; }
+[data-theme='dark'] .tick-n { background: var(--line); }
+.tick-detail { padding: 0 12px 12px 50px; display: flex; flex-direction: column; gap: 10px; }
+.tick-detail p { margin: 0; color: var(--text); font-size: 0.9375rem; line-height: 1.55; }
+.tick-steps li.open { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal) inset; }
+.tick-steps li.done { background: var(--green-bg); }
+.tick-steps li.done .tick-n { background: var(--teal); }
+.tick-foot { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.tick-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.tick-bar i { display: block; height: 100%; background: var(--teal); transition: width 0.2s; }
+.tick-foot small { color: var(--muted); white-space: nowrap; }
+.tick-reset { all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 700; color: var(--teal-d); padding: 4px 6px; }
+.tsec-ico { color: var(--teal-d); flex: none; }
+.figure-art.zoomable { all: unset; box-sizing: border-box; display: block; position: relative; width: 100%; cursor: zoom-in; }
+.figure-art.zoomable img { width: 100%; height: auto; display: block; }
+.zoom-hint { position: absolute; right: 8px; bottom: 8px; display: inline-flex; gap: 5px; align-items: center; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(16, 44, 67, 0.82); color: #fff; }
+.lightbox { position: fixed; inset: 0; z-index: 200; background: #08121d; display: flex; flex-direction: column; color: #fff; }
+.lightbox-scroll { flex: 1; overflow: auto; display: block; padding: 56px 8px 8px; -webkit-overflow-scrolling: touch; }
+.lightbox-scroll img { display: block; margin: 0 auto; max-width: none; width: max(100%, 820px); height: auto; background: #fff; border-radius: 8px; }
+.lightbox p { margin: 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); font-size: 0.875rem; }
+.lightbox p small { display: block; opacity: 0.7; margin-top: 2px; }
+.lightbox-x { all: unset; position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.16); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .scrollbar i, .tsec-chev, .tick-bar i { transition: none; } }
+.steps .tick-n { color: #fff; font-size: 0.78rem; }
+.tick-steps .tick-head .tsec-chev { transform: rotate(-90deg); display: block; }
+.tick-steps li.open .tick-head .tsec-chev { transform: none; }
