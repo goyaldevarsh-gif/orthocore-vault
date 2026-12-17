@@ -71,3 +71,14 @@ describe('content integrity', () => {
     }
   });
 });
+
+describe('visual summaries', () => {
+  it('belong to full topics and have a source note', async () => {
+    const { GLANCE } = await import('./visuals');
+    for (const [id, g] of Object.entries(GLANCE)) {
+      expect(TOPIC_MAP[id]?.status, id).toBe('full');
+      expect(g.from.length, id).toBeGreaterThan(5);
+      expect(g.blocks.length, id).toBeGreaterThan(2);
+    }
+  });
+});

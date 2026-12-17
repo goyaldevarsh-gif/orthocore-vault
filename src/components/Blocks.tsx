@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import type { Block } from '../content';
 import { REF_MAP, PATHWAY_MAP } from '../content';
 import { Icon } from './Icon';
+import { TickSteps, ZoomFigure, ReadMoreP, ShortList } from './Interactive';
+import { PathTree } from './Glance';
 
 export function RefLink({ id }: { id: string }) {
   const r = REF_MAP[id];
@@ -13,10 +15,9 @@ export function RefLink({ id }: { id: string }) {
 
 export function BlockView({ b }: { b: Block }) {
   switch (b.t) {
-    case 'p': return <p>{b.text}</p>;
+    case 'p': return <ReadMoreP text={b.text} />;
     case 'list': {
-      const L = b.ordered ? 'ol' : 'ul';
-      return <L className="blist">{b.items.map((x, i) => <li key={i}>{x}</li>)}</L>;
+      return <ShortList ordered={!!b.ordered} items={b.items} />;
     }
     case 'table':
       return (
@@ -46,12 +47,7 @@ export function BlockView({ b }: { b: Block }) {
     case 'pearl': return <div className="callout pearl"><Icon name="Lightbulb" size={18} /><p>{b.text}</p></div>;
     case 'why': return <div className="callout why"><span className="why-label">Why it matters</span><p>{b.text}</p></div>;
     case 'figure':
-      return (
-        <figure className="figure">
-          <div className="figure-art"><img src={b.src} alt={b.caption} loading="lazy" /></div>
-          <figcaption>{b.caption}<small className="credit">{b.credit}</small></figcaption>
-        </figure>
-      );
+      return <ZoomFigure src={b.src} caption={b.caption} credit={b.credit} />;
     case 'figneed':
       return (
         <div className="figneed">
@@ -60,7 +56,7 @@ export function BlockView({ b }: { b: Block }) {
         </div>
       );
     case 'steps':
-      return <ol className="steps">{b.items.map((s, i) => <li key={i}><b>{s.title}</b>{s.text && <span>{s.text}</span>}</li>)}</ol>;
+      return <TickSteps items={b.items} />;
     case 'link':
       return (
         <Link to={b.to} className="pathway-cta">
@@ -70,9 +66,17 @@ export function BlockView({ b }: { b: Block }) {
     case 'pathway': {
       const p = PATHWAY_MAP[b.id];
       return (
-        <Link to={`/pathways/${b.id}`} className="pathway-cta">
-          <Icon name="Route" size={20} /><span><b>{b.label}</b><small>{p?.summary}</small></span><Icon name="ChevronRight" size={18} />
-        </Link>
+        <div className="pathway-block">
+          <Link to={`/pathways/${b.id}`} className="pathway-cta">
+            <Icon name="Route" size={20} /><span><b>{b.label}</b><small>{p?.summary}</small></span><Icon name="ChevronRight" size={18} />
+          </Link>
+          {p && (
+            <details className="pt-details">
+              <summary><Icon name="ListTree" size={16} /> See the whole flowchart <Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
+              <PathTree p={p} />
+            </details>
+          )}
+        </div>
       );
     }
   }
