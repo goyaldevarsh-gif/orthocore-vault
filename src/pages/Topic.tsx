@@ -14,6 +14,7 @@ import { relatedLinks } from '../content/related';
 import { DailyFinish } from '../components/Daily';
 import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
+import { Stories } from '../components/Stories';
 import { GLANCE } from '../content/visuals';
 
 
@@ -154,6 +155,8 @@ export function TopicPage() {
           )}
 
           {GLANCE[topic.id] && <GlanceView g={GLANCE[topic.id]} />}
+
+          <Stories topic={topic} />
 
           {mode === 'quick' && topic.quickCard && (
             <details className="qwrap" open={!GLANCE[topic.id]}>

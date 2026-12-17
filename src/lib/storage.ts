@@ -57,3 +57,8 @@ export const KEYS = {
   checklist: (id: string) => `checklist.${id}`,
   contentsOpen: 'contents.open'
 } as const;
+
+/** Light tap feedback where the device supports it. Never required for anything. */
+export function haptic(ms = 8) {
+  try { if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate(ms); } catch { /* unsupported */ }
+}

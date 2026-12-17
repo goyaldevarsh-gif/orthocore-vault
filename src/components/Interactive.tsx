@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
+import { haptic } from '../lib/storage';
+import { HOTSPOTS } from '../content/hotspots';
 
 /**
  * Step-by-step walkthrough in the style of a surgical reference: one step open at a time.
@@ -10,6 +12,7 @@ export function TickSteps({ items }: { items: { title: string; text?: string }[]
   const [open, setOpen] = useState(0);
   const n = done.filter(Boolean).length;
   const finish = (i: number) => {
+    haptic();
     setDone((d) => d.map((v, j) => (j === i ? true : v)));
     setOpen(i + 1 < items.length ? i + 1 : -1);
   };
@@ -49,22 +52,48 @@ export function TickSteps({ items }: { items: { title: string; text?: string }[]
   );
 }
 
-/** Figure that opens full screen on tap, so detail on X-rays and drawings can be read on a phone. */
+/**
+ * Figure that opens full screen on tap. If the figure has verified hotspots, tapping a panel or a
+ * printed label explains it (text comes from the figure's own caption).
+ */
 export function ZoomFigure({ src, caption, credit }: { src: string; caption: string; credit: string }) {
   const [big, setBig] = useState(false);
+  const [sel, setSel] = useState<number | null>(null);
+  const spots = HOTSPOTS[src];
   useEffect(() => {
     if (!big) return;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setBig(false); };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [big]);
+  const hs = spots && sel !== null ? spots[sel] : null;
   return (
     <>
       <figure className="figure">
-        <button type="button" className="figure-art zoomable" onClick={() => setBig(true)} aria-label={`Enlarge figure: ${caption}`}>
-          <img src={src} alt={caption} loading="lazy" />
-          <span className="zoom-hint"><Icon name="ScanLine" size={14} /> Tap to enlarge</span>
-        </button>
+        {spots ? (
+          <div className="figure-art hs-wrap">
+            <img src={src} alt={caption} loading="lazy" />
+            {spots.map((h, i) => (
+              <button key={i} type="button" className={`hs hs-${h.kind ?? 'panel'}${sel === i ? ' on' : ''}`}
+                style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%` }}
+                aria-label={`${h.title}: ${h.text}`} aria-pressed={sel === i}
+                onClick={() => { haptic(); setSel(sel === i ? null : i); }}>
+                <span className="hs-tag">{h.tag}</span>
+              </button>
+            ))}
+            <button type="button" className="hs-zoom" aria-label={`Enlarge figure: ${caption}`} onClick={() => setBig(true)}><Icon name="Search" size={15} /></button>
+          </div>
+        ) : (
+          <button type="button" className="figure-art zoomable" onClick={() => setBig(true)} aria-label={`Enlarge figure: ${caption}`}>
+            <img src={src} alt={caption} loading="lazy" />
+            <span className="zoom-hint"><Icon name="ScanLine" size={14} /> Tap to enlarge</span>
+          </button>
+        )}
+        {spots && (
+          <div className={`hs-info${hs ? ' on' : ''}`} role="status" aria-live="polite">
+            {hs ? <><b>{hs.title}</b><span>{hs.text}</span></> : <span><Icon name="Hand" size={14} /> Tap a {spots[0].kind === 'label' ? 'value' : 'panel'} on the picture to see what it shows.</span>}
+          </div>
+        )}
         <figcaption>{caption}<small className="credit">{credit}</small></figcaption>
       </figure>
       {big && (
