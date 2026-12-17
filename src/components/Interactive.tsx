@@ -93,3 +93,29 @@ export function ScrollProgress() {
   }, []);
   return <div className="scrollbar" aria-hidden="true"><i style={{ transform: `scaleX(${p})` }} /></div>;
 }
+
+/** Long paragraphs show three lines with "Read more", so pages scan quickly. Short ones are untouched. */
+export function ReadMoreP({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  if (text.length < 260) return <p>{text}</p>;
+  return (
+    <div className="rm">
+      <p className={open ? '' : 'rm-clamp'}>{text}</p>
+      <button type="button" className="rm-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Read more'}</button>
+    </div>
+  );
+}
+
+/** Lists longer than five items show the first four, then "Show N more". */
+export function ShortList({ items, ordered }: { items: string[]; ordered: boolean }) {
+  const [all, setAll] = useState(false);
+  const L = ordered ? 'ol' : 'ul';
+  const cut = items.length > 5 && !all;
+  const shown = cut ? items.slice(0, 4) : items;
+  return (
+    <div>
+      <L className="blist">{shown.map((x, i) => <li key={i}>{x}</li>)}</L>
+      {items.length > 5 && <button type="button" className="rm-btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show ${items.length - 4} more`}</button>}
+    </div>
+  );
+}

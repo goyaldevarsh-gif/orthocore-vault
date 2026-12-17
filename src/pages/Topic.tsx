@@ -13,6 +13,8 @@ import { StatusBadge, VerifyCard } from '../components/Verify';
 import { relatedLinks } from '../content/related';
 import { DailyFinish } from '../components/Daily';
 import { ScrollProgress } from '../components/Interactive';
+import { GlanceView } from '../components/Glance';
+import { GLANCE } from '../content/visuals';
 
 
 const SEC_ICON: Record<string, string> = {
@@ -81,6 +83,16 @@ export function TopicPage() {
   const [params] = useSearchParams();
   const jump = params.get('s');
   const [closed, setClosed] = useState<string[]>([]);
+  const [seen, setSeen] = useState<string[]>([]);
+  useEffect(() => { setSeen([]); }, [id]);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { const a = e.target.id.replace(/^s-/, ''); setSeen((x) => (x.includes(a) ? x : [...x, a])); }
+    }), { threshold: 0.25 });
+    document.querySelectorAll('.tsection').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  });
   useEffect(() => { if (topic) markViewed(topic.id); }, [topic]);
   // Detailed mode is long: start with only the first section open. Quick mode is short: everything open.
   useEffect(() => {
@@ -141,7 +153,11 @@ export function TopicPage() {
             </nav>
           )}
 
+          {GLANCE[topic.id] && <GlanceView g={GLANCE[topic.id]} />}
+
           {mode === 'quick' && topic.quickCard && (
+            <details className="qwrap" open={!GLANCE[topic.id]}>
+            <summary className="qwrap-sum"><Icon name="FileText" size={16} /> Text summary <Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
             <div className="qcard" aria-label="Quick summary">
               {topic.quickCard.basis && <div className="qbasis"><Icon name="ShieldCheck" size={14} style={{ verticalAlign: "-2px", marginRight: 4 }} /><b>Guideline summary</b> · {topic.quickCard.basis}</div>}
               {([['look', 'Look for', 'Search'], ['act', 'Do', 'Zap'], ['flags', 'Red flags', 'TriangleAlert'], ['numbers', 'Key numbers', 'Gauge']] as const).map(([k, label, icon]) => (
@@ -153,6 +169,7 @@ export function TopicPage() {
                 )
               ))}
             </div>
+            </details>
           )}
 
           {topic.keyPoints && !(mode === 'quick' && topic.quickCard) && (
@@ -165,11 +182,11 @@ export function TopicPage() {
           <ReadBar title={topic.title} />
 
           <nav className="toc toc-inline" aria-label="Topic navigation">
-            <div className="toc-title">Topic navigation
+            <div className="toc-title"><span>Topic navigation · {Math.min(seen.length, shown.length)}/{shown.length} read</span>
               <button type="button" className="toc-all" onClick={() => setClosed(closed.length ? [] : shown.map(sectionAnchor))}>{closed.length ? 'Open all' : 'Close all'}</button>
             </div>
             {shown.map((s, i) => (
-              <button key={sectionAnchor(s)} onClick={() => openAndGo(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
+              <button key={sectionAnchor(s)} onClick={() => openAndGo(sectionAnchor(s))}><span className={`toc-num${seen.includes(sectionAnchor(s)) ? ' seen' : ''}`}>{seen.includes(sectionAnchor(s)) ? <Icon name="Check" size={13} strokeWidth={3} /> : num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
             ))}
           </nav>
 

@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import type { Block } from '../content';
 import { REF_MAP, PATHWAY_MAP } from '../content';
 import { Icon } from './Icon';
-import { TickSteps, ZoomFigure } from './Interactive';
+import { TickSteps, ZoomFigure, ReadMoreP, ShortList } from './Interactive';
+import { PathTree } from './Glance';
 
 export function RefLink({ id }: { id: string }) {
   const r = REF_MAP[id];
@@ -14,10 +15,9 @@ export function RefLink({ id }: { id: string }) {
 
 export function BlockView({ b }: { b: Block }) {
   switch (b.t) {
-    case 'p': return <p>{b.text}</p>;
+    case 'p': return <ReadMoreP text={b.text} />;
     case 'list': {
-      const L = b.ordered ? 'ol' : 'ul';
-      return <L className="blist">{b.items.map((x, i) => <li key={i}>{x}</li>)}</L>;
+      return <ShortList ordered={!!b.ordered} items={b.items} />;
     }
     case 'table':
       return (
@@ -66,9 +66,17 @@ export function BlockView({ b }: { b: Block }) {
     case 'pathway': {
       const p = PATHWAY_MAP[b.id];
       return (
-        <Link to={`/pathways/${b.id}`} className="pathway-cta">
-          <Icon name="Route" size={20} /><span><b>{b.label}</b><small>{p?.summary}</small></span><Icon name="ChevronRight" size={18} />
-        </Link>
+        <div className="pathway-block">
+          <Link to={`/pathways/${b.id}`} className="pathway-cta">
+            <Icon name="Route" size={20} /><span><b>{b.label}</b><small>{p?.summary}</small></span><Icon name="ChevronRight" size={18} />
+          </Link>
+          {p && (
+            <details className="pt-details">
+              <summary><Icon name="ListTree" size={16} /> See the whole flowchart <Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
+              <PathTree p={p} />
+            </details>
+          )}
+        </div>
       );
     }
   }
