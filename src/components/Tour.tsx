@@ -4,9 +4,8 @@ import { setTourDone, useTourDone } from '../lib/daily';
 
 const STEPS = [
   { sel: '[data-tour="search"]', title: 'Search first', text: 'Type a topic, a short form like NOF or DVT, or a word like “kamar dard”. Results appear as you type. The mic works too.' },
-  { sel: '[data-tour="areas"]', title: 'Trauma and Cold', text: 'Every topic lives in one of these two doors: fractures and emergencies, or joints, spine and elective work.' },
-  { sel: '[data-tour="small"]', title: 'Guidelines, Pathways, Evidence, Tools', text: 'Sources, step-by-step decisions, new papers, and calculators, scores and the splint finder.' },
-  { sel: '[data-tour="menu"]', title: 'The menu', text: 'Everything else is here: Expert AI, My Library, Settings and What’s new. You can replay this tour from Settings.' },
+  { sel: '[data-tour="areas"]', title: 'Trauma and Cold', text: 'Two doors: Trauma for fractures and emergencies, Cold for joints, spine and elective work.' },
+  { sel: '[data-tour="menu"]', title: 'The menu', text: 'Everything else is here: Guidelines, Pathways, Evidence, Tools, My Library, Settings and What’s new. You can replay this tour from Settings.' },
   { sel: '[data-tour="ai"]', title: 'Ask AI', text: 'Stuck on a question? Ask Expert AI. It answers from the topics in this app, with sources.' }
 ] as const;
 

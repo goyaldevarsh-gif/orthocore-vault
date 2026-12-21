@@ -24,7 +24,7 @@ interface Item { to: string; label: string; icon: string }
 /** ☰ menu: a few broad sections; tap one to open it, then the topic groups inside (max 3 taps to a topic). */
 const WARD_CATS = ['ward', 'essentials'];
 const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[] = [
-  { id: 'guidelines', title: 'Guidelines & Evidence', icon: 'Library', items: [
+  { id: 'guidelines', title: 'Guidelines', icon: 'Library', items: [
     { to: '/guidelines', label: 'Guidelines', icon: 'Library' },
     { to: '/pathways', label: 'Pathways', icon: 'Route' },
     { to: '/evidence', label: 'Evidence', icon: 'FlaskConical' },
@@ -68,7 +68,6 @@ function buildSections(): Section[] {
     { id: 'trauma', title: 'Trauma Orthopaedics', icon: 'Bone', count: trauma.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/trauma', label: 'All trauma', icon: 'Bone' }, ...toItems(trauma)] },
     { id: 'cold', title: 'Cold Orthopaedics', icon: 'Activity', count: cold.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/cold', label: 'All subspecialties', icon: 'Activity' }, ...toItems(cold)] },
     { id: 'ward', title: 'Ward & Perioperative', icon: 'Stethoscope', count: ward.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/finder', label: 'Which splint, cast or brace?', icon: 'Layers' }, ...toItems(ward)] },
-    ...LINK_SECTIONS
   ];
 }
 
@@ -144,6 +143,20 @@ export function MenuDrawer() {
               })}
             </ul>
           </div>
+          {LINK_SECTIONS.map((g) => (
+            <div className="drawer-group flat" key={g.id}>
+              <p className="drawer-label">{g.title}{g.id === 'more' && unread > 0 ? <span className="news-count">{unread}</span> : null}</p>
+              <ul className="tree">
+                {g.items.map((i) => (
+                  <li key={i.to}>
+                    <Link to={i.to} className={`tree-row${isActive(pathname, search, i.to) ? ' on' : ''}`} onClick={menu.close}>
+                      <Icon name={i.icon} size={20} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>{i.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
         <p className="drawer-foot"><Icon name="Check" size={14} /> Works offline: every topic is saved on this device</p>
       </div>
