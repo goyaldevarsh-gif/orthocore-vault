@@ -23,24 +23,26 @@ export const hipFracture: Topic = {
   updated: '2026-12-11',
   badges: ['AAOS 2021', 'NICE CG124'],
   quickCard: {
-    basis: 'AAOS Hip Fractures in Older Adults CPG (2021) · NICE CG124 (updated 2023)',
-    look: [
-      "Fall, groin or hip pain, cannot weight-bear; displaced means a short, externally rotated leg. An impacted fracture may still walk. Ask why they fell.",
-      "AP pelvis and lateral hip. If X-rays are normal but pain persists: MRI (CT if MRI not available within 24 h)."
-    ],
+    basis: "AAOS Hip Fractures in Older Adults CPG (2021) · NICE CG124 (updated 2023)",
+    figure: "figures/apley-30-5-garden.webp",
     act: [
-      "Early analgesia with a nerve block; no NSAIDs. Screen for delirium. Do not use preoperative traction (AAOS, strong).",
-      "Displaced: arthroplasty (strong), cemented stem (strong). Total hip replacement if independent, walks outdoors with a stick at most and expected to live beyond 2 years.",
-      "Young patient, displaced: urgent anatomical reduction and fixation.",
-      "Surgery on the day of admission or the next day; full weight bearing at once."
+      { text: "Early analgesia with a nerve block. No NSAIDs, no preoperative traction.", ev: "NICE CG124 · AAOS 2021 Strong" },
+      { text: "Operate on the day of admission or the next day. Full weight bearing straight away.", ev: "NICE CG124" },
+      { text: "Displaced, older patient: arthroplasty with a cemented stem.", ev: "AAOS 2021 · Strong" },
+      { text: "Total hip replacement only if independent outdoors (stick at most), fit, and expected to live over 2 years. Otherwise cemented hemiarthroplasty.", ev: "NICE CG124" },
+      "Young, displaced: urgent anatomical reduction and fixation."
     ],
     flags: [
       "Young patient with a high-energy neck fracture: look for an ipsilateral femoral shaft fracture (1–9%).",
-      "Delay beyond 24–36 h raises mortality; do not delay for routine echocardiography."
+      "Do not delay surgery for routine echocardiography. Delay beyond 24–36 h raises mortality."
     ],
     numbers: [
-      "Garden I–II undisplaced, III–IV displaced. Acceptable reduction: 155–180° AP, within 20° of 180° lateral.",
-      "Three parallel screws if fixing. Mortality 7.5% at 1 month, 24% at 1 year (NHFD 2015, via Apley)."
+      "Garden I–II undisplaced, III–IV displaced. Acceptable reduction: 155–180° AP, within 20° of 180° lateral. Fixing: three parallel screws.",
+      "Mortality 7.5% at 1 month, 24% at 1 year (NHFD 2015, via Apley)."
+    ],
+    look: [
+      "Fall, then groin or hip pain and cannot weight-bear. Displaced: short, externally rotated leg. An impacted fracture may still walk. Ask why they fell; screen for delirium.",
+      "AP pelvis and lateral hip. Normal X-ray but pain persists: MRI, or CT if MRI is not available within 24 h."
     ]
   },
   keyPoints: [

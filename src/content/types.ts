@@ -45,11 +45,18 @@ export type Block =
   /** A link to another screen (a tool or topic). */
   | { t: 'link'; to: string; label: string; sub?: string; always?: boolean };
 
+/** One action line. `ev` is the evidence label shown beside it, e.g. "AAOS 2021 · Strong"; only set where the topic body states it. */
+export interface QuickRec { text: string; ev?: string }
+export type QuickItem = string | QuickRec;
+export const quickText = (x: QuickItem): string => (typeof x === 'string' ? x : x.text);
+
 export interface QuickCard {
   /** What to look for: history, examination, imaging. */
   look: string[];
-  /** What to do. */
-  act: string[];
+  /** What to do, action first. Add `ev` where the guideline's strength is stated in the topic. */
+  act: QuickItem[];
+  /** src of a figure in this topic to show at the top of the Quick view (else the classification table, if any). */
+  figure?: string;
   /** Red flags: when to escalate. */
   flags: string[];
   /** Key numbers: cut-offs, times, doses, angles. */

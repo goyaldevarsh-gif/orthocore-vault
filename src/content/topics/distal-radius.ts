@@ -14,22 +14,26 @@ export const distalRadius: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'Evidence-linked'],
   quickCard: {
-    look: [
-      "Fall on outstretched hand or high energy. Check skin (a wound means open fracture), median nerve and pulse before and after reduction; look at scaphoid, elbow and DRUJ.",
-      "PA and true lateral wrist; CT if the joint surface is unclear. Repeat X-ray at 1–2 weeks if the pattern is unstable."
-    ],
+    basis: "AAOS/ASSH Distal Radius CPG (2020) · BOAST Distal Radius Fracture standard (2017)",
+    figure: "figures/apley-26-1-drf-normal-angles.webp",
     act: [
-      "Stable and undisplaced: removable support or cast, early movement. Displaced: closed reduction under regional anaesthesia and a moulded cast, then decide from the check film.",
-      "Under 65: fix if shortening >3 mm, dorsal tilt >10° or articular step >2 mm. 65 and over: fixation does not improve long-term outcome (AAOS/ASSH).",
-      "Volar-displaced fractures are unstable: consider plating. Fracture clinic within 72 h."
+      "Stable and undisplaced: removable support or cast, early movement.",
+      { text: "Displaced: closed reduction under regional anaesthesia (not a haematoma block), moulded cast, then check film.", ev: "BOAST 2017" },
+      { text: "Under 65: fix if shortening >3 mm, dorsal tilt >10° or articular step >2 mm.", ev: "AAOS/ASSH 2020 · Moderate" },
+      { text: "65 and over: fixation does not improve long-term outcome.", ev: "AAOS/ASSH 2020 · Strong" },
+      { text: "Volar-displaced is unstable: consider plating. Fracture clinic within 72 h.", ev: "BOAST 2017" }
     ],
     flags: [
-      "Increasing median nerve symptoms after injury or reduction: acute carpal tunnel, urgent senior review and decompression.",
+      "Increasing median nerve symptoms after injury or reduction: acute carpal tunnel. Urgent senior review and decompression.",
       "Later: cannot lift the thumb (EPL rupture); pain out of proportion (CRPS)."
     ],
     numbers: [
       "Normal: radial inclination ~23°, radial height ~12 mm, volar tilt ~11°, ulnar variance about neutral.",
-      "Operate within 72 h for intra-articular and within 1 week for extra-articular fractures."
+      "Operate within 72 h for intra-articular and within 1 week for extra-articular fractures (BOAST)."
+    ],
+    look: [
+      "Fall on outstretched hand. Check skin (a wound means open fracture), median nerve and pulse before and after reduction; look at scaphoid, elbow, DRUJ.",
+      "PA and true lateral wrist; CT if the joint surface is unclear. Repeat X-ray at 1–2 weeks if the pattern is unstable."
     ]
   },
   keyPoints: [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TOPICS } from './index';
+import { quickText } from './types';
 import { hasDetailedContent, quickSummary, sectionHasMore, visibleBlocks } from './mode';
 
 const full = TOPICS.filter((t) => t.status === 'full');
@@ -42,11 +43,11 @@ describe('reading modes', () => {
   it('quick cards are short and complete', () => {
     for (const t of full.filter((x) => x.quickCard)) {
       const c = t.quickCard!;
-      const lines = [...c.look, ...c.act, ...c.flags, ...c.numbers];
+      const lines = [...c.look, ...c.act.map(quickText), ...c.flags, ...c.numbers];
       expect(c.look.length, t.id).toBeGreaterThan(0);
       expect(c.act.length, t.id).toBeGreaterThan(0);
       expect(c.flags.length, t.id).toBeGreaterThan(0);
-      expect(lines.length, t.id).toBeLessThanOrEqual(11);
+      expect(lines.length, t.id).toBeLessThanOrEqual(13);
       for (const l of lines) expect(l.length, `${t.id}: ${l.slice(0, 30)}`).toBeLessThanOrEqual(300);
     }
   });

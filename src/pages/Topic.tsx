@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP, CATEGORY_MAP } from '../content';
-import type { Topic } from '../content';
+import { quickText } from '../content';
+import type { Block, Topic } from '../content';
 import { BlockView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
@@ -12,7 +13,7 @@ import { ReadBar } from '../components/ReadBar';
 import { StatusBadge, VerifyCard } from '../components/Verify';
 import { relatedLinks } from '../content/related';
 import { DailyFinish } from '../components/Daily';
-import { ScrollProgress } from '../components/Interactive';
+import { ScrollProgress, ZoomFigure } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
 import { Stories } from '../components/Stories';
 import { GLANCE } from '../content/visuals';
@@ -74,6 +75,15 @@ function StubTopic({ topic }: { topic: Topic }) {
       )}
     </div>
   );
+}
+
+/** The one visual shown at the top of Quick view: the chosen figure, else the classification table. */
+function keyVisual(topic: Topic): Block | undefined {
+  const all = (topic.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
+  const want = topic.quickCard?.figure;
+  if (want) { const f = all.find((b) => b.t === 'figure' && b.src === want); if (f) return f; }
+  const cls = (topic.sections ?? []).find((s) => s.kind === 'classification');
+  return [...(cls?.quick ?? []), ...(cls?.detailed ?? [])].find((b) => b.t === 'table');
 }
 
 export function TopicPage() {
@@ -154,25 +164,35 @@ export function TopicPage() {
             </nav>
           )}
 
-          {GLANCE[topic.id] && <GlanceView g={GLANCE[topic.id]} />}
-
-          <Stories topic={topic} />
+          {mode === 'detailed' && <Stories topic={topic} />}
 
           {mode === 'quick' && topic.quickCard && (
-            <details className="qwrap" open={!GLANCE[topic.id]}>
-            <summary className="qwrap-sum"><Icon name="FileText" size={16} /> Text summary <Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
-            <div className="qcard" aria-label="Quick summary">
-              {topic.quickCard.basis && <div className="qbasis"><Icon name="ShieldCheck" size={14} style={{ verticalAlign: "-2px", marginRight: 4 }} /><b>Guideline summary</b> · {topic.quickCard.basis}</div>}
-              {([['look', 'Look for', 'Search'], ['act', 'Do', 'Zap'], ['flags', 'Red flags', 'TriangleAlert'], ['numbers', 'Key numbers', 'Gauge']] as const).map(([k, label, icon]) => (
-                topic.quickCard![k].length > 0 && (
-                  <div key={k} className={`qrow q-${k}`}>
-                    <div className="qlabel"><Icon name={icon} size={15} /> {label}</div>
-                    <ul>{topic.quickCard![k].map((x) => <li key={x}>{x}</li>)}</ul>
-                  </div>
-                )
-              ))}
-            </div>
-            </details>
+            <>
+              <div className="qcard" aria-label="Guideline summary">
+                {topic.quickCard.basis && <div className="qbasis"><Icon name="ShieldCheck" size={14} style={{ verticalAlign: "-2px", marginRight: 4 }} /><b>Guideline summary</b> · {topic.quickCard.basis}</div>}
+                {(() => { const v = keyVisual(topic); return v ? v.t === 'figure' ? <div className="qvisual"><ZoomFigure src={v.src} caption={v.caption} credit={v.credit} plain /></div> : <details className="qwrap qtable"><summary className="qwrap-sum"><Icon name="Layers" size={16} /> Classification table <Icon name="ChevronDown" size={16} className="tsec-chev" /></summary><BlockView b={v} /></details> : null; })()}
+                <div className="qrow q-act">
+                  <div className="qlabel"><Icon name="Zap" size={15} /> Do</div>
+                  <ul>{topic.quickCard.act.map((x) => (
+                    <li key={quickText(x)}>{quickText(x)}{typeof x !== 'string' && x.ev && <span className="qev">{x.ev}</span>}</li>
+                  ))}</ul>
+                </div>
+                {([['flags', 'Red flags', 'TriangleAlert'], ['numbers', 'Key numbers', 'Gauge'], ['look', 'Assess', 'Search']] as const).map(([k, label, icon]) => (
+                  topic.quickCard![k].length > 0 && (
+                    <div key={k} className={`qrow q-${k}`}>
+                      <div className="qlabel"><Icon name={icon} size={15} /> {label}</div>
+                      <ul>{topic.quickCard![k].map((x) => <li key={x}>{x}</li>)}</ul>
+                    </div>
+                  )
+                ))}
+              </div>
+              {GLANCE[topic.id] && (
+                <details className="qwrap">
+                  <summary className="qwrap-sum"><Icon name="Route" size={16} /> Step-by-step visual <Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
+                  <GlanceView g={GLANCE[topic.id]} />
+                </details>
+              )}
+            </>
           )}
 
           {topic.keyPoints && !(mode === 'quick' && topic.quickCard) && (

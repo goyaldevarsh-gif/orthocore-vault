@@ -22,23 +22,26 @@ export const intertrochanteric: Topic = {
   updated: '2026-12-11',
   badges: ['AAOS 2021', 'NICE CG124'],
   quickCard: {
-    basis: 'AAOS Hip Fractures in Older Adults CPG (2021) · NICE CG124 (updated 2023)',
-    look: [
-      "Fall, hip pain, cannot weight-bear; leg shortened and externally rotated. Heavy bruising and blood loss into the thigh.",
-      "AP pelvis and lateral hip. Ask: stable or unstable? Reverse oblique, posteromedial comminution, subtrochanteric extension all mean unstable."
-    ],
+    basis: "AAOS Hip Fractures in Older Adults CPG (2021) · NICE CG124 (updated 2023)",
+    figure: "figures/apley-30-6-kyle.webp",
     act: [
-      "Nerve block, no NSAIDs, no preoperative traction. Tranexamic acid (AAOS, strong).",
-      "Operate on the day of admission or the next day. Fix with a sliding hip screw (NICE), or a cephalomedullary nail for reverse oblique and unstable patterns.",
-      "Put the screw central in the head with tip–apex distance under 25 mm; allow full weight bearing at once."
+      { text: "Early analgesia with a nerve block. No NSAIDs, no preoperative traction.", ev: "NICE CG124 · AAOS 2021 Strong" },
+      { text: "Tranexamic acid and VTE prophylaxis.", ev: "AAOS 2021 · Strong" },
+      { text: "Operate on the day of admission or the next day. Full weight bearing at once.", ev: "NICE CG124" },
+      { text: "Stable: sliding hip screw (or a cephalomedullary nail).", ev: "NICE CG124 · AAOS 2021 Strong" },
+      { text: "Reverse oblique or subtrochanteric: cephalomedullary nail.", ev: "AAOS 2021 · Strong" }
     ],
     flags: [
-      "Reverse oblique: a sliding hip screw is parallel to the fracture line and fails; use a nail.",
-      "Irreducible fracture, superolateral shaft displacement: the lesser trochanter is pulled by iliopsoas; do not rely on traction to reduce it."
+      "Reverse oblique: a sliding hip screw lies parallel to the fracture line and fails. Use a nail.",
+      "Irreducible, superolateral shaft displacement: the lesser trochanter is pulled by iliopsoas. Do not rely on traction."
     ],
     numbers: [
-      "Tip–apex distance (AP + lateral) under 25 mm.",
-      "Lateral wall thickness under 20.5 mm on the AP view = AO 31A2 (thin wall)."
+      "Screw central in the head, tip–apex distance under 25 mm.",
+      "Lateral wall under 20.5 mm on the AP view = AO 31A2 (thin wall), unstable."
+    ],
+    look: [
+      "Fall, hip pain, cannot weight-bear; short, externally rotated leg. Heavy bruising and blood loss into the thigh.",
+      "AP pelvis and lateral hip. Unstable if reverse oblique, posteromedial comminution or subtrochanteric extension."
     ]
   },
   keyPoints: [

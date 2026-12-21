@@ -56,10 +56,10 @@ export function TickSteps({ items }: { items: { title: string; text?: string }[]
  * Figure that opens full screen on tap. If the figure has verified hotspots, tapping a panel or a
  * printed label explains it (text comes from the figure's own caption).
  */
-export function ZoomFigure({ src, caption, credit }: { src: string; caption: string; credit: string }) {
+export function ZoomFigure({ src, caption, credit, plain }: { src: string; caption: string; credit: string; plain?: boolean }) {
   const [big, setBig] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
-  const spots = HOTSPOTS[src];
+  const spots = plain ? undefined : HOTSPOTS[src];
   useEffect(() => {
     if (!big) return;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setBig(false); };

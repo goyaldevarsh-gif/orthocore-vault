@@ -25,23 +25,25 @@ export const shoulderDislocation: Topic = {
   updated: '2026-12-11',
   badges: ['McRae 4e', 'Apley 10e'],
   quickCard: {
-    basis: 'McRae 4e ch. 8 · Apley 10e ch. 24 · Baden 2023 meta-analysis (no formal guideline opened)',
-    look: [
-      "Fall on the hand or a sport injury; squared-off shoulder, arm held supported. Check the axillary nerve (regimental-badge sensation, deltoid) and the pulse before reduction.",
-      "AP plus an axillary or scapular-Y view. Posterior: arm locked in internal rotation, cannot externally rotate; light-bulb head on the AP."
-    ],
+    basis: "McRae 4e ch. 8 · Apley 10e ch. 24 · Baden 2023 meta-analysis (no formal guideline opened)",
+    figure: "figures/mcrae-8-21-anterior-dislocation-xray.webp",
     act: [
-      "No humeral neck fracture: closed reduction early with analgesia or sedation. Slow, controlled movement; no great force.",
-      "Afterwards: repeat X-ray, recheck pulses and nerves, test deltoid contraction, sling. Orthopaedic follow-up for everyone.",
+      { text: "No humeral neck fracture: reduce early with analgesia or sedation. Slow, controlled movement, no great force.", ev: "Baden 2023 · Moderate" },
+      { text: "Unsedated: any technique works, about 80% first-attempt success. Scapular manipulation, Milch and FARES were faster and less painful.", ev: "Baden 2023 · Moderate" },
+      "After reduction: repeat X-ray, recheck pulses and nerves, test deltoid contraction, sling. Orthopaedic follow-up for everyone.",
       "Neck fracture, irreducible, or neurovascular compromise: orthopaedic referral."
     ],
     flags: [
-      "Posterior dislocation is one of the most missed ED diagnoses: do not rely on a single AP view; CT if unsure.",
+      "Posterior dislocation is one of the most missed ED diagnoses. Do not rely on a single AP view; CT if unsure.",
       "Luxatio erecta (arm up in abduction) usually has a neurovascular problem."
     ],
     numbers: [
       "Recurrence 17–96% after a traumatic dislocation, highest in the young. Sling 3 weeks if under 30, 1 week if over 30.",
       "Rotator cuff tear in 40% of patients over 40 and 60% over 60 (McRae)."
+    ],
+    look: [
+      "Fall on the hand or sport injury; squared-off shoulder, arm held supported. Check the axillary nerve (regimental-badge sensation, deltoid) and the pulse before reduction.",
+      "AP plus axillary or scapular-Y view. Posterior: arm locked in internal rotation, cannot externally rotate; light-bulb head on the AP."
     ]
   },
   keyPoints: [

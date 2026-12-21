@@ -1,7 +1,7 @@
 import { CALCULATORS } from '../content/calculators';
 import { DEVICE_MAP, INJURIES } from '../content/immobilisation';
 import { TOPICS, GUIDELINES, PATHWAYS, REFERENCES, EVIDENCE, CATEGORY_MAP, CATEGORIES } from '../content';
-import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
+import { quickText, sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
 export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
 export type Hit = { group: Group; id: string; title: string; sub: string; to: string; score: number; stub?: boolean };
@@ -22,7 +22,7 @@ function blockText(b: Block): string {
     default: return '';
   }
 }
-const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.quickCard.act, ...t.quickCard.flags, ...t.quickCard.numbers].join(' ') : '';
+const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.quickCard.act.map(quickText), ...t.quickCard.flags, ...t.quickCard.numbers].join(' ') : '';
 
 const mk = (d: Omit<Doc, 'pw' | 'sw' | 'tn'>): Doc => ({ ...d, tn: norm(d.title), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 

@@ -1284,3 +1284,10 @@ button.g-card:active, .g-card:active { transform: scale(0.985); }
 .h4-recent { margin-top: 40px; }
 .drawer-label { margin: 0; padding: 14px 14px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .drawer-group.flat { margin-top: 4px; border-top: 1px solid var(--line); }
+
+/* Quick view: guideline summary with evidence labels */
+.qvisual { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px 8px; overflow: hidden; }
+.qvisual > * { margin-top: 0; margin-bottom: 0; }
+.qev { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--teal-d); font-size: .7rem; font-weight: 700; white-space: nowrap; vertical-align: 1px; }
+.q-act li { margin: 6px 0; }
+[data-theme='dark'] .qev { background: #0b2f2a; border-color: #115e59; }
