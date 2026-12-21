@@ -1,6 +1,6 @@
 import { CALC_MAP } from './calculators';
 import { INJURY_MAP } from './immobilisation';
-import { TOPIC_MAP } from './index';
+import { TOPIC_MAP, isVisibleTopic } from './index';
 
 /**
  * "Use now" links shown inside a topic: the calculators, splint-finder entries, pathways and
@@ -56,7 +56,7 @@ export function relatedLinks(topicId: string): RelatedLink[] {
     ...(r.calc ?? []).map((id) => ({ to: `/tools/${id}`, label: short(CALC_MAP[id].title), kind: 'tool' as const })),
     ...(r.pathway ?? []).map((id) => ({ to: `/pathways/${id}`, label: 'Decision pathway', kind: 'pathway' as const })),
     ...(r.finder ?? []).map((id) => ({ to: `/finder/${id}`, label: `Splint: ${short(INJURY_MAP[id].name)}`, kind: 'splint' as const })),
-    ...(r.topic ?? []).map((id) => ({ to: `/topic/${id}`, label: TOPIC_MAP[id].title, kind: 'topic' as const }))
+    ...(r.topic ?? []).filter(isVisibleTopic).map((id) => ({ to: `/topic/${id}`, label: TOPIC_MAP[id].title, kind: 'topic' as const }))
   ];
 }
 

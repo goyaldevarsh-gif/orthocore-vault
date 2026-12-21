@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { GUIDELINES, TOPIC_MAP, SOURCE_ORGS } from '../content';
+import { GUIDELINES, TOPIC_MAP, SOURCE_ORGS, isVisibleTopic } from '../content';
 import type { Guideline } from '../content';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
@@ -70,7 +70,7 @@ export function GuidelinesPage() {
             <small className="muted">{g.type} · {g.year} · {g.country} · {g.subspecialty}</small>
             <div className="row gap wrap">
               <a className="btn small" href={g.url} target="_blank" rel="noopener noreferrer">Open source <Icon name="ExternalLink" size={13} /></a>
-              {g.topics?.filter((t) => TOPIC_MAP[t]?.status === 'full').map((t) => <Link key={t} to={`/topic/${t}`} className="btn small ghost">{TOPIC_MAP[t].title}</Link>)}
+              {g.topics?.filter((t) => TOPIC_MAP[t]?.status === 'full' && isVisibleTopic(t)).map((t) => <Link key={t} to={`/topic/${t}`} className="btn small ghost">{TOPIC_MAP[t].title}</Link>)}
             </div>
           </div>
         ))}
