@@ -1260,3 +1260,27 @@ button.g-card { cursor: pointer; } button.g-card:focus-visible { outline: 2px so
 button.g-card:active, .g-card:active { transform: scale(0.985); }
 .tick-head:active, .quiz-opt:active { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) { .glance, .tsec-body, .hs-info.on, .g-card-body em { animation: none; } .st-track { scroll-behavior: auto; } .st-dots i, .hs { transition: none; } }
+
+/* ---------- Home v4 (ObGynVault-simple): bell + ☰, logo, search, Ask AI line, two doors, recent ---------- */
+.home4 { gap: 0; padding-bottom: 48px; }
+.h4-bar { display: flex; align-items: center; padding: calc(env(safe-area-inset-top) + 6px) 0 0; color: var(--navy); }
+.h4-bar .spacer { flex: 1; }
+.h4-brand { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 28px 0 26px; font-size: 1.7rem; font-weight: 800; letter-spacing: -.01em; color: var(--navy); }
+.h4-brand b { color: var(--teal); font-weight: 800; }
+.h4-brand img { border-radius: 14px; mix-blend-mode: multiply; }
+[data-theme='dark'] .h4-brand img { mix-blend-mode: normal; }
+.home4 .h4-search { margin: 0; border-radius: 18px; box-shadow: 0 2px 10px rgb(16 42 67 / .10); }
+.h4-ai { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 12px; padding: 0 16px; border-radius: 16px; background: color-mix(in srgb, var(--teal) 8%, var(--surface)); color: var(--navy); }
+.h4-ai svg { color: var(--teal); flex: none; }
+.h4-ai b { flex: 1; font-weight: 750; font-size: .98rem; }
+.h4-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+.h4-door { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 12px; border-radius: 16px; border: 1px solid var(--line); color: var(--navy); }
+.h4-door b { font-weight: 800; font-size: .98rem; }
+.h4-door.trauma { background: #e7f6f3; } .h4-door.cold { background: #eaf2fb; }
+[data-theme='dark'] .h4-door.trauma, [data-theme='dark'] .h4-door.cold { background: var(--surface); }
+.h4-dico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--teal); color: #fff; flex: none; }
+.h4-door.cold .h4-dico { background: var(--navy); }
+[data-theme='dark'] .h4-door.cold .h4-dico { background: #3b6a8f; }
+.h4-recent { margin-top: 40px; }
+.drawer-label { margin: 0; padding: 14px 14px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.drawer-group.flat { margin-top: 4px; border-top: 1px solid var(--line); }

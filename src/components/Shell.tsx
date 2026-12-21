@@ -16,7 +16,6 @@ export function Shell() {
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/welcome';
   const ready = useUpdateReady();
-  const fab = pathname === '/' || pathname.startsWith('/topic/');
   useEffect(() => { startTeam(); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
@@ -40,13 +39,8 @@ export function Shell() {
           {pathname !== '/search' && <Link to="/search" className="icon-btn" aria-label="Search"><Icon name="Search" /></Link>}
         </header>
       )}
-      <main className={`main${home ? ' main-home' : ''}${fab ? ' has-fab' : ''}`} id="main"><Outlet />{pathname !== '/welcome' && <CopyrightFooter />}</main>
+      <main className={`main${home ? ' main-home' : ''}`} id="main"><Outlet />{pathname !== '/welcome' && <CopyrightFooter />}</main>
       <MenuDrawer />
-      {fab && (
-        <Link to="/ai" data-tour="ai" className={`ai-fab${ready ? ' up' : ''}`} aria-label="Ask Expert AI">
-          <Icon name="Sparkles" size={18} /><span>Ask AI</span>
-        </Link>
-      )}
       {ready && (
         <div className="update-bar" role="status">
           <span>New version ready</span>

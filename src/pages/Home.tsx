@@ -5,7 +5,6 @@ import { Icon } from '../components/Icon';
 import { MenuButton, useUnread } from '../components/Menu';
 import { useStore } from '../lib/store';
 import { useProfile } from '../lib/profile';
-import { DailyCard } from '../components/Daily';
 import { Tour } from '../components/Tour';
 
 type SR = new () => { lang: string; interimResults: boolean; onresult: (e: { results: { 0: { 0: { transcript: string } } } }) => void; onend: () => void; onerror: () => void; start: () => void };
@@ -26,70 +25,50 @@ function VoiceButton({ onText }: { onText: (t: string) => void }) {
 }
 
 /**
- * Home, kept deliberately quiet (ObGynVault pattern): banner, one search, two big doors,
- * four small ones and your last reads. Expert AI, What's new and the rest live in the ☰ menu.
+ * Home, ObGynVault-simple: bell and ☰ on top, logo, one search, an Ask AI line, the two doors, your last reads.
+ * Guidelines, Pathways, Evidence, Tools, Settings and the rest live in the ☰ menu so nothing competes with search.
  */
 export function HomePage() {
   const nav = useNavigate();
   const [profile] = useProfile();
   const unread = useUnread();
-  const recent = useStore((s) => s.recent).map((r) => r.id).filter((id) => TOPIC_MAP[id]).slice(0, 2);
+  const recent = useStore((s) => s.recent).map((r) => r.id).filter((id) => TOPIC_MAP[id]).slice(0, 3);
   useEffect(() => { document.title = 'OrthoCore Vault'; }, []);
   if (!profile.done) return <Navigate to="/welcome" replace />;
   return (
-    <div className="home home3">
-      <header className="h3-bar">
+    <div className="home home4">
+      <header className="h4-bar">
         <MenuButton />
-        <Link to="/" className="h3-logo" aria-label="OrthoCore Vault home">
-          <img src="./brand/mark-96.webp" alt="" width={40} height={40} />
-          <span className="h3-sep" />
-          <span>OrthoCore <b>Vault</b></span>
-        </Link>
         <span className="spacer" />
         <Link to="/whats-new" className="icon-btn h3-bell" aria-label={unread ? `What's new, ${unread} unread` : "What's new"}>
           <Icon name="Bell" size={22} />{unread > 0 && <span className="news-dot" />}
         </Link>
-        <Link to="/profile" className="h3-avatar" aria-label="Doctor profile">{(profile.name.trim()[0] ?? '').toUpperCase() || <Icon name="User" size={18} />}</Link>
       </header>
 
-      <section className="h3-hero">
-        <h1>Evidence. Knowledge. Practice.</h1>
-      </section>
+      <h1 className="h4-brand">
+        <img src="./brand/mark-96.webp" alt="" width={56} height={56} />
+        <span>OrthoCore <b>Vault</b></span>
+      </h1>
 
-      <div className="home-search h3-search" data-tour="search">
+      <div className="home-search h3-search h4-search" data-tour="search">
         <button type="button" className="hs-main" onClick={() => nav('/search')} aria-label="Search">
-          <Icon name="Search" size={22} style={{ color: 'var(--muted)' }} />
-          <span className="h3-ph">Search topics, guidelines</span>
+          <Icon name="Search" size={22} style={{ color: 'var(--teal)' }} />
+          <span className="h3-ph">Search topics, fractures…</span>
         </button>
         <VoiceButton onText={(t) => nav(`/search?q=${encodeURIComponent(t)}`)} />
       </div>
 
-      <nav aria-label="Departments" className="h3-big" data-tour="areas">
-        <Link to="/trauma" className="h3-card trauma">
-          <span className="h3-ico"><Icon name="Bone" size={30} strokeWidth={1.6} /></span>
-          <span className="grow"><b>Trauma Orthopaedics</b><small>Fractures · Polytrauma</small></span>
-          <Icon name="ChevronRight" size={20} />
-        </Link>
-        <Link to="/cold" className="h3-card cold">
-          <span className="h3-ico"><Icon name="Activity" size={30} strokeWidth={1.6} /></span>
-          <span className="grow"><b>Cold Orthopaedics</b><small>Joints · Spine · Sports</small></span>
-          <Icon name="ChevronRight" size={20} />
-        </Link>
-      </nav>
+      <Link to="/ai" data-tour="ai" className="h4-ai"><Icon name="Sparkles" size={18} /><b>Ask OrthoCore AI</b><Icon name="ChevronRight" size={20} /></Link>
 
-      <nav aria-label="Knowledge and tools" className="h3-small" data-tour="small">
-        <Link to="/guidelines"><Icon name="BookOpen" size={26} strokeWidth={1.6} /><b>Guidelines</b></Link>
-        <Link to="/pathways"><Icon name="Layers" size={26} strokeWidth={1.6} /><b>Pathways</b></Link>
-        <Link to="/evidence"><Icon name="Microscope" size={26} strokeWidth={1.6} /><b>Evidence</b></Link>
-        <Link to="/tools"><Icon name="Calculator" size={26} strokeWidth={1.6} /><b>Tools</b></Link>
+      <nav aria-label="Departments" className="h4-doors" data-tour="areas">
+        <Link to="/trauma" className="h4-door trauma"><span className="h4-dico"><Icon name="Bone" size={18} /></span><b>Trauma</b></Link>
+        <Link to="/cold" className="h4-door cold"><span className="h4-dico"><Icon name="Activity" size={18} /></span><b>Cold</b></Link>
       </nav>
-
-      <DailyCard />
 
       {recent.length > 0 && (
-        <section className="home-reading" aria-label="Recent">
+        <section className="home-reading h4-recent" aria-label="Recent">
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <h2 className="eyebrow">Continue reading</h2>
+            <h2 className="eyebrow">Recent</h2>
             <Link to="/workspace" className="small" style={{ fontWeight: 700 }}>See all</Link>
           </div>
           <ul className="recent-list">
