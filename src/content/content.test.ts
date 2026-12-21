@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
-import { TOPICS, FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
+import { TOPICS, ALL_FULL_TOPICS as FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
 import type { Block } from './types';
 
 const blocksOf = (t: (typeof TOPICS)[number]): Block[] => (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
@@ -94,5 +94,15 @@ describe('figure hotspots', () => {
         expect(h.title && h.text, src).toBeTruthy();
       }
     }
+  });
+});
+
+describe('launch scope', () => {
+  it('ships 51 visible topics and keeps the hidden ones built', async () => {
+    const { FULL_TOPICS: visible, HIDDEN_TOPIC_IDS } = await import('.');
+    expect(visible.length).toBe(51);
+    expect(HIDDEN_TOPIC_IDS.size).toBe(18);
+    for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
+    expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);
   });
 });

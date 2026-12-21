@@ -68,16 +68,26 @@ import { pressureUlcers } from './topics/pressure-ulcers';
 import { pinSiteCare } from './topics/pin-site-care';
 import { npwt } from './topics/npwt';
 import { postopFever } from './topics/postop-fever';
-import { STUB_TOPICS, CATEGORIES, CATEGORY_MAP } from './taxonomy';
+import { STUB_TOPICS, CATEGORIES as ALL_CATEGORIES, CATEGORY_MAP } from './taxonomy';
+import { HIDDEN_TOPIC_IDS } from './hidden';
 
-export const FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, hipAvn, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
-const fullIds = new Set(FULL_TOPICS.map((t) => t.id));
-export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))];
-export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
+/** Every built topic, including those hidden at launch (used by content tests). */
+export const ALL_FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, hipAvn, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
+const fullIds = new Set(ALL_FULL_TOPICS.map((t) => t.id));
+export { HIDDEN_TOPIC_IDS };
+export const isVisibleTopic = (id: string) => !HIDDEN_TOPIC_IDS.has(id);
+/** Launch topics shown in the app. */
+export const FULL_TOPICS: Topic[] = ALL_FULL_TOPICS.filter((t) => isVisibleTopic(t.id));
+export const TOPICS: Topic[] = FULL_TOPICS;
+/** Lookup by id covers hidden and planned topics too, so old links and saved items never break. */
+export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries([...ALL_FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))].map((t) => [t.id, t]));
+
+/** Only categories that still have a launch topic. */
+export const CATEGORIES = ALL_CATEGORIES.filter((c) => TOPICS.some((t) => t.category === c.id));
 
 export const topicsIn = (category: string) => TOPICS.filter((t) => t.category === category);
 
-export { CATEGORIES, CATEGORY_MAP };
+export { CATEGORY_MAP };
 export { REFERENCES, REF_MAP } from './references';
 export { GUIDELINES } from './guidelines';
 export { SOURCE_ORGS } from './sources';
