@@ -17,6 +17,7 @@ export interface NewsItem {
 }
 
 export const WHATS_NEW: NewsItem[] = [
+  { id: 'n-2026-12-21-quick', date: '2026-12-21', kind: 'App', title: 'Quick view is now a guideline summary', text: 'Ten common trauma topics open with the guideline and version, one credited figure, and short Do, Red flags and Key numbers lines, with the evidence level beside each recommendation.' },
   { id: 'n-2026-12-17-stories', date: '2026-12-17', kind: 'App', title: 'Tap the figures, swipe the pearls', text: 'Garden, Weber, supracondylar, Hill–Sachs and other figures now explain each panel when you tap it. Every topic shows its red flags and pearls as swipeable cards.' },
   { id: 'n-2026-12-17-visual', date: '2026-12-17', kind: 'App', title: 'Topics are now visual and interactive', text: 'Hip, intertrochanteric, ankle, open fracture, distal radius, clavicle, supracondylar, shoulder dislocation and tibial shaft open with an “At a glance” view: key numbers, timelines, flowcharts, Do and Don’t cards. All topics have collapsible sections, step-by-step walkthroughs, tap-to-enlarge figures and “Read more”.' },
   { id: 'n-2026-12-11-search-tour', date: '2026-12-11', kind: 'App', title: 'Smarter search, app tour and Topic of Today', text: 'Search now shows results as you type, understands short forms, typos and Hinglish (try “kamar dard”), jumps into sections, and remembers recent searches. A 5-step tour shows where everything is (replay in Settings). Topic of Today gives one topic a day with points, a streak and medals; switch it off in Settings.' },
