@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP } from '../content';
 import type { Section, Topic } from '../content';
 import { BlockView, PartView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
-import { detailedSize, quickPage, visibleBlocks } from '../content/mode';
+import { detailedSize, quickPicture, visibleBlocks } from '../content/mode';
 import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
 import { ReadBar } from '../components/ReadBar';
@@ -14,13 +14,14 @@ import { relatedLinks } from '../content/related';
 import { DailyFinish } from '../components/Daily';
 import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
-import { Stories } from '../components/Stories';
+import { GapGrid } from '../components/Learn';
 import { Fact } from '../components/Why';
 import { MarkDone, Mistakes, PageSwitch, TopicNav } from '../components/TopicExtras';
 import { GLANCE } from '../content/visuals';
 import { PLACE_BY_ID, PLACE_OF_PAGE, topicLink } from '../content/curriculum';
 import { trackNav } from '../components/CurriculumNav';
-import { markStarted } from '../lib/progress';
+import { lastPart, markStarted, savePart } from '../lib/progress';
+import { reveal } from '../lib/reveal';
 import { NotWritten } from './Curriculum';
 
 
@@ -78,40 +79,26 @@ function StubTopic({ topic }: { topic: Topic }) {
   );
 }
 
-/** Quick mode on one page: numbers, one tool, red flags, one figure, memory lines. The rest opens on tap. */
+/** Quick: about two phone screens. Key numbers, what to do, red flags and one picture. Everything else is in Detailed. */
 function QuickView({ topic }: { topic: Topic }) {
-  const q = quickPage(topic);
-  const glance = GLANCE[topic.id];
+  const pic = quickPicture(topic);
   const card = topic.quickCard!;
-  const text = (
-    <div className="qcard" aria-label="Quick summary">
-      {([['look', 'Look for', 'Search'], ['act', 'Do', 'Zap'], ['flags', 'Red flags', 'TriangleAlert'], ['numbers', 'Key numbers', 'Gauge']] as const).map(([k, label, icon]) => (
-        card[k].length > 0 && (
-          <div key={k} className={`qrow q-${k}`}>
-            <div className="qlabel"><Icon name={icon} size={15} /> {label}</div>
-            <ul>{card[k].map((x) => <li key={x}><Fact text={x} /></li>)}</ul>
-          </div>
-        )
-      ))}
+  const glance = GLANCE[topic.id];
+  const stats = glance?.blocks.find((b) => b.k === 'stats');
+  const row = (k: 'act' | 'flags' | 'numbers', label: string, icon: string) => card[k].length > 0 && (
+    <div className={`qrow q-${k}`}>
+      <div className="qlabel"><Icon name={icon} size={15} /> {label}</div>
+      <ul>{card[k].map((x) => <li key={x}><Fact text={x} /></li>)}</ul>
     </div>
   );
   return (
     <div className="qpage">
-      {glance ? <GlanceView g={glance} /> : text}
-      {q.hero && <BlockView b={q.hero} />}
-      <Stories topic={topic} />
-      {q.figure && <BlockView b={q.figure} />}
-      {q.remember && <BlockView b={q.remember} />}
-      <Mistakes key={topic.id} topic={topic} />
-      {(q.more.length > 0 || glance) && (
-        <div className="qmore">
-          <div className="mode-label">Tap to open</div>
-          {q.more.map((m) => (
-            <details key={m.title}><summary>{m.title}<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary><BlockView b={m.block} /></details>
-          ))}
-          {glance && <details><summary>Text summary<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary>{text}</details>}
-        </div>
-      )}
+      {glance && stats ? <GlanceView g={{ ...glance, blocks: [stats], from: '' }} /> : <div className="qcard">{row('numbers', 'Key numbers', 'Gauge')}</div>}
+      <div className="qcard" aria-label="Quick summary">
+        {row('act', 'Do', 'Zap')}
+        {row('flags', 'Red flags', 'TriangleAlert')}
+      </div>
+      {pic && (pic.t === 'gapgrid' ? <GapGrid closed /> : <BlockView b={pic} />)}
       {card.basis && <p className="qsource"><b>Source:</b> {card.basis}</p>}
     </div>
   );
@@ -148,26 +135,45 @@ export function TopicPage() {
   const saved = useStore((s) => s.saved.includes(id));
   const [params, setParams] = useSearchParams();
   const jump = params.get('s');
-  const mode = jump ? 'detailed' : stored;
-  const pick = (m: 'quick' | 'detailed') => { setMode(m); if (jump) setParams({}, { replace: true }); };
+  const quick = (jump ? 'detailed' : stored) === 'quick' && !!topic?.quickCard;
+  const find = (useLocation().state as { find?: string } | null)?.find;
+  // Where the reader stopped last time. Read once per visit, so that Back still goes back.
+  const resume = useMemo(() => lastPart(id), [id]);
+  const pick = (m: 'quick' | 'detailed') => {
+    if (m === 'quick' ? quick : !quick) return;
+    setMode(m);
+    const s = m === 'detailed' ? lastPart(id) : undefined;
+    if (jump || s) setParams(s ? { s } : {}, { replace: true });
+  };
+  const parts = topic?.sections ?? [];
+  const at = Math.max(0, parts.findIndex((s) => sectionAnchor(s) === (jump ?? resume)));
+  const part = parts[at];
+  const last = at === parts.length - 1;
   const top = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   useEffect(() => { if (topic) { markViewed(topic.id); if (PLACE_OF_PAGE[topic.id]) { markStarted(topic.id); trackNav(topic.id); } } }, [topic]);
   // After Next or Previous, start the new part at its top.
   useEffect(() => { if (moved.current) { moved.current = false; top.current?.scrollIntoView({ behavior: 'instant', block: 'start' }); } }, [jump]);
+  // Remember the part on screen. The first and the last part mean there is nothing to continue.
+  const here = !quick && part ? sectionAnchor(part) : null;
+  useEffect(() => { if (here && PLACE_OF_PAGE[id]) savePart(id, at > 0 && !last ? here : null); }, [id, here, at, last]);
+  // Opened from a search result: go to that line. Once more after the pictures have taken their space.
+  useEffect(() => {
+    if (!find || !here) return;
+    const show = () => { if (top.current) void reveal(top.current, find); };
+    const f = requestAnimationFrame(show);
+    const t = setTimeout(show, 450);
+    return () => { cancelAnimationFrame(f); clearTimeout(t); };
+  }, [find, here]);
   // A curriculum id opens its first page, or says that the topic is not written yet.
   const slot = PLACE_BY_ID[id];
   if (slot) return slot.topic.pages ? <Navigate to={topicLink(slot.topic)} replace /> : <NotWritten title={slot.topic.title} section={slot.section} />;
   if (!topic) return <NotFound />;
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
-  const parts = topic.sections ?? [];
-  const at = Math.max(0, parts.findIndex((s) => sectionAnchor(s) === jump));
-  const part = parts[at];
   const go = (i: number) => { moved.current = true; setMode('detailed'); setParams({ s: sectionAnchor(parts[i]) }); };
   const related = relatedLinks(topic.id);
-  const quick = mode === 'quick' && !!topic.quickCard;
   const { figures } = detailedSize(topic);
-  const last = at === parts.length - 1;
+  const glance = GLANCE[topic.id];
 
   return (
     <div className="page topic">
@@ -185,14 +191,22 @@ export function TopicPage() {
           {quick ? <QuickView topic={topic} /> : (
             <div className="part" ref={top}>
               <PartBar key={topic.id} parts={parts} at={at} go={go} />
+              {!find && at > 0 && resume === here && <p className="resume-note"><span>You stopped here last time.</span><button type="button" className="linkbtn" onClick={() => go(0)}>Start from part 1</button></p>}
               <section key={sectionAnchor(part)} id={`s-${sectionAnchor(part)}`} className="part-body">
                 <h2><Icon name={SEC_ICON[part.kind] ?? 'FileText'} size={20} /> {sectionTitle(part)}</h2>
                 {part.kind === 'references' ? <References topic={topic} /> : <PartView blocks={visibleBlocks(part, 'detailed', true)} />}
+                {part.kind === 'complications' && <Mistakes topic={topic} />}
               </section>
               {at === 0 && topic.keyPoints && (
                 <details className="kp-fold" open>
                   <summary><Icon name="CircleCheck" size={18} />Key points and numbers<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary>
                   <ul>{[...topic.keyPoints, ...(topic.quickCard?.numbers ?? [])].map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
+                </details>
+              )}
+              {at === 0 && glance && (
+                <details className="kp-fold">
+                  <summary><Icon name="Layers" size={18} />The whole topic at a glance<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary>
+                  <GlanceView g={{ ...glance, blocks: glance.blocks.filter((b) => b.k !== 'stats') }} />
                 </details>
               )}
               {!last && <button type="button" className="part-next" onClick={() => go(at + 1)}><span><small>Next part</small><b>{sectionTitle(parts[at + 1])}</b></span><Icon name="ArrowRight" size={20} /></button>}
@@ -201,8 +215,9 @@ export function TopicPage() {
 
           {quick && <button className="more-link block" onClick={() => { pick('detailed'); window.scrollTo(0, 0); }}>Read the full topic: {parts.length} parts{figures > 0 ? `, ${figures} figures` : ''} <Icon name="ArrowRight" size={14} /></button>}
 
+          {quick && <MarkDone id={topic.id} />}
           {/* Everything that is not the reading itself waits for the end of the topic. */}
-          {(quick || last) && (
+          {!quick && last && (
             <>
               <MarkDone id={topic.id} />
               <TopicNav id={topic.id} />

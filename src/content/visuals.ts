@@ -77,6 +77,24 @@ export const GLANCE: Record<string, Glance> = {
       { k: 'dodont', do: ['Test again after every step', 'Keep the knee bent near the peroneal nerve', 'Have a constrained implant in the room'], dont: ['Release before removing osteophytes', 'Divide the iliotibial band completely', 'Rely on PCL release to treat a flexion contracture'] }
     ]
   },
+  'tka-deformity-correction': {
+    tagline: 'Varus is a tibial problem, valgus is a femoral problem, and a contracture is at the back.',
+    from: 'Quick card, Fundamentals, Treatment Decision (Scott ch. 3, 4, 7; Campbell ch. 7; Insall & Scott ch. 150).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '10 mm', l: 'Medial tibial defect: no augment', tone: 'ok' },
+        { v: '≥ 15 mm', l: 'Medial tibial defect: plan an augment', tone: 'warn' },
+        { v: '5°', l: 'Valgus knee: distal femoral cut, or less', tone: 'op' },
+        { v: '≥ 15°', l: 'Flexion contracture left at the end: not accepted', tone: 'danger' }
+      ] },
+      { k: 'cards', title: 'First move in each knee', items: [
+        { icon: 'Bone', title: 'Varus', text: 'Osteophytes, deep MCL, then shift and resect.', tone: 'info' },
+        { icon: 'Scale', title: 'Valgus', text: 'Cut from the medial side. Release the lateral side until the knee is straight.', tone: 'op' },
+        { icon: 'Route', title: 'Flexion contracture', text: 'Clear the back, strip the capsule. More femur comes last.', tone: 'warn' }
+      ] },
+      { k: 'dodont', do: ['Cut from the good side, and fill the bad side', 'Free the notch and the back before you cut more femur'], dont: ['Divide the biceps, or the LCL by routine', 'Chase a small condyle with a deep cut'] }
+    ]
+  },
   'tka-patella-final-checks': {
     tagline: 'Put back what you took out, then prove it tracks with no thumb.',
     from: 'Quick card, Surgical Management, Rehabilitation (AAOS 2022; Insall & Scott ch. 145; Scott ch. 2 and 5).',

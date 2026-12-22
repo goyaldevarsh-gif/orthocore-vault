@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { TOPIC_MAP } from '../content';
+import { sectionAnchor, sectionTitle, TOPIC_MAP } from '../content';
 import { Icon } from '../components/Icon';
 import { MenuButton, useUnread } from '../components/Menu';
 import { useStore } from '../lib/store';
 import { useProfile } from '../lib/profile';
+import { useParts } from '../lib/progress';
 import { SectionRows } from './Curriculum';
 import { Tour } from '../components/Tour';
 
@@ -33,7 +34,11 @@ export function HomePage() {
   const nav = useNavigate();
   const [profile] = useProfile();
   const unread = useUnread();
-  const recent = useStore((s) => s.recent).map((r) => r.id).filter((id) => TOPIC_MAP[id]).slice(0, 3);
+  const seen = useStore((s) => s.recent).map((r) => r.id).filter((id) => TOPIC_MAP[id]);
+  const stopped = useParts();
+  // The last topic left unfinished in Detailed, with the part to go back to.
+  const cont = seen.map((id) => { const parts = TOPIC_MAP[id].sections ?? []; return { id, parts, at: parts.findIndex((s) => sectionAnchor(s) === stopped[id]) }; }).find((x) => x.at > 0);
+  const recent = seen.filter((id) => id !== cont?.id).slice(0, 3);
   useEffect(() => { document.title = 'OrthoCore Vault'; }, []);
   if (!profile.done) return <Navigate to="/welcome" replace />;
   return (
@@ -60,6 +65,14 @@ export function HomePage() {
       </div>
 
       <Link to="/ai" data-tour="ai" className="h4-ai"><Icon name="Sparkles" size={18} /><b>Ask OrthoCore AI</b><Icon name="ChevronRight" size={20} /></Link>
+
+      {cont && (
+        <Link to={`/topic/${cont.id}?s=${sectionAnchor(cont.parts[cont.at])}`} className="h4-cont">
+          <span className="grow"><small>Continue · part {cont.at + 1} of {cont.parts.length}</small><b>{TOPIC_MAP[cont.id].title}</b><span>{sectionTitle(cont.parts[cont.at])}</span></span>
+          <Icon name="ArrowRight" size={22} />
+          <i aria-hidden style={{ width: `${(100 * (cont.at + 1)) / cont.parts.length}%` }} />
+        </Link>
+      )}
 
       <nav aria-label="Master curriculum" className="h4-joints" data-tour="areas">
         <Link to="/curriculum" className="h4-jt"><h2>Master Curriculum</h2><Icon name="ChevronRight" size={18} /></Link>

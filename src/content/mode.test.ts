@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TOPICS } from './index';
-import { hasDetailedContent, quickPage, quickSummary, sectionHasMore, visibleBlocks } from './mode';
+import { VISIBLE_TOPIC_IDS } from './scope';
+import { hasDetailedContent, quickPicture, quickSummary, sectionHasMore, visibleBlocks } from './mode';
 
 const full = TOPICS.filter((t) => t.status === 'full');
 
@@ -22,14 +23,14 @@ describe('reading modes', () => {
       expect(d, t.id).toBeGreaterThan(q);
     }
   });
-  it('the one-page Quick view of every topic with a card stays far shorter than Detailed', () => {
-    for (const t of full.filter((x) => x.quickCard)) {
-      const q = quickPage(t);
-      const open = [q.hero, q.figure, q.remember].filter(Boolean);
-      const all = (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
-      expect(open.length, t.id).toBeLessThanOrEqual(3);
-      expect(open.length * 3, t.id).toBeLessThan(all.length);
-      expect(new Set(q.more.map((m) => m.title)).size, `${t.id}: titles must be unique`).toBe(q.more.length);
+  it('the short Quick page has one picture, and it is also in Detailed', () => {
+    for (const t of full.filter((x) => x.quickCard && VISIBLE_TOPIC_IDS.has(x.id))) {
+      const pic = quickPicture(t);
+      expect(pic, t.id).toBeTruthy();
+      expect((t.sections ?? []).flatMap((s) => visibleBlocks(s, 'detailed', true)), t.id).toContain(pic);
+      const card = t.quickCard!;
+      expect(card.flags.length, t.id).toBeGreaterThan(0);
+      expect([...card.act, ...card.flags].join(' ').length, `${t.id}: Quick must stay about two phone screens`).toBeLessThan(900);
     }
   });
   it('with a Quick card, sections keep only warnings, pearls and classification or decision tables', () => {

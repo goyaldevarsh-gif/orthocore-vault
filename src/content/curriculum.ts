@@ -36,7 +36,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['tkr-gap-balancing', 'Gap balancing', 'Flexion, extension and soft-tissue releases', 'tka-gap-balancing'],
       ['tkr-patella', 'Patella management and final checks', 'Patella and final intraoperative checks', 'tka-patella-final-checks'],
       ['tkr-implant-designs', 'CR, PS, ultracongruent and constrained designs'],
-      ['tkr-deformity-correction', 'Varus, valgus and flexion contracture', 'Deformity correction'],
+      ['tkr-deformity-correction', 'Varus, valgus and flexion contracture', 'Deformity correction', 'tka-deformity-correction'],
       ['tkr-cementing-closure', 'Tourniquet, cementing, fixation and closure'],
       ['tkr-robotics-navigation', 'Robotics and computer-assisted navigation'],
       ['tkr-troubleshooting', 'TKR intraoperative troubleshooting', 'Bone defects, ligament injury, fractures and component errors']
