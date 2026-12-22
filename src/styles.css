@@ -1354,3 +1354,14 @@ button.g-card:active, .g-card:active { transform: scale(0.985); }
 @media (prefers-reduced-motion: reduce) { .kv-move, .kv-insert, .ld-list li { transition: none; } }
 /* On phones the hint is an icon only, so that it does not cover labels in wide, short figures. */
 @media (max-width: 640px) { .zoom-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .zoom-hint { padding: 7px; } }
+/* ---------- One-page Quick view ---------- */
+.qpage { display: flex; flex-direction: column; gap: 14px; }
+.qmore { display: flex; flex-direction: column; gap: 8px; }
+.qmore .mode-label { margin: 4px 0 0; }
+.qmore details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 14px; }
+.qmore summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 0; font-weight: 700; }
+.qmore summary::-webkit-details-marker { display: none; }
+.qmore details[open] { padding-bottom: 14px; }
+.qmore details[open] .tsec-chev { transform: rotate(180deg); }
+.qsource { margin: 0; font-size: .8125rem; color: var(--muted); }
+.kp-title.kp-2 { margin-top: 14px; }

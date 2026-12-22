@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TOPICS } from './index';
-import { hasDetailedContent, quickSummary, sectionHasMore, visibleBlocks } from './mode';
+import { hasDetailedContent, quickPage, quickSummary, sectionHasMore, visibleBlocks } from './mode';
 
 const full = TOPICS.filter((t) => t.status === 'full');
 
@@ -20,6 +20,16 @@ describe('reading modes', () => {
       const q = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'quick', !!t.quickCard).length, 0);
       const d = (t.sections ?? []).reduce((n, s) => n + visibleBlocks(s, 'detailed').length, 0);
       expect(d, t.id).toBeGreaterThan(q);
+    }
+  });
+  it('the one-page Quick view of every topic with a card stays far shorter than Detailed', () => {
+    for (const t of full.filter((x) => x.quickCard)) {
+      const q = quickPage(t);
+      const open = [q.hero, q.figure, q.remember].filter(Boolean);
+      const all = (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
+      expect(open.length, t.id).toBeLessThanOrEqual(3);
+      expect(open.length * 3, t.id).toBeLessThan(all.length);
+      expect(new Set(q.more.map((m) => m.title)).size, `${t.id}: titles must be unique`).toBe(q.more.length);
     }
   });
   it('with a Quick card, sections keep only warnings, pearls and classification or decision tables', () => {
