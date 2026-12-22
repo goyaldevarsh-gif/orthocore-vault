@@ -13,6 +13,6 @@ export const VISIBLE_TOPIC_IDS: ReadonlySet<string> = new Set([
 /** Categories shown in the app. Planned (stub) topics are not shown until built. */
 export const VISIBLE_CATEGORY_IDS: ReadonlySet<string> = new Set(['knee-arthroplasty', 'hip-arthroplasty']);
 
-export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt']);
+export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 'insall-salvati', 'cup-position', 'icm-2018', 'msis-2011', 'allowable-blood-loss', 'harris-hip', 'bmi', 'hip-offset-lld', 'charlson']);
 export const LIVE_PATHWAY_IDS: ReadonlySet<string> = new Set(['knee-surgery-pathway', 'hip-pain-pathway', 'hip-oa-treatment', 'avn-pathway']);
 export const LIVE_GUIDELINE_IDS: ReadonlySet<string> = new Set(['g-nice-ng226', 'g-nice-ng89', 'g-nice-ng125']);

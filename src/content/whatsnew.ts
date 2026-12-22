@@ -19,6 +19,8 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-22-tools', date: '2026-12-22', kind: 'App', title: 'Classifications, calculators and checklists for knee and hip', text: '22 classifications (Kellgren–Lawrence, Crowe, Paprosky, AORI, Vancouver, Brooker, ARCO, Gruen zones and more), 11 calculators (CPAK, patellar height, cup position, offset and leg length, Harris Hip Score, ICM and MSIS infection criteria, BMI, Charlson and more) and 11 tick-off checklists. Open ☰ → Tools.' },
+  { id: 'n-2026-12-22-joints', date: '2026-12-22', kind: 'App', title: 'Simpler menu: joint, topic, part', text: 'Home and the menu now start with Joints & Joint Diseases. Pick Hip or Knee, then a topic. Total knee replacement opens into five numbered parts.' },
   { id: 'n-2026-12-22-deformity', date: '2026-12-22', kind: 'New topic', title: 'Varus, valgus and flexion contracture', text: 'Where each deformity comes from, what to cut, what to release and what to leave alone, with 22 book figures.', topic: 'tka-deformity-correction' },
   { id: 'n-2026-12-22-resume', date: '2026-12-22', kind: 'App', title: 'Continue, a shorter Quick, and answers in search', text: 'Home takes you back to the part you were reading. Quick is now about two phone screens. Search shows the line that answers your question, and opens the topic at that line.' },
   { id: 'n-2026-12-22-curriculum', date: '2026-12-22', kind: 'App', title: 'New menu: the full curriculum', text: 'All 71 topics in three sections: knee, hip, and common to both. Open a section, then a category, then a topic. Topics in grey are not written yet. Mark a topic as completed to track your progress.' },

@@ -30,7 +30,7 @@ export interface CalcResult {
   lines: string[];
 }
 
-export type CalcGroup = 'trauma' | 'spine' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic';
+export type CalcGroup = 'trauma' | 'spine' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic' | 'knee' | 'hip' | 'periop';
 
 export interface Calculator {
   id: string;
@@ -49,9 +49,12 @@ export interface Calculator {
 }
 
 export const CALC_GROUPS: { id: CalcGroup; title: string }[] = [
+  { id: 'knee', title: 'Knee replacement' },
+  { id: 'hip', title: 'Hip replacement' },
+  { id: 'infection', title: 'Infection' },
+  { id: 'periop', title: 'Perioperative' },
   { id: 'trauma', title: 'Trauma and emergency' },
   { id: 'spine', title: 'Spine' },
-  { id: 'infection', title: 'Infection' },
   { id: 'fixation', title: 'Fixation and reduction' },
   { id: 'oncology', title: 'Oncology' },
   { id: 'imaging', title: 'When to X-ray' },
@@ -322,6 +325,247 @@ export function ottawa(v: Values): CalcResult | null {
   return { headline: out.join(' '), tone: 'op', lines: ['Bone tenderness means the posterior edge or tip of the malleolus over its distal 6 cm, the base of the 5th metatarsal or the navicular. Weight-bearing means 4 steps, both straight after the injury and in the ED.'] };
 }
 
+// ---------------------------------------------------------------- Arthroplasty tools (Dec 2026)
+const rd1 = (n: number) => Math.round(n * 10) / 10;
+
+/** CPAK: arithmetic HKA = MPTA - mLDFA (negative = varus); joint line obliquity = mLDFA + MPTA. */
+export function cpak(v: Values): CalcResult | null {
+  if (!allSet(v, ['mldfa', 'mpta'])) return null;
+  const ahka = rd1((v.mpta ?? 0) - (v.mldfa ?? 0));
+  const jlo = rd1((v.mldfa ?? 0) + (v.mpta ?? 0));
+  const col = ahka < -2 ? 0 : ahka > 2 ? 2 : 1;
+  const row = jlo < 177 ? 0 : jlo > 183 ? 2 : 1;
+  const type = row * 3 + col + 1;
+  const num = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][type - 1];
+  const align = ['Varus', 'Neutral', 'Valgus'][col];
+  const jl = ['Apex distal joint line', 'Neutral joint line', 'Apex proximal joint line'][row];
+  return {
+    value: `CPAK ${num}`,
+    headline: `${align} alignment, ${jl.toLowerCase()}`,
+    tone: 'ok',
+    lines: [
+      `Arithmetic HKA ${ahka > 0 ? '+' : ''}${ahka}° (MPTA ${v.mpta}° − mLDFA ${v.mldfa}°). Negative is varus, positive is valgus; within ±2° is neutral.`,
+      `Joint line obliquity ${jlo}° (mLDFA + MPTA). Under 177° is apex distal, 177° to 183° neutral, over 183° apex proximal.`,
+      `Reference (Paley): mLDFA and MPTA are each about 85° to 90°. ${(v.mldfa ?? 0) < 85 || (v.mldfa ?? 0) > 90 ? 'mLDFA is outside that range, so the femur carries the deformity. ' : ''}${(v.mpta ?? 0) < 85 || (v.mpta ?? 0) > 90 ? 'MPTA is outside that range, so the tibia carries the deformity.' : ''}`.trim(),
+      'CPAK describes the knee’s own phenotype before surgery. Use it to see how far a neutral mechanical cut would move the joint line and the limb, not as a rule on its own.'
+    ]
+  };
+}
+
+/** Patellar height: Insall–Salvati, Caton–Deschamps and Blackburne–Peel, whichever pairs are filled in. */
+export function insallSalvati(v: Values): CalcResult | null {
+  const ok = (a: string, b: string) => allSet(v, [a, b]) && (v[b] ?? 0) > 0;
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+  const out: { short: string; ratio: number; verdict: string; flag: boolean; line: string }[] = [];
+  if (ok('lt', 'lp')) {
+    const r = r2((v.lt ?? 0) / (v.lp ?? 1));
+    out.push({ short: 'Insall–Salvati', ratio: r, flag: r > 1.2 || r < 0.8, verdict: r > 1.2 ? 'patella alta (over 1.2)' : r < 0.8 ? 'patella baja (under 0.8)' : 'normal (0.8 to 1.2)', line: 'Insall–Salvati = LT ÷ LP. Lateral film at 30° of flexion. LT is the patellar tendon length (inferior pole of patella to tibial tubercle), LP the greatest diagonal length of the patella.' });
+  }
+  if (ok('at', 'ap')) {
+    const r = r2((v.at ?? 0) / (v.ap ?? 1));
+    out.push({ short: 'Caton–Deschamps', ratio: r, flag: r > 1.2 || r < 0.8, verdict: r > 1.2 ? 'patella alta (over 1.2)' : r < 0.8 ? 'patella baja (under 0.8)' : 'normal (0.8 to 1.2)', line: 'Caton–Deschamps = AT ÷ AP. AT is the distance from the inferior edge of the patellar articular surface to the anterosuperior corner of the tibia, AP the length of the patellar articular surface. It does not depend on the tubercle, so it suits a knee after a replacement.' });
+  }
+  if (ok('ba', 'bb')) {
+    const r = r2((v.ba ?? 0) / (v.bb ?? 1));
+    out.push({ short: 'Blackburne–Peel', ratio: r, flag: r > 1.0 || r < 0.5, verdict: r > 1.0 ? 'patella alta (over 1.0)' : r < 0.5 ? 'patella baja (under 0.5)' : 'normal (0.5 to 1.0)', line: 'Blackburne–Peel = A ÷ B. A is the perpendicular distance from the tibial plateau line to the inferior edge of the patellar articular surface, B the length of that articular surface.' });
+  }
+  if (!out.length) return null;
+  const warn = out.some((o) => o.flag);
+  const baja = out.some((o) => o.verdict.startsWith('patella baja'));
+  return {
+    value: out.map((o) => `${o.short.split('–')[0]} ${o.ratio.toFixed(2)}`).join(' · '),
+    headline: out.map((o) => `${o.short}: ${o.verdict}`).join('. '),
+    tone: warn ? 'warn' : 'ok',
+    lines: [
+      ...out.map((o) => o.line),
+      baja ? 'In a knee replacement, patella baja makes the patella catch on the tibial insert and limits flexion. Do not raise the joint line, and avoid overstuffing the patellofemoral joint.' : 'Compare with the other side if the knee has been operated on before.'
+    ]
+  };
+}
+
+/** Cup position check against Lewinnek and against the spinopelvic ranges in Campbell Table 3.1. */
+const CUP_RANGES: Record<number, { name: string; inc: [number, number]; ante: [number, number]; comb: [number, number] }> = {
+  0: { name: 'Normal spinopelvic mobility', inc: [35, 45], ante: [15, 25], comb: [25, 45] },
+  1: { name: 'Stiff spine or pelvis', inc: [45, 50], ante: [20, 25], comb: [35, 45] },
+  2: { name: 'Kyphotic', inc: [35, 40], ante: [15, 20], comb: [25, 35] },
+  3: { name: 'Hypermobile', inc: [35, 40], ante: [12, 20], comb: [25, 35] }
+};
+export function cupPosition(v: Values): CalcResult | null {
+  if (!allSet(v, ['inc', 'ante', 'mobility'])) return null;
+  const inc = v.inc ?? 0, ante = v.ante ?? 0, r = CUP_RANGES[v.mobility ?? 0];
+  const lew = inc >= 30 && inc <= 50 && ante >= 5 && ante <= 25;
+  const inPosture = inc >= r.inc[0] && inc <= r.inc[1] && ante >= r.ante[0] && ante <= r.ante[1];
+  const lines = [
+    `Lewinnek safe zone: inclination 40° ± 10° (30° to 50°) and anteversion 15° ± 10° (5° to 25°). This cup: ${inc}° and ${ante}°, ${lew ? 'inside' : 'outside'}.`,
+    `${r.name} (Campbell Table 3.1): inclination ${r.inc[0]}° to ${r.inc[1]}°, anteversion ${r.ante[0]}° to ${r.ante[1]}°. This cup is ${inPosture ? 'inside' : 'outside'} that range.`
+  ];
+  if (v.stem !== undefined && !Number.isNaN(v.stem)) {
+    const comb = rd1(ante + (v.stem ?? 0));
+    const ok = comb >= r.comb[0] && comb <= r.comb[1];
+    lines.push(`Combined anteversion (cup + stem) ${comb}°. Target for this pattern ${r.comb[0]}° to ${r.comb[1]}°: ${ok ? 'inside' : 'outside'}.`);
+  }
+  lines.push('Many dislocations happen with cups inside the Lewinnek zone, so judge stability on the whole hip: offset, length, soft tissue and spine.');
+  return {
+    value: lew && inPosture ? 'Within both ranges' : lew ? 'Lewinnek only' : 'Outside Lewinnek',
+    headline: lew && inPosture ? 'Cup position is within the safe zone and the range for this spine' : 'Check the cup against the position of the pelvis and spine',
+    tone: lew && inPosture ? 'ok' : 'warn',
+    lines
+  };
+}
+
+/** ICM 2018 weighted score (pre-operative): major criteria, then minor points. */
+export function icm2018(v: Values): CalcResult | null {
+  const ids = ['culture2', 'sinus', 'crp', 'esr', 'swbc', 'defensin', 'pmn', 'scrp'];
+  if (!allSet(v, ids)) return null;
+  const pts = (v.crp ?? 0) * 2 + (v.esr ?? 0) * 1 + (v.swbc ?? 0) * 3 + (v.defensin ?? 0) * 3 + (v.pmn ?? 0) * 2 + (v.scrp ?? 0) * 1;
+  const major = v.culture2 === 1 || v.sinus === 1;
+  const lines = [`Minor criteria score ${pts} (serum 2 and 1, synovial fluid 3, 3, 2 and 1; maximum 12).`];
+  if (major) {
+    return { value: 'Infected', headline: 'A major criterion is met: infected', tone: 'warn', lines: ['Two positive cultures of the same organism, or a sinus tract communicating with the joint, defines PJI without the score.', ...lines] };
+  }
+  const infected = pts >= 6, possible = pts >= 2;
+  return {
+    value: `Score ${pts}`,
+    headline: infected ? 'Score 6 or more: infected' : possible ? 'Score 2 to 5: possibly infected' : 'Score 0 to 1: not infected',
+    tone: infected ? 'warn' : possible ? 'warn' : 'ok',
+    lines: [
+      ...lines,
+      possible && !infected ? 'Possible infection: use further tests (for example a molecular test or intra-operative findings). The 2018 definition adds intra-operative points for histology, purulence and a single positive culture.' : infected ? 'Confirm the plan with the infection team before you operate.' : 'Low suspicion, but a normal score does not exclude a low-grade infection with a high clinical suspicion.'
+    ]
+  };
+}
+
+/** MSIS 2011: major criteria, or 4 of 6 minor. */
+export function msis2011(v: Values): CalcResult | null {
+  const minor = ['mserum', 'mswbc', 'mpmn', 'mpus', 'mone', 'mhist'];
+  if (!allSet(v, ['msinus', 'mtwo', ...minor])) return null;
+  const n = sum(v, minor);
+  const major = v.msinus === 1 || v.mtwo === 1;
+  const inf = major || n >= 4;
+  return {
+    value: inf ? 'PJI' : `${n} of 6`,
+    headline: major ? 'A major criterion is met: PJI' : inf ? 'Four or more of six minor criteria: PJI' : 'MSIS 2011 criteria not met',
+    tone: inf ? 'warn' : 'ok',
+    lines: [
+      `Minor criteria met: ${n} of 6.`,
+      inf ? 'Plan treatment with the infection team.' : 'Some PJIs do not meet the strict criteria: clinical decision making stays paramount (Springer & Parvizi).'
+    ]
+  };
+}
+
+/** Gross formula: ABL = EBV x (Hi - Hf) / mean Hb. */
+export function allowableBloodLoss(v: Values): CalcResult | null {
+  if (!allSet(v, ['wt', 'sex', 'hi', 'hf']) || (v.hi ?? 0) <= (v.hf ?? 0)) return null;
+  const ebv = (v.wt ?? 0) * (v.sex ?? 0);
+  const mean = ((v.hi ?? 0) + (v.hf ?? 0)) / 2;
+  const abl = Math.round((ebv * ((v.hi ?? 0) - (v.hf ?? 0))) / mean);
+  return {
+    value: `${abl} mL`,
+    headline: `Allowable blood loss to a haemoglobin of ${v.hf} g/dL`,
+    tone: 'ok',
+    lines: [
+      `Estimated blood volume ${Math.round(ebv)} mL (${v.sex} mL/kg × ${v.wt} kg). Gross formula: EBV × (start Hb − lowest acceptable Hb) ÷ mean of the two.`,
+      'Use it for planning. The transfusion decision follows the patient’s symptoms, comorbidity and local protocol, not this number.'
+    ]
+  };
+}
+
+/** Harris Hip Score (Harris 1969): pain 44, function 47, deformity 4, range of motion 5. */
+function hhsRom(v: Values): number {
+  const f = v.flex ?? 0, ab = v.abd ?? 0, er = v.er ?? 0, ad = v.add ?? 0;
+  const flex = Math.min(f, 45) * 1 + Math.max(Math.min(f, 90) - 45, 0) * 0.6 + Math.max(Math.min(f, 110) - 90, 0) * 0.3;
+  const abd = Math.min(ab, 15) * 0.8 + Math.max(Math.min(ab, 20) - 15, 0) * 0.3;
+  const rot = Math.min(er, 15) * 0.4;
+  const add = Math.min(ad, 15) * 0.2;
+  return (flex + abd + rot + add) * 0.05;
+}
+export function harrisHip(v: Values): CalcResult | null {
+  const ids = ['pain', 'limp', 'support', 'distance', 'stairs', 'shoes', 'sitting', 'transport', 'deform', 'flex', 'abd', 'er', 'add'];
+  if (!allSet(v, ids)) return null;
+  const pain = v.pain ?? 0;
+  const func = sum(v, ['limp', 'support', 'distance', 'stairs', 'shoes', 'sitting', 'transport']);
+  const def = (v.deform ?? 0) * 4;
+  const rom = rd1(hhsRom(v));
+  const total = rd1(pain + func + def + rom);
+  const band = total >= 90 ? 'Excellent' : total >= 80 ? 'Good' : total >= 70 ? 'Fair' : 'Poor';
+  return {
+    value: `HHS ${total}`,
+    headline: `${band} result (90 to 100 excellent, 80 to 89 good, 70 to 79 fair, under 70 poor)`,
+    tone: total >= 80 ? 'ok' : 'warn',
+    lines: [`Pain ${pain}/44 + function ${func}/47 + deformity ${def}/4 + range of motion ${rom}/5.`]
+  };
+}
+
+/** BMI with WHO and Asian cut-offs. */
+export function bmiCalc(v: Values): CalcResult | null {
+  if (!allSet(v, ['bmiWt', 'bmiHt']) || (v.bmiHt ?? 0) <= 0 || (v.bmiWt ?? 0) <= 0) return null;
+  const m = (v.bmiHt ?? 0) / 100;
+  const b = rd1((v.bmiWt ?? 0) / (m * m));
+  const who = b < 18.5 ? 'Underweight' : b < 25 ? 'Normal' : b < 30 ? 'Overweight' : b < 35 ? 'Obese class I' : b < 40 ? 'Obese class II' : 'Obese class III';
+  const asia = b < 18.5 ? 'Underweight' : b < 23 ? 'Normal' : b < 25 ? 'Overweight' : 'Obese';
+  return {
+    value: `BMI ${b}`,
+    headline: `WHO: ${who}. Asian cut-offs: ${asia}.`,
+    tone: b >= 40 ? 'warn' : 'ok',
+    lines: [
+      'WHO: under 18.5 underweight, 18.5 to 24.9 normal, 25 to 29.9 overweight, 30 to 34.9 class I, 35 to 39.9 class II, 40 or more class III.',
+      'Asian populations (WHO 2004, also used in India): 23 to 24.9 overweight, 25 or more obese.',
+      'Obesity is an established risk factor for periprosthetic joint infection (Springer & Parvizi). Many units set a BMI limit for elective joint replacement: follow your unit’s policy.'
+    ]
+  };
+}
+
+/** Hip offset and leg length against the other side. */
+export function offsetLength(v: Values): CalcResult | null {
+  const hasOff = allSet(v, ['foOp', 'foCo']);
+  const hasAce = allSet(v, ['aoOp', 'aoCo']);
+  const hasLeg = allSet(v, ['llOp', 'llCo']);
+  if (!hasOff && !hasLeg) return null;
+  const lines: string[] = [];
+  let warn = false;
+  const head: string[] = [];
+  if (hasOff) {
+    const d = rd1((v.foOp ?? 0) - (v.foCo ?? 0));
+    lines.push(`Femoral offset: operated ${v.foOp} mm, other side ${v.foCo} mm, difference ${d > 0 ? '+' : ''}${d} mm.`);
+    if (hasAce) {
+      const g = rd1((v.foOp ?? 0) + (v.aoOp ?? 0) - (v.foCo ?? 0) - (v.aoCo ?? 0));
+      lines.push(`Global offset (femoral + acetabular): operated ${rd1((v.foOp ?? 0) + (v.aoOp ?? 0))} mm, other side ${rd1((v.foCo ?? 0) + (v.aoCo ?? 0))} mm, difference ${g > 0 ? '+' : ''}${g} mm.`);
+      if (Math.abs(g) > 5) warn = true;
+      head.push(`global offset ${g > 0 ? '+' : ''}${g} mm`);
+    } else {
+      if (Math.abs(d) > 5) warn = true;
+      head.push(`femoral offset ${d > 0 ? '+' : ''}${d} mm`);
+    }
+  }
+  if (hasLeg) {
+    const d = rd1((v.llOp ?? 0) - (v.llCo ?? 0));
+    lines.push(`Leg length: ${d === 0 ? 'equal' : d > 0 ? `operated side longer by ${d} mm` : `operated side shorter by ${Math.abs(d)} mm`}.`);
+    if (Math.abs(d) > 5) warn = true;
+    head.push(`leg length ${d > 0 ? '+' : ''}${d} mm`);
+  }
+  lines.push('Positive means the operated side is larger. Measure on a pelvis film with the legs in the same rotation: femoral offset is the perpendicular distance from the stem axis to the centre of the head, acetabular offset the distance from the teardrop to the centre of the head, leg length the height from the interteardrop line to the tip of the lesser trochanter on each side.');
+  lines.push('Aim to match the other side. Loss of offset weakens the abductors and raises the risk of impingement and dislocation; lengthening can stretch the sciatic nerve. A difference of about 5 mm or less is a common target.');
+  return { value: head.join(' · '), headline: warn ? 'More than about 5 mm different from the other side' : 'Within about 5 mm of the other side', tone: warn ? 'warn' : 'ok', lines };
+}
+
+/** Charlson Comorbidity Index (1987) with optional age points. */
+export function charlson(v: Values): CalcResult | null {
+  const items = ['mi', 'chf', 'pvd', 'cva', 'dementia', 'copd', 'ctd', 'pud', 'mliver', 'dm', 'hemi', 'renal', 'dmend', 'tumour', 'leuk', 'lymph', 'sliver', 'mets', 'aids'];
+  if (!allSet(v, ['cciAge', ...items])) return null;
+  const w: Record<string, number> = { mi: 1, chf: 1, pvd: 1, cva: 1, dementia: 1, copd: 1, ctd: 1, pud: 1, mliver: 1, dm: 1, hemi: 2, renal: 2, dmend: 2, tumour: 2, leuk: 2, lymph: 2, sliver: 3, mets: 6, aids: 6 };
+  const base = items.reduce((t, k) => t + (v[k] ?? 0) * w[k], 0);
+  const age = v.cciAge ?? 0;
+  return {
+    value: `CCI ${base}`,
+    headline: `Age-adjusted CCI ${base + age}`,
+    tone: base + age >= 5 ? 'warn' : 'ok',
+    lines: [
+      `Comorbidity points ${base}; age points ${age} (under 50 = 0, 50s = 1, 60s = 2, 70s = 3, 80 or more = 4).`,
+      'A higher score means more comorbidity and a higher risk of complications and death after surgery. It is a summary for planning and counselling, not a cut-off for operating.'
+    ]
+  };
+}
+
 const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => boolean): Field => ({ id, kind: 'yesno', label, help, showIf });
 
 export const CALCULATORS: Calculator[] = [
@@ -521,7 +765,7 @@ export const CALCULATORS: Calculator[] = [
     caveat: 'Derived and validated for acute knee injuries in adults. Check the paper for the exclusion criteria before relying on it in other settings.'
   },
   {
-    id: 'wells-dvt', title: 'Wells score for DVT', sub: 'Pre-test probability of deep vein thrombosis', group: 'trauma',
+    id: 'wells-dvt', title: 'Wells score for DVT', sub: 'Pre-test probability of deep vein thrombosis', group: 'periop',
     fields: [
       YES('cancer', 'Active cancer (treatment or palliation within 6 months)?'),
       YES('paresis', 'Paralysis, paresis or recent plaster immobilisation of the leg?'),
@@ -565,7 +809,148 @@ export const CALCULATORS: Calculator[] = [
     ],
     compute: nhfs, refs: ['maxwell-nhfs-2008'], topic: 'neck-of-femur-fracture',
     check: ['Confirm Hb and comorbidity thresholds against Maxwell 2008 full text (three secondary reproductions agree on the points but word two thresholds differently).']
+  },
+  {
+    id: 'cpak', title: 'CPAK: coronal plane alignment of the knee', sub: 'Pre-operative phenotype from two long-leg angles', group: 'knee',
+    fields: [
+      { id: 'mldfa', kind: 'number', label: 'mLDFA: mechanical lateral distal femoral angle', unit: '°', step: 0.5, help: 'Normal about 87°.' },
+      { id: 'mpta', kind: 'number', label: 'MPTA: medial proximal tibial angle', unit: '°', step: 0.5, help: 'Normal about 87°.' }
+    ],
+    compute: cpak, refs: ['macdessi-cpak-2021'],
+    check: ['Definitions (arithmetic HKA = MPTA − mLDFA, ±2° neutral; joint line obliquity = mLDFA + MPTA, 177° and 183° limits; nine types) are from memory of MacDessi 2021 and were not read in a supplied source. Check the paper. The 85° to 90° normal ranges for mLDFA and MPTA (Paley) are also from memory.']
+  },
+  {
+    id: 'insall-salvati', title: 'Patellar height', sub: 'Insall–Salvati, Caton–Deschamps and Blackburne–Peel on a lateral X-ray', group: 'knee',
+    fields: [
+      { id: 'lt', kind: 'number', label: 'Insall–Salvati: LT, patellar tendon length', unit: 'mm', step: 0.5 },
+      { id: 'lp', kind: 'number', label: 'Insall–Salvati: LP, patellar length', unit: 'mm', step: 0.5 },
+      { id: 'at', kind: 'number', label: 'Caton–Deschamps: AT, articular edge to tibia', unit: 'mm', step: 0.5 },
+      { id: 'ap', kind: 'number', label: 'Caton–Deschamps: AP, patellar articular length', unit: 'mm', step: 0.5 },
+      { id: 'ba', kind: 'number', label: 'Blackburne–Peel: A, plateau line to articular edge', unit: 'mm', step: 0.5 },
+      { id: 'bb', kind: 'number', label: 'Blackburne–Peel: B, patellar articular length', unit: 'mm', step: 0.5 }
+    ],
+    compute: insallSalvati, refs: ['insall-salvati-1971'],
+    check: ['Normal limits (Insall–Salvati 0.8 to 1.2, Caton–Deschamps 0.8 to 1.2, Blackburne–Peel 0.5 to 1.0) and the measuring points are from memory. Some authors use 0.6 to 1.3 for Caton–Deschamps. Not read in a supplied source: confirm before use.'],
+    caveat: 'Fill in one pair or all three. Use the same index each time when you compare films.'
+  },
+  {
+    id: 'cup-position', title: 'Cup position check', sub: 'Lewinnek safe zone and spinopelvic targets', group: 'hip',
+    fields: [
+      { id: 'inc', kind: 'number', label: 'Cup inclination', unit: '°' },
+      { id: 'ante', kind: 'number', label: 'Cup anteversion', unit: '°' },
+      { id: 'mobility', kind: 'choice', label: 'Spine and pelvis pattern', help: 'From standing and sitting lateral films.', options: [
+        { label: 'Normal', value: 0 }, { label: 'Stiff', sub: 'Stiff lumbosacral junction', value: 1 }, { label: 'Kyphotic', value: 2 }, { label: 'Hypermobile', value: 3 }
+      ] },
+      { id: 'stem', kind: 'number', label: 'Stem anteversion (optional)', unit: '°', help: 'Adds the combined anteversion.' }
+    ],
+    compute: cupPosition, refs: ['lewinnek-1978', 'campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
+    check: ['Lewinnek ranges (40° ± 10° and 15° ± 10°) and Table 3.1 were read in Campbell ch. 3. The optional stem field is not needed for the result: it is only added to the combined anteversion line.'],
+    caveat: 'Campbell notes that many dislocations occur despite cups in the Lewinnek zone, and that patients with spinopelvic imbalance may need positions outside it.'
+  },
+  {
+    id: 'icm-2018', title: 'ICM 2018 PJI score', sub: 'Weighted criteria for periprosthetic joint infection', group: 'infection',
+    fields: [
+      YES('culture2', 'Two positive cultures of the same organism?'),
+      YES('sinus', 'Sinus tract communicating with the joint?'),
+      YES('crp', 'Serum CRP over 10 mg/L (1 mg/dL), or D-dimer over 860 ng/mL?', 'Worth 2 points.'),
+      YES('esr', 'Serum ESR over 30 mm/h?', 'Worth 1 point.'),
+      YES('swbc', 'Synovial WBC over 3000 cells/µL, or leucocyte esterase ++?', 'Worth 3 points.'),
+      YES('defensin', 'Positive synovial alpha-defensin?', 'Worth 3 points.'),
+      YES('pmn', 'Synovial PMN over 80%?', 'Worth 2 points.'),
+      YES('scrp', 'Synovial CRP over 6.9 mg/L?', 'Worth 1 point.')
+    ],
+    compute: icm2018, refs: ['parvizi-icm-2018'],
+    check: ['Thresholds and weights (2, 1, 3, 3, 2, 1; infected at 6 or more, possible 2 to 5, not infected 0 to 1) are from memory of Parvizi 2018 and were not read in a supplied source. Check the paper before use.'],
+    caveat: 'Serum markers stay raised for weeks after surgery, so read early postoperative values with care.'
+  },
+  {
+    id: 'msis-2011', title: 'MSIS 2011 criteria for PJI', sub: 'Major criteria, or four of six minor criteria', group: 'infection',
+    fields: [
+      YES('msinus', 'Sinus tract communicating with the prosthesis?'),
+      YES('mtwo', 'Same pathogen from two separate tissue or fluid samples?'),
+      YES('mserum', 'Elevated serum ESR and CRP?'),
+      YES('mswbc', 'Elevated synovial white cell count?'),
+      YES('mpmn', 'Elevated synovial neutrophil percentage?'),
+      YES('mpus', 'Purulence in the affected joint?'),
+      YES('mone', 'A pathogen isolated from one tissue or fluid sample?'),
+      YES('mhist', 'More than 5 neutrophils per high-power field in 5 fields on histology of periprosthetic tissue?')
+    ],
+    compute: msis2011, refs: ['parvizi-pji-2014'],
+    check: ['All six minor criteria and both major criteria were read in Springer & Parvizi, Table 5.1. Table 14.1 in the same book omits the histology item. The test is the 2011 definition; the 2018 ICM score is a separate tool.']
+  },
+  {
+    id: 'allowable-blood-loss', title: 'Allowable blood loss', sub: 'Planning for blood loss in a joint replacement', group: 'periop',
+    fields: [
+      { id: 'wt', kind: 'number', label: 'Weight', unit: 'kg', step: 0.5 },
+      { id: 'sex', kind: 'choice', label: 'Sex (for blood volume)', options: [{ label: 'Male', sub: '75 mL/kg', value: 75 }, { label: 'Female', sub: '65 mL/kg', value: 65 }] },
+      { id: 'hi', kind: 'number', label: 'Starting haemoglobin', unit: 'g/dL', step: 0.1 },
+      { id: 'hf', kind: 'number', label: 'Lowest haemoglobin you will accept', unit: 'g/dL', step: 0.1 }
+    ],
+    compute: allowableBloodLoss, refs: ['aahks-txa-2018'],
+    check: ['Blood volume per kg (75 male, 65 female) and the Gross formula are general anaesthesia teaching, not from a supplied source. The AAHKS tranexamic acid guideline is cited for context only.']
+  },
+  {
+    id: 'harris-hip', title: 'Harris Hip Score', sub: 'Pain, function, deformity and movement, 100 points', group: 'hip',
+    fields: [
+      { id: 'pain', kind: 'choice', label: 'Pain (44)', options: [
+        { label: 'None or ignores it', value: 44 }, { label: 'Slight, occasional, no compromise', value: 40 }, { label: 'Mild, no effect on average activity', sub: 'Pain after unusual activity, uses aspirin', value: 30 },
+        { label: 'Moderate, tolerable', sub: 'Makes concessions, occasional codeine', value: 20 }, { label: 'Marked, serious limitation', value: 10 }, { label: 'Totally disabled', value: 0 }
+      ] },
+      { id: 'limp', kind: 'choice', label: 'Limp (11)', options: [{ label: 'None', value: 11 }, { label: 'Slight', value: 8 }, { label: 'Moderate', value: 5 }, { label: 'Severe', value: 0 }] },
+      { id: 'support', kind: 'choice', label: 'Support (11)', options: [
+        { label: 'None', value: 11 }, { label: 'Cane for long walks', value: 7 }, { label: 'Cane most of the time', value: 5 }, { label: 'One crutch', value: 3 }, { label: 'Two canes', value: 2 }, { label: 'Two crutches or unable to walk', value: 0 }
+      ] },
+      { id: 'distance', kind: 'choice', label: 'Distance walked (11)', options: [{ label: 'Unlimited', value: 11 }, { label: 'Six blocks', value: 8 }, { label: 'Two or three blocks', value: 5 }, { label: 'Indoors only', value: 2 }, { label: 'Bed and chair', value: 0 }] },
+      { id: 'stairs', kind: 'choice', label: 'Stairs (4)', options: [{ label: 'Normally, without a rail', value: 4 }, { label: 'Normally, using a rail', value: 2 }, { label: 'In any manner', value: 1 }, { label: 'Unable', value: 0 }] },
+      { id: 'shoes', kind: 'choice', label: 'Shoes and socks (4)', options: [{ label: 'With ease', value: 4 }, { label: 'With difficulty', value: 2 }, { label: 'Unable', value: 0 }] },
+      { id: 'sitting', kind: 'choice', label: 'Sitting (5)', options: [{ label: 'Comfortably in an ordinary chair for 1 hour', value: 5 }, { label: 'On a high chair for 30 minutes', value: 3 }, { label: 'Unable to sit comfortably in any chair', value: 0 }] },
+      { id: 'transport', kind: 'choice', label: 'Public transport (1)', options: [{ label: 'Able to use', value: 1 }, { label: 'Unable', value: 0 }] },
+      YES('deform', 'No deformity: fixed adduction under 10°, fixed internal rotation in extension under 10°, leg length difference under 3.2 cm and flexion contracture under 30°?', 'Answer Yes only if all four hold (4 points).'),
+      { id: 'flex', kind: 'number', label: 'Flexion', unit: '°' },
+      { id: 'abd', kind: 'number', label: 'Abduction', unit: '°' },
+      { id: 'er', kind: 'number', label: 'External rotation in extension', unit: '°' },
+      { id: 'add', kind: 'number', label: 'Adduction', unit: '°' }
+    ],
+    compute: harrisHip, refs: ['harris-1969'],
+    check: ['Point values, the deformity rule and the range-of-motion weights (flexion 1.0, 0.6, 0.3 by 45°, 90°, 110°; abduction 0.8 and 0.3; external rotation 0.4; adduction 0.2; total × 0.05) are from memory of Harris 1969, which was not read. They add to exactly 100. Check the paper.']
+  },
+  {
+    id: 'bmi', title: 'BMI', sub: 'WHO and Asian cut-offs, with the arthroplasty link', group: 'periop',
+    fields: [
+      { id: 'bmiWt', kind: 'number', label: 'Weight', unit: 'kg', step: 0.5 },
+      { id: 'bmiHt', kind: 'number', label: 'Height', unit: 'cm' }
+    ],
+    compute: bmiCalc, refs: ['who-expert-2004', 'parvizi-pji-2014'],
+    check: ['Cut-offs are the WHO 1995 and WHO 2004 Asian ones, from memory. Obesity as a PJI risk factor was read in Springer & Parvizi, Table 5.2. Whether your unit uses a BMI limit (often 40) is local policy.']
+  },
+  {
+    id: 'hip-offset-lld', title: 'Hip offset and leg length', sub: 'Compare the operated hip with the other side on a pelvis X-ray', group: 'hip',
+    fields: [
+      { id: 'foOp', kind: 'number', label: 'Femoral offset, operated side', unit: 'mm', step: 0.5 },
+      { id: 'foCo', kind: 'number', label: 'Femoral offset, other side', unit: 'mm', step: 0.5 },
+      { id: 'aoOp', kind: 'number', label: 'Acetabular offset, operated side (optional)', unit: 'mm', step: 0.5 },
+      { id: 'aoCo', kind: 'number', label: 'Acetabular offset, other side (optional)', unit: 'mm', step: 0.5 },
+      { id: 'llOp', kind: 'number', label: 'Interteardrop line to lesser trochanter, operated side (optional)', unit: 'mm', step: 0.5 },
+      { id: 'llCo', kind: 'number', label: 'Interteardrop line to lesser trochanter, other side (optional)', unit: 'mm', step: 0.5 }
+    ],
+    compute: offsetLength, refs: ['campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
+    check: ['The 5 mm target and the measuring points (stem axis to head centre, teardrop to head centre, interteardrop line to lesser trochanter) are standard teaching, not read in a supplied source. Campbell ch. 3 only reports a navigation study that restored leg length and offset within 6 mm in over 95% of hips.']
+  },
+  {
+    id: 'charlson', title: 'Charlson Comorbidity Index', sub: 'Comorbidity burden, with age points', group: 'periop',
+    fields: [
+      { id: 'cciAge', kind: 'choice', label: 'Age', options: [{ label: 'Under 50', value: 0 }, { label: '50 to 59', value: 1 }, { label: '60 to 69', value: 2 }, { label: '70 to 79', value: 3 }, { label: '80 or more', value: 4 }] },
+      YES('mi', 'Myocardial infarction (1)'), YES('chf', 'Congestive heart failure (1)'), YES('pvd', 'Peripheral vascular disease (1)'), YES('cva', 'Cerebrovascular disease (1)'),
+      YES('dementia', 'Dementia (1)'), YES('copd', 'Chronic pulmonary disease (1)'), YES('ctd', 'Connective tissue disease (1)'), YES('pud', 'Peptic ulcer disease (1)'),
+      YES('mliver', 'Mild liver disease (1)'), YES('dm', 'Diabetes without end-organ damage (1)'),
+      YES('hemi', 'Hemiplegia (2)'), YES('renal', 'Moderate or severe renal disease (2)'), YES('dmend', 'Diabetes with end-organ damage (2)'),
+      YES('tumour', 'Any tumour without metastases (2)'), YES('leuk', 'Leukaemia (2)'), YES('lymph', 'Lymphoma (2)'),
+      YES('sliver', 'Moderate or severe liver disease (3)'), YES('mets', 'Metastatic solid tumour (6)'), YES('aids', 'AIDS (6)')
+    ],
+    compute: charlson, refs: ['charlson-1987'],
+    check: ['Item weights (1, 2, 3, 6) and the age points are from memory of Charlson 1987 and the age-adjusted version. Not read in a supplied source.']
   }
+
 ];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
