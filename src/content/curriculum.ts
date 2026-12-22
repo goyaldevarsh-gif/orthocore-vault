@@ -42,9 +42,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['tkr-troubleshooting', 'TKR intraoperative troubleshooting', 'Bone defects, ligament injury, fractures and component errors', 'tkr-troubleshooting-guide']
     ]),
     cat('advanced-tkr', 'TKR complications and advanced assessment', [
-      ['tkr-complications', 'TKR complications', 'Early and late'],
-      ['tkr-postop-xray', 'Postoperative X-ray assessment of TKR'],
-      ['knee-implant-failure', 'Knee implant wear, loosening, osteolysis and failure']
+      ['tkr-complications', 'TKR complications', 'Early and late', 'tkr-complications-guide'],
+      ['tkr-postop-xray', 'Postoperative X-ray assessment of TKR', '', 'tkr-postop-xray-guide'],
+      ['knee-implant-failure', 'Knee implant wear, loosening, osteolysis and failure', '', 'knee-implant-failure-guide']
     ])
   ] },
   { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', categories: [
@@ -105,10 +105,10 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('complications-revision', 'Complications, revision and follow-up', [
       ['pji-diagnosis', 'Periprosthetic joint infection (PJI)', 'Diagnosis and management'],
       ['pji-treatment', 'PJI treatment algorithms', 'DAIR, one-stage and two-stage revision'],
-      ['instability-dislocation', 'Instability and dislocation', 'Evaluation and management'],
-      ['stiffness-extensor', 'Stiffness and extensor mechanism complications'],
-      ['painful-arthroplasty', 'Painful arthroplasty', 'Systematic evaluation'],
-      ['arthroplasty-periprosthetic-fractures', 'Periprosthetic fractures', 'Classification and treatment'],
+      ['instability-dislocation', 'Instability and dislocation', 'Evaluation and management', 'instability-dislocation-guide'],
+      ['stiffness-extensor', 'Stiffness and extensor mechanism complications', '', 'stiffness-extensor-guide'],
+      ['painful-arthroplasty', 'Painful arthroplasty', 'Systematic evaluation', 'painful-arthroplasty-guide'],
+      ['arthroplasty-periprosthetic-fractures', 'Periprosthetic fractures', 'Classification and treatment', 'arthroplasty-periprosthetic-fractures-guide'],
       ['revision-classifications', 'Revision classifications', 'AORI, Paprosky and Vancouver'],
       ['complex-primary', 'Complex primary arthroplasty', 'Deformity and bone loss'],
       ['revision-tkr', 'Revision TKR', 'Stems, augments, cones, sleeves and constraint'],
