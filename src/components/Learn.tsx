@@ -104,14 +104,14 @@ export function Ladder({ b }: { b: Extract<Block, { t: 'ladder' }> }) {
   const [tab, setTab] = useState(0);
   const [only, setOnly] = useState<'all' | 'ext' | 'flex'>('all');
   const t = b.tabs[tab];
-  const mixed = t.steps.some((s) => s.gap === 'flex');
+  const mixed = t.steps.some((s) => s.gap === 'flex' && !s.tag);
   const dim = (g: string) => mixed && only !== 'all' && (g === 'ext' || g === 'flex') && g !== only;
   return (
     <figure className="ladder">
       <figcaption className="tbl-cap">{b.title}</figcaption>
-      <div className="ld-tabs" role="tablist">
+      {b.tabs.length > 1 && <div className="ld-tabs" role="tablist">
         {b.tabs.map((x, i) => <button key={x.label} type="button" role="tab" aria-selected={i === tab} className={i === tab ? 'on' : ''} onClick={() => { setTab(i); setOnly('all'); }}>{x.label}</button>)}
-      </div>
+      </div>}
       <p className="ld-tight">{t.tight}</p>
       {mixed && (
         <div className="ld-filter" role="group" aria-label="Where is it tight?">
@@ -122,7 +122,7 @@ export function Ladder({ b }: { b: Extract<Block, { t: 'ladder' }> }) {
       <ol className="ld-list">
         {t.steps.map((s) => (
           <li key={s.name} className={`g-${s.gap}${dim(s.gap) ? ' dim' : ''}`}>
-            <span className="ld-tag">{GAP_TAG[s.gap]}</span><b>{s.name}</b><span className="ld-x">{s.text}</span>
+            <span className="ld-tag">{s.tag ?? GAP_TAG[s.gap]}</span><b>{s.name}</b><span className="ld-x">{s.text}</span>
           </li>
         ))}
       </ol>

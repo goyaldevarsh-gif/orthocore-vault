@@ -53,7 +53,7 @@ export type Block =
   /** "If you see X, do Y" rows. */
   | { t: 'ifthen'; title: string; items: { if: string; then: string; why?: string }[]; credit?: string; always?: boolean };
 
-export interface LadderStep { name: string; gap: 'start' | 'ext' | 'flex' | 'both' | 'last'; text: string }
+export interface LadderStep { name: string; gap: 'start' | 'ext' | 'flex' | 'both' | 'last'; text: string; /** Label shown instead of the gap name; `gap` then only sets the colour. */ tag?: string }
 
 export interface QuickCard {
   /** What to look for: history, examination, imaging. */
