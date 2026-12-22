@@ -1464,3 +1464,15 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 .kp-fold { border: 1px solid var(--line); border-radius: 14px; background: var(--card); } .kp-fold summary { display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 14px; font-weight: 700; cursor: pointer; list-style: none; } .kp-fold summary::-webkit-details-marker { display: none; } .kp-fold summary svg:first-child { color: var(--teal); } .kp-fold summary .tsec-chev { margin-left: auto; } .kp-fold ul { margin: 0; padding: 0 16px 14px 32px; } .kp-fold li { margin: 6px 0; font-size: .9375rem; }
 @media (prefers-reduced-motion: reduce) { .gal-strip { scroll-behavior: auto; } }
 .why-fold { border-radius: 14px; background: var(--green-bg); } .why-fold summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; font-weight: 700; color: var(--teal-d); cursor: pointer; list-style: none; } .why-fold summary::-webkit-details-marker { display: none; } .why-fold summary .tsec-chev { margin-left: auto; flex: none; } .why-fold summary i { flex: none; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--teal); font: italic 700 .8rem/1 Georgia, serif; } .why-fold p { margin: 0; padding: 0 14px 14px; font-size: .9375rem; }
+
+/* Continue where you left off, and the line found by search */
+.h4-cont { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px 16px 17px; border-radius: 16px; background: var(--navy-solid, #102c43); color: #fff; }
+.h4-cont small { display: block; font-size: .8125rem; font-weight: 700; color: #7fe3d6; } .h4-cont b { display: block; margin: 2px 0; font-size: 1.0625rem; line-height: 1.3; } .h4-cont span span { font-size: .875rem; opacity: .85; }
+.h4-cont svg { flex: none; } .h4-cont > i { position: absolute; left: 0; bottom: 0; height: 4px; background: #2dd4bf; }
+.h4-cont:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.resume-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0; font-size: .875rem; color: var(--muted); } .resume-note .linkbtn { min-height: 40px; }
+.found { background: color-mix(in srgb, #facc15 24%, var(--card, var(--surface))) !important; box-shadow: 0 0 0 3px color-mix(in srgb, #facc15 60%, transparent); border-radius: 8px; scroll-margin: 120px; }
+.sr-ans b { font-weight: 550; line-height: 1.45; font-size: .9688rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .sr-ans b mark { font-weight: 800; } .sr-ans small { margin-top: 3px; }
+.gg-hint { margin: 0; font-size: .875rem; color: var(--muted); }
+.qpage .figure-art img { max-height: 340px; object-fit: contain; }
+.sr-ans b { color: var(--text); } .sr-row:has(.sr-ans) .sr-ico { display: none; } .sr-row:has(.sr-ans) { align-items: center; }

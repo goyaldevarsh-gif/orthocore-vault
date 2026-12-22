@@ -6,9 +6,9 @@ import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
-const TRY = ['knee replacement', 'hip replacement', 'TKA', 'THA', 'knee osteoarthritis', 'AVN hip', 'DVT', 'ghutna'];
+const TRY = ['knee replacement', 'hip replacement', 'TKA', 'THA', 'peroneal nerve', 'tibial slope', 'flexion contracture', 'AVN hip', 'DVT'];
 const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
-const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Tools & splints', 'Inside topics': 'Inside topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
+const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Tools & splints', 'Inside topics': 'Answers in topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
 
 type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: () => void };
@@ -55,9 +55,11 @@ export function SearchPage() {
   const { hits, partial } = useMemo(() => searchWithMeta(q), [q]);
   const terms = useMemo(() => highlightTerms(q), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
-  const best: Hit | undefined = hits[0] && hits[0].score >= 10 && !partial ? hits[0] : undefined;
-  const rest = best ? hits.slice(1) : hits;
-  const groups = GROUP_ORDER.map((g) => [g, rest.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
+  // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
+  const best: Hit | undefined = partial ? undefined : hits.find((h) => h.named && h.score >= 10);
+  const rest = hits.filter((h) => h !== best);
+  const order: Group[] = ['Inside topics', ...GROUP_ORDER.filter((g) => g !== 'Inside topics')];
+  const groups = order.map((g) => [g, rest.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
   const flat: Hit[] = [...(best ? [best] : []), ...groups.flatMap(([, l]) => l)];
   const idx = Math.min(active, Math.max(0, flat.length - 1));
 
@@ -66,16 +68,18 @@ export function SearchPage() {
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowDown' && flat.length) { e.preventDefault(); setActive((idx + 1) % flat.length); }
     else if (e.key === 'ArrowUp' && flat.length) { e.preventDefault(); setActive((idx - 1 + flat.length) % flat.length); }
-    else if (e.key === 'Enter' && flat.length) { e.preventDefault(); remember(); nav(flat[idx].to); }
+    else if (e.key === 'Enter' && flat.length) { e.preventDefault(); remember(); nav(flat[idx].to, { state: { find: flat[idx].find } }); }
     else if (e.key === 'Escape' && q) { e.preventDefault(); setQ(''); }
   };
   const rowFor = (h: Hit, big = false): ReactNode => {
     const on = flat[idx] === h;
     return (
-      <Link key={h.group + h.id} id={on ? 'sr-active' : undefined} to={h.to} onClick={remember} role="option" aria-selected={on}
+      <Link key={h.group + h.id} id={on ? 'sr-active' : undefined} to={h.to} state={h.find ? { find: h.find } : undefined} onClick={remember} role="option" aria-selected={on}
         className={`rowlink sr-row${big ? ' sr-best' : ''}${on ? ' on' : ''}${h.stub ? ' is-muted' : ''}`}>
         <span className="sr-ico"><Icon name={GROUP_ICON[h.group]} size={big ? 22 : 18} /></span>
-        <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp">{h.group === 'Inside topics' ? `Jumps to this section in ${h.sub}` : h.sub}</small></span>
+        {h.line
+          ? <span className="rowlink-body sr-ans"><b><Mark text={h.line} terms={terms} /></b><small>{h.sub} · {h.title}</small></span>
+          : <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp">{h.sub}</small></span>}
         <Icon name="ChevronRight" size={18} className="chev" />
       </Link>
     );
@@ -87,7 +91,7 @@ export function SearchPage() {
       <div className="search-bar big">
         <Icon name="Search" size={20} />
         <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
-          placeholder="NOF, kamar dard, plaster…" aria-label="Search" enterKeyHint="go" role="combobox" aria-expanded={flat.length > 0} aria-controls="sr-list"
+          placeholder="Peroneal nerve, flexion gap…" aria-label="Search" enterKeyHint="go" role="combobox" aria-expanded={flat.length > 0} aria-controls="sr-list"
           autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} inputMode="search" />
         {SpeechCtor && <button className={`icon-btn${listening ? ' on' : ''}`} aria-label={listening ? 'Stop listening' : 'Search by voice'} aria-pressed={listening} onClick={speak}><Icon name="Mic" size={18} /></button>}
         {q && <button className="icon-btn" aria-label="Clear" onClick={() => { setQ(''); ref.current?.focus(); }}><Icon name="X" size={18} /></button>}
@@ -128,7 +132,7 @@ export function SearchPage() {
         <div className="sr-empty">
           <Icon name="Search" size={28} />
           <b>Nothing found for “{q}”</b>
-          <span>Try one key word, a short form (NOF, DVT, TKA) or a body part.</span>
+          <span>Try one key word, a short form (DVT, TKA) or a body part.</span>
           {chips(TRY.slice(0, 5))}
           <div className="sr-browse">
             <Link to={`/ai?q=${encodeURIComponent(q)}`} className="btn primary"><Icon name="Sparkles" size={16} /> Ask Expert AI</Link>

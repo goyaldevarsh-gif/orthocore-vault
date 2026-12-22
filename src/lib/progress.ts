@@ -43,3 +43,14 @@ export function useProgress() {
 
 /** "2 of 6 done" once something is completed, else how much of the section is written. */
 export const tallyText = (t: Tally) => (t.done ? `${t.done}/${t.live} done` : `${t.live}/${t.total}`);
+
+/** The part of each page that was last on screen in Detailed, by section anchor. The first part and the last part are not kept: there is nothing to continue. */
+const PARTS = 'progress.parts';
+export const lastPart = (page: string): string | undefined => read<Record<string, string>>(PARTS, {})[page];
+export function savePart(page: string, anchor: string | null) {
+  const all = read<Record<string, string>>(PARTS, {});
+  if ((all[page] ?? null) === anchor) return;
+  const { [page]: _old, ...rest } = all;
+  write(PARTS, anchor ? { ...rest, [page]: anchor } : rest);
+}
+export const useParts = () => useStored<Record<string, string>>(PARTS, {})[0];

@@ -41,6 +41,15 @@ export const MISTAKES: Record<string, MistakeSet> = {
     src: 'figures/campbell-7-52-tight-flexion-liftoff.webp',
     from: 'Campbell ch. 7, pp. 442–449; Insall & Scott ch. 150.'
   },
+  'tka-deformity-correction': {
+    items: [
+      { wrong: 'Cutting back to the small lateral condyle in a valgus knee', leads: 'A huge extension gap, a high joint line and a wobble in mid-flexion.', instead: 'Set the depth from the medial condyle. Fill the lateral side.' },
+      { wrong: 'Taking more distal femur before clearing the back', leads: 'The real block stays, and the joint line rises for nothing.', instead: 'Posterior osteophytes, then capsule, then bone.' },
+      { wrong: 'One normal foot check after a valgus correction', leads: 'A late peroneal palsy is missed.', instead: 'Repeat the check over 24 to 48 hours. If weak, bend the knee and loosen the dressing.' }
+    ],
+    src: 'figures/scott-4-8-do-not-resect-to-deficiency.webp',
+    from: 'Scott ch. 4 and 7; Campbell ch. 7, pp. 445–448.'
+  },
   'tka-patella-final-checks': {
     items: [
       { wrong: 'Patella left thicker than it was', leads: 'The knee bends less, and the patella tracks badly.', instead: 'Measure with a caliper before and after the cut.' },

@@ -56,3 +56,18 @@ describe('search: arthroplasty scope', () => {
     expect(performance.now() - t).toBeLessThan(400);
   });
 });
+
+describe('answers inside topics', () => {
+  it('shows the statement itself, with the words to find it on the page', () => {
+    for (const [q, want] of [['peroneal nerve', /peroneal nerve/i], ['tibial slope', /slope/i], ['whiteside', /whiteside/i], ['krackow', /krackow/i], ['manipulation', /manipulation/i]] as const) {
+      const inside = search(q).filter((h) => h.group === 'Inside topics');
+      expect(inside.length, q).toBeGreaterThan(0);
+      expect(inside[0].line, q).toMatch(want);
+      expect(inside[0].find, q).toBeTruthy();
+    }
+  });
+  it('never repeats a line', () => {
+    const lines = search('flexion contracture').filter((h) => h.line).map((h) => h.line);
+    expect(new Set(lines).size).toBe(lines.length);
+  });
+});
