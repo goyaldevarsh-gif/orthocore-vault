@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Block } from '../content';
 import { REF_MAP, PATHWAY_MAP } from '../content';
 import { Icon } from './Icon';
-import { Gallery, TickSteps, ZoomFigure, ReadMoreP, ShortList } from './Interactive';
+import { Gallery, TickSteps, ZoomFigure, ShortList } from './Interactive';
 import { PathTree } from './Glance';
 import { GapGrid, IfThen, Ladder, Remember } from './Learn';
 
@@ -33,7 +33,7 @@ export function PartView({ blocks }: { blocks: Block[] }) {
 
 export function BlockView({ b }: { b: Block }) {
   switch (b.t) {
-    case 'p': return <ReadMoreP text={b.text} />;
+    case 'p': return <p>{b.text}</p>;
     case 'list': {
       return <ShortList ordered={!!b.ordered} items={b.items} />;
     }

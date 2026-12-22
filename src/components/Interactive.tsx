@@ -124,18 +124,6 @@ export function ScrollProgress() {
   return <div className="scrollbar" aria-hidden="true"><i style={{ transform: `scaleX(${p})` }} /></div>;
 }
 
-/** A long paragraph shows two lines with "Read more", so that the picture stays the main thing on screen. */
-export function ReadMoreP({ text }: { text: string }) {
-  const [open, setOpen] = useState(false);
-  if (text.length < 170) return <p>{text}</p>;
-  return (
-    <div className="rm">
-      <p className={open ? '' : 'rm-clamp'}>{text}</p>
-      <button type="button" className="rm-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Read more'}</button>
-    </div>
-  );
-}
-
 /** Where the opening words of a list item end: at an early colon, or after a short first sentence. 0 when there is no natural break. */
 function leadOf(x: string) {
   const colon = x.indexOf(': ');
