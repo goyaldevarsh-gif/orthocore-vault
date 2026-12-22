@@ -8,6 +8,17 @@
 export interface Hotspot { x: number; y: number; w: number; h: number; tag: string; title: string; text: string; kind?: 'panel' | 'label' }
 
 export const HOTSPOTS: Record<string, Hotspot[]> = {
+  'figures/insall-149-3-approaches.webp': [
+    { x: 74, y: 32, w: 26, h: 8, tag: 'AM', title: 'Anteromedial (medial parapatellar)', text: 'Through the medial edge of the quadriceps tendon. The standard approach.', kind: 'label' },
+    { x: 8, y: 44, w: 18, h: 7, tag: 'Mid', title: 'Midline', text: 'Insall: straight down over the patella, then along the medial border of the patellar tendon.', kind: 'label' },
+    { x: 74, y: 49, w: 22, h: 8, tag: 'Sub', title: 'Subvastus', text: 'Under the vastus medialis. The extensor mechanism is moved aside in one piece.', kind: 'label' },
+    { x: 0, y: 56, w: 25, h: 8, tag: 'AL', title: 'Anterolateral', text: 'Along the lateral side. Harder, because the patella does not move medially easily.', kind: 'label' }
+  ],
+  'figures/insall-145-24-rotation-axes.webp': [
+    { x: 58, y: 0, w: 12, h: 9, tag: 'WL', title: 'Whiteside line (AP axis)', text: 'Along the deepest part of the trochlea. Cut at 90 degrees to it.', kind: 'label' },
+    { x: 87, y: 31, w: 13, h: 9, tag: 'TEA', title: 'Transepicondylar axis', text: 'Joins the two epicondyles. Cut parallel to it.', kind: 'label' },
+    { x: 87, y: 55, w: 13, h: 9, tag: 'PCA', title: 'Posterior condylar axis', text: 'Along the back of both condyles. Turn about 3 degrees outward from it.', kind: 'label' }
+  ],
   'figures/campbell-7-41-rotation-axes.webp': [
     { x: 33, y: 7, w: 14, h: 12, tag: 'AP', title: 'AP axis (Whiteside line)', text: 'Bottom of the trochlear sulcus to the top of the intercondylar notch. Cut at 90 degrees to it.', kind: 'label' },
     { x: 77, y: 51, w: 13, h: 12, tag: 'epi', title: 'Epicondylar axis', text: 'Between the medial and lateral epicondyles. Cut parallel to it.', kind: 'label' },

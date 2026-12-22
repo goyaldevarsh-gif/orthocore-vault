@@ -17,6 +17,90 @@ export type VBlock =
 export interface Glance { tagline: string; blocks: VBlock[]; from: string }
 
 export const GLANCE: Record<string, Glance> = {
+  'tka-approaches': {
+    tagline: 'Through, split or under the quadriceps. See everything, protect the patellar tendon.',
+    from: 'Quick card, Classification, Treatment Decision (Campbell ch. 7, Insall & Scott ch. 149, Scott ch. 2).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '13–15 cm', l: 'Standard skin incision', tone: 'op' },
+        { v: '3–4 mm', l: 'Tendon cuff left for closure (Campbell)', tone: 'info' },
+        { v: '4.5 cm', l: 'Safe sharp split in the midvastus approach', tone: 'info' },
+        { v: '45°', l: 'Angle of the quadriceps snip', tone: 'warn' }
+      ] },
+      { k: 'cards', title: 'Three ways past the quadriceps', items: [
+        { icon: 'ArrowRight', title: 'Through: medial parapatellar', text: 'Cuts the edge of the tendon. Works in almost every knee.', tone: 'ok' },
+        { icon: 'Scissors', title: 'Split: midvastus', text: 'Splits the muscle. Avoid if the knee bends less than 80°.', tone: 'info' },
+        { icon: 'Layers', title: 'Under: subvastus', text: 'Lifts the muscle. Hard in obese or previously operated knees.', tone: 'info' }
+      ] },
+      { k: 'dodont', do: ['Use the most lateral usable scar', 'Keep the flaps thick', 'Rotate the tibia outward as you bend', 'Snip early if the knee is stiff'], dont: ['Force the knee to bend', 'Trade exposure for a shorter scar', 'Strip the medial side in a valgus knee'] }
+    ]
+  },
+  'tka-component-rotation': {
+    tagline: 'Rotation shapes the flexion gap and steers the patella.',
+    from: 'Quick card, Classification, Complications (Insall & Scott ch. 145, 150, 151; Campbell ch. 7; Scott ch. 2).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '3°', l: 'External to the posterior condyles, on average', tone: 'op' },
+        { v: '90°', l: 'To the Whiteside line', tone: 'op' },
+        { v: 'Medial ⅓', l: 'Of the tubercle: aim the tray here', tone: 'info' },
+        { v: '7–17°', l: 'Combined internal rotation in knees whose patella dislocated', tone: 'danger' }
+      ] },
+      { k: 'cards', title: 'Three traps', items: [
+        { icon: 'TriangleAlert', title: 'Valgus knee', text: 'The small lateral condyle turns the femur inward if you use the posterior condyles.', tone: 'danger' },
+        { icon: 'Ruler', title: 'Crooked tibial cut', text: 'With gap balancing, the femur copies it. Varus tibia: femur turns inward.', tone: 'warn' },
+        { icon: 'Compass', title: 'Hidden lateral plateau', text: 'If you cannot see it, the tray slides into internal rotation.', tone: 'danger' }
+      ] },
+      { k: 'sequence', title: 'Set it in this order', items: ['Mark the AP line and epicondyles', 'Start at 3° external', 'Tension the gap at 90°', 'Adjust to a rectangle', 'Point the tray at the medial third', 'Bring to full extension and mark'] }
+    ]
+  },
+  'tka-gap-balancing': {
+    tagline: 'Rectangle first, then equal. Ligaments make the rectangle, bone makes it equal.',
+    from: 'Quick card, Clinical Evaluation, Treatment Decision (Campbell ch. 7, Insall & Scott ch. 150, Scott ch. 2–4).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '1–2 mm', l: 'Opening on each side', tone: 'ok' },
+        { v: '2 + 2 mm', l: 'Most extra distal femur for a contracture', tone: 'warn' },
+        { v: '75%', l: 'PCL released beyond this: more constraint', tone: 'warn' },
+        { v: '1.5 cm', l: 'Peroneal nerve from the posterolateral corner', tone: 'danger' }
+      ] },
+      { k: 'flow', title: 'Two questions solve every knee', steps: [
+        { q: 'Is one side tighter than the other?', note: 'Osteophytes out first', branches: [
+          { label: 'Yes', text: 'Release the tight side, one structure at a time.', tone: 'warn' },
+          { label: 'No', text: 'Go to the next question.', tone: 'ok' }
+        ] },
+        { q: 'Is bent different from straight?', branches: [
+          { label: 'Yes', text: 'Change the femur. The gap grid shows how.', tone: 'op' },
+          { label: 'No, both tight', text: 'Remove more tibia.', tone: 'info' },
+          { label: 'No, both loose', text: 'Thicker insert.', tone: 'info' }
+        ] }
+      ] },
+      { k: 'dodont', do: ['Test again after every step', 'Keep the knee bent near the peroneal nerve', 'Have a constrained implant in the room'], dont: ['Release before removing osteophytes', 'Divide the iliotibial band completely', 'Release the PCL to treat a flexion contracture'] }
+    ]
+  },
+  'tka-patella-final-checks': {
+    tagline: 'Put back what you took out, then prove it tracks with no thumb.',
+    from: 'Quick card, Surgical Management, Rehabilitation (AAOS 2022; Insall & Scott ch. 145; Scott ch. 2 and 5).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '22–26 mm', l: 'Normal thickness (men thicker than women)', tone: 'info' },
+        { v: '12 mm', l: 'Least bone to leave', tone: 'danger' },
+        { v: '−3°', l: 'Bending lost for every 2 mm too thick', tone: 'warn' },
+        { v: '6–8 wk', l: 'Poor bending by now: consider manipulation', tone: 'warn' }
+      ] },
+      { k: 'cards', title: 'If the patella tilts, look here first', items: [
+        { icon: 'Compass', title: 'Rotation', text: 'Tray or femur turned inward.', tone: 'danger' },
+        { icon: 'Layers', title: 'Thickness', text: 'Patella too thick or cut unevenly.', tone: 'warn' },
+        { icon: 'Hand', title: 'Button position', text: 'Too lateral. Move it medially.', tone: 'warn' }
+      ] },
+      { k: 'timeline', title: 'Recovery at a glance', items: [
+        { when: 'Day 0', what: 'Walk with a frame, full weight as comfortable', tone: 'ok' },
+        { when: '12–14 days', what: 'Stitches out', tone: 'info' },
+        { when: 'Week 4', what: 'Off walking aids. Clinic and X-rays', tone: 'ok' },
+        { when: '6–8 weeks', what: 'Still stiff? Discuss manipulation', tone: 'warn' },
+        { when: '1 year', what: 'Clinic and X-ray', tone: 'info' }
+      ] }
+    ]
+  },
   'tka-bone-cuts-alignment': {
     tagline: 'Make the limb straight, then make the gaps equal.',
     from: 'Key points, Treatment Decision, Surgical Management (Campbell ch. 7, Scott ch. 2).',

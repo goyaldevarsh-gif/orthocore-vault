@@ -6,7 +6,8 @@
  * (Before this pivot, 18 niche topics were hidden by a deny-list; see git history of this file.)
  */
 export const VISIBLE_TOPIC_IDS: ReadonlySet<string> = new Set([
-  'knee-osteoarthritis', 'hip-osteoarthritis-tha', 'hip-avn', 'tka-bone-cuts-alignment'
+  'knee-osteoarthritis', 'hip-osteoarthritis-tha', 'hip-avn',
+  'tka-approaches', 'tka-bone-cuts-alignment', 'tka-component-rotation', 'tka-gap-balancing', 'tka-patella-final-checks'
 ]);
 
 /** Categories shown in the app. Planned (stub) topics are not shown until built. */

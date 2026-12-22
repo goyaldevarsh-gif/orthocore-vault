@@ -506,8 +506,40 @@ export const REFERENCES: Reference[] = [
     citation: 'Scott RD. Primary total knee arthroplasty surgical technique. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 2.'
   },
   {
+    id: 'scott-tka-3e-ch3', short: 'Scott TKA manual, ch. 3', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Total knee arthroplasty in severe varus deformity. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 3.'
+  },
+  {
+    id: 'scott-tka-3e-ch4', short: 'Scott TKA manual, ch. 4', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Total knee arthroplasty in severe valgus deformity. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 4.'
+  },
+  {
+    id: 'scott-tka-3e-ch5', short: 'Scott TKA manual, ch. 5', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Patellofemoral complications associated with total knee arthroplasty. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 5.'
+  },
+  {
+    id: 'insall-6e-ch145', short: 'Insall & Scott, ch. 145', kind: 'textbook', year: 2018,
+    citation: 'Schindler OS. Patellar resurfacing in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 145.'
+  },
+  {
+    id: 'insall-6e-ch149', short: 'Insall & Scott, ch. 149', kind: 'textbook', year: 2018,
+    citation: 'Long WJ, Hochfelder JP, Nett MP, Tria AJ Jr, Scuderi GR. Surgical approaches in total knee arthroplasty: standard and minimally invasive surgery techniques. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 149.'
+  },
+  {
+    id: 'insall-6e-ch151', short: 'Insall & Scott, ch. 151', kind: 'textbook', year: 2018,
+    citation: 'Jennings JM, Dennis DA. Gap-balancing techniques in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 151.'
+  },
+  {
+    id: 'insall-6e-ch170', short: 'Insall & Scott, ch. 170', kind: 'textbook', year: 2018,
+    citation: 'Extensile exposures for revision total knee replacement. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 170.'
+  },
+  {
+    id: 'insall-6e-ch171', short: 'Insall & Scott, ch. 171', kind: 'textbook', year: 2018,
+    citation: 'Revision of aseptic failed total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 171.'
+  },
+  {
     id: 'insall-6e-ch150', short: 'Insall & Scott, ch. 150', kind: 'textbook', year: 2018,
-    citation: 'Surgical techniques and instrumentation in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 150.'
+    citation: 'Vail TP, Lang JE. Surgical techniques and instrumentation in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 150.'
   },
   {
     id: 'campbell-2021-ch7', short: 'Campbell ch. 7 (knee)', kind: 'textbook', year: 2021,

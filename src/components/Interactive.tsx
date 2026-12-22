@@ -86,7 +86,7 @@ export function ZoomFigure({ src, caption, credit }: { src: string; caption: str
         ) : (
           <button type="button" className="figure-art zoomable" onClick={() => setBig(true)} aria-label={`Enlarge figure: ${caption}`}>
             <img src={src} alt={caption} loading="lazy" />
-            <span className="zoom-hint"><Icon name="ScanLine" size={14} /> Tap to enlarge</span>
+            <span className="zoom-hint"><Icon name="ScanLine" size={14} /><span className="zoom-txt"> Tap to enlarge</span></span>
           </button>
         )}
         {spots && (

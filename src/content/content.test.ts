@@ -101,7 +101,7 @@ describe('live scope', () => {
   it('shows only knee and hip arthroplasty topics and keeps everything else built', async () => {
     const { FULL_TOPICS: visible, HIDDEN_TOPIC_IDS, VISIBLE_TOPIC_IDS } = await import('.');
     expect(visible.map((t) => t.id).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
-    expect(visible.length).toBe(4);
+    expect(visible.length).toBe(8);
     expect(HIDDEN_TOPIC_IDS.size).toBe(66);
     for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
     expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);
