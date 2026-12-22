@@ -23,6 +23,8 @@ const PLACE = {
   hipAfter: ['Hip Arthroplasty / THR complications and advanced assessment', 'Hip'],
   kneeRules: ['Knee Arthroplasty / Golden rules', 'Knee'],
   hipRules: ['Hip Arthroplasty / Golden rules', 'Hip'],
+  perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
+  implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
   complications: ['Common to Hip and Knee / Complications, revision and follow-up', 'Knee']
 } as const;

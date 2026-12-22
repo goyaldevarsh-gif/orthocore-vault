@@ -1049,6 +1049,180 @@ export const REFERENCES: Reference[] = [
   {
     id: 'felix-1997', short: 'Felix, Clin Orthop 1997', kind: 'review', year: 1997,
     citation: 'Felix NA, Stuart MJ, Hanssen AD. Periprosthetic fractures of the tibia associated with total knee arthroplasty. Clin Orthop Relat Res. 1997;(345):113–124.'
+  },
+  {
+    id: 'insall-6e-ch121', short: 'Insall & Scott, ch. 121', kind: 'textbook', year: 2018,
+    citation: 'Feldman A, Gonzalez-Lomas G, Swensen SJ, Kaplan DJ. Osteotomies about the knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 121.'
+  },
+  {
+    id: 'insall-6e-ch124', short: 'Insall & Scott, ch. 124', kind: 'textbook', year: 2018,
+    citation: 'Insall JN, Clarke HD. Historic development, classification, and characteristics of knee prostheses. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 124.'
+  },
+  {
+    id: 'insall-6e-ch126', short: 'Insall & Scott, ch. 126', kind: 'textbook', year: 2018,
+    citation: 'Lonner JH. Patellofemoral arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 126.'
+  },
+  {
+    id: 'insall-6e-ch127', short: 'Insall & Scott, ch. 127', kind: 'textbook', year: 2018,
+    citation: 'Ollivier M, Parratte S, Argenson JN. Unicompartmental knee arthroplasty: a European perspective. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 127.'
+  },
+  {
+    id: 'insall-6e-ch129', short: 'Insall & Scott, ch. 129', kind: 'textbook', year: 2018,
+    citation: 'Alosh H, Kayupov E, Della Valle CJ. Fixed-bearing medial unicompartmental knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 129.'
+  },
+  {
+    id: 'insall-6e-ch130', short: 'Insall & Scott, ch. 130', kind: 'textbook', year: 2018,
+    citation: 'Pandit H, Murray D, Dodd CAF. Medial unicompartmental knee arthroplasty: mobile bearing. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 130.'
+  },
+  {
+    id: 'insall-6e-ch136', short: 'Insall & Scott, ch. 136', kind: 'textbook', year: 2018,
+    citation: 'Culp BM, Rosenberg AG. Posterior cruciate ligament retention in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 136.'
+  },
+  {
+    id: 'insall-6e-ch141', short: 'Insall & Scott, ch. 141', kind: 'textbook', year: 2018,
+    citation: 'Tarabichi S, Tarabichi M. Posterior cruciate ligament substituting total knee arthroplasty: considerations in the Middle East. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 141.'
+  },
+  {
+    id: 'insall-6e-ch142', short: 'Insall & Scott, ch. 142', kind: 'textbook', year: 2018,
+    citation: 'Jennings JM, McNabb DC, Kim RH. Mobile-bearing total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 142.'
+  },
+  {
+    id: 'insall-6e-ch143', short: 'Insall & Scott, ch. 143', kind: 'textbook', year: 2018,
+    citation: 'Ting NT, Springer BD. Cemented total knee arthroplasty: the gold standard. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 143.'
+  },
+  {
+    id: 'insall-6e-ch144', short: 'Insall & Scott, ch. 144', kind: 'textbook', year: 2018,
+    citation: 'Meneghini RM, Warth LC. Cementless total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 144.'
+  },
+  {
+    id: 'insall-6e-ch155', short: 'Insall & Scott, ch. 155', kind: 'textbook', year: 2018,
+    citation: 'Baldini A, Balato G, Lamberti A. Correction of fixed deformities with total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 155.'
+  },
+  {
+    id: 'insall-6e-ch159', short: 'Insall & Scott, ch. 159', kind: 'textbook', year: 2018,
+    citation: 'Stiehl JB. Computer navigation in primary total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 159.'
+  },
+  {
+    id: 'insall-6e-ch161', short: 'Insall & Scott, ch. 161', kind: 'textbook', year: 2018,
+    citation: 'Lionberger DR. Computer-assisted navigation: minimally invasive surgery for total knee replacement. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 161.'
+  },
+  {
+    id: 'insall-6e-ch162', short: 'Insall & Scott, ch. 162', kind: 'textbook', year: 2018,
+    citation: 'Bargar WL, Netravali NA. Robotics in total knee arthroplasty: development, outcomes, and current techniques. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 162.'
+  },
+  {
+    id: 'insall-6e-ch169', short: 'Insall & Scott, ch. 169', kind: 'textbook', year: 2018,
+    citation: 'Khakharia S, Nett MP, Hajnik CA, Scuderi GR. Complications of total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 169.'
+  },
+  {
+    id: 'insall-6e-ch172', short: 'Insall & Scott, ch. 172', kind: 'textbook', year: 2018,
+    citation: 'Severson EP, Perry KI, Hanssen AD. The infected total knee replacement. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 172.'
+  },
+  {
+    id: 'insall-6e-ch173', short: 'Insall & Scott, ch. 173', kind: 'textbook', year: 2018,
+    citation: 'Browne JA, Parratte S, Pagnano MW. Instability in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 173.'
+  },
+  {
+    id: 'insall-6e-ch174', short: 'Insall & Scott, ch. 174', kind: 'textbook', year: 2018,
+    citation: 'Meneghini RM, Hanssen AD. Management of bone defects in revision total knee arthroplasty: augments, structural and impaction graft, and cones. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 174.'
+  },
+  {
+    id: 'insall-6e-ch154', short: 'Insall & Scott, ch. 154', kind: 'textbook', year: 2018,
+    citation: 'Victor J, Luyckx T. Mid-flexion instability after total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 154.'
+  },
+  {
+    id: 'scott-tka-3e-ch12', short: 'Scott TKA manual, ch. 12', kind: 'textbook', year: 2020,
+    citation: 'Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 12.'
+  },
+  {
+    id: 'scott-tka-3e-ch13', short: 'Scott TKA manual, ch. 13', kind: 'textbook', year: 2020,
+    citation: 'Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 13.'
+  },
+  {
+    id: 'who-checklist-2009', short: 'WHO surgical checklist', kind: 'guideline', year: 2009,
+    citation: 'World Health Organization. Implementation Manual: WHO Surgical Safety Checklist 2009. Geneva: WHO; 2009.',
+    url: 'https://www.who.int/publications/i/item/9789241598590'
+  },
+  {
+    id: 'stahel-2009-marking', short: 'Stahel, Patient Saf Surg 2009', kind: 'review', year: 2009,
+    citation: 'Stahel PF, Mehler PS, Clarke TJ, Varnell J. The 5th anniversary of the “Universal Protocol”: pitfalls and pearls revisited. Patient Saf Surg. 2009;3:14.'
+  },
+  {
+    id: 'hqsc-skin-2014', short: 'NZ HQSC skin preparation', kind: 'guideline', year: 2014,
+    citation: 'Health Quality & Safety Commission New Zealand. Surgical Site Infection Improvement Programme: skin preparation guidance. 2014.'
+  },
+  {
+    id: 'icm-2013-operative', short: 'ICM 2013, operative environment', kind: 'consensus', year: 2014,
+    citation: 'Workgroup on Operative Environment, International Consensus Meeting on Periprosthetic Joint Infection. J Orthop Res. 2014;32(Suppl 1):S60–S80.'
+  },
+  {
+    id: 'cochrane-drapes-2015', short: 'Cochrane 2015, incise drapes', kind: 'review', year: 2015,
+    citation: 'Webster J, Alghamdi A. Use of plastic adhesive drapes during surgery for preventing surgical site infection. Cochrane Database Syst Rev. 2015;(4):CD006353.',
+    url: 'https://www.cochrane.org/CD006353'
+  },
+  {
+    id: 'hesselvig-2020', short: 'Hesselvig, CORR 2020', kind: 'trial', year: 2020,
+    citation: 'Hesselvig AB, Arpi M, Madsen F, Bjarnsholt T, Odgaard A; ICON Study Group. Does an antimicrobial incision drape prevent intraoperative contamination? A randomized controlled trial of 1187 patients. Clin Orthop Relat Res. 2020;478(5):1007–1015.'
+  },
+  {
+    id: 'incise-meta-2024', short: 'Incise drape meta-analysis 2024', kind: 'review', year: 2024,
+    citation: 'Antimicrobial incise drapes in knee and hip arthroplasties: meta-analysis of randomized controlled and prospective cohort studies. J Surg Orthop Adv. 2024;33(4):206–211.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/39644283/'
+  },
+  {
+    id: 'morrison-2016-prep', short: 'Morrison, J Arthroplasty 2016', kind: 'trial', year: 2016,
+    citation: 'Morrison TN, Chen AF, Taneja M, Küçükdurmaz F, Rothman RH, Parvizi J. Single vs repeat surgical skin preparations for reducing surgical site infection after total joint arthroplasty: a prospective, randomized, double-blinded study. J Arthroplasty. 2016;31(6):1289–1294.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26781394/'
+  },
+  {
+    id: 'shohat-2022-iodine', short: 'Shohat, J Arthroplasty 2022', kind: 'review', year: 2022,
+    citation: 'Shohat N, Goh GS, Harrer SL, Brown S. Dilute povidone-iodine irrigation reduces the rate of periprosthetic joint infection following hip and knee arthroplasty: an analysis of 31,331 cases. J Arthroplasty. 2022;37(2):226–231.'
+  },
+  {
+    id: 'calkins-2020-iodine', short: 'Calkins, J Arthroplasty 2020', kind: 'trial', year: 2020,
+    citation: 'Calkins TE, Culvern C, Nam D, et al. Dilute betadine lavage reduces the risk of acute postoperative periprosthetic joint infection in aseptic revision total knee and hip arthroplasty: a randomized controlled trial. J Arthroplasty. 2020;35(2):538–543.'
+  },
+  {
+    id: 'kurmis-2023-roll', short: 'Kurmis, J Orthop Surg Res 2023', kind: 'review', year: 2023,
+    citation: 'Kurmis AP, Lourens EC. Quantifying anterior pelvic roll during total hip arthroplasty in the lateral decubitus position. J Orthop Surg Res. 2023;18:863.',
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10644623/'
+  },
+  {
+    id: 'vaishya-2013-cement', short: 'Vaishya, J Clin Orthop Trauma 2013', kind: 'review', year: 2013,
+    citation: 'Vaishya R, Chauhan M, Vaish A. Bone cement. J Clin Orthop Trauma. 2013;4(4):157–163.'
+  },
+  {
+    id: 'khanuja-2022-stems', short: 'Khanuja, JBJS 2022', kind: 'review', year: 2022,
+    citation: 'Khanuja HS, Mekkawy KL, MacMahon A, McDaniel CM, Allen DA, Moskal JT. Revisiting cemented femoral fixation in hip arthroplasty. J Bone Joint Surg Am. 2022;104(11):1024–1033. doi:10.2106/JBJS.21.00853',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9969348'
+  },
+  {
+    id: 'aagbi-2015-cement', short: 'AAGBI/BOA/BGS 2015', kind: 'guideline', year: 2015,
+    citation: 'Griffiths R, White SM, Moppett IK, et al. Safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture 2015. Anaesthesia. 2015;70(5):623–626.'
+  },
+  {
+    id: 'refsum-2019-cement', short: 'Refsum, Acta Orthop 2019', kind: 'review', year: 2019,
+    citation: 'Refsum AM, Nguyen UV, Gjertsen JE, et al. Cementing technique for primary knee arthroplasty: a scoping review. Acta Orthop. 2019;90(6):582–589. doi:10.1080/17453674.2019.1657333',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6844414'
+  },
+  {
+    id: 'dimaria-2024-lavage', short: 'Di Maria, J Exp Orthop 2024', kind: 'review', year: 2024,
+    citation: 'Di Maria F, Das S, Abermann E, Hoser C, Fink C. Pulsed lavage is associated with better quality of bone–cement–implant interface in knee arthroplasties (TKA/UKA) compared to syringe lavage in vitro; however, clinical data are missing: a systematic review. J Exp Orthop. 2024;11(3):e12027. doi:10.1002/jeo2.12027',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11106550/'
+  },
+  {
+    id: 'bistolfi-2019-cement', short: 'Bistolfi, Materials 2019', kind: 'review', year: 2019,
+    citation: 'Bistolfi A, Ferracini R, Albanese C, Vernè E, Miola M. PMMA-based bone cements and the problem of joint arthroplasty infections. Materials (Basel). 2019;12(23):4002.'
+  },
+  {
+    id: 'nice-ng157', short: 'NICE NG157', kind: 'guideline', year: 2020,
+    citation: 'National Institute for Health and Care Excellence. Joint replacement (primary): hip, knee and shoulder. NICE guideline NG157. London: NICE; June 2020.',
+    url: 'https://www.nice.org.uk/guidance/ng157'
+  },
+  {
+    id: 'ranawat-2012-inside-out', short: 'Ranawat, JBJS EST 2012', kind: 'review', year: 2012,
+    citation: 'Ranawat CS, Meftah M, Ranawat AS. The “inside-out” technique for correcting a fixed varus deformity with flexion contracture in total knee arthroplasty. JBJS Essent Surg Tech. 2012;2(3):e16. doi:10.2106/JBJS.ST.L.00002',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6554072/'
   }
 ];
 

@@ -1,10 +1,10 @@
 import { CAMPBELL_FIG as CAMPBELL, INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, fig, how, link, pack, quickFig, sequence, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, quickFig, sequence, table, warn } from './kit';
 
 export const tkrCommandments = pack({
-  id: 'tkr-commandments', title: 'The 12 Commandments of TKR', place: 'kneeRules', updated: '2026-12-22',
+  id: 'tkr-commandments', title: 'The 12 Commandments of TKR', place: 'kneeRules', updated: '2026-12-23',
   summary: 'Twelve rules to carry into every knee replacement. Tap a rule to see why, and which book it comes from',
-  aliases: ['10 commandments', '12 commandments', 'commandments of knee replacement', 'commandments of TKR', 'commandments of TKA', 'golden rules knee replacement', 'rules of TKR', 'TKR rules', 'TKR checklist', 'dos and donts TKR'],
+  aliases: ['10 commandments', '12 commandments', 'commandments of knee replacement', 'commandments of TKR', 'commandments of TKA', 'golden rules knee replacement', 'rules of TKR', 'TKR rules', 'TKR checklist', 'dos and donts TKR', 'intraoperative rules TKR', 'flexion gap equals extension gap', 'stability test TKR', 'trial reduction', 'what to pick from the tray', 'Ranawat', 'inside-out release', 'pie crusting'],
   badges: ['12 rules', 'Campbell', 'Insall & Scott', 'Scott'],
   basis: 'Campbell (2021) ch. 7 · Insall & Scott 6th ed. ch. 145, 149–151 · Scott, 3rd ed. · ACR/AAHKS 2023',
   tagline: 'Straight limb, square cuts, equal gaps, central patella, clean wound.',
@@ -33,9 +33,12 @@ export const tkrCommandments = pack({
     ['Lateral release for a patella that tilts', 'The tilt comes back, because the tray or femur is still turned in.', 'Check rotation first.']
   ],
   from: 'Campbell ch. 7, pp. 417–453; Insall & Scott ch. 145 and 149–151; Scott ch. 2–5.',
-  refs: ['campbell-2021-ch7', 'insall-6e-ch145', 'insall-6e-ch149', 'insall-6e-ch150', 'insall-6e-ch151', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch5', 'acr-aahks-2023-timing'],
+  refs: ['campbell-2021-ch7', 'insall-6e-ch145', 'insall-6e-ch149', 'insall-6e-ch150', 'insall-6e-ch151', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch5', 'acr-aahks-2023-timing', 'scott-tka-3e-ch13', 'nice-ng157', 'ranawat-2012-inside-out'],
   verify: [
     'The list of twelve, its order and the short wording are ours. No book prints such a list. The source of each rule is named behind its “i” button.',
+    'The intra-op page (order of steps, tests, tray and closure lists) is our summary of the steps in Campbell, Insall & Scott and Scott. The words “sit, stand, bend” for the three tests are ours.',
+    'How much side opening is normal differs between books. We give Ranawat’s 2 to 3 mm of springy give, because it is a printed number.',
+    'The inside-out technique was read in the open paper by Ranawat, Meftah and Ranawat (2012). Other schools release the medial sleeve from the tibia instead. Both work.',
     'Rule 2 (long film for every deformed knee) is our wording of the planning advice in Campbell.',
     'Rule 7 (4 mm limit): Campbell’s limit. Scott accepts more in severe contractures.',
     'Rule 12: the foot drop and early extension advice combines Insall & Scott and Scott. The instruction to check on the ward on days 1 and 2 is from the valgus knee section.'
@@ -62,6 +65,58 @@ export const tkrCommandments = pack({
       fig('campbell-7-18', 'Rule 5. The mechanical axis, the vertical line and the shaft of the femur. The shaft is about 6 degrees off.', CAMPBELL('7.18', '417')),
       fig('insall-150-17-rotation-references', 'Rule 8. The reference lines for femoral rotation.', INSALL('150.17', '1673')),
       fig('insall-145-27-patella-thickness', 'Rule 9. Bone and button together equal the original thickness.', INSALL('145.27', '1606'))
+    ] },
+    { id: 'intraop', title: 'Intra-op rules: gaps, stability, tray', refs: ['campbell-2021-ch7', 'insall-6e-ch149', 'insall-6e-ch150', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch13', 'nice-ng157', 'ranawat-2012-inside-out'], blocks: [
+      p('This is the page to read in the changing room. Five moments, and what to look at in each one.'),
+      table('The law of the gaps', ['Say it', 'It means', 'If it is not so'], [
+        ['Flexion gap = extension gap', 'The same spacer block fits at 0 and at 90 degrees', 'One gap wrong: change the femur. Both wrong: change the tibia or the insert'],
+        ['Inside = outside', 'Each gap is a rectangle, not a wedge', 'Wedge in extension: release the tight side. Wedge in flexion: look at femoral rotation first'],
+        ['Fill last', 'Choose the insert after the gaps match', 'A thick insert never repairs unequal gaps']
+      ], 'Campbell ch. 7, pp. 440–449; Scott ch. 2.'),
+      table('Three tests with the trials in', ['Test', 'Good', 'Bad, and what it says'], [
+        ['Stand: full extension. Lift the heel', 'Straight, no spring back', 'Stays bent: extension tight. Sinks backwards: extension loose'],
+        ['Stand: push in and out, straight and just unlocked', 'Small, equal, springy opening (2 to 3 mm)', 'Opens on one side only: the other side is tight, or this ligament is hurt'],
+        ['Sit: 90 degrees. Pull and push the tibia', 'Firm end point', 'Tray lifts in front: flexion tight or PCL tight. Drops back: flexion loose'],
+        ['Bend: slow, full range, no thumb', 'Patella stays in the middle', 'Tilts: check rotation of the femur and the tray, and patellar thickness'],
+        ['Turn: look at the tray', 'Femur and tray face each other in extension', 'Tray turns by itself: mark the new place']
+      ], 'Campbell ch. 7, pp. 448–453; Scott ch. 2; Ranawat 2012 for the 2 to 3 mm.'),
+      quickFig('campbell-7-52-tight-flexion-liftoff', 'The tray lifts at the front in flexion: the flexion gap is too tight.', CAMPBELL('7.52', '449')),
+      ifthen('What do I pick up from the tray?', [
+        ['Before the cuts', 'Two retractors that protect: MCL and patellar tendon', 'If they are not in place, the saw does not start.'],
+        ['After the cuts', 'Curved osteotome and spreader: clear the back', 'Osteophytes and loose pieces behind the femur block both bend and stretch.'],
+        ['To test the gaps', 'Spacer blocks or a tensioner. Not the final insert', 'Trials are free. Opened implants are not.'],
+        ['Between two femoral sizes', 'The smaller one', 'A big femur fills the flexion gap and hurts at the sides (Scott).'],
+        ['Between two tray sizes', 'The smaller one', 'Overhang hurts (Scott). But do not leave the edge of hard bone without cover.'],
+        ['Knee still loose at the thickest insert', 'Ask for more constraint, stems and wedges', 'So these must be in the building before you start.']
+      ], 'Scott ch. 2; Campbell ch. 7; the first two lines are our summary.'),
+      table('Leave closed until you need it', ['Keep in the room, not opened', 'Open only when'], [
+        ['Final implants', 'Size, side and expiry date have been read aloud. NICE asks for a stop here'],
+        ['Constrained insert, stem, wedge', 'The trial has proved the need'],
+        ['Screw and washer, suture anchors', 'A crack, or a torn ligament or tendon'],
+        ['Cement', 'Bone is dry and everybody is ready']
+      ], 'NICE NG157; Campbell ch. 7; Scott ch. 13. The list is our summary.'),
+      how(
+        ['Before you close: look behind', 'No cement, no loose bone behind the condyles.', 'You will never see this place again.'],
+        ['Before you close: look for blood', 'Cuff down. Lateral genicular, back capsule.', 'A haematoma is painful, stiff and a feeding ground for bacteria.'],
+        ['Before you close: move it', 'Full range with the real insert, then again after the capsule is closed.', 'A tight capsule or a wrong step in closing shows only now.'],
+        ['Before you close: count', 'Swabs, pins, drill tips and trial pegs.', 'A forgotten pin is found on the ward X-ray.'],
+        ['Before the drapes come off: foot', 'Pulse and colour.', 'Hours count in an arterial injury.']
+      )
+    ], more: [
+      otTips('Ranawat CS, Meftah M, Ranawat AS. JBJS Essent Surg Tech. 2012;2(3):e16. For varus with flexion contracture.',
+        ['Stay inside the joint', 'The tibial sleeve is not stripped. The release is done from the gap itself.'],
+        ['Back corner first', 'With the knee straight and spread, cut the capsule at the level of the tibial cut, from the PCL to the back edge of the superficial MCL.'],
+        ['Test again', 'Spacer block in. Often this is enough.'],
+        ['Then pie-crust', 'Three to five stabs with a number 11 blade, only in the tight fibres of the superficial MCL.'],
+        ['Stretch, do not cut on', 'Push gently into valgus again and again, until the gap is a rectangle with 2 to 3 mm of springy give.']
+      ),
+      facts(
+        ['Stop pie-crusting when the ligament gives. Do not go for one stab more.', 'The last fibres can tear at once. Then you need a constrained knee.'],
+        ['Release changes one side by a few millimetres. If you need more, look again for an osteophyte.', 'Osteophytes are the most common hidden reason for a tight side.']
+      ),
+      link('/topic/ot-setup-guide', 'Which bend at which step', 'Limb position grid, retractors and tray'),
+      link('/topic/tka-gap-balancing', 'All nine gap combinations'),
+      link('/topic/tkr-troubleshooting-guide', 'Something went wrong?', 'Problems on the table and their answers')
     ] },
     { id: 'after', title: 'Cement, close and move', blocks: [
       how(

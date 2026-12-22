@@ -12,7 +12,7 @@ export const tkaBoneCutsAlignment: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'The axes, each bone cut, femoral and tibial rotation, and how to fix a gap mismatch',
-  aliases: ['TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment'],
+  aliases: ['TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment', 'why each cut', 'significance of bone cuts', 'saw', 'oscillating saw', 'bone saw technique'],
   status: 'full',
   review: { status: 'draft' },
   verify: [
@@ -21,9 +21,10 @@ export const tkaBoneCutsAlignment: Topic = {
     'Tibial slope: Scott aims for about 5 degrees. Campbell says it depends on the implant, and many inserts already contain 3 degrees. Always check the implant’s own technique guide.',
     'AAOS 2022 alignment, navigation, robotics and patient-specific guide statements were read on the AAOS guideline page, not in the full PDF.',
     'The gap diagram and the animated knee in the gap grid are our own drawings. The two corner cells (tight in one position, loose in the other) combine two of Campbell’s rules. Check that they match how you teach it.',
+    'Using the saw: slot, blade match, levering and hand rest are from the two books. “Start the motor before you touch the bone” and “do not push” are our advice. Cooling the blade with saline is common practice, but we did not find it in the opened books.',
     'Release order: Campbell says the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus.'
   ],
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   badges: ['AAOS 2022', 'Campbell', 'Scott'],
   quickCard: {
     basis: 'AAOS 2022 (knee OA surgery) · technique from Campbell ch. 7 and Scott ch. 2',
@@ -156,6 +157,27 @@ export const tkaBoneCutsAlignment: Topic = {
           { title: 'Set tibial rotation', text: 'Line the tray up with the junction of the medial third and lateral two thirds of the tubercle, or let it settle under the femoral trial as the knee moves.' },
           { title: 'Trial and balance', text: 'Check flexion first, then extension. Match the gaps before you cement.' }
         ] },
+        { t: 'table', caption: 'Why each cut?', head: ['Cut', 'What it sets', 'If it is wrong'], rows: [
+          ['Distal femur', 'Extension gap, joint line, varus or valgus of the femur', 'Too much: joint line goes up, loose when straight. Too little: the knee stays bent'],
+          ['Front of the femur', 'Seat of the front flange, height of the groove', 'Too deep: notch. Too shallow: the patella is pushed forward, stiff bend'],
+          ['Back of the femur', 'Flexion gap and rotation', 'Too much: loose in flexion. Turned in: the patella tilts'],
+          ['Chamfers', 'Let the component sit fully', 'Uneven: the component stands proud, and the cement is thick on one side'],
+          ['Box (PS only)', 'Room for the cam and post', 'Too narrow or off centre: a condyle can crack'],
+          ['Tibia', 'Both gaps together, slope, varus or valgus of the tray', 'Varus: the tray sinks on the inner side. Too deep: weak bone, thick insert'],
+          ['Patella', 'Total thickness and tracking', 'Too thick: tight bend. Too thin: fracture']
+        ], credit: 'Campbell ch. 7, pp. 417–418 and 438–453; Scott ch. 2 and 5. Short wording is ours.' },
+        { t: 'remember', title: 'Using the saw properly', items: [
+          { hook: 'Blade first', text: 'Use the blade that matches the slot. A thin blade in a wide slot wanders. A wide blade keeps the plane, a narrow one finishes the corners.' },
+          { hook: 'Start the motor, then touch the bone', text: 'Move forward and back slowly and let the teeth work. Do not push (our advice).' },
+          { hook: 'Rest your hand', text: 'Fist or forearm on the leg. A free hand jumps when the blade breaks through (Scott).' },
+          { hook: 'Never lever the blade in the slot', text: 'It bends the blade, cuts metal dust from the block and changes the plane.' },
+          { hook: 'Hard white bone pushes the blade up', text: 'This happens on the inner side of a varus tibia. Go slowly, then check with the block again.' },
+          { hook: 'Know where the tip is', text: 'A closed slot hides it. Mark the depth on the blade, and finish the back edge with an osteotome.' },
+          { hook: 'Guard first, cut second', text: 'A metal retractor at the exact level of the cut for the MCL, one for the patellar tendon, one behind for the vessels, and an osteotome or a bone island for the PCL.' },
+          { hook: 'Check every cut', text: 'Put the block or a flat plate back on. A wedge of light under it means one more light pass.' }
+        ], credit: 'Insall & Scott ch. 150, p. 1684; Scott ch. 2 and 13.' },
+        { t: 'figure', src: 'figures/insall-150-39-slotted-saw.webp', caption: 'A slot guides the blade and limits its play, but it also hides the tip.', credit: 'Courtesy: Insall & Scott Surgery of the Knee, 6th ed. (Elsevier), chapter 150, Figure 150.39, p. 1684.' },
+        { t: 'figure', src: 'figures/scott-13-6-tibial-mcl-retractor.webp', caption: 'Retractor between the MCL and the saw during the tibial cut.', credit: SCOTT('13.6').replace('chapter 2', 'chapter 13') },
         { t: 'warn', text: 'Tibial slope: check the implant’s technique guide first. Many inserts already contain 3 degrees, so adding a full slope with the cutting block gives too much.' },
         { t: 'figure', src: 'figures/campbell-7-20-rotation-flexion-gap.webp', caption: 'Femoral rotation. A, after a square tibial cut, the posterior femoral cuts are turned about 3 degrees outward to give a rectangular flexion gap (green). B, the AP axis and epicondylar axis at surgery.', credit: CAMPBELL('7.20', '418') },
         { t: 'figure', quick: true, src: 'figures/campbell-7-41-rotation-axes.webp', caption: 'Rotation landmarks in a normal knee. The cut line (x) is parallel to the epicondylar axis and at 90 degrees to the AP axis. It sits about 3 degrees external to the posterior condylar line.', credit: CAMPBELL('7.41', '440') },
