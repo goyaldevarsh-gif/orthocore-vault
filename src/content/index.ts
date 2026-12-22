@@ -39,6 +39,7 @@ import { theatreSafetyTourniquet } from './topics/theatre-safety-tourniquet';
 import { tibialPlateau } from './topics/tibial-plateau';
 import { septicArthritis } from './topics/septic-arthritis';
 import { cervicalSpine } from './topics/cervical-spine';
+import { tkaBoneCutsAlignment } from './topics/tka-bone-cuts-alignment';
 import { hipOaTha } from './topics/hip-oa-tha';
 import { nails } from './topics/nails';
 import { rotatorCuff } from './topics/rotator-cuff';
@@ -72,7 +73,7 @@ import { STUB_TOPICS, CATEGORIES as ALL_CATEGORIES, CATEGORY_MAP } from './taxon
 import { HIDDEN_TOPIC_IDS } from './hidden';
 
 /** Every built topic, including those hidden at launch (used by content tests). */
-export const ALL_FULL_TOPICS: Topic[] = [distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, hipAvn, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
+export const ALL_FULL_TOPICS: Topic[] = [tkaBoneCutsAlignment, distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, hipAvn, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
 const fullIds = new Set(ALL_FULL_TOPICS.map((t) => t.id));
 export { HIDDEN_TOPIC_IDS };
 export const isVisibleTopic = (id: string) => !HIDDEN_TOPIC_IDS.has(id);

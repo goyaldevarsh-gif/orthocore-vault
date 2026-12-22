@@ -100,7 +100,7 @@ describe('figure hotspots', () => {
 describe('launch scope', () => {
   it('ships 51 visible topics and keeps the hidden ones built', async () => {
     const { FULL_TOPICS: visible, HIDDEN_TOPIC_IDS } = await import('.');
-    expect(visible.length).toBe(51);
+    expect(visible.length).toBe(52);
     expect(HIDDEN_TOPIC_IDS.size).toBe(18);
     for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
     expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);

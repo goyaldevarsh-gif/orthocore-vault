@@ -502,6 +502,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Tanna DD. Interlocking Nailing. 3rd ed. New Delhi: Jaypee Brothers Medical Publishers; 2010. Chapters 1, 2, 5, 8, 12, 13 and 15.'
   },
   {
+    id: 'scott-tka-3e-ch2', short: 'Scott TKA manual, ch. 2', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Primary total knee arthroplasty surgical technique. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 2.'
+  },
+  {
+    id: 'campbell-2021-ch7', short: 'Campbell ch. 7 (knee)', kind: 'textbook', year: 2021,
+    citation: 'Mihalko WM. Arthroplasty of the knee. In: Azar FM, Canale ST, Beaty JH, eds. Campbell’s Operative Orthopaedics. Philadelphia: Elsevier; 2021: chapter 7, pp. 417 ff.'
+  },
+  {
     id: 'apley10-ch19', short: 'Apley 10e, ch. 19', kind: 'textbook', year: 2018,
     citation: 'The hip: irritable hip, Legg-Calvé-Perthes disease, slipped capital femoral epiphysis, osteoarthritis of the hip joint, femoroacetabular impingement, total hip arthroplasty. In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 19, pp. 536–545 and 553–567.'
   },

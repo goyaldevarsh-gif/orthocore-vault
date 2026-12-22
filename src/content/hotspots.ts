@@ -8,6 +8,14 @@
 export interface Hotspot { x: number; y: number; w: number; h: number; tag: string; title: string; text: string; kind?: 'panel' | 'label' }
 
 export const HOTSPOTS: Record<string, Hotspot[]> = {
+  'figures/campbell-7-18-limb-axes.webp': [
+    { x: 58, y: 3, w: 16, h: 9, tag: '6°', title: 'Femoral shaft to mechanical axis', text: 'The anatomic axis of the femur is 6 degrees from the mechanical axis of the limb (and 9 degrees from true vertical).', kind: 'label' },
+    { x: 24, y: 34, w: 16, h: 8, tag: '3°', title: 'Mechanical axis to vertical', text: 'The mechanical axis is in 3 degrees of valgus from the vertical axis of the body.', kind: 'label' },
+    { x: 46, y: 34, w: 16, h: 8, tag: '9°', title: 'Femoral shaft to vertical', text: 'The femoral anatomic axis is 9 degrees of valgus from true vertical.', kind: 'label' },
+    { x: 37, y: 55, w: 16, h: 8, tag: '90°', title: 'Transverse knee axis', text: 'The knee axis is square to the mechanical axis.', kind: 'label' },
+    { x: 25, y: 70, w: 16, h: 8, tag: '3°', title: 'Tibia to vertical', text: 'The anatomic axis of the tibia lies in 2 to 3 degrees of varus from vertical.', kind: 'label' },
+    { x: 45, y: 70, w: 16, h: 8, tag: '3°', title: 'Tibia to vertical', text: 'The anatomic axis of the tibia lies in 2 to 3 degrees of varus from vertical.', kind: 'label' }
+  ],
   'figures/apley-30-5-garden.webp': [
     { x: 0, y: 0, w: 24, h: 100, tag: 'a', title: 'Garden I', text: 'Incomplete or valgus impacted.' },
     { x: 25, y: 0, w: 24, h: 100, tag: 'b', title: 'Garden II', text: 'Complete, undisplaced.' },
