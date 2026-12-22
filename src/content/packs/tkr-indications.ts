@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig,
 export const tkrIndications = pack({
   id: 'tkr-indications-guide', title: 'TKR: When to Operate and When to Wait', place: 'kneeBasics', updated: '2026-12-22',
   summary: 'Who needs a knee replacement, who should wait, who should never have one, and what to fix before the day',
-  aliases: ['indications of TKR', 'indications for TKA', 'contraindications of TKR', 'when to do knee replacement', 'timing of TKR', 'optimisation', 'HbA1c', 'BMI cut-off', 'obesity', 'smoking', 'bilateral TKR', 'patient selection', 'who needs surgery', 'age for knee replacement'],
+  aliases: ['indications of TKR', 'indications for TKA', 'contraindications of TKR', 'when to do knee replacement', 'timing of TKR', 'optimisation', 'BMI cut-off', 'obesity', 'smoking', 'bilateral TKR', 'patient selection', 'who needs surgery', 'age for knee replacement'],
   badges: ['ACR/AAHKS 2023', 'NICE NG226', 'Campbell'],
   basis: 'ACR/AAHKS timing guideline (2023) · NICE NG226 (2022) · Campbell (2021) ch. 7 · Insall & Scott 6th ed. ch. 125',
   tagline: 'Operate for pain and lost function that match the X-ray. Wait only for something that waiting can fix.',
@@ -120,7 +120,8 @@ export const tkrIndications = pack({
         ['Albumin: aim for 3.5 g/dL or more.', 'It is a simple sign of nutrition. An obese patient can still be malnourished.'],
         ['BMI below 20 is a risk too.', 'Thin patients have poor reserves for wound healing.'],
         ['Taking up to 8 months to improve a risk factor does not harm the result.', 'This is the AAOS position quoted by Campbell. So a useful delay is safe, and an empty delay is not needed.']
-      )
+      ),
+      link('/topic/preop-evaluation-guide', 'Pre-OT evaluation: every value and what to do')
     ] },
     { id: 'which', title: 'Is it a total knee?', blocks: [
       p('Not every worn knee needs three new surfaces. Match the size of the operation to the size of the disease.'),

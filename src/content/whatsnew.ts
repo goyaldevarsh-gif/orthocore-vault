@@ -19,6 +19,8 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-22-preop', date: '2026-12-22', kind: 'New topic', title: 'Pre-OT evaluation: HbA1c, fructosamine, albumin and the rest', text: 'Every value to reach before a knee or hip replacement, why it matters, and what to do when it is not right. With the medicines to keep, pause or ask about.', topic: 'preop-evaluation-guide' },
+  { id: 'n-2026-12-22-master-search', date: '2026-12-22', kind: 'App', title: 'Master search on Home', text: 'Type on Home and results open right there: topics, parts of topics, classifications, calculators, scores, checklists and commandments. Short forms work too: KL, HHS, OKS, KSS, LLD, eGFR.' },
   { id: 'n-2026-12-22-commandments-tkr', date: '2026-12-22', kind: 'New topic', title: 'The 12 Commandments of TKR', text: 'Twelve short rules, each with an “i” for the reason and the book. First item in the Knee section of the menu.', topic: 'tkr-commandments' },
   { id: 'n-2026-12-22-batch2', date: '2026-12-22', kind: 'New topic', title: 'Knee foundations: six topics', text: 'Anatomy, biomechanics, examination, X-ray, osteoarthritis and TKR indications, written in plain words and led by pictures.', topic: 'knee-anatomy-guide' },
   { id: 'n-2026-12-22-tools-visual', date: '2026-12-22', kind: 'App', title: 'Visual classifications and 25 calculators and scores', text: 'Each classification now has a memory line, a picture and tappable grades. 9 more classifications (30 in all) and 14 more calculators and scores, including Caprini, STOP-Bang, 4AT, frailty, kidney function, spinopelvic numbers, the gap planner and score entry for Oxford, WOMAC, FJS-12 and KSS.' },

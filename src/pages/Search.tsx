@@ -1,15 +1,17 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit } from '../lib/search';
+import { GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
 import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
 const TRY = ['knee replacement', 'hip replacement', 'TKA', 'THA', 'peroneal nerve', 'tibial slope', 'flexion contracture', 'AVN hip', 'DVT'];
 const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
-const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Tools & splints', 'Inside topics': 'Answers in topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
+const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
+
+const KIND_ICON: Partial<Record<Kind, string>> = { Commandments: 'Star', Classification: 'ListTree', Checklist: 'CircleCheck' };
 
 type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: () => void };
 const SpeechCtor: (new () => Rec) | undefined = typeof window === 'undefined' ? undefined
@@ -24,7 +26,11 @@ function Mark({ text, terms }: { text: string; terms: string[] }) {
   return <>{parts.map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}</>;
 }
 
-export function SearchPage() {
+/**
+ * The search field with its results. Used by the search page, and by Home, where results open under the field
+ * and the rest of Home steps aside while something is typed.
+ */
+export function SearchPanel({ home = false }: { home?: boolean }) {
   const nav = useNavigate();
   const [listening, setListening] = useState(false);
   const recRef = useRef<Rec | null>(null);
@@ -33,7 +39,7 @@ export function SearchPage() {
   const ref = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(0);
   const [recentQ, setRecentQ] = useStored<string[]>(RECENT_KEY, []);
-  useEffect(() => { ref.current?.focus(); warmSearch(); }, []);
+  useEffect(() => { if (!home) { ref.current?.focus(); warmSearch(); } }, [home]);
   const recent = useStore((s) => s.recent).filter((r) => TOPIC_MAP[r.id]).slice(0, 4);
   const saved = useStore((s) => s.saved).filter((id) => TOPIC_MAP[id]).slice(0, 4);
   const setQ = (v: string) => { setActive(0); setParams(v ? { q: v } : {}, { replace: true }); };
@@ -56,7 +62,7 @@ export function SearchPage() {
   const terms = useMemo(() => highlightTerms(q), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
-  const best: Hit | undefined = partial ? undefined : hits.find((h) => h.named && h.score >= 10);
+  const best: Hit | undefined = partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References');
   const rest = hits.filter((h) => h !== best);
   const order: Group[] = ['Inside topics', ...GROUP_ORDER.filter((g) => g !== 'Inside topics')];
   const groups = order.map((g) => [g, rest.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
@@ -76,10 +82,10 @@ export function SearchPage() {
     return (
       <Link key={h.group + h.id} id={on ? 'sr-active' : undefined} to={h.to} state={h.find ? { find: h.find } : undefined} onClick={remember} role="option" aria-selected={on}
         className={`rowlink sr-row${big ? ' sr-best' : ''}${on ? ' on' : ''}${h.stub ? ' is-muted' : ''}`}>
-        <span className="sr-ico"><Icon name={GROUP_ICON[h.group]} size={big ? 22 : 18} /></span>
+        <span className="sr-ico"><Icon name={KIND_ICON[h.kind] ?? GROUP_ICON[h.group]} size={big ? 22 : 18} /></span>
         {h.line
           ? <span className="rowlink-body sr-ans"><b><Mark text={h.line} terms={terms} /></b><small>{h.sub} · {h.title}</small></span>
-          : <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp">{h.sub}</small></span>}
+          : <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp"><span className="sr-kind">{h.kind}</span> {h.sub}</small></span>}
         <Icon name="ChevronRight" size={18} className="chev" />
       </Link>
     );
@@ -87,19 +93,19 @@ export function SearchPage() {
   const chips = (list: string[]) => <div className="chips wrap">{list.map((s) => <button key={s} className="chip" onClick={() => setQ(s)}>{s}</button>)}</div>;
 
   return (
-    <div className="page search-page">
-      <div className="search-bar big">
+    <>
+      <div className="search-bar big" data-tour={home ? 'search' : undefined}>
         <Icon name="Search" size={20} />
-        <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
-          placeholder="Peroneal nerve, flexion gap…" aria-label="Search" enterKeyHint="go" role="combobox" aria-expanded={flat.length > 0} aria-controls="sr-list"
+        <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} onFocus={warmSearch}
+          placeholder={home ? 'Search anything in the app…' : 'HbA1c, flexion gap, Paprosky…'} aria-label="Search" enterKeyHint="go" role="combobox" aria-expanded={flat.length > 0} aria-controls="sr-list"
           autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} inputMode="search" />
         {SpeechCtor && <button className={`icon-btn${listening ? ' on' : ''}`} aria-label={listening ? 'Stop listening' : 'Search by voice'} aria-pressed={listening} onClick={speak}><Icon name="Mic" size={18} /></button>}
         {q && <button className="icon-btn" aria-label="Clear" onClick={() => { setQ(''); ref.current?.focus(); }}><Icon name="X" size={18} /></button>}
       </div>
 
-      {!q && (
+      {!q && !home && (
         <>
-          <p className="sr-hint">Search topics, sections, calculators, splints and guidelines. English, short forms and Hinglish all work.</p>
+          <p className="sr-hint">Topics, parts of topics, classifications, calculators, scores and checklists open from here. English, short forms and Hinglish all work.</p>
           {recentQ.length > 0 && (
             <>
               <div className="row between"><h2 className="h2">Recent searches</h2><button className="linkbtn" onClick={() => setRecentQ([])}>Clear</button></div>
@@ -154,6 +160,8 @@ export function SearchPage() {
           <p className="sr-ai">Not what you need? <Link to={`/ai?q=${encodeURIComponent(q)}`}>Ask Expert AI</Link></p>
         </div>
       )}
-    </div>
+    </>
   );
 }
+
+export const SearchPage = () => <div className="page search-page"><SearchPanel /></div>;

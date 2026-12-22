@@ -88,7 +88,7 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('preop-planning', 'Patient selection and preoperative planning', [
       ['mri-or-ct', 'When to order MRI or CT', 'Indications and clinical utility'],
       ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures'],
-      ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk'],
+      ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk', 'preop-evaluation-guide'],
       ['templating', 'Templating', 'Implant sizing and reconstruction planning'],
       ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
     ]),

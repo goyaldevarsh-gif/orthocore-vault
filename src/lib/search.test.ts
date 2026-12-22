@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { didYouMean, search, searchWithMeta } from './search';
+import { TOPICS } from '../content';
+import { CLASSIFICATIONS } from '../content/classifications';
+import { LIVE_CALCULATORS } from '../content/calculators';
+import { CHECKLISTS } from '../content/checklists';
 
 describe('search', () => {
   it('finds a condition by alias', () => {
@@ -69,5 +73,22 @@ describe('answers inside topics', () => {
   it('never repeats a line', () => {
     const lines = search('flexion contracture').filter((h) => h.line).map((h) => h.line);
     expect(new Set(lines).size).toBe(lines.length);
+  });
+});
+
+describe('master search', () => {
+  const first = (q: string) => search(q)[0]?.to;
+  it('opens every topic, classification, calculator and checklist by its own title', () => {
+    for (const [list, path] of [[TOPICS, '/topic/'], [CLASSIFICATIONS, '/classifications/'], [LIVE_CALCULATORS, '/tools/'], [CHECKLISTS, '/checklists/']] as const)
+      for (const x of list as readonly { id: string; title: string }[]) expect(first(x.title), x.title).toBe(path + x.id);
+  });
+  it.each([
+    ['KL grade', '/classifications/kellgren-lawrence'], ['HHS', '/tools/harris-hip'], ['OKS', '/tools/oxford-score'], ['KSS', '/tools/kss-1989'], ['LLD', '/tools/hip-offset-lld'], ['stop bang', '/tools/stop-bang'],
+    ['sleep apnea', '/tools/stop-bang'], ['egfr', '/tools/cockcroft-gault'], ['safe zone', '/tools/cup-position'], ['ot checklist', '/checklists/tkr-theatre'], ['10 commandments', '/topic/tkr-commandments'],
+    ['x-ray knee', '/topic/knee-xray-guide'], ['fructosamine', '/topic/preop-evaluation-guide'], ['HbA1c', '/topic/preop-evaluation-guide'], ['albumin', '/topic/preop-evaluation-guide'], ['pre op tests', '/topic/preop-evaluation-guide']
+  ])('%s opens %s', (q, to) => { expect(first(q)).toBe(to); });
+  it('says what each result is', () => {
+    expect(search('Harris Hip Score')[0].kind).toBe('Calculator');
+    expect(search('Commandments of TKR')[0].kind).toBe('Commandments');
   });
 });

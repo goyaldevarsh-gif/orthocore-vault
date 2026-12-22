@@ -4,7 +4,7 @@ import { cards, dodont, fig, how, link, pack, quickFig, sequence, warn } from '.
 export const tkrCommandments = pack({
   id: 'tkr-commandments', title: 'The 12 Commandments of TKR', place: 'kneeRules', updated: '2026-12-22',
   summary: 'Twelve rules to carry into every knee replacement. Tap a rule to see why, and which book it comes from',
-  aliases: ['commandments of TKR', 'commandments of TKA', 'golden rules knee replacement', 'rules of TKR', 'TKR rules', 'TKR checklist', 'dos and donts TKR'],
+  aliases: ['10 commandments', '12 commandments', 'commandments of knee replacement', 'commandments of TKR', 'commandments of TKA', 'golden rules knee replacement', 'rules of TKR', 'TKR rules', 'TKR checklist', 'dos and donts TKR'],
   badges: ['12 rules', 'Campbell', 'Insall & Scott', 'Scott'],
   basis: 'Campbell (2021) ch. 7 · Insall & Scott 6th ed. ch. 145, 149–151 · Scott, 3rd ed. · ACR/AAHKS 2023',
   tagline: 'Straight limb, square cuts, equal gaps, central patella, clean wound.',
