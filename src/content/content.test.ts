@@ -101,7 +101,7 @@ describe('live scope', () => {
   it('shows only knee and hip arthroplasty topics and keeps everything else built', async () => {
     const { FULL_TOPICS: visible, HIDDEN_TOPIC_IDS, VISIBLE_TOPIC_IDS } = await import('.');
     expect(visible.map((t) => t.id).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
-    expect(visible.length).toBe(3);
+    expect(visible.length).toBe(4);
     expect(HIDDEN_TOPIC_IDS.size).toBe(66);
     for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
     expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);
@@ -116,5 +116,13 @@ describe('live scope', () => {
     expect(LIVE_PATHWAYS.length).toBe(4);
     expect(LIVE_GUIDELINES.length).toBe(3);
     expect(LIVE_CALCULATORS.length).toBe(1);
+  });
+});
+
+describe('gap grid', () => {
+  it('covers all nine combinations and every fix closes both gaps', async () => {
+    const { GAP_GRID, gapAfter } = await import('./gaps');
+    expect(new Set(GAP_GRID.map((c) => `${c.ext},${c.flex}`)).size).toBe(9);
+    for (const c of GAP_GRID) expect(gapAfter(c), c.act).toEqual({ ext: 0, flex: 0 });
   });
 });

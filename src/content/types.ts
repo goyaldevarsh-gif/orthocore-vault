@@ -37,13 +37,23 @@ export type Block =
   /** "Why it matters": fundamentals tied to a clinical decision. */
   | { t: 'why'; text: string; always?: boolean }
   /** A figure from a published source, stored in public/figures/. Credit line is mandatory. */
-  | { t: 'figure'; src: string; caption: string; credit: string; always?: boolean }
+  | { t: 'figure'; src: string; caption: string; credit: string; always?: boolean; /** Key picture: stays in Quick even when the topic has a Quick card. */ quick?: boolean }
   /** A figure we still need: shown as a clear placeholder until the owner supplies it. */
   | { t: 'figneed'; what: string; suggest: string; always?: boolean }
   | { t: 'steps'; items: { title: string; text?: string }[]; always?: boolean }
   | { t: 'pathway'; id: string; label: string; always?: boolean }
   /** A link to another screen (a tool or topic). */
-  | { t: 'link'; to: string; label: string; sub?: string; always?: boolean };
+  | { t: 'link'; to: string; label: string; sub?: string; always?: boolean }
+  /** Tappable 3 x 3 grid: flexion gap against extension gap, with an animated drawing of the fix (data in gaps.ts). */
+  | { t: 'gapgrid'; always?: boolean }
+  /** Ordered steps in tabs, each tagged with the gap it opens. */
+  | { t: 'ladder'; title: string; tabs: { label: string; tight: string; steps: LadderStep[]; note?: string }[]; credit: string; always?: boolean }
+  /** Lines worth memorising: a short hook and what it stands for. */
+  | { t: 'remember'; title?: string; items: { hook: string; text: string }[]; credit?: string; always?: boolean }
+  /** "If you see X, do Y" rows. */
+  | { t: 'ifthen'; title: string; items: { if: string; then: string; why?: string }[]; credit?: string; always?: boolean };
+
+export interface LadderStep { name: string; gap: 'start' | 'ext' | 'flex' | 'both' | 'last'; text: string }
 
 export interface QuickCard {
   /** What to look for: history, examination, imaging. */

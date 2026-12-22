@@ -4,6 +4,7 @@ import { REF_MAP, PATHWAY_MAP } from '../content';
 import { Icon } from './Icon';
 import { TickSteps, ZoomFigure, ReadMoreP, ShortList } from './Interactive';
 import { PathTree } from './Glance';
+import { GapGrid, IfThen, Ladder, Remember } from './Learn';
 
 export function RefLink({ id }: { id: string }) {
   const r = REF_MAP[id];
@@ -55,6 +56,10 @@ export function BlockView({ b }: { b: Block }) {
           <span><b>Figure needed: {b.what}</b><small>Suggested source: {b.suggest}</small></span>
         </div>
       );
+    case 'gapgrid': return <GapGrid />;
+    case 'ladder': return <Ladder b={b} />;
+    case 'remember': return <Remember b={b} />;
+    case 'ifthen': return <IfThen b={b} />;
     case 'steps':
       return <TickSteps items={b.items} />;
     case 'link':

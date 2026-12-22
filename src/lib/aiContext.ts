@@ -1,3 +1,4 @@
+import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { FULL_TOPICS, REF_MAP, sectionTitle, sectionAnchor } from '../content';
 import type { Block, Topic } from '../content';
 
@@ -9,6 +10,10 @@ export function blockText(b: Block): string {
     case 'table': return [b.caption, b.head.join(' | '), ...b.rows.map((r) => r.join(' | '))].filter(Boolean).join('\n');
     case 'rec': return `${b.org}${b.strength ? ` (${b.strength})` : ''}: ${b.text}`;
     case 'steps': return b.items.map((s) => `${s.title}${s.text ? `: ${s.text}` : ''}`).join('; ');
+    case 'gapgrid': return GAP_GRID.map((c) => `Extension ${GAP_WORD[c.ext]}, flexion ${GAP_WORD[c.flex]}: ${c.act}. ${c.steps.join(' ')}`).join('\n');
+    case 'ladder': return [b.title, ...b.tabs.map((x) => `${x.label}: ${x.tight} ${x.steps.map((s, i) => `${i + 1}. ${s.name}. ${s.text}`).join(' ')} ${x.note ?? ''}`)].join('\n');
+    case 'remember': return b.items.map((x) => `${x.hook}: ${x.text}`).join('\n');
+    case 'ifthen': return [b.title, ...b.items.map((x) => `If ${x.if}: ${x.then}`)].join('\n');
     default: return '';
   }
 }

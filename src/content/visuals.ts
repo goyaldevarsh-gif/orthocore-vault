@@ -17,6 +17,32 @@ export type VBlock =
 export interface Glance { tagline: string; blocks: VBlock[]; from: string }
 
 export const GLANCE: Record<string, Glance> = {
+  'tka-bone-cuts-alignment': {
+    tagline: 'Make the limb straight, then make the gaps equal.',
+    from: 'Key points, Treatment Decision, Surgical Management (Campbell ch. 7, Scott ch. 2).',
+    blocks: [
+      { k: 'stats', items: [
+        { v: '5–7°', l: 'Valgus of the distal femoral cut', tone: 'op' },
+        { v: '90°', l: 'Tibial cut to its mechanical axis', tone: 'op' },
+        { v: '3°', l: 'Femoral external rotation from the posterior condyles', tone: 'info' },
+        { v: '8–10 mm', l: 'Tibial depth, measured from the good side', tone: 'info' }
+      ] },
+      { k: 'flow', title: 'Trial in. Does something feel wrong?', steps: [
+        { q: 'Compare the two sides, then the two positions', note: 'Remove all osteophytes first', branches: [
+          { label: 'One side tight', text: 'Release that side, one step at a time.', tone: 'warn' },
+          { label: 'One position tight or loose', text: 'Change the femur.', tone: 'op' },
+          { label: 'Both positions tight', text: 'Remove more tibia.', tone: 'ok' },
+          { label: 'Both positions loose', text: 'Thicker insert.', tone: 'ok' }
+        ] }
+      ] },
+      { k: 'cards', title: 'Three classic errors', items: [
+        { icon: 'TriangleAlert', title: 'Rod in the exact centre of the notch', text: 'A 7° guide then cuts 9–10° of valgus. Enter slightly medial.', tone: 'danger' },
+        { icon: 'Bone', title: 'Trusting the posterior condyles in a valgus knee', text: 'The small lateral condyle leaves the component internally rotated.', tone: 'danger' },
+        { icon: 'Ruler', title: 'Adding slope twice', text: 'Many inserts already contain 3°. Check the implant guide.', tone: 'warn' }
+      ] }
+    ]
+  },
+
   'neck-of-femur-fracture': {
     tagline: 'Old and displaced: replace. Young: save the head. Operate today or tomorrow.',
     from: 'Key points, Quick card, Treatment Decision (AAOS 2021, NICE CG124).',

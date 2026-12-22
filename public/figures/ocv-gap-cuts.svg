@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" font-family="Inter, Arial, sans-serif" role="img" aria-label="Side view of the knee in extension and flexion showing which cut borders each gap">
+<rect width="640" height="460" fill="#fff"/>
+<g fill="#102C43" text-anchor="middle" font-weight="700" font-size="19"><text x="160" y="30">Extension gap (0°)</text><text x="480" y="30">Flexion gap (90°)</text></g>
+<line x1="320" y1="14" x2="320" y2="352" stroke="#d5dde4" stroke-width="2"/>
+<!-- extension: femur vertical -->
+<path d="M132 48 H190 V120 Q196 140 218 150 V188 H112 V150 Q130 140 132 120 Z" fill="#f1e8d3" stroke="#9a8a63" stroke-width="2"/>
+<rect x="104" y="190" width="122" height="46" fill="#ccebe6"/>
+<line x1="104" y1="189" x2="226" y2="189" stroke="#0D9488" stroke-width="7"/>
+<path d="M104 238 H226 Q218 268 194 284 V346 H136 V284 Q112 268 104 238 Z" fill="#f1e8d3" stroke="#9a8a63" stroke-width="2"/>
+<line x1="104" y1="237" x2="226" y2="237" stroke="#7c3aed" stroke-width="7"/>
+<!-- flexion: femur horizontal, shaft to the right (posterior-thigh side), condyles over tibia -->
+<path d="M628 92 V140 H566 Q546 146 536 188 H424 V104 Q432 84 470 84 Q520 84 566 92 Z" fill="#f1e8d3" stroke="#9a8a63" stroke-width="2"/>
+<rect x="420" y="190" width="122" height="46" fill="#fde3c8"/>
+<line x1="420" y1="189" x2="542" y2="189" stroke="#ea7a0c" stroke-width="7"/>
+<path d="M420 238 H542 Q534 268 510 284 V346 H452 V284 Q428 268 420 238 Z" fill="#f1e8d3" stroke="#9a8a63" stroke-width="2"/>
+<line x1="420" y1="237" x2="542" y2="237" stroke="#7c3aed" stroke-width="7"/>
+<g text-anchor="middle" font-size="16" font-weight="700" fill="#102C43"><text x="165" y="219">GAP</text><text x="481" y="219">GAP</text><text x="162" y="102">Femur</text><text x="482" y="138">Femur</text><text x="165" y="318">Tibia</text><text x="481" y="318">Tibia</text></g>
+<g font-size="16" fill="#102C43"><rect x="20" y="368" width="26" height="8" fill="#0D9488"/><text x="54" y="378">Distal femoral cut: extension only</text><rect x="330" y="368" width="26" height="8" fill="#ea7a0c"/><text x="364" y="378">Posterior femoral cut: flexion only</text><rect x="20" y="402" width="26" height="8" fill="#7c3aed"/><text x="54" y="412">Tibial cut: changes both gaps</text></g>
+</svg>

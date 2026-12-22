@@ -1,7 +1,9 @@
 import type { Block, Section, Topic } from './types';
 
 /** Block kinds that carry the bedside essentials: rules, numbers, steps, red flags, pearls, pathways. */
-const ESSENTIAL: Block['t'][] = ['warn', 'pearl', 'steps', 'pathway'];
+/** Study aids stay in Quick everywhere: they are what a reader comes back for. */
+const AIDS: Block['t'][] = ['gapgrid', 'ladder', 'remember', 'ifthen'];
+const ESSENTIAL: Block['t'][] = ['warn', 'pearl', 'steps', 'pathway', ...AIDS];
 /** Sections where the table or figure is the content (classification, decision) stay in Quick. */
 const KEEP_VISUALS: Section['kind'][] = ['classification', 'decision'];
 /** Graded recommendations stay in Quick only in the Guidelines section, where they are the content. */
@@ -25,11 +27,11 @@ const hasOwnDetailed = (s: Section) => (s.detailed ?? []).length > 0;
 /**
  * Quick view when the topic opens with a Quick card: the card is the summary, so each section keeps
  * only red-flag boxes (warnings, pearls) and the tables and figures of classification and decision
- * sections. Sections with nothing left are hidden.
+ * sections. A figure marked `quick` stays in any section. Sections with nothing left are hidden.
  */
 function underCard(s: Section): Block[] {
   const all = [...s.quick, ...(hasOwnDetailed(s) ? (s.detailed ?? []).filter((b) => b.always) : [])];
-  return all.filter((b) => b.t === 'warn' || b.t === 'pearl' || ((b.t === 'figure' || b.t === 'table') && KEEP_VISUALS.includes(s.kind)));
+  return all.filter((b) => (b.t === 'figure' && b.quick) || b.t === 'warn' || b.t === 'pearl' || AIDS.includes(b.t) || ((b.t === 'figure' || b.t === 'table') && KEEP_VISUALS.includes(s.kind)));
 }
 
 /** Blocks of a section shown in a reading mode. */
