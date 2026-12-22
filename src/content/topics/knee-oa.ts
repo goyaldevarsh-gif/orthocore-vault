@@ -8,7 +8,7 @@ export const kneeOA: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Cold Orthopaedics / Knee Arthroplasty / Knee',
+  crumb: 'Joints / Knee',
   summary: 'Clinical diagnosis, core treatment, what not to offer, which operation (osteotomy, partial or total replacement), and AAOS guidance for replacement',
   aliases: ['OA knee', 'osteoarthritis knee', 'degenerative knee', 'gonarthrosis', 'Kellgren Lawrence', 'KL grade', 'HTO', 'high tibial osteotomy', 'knee replacement', 'TKR', 'UKA', 'hyaluronic acid', 'viscosupplementation', 'TKA', 'total knee arthroplasty', 'partial knee replacement', 'unicompartmental knee', 'cruciate retaining', 'posterior stabilised', 'patellar resurfacing', 'AAOS knee surgery guideline'],
   status: 'full',

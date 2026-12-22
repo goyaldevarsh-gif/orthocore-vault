@@ -10,7 +10,7 @@ export const tkaBoneCutsAlignment: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Knee Arthroplasty / Total Knee Replacement',
+  crumb: 'Knee / Total knee replacement',
   summary: 'The axes, each bone cut, femoral and tibial rotation, and how to fix a gap mismatch',
   aliases: ['TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment'],
   status: 'full',

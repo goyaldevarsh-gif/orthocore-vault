@@ -26,9 +26,10 @@ export function App() {
         <Route element={<Shell />}>
           <Route index element={<HomePage />} />
           <Route path="explore" element={<ExplorePage />} />
-          <Route path="arthroplasty" element={<AreaPage />} />
-          <Route path="trauma" element={<Navigate to="/arthroplasty" replace />} />
-          <Route path="cold" element={<Navigate to="/arthroplasty" replace />} />
+          <Route path="joints" element={<AreaPage />} />
+          <Route path="arthroplasty" element={<Navigate to="/joints" replace />} />
+          <Route path="trauma" element={<Navigate to="/joints" replace />} />
+          <Route path="cold" element={<Navigate to="/joints" replace />} />
           <Route path="c/:id" element={<CategoryPage />} />
           <Route path="topic/:id" element={<TopicPage />} />
           <Route path="search" element={<SearchPage />} />

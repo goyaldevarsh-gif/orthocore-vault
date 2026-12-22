@@ -78,9 +78,3 @@ export const MISTAKES: Record<string, MistakeSet> = {
     from: 'ARCO/AAOS 2026; Apley 10e ch. 6.'
   }
 };
-
-/** Reading order. Next and Previous at the end of a topic follow it. */
-export const TRACKS: { name: string; ids: string[] }[] = [
-  { name: 'Knee', ids: ['knee-osteoarthritis', 'tka-approaches', 'tka-bone-cuts-alignment', 'tka-component-rotation', 'tka-gap-balancing', 'tka-patella-final-checks'] },
-  { name: 'Hip', ids: ['hip-osteoarthritis-tha', 'hip-avn'] }
-];

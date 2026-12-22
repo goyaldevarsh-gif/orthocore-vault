@@ -45,9 +45,9 @@ describe('search: arthroplasty scope', () => {
     expect(r.partial).toBe(true);
     expect(r.hits.some((h) => h.id === 'knee-osteoarthritis')).toBe(true);
   });
-  it('finds pages such as Tools and the arthroplasty track', () => {
+  it('finds pages such as Tools and the joints page', () => {
     expect(search('tools')[0].group).toBe('Browse');
-    expect(search('arthroplasty').some((h) => h.to === '/arthroplasty')).toBe(true);
+    expect(search('arthroplasty').some((h) => h.to === '/joints')).toBe(true);
   });
   it('is quick enough to run on every keystroke', () => {
     search('warm');

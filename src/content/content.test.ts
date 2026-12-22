@@ -3,7 +3,8 @@ import { existsSync } from 'node:fs';
 import { TOPICS, ALL_FULL_TOPICS as FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
 import { WHY } from './why';
 import { GLANCE } from './visuals';
-import { MISTAKES, TRACKS } from './mistakes';
+import { MISTAKES } from './mistakes';
+import { JOINTS, joinedIds } from './tree';
 import { VISIBLE_TOPIC_IDS } from './scope';
 import type { Block } from './types';
 
@@ -110,7 +111,7 @@ describe('live scope', () => {
     for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
     expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);
   });
-  it('shows only the two arthroplasty categories', async () => {
+  it('shows only hip and knee', async () => {
     const { CATEGORIES } = await import('.');
     expect(CATEGORIES.map((c) => c.id).sort()).toEqual(['hip-arthroplasty', 'knee-arthroplasty']);
   });
@@ -147,8 +148,9 @@ describe('gap grid', () => {
     }
     for (const k of Object.keys(WHY)) expect(inUse.has(k), `not shown anywhere: "${k}"`).toBe(true);
   });
-  it('every visible topic has three common mistakes, a figure from its own page, and a place in the reading order', () => {
-    expect(TRACKS.flatMap((t) => t.ids).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
+  it('every visible topic has three common mistakes, a figure from its own page, and a place in the topic tree', () => {
+    expect(JOINTS.flatMap(joinedIds).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
+    for (const j of JOINTS) for (const id of joinedIds(j)) expect(TOPIC_MAP[id].category, id).toBe(j.category);
     for (const id of VISIBLE_TOPIC_IDS) {
       const m = MISTAKES[id];
       expect(m?.items.length, id).toBe(3);

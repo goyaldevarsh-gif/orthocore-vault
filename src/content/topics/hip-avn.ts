@@ -8,7 +8,7 @@ export const hipAvn: Topic = {
   area: 'cold',
   category: 'hip-arthroplasty',
   region: 'Hip',
-  crumb: 'Cold Orthopaedics / Hip Arthroplasty / Hip',
+  crumb: 'Joints / Hip',
   summary: 'Groin pain in a young adult with steroid or alcohol use: when to suspect it, MRI, ARCO stage, and joint-saving or replacement',
   aliases: ['AVN', 'avascular necrosis', 'osteonecrosis', 'ONFH', 'femoral head necrosis', 'AVN hip', 'ARCO staging', 'Ficat', 'crescent sign', 'core decompression', 'vascularised fibular graft', 'steroid induced AVN', 'alcohol induced AVN', 'ARCO AAOS guideline'],
   status: 'full',
