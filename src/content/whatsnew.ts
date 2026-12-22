@@ -19,6 +19,9 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-ot', date: '2026-12-23', kind: 'New topic', title: 'OT setup, step by step', text: 'Marking, time-out, positioning for TKR and THR, painting, draping, what Ioban does, retractors, tray, knee bend at each step, and when to wash.', topic: 'ot-setup-guide' },
+  { id: 'n-2026-12-23-cement', date: '2026-12-23', kind: 'New topic', title: 'Cementing: the complete guide', text: 'From the packet to the mantle: cement clock, canal preparation, stem, cup, knee, antibiotic cement, cement reaction and removal.', topic: 'cementing-guide' },
+  { id: 'n-2026-12-23-tkr-rules', date: '2026-12-23', kind: 'App', title: 'Commandments of TKR now has intra-op rules', text: 'Gap law, tests with the trials in, what to pick up from the tray, and the checks before you close. Bone cuts has a “Why each cut?” grid and a page on using the saw.', topic: 'tkr-commandments' },
   { id: 'n-2026-12-22-preop', date: '2026-12-22', kind: 'New topic', title: 'Pre-OT evaluation: HbA1c, fructosamine, albumin and the rest', text: 'Every value to reach before a knee or hip replacement, why it matters, and what to do when it is not right. With the medicines to keep, pause or ask about.', topic: 'preop-evaluation-guide' },
   { id: 'n-2026-12-22-master-search', date: '2026-12-22', kind: 'App', title: 'Master search on Home', text: 'Type on Home and results open right there: topics, parts of topics, classifications, calculators, scores, checklists and commandments. Short forms work too: KL, HHS, OKS, KSS, LLD, eGFR.' },
   { id: 'n-2026-12-22-commandments-tkr', date: '2026-12-22', kind: 'New topic', title: 'The 12 Commandments of TKR', text: 'Twelve short rules, each with an “i” for the reason and the book. First item in the Knee section of the menu.', topic: 'tkr-commandments' },

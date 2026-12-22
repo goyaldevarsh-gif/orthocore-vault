@@ -2,7 +2,7 @@ import { TOPIC_MAP } from './index';
 import { sectionAnchor, sectionTitle, type Topic } from './types';
 
 /**
- * The master curriculum: 3 sections, their categories, and 71 topics numbered 1 to 71. The menu, Home, section pages, menu search,
+ * The master curriculum: 3 sections, their categories, and 73 topics numbered 1 to 73. The menu, Home, section pages, menu search,
  * progress and Next / Previous all read this list, so nothing is written twice.
  *
  * - `id` is permanent. It names the topic in links and saved progress, so never rename or reuse one.
@@ -37,7 +37,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['tkr-patella', 'Patella management and final checks', 'Patella and final intraoperative checks', 'tka-patella-final-checks'],
       ['tkr-implant-designs', 'CR, PS, ultracongruent and constrained designs'],
       ['tkr-deformity-correction', 'Varus, valgus and flexion contracture', 'Deformity correction', 'tka-deformity-correction'],
-      ['tkr-cementing-closure', 'Tourniquet, cementing, fixation and closure'],
+      ['tkr-cementing-closure', 'Tourniquet, cementing, fixation and closure', '', 'tkr-cementing-closure-guide'],
       ['tkr-robotics-navigation', 'Robotics and computer-assisted navigation'],
       ['tkr-troubleshooting', 'TKR intraoperative troubleshooting', 'Bone defects, ligament injury, fractures and component errors']
     ]),
@@ -82,6 +82,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['joint-degeneration', 'Cartilage, OA, AVN and joint degeneration'],
       ['implant-materials', 'Implant materials and bearing surfaces'],
       ['fixation-principles', 'Fixation principles', 'Cemented, cementless and hybrid'],
+      ['cementing', 'Cementing: the complete guide', 'Technique, antibiotic cement, cement reaction and removal', 'cementing-guide'],
       ['implant-constraint', 'Implant designs and constraint principles'],
       ['implant-tribology', 'Implant biomechanics and tribology', 'Wear, corrosion, fretting and trunnionosis']
     ]),
@@ -93,6 +94,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
     ]),
     cat('perioperative-rehab', 'Perioperative management and rehabilitation', [
+      ['ot-setup', 'OT setup: marking, positioning, painting and draping', 'With retractors, limb position at each step, and washes', 'ot-setup-guide'],
       ['anaesthesia-eras', 'Anaesthesia, ERAS and regional nerve blocks'],
       ['blood-management-txa', 'Blood management and tranexamic acid'],
       ['arthroplasty-vte', 'VTE prophylaxis', 'DVT and pulmonary embolism prevention'],
@@ -118,7 +120,7 @@ export const CURRICULUM: CurriculumSection[] = [
 ];
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
-/** All 71 topics in order. `n` is the topic's number, 1 to 71. */
+/** All 73 topics in order. `n` is the topic's number, 1 to 73. */
 export const PLACES: Place[] = CURRICULUM.flatMap((section) => section.categories.flatMap((category) => category.topics.map((topic) => ({ section, category, topic }))))
   .map((p, i) => ({ ...p, n: i + 1 }));
 export const SECTION_BY_ID: Record<string, CurriculumSection> = Object.fromEntries(CURRICULUM.map((s) => [s.id, s]));
