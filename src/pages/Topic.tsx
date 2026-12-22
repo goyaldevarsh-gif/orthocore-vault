@@ -18,7 +18,7 @@ import { GapGrid } from '../components/Learn';
 import { Fact } from '../components/Why';
 import { MarkDone, Mistakes, PageSwitch, TopicNav } from '../components/TopicExtras';
 import { GLANCE } from '../content/visuals';
-import { PLACE_BY_ID, PLACE_OF_PAGE, topicLink } from '../content/curriculum';
+import { PLACE_BY_ID, PLACE_OF_PAGE, RULES_OF_PAGE, topicLink } from '../content/curriculum';
 import { trackNav } from '../components/CurriculumNav';
 import { lastPart, markStarted, savePart } from '../lib/progress';
 import { reveal } from '../lib/reveal';
@@ -104,6 +104,31 @@ function QuickView({ topic }: { topic: Topic }) {
   );
 }
 
+/** Golden rules: one numbered list on one page, without Quick and Detailed. Each rule has its reason and source behind the "i". */
+function RulesView({ topic }: { topic: Topic }) {
+  const parts = (topic.sections ?? []).filter((s) => s.kind !== 'references');
+  let n = 0;
+  return (
+    <div className="part">
+      {GLANCE[topic.id] && <p className="rules-tag">{GLANCE[topic.id].tagline}</p>}
+      {parts.map((s) => (
+        <section key={sectionAnchor(s)} className="part-body">
+          <h2>{sectionTitle(s)}</h2>
+          {s.quick.map((b, i) => (b.t !== 'steps' ? null : (
+            <ol key={i} className="rules">
+              {b.items.map((r) => <li key={r.title}><span className="rules-n" aria-hidden>{++n}</span><div><b>{r.title}</b>{r.text && <p><Fact text={r.text} id={r.title} /></p>}</div></li>)}
+            </ol>
+          )))}
+          <PartView blocks={s.quick.filter((b) => b.t !== 'steps')} />
+        </section>
+      ))}
+      <Mistakes topic={topic} />
+      <details className="kp-fold"><summary><Icon name="Library" size={18} />References<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary><References topic={topic} /></details>
+      <VerifyCard topic={topic} />
+    </div>
+  );
+}
+
 /** Which part is on screen, and the list of parts behind it. */
 function PartBar({ parts, at, go }: { parts: Section[]; at: number; go: (i: number) => void }) {
   const [open, setOpen] = useState(false);
@@ -174,6 +199,7 @@ export function TopicPage() {
   const related = relatedLinks(topic.id);
   const { figures } = detailedSize(topic);
   const glance = GLANCE[topic.id];
+  const rules = !!RULES_OF_PAGE[topic.id];
 
   return (
     <div className="page topic">
@@ -182,6 +208,7 @@ export function TopicPage() {
         <article className="topic-main">
           <PageHead back eyebrow={topic.crumb} title={topic.title}
             right={<button className={`icon-btn save ${saved ? 'on' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove bookmark' : 'Bookmark'} onClick={() => toggleSaved(topic.id)}><Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={22} /></button>} />
+          {rules ? <RulesView topic={topic} /> : <>
           <PageSwitch id={topic.id} />
           <div className="segmented tmode" role="tablist" aria-label="Reading mode">
             <button role="tab" aria-selected={quick} className={quick ? 'on' : ''} onClick={() => pick('quick')}><Icon name="Zap" size={16} /><span><b>Quick</b><small>One short page</small></span></button>
@@ -195,7 +222,7 @@ export function TopicPage() {
               <section key={sectionAnchor(part)} id={`s-${sectionAnchor(part)}`} className="part-body">
                 <h2><Icon name={SEC_ICON[part.kind] ?? 'FileText'} size={20} /> {sectionTitle(part)}</h2>
                 {part.kind === 'references' ? <References topic={topic} /> : <PartView blocks={visibleBlocks(part, 'detailed', true)} />}
-                {part.kind === 'complications' && <Mistakes topic={topic} />}
+                {(part.kind === 'complications' || (part.kind === 'guide' && at === parts.length - 2)) && <Mistakes topic={topic} />}
               </section>
               {at === 0 && topic.keyPoints && (
                 <details className="kp-fold" open>
@@ -243,8 +270,9 @@ export function TopicPage() {
               <VerifyCard topic={topic} />
             </>
           )}
+          </>}
 
-          {(quick || last) && <p className="disclaimer">
+          {(rules || quick || last) && <p className="disclaimer">
             Educational reference for clinicians. Recommendations are summarised in our own words from the cited sources; read the source before acting and follow local protocols and senior advice. <Link to="/sources">Sources &amp; methodology</Link>.
           </p>}
         </article>

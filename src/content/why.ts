@@ -1,3 +1,5 @@
+import { PACKS } from './packs';
+
 /**
  * The reason behind a rule, shown when the reader taps the small "i" beside it.
  * Key = the exact text of the statement as it is written in the topic (list item, step title, Do or Don't,
@@ -5,6 +7,7 @@
  * One to three short sentences: the mechanism first. Say "we think" or name a source where it is not settled.
  */
 export const WHY: Record<string, string> = {
+  ...Object.assign({}, ...PACKS.map((x) => x.why)),
   /* ---------- Gap balancing ---------- */
   'A balanced knee has two gaps that are rectangular and equal.': 'The insert has one thickness. It can be firm on both sides, straight and bent, only if all the spaces match it.',
   'The distal femur changes only extension. The posterior femur changes only flexion. The tibia changes both.': 'With the knee straight, the tibia faces the end of the femur. With the knee bent, it faces the back of the femur. The tibia is there in both positions.',
@@ -181,19 +184,6 @@ export const WHY: Record<string, string> = {
   'Femoral nerve block: the quadriceps is weak while it works. Protect the patient from falls.': 'The femoral nerve carries the pain fibres and also drives the quadriceps, so blocking one blocks the other.',
 
   /* ---------- Knee osteoarthritis ---------- */
-  'Diagnose clinically, without X-ray: 45 or over, activity-related pain, morning stiffness 30 minutes or less (NICE).': 'X-ray changes and pain match poorly, so a film rarely changes the first treatment. Longer stiffness suggests inflammatory arthritis instead.',
-  'Core treatment for everyone: tailored exercise, weight loss if overweight (10% beats 5%), and good information.': 'Stronger muscles share the load, and less weight lowers it. These treat the cause of the pain, while drugs only mask it.',
-  'Topical NSAID first for the knee. Do not offer glucosamine, strong opioids, hyaluronan injections or arthroscopic washout (NICE).': 'The knee lies just under the skin, so a gel reaches it with much less drug in the blood. For the others, NICE found too little benefit for the harm or cost.',
-  'X-ray standing (weight-bearing) when imaging is needed; lying views underestimate cartilage loss.': 'Body weight closes the space where the cartilage is gone. Lying down, the space can look almost normal.',
-  'Refer for surgery on symptoms and function, not on X-ray grade, age or BMI.': 'Surgery is done for pain and lost function. The X-ray grade does not measure either, and age or weight changes the risk, not the need.',
-  'Activity-related pain, stiffness of 30 minutes or less, age 45 or over: diagnose clinically without imaging. Check varus or valgus, effusion, fixed flexion, and always examine the hip.': 'X-ray changes and pain match poorly, so a film rarely changes the first treatment. The hip and knee share nerves, so hip disease can be felt in the knee.',
-  'Image only for atypical features or surgical planning (standing AP, lateral, skyline; long-leg films for osteotomy). X-ray grade correlates poorly with symptoms.': 'Standing films show the true loss, because body weight closes the space where the cartilage is gone. A long-leg film shows where the load passes, which is what an osteotomy moves.',
-  'Everyone: tailored exercise and information; weight loss if overweight. Topical NSAID first; oral NSAID with a PPI if it fails; steroid injection for short relief.': 'Muscle and weight change the load on the joint. A gel puts little drug into the blood. Tablets can cause stomach bleeding, so they need a PPI.',
-  'Refer for replacement when quality of life is substantially affected and non-surgical care has failed; do not exclude by age, weight, smoking or sex.': 'These factors change the risk of surgery, not the need for it. The patient can weigh that risk once it is explained.',
-  'Hot swollen joint, rest or night pain, weight loss, recent trauma or rapid decline is not routine OA: think infection, crystal or inflammatory arthritis, tumour, fracture.': 'Osteoarthritis is slow and eases with rest. Heat, night pain or a sudden change means that something else is active in the joint.',
-  'Always examine the hip: hip disease can present as knee pain.': 'The obturator and femoral nerves supply both joints, so the brain can place hip pain in the knee.',
-  'Correct the deformity': 'This angle is measured between the shafts of the femur and tibia. About 5 to 7 degrees here means that the hip, knee and ankle are on one straight line.',
-  'Allow rotation': 'If the implant blocks natural twisting, the twist goes into the cement and slowly loosens it.',
 
   /* ---------- Hip osteoarthritis and THR ---------- */
   'Think of hip OA by cause: mechanical (dysplasia, impingement, Perthes, SCFE, trauma) or non-mechanical (avascular necrosis, inflammatory arthritis).': 'The cause can change the treatment. A hip with a shape problem may be treated before the joint is lost, and a changed shape makes replacement harder.',

@@ -4,8 +4,9 @@ import { TOPICS, ALL_FULL_TOPICS as FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELIN
 import { WHY } from './why';
 import { GLANCE } from './visuals';
 import { MISTAKES } from './mistakes';
-import { PLACE_OF_PAGE } from './curriculum';
+import { PLACE_OF_PAGE, RULES_OF_PAGE } from './curriculum';
 import { VISIBLE_TOPIC_IDS } from './scope';
+import { PACKS } from './packs';
 import type { Block } from './types';
 
 const blocksOf = (t: (typeof TOPICS)[number]): Block[] => (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
@@ -106,7 +107,7 @@ describe('live scope', () => {
   it('shows only knee and hip arthroplasty topics and keeps everything else built', async () => {
     const { FULL_TOPICS: visible, HIDDEN_TOPIC_IDS, VISIBLE_TOPIC_IDS } = await import('.');
     expect(visible.map((t) => t.id).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
-    expect(visible.length).toBe(9);
+    expect(visible.length).toBe(8 + PACKS.length);
     expect(HIDDEN_TOPIC_IDS.size).toBe(66);
     for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
     expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);
@@ -149,7 +150,7 @@ describe('gap grid', () => {
     for (const k of Object.keys(WHY)) expect(inUse.has(k), `not shown anywhere: "${k}"`).toBe(true);
   });
   it('every visible topic has three common mistakes, a figure from its own page, and a place in the curriculum', () => {
-    expect(Object.keys(PLACE_OF_PAGE).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
+    expect([...Object.keys(PLACE_OF_PAGE), ...Object.keys(RULES_OF_PAGE)].sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
     for (const id of VISIBLE_TOPIC_IDS) {
       const m = MISTAKES[id];
       expect(m?.items.length, id).toBe(3);

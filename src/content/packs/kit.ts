@@ -1,0 +1,91 @@
+/**
+ * One file per learning page. `pack()` turns a short description into the topic, its "at a glance" card, its three common
+ * mistakes and the reasons behind its "i" buttons, so that a page is never spread over several files.
+ *
+ * A fact is written as 'text', or as ['text', 'why'] when it needs an "i" button.
+ */
+import type { Block, Section, SectionKind, Topic } from '../types';
+import type { Glance, Tone, VBlock } from '../visuals';
+import type { MistakeSet } from '../mistakes';
+
+export type Fact = string | [text: string, why: string];
+export interface Part { id: string; title: string; blocks: PBlock[]; more?: PBlock[]; refs?: string[] }
+/** Blocks as written in a pack. Lists and steps may carry their reasons. */
+export type PBlock = Block | { t: 'facts'; items: Fact[] } | { t: 'how'; items: [title: string, text?: string, why?: string][] };
+
+/** Where a page sits. Must match curriculum.ts (tested). */
+const PLACE = {
+  kneeBasics: ['Knee Arthroplasty / Fundamentals and clinical assessment', 'Knee'],
+  kneeSurgery: ['Knee Arthroplasty / Primary TKR: surgical principles', 'Knee'],
+  kneeAfter: ['Knee Arthroplasty / TKR complications and advanced assessment', 'Knee'],
+  hipBasics: ['Hip Arthroplasty / Fundamentals and clinical assessment', 'Hip'],
+  hipSurgery: ['Hip Arthroplasty / Primary THR: surgical principles', 'Hip'],
+  hipAfter: ['Hip Arthroplasty / THR complications and advanced assessment', 'Hip'],
+  kneeRules: ['Knee Arthroplasty / Golden rules', 'Knee'],
+  hipRules: ['Hip Arthroplasty / Golden rules', 'Hip'],
+  complications: ['Common to Hip and Knee / Complications, revision and follow-up', 'Knee']
+} as const;
+
+export interface PackInput {
+  id: string; title: string; place: keyof typeof PLACE; summary: string; aliases: string[]; badges: string[]; updated: string; basis: string; tagline: string;
+  stats: [value: string, label: string, tone: Tone, why?: string][];
+  look: Fact[]; act: Fact[]; flags: Fact[]; numbers: Fact[];
+  key: [text: string, why: string][];
+  glance: VBlock[];
+  mistakes: [wrong: string, leads: string, instead: string][];
+  /** Where the glance card and the mistakes come from. */
+  from: string;
+  parts: Part[];
+  refs: string[];
+  verify: string[];
+}
+export interface Pack { topic: Topic; glance: Glance; mistakes: MistakeSet; why: Record<string, string> }
+
+const OWN_REASONS = 'The reasons behind the “i” buttons are partly our own explanations from anatomy and mechanics. Where a reason names a source, it comes from that source.';
+
+export function pack(d: PackInput): Pack {
+  const why: Record<string, string> = {};
+  const fact = (f: Fact): string => {
+    if (typeof f === 'string') return f;
+    why[f[0]] = f[1];
+    return f[0];
+  };
+  const block = (b: PBlock): Block => {
+    if (b.t === 'facts') return { t: 'list', items: b.items.map(fact) };
+    if (b.t === 'how') return { t: 'steps', items: b.items.map(([title, text, w]) => { if (w) why[title] = w; return { title, ...(text ? { text } : {}) }; }) };
+    return b;
+  };
+  const [crumb, region] = PLACE[d.place];
+  const sections: Section[] = [
+    ...d.parts.map((p) => ({ kind: 'guide' as SectionKind, id: p.id, title: p.title, quick: p.blocks.map(block), ...(p.more ? { detailed: p.more.map(block) } : {}), refs: p.refs ?? d.refs })),
+    { kind: 'references', quick: [], refs: d.refs }
+  ];
+  const topic: Topic = {
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
+    quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
+    keyPoints: d.key.map(fact), refs: d.refs, sections
+  };
+  const items = d.stats.map(([v, l, tone, w]) => { if (w) why[l] = w; return { v, l, tone }; });
+  return { topic, why, glance: { tagline: d.tagline, from: d.from, blocks: [{ k: 'stats', items }, ...d.glance] }, mistakes: { items: d.mistakes.map(([wrong, leads, instead]) => ({ wrong, leads, instead })), from: d.from } };
+}
+
+/* ---------- Short forms for blocks ---------- */
+export const p = (text: string): PBlock => ({ t: 'p', text });
+export const warn = (text: string): PBlock => ({ t: 'warn', text });
+export const pearl = (text: string): PBlock => ({ t: 'pearl', text });
+export const facts = (...items: Fact[]): PBlock => ({ t: 'facts', items });
+export const how = (...items: [string, string?, string?][]): PBlock => ({ t: 'how', items });
+export const fig = (file: string, caption: string, credit: string): PBlock => ({ t: 'figure', src: `figures/${file}.webp`, caption, credit });
+/** The one figure of the Quick page. */
+export const quickFig = (file: string, caption: string, credit: string): PBlock => ({ t: 'figure', quick: true, src: `figures/${file}.webp`, caption, credit });
+export const table = (caption: string, head: string[], rows: string[][], credit?: string): PBlock => ({ t: 'table', caption, head, rows, ...(credit ? { credit } : {}) });
+export const remember = (...items: [hook: string, text: string][]): PBlock => ({ t: 'remember', items: items.map(([hook, text]) => ({ hook, text })) });
+/** Practical theatre tips. The credit names the source of every line. */
+export const otTips = (credit: string, ...items: [tip: string, how: string][]): PBlock => ({ t: 'remember', title: 'OT tips and tricks', items: items.map(([hook, text]) => ({ hook, text })), credit });
+export const ifthen = (title: string, items: [when: string, then: string, why?: string][], credit?: string): PBlock => ({ t: 'ifthen', title, items: items.map(([i, then, w]) => ({ if: i, then, ...(w ? { why: w } : {}) })), ...(credit ? { credit } : {}) });
+export const link = (to: string, label: string, sub?: string): PBlock => ({ t: 'link', to, label, ...(sub ? { sub } : {}) });
+export const rec = (org: string, text: string, ref: string, strength?: 'Strong' | 'Moderate' | 'Limited' | 'Consensus' | 'Standard' | 'Expert consensus'): PBlock => ({ t: 'rec', org, text, ref, ...(strength ? { strength } : {}) });
+export const cards = (title: string, ...items: [icon: string, title: string, text: string, tone: Tone][]): VBlock => ({ k: 'cards', title, items: items.map(([icon, t, text, tone]) => ({ icon, title: t, text, tone })) });
+export const sequence = (title: string, ...items: string[]): VBlock => ({ k: 'sequence', title, items });
+export const dodont = (d: string[], dont: string[]): VBlock => ({ k: 'dodont', do: d, dont });

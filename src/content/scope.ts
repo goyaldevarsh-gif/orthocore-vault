@@ -1,3 +1,5 @@
+import { PACKS } from './packs';
+
 /**
  * Live scope (Dec 2026 pivot): OrthoCore Vault is now knee and hip arthroplasty only.
  * Everything else (trauma, spine, shoulder, paediatrics, sports, ...) is fully built and kept in the repo,
@@ -6,8 +8,9 @@
  * (Before this pivot, 18 niche topics were hidden by a deny-list; see git history of this file.)
  */
 export const VISIBLE_TOPIC_IDS: ReadonlySet<string> = new Set([
-  'knee-osteoarthritis', 'hip-osteoarthritis-tha', 'hip-avn',
-  'tka-approaches', 'tka-bone-cuts-alignment', 'tka-component-rotation', 'tka-gap-balancing', 'tka-patella-final-checks', 'tka-deformity-correction'
+  'hip-osteoarthritis-tha', 'hip-avn',
+  'tka-approaches', 'tka-bone-cuts-alignment', 'tka-component-rotation', 'tka-gap-balancing', 'tka-patella-final-checks', 'tka-deformity-correction',
+  ...PACKS.map((x) => x.topic.id)
 ]);
 
 /** Categories shown in the app. Planned (stub) topics are not shown until built. */
