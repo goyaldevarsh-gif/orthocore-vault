@@ -894,8 +894,8 @@ export const REFERENCES: Reference[] = [
     citation: 'Harkess JW, Crockarell JR Jr. Arthroplasty of the hip. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 3. Tables 3.2 (Vancouver), 3.8 (Paprosky acetabular), 3.9 (AAOS femoral) and text on Dorr, Crowe, Brooker and Lewinnek.'
   },
   {
-    id: 'rodriguez-merchan-revision-2015', short: 'Rodríguez-Merchán, Revision TJA', kind: 'textbook', year: 2015,
-    citation: 'Rodríguez-Merchán EC, ed. Revision Total Joint Arthroplasty. Cham: Springer; 2015. Chapter 2 (AORI bone defects of the knee) and chapter 5 (Paprosky acetabular and femoral defects).'
+    id: 'rodriguez-merchan-revision-2015', short: 'Rodríguez-Merchán, Revision TJA', kind: 'textbook', year: 2020,
+    citation: 'Rodríguez-Merchán EC, ed. Revision Total Joint Arthroplasty. Cham: Springer; 2020. Chapter 2 (AORI bone defects of the knee) and chapter 5 (painful hip, Paprosky acetabular and femoral defects).'
   },
   {
     id: 'parvizi-pji-2014', short: 'Springer & Parvizi, PJI of the Hip and Knee', kind: 'textbook', year: 2014,
@@ -1253,6 +1253,10 @@ export const REFERENCES: Reference[] = [
     id: 'alesi-2021-valgus', short: 'Alesi, Musculoskelet Surg 2021', kind: 'review', year: 2021,
     citation: 'Alesi D, Meena A, Fratini S, et al. Total knee arthroplasty in valgus knee deformity: is it still a challenge in 2021? Musculoskelet Surg. 2022;106(1):1–8. doi:10.1007/s12306-021-00695-x',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8881420'
+  },
+  {
+    id: 'insall-6e-ch13', short: 'Insall & Scott, ch. 13', kind: 'textbook', year: 2018,
+    citation: 'Brooks MK, Palestro CJ, Weissman BN. Imaging of total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 13.'
   }
 ];
 

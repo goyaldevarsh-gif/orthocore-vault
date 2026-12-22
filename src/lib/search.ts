@@ -305,6 +305,8 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
     if (score <= 0) continue;
     // A full name typed in full: that tool or topic is what was asked for. A tool beats a topic that only lists the name.
     if (!d.section && d.names.includes(whole)) score += d.group === 'Tools' ? 30 : 20;
+    // A page of the app (menu, curriculum, tools) stays near the top however many topics share the word.
+    if (d.group === 'Browse') score += 6;
     const hit = toHit(d, score);
     if (d.section) {
       const b = bestLine(d, units);
@@ -327,11 +329,11 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
     partial = hits.length > 0;
   }
   if (!partial) hits.sort((a, b) => b.score - a.score);
-  // Keep "inside topics" to a handful so they do not bury whole topics.
-  let inside = 0;
+  // Keep "inside topics" and book references to a handful so they do not bury whole topics.
+  let inside = 0, books = 0;
   const seen = new Set<string>();
   const fresh = (h: Hit) => { const k = h.line ?? h.id; if (seen.has(k)) return false; seen.add(k); return true; };
-  return { hits: hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).slice(0, limit), partial };
+  return { hits: hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).filter((h) => h.group !== 'References' || ++books <= 8).slice(0, limit), partial };
 }
 
 export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit).hits;
