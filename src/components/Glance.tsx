@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from './Icon';
+import { Fact } from './Why';
 import type { Glance, Tone, VBlock } from '../content/visuals';
 import type { Pathway } from '../content/types';
 
@@ -59,7 +60,7 @@ function Block({ b }: { b: VBlock }) {
         <div>
           {b.title && <Title>{b.title}</Title>}
           <div className="g-stats">
-            {b.items.map((s) => <div key={s.v + s.l} className={`g-stat ${t(s.tone)}`}><b>{s.v}</b><span>{s.l}</span></div>)}
+            {b.items.map((s) => <div key={s.v + s.l} className={`g-stat ${t(s.tone)}`}><b>{s.v}</b><span><Fact text={s.l} /></span></div>)}
           </div>
         </div>
       );
@@ -75,8 +76,8 @@ function Block({ b }: { b: VBlock }) {
     case 'dodont':
       return (
         <div className="g-dd">
-          <div className="g-do"><div className="g-dd-h"><Icon name="Check" size={16} strokeWidth={3} /> Do</div><ul>{b.do.map((x) => <li key={x}>{x}</li>)}</ul></div>
-          <div className="g-dont"><div className="g-dd-h"><Icon name="X" size={16} strokeWidth={3} /> Don't</div><ul>{b.dont.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          <div className="g-do"><div className="g-dd-h"><Icon name="Check" size={16} strokeWidth={3} /> Do</div><ul>{b.do.map((x) => <li key={x}><span><Fact text={x} /></span></li>)}</ul></div>
+          <div className="g-dont"><div className="g-dd-h"><Icon name="X" size={16} strokeWidth={3} /> Don't</div><ul>{b.dont.map((x) => <li key={x}><span><Fact text={x} /></span></li>)}</ul></div>
         </div>
       );
     case 'flow': return <Flow b={b} />;

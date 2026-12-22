@@ -1365,3 +1365,13 @@ button.g-card:active, .g-card:active { transform: scale(0.985); }
 .qmore details[open] .tsec-chev { transform: rotate(180deg); }
 .qsource { margin: 0; font-size: .8125rem; color: var(--muted); }
 .kp-title.kp-2 { margin-top: 14px; }
+/* ---------- Info button: the reason behind a rule ---------- */
+.why-end { white-space: nowrap; }
+.why-i { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 44px; height: 32px; margin: -8px -10px -8px -4px; vertical-align: middle; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.why-i i { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid var(--teal); color: var(--teal-d); font: italic 700 .75rem/1 Georgia, 'Times New Roman', serif; background: var(--card); }
+.why-i[aria-expanded='true'] i { background: var(--teal-d); border-color: var(--teal-d); color: var(--card); }
+.why-i:focus-visible i { outline: 2px solid var(--teal); outline-offset: 2px; }
+.why-x { display: block; white-space: normal; margin: 8px 0 4px; padding: 10px 12px; border-left: 3px solid var(--teal); border-radius: 0 10px 10px 0; background: var(--teal-soft); color: var(--text); font-size: .9375rem; font-weight: 400; line-height: 1.5; }
+.why-x b { color: var(--teal-d); font-size: inherit; display: inline; }
+.keypoints .why-x, .g-do .why-x, .remember .why-x { background: var(--card); }
+.g-stat .why-x { font-size: .8125rem; padding: 8px 10px; } .g-stat .why-x b, .qrow .why-x b { font-size: inherit; line-height: inherit; font-weight: 700; letter-spacing: 0; color: var(--teal-d); }

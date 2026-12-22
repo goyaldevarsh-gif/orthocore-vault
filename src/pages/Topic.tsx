@@ -15,6 +15,7 @@ import { DailyFinish } from '../components/Daily';
 import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
 import { Stories } from '../components/Stories';
+import { Fact } from '../components/Why';
 import { GLANCE } from '../content/visuals';
 
 
@@ -96,7 +97,7 @@ function QuickView({ topic }: { topic: Topic }) {
         card[k].length > 0 && (
           <div key={k} className={`qrow q-${k}`}>
             <div className="qlabel"><Icon name={icon} size={15} /> {label}</div>
-            <ul>{card[k].map((x) => <li key={x}>{x}</li>)}</ul>
+            <ul>{card[k].map((x) => <li key={x}><Fact text={x} /></li>)}</ul>
           </div>
         )
       ))}
@@ -211,11 +212,11 @@ export function TopicPage() {
           {topic.keyPoints && !onePage && (
             <div className="keypoints">
               <div className="kp-title"><Icon name="CircleCheck" size={16} /> Key points</div>
-              <ul>{topic.keyPoints.map((k) => <li key={k}>{k}</li>)}</ul>
+              <ul>{topic.keyPoints.map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
               {topic.quickCard && topic.quickCard.numbers.length > 0 && (
                 <>
                   <div className="kp-title kp-2"><Icon name="Gauge" size={16} /> Key numbers</div>
-                  <ul>{topic.quickCard.numbers.map((k) => <li key={k}>{k}</li>)}</ul>
+                  <ul>{topic.quickCard.numbers.map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
                 </>
               )}
             </div>

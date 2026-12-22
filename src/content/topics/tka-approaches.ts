@@ -13,6 +13,7 @@ export const tkaApproaches: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'The width of tendon cuff left on the vastus medialis differs: Campbell leaves 3 to 4 mm, Scott leaves 2 to 3 mm.',
     'Selection limits for smaller incisions (varus under 15 degrees, valgus under 20 degrees, contracture under 10 degrees, at least 90 degrees of movement) are the preference of the Insall & Scott chapter authors, not a guideline.',
     'No AAOS 2022 statement on the surgical approach was found on the guideline page.',

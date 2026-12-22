@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Block } from '../content';
 import { GAP_CREDIT, GAP_GRID, GAP_WORD, type GapCell, type GapState } from '../content/gaps';
+import { WHY } from '../content/why';
 import { Icon } from './Icon';
 
 /** Study aids: gap grid, release ladder, memory lines and "if, then" rows. */
@@ -153,6 +154,7 @@ export function IfThen({ b }: { b: Extract<Block, { t: 'ifthen' }> }) {
             <Icon name="ChevronRight" size={18} />
             <span className="it-then"><small>Then</small><b>{x.then}</b></span>
             {x.why && <em>{x.why}</em>}
+            {!x.why && WHY[`${x.if} > ${x.then}`] && <em>{WHY[`${x.if} > ${x.then}`]}</em>}
           </li>
         ))}
       </ul>

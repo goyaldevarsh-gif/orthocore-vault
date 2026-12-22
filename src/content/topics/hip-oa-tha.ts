@@ -14,6 +14,7 @@ export const hipOaTha: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'AAOS 2023 hip OA CPG: only the infographic was readable. Strength and quality grades for limited and consensus items, and the full text, were not read. Check orthoguidelines.org before relying on the table.',
     'General osteoarthritis recommendations are from NICE NG226 (2022) and are the same statements used in the Knee OA topic; no hip-specific NICE or AAOS hip OA document was opened.',
     'Lifetime revision risk by age at first replacement (1 in 3 under 50, 1 in 5 at 50–59, 1 in 10 at 60–69, 1 in 20 at 70 and over) is quoted by Apley from a Mayo Clinic study; the study was not opened.',
