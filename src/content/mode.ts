@@ -48,3 +48,41 @@ export const sectionHasMore = (s: Section, hasCard = false): boolean =>
 
 /** True when switching to Detailed would show something more somewhere in the topic. */
 export const hasDetailedContent = (t: Pick<Topic, 'sections' | 'quickCard'>): boolean => (t.sections ?? []).some((s) => sectionHasMore(s, !!t.quickCard));
+
+export interface QuickPage {
+  /** The one tool to use now: gap grid, else a step ladder, else a pathway. */
+  hero?: Block;
+  /** The one figure that explains the topic. */
+  figure?: Block;
+  /** Memory lines. */
+  remember?: Block;
+  /** Everything else worth a tap, shown closed. */
+  more: { title: string; block: Block }[];
+}
+
+/**
+ * Quick view of a topic with a Quick card: one short page instead of a shorter copy of every section.
+ * Prose, step-by-step technique, most figures, recommendations and references are Detailed only.
+ */
+export function quickPage(t: Pick<Topic, 'sections'>): QuickPage {
+  const all = (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])].map((b) => ({ b, kind: s.kind })));
+  const first = (...kinds: Block['t'][]) => all.find((x) => kinds.includes(x.b.t))?.b;
+  const hero = first('gapgrid') ?? first('ladder') ?? first('pathway');
+  const remember = first('remember');
+  const figure = (all.find((x) => x.b.t === 'figure' && x.b.quick) ?? all.find((x) => x.b.t === 'figure' && KEEP_VISUALS.includes(x.kind)))?.b;
+  const hasAids = all.some((x) => AIDS.includes(x.b.t));
+  const more: QuickPage['more'] = [];
+  for (const { b, kind } of all) {
+    if (b === hero || b === remember) continue;
+    if (b.t === 'ladder' || b.t === 'ifthen') more.push({ title: b.title, block: b });
+    else if (b.t === 'remember' && b.title) more.push({ title: b.title, block: b });
+    else if (b.t === 'table' && b.caption && KEEP_VISUALS.includes(kind) && !hasAids) more.push({ title: b.caption, block: b });
+  }
+  return { hero, figure, remember, more };
+}
+
+/** What Detailed holds, for the label on the switch. */
+export const detailedSize = (t: Pick<Topic, 'sections'>) => ({
+  sections: (t.sections ?? []).filter((s) => s.kind !== 'references').length,
+  figures: (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]).filter((b) => b.t === 'figure').length
+});

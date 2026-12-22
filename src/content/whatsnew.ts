@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-22-modes', date: '2026-12-22', kind: 'App', title: 'Quick and Detailed are now clearly different', text: 'Quick is short: key numbers, one tool, red flags, one figure and memory lines, with the rest on tap. Detailed is the full topic, with every section open.' },
   { id: 'n-2026-12-22-tka-batch1', date: '2026-12-22', kind: 'New topic', title: 'Four new knee replacement topics', text: 'Surgical approaches, femoral rotation and tibial position, gap balancing and releases, and patella with final checks and rehabilitation. Each has memory lines, “if this, then that” cards and step-by-step ladders, with figures from Campbell, Insall & Scott and Scott.', topic: 'tka-gap-balancing' },
   { id: 'n-2026-12-22-tka-cuts', date: '2026-12-22', kind: 'New topic', title: 'TKA bone cuts and alignment', text: 'The axes, each bone cut, rotation landmarks, a tappable 3 × 3 gap grid that shows the fix, the release order for varus and valgus knees, textbook figures and AAOS 2022 recommendations.', topic: 'tka-bone-cuts-alignment' },
   { id: 'n-2026-12-22-focus', date: '2026-12-22', kind: 'App', title: 'OrthoCore Vault now focuses on knee and hip arthroplasty', text: 'The app is now one track: Knee & Hip Arthroplasty. Trauma and other topics are saved and hidden for now; new arthroplasty topics, figures and tools are added step by step.' },

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
 import { haptic } from '../lib/storage';
+import { useStore } from '../lib/store';
 import { HOTSPOTS } from '../content/hotspots';
 
 /**
@@ -123,10 +124,11 @@ export function ScrollProgress() {
   return <div className="scrollbar" aria-hidden="true"><i style={{ transform: `scaleX(${p})` }} /></div>;
 }
 
-/** Long paragraphs show three lines with "Read more", so pages scan quickly. Short ones are untouched. */
+/** In Quick, long paragraphs show three lines with "Read more". Detailed always shows the full text. */
 export function ReadMoreP({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
-  if (text.length < 260) return <p>{text}</p>;
+  const full = useStore((s) => s.mode === 'detailed');
+  if (full || text.length < 260) return <p>{text}</p>;
   return (
     <div className="rm">
       <p className={open ? '' : 'rm-clamp'}>{text}</p>
@@ -135,16 +137,18 @@ export function ReadMoreP({ text }: { text: string }) {
   );
 }
 
-/** Lists longer than five items show the first four, then "Show N more". */
+/** In Quick, lists longer than five items show the first four, then "Show N more". Detailed shows all. */
 export function ShortList({ items, ordered }: { items: string[]; ordered: boolean }) {
   const [all, setAll] = useState(false);
+  const full = useStore((s) => s.mode === 'detailed');
   const L = ordered ? 'ol' : 'ul';
-  const cut = items.length > 5 && !all;
+  const long = items.length > 5 && !full;
+  const cut = long && !all;
   const shown = cut ? items.slice(0, 4) : items;
   return (
     <div>
       <L className="blist">{shown.map((x, i) => <li key={i}>{x}</li>)}</L>
-      {items.length > 5 && <button type="button" className="rm-btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show ${items.length - 4} more`}</button>}
+      {long && <button type="button" className="rm-btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show ${items.length - 4} more`}</button>}
     </div>
   );
 }
