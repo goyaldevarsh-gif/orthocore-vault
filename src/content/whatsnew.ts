@@ -19,6 +19,8 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-batch3', date: '2026-12-23', kind: 'New topic', title: 'TKR: implants, robots and trouble on the table', text: 'CR, PS, UC, constrained and hinge with DePuy, Zimmer and Stryker at a glance. Robotics and the RACER-Knee trial. What to do when a gap, ligament, tendon or bone goes wrong.', topic: 'tkr-troubleshooting-guide' },
+  { id: 'n-2026-12-23-kneeoa', date: '2026-12-23', kind: 'New topic', title: 'Knee OA without surgery, and alternatives to TKR', text: 'What AAOS and NICE say about exercise, tablets and injections. Osteotomy, half knee and patellofemoral replacement side by side.', topic: 'knee-oa-nonoperative-guide' },
   { id: 'n-2026-12-23-ot', date: '2026-12-23', kind: 'New topic', title: 'OT setup, step by step', text: 'Marking, time-out, positioning for TKR and THR, painting, draping, what Ioban does, retractors, tray, knee bend at each step, and when to wash.', topic: 'ot-setup-guide' },
   { id: 'n-2026-12-23-cement', date: '2026-12-23', kind: 'New topic', title: 'Cementing: the complete guide', text: 'From the packet to the mantle: cement clock, canal preparation, stem, cup, knee, antibiotic cement, cement reaction and removal.', topic: 'cementing-guide' },
   { id: 'n-2026-12-23-tkr-rules', date: '2026-12-23', kind: 'App', title: 'Commandments of TKR now has intra-op rules', text: 'Gap law, tests with the trials in, what to pick up from the tray, and the checks before you close. Bone cuts has a “Why each cut?” grid and a page on using the saw.', topic: 'tkr-commandments' },

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 import { CAMPBELL_FIG as CAMPBELL, INSALL_FIG as INSALL, SCOTT_FIG as SCOTT } from '../courtesy';
 import { RELEASE_LADDER } from '../releases';
 
-const REFS = ['campbell-2021-ch7', 'insall-6e-ch150', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch7', 'aaos-knee-surgical-2022'];
+const REFS = ['alesi-2021-valgus', 'campbell-2021-ch7', 'insall-6e-ch150', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch7', 'aaos-knee-surgical-2022'];
 
 export const tkaDeformityCorrection: Topic = {
   id: 'tka-deformity-correction',
@@ -12,10 +12,11 @@ export const tkaDeformityCorrection: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Where each deformity comes from, what to cut, what to release, and what to leave alone',
-  aliases: ['TKA', 'TKR', 'deformity correction', 'varus knee', 'bow leg', 'genu varum', 'valgus knee', 'knock knee', 'genu valgum', 'fixed flexion deformity', 'FFD', 'flexion contracture', 'shift and resect', 'inverted cruciform', 'Krackow classification', 'hypoplastic lateral condyle', 'peroneal nerve palsy', 'foot drop', 'posterior capsule release', 'windblown knees', 'recurvatum', 'augment'],
+  aliases: ['TKA', 'TKR', 'deformity correction', 'varus knee', 'bow leg', 'genu varum', 'valgus knee', 'knock knee', 'genu valgum', 'fixed flexion deformity', 'FFD', 'flexion contracture', 'shift and resect', 'inverted cruciform', 'Krackow classification', 'Ranawat classification', 'valgus knee TKR steps', 'lateral parapatellar approach', 'peroneal nerve palsy', 'hypoplastic lateral condyle', 'peroneal nerve palsy', 'foot drop', 'posterior capsule release', 'windblown knees', 'recurvatum', 'augment'],
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'Ranawat grades were read in a 2021 review (Alesi), not in Ranawat’s own paper. The step table for the valgus knee joins several sources. “Leave the outer side a little open” is common practice that we did not find in the opened books.',
     'Distal femoral depth in a flexion contracture is the main disagreement. Campbell adds 2 mm, then 2 mm more, and warns against raising the joint line by more than 4 mm. Scott goes up to 13 mm of bone (6 mm more than his usual 7 mm) for contractures over 45 degrees, and then expects to need a PCL-substituting or more constrained implant. Both are shown. Confirm which one your unit follows.',
     'Varus release: Insall & Scott and Campbell describe a stepwise medial release. Scott hardly ever releases the superficial MCL formally, and uses a smaller tray with shift and resect. Both are shown.',
     'Valgus release: Insall used the posterolateral capsule and iliotibial band (pie-crusting). Scott uses an inverted cross through the lateral retinaculum and iliotibial band. Campbell says that the order varies. All three avoid the LCL and popliteus where possible.',
@@ -138,6 +139,23 @@ export const tkaDeformityCorrection: Topic = {
           ['II', 'Type I, and the MCL is stretched', 'Release, then judge the MCL. It may need tightening or constraint'],
           ['III', 'Severe valgus with an abnormal upper tibia, for example after an osteotomy', 'Plan for the tibial deformity too']
         ], credit: 'Types: Krackow et al., in Insall & Scott ch. 150, p. 1702. The last column is our reading of the same chapter.' },
+        { t: 'table', caption: 'Valgus knee: Ranawat grades', head: ['Grade', 'Valgus and MCL', 'Implant'], rows: [
+          ['I (about 80%)', 'Under 10 degrees, corrects, MCL works', 'CR or PS'],
+          ['II (about 15%)', '10 to 20 degrees, MCL stretched but there', 'PS. CCK ready'],
+          ['III (about 5%)', 'Over 20 degrees, MCL does not work', 'Constrained or hinge']
+        ], credit: 'Ranawat grades as given by Alesi D, et al. Musculoskelet Surg. 2022;106:1–8.' },
+        { t: 'table', caption: 'Valgus knee from skin to closure', head: ['Step', 'Do', 'Because'], rows: [
+          ['Approach', 'Medial parapatellar for most. Lateral only if you are trained in it', 'You know the way, and it can be extended. The lateral way goes through the tight side but is harder'],
+          ['Inner side', 'Release as little as possible', 'The MCL is already long'],
+          ['Entry point', 'More medial, from the long film', 'The femur bows above the condyles'],
+          ['Distal cut', '3 to 5 degrees. Depth from the good inner side', 'A normal angle leaves the knee in valgus'],
+          ['Rotation', 'AP line or gap. Not the posterior condyles', 'The outer condyle is small at the back too'],
+          ['Release', 'Osteophytes, posterolateral capsule, iliotibial band by stab cuts. LCL and popliteus last', 'Inside-out (Ranawat): cut only what is tight'],
+          ['Insert', 'Thickness that steadies the inner side', 'Then match the outer side to it'],
+          ['Patella', 'Check with no thumb. Rotation first, lateral release last', 'It has lived on the outer side for years'],
+          ['Closing', 'Leave the outer side a little open if it is tight', 'Common practice in valgus. Check with your seniors'],
+          ['Recovery', 'Knee slightly bent, test the foot at once and for 2 days', 'The peroneal nerve has been stretched']
+        ], credit: 'Alesi 2022; Scott ch. 4; Insall & Scott ch. 150. Our summary.' },
         { t: 'table', caption: 'Flexion contracture left after surgery (Scott)', head: ['Left at the end', 'Verdict'], rows: [
           ['Up to 10 degrees', 'Accepted. Patients rarely complain'],
           ['10 to 15 degrees', 'Borderline'],
@@ -147,7 +165,7 @@ export const tkaDeformityCorrection: Topic = {
       detailed: [
         { t: 'p', text: 'Insall & Scott calls a varus knee moderate to severe above 15 to 20 degrees from the mechanical axis. The chapter itself says that this limit is arbitrary.' }
       ],
-      refs: ['insall-6e-ch150', 'scott-tka-3e-ch7']
+      refs: ['insall-6e-ch150', 'scott-tka-3e-ch7', 'alesi-2021-valgus', 'scott-tka-3e-ch4']
     },
     {
       kind: 'decision',

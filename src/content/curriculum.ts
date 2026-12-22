@@ -26,8 +26,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements', 'knee-xray-guide'],
       ['knee-oa', 'Knee OA', 'Cartilage degeneration, pathophysiology and deformity', 'knee-osteoarthritis'],
       ['tkr-indications', 'TKR indications', 'When to operate and when to wait', 'tkr-indications-guide'],
-      ['knee-oa-nonoperative', 'Non-operative management of knee OA'],
-      ['tkr-alternatives', 'Alternatives to TKR', 'UKA, HTO and other joint-preserving options']
+      ['knee-oa-nonoperative', 'Non-operative management of knee OA', 'Exercise, weight, tablets, braces and injections', 'knee-oa-nonoperative-guide'],
+      ['tkr-alternatives', 'Alternatives to TKR', 'UKA, HTO and other joint-preserving options', 'tkr-alternatives-guide']
     ]),
     cat('primary-tkr', 'Primary TKR: surgical principles', [
       ['tkr-approaches', 'TKR approaches', 'Exposure, positioning and surgical anatomy', 'tka-approaches'],
@@ -35,11 +35,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['tkr-rotation', 'Femoral rotation and tibial positioning', '', 'tka-component-rotation'],
       ['tkr-gap-balancing', 'Gap balancing', 'Flexion, extension and soft-tissue releases', 'tka-gap-balancing'],
       ['tkr-patella', 'Patella management and final checks', 'Patella and final intraoperative checks', 'tka-patella-final-checks'],
-      ['tkr-implant-designs', 'CR, PS, ultracongruent and constrained designs'],
+      ['tkr-implant-designs', 'CR, PS, ultracongruent and constrained designs', 'With DePuy, Zimmer and Stryker systems at a glance', 'tkr-implant-designs-guide'],
       ['tkr-deformity-correction', 'Varus, valgus and flexion contracture', 'Deformity correction', 'tka-deformity-correction'],
       ['tkr-cementing-closure', 'Tourniquet, cementing, fixation and closure', '', 'tkr-cementing-closure-guide'],
-      ['tkr-robotics-navigation', 'Robotics and computer-assisted navigation'],
-      ['tkr-troubleshooting', 'TKR intraoperative troubleshooting', 'Bone defects, ligament injury, fractures and component errors']
+      ['tkr-robotics-navigation', 'Robotics and computer-assisted navigation', '', 'tkr-robotics-navigation-guide'],
+      ['tkr-troubleshooting', 'TKR intraoperative troubleshooting', 'Bone defects, ligament injury, fractures and component errors', 'tkr-troubleshooting-guide']
     ]),
     cat('advanced-tkr', 'TKR complications and advanced assessment', [
       ['tkr-complications', 'TKR complications', 'Early and late'],
