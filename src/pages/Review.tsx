@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FULL_TOPICS, REF_MAP } from '../content';
 import { LIVE_CALCULATORS as CALCULATORS } from '../content/calculators';
+import { CLASSIFICATIONS } from '../content/classifications';
 import { Icon } from '../components/Icon';
 import { PageHead, SectionTitle } from '../components/ui';
 
@@ -15,10 +16,16 @@ const TOPIC_ITEMS: Item[] = FULL_TOPICS.map((t) => ({
   id: `t:${t.id}`, title: t.title, to: `/topic/${t.id}`, kind: t.format === 'guide' ? 'Guide' : 'Topic',
   sources: (t.refs ?? []).map((r) => REF_MAP[r]?.short ?? r), flags: t.verify ?? []
 }));
-const TOOL_ITEMS: Item[] = CALCULATORS.map((c) => ({
-  id: `c:${c.id}`, title: c.title, to: `/tools/${c.id}`, kind: 'Tool',
-  sources: c.refs.map((r) => REF_MAP[r]?.short ?? r), flags: c.check ?? []
-}));
+const TOOL_ITEMS: Item[] = [
+  ...CALCULATORS.map((c) => ({
+    id: `c:${c.id}`, title: c.title, to: `/tools/${c.id}`, kind: 'Tool',
+    sources: c.refs.map((r) => REF_MAP[r]?.short ?? r), flags: c.check ?? []
+  })),
+  ...CLASSIFICATIONS.map((c) => ({
+    id: `k:${c.id}`, title: c.title, to: `/classifications/${c.id}`, kind: 'Classification',
+    sources: c.refs.map((r) => REF_MAP[r]?.short ?? r), flags: c.check ?? []
+  }))
+];
 
 /**
  * ☰ → Review checklist: for every full topic and tool, the sources it rests on and the

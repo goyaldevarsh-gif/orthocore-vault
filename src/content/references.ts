@@ -788,6 +788,68 @@ export const REFERENCES: Reference[] = [
     id: 'aahks-txa-2018', short: 'AAHKS TXA CPG, J Arthroplasty 2018', kind: 'guideline', year: 2018,
     citation: 'Tranexamic acid use in total joint arthroplasty: clinical practice guideline endorsed by AAHKS, ASRA, AAOS, the Hip Society and the Knee Society. J Arthroplasty. 2018;33:3065–3069. Accessed from the AAHKS-hosted PDF, December 2026.',
     url: 'https://www.aahks.org/wp-content/uploads/2026/03/Tranexamic-Acid-CPG.pdf'
+  },
+  // ---------- Classifications and scores for knee and hip arthroplasty ----------
+  {
+    id: 'campbell-2021-ch3', short: 'Campbell ch. 3 (hip)', kind: 'textbook', year: 2021,
+    citation: 'Harkess JW, Crockarell JR Jr. Arthroplasty of the hip. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 3. Tables 3.2 (Vancouver), 3.8 (Paprosky acetabular), 3.9 (AAOS femoral) and text on Dorr, Crowe, Brooker and Lewinnek.'
+  },
+  {
+    id: 'rodriguez-merchan-revision-2015', short: 'Rodríguez-Merchán, Revision TJA', kind: 'textbook', year: 2015,
+    citation: 'Rodríguez-Merchán EC, ed. Revision Total Joint Arthroplasty. Cham: Springer; 2015. Chapter 2 (AORI bone defects of the knee) and chapter 5 (Paprosky acetabular and femoral defects).'
+  },
+  {
+    id: 'parvizi-pji-2014', short: 'Springer & Parvizi, PJI of the Hip and Knee', kind: 'textbook', year: 2014,
+    citation: 'Springer BD, Parvizi J, eds. Periprosthetic Joint Infection of the Hip and Knee. New York: Springer; 2014. Chapter 5 (MSIS criteria, Table 5.1), chapter 14 (infection types) and the Tsukayama classification as described in the chapter on prosthetic retention.'
+  },
+  {
+    id: 'parvizi-icm-2018', short: 'Parvizi, J Arthroplasty 2018 (ICM)', kind: 'consensus', year: 2018,
+    citation: 'Parvizi J, Tan TL, Goswami K, et al. The 2018 definition of periprosthetic hip and knee infection: an evidence-based and validated criteria. J Arthroplasty. 2018;33(5):1309–1314.e2.'
+  },
+  {
+    id: 'kellgren-lawrence-1957', short: 'Kellgren & Lawrence 1957', kind: 'review', year: 1957,
+    citation: 'Kellgren JH, Lawrence JS. Radiological assessment of osteo-arthrosis. Ann Rheum Dis. 1957;16(4):494–502.'
+  },
+  {
+    id: 'ahlback-1968', short: 'Ahlbäck 1968', kind: 'review', year: 1968,
+    citation: 'Ahlbäck S. Osteoarthrosis of the knee: a radiographic investigation. Acta Radiol Diagn (Stockh). 1968;Suppl 277:7–72.'
+  },
+  {
+    id: 'harris-1969', short: 'Harris, JBJS Am 1969', kind: 'review', year: 1969,
+    citation: 'Harris WH. Traumatic arthritis of the hip after dislocation and acetabular fractures: treatment by mold arthroplasty. An end-result study using a new method of result evaluation. J Bone Joint Surg Am. 1969;51(4):737–755.'
+  },
+  {
+    id: 'lewinnek-1978', short: 'Lewinnek, JBJS Am 1978', kind: 'review', year: 1978,
+    citation: 'Lewinnek GE, Lewis JL, Tarr R, Compere CL, Zimmerman JR. Dislocations after total hip-replacement arthroplasties. J Bone Joint Surg Am. 1978;60(2):217–220.'
+  },
+  {
+    id: 'insall-salvati-1971', short: 'Insall & Salvati 1971', kind: 'review', year: 1971,
+    citation: 'Insall J, Salvati E. Patella position in the normal knee joint. Radiology. 1971;101(1):101–104.'
+  },
+  {
+    id: 'macdessi-cpak-2021', short: 'MacDessi, Bone Joint J 2021 (CPAK)', kind: 'review', year: 2021,
+    citation: 'MacDessi SJ, Griffiths-Jones W, Harris IA, Bellemans J, Chen DB. Coronal Plane Alignment of the Knee (CPAK) classification. Bone Joint J. 2021;103-B(2):329–337.',
+    url: 'https://doi.org/10.1302/0301-620X.103B2.BJJ-2020-1050.R1'
+  },
+  {
+    id: 'crowe-1979', short: 'Crowe, JBJS Am 1979', kind: 'review', year: 1979,
+    citation: 'Crowe JF, Mani VJ, Ranawat CS. Total hip replacement in congenital dislocation and dysplasia of the hip. J Bone Joint Surg Am. 1979;61(1):15–23.'
+  },
+  {
+    id: 'brooker-1973', short: 'Brooker, JBJS Am 1973', kind: 'review', year: 1973,
+    citation: 'Brooker AF, Bowerman JW, Robinson RA, Riley LH Jr. Ectopic ossification following total hip replacement: incidence and a method of classification. J Bone Joint Surg Am. 1973;55(8):1629–1632.'
+  },
+  {
+    id: 'garden-1961', short: 'Garden, JBJS Br 1961', kind: 'review', year: 1961,
+    citation: 'Garden RS. Low-angle fixation in fractures of the femoral neck. J Bone Joint Surg Br. 1961;43-B(4):647–663.'
+  },
+  {
+    id: 'hartofilakidis-1996', short: 'Hartofilakidis, JBJS Am 1996', kind: 'review', year: 1996,
+    citation: 'Hartofilakidis G, Stamos K, Karachalios T, Ioannidis TT, Zacharakis N. Congenital hip disease in adults: classification of acetabular deficiencies and operative treatment with acetabuloplasty combined with total hip arthroplasty. J Bone Joint Surg Am. 1996;78(5):683–692.'
+  },
+  {
+    id: 'felix-1997', short: 'Felix, Clin Orthop 1997', kind: 'review', year: 1997,
+    citation: 'Felix NA, Stuart MJ, Hanssen AD. Periprosthetic fractures of the tibia associated with total knee arthroplasty. Clin Orthop Relat Res. 1997;(345):113–124.'
   }
 ];
 

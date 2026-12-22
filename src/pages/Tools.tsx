@@ -5,6 +5,7 @@ import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';
 import { drfCheck } from '../lib/drfCheck';
 import { LIVE_CALCULATORS as CALCULATORS, CALC_GROUPS } from '../content/calculators';
+import { CLASSIFICATIONS } from '../content/classifications';
 
 function Num({ label, unit, value, onChange }: { label: string; unit: string; value: number; onChange: (n: number) => void }) {
   return (
@@ -52,6 +53,10 @@ export function ToolsPage() {
   return (
     <div className="page">
       <PageHead title="Clinical Tools" sub="Scores, classifications and calculators for knee and hip arthroplasty." />
+      <section id="t-classifications">
+        <h2 className="h2"><Icon name="ListTree" size={18} /> Classifications</h2>
+        <div className="list-card"><RowLink to="/classifications" title="All classifications" sub={`${CLASSIFICATIONS.length} for the knee and hip: arthritis grades, bone loss, fractures, infection`} /></div>
+      </section>
       <section id="t-calculators" className={s === 'calculators' ? 'highlight' : ''}>
         <h2 className="h2"><Icon name="Calculator" size={18} /> Calculators and scores</h2>
         {CALC_GROUPS.map((g) => {
@@ -65,7 +70,6 @@ export function ToolsPage() {
           );
         })}
       </section>
-      <p className="tiny muted">Knee and hip arthroplasty scores and classifications (KSS, Oxford, HHS, Kellgren–Lawrence, Vancouver, AORI and more) are added as topics are built.</p>
     </div>
   );
 }

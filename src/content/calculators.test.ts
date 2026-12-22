@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad, ottawaKnee, wellsDvt, beighton, nhfs } from './calculators';
+import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad, ottawaKnee, wellsDvt, beighton, nhfs, cpak, insallSalvati, cupPosition, icm2018, msis2011, allowableBloodLoss, harrisHip } from './calculators';
 import { REF_MAP } from './references';
 
 describe('calculator registry', () => {
@@ -151,5 +151,62 @@ describe('spine tools', () => {
   it('NHFS sums to a maximum of 10', () => {
     expect(nhfs({ age: 4, male: 1, hb: 1, amts: 1, inst: 1, comorb: 1, malig: 1 })?.value).toBe('NHFS 10 of 10');
     expect(nhfs({ age: 3, male: 0, hb: 0, amts: 0, inst: 0, comorb: 0, malig: 0 })?.value).toBe('NHFS 3 of 10');
+  });
+});
+
+describe('arthroplasty tools', () => {
+  it('CPAK: the nine types', () => {
+    expect(cpak({ mldfa: 87, mpta: 87 })?.value).toBe('CPAK II'); // aHKA 0, JLO 174: neutral, apex distal (most common)
+    expect(cpak({ mldfa: 90, mpta: 90 })?.value).toBe('CPAK V'); // aHKA 0, JLO 180
+    expect(cpak({ mldfa: 90, mpta: 84 })?.value).toBe('CPAK I'); // aHKA -6, JLO 174
+    expect(cpak({ mldfa: 84, mpta: 90 })?.value).toBe('CPAK III'); // aHKA +6, JLO 174
+    expect(cpak({ mldfa: 93, mpta: 87 })?.value).toBe('CPAK IV'); // aHKA -6, JLO 180
+    expect(cpak({ mldfa: 87, mpta: 93 })?.value).toBe('CPAK VI'); // aHKA +6, JLO 180
+    expect(cpak({ mldfa: 96, mpta: 90 })?.value).toBe('CPAK VII'); // aHKA -6, JLO 186
+    expect(cpak({ mldfa: 93, mpta: 93 })?.value).toBe('CPAK VIII'); // aHKA 0, JLO 186
+    expect(cpak({ mldfa: 90, mpta: 96 })?.value).toBe('CPAK IX'); // aHKA +6, JLO 186
+  });
+  it('CPAK: ±2° is still neutral, and 177 and 183 are neutral joint lines', () => {
+    expect(cpak({ mldfa: 88, mpta: 86 })?.value).toBe('CPAK II'); // aHKA -2
+    expect(cpak({ mldfa: 89, mpta: 88 })?.value).toBe('CPAK V'); // aHKA -1, JLO 177
+    expect(cpak({ mldfa: 92, mpta: 91 })?.value).toBe('CPAK V'); // aHKA -1, JLO 183
+  });
+  it('Insall–Salvati limits', () => {
+    expect(insallSalvati({ lt: 40, lp: 40 })?.tone).toBe('ok');
+    expect(insallSalvati({ lt: 50, lp: 40 })?.headline).toMatch(/alta/);
+    expect(insallSalvati({ lt: 30, lp: 40 })?.headline).toMatch(/baja/);
+  });
+  it('cup position: Lewinnek and posture range', () => {
+    expect(cupPosition({ inc: 40, ante: 15, mobility: 0 })?.tone).toBe('ok');
+    expect(cupPosition({ inc: 55, ante: 15, mobility: 0 })?.tone).toBe('warn');
+    expect(cupPosition({ inc: 40, ante: 15, mobility: 1 })?.value).toBe('Lewinnek only');
+    expect(cupPosition({ inc: 40, ante: 15, mobility: 0, stem: 20 })?.lines.some((l) => l.includes('35°'))).toBe(true);
+  });
+  const z = { culture2: 0, sinus: 0, crp: 0, esr: 0, swbc: 0, defensin: 0, pmn: 0, scrp: 0 };
+  it('ICM 2018 thresholds: 6 infected, 2 to 5 possible, 0 to 1 not infected', () => {
+    expect(icm2018({ ...z, esr: 1 })?.headline).toMatch(/not infected/);
+    expect(icm2018({ ...z, crp: 1 })?.headline).toMatch(/possibly/);
+    expect(icm2018({ ...z, crp: 1, swbc: 1, esr: 1 })?.value).toBe('Score 6');
+    expect(icm2018({ ...z, crp: 1, swbc: 1, esr: 1 })?.headline).toMatch(/infected/);
+    expect(icm2018({ ...z, sinus: 1 })?.value).toBe('Infected');
+    expect(icm2018({ crp: 1, esr: 1, swbc: 1, defensin: 1, pmn: 1, scrp: 1, culture2: 0, sinus: 0 })?.value).toBe('Score 12');
+  });
+  it('MSIS 2011: major, or four of six', () => {
+    const m = { msinus: 0, mtwo: 0, mserum: 0, mswbc: 0, mpmn: 0, mpus: 0, mone: 0, mhist: 0 };
+    expect(msis2011({ ...m, mserum: 1, mswbc: 1, mpmn: 1 })?.tone).toBe('ok');
+    expect(msis2011({ ...m, mserum: 1, mswbc: 1, mpmn: 1, mone: 1 })?.value).toBe('PJI');
+    expect(msis2011({ ...m, mtwo: 1 })?.value).toBe('PJI');
+  });
+  it('allowable blood loss uses the Gross formula', () => {
+    // 70 kg male: EBV 5250; Hb 14 -> 10: 5250 x 4 / 12 = 1750
+    expect(allowableBloodLoss({ wt: 70, sex: 75, hi: 14, hf: 10 })?.value).toBe('1750 mL');
+    expect(allowableBloodLoss({ wt: 70, sex: 75, hi: 10, hf: 10 })).toBeNull();
+  });
+  it('Harris Hip Score adds to 100 for a perfect hip and bands correctly', () => {
+    const best = { pain: 44, limp: 11, support: 11, distance: 11, stairs: 4, shoes: 4, sitting: 5, transport: 1, deform: 1, flex: 110, abd: 20, er: 15, add: 15 };
+    const total = Number(harrisHip(best)?.value?.replace('HHS ', ''));
+    expect(total).toBeGreaterThanOrEqual(100);
+    expect(total).toBeLessThanOrEqual(100.6);
+    expect(harrisHip({ ...best, pain: 10, limp: 0, support: 0, distance: 2, stairs: 0, shoes: 0, sitting: 0, transport: 0, deform: 0, flex: 40, abd: 5, er: 0, add: 0 })?.tone).toBe('warn');
   });
 });

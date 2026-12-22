@@ -1,5 +1,6 @@
 import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
+import { CLASSIFICATIONS } from '../content/classifications';
 import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP, CATEGORIES } from '../content';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
@@ -66,6 +67,7 @@ function build(): Doc[] {
     }
   }
   for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} calculator score`) }));
+  for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', id: `cls-${c.id}`, title: c.title, sub: `Classification · ${c.sub}`, to: `/classifications/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
   for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
   for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
