@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-22-mistakes', date: '2026-12-22', kind: 'App', title: 'Common mistakes, and Next / Previous', text: 'Every knee and hip topic now lists three common mistakes in Quick: what goes wrong and what to do instead. Next and Previous at the end of each topic let you read them in order.', topic: 'tka-patella-final-checks' },
   { id: 'n-2026-12-22-why', date: '2026-12-22', kind: 'App', title: 'Tap the “i” to see why', text: 'Rules and key numbers in all knee and hip topics now have a small “i” button. Tap it to read the basic reason behind the rule.' },
   { id: 'n-2026-12-22-modes', date: '2026-12-22', kind: 'App', title: 'Quick and Detailed are now clearly different', text: 'Quick is short: key numbers, one tool, red flags, one figure and memory lines, with the rest on tap. Detailed is the full topic, with every section open.' },
   { id: 'n-2026-12-22-tka-batch1', date: '2026-12-22', kind: 'New topic', title: 'Four new knee replacement topics', text: 'Surgical approaches, femoral rotation and tibial position, gap balancing and releases, and patella with final checks and rehabilitation. Each has memory lines, “if this, then that” cards and step-by-step ladders, with figures from Campbell, Insall & Scott and Scott.', topic: 'tka-gap-balancing' },

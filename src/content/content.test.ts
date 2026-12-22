@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { TOPICS, ALL_FULL_TOPICS as FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
 import { WHY } from './why';
 import { GLANCE } from './visuals';
+import { MISTAKES, TRACKS } from './mistakes';
+import { VISIBLE_TOPIC_IDS } from './scope';
 import type { Block } from './types';
 
 const blocksOf = (t: (typeof TOPICS)[number]): Block[] => (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
@@ -144,5 +146,13 @@ describe('gap grid', () => {
       }
     }
     for (const k of Object.keys(WHY)) expect(inUse.has(k), `not shown anywhere: "${k}"`).toBe(true);
+  });
+  it('every visible topic has three common mistakes, a figure from its own page, and a place in the reading order', () => {
+    expect(TRACKS.flatMap((t) => t.ids).sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
+    for (const id of VISIBLE_TOPIC_IDS) {
+      const m = MISTAKES[id];
+      expect(m?.items.length, id).toBe(3);
+      if (m.src) expect(blocksOf(TOPICS.find((t) => t.id === id)!).some((b) => b.t === 'figure' && b.src === m.src), `${id}: ${m.src}`).toBe(true);
+    }
   });
 });
