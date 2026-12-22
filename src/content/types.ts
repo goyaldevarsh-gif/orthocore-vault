@@ -37,7 +37,7 @@ export type Block =
   /** "Why it matters": fundamentals tied to a clinical decision. */
   | { t: 'why'; text: string; always?: boolean }
   /** A figure from a published source, stored in public/figures/. Credit line is mandatory. */
-  | { t: 'figure'; src: string; caption: string; credit: string; always?: boolean }
+  | { t: 'figure'; src: string; caption: string; credit: string; always?: boolean; /** Key picture: stays in Quick even when the topic has a Quick card. */ quick?: boolean }
   /** A figure we still need: shown as a clear placeholder until the owner supplies it. */
   | { t: 'figneed'; what: string; suggest: string; always?: boolean }
   | { t: 'steps'; items: { title: string; text?: string }[]; always?: boolean }

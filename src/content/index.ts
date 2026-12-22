@@ -70,23 +70,34 @@ import { pinSiteCare } from './topics/pin-site-care';
 import { npwt } from './topics/npwt';
 import { postopFever } from './topics/postop-fever';
 import { STUB_TOPICS, CATEGORIES as ALL_CATEGORIES, CATEGORY_MAP } from './taxonomy';
-import { HIDDEN_TOPIC_IDS } from './hidden';
+import { VISIBLE_TOPIC_IDS, VISIBLE_CATEGORY_IDS, LIVE_PATHWAY_IDS, LIVE_GUIDELINE_IDS } from './scope';
+import { GUIDELINES as ALL_GUIDELINES } from './guidelines';
+import { PATHWAYS as ALL_PATHWAYS } from './pathways';
+import { EVIDENCE as ALL_EVIDENCE } from './evidence';
 
 /** Every built topic, including those hidden at launch (used by content tests). */
 export const ALL_FULL_TOPICS: Topic[] = [tkaBoneCutsAlignment, distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, hipAvn, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, kneeOA, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
 const fullIds = new Set(ALL_FULL_TOPICS.map((t) => t.id));
-export { HIDDEN_TOPIC_IDS };
-export const isVisibleTopic = (id: string) => !HIDDEN_TOPIC_IDS.has(id);
-/** Launch topics shown in the app. */
+/** Built topics that are archived (kept in the repo, not shown). */
+export const HIDDEN_TOPIC_IDS: ReadonlySet<string> = new Set(ALL_FULL_TOPICS.filter((t) => !VISIBLE_TOPIC_IDS.has(t.id)).map((t) => t.id));
+export { VISIBLE_TOPIC_IDS };
+export const isVisibleTopic = (id: string) => VISIBLE_TOPIC_IDS.has(id);
+/** Built topics shown in the app. */
 export const FULL_TOPICS: Topic[] = ALL_FULL_TOPICS.filter((t) => isVisibleTopic(t.id));
+/** Only built topics are shown; planned (stub) topics stay out until they are written. */
 export const TOPICS: Topic[] = FULL_TOPICS;
-/** Lookup by id covers hidden and planned topics too, so old links and saved items never break. */
+/** Lookup by id covers archived and planned topics too, so old links and saved items never break. */
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries([...ALL_FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))].map((t) => [t.id, t]));
 
-/** Only categories that still have a launch topic. */
-export const CATEGORIES = ALL_CATEGORIES.filter((c) => TOPICS.some((t) => t.category === c.id));
+/** Only the live categories. */
+export const CATEGORIES = ALL_CATEGORIES.filter((c) => VISIBLE_CATEGORY_IDS.has(c.id));
 
 export const topicsIn = (category: string) => TOPICS.filter((t) => t.category === category);
+
+/** Live (shown) lists. The full lists stay in their files, and every id still resolves for old links. */
+export const LIVE_GUIDELINES = ALL_GUIDELINES.filter((g) => LIVE_GUIDELINE_IDS.has(g.id));
+export const LIVE_PATHWAYS = ALL_PATHWAYS.filter((p) => LIVE_PATHWAY_IDS.has(p.id));
+export const LIVE_EVIDENCE = ALL_EVIDENCE.filter((e) => e.topics.some(isVisibleTopic));
 
 export { CATEGORY_MAP };
 export { REFERENCES, REF_MAP } from './references';

@@ -25,11 +25,11 @@ const hasOwnDetailed = (s: Section) => (s.detailed ?? []).length > 0;
 /**
  * Quick view when the topic opens with a Quick card: the card is the summary, so each section keeps
  * only red-flag boxes (warnings, pearls) and the tables and figures of classification and decision
- * sections. Sections with nothing left are hidden.
+ * sections. A figure marked `quick` stays in any section. Sections with nothing left are hidden.
  */
 function underCard(s: Section): Block[] {
   const all = [...s.quick, ...(hasOwnDetailed(s) ? (s.detailed ?? []).filter((b) => b.always) : [])];
-  return all.filter((b) => b.t === 'warn' || b.t === 'pearl' || ((b.t === 'figure' || b.t === 'table') && KEEP_VISUALS.includes(s.kind)));
+  return all.filter((b) => (b.t === 'figure' && b.quick) || b.t === 'warn' || b.t === 'pearl' || ((b.t === 'figure' || b.t === 'table') && KEEP_VISUALS.includes(s.kind)));
 }
 
 /** Blocks of a section shown in a reading mode. */

@@ -10,7 +10,7 @@ export function CategoryPage() {
   const topics = topicsIn(c.id);
   return (
     <div className="page">
-      <PageHead back eyebrow={c.area === 'trauma' ? 'Trauma Orthopaedics' : 'Cold Orthopaedics'} title={c.title} sub={c.subtitle} />
+      <PageHead back eyebrow="Knee & Hip Arthroplasty" title={c.title} sub={c.subtitle} />
       {(c.regions ?? []).map((r) => {
         const list = topics.filter((t) => t.region === r);
         if (!list.length) return null;

@@ -53,16 +53,15 @@ export function HomePage() {
       <div className="home-search h3-search h4-search" data-tour="search">
         <button type="button" className="hs-main" onClick={() => nav('/search')} aria-label="Search">
           <Icon name="Search" size={22} style={{ color: 'var(--teal)' }} />
-          <span className="h3-ph">Search topics, fractures…</span>
+          <span className="h3-ph">Search knee, hip, TKA, THA…</span>
         </button>
         <VoiceButton onText={(t) => nav(`/search?q=${encodeURIComponent(t)}`)} />
       </div>
 
       <Link to="/ai" data-tour="ai" className="h4-ai"><Icon name="Sparkles" size={18} /><b>Ask OrthoCore AI</b><Icon name="ChevronRight" size={20} /></Link>
 
-      <nav aria-label="Departments" className="h4-doors" data-tour="areas">
-        <Link to="/trauma" className="h4-door trauma"><span className="h4-dico"><Icon name="Bone" size={18} /></span><b>Trauma</b></Link>
-        <Link to="/cold" className="h4-door cold"><span className="h4-dico"><Icon name="Activity" size={18} /></span><b>Cold</b></Link>
+      <nav aria-label="Track" className="h4-doors" data-tour="areas">
+        <Link to="/arthroplasty" className="h4-door cold"><span className="h4-dico"><Icon name="Bone" size={18} /></span><b>Knee &amp; Hip Arthroplasty</b></Link>
       </nav>
 
       {recent.length > 0 && (

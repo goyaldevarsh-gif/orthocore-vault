@@ -18,35 +18,27 @@ export interface Glance { tagline: string; blocks: VBlock[]; from: string }
 
 export const GLANCE: Record<string, Glance> = {
   'tka-bone-cuts-alignment': {
-    tagline: 'Two cuts make a straight limb: femur in 5 to 7 degrees valgus, tibia square. Then balance the gaps.',
-    from: 'Key points, Quick card, Surgical Management, Treatment Decision (Campbell ch. 7, Scott TKA manual ch. 2).',
+    tagline: 'Make the limb straight, then make the gaps equal.',
+    from: 'Key points, Treatment Decision, Surgical Management (Campbell ch. 7, Scott ch. 2).',
     blocks: [
       { k: 'stats', items: [
-        { v: '5–7°', l: 'Valgus of the distal femoral cut (femoral shaft to mechanical axis)', tone: 'op' },
-        { v: '90°', l: 'Tibial cut to the tibial mechanical axis in the coronal plane', tone: 'op' },
-        { v: '~3°', l: 'External rotation of the femoral component off the posterior condyles to start', tone: 'info' },
-        { v: '>5°', l: 'Tibial varus: components in more than this tend to subside into more varus', tone: 'danger' }
+        { v: '5–7°', l: 'Valgus of the distal femoral cut', tone: 'op' },
+        { v: '90°', l: 'Tibial cut to its mechanical axis', tone: 'op' },
+        { v: '3°', l: 'Femoral external rotation from the posterior condyles', tone: 'info' },
+        { v: '8–10 mm', l: 'Tibial depth, measured from the good side', tone: 'info' }
       ] },
-      { k: 'sequence', title: 'The cuts, in order', items: [
-        'Canal entry: 1 cm above the PCL origin, 1–2 mm medial to the Whiteside line',
-        'Distal femoral cut in 5–7° valgus',
-        'Size the femur, set rotation (gap balanced)',
-        'Anterior, posterior and chamfer cuts',
-        'Tibial cut: square, about 5° posterior slope',
-        'Trials: check flexion and extension gaps'
-      ] },
-      { k: 'flow', title: 'Trial gaps: what to change', steps: [
-        { q: 'Extension and flexion gaps with the thinnest insert', branches: [
-          { label: 'Both loose', text: 'Thicker tibial insert.', tone: 'ok' },
-          { label: 'Both tight', text: 'Cut more tibia.', tone: 'ok' },
-          { label: 'Extension tighter', text: 'Cut about 2 mm more distal femur.', tone: 'op' },
-          { label: 'Flexion tighter, PCL kept', text: 'More slope (not above 10°), release the PCL, or downsize the femur without notching.', tone: 'warn' }
+      { k: 'flow', title: 'Trial in. What do the gaps show?', steps: [
+        { q: 'Compare flexion and extension', note: 'Remove all osteophytes first', branches: [
+          { label: 'Both loose', text: 'Thicker insert.', tone: 'ok' },
+          { label: 'Both tight', text: 'Remove more tibia.', tone: 'ok' },
+          { label: 'Tight in extension only', text: 'Remove more distal femur, or release the posterior capsule.', tone: 'op' },
+          { label: 'Tight in flexion only', text: 'Smaller femoral component, more slope, or release a tight PCL.', tone: 'warn' }
         ] }
       ] },
-      { k: 'cards', title: 'Common mistakes', items: [
-        { icon: 'TriangleAlert', title: 'Entry at the notch centre', text: 'A 7° bushing becomes 9–10° of valgus.', tone: 'danger' },
-        { icon: 'Bone', title: 'Anterior notching', text: 'Precut the trochlea. If the cut would notch, recut in a little flexion.', tone: 'warn' },
-        { icon: 'Ruler', title: 'Slope on an upsloping tibia', text: 'After osteotomy or fracture, add none.', tone: 'warn' }
+      { k: 'cards', title: 'Three classic errors', items: [
+        { icon: 'TriangleAlert', title: 'Rod in the exact centre of the notch', text: 'A 7° guide then cuts 9–10° of valgus. Enter slightly medial.', tone: 'danger' },
+        { icon: 'Bone', title: 'Trusting the posterior condyles in a valgus knee', text: 'The small lateral condyle leaves the component internally rotated.', tone: 'danger' },
+        { icon: 'Ruler', title: 'Adding slope twice', text: 'Many inserts already contain 3°. Check the implant guide.', tone: 'warn' }
       ] }
     ]
   },

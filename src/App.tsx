@@ -1,6 +1,6 @@
 import { CalcPage } from './pages/Calc';
 import { ReviewPage } from './pages/Review';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { HomePage } from './pages/Home';
 import { ExplorePage } from './pages/Explore';
@@ -26,8 +26,9 @@ export function App() {
         <Route element={<Shell />}>
           <Route index element={<HomePage />} />
           <Route path="explore" element={<ExplorePage />} />
-          <Route path="trauma" element={<AreaPage area="trauma" />} />
-          <Route path="cold" element={<AreaPage area="cold" />} />
+          <Route path="arthroplasty" element={<AreaPage />} />
+          <Route path="trauma" element={<Navigate to="/arthroplasty" replace />} />
+          <Route path="cold" element={<Navigate to="/arthroplasty" replace />} />
           <Route path="c/:id" element={<CategoryPage />} />
           <Route path="topic/:id" element={<TopicPage />} />
           <Route path="search" element={<SearchPage />} />

@@ -507,7 +507,7 @@ export const REFERENCES: Reference[] = [
   },
   {
     id: 'campbell-2021-ch7', short: 'Campbell ch. 7 (knee)', kind: 'textbook', year: 2021,
-    citation: 'Mihalko WM. Arthroplasty of the knee. In: Azar FM, Canale ST, Beaty JH, eds. Campbell’s Operative Orthopaedics. Philadelphia: Elsevier; 2021: chapter 7, pp. 417 ff.'
+    citation: 'Mihalko WM. Arthroplasty of the knee. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 7.'
   },
   {
     id: 'apley10-ch19', short: 'Apley 10e, ch. 19', kind: 'textbook', year: 2018,

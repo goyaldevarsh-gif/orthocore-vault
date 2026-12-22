@@ -1,0 +1,17 @@
+/**
+ * Live scope (Dec 2026 pivot): OrthoCore Vault is now knee and hip arthroplasty only.
+ * Everything else (trauma, spine, shoulder, paediatrics, sports, ...) is fully built and kept in the repo,
+ * but is not shown in Home, menu, search, categories, tools, pathways, guidelines, evidence or Topic of the Day.
+ * It is saved, not deleted. To bring something back, add its id to the matching list below.
+ * (Before this pivot, 18 niche topics were hidden by a deny-list; see git history of this file.)
+ */
+export const VISIBLE_TOPIC_IDS: ReadonlySet<string> = new Set([
+  'knee-osteoarthritis', 'hip-osteoarthritis-tha', 'hip-avn', 'tka-bone-cuts-alignment'
+]);
+
+/** Categories shown in the app. Planned (stub) topics are not shown until built. */
+export const VISIBLE_CATEGORY_IDS: ReadonlySet<string> = new Set(['knee-arthroplasty', 'hip-arthroplasty']);
+
+export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt']);
+export const LIVE_PATHWAY_IDS: ReadonlySet<string> = new Set(['knee-surgery-pathway', 'hip-pain-pathway', 'hip-oa-treatment', 'avn-pathway']);
+export const LIVE_GUIDELINE_IDS: ReadonlySet<string> = new Set(['g-nice-ng226', 'g-nice-ng89', 'g-nice-ng125']);

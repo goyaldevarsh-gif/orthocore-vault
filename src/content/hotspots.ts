@@ -8,11 +8,17 @@
 export interface Hotspot { x: number; y: number; w: number; h: number; tag: string; title: string; text: string; kind?: 'panel' | 'label' }
 
 export const HOTSPOTS: Record<string, Hotspot[]> = {
+  'figures/campbell-7-41-rotation-axes.webp': [
+    { x: 33, y: 7, w: 14, h: 12, tag: 'AP', title: 'AP axis (Whiteside line)', text: 'Bottom of the trochlear sulcus to the top of the intercondylar notch. Cut at 90 degrees to it.', kind: 'label' },
+    { x: 77, y: 51, w: 13, h: 12, tag: 'epi', title: 'Epicondylar axis', text: 'Between the medial and lateral epicondyles. Cut parallel to it.', kind: 'label' },
+    { x: 77, y: 75, w: 13, h: 11, tag: 'x', title: 'Resection line', text: 'The posterior femoral cut. About 3 degrees external to the posterior condylar axis on average.', kind: 'label' },
+    { x: 77, y: 89, w: 13, h: 11, tag: 'PC', title: 'Posterior condylar axis', text: 'Along the back of both condyles. Misleading if the lateral condyle is hypoplastic.', kind: 'label' }
+  ],
   'figures/campbell-7-18-limb-axes.webp': [
-    { x: 58, y: 3, w: 16, h: 9, tag: '6°', title: 'Femoral shaft to mechanical axis', text: 'The anatomic axis of the femur is 6 degrees from the mechanical axis of the limb (and 9 degrees from true vertical).', kind: 'label' },
+    { x: 58, y: 6, w: 16, h: 6, tag: '6°', title: 'Femoral shaft to mechanical axis', text: 'The anatomic axis of the femur is 6 degrees from the mechanical axis of the limb (and 9 degrees from true vertical).', kind: 'label' },
     { x: 24, y: 34, w: 16, h: 8, tag: '3°', title: 'Mechanical axis to vertical', text: 'The mechanical axis is in 3 degrees of valgus from the vertical axis of the body.', kind: 'label' },
     { x: 46, y: 34, w: 16, h: 8, tag: '9°', title: 'Femoral shaft to vertical', text: 'The femoral anatomic axis is 9 degrees of valgus from true vertical.', kind: 'label' },
-    { x: 37, y: 55, w: 16, h: 8, tag: '90°', title: 'Transverse knee axis', text: 'The knee axis is square to the mechanical axis.', kind: 'label' },
+    { x: 37, y: 55, w: 16, h: 8, tag: '90°', title: 'Transverse knee axis', text: 'The transverse knee axis is at 90 degrees to the vertical axis of the body.', kind: 'label' },
     { x: 25, y: 70, w: 16, h: 8, tag: '3°', title: 'Tibia to vertical', text: 'The anatomic axis of the tibia lies in 2 to 3 degrees of varus from vertical.', kind: 'label' },
     { x: 45, y: 70, w: 16, h: 8, tag: '3°', title: 'Tibia to vertical', text: 'The anatomic axis of the tibia lies in 2 to 3 degrees of varus from vertical.', kind: 'label' }
   ],
