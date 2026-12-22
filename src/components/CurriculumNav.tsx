@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CURRICULUM, isLive, PLACE_BY_ID, PLACE_OF_PAGE, searchCurriculum, topicLink, topicsOf, type CurriculumTopic, type NavHit } from '../content/curriculum';
+import { CURRICULUM, isLive, PLACE_BY_ID, PLACE_OF_PAGE, searchCurriculum, topicLink, topicsOf, type CurriculumSection, type CurriculumTopic, type NavHit } from '../content/curriculum';
 import { tallyText, useProgress, type Status } from '../lib/progress';
 import { read, useStored, write } from '../lib/storage';
 import { useStore } from '../lib/store';
@@ -51,9 +51,16 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
     );
   };
 
+  const rulesRow = (s: CurriculumSection) => s.rules && (
+    <Link to={`/topic/${s.rules.page}`} className={`cn-topic cn-rules${here === s.rules.page ? ' on' : ''}`} aria-current={here === s.rules.page ? 'page' : undefined} onClick={onPick}>
+      <Icon name="Star" size={15} /><span className="cn-t">{s.rules.title}</span>
+    </Link>
+  );
+
   const hitRow = (h: NavHit) => {
     if (h.kind === 'topic') return topicRow(h.place.topic, `${h.place.section.title} · ${h.place.category.title}`);
     if (h.kind === 'lesson') return <Link to={h.to} className="cn-topic" onClick={onPick}><Icon name="FileText" size={15} className="muted" /><span className="cn-t">{h.title}<small>{h.place.topic.title}</small></span></Link>;
+    if (h.kind === 'rules') return rulesRow(h.section);
     return (
       <button type="button" className="cn-topic" onClick={() => reveal(h.section.id, ...(h.kind === 'category' ? [h.category.id] : []))}>
         <Icon name="ListTree" size={15} className="muted" /><span className="cn-t">{h.kind === 'section' ? h.section.title : h.category.title}<small>{h.kind === 'section' ? 'Section' : h.section.title}</small></span>
@@ -91,6 +98,7 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
                     <Icon name="ChevronRight" size={16} className="cn-chev" />
                   </button>
                   <ul className="cn-l2" id={`${uid}-${s.id}`} hidden={!so}>
+                    {so && s.rules && <li>{rulesRow(s)}</li>}
                     {so && s.categories.map((c, i) => {
                       const co = open.includes(c.id);
                       return (

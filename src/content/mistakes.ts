@@ -1,3 +1,5 @@
+import { PACKS } from './packs';
+
 /**
  * Common mistakes, three per topic, shown in Quick. Every line restates something in the same topic; `from` names its source.
  * `src` is a figure that the same topic already shows, so its caption and credit are reused.
@@ -6,6 +8,7 @@ export interface Mistake { wrong: string; leads: string; instead: string }
 export interface MistakeSet { items: Mistake[]; src?: string; from: string }
 
 export const MISTAKES: Record<string, MistakeSet> = {
+  ...Object.fromEntries(PACKS.map((x) => [x.topic.id, x.mistakes])),
   'tka-approaches': {
     items: [
       { wrong: 'Bending a stiff knee by force', leads: 'The patellar tendon peels off the tubercle.', instead: 'Rotate the tibia outward. Do a quadriceps snip early.' },
@@ -58,15 +61,6 @@ export const MISTAKES: Record<string, MistakeSet> = {
     ],
     src: 'figures/insall-145-29-patellar-errors-xray.webp',
     from: 'Insall & Scott ch. 145, 150; Campbell ch. 7; Scott ch. 5.'
-  },
-  'knee-osteoarthritis': {
-    items: [
-      { wrong: 'Judging the joint on a lying film', leads: 'The cartilage loss looks milder than it is.', instead: 'Ask for a standing film.' },
-      { wrong: 'Not examining the hip', leads: 'Hip disease is missed, because it can present as knee pain.', instead: 'Check hip rotation in every painful knee.' },
-      { wrong: 'Choosing surgery by X-ray grade', leads: 'X-ray grade matches symptoms poorly.', instead: 'Decide on symptoms, function and failed non-surgical care.' }
-    ],
-    src: 'figures/apley-20-32-knee-oa-standing.webp',
-    from: 'NICE NG226; Apley 10e ch. 20.'
   },
   'hip-osteoarthritis-tha': {
     items: [

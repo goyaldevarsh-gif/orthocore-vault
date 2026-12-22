@@ -526,6 +526,68 @@ export const REFERENCES: Reference[] = [
     citation: 'Scott RD. Flexion contracture associated with total knee arthroplasty. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 7.'
   },
   {
+    id: 'insall-6e-ch1', short: 'Insall & Scott, ch. 1', kind: 'textbook', year: 2018,
+    citation: 'Clarke HD, Kransdorf MJ, Conley CR, Pedersen HB, Scott WN. Anatomy. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 1.'
+  },
+  {
+    id: 'insall-6e-ch3', short: 'Insall & Scott, ch. 3', kind: 'textbook', year: 2018,
+    citation: 'Jones JB, Althaus A, Hochfelder JP, Reish TG, Long WJ, Nett MP, et al. Clinical examination of the knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 3.'
+  },
+  {
+    id: 'insall-6e-ch5', short: 'Insall & Scott, ch. 5', kind: 'textbook', year: 2018,
+    citation: 'Madoff SD, Burak JS, Math KR, Walz DM. Knee imaging techniques and normal anatomy. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 5.'
+  },
+  {
+    id: 'insall-6e-ch25', short: 'Insall & Scott, ch. 25', kind: 'textbook', year: 2018,
+    citation: 'Maniar RN, Singhi T, Maniar PR. The Asian knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 25.'
+  },
+  {
+    id: 'insall-6e-ch72', short: 'Insall & Scott, ch. 72', kind: 'textbook', year: 2018,
+    citation: 'Rosenthal PB. Knee osteoarthritis. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 72.'
+  },
+  {
+    id: 'insall-6e-ch120', short: 'Insall & Scott, ch. 120', kind: 'textbook', year: 2018,
+    citation: 'Naseer ZA, Okafor L, Kuwabara A, Khanuja HS. Nonoperative treatment of knee arthritis. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 120.'
+  },
+  {
+    id: 'insall-6e-ch122', short: 'Insall & Scott, ch. 122', kind: 'textbook', year: 2018,
+    citation: 'Cerciello S, Lustig S, Servien E, Neyret P. Osteotomy for the arthritic knee: a European perspective. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 122.'
+  },
+  {
+    id: 'insall-6e-ch123', short: 'Insall & Scott, ch. 123', kind: 'textbook', year: 2018,
+    citation: 'Brekke AC, Noble PC, Rodriguez-Quintana D, Parsley BS, Mathis KB. Scoring systems and their validation for the arthritic knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 123.'
+  },
+  {
+    id: 'insall-6e-ch125', short: 'Insall & Scott, ch. 125', kind: 'textbook', year: 2018,
+    citation: 'Rachala SR, Sierra RJ. Unicompartmental, bicompartmental, or tricompartmental arthritis of the knee: algorithm for surgical management. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 125.'
+  },
+  {
+    id: 'apley10-ch20-exam', short: 'Apley 10e, ch. 20', kind: 'textbook', year: 2018,
+    citation: 'The knee: clinical assessment (chapter 20, pp. 569–598). In: Blom A, Warwick D, Whitehouse M, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018.'
+  },
+  {
+    id: 'hoppenfeld-exam-knee', short: 'Hoppenfeld, knee examination', kind: 'textbook', year: 1976,
+    citation: 'Hoppenfeld S. Physical Examination of the Spine and Extremities. Examination of the knee.'
+  },
+  {
+    id: 'measure-msk-ch13', short: 'Measurements in MSK Radiology, ch. 13', kind: 'textbook', year: 2020,
+    citation: 'Miller C, Johnson K, Mohan S, Botchu R. Knee. In: Cassar-Pullicino VN, Davies AM, eds. Measurements in Musculoskeletal Radiology. Springer; 2020: chapter 13. doi:10.1007/978-3-540-68897-6_13.'
+  },
+  {
+    id: 'measure-msk-ch14', short: 'Measurements in MSK Radiology, ch. 14', kind: 'textbook', year: 2020,
+    citation: 'Elias DA. Patellofemoral joint. In: Cassar-Pullicino VN, Davies AM, eds. Measurements in Musculoskeletal Radiology. Springer; 2020: chapter 14.'
+  },
+  {
+    id: 'acr-aahks-2023-timing', short: 'ACR/AAHKS timing guideline 2023', kind: 'guideline', year: 2023,
+    citation: 'Hannon CP, Goodman SM, Austin MS, et al. 2023 American College of Rheumatology and American Association of Hip and Knee Surgeons clinical practice guideline for the optimal timing of elective hip or knee arthroplasty for patients with symptomatic moderate-to-severe osteoarthritis or advanced symptomatic osteonecrosis with secondary arthritis for whom joint arthroplasty is indicated. J Arthroplasty. 2023;38(11):2193–2201. doi:10.1016/j.arth.2023.09.003.',
+    url: 'https://www.aahks.org/wp-content/uploads/2026/03/Timing-Guideline.pdf'
+  },
+  {
+    id: 'aaos-auc-2016-knee', short: 'AAOS AUC: surgery for knee OA 2016', kind: 'guideline', year: 2016,
+    citation: 'American Academy of Orthopaedic Surgeons. Appropriate Use Criteria: Surgical Management of Osteoarthritis of the Knee. Published 9 December 2016.',
+    url: 'https://aaos.org/smoakauc'
+  },
+  {
     id: 'insall-6e-ch145', short: 'Insall & Scott, ch. 145', kind: 'textbook', year: 2018,
     citation: 'Schindler OS. Patellar resurfacing in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 145.'
   },

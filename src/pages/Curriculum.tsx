@@ -50,6 +50,11 @@ export function SectionPage() {
   return (
     <div className="page">
       <PageHead eyebrow={`Section ${s.no}`} title={s.title} />
+      {s.rules && (
+        <div className="list-card cu-rules">
+          <Link to={`/topic/${s.rules.page}`} className="rowlink"><span className="rowlink-icon"><Icon name="Star" size={20} /></span><span className="rowlink-body"><b>{s.rules.title}</b><small>{TOPIC_MAP[s.rules.page].summary}</small></span><Icon name="ChevronRight" size={18} className="chev" /></Link>
+        </div>
+      )}
       {s.categories.map((c, i) => (
         <section key={c.id}>
           <SectionTitle>{`${String.fromCharCode(65 + i)}. ${c.title}`}</SectionTitle>

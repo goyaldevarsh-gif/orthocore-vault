@@ -2,3 +2,6 @@
 export const CAMPBELL_FIG = (fig: string, page: string) => `Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 7, Arthroplasty of the Knee (WM Mihalko), Figure ${fig}, p. ${page}.`;
 export const SCOTT_FIG = (fig: string) => `Courtesy: Scott RD. Total Knee Arthroplasty: A Technique Manual, 3rd ed. (Elsevier), chapter ${fig.split('.')[0]}, Figure ${fig}.`;
 export const INSALL_FIG = (fig: string, page: string, original?: string) => `Courtesy: Insall & Scott Surgery of the Knee, 6th ed. (Elsevier, 2018), chapter ${fig.split('.')[0]}, Figure ${fig}, p. ${page}.${original ? ` ${original}` : ''}`;
+export const APLEY_FIG = (fig: string, page: string) => `Courtesy: Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed. (CRC Press, 2018), Figure ${fig}, p. ${page}.`;
+export const MEASURE_FIG = (fig: string, page: string) => `Courtesy: Cassar-Pullicino VN, Davies AM (eds). Measurements in Musculoskeletal Radiology (Springer, 2020), chapter ${fig.split('.')[0]}, Figure ${fig}, p. ${page}.`;
+export const CAMPBELL_HIP_FIG = (fig: string, page: string) => `Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 3, Arthroplasty of the Hip (JW Harkess, JR Crockarell Jr), Figure ${fig}, p. ${page}.`;
