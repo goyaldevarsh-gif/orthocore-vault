@@ -186,30 +186,6 @@ export const WHY: Record<string, string> = {
   /* ---------- Knee osteoarthritis ---------- */
 
   /* ---------- Hip osteoarthritis and THR ---------- */
-  'Think of hip OA by cause: mechanical (dysplasia, impingement, Perthes, SCFE, trauma) or non-mechanical (avascular necrosis, inflammatory arthritis).': 'The cause can change the treatment. A hip with a shape problem may be treated before the joint is lost, and a changed shape makes replacement harder.',
-  'Loss of internal rotation and groin pain are the key findings. Always X-ray the pelvis AP and the hip.': 'Internal rotation winds the capsule tight, so a swollen or stiff hip loses it first. The joint lies behind the groin, so the pain is felt there.',
-  'Non-surgical care first. Replacement is a lifestyle operation: decide with the patient, not by X-ray grade.': 'An X-ray cannot show how much the hip limits life. A replacement also carries lasting risks and may need revision.',
-  'Metal-on-metal bearings have fallen out of use because of reactions to metal debris.': 'The two metal surfaces shed fine particles and ions. The body reacts to them, and this can damage soft tissue and bone.',
-  'Know the complication list: dislocation, infection, clots, nerve injury, leg length, fracture, loosening, wear.': 'The patient needs to hear these before agreeing. Several of them are easier to treat when found early.',
-  'Lifetime revision risk: 1 in 3 if under 50, 1 in 20 if 70 or over (Apley, Mayo data).': 'A younger patient lives longer and moves more, so the bearing has more time and more cycles to wear.',
-  'Young patient with dysplasia or impingement: refer early, before the joint is destroyed.': 'Surgery that corrects the shape can only help while there is still cartilage to save.',
-  'Joint space is lost first in the upper weight-bearing part (superior pole, common with cam FAI) or centrally (medial pole, common with protrusio).': 'Cartilage goes first where the load is concentrated, and the shape of the hip decides where that is.',
-  'Start with education, exercise and weight loss. Use a stick in the opposite hand. Physiotherapy for range, strength and pelvic stability.': 'A stick in the opposite hand holds up part of the body weight. The hip abductors then pull less, and the load on the sore hip falls.',
-  'Offer replacement when pain, sleep loss, walking distance and daily activity are unacceptable despite non-surgical care.': 'These are the problems that a replacement treats. The X-ray does not measure them.',
-  'Rapid loss of the femoral head over weeks to months (atrophic OA), or hip pain with fever: do not treat as simple OA.': 'Ordinary osteoarthritis takes years. Fast bone loss or fever can mean infection, which destroys the joint and must be excluded first.',
-  'Osteolysis is bone loss from wear particles and can be silent: check the X-ray.': 'Immune cells swallow the wear particles and signal bone cells to remove bone. It hurts only when the implant loosens or the bone breaks.',
-  'Periprosthetic fracture: fix if the implant is still fixed; revise if the fracture loosens the implant.': 'Plates can hold the bone, but they cannot hold a loose stem.',
 
   /* ---------- Hip AVN ---------- */
-  'Suspect it in a young adult with groin pain and steroid or alcohol use.': 'Over 80% of non-traumatic cases are linked to these two (Apley). Ordinary osteoarthritis is uncommon at that age.',
-  'A normal X-ray does not rule it out. MRI is the test (ARCO, strong).': 'The bone dies first and changes shape later. An X-ray shows the change in shape. MRI shows the dead area early.',
-  'Stage it with ARCO: I to II before collapse, III with subchondral fracture, IV with arthritis.': 'Collapse is the turning point. Before it, the head may still be saved. After it, replacement is usually better.',
-  'Joint-saving surgery has weak, low-quality evidence. Collapsed heads are usually replaced.': 'Once the surface has caved in, the head no longer fits the socket. Drilling cannot make it round again.',
-  'Early X-ray is normal. Order an MRI (ARCO: strong). A crescent sign under the head means a subchondral fracture.': 'The bone dies first and changes shape later. The dead bone then cracks just under the cartilage, and the gap shows as a dark crescent.',
-  'Stage III (collapse) and later: replacement is favoured over joint saving (weak, very low evidence). Discuss together if life expectancy is over 25 years.': 'A collapsed head cannot be made round again. A long life ahead means that the implant may wear out and need revision.',
-  'Ask about steroids and alcohol, and check the other hip.': 'They act on the whole body, so both hips are at risk. Stopping or lowering them may protect other joints.',
-  'Over 80% of non-traumatic cases link to high-dose steroids or alcohol (Apley).': 'Both are thought to disturb the small vessels and fat inside the bone. The femoral head has few spare vessels, so it suffers first.',
-  'Always check the other hip.': 'Steroids, alcohol and blood disorders act on the whole body, and the early stage has no pain.',
-  'Joint space stays normal until late. That separates it from osteoarthritis.': 'The bone dies, but the cartilage is fed by joint fluid and survives. In osteoarthritis the cartilage goes first.',
-  'The joint space stays normal until late. This is the main way to tell AVN from osteoarthritis.': 'The bone dies, but the cartilage is fed by joint fluid and survives. In osteoarthritis the cartilage goes first.'
 };

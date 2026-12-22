@@ -1257,6 +1257,18 @@ export const REFERENCES: Reference[] = [
   {
     id: 'insall-6e-ch13', short: 'Insall & Scott, ch. 13', kind: 'textbook', year: 2018,
     citation: 'Brooks MK, Palestro CJ, Weissman BN. Imaging of total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 13.'
+  },
+  {
+    id: 'hoppenfeld-exposures-hip', short: 'Hoppenfeld, Surgical Exposures, ch. 8', kind: 'textbook', year: 2009,
+    citation: 'Hoppenfeld S, deBoer P, Buckley R. The hip. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Philadelphia: Lippincott Williams & Wilkins; 2009: chapter 8, pp. 403–462.'
+  },
+  {
+    id: 'hoppenfeld-exam-hip', short: 'Hoppenfeld, hip examination', kind: 'textbook', year: 1976,
+    citation: 'Hoppenfeld S. Physical examination of the hip and pelvis. In: Physical Examination of the Spine and Extremities. New York: Appleton-Century-Crofts; 1976: chapter 6, pp. 143–169.'
+  },
+  {
+    id: 'measure-msk-ch12', short: 'Measurements in MSK Radiology, ch. 12', kind: 'textbook', year: 2020,
+    citation: 'Karantanas A. Pelvis/hip: adult. In: Cassar-Pullicino VN, Davies AM, eds. Measurements in Musculoskeletal Radiology. Springer; 2020: chapter 12, pp. 461–520.'
   }
 ];
 
