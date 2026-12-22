@@ -22,22 +22,25 @@ export const ankleFracture: Topic = {
   updated: '2026-12-10',
   badges: ['Clinical pathway', 'BOAST', 'AOFAS 2026'],
   quickCard: {
-    look: [
-      "Twisting injury. Note diabetes, neuropathy, smoking, vascular disease. Check skin (tenting, blisters), pulses and sensation before and after reduction; palpate both malleoli, the whole fibula and the 5th metatarsal base.",
-      "True lateral and mortise views; image the whole leg if Maisonneuve is possible; CT for a posterior malleolar fragment."
-    ],
+    basis: "BOAST Ankle Fractures standard (2016) · AIM trial (2016) · AOFAS deltoid consensus (2026)",
+    figure: "figures/apley-32-5-weber.webp",
     act: [
-      "Reduce and splint a deformed ankle urgently; repeat the neurovascular check and X-ray afterwards.",
-      "Stable (isolated Weber A, or Weber B with a congruent mortise): support or boot, weight bear as tolerated.",
-      "Unstable and under 60: fix on the day of injury or the next day (elevate and wait if swollen). Over 60: close contact casting is an alternative if the reduction holds."
+      { text: "Deformed ankle: reduce and splint urgently, recheck pulses and sensation, X-ray afterwards.", ev: "BOAST 2016" },
+      { text: "Stable (isolated Weber A, or B with a congruent mortise): support or boot, weight bear as tolerated.", ev: "BOAST 2016" },
+      { text: "Unstable and under 60: fix on the day of injury or the next day. If swollen, elevate and wait.", ev: "BOAST 2016" },
+      { text: "Over 60 and unstable: close contact casting is an alternative if the reduction holds.", ev: "BOAST 2016 · AIM trial Moderate" }
     ],
     flags: [
-      "Tented skin or an open wound is an emergency; open unstable injuries follow open fracture principles.",
+      "Tented skin or an open wound is an emergency. Open unstable injuries follow open fracture principles.",
       "Diabetes or neuropathy: more wound and cast skin problems."
     ],
     numbers: [
       "Medial clear space wider than the space above the talus (about 4 mm) means deltoid injury.",
-      "AIM trial (over 60): casting vs surgery gave the same function; wound problems 1% vs 10%, malunion 15% vs 3%."
+      "AIM trial (over 60), casting vs surgery: same function; wound problems 1% vs 10%, malunion 15% vs 3%."
+    ],
+    look: [
+      "Twisting injury. Check skin, pulses and sensation; palpate both malleoli, the whole fibula and the 5th metatarsal base. Note diabetes, neuropathy, smoking.",
+      "True lateral and mortise views; whole leg if Maisonneuve is possible; CT for a posterior malleolar fragment."
     ]
   },
   keyPoints: [

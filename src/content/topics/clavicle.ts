@@ -19,22 +19,26 @@ export const clavicle: Topic = {
   updated: '2026-12-10',
   badges: ['AAOS 2023', 'Neer'],
   quickCard: {
-    look: [
-      "Arm held to the chest, subcutaneous lump; check the skin over any sharp fragment and the pulse. Pneumothorax, vessel and plexus injury are very rare.",
-      "AP plus 30° cephalic tilt; extra views for the lateral third; image the SC joint (CT) for medial fractures."
-    ],
+    basis: "AAOS Management of Clavicle Fractures CPG (2023)",
+    figure: "figures/apley-24-1-clavicle.webp",
     act: [
-      "Midshaft, undisplaced: sling 1–3 weeks then mobilise. Do not use a figure-of-eight bandage.",
-      "Adult isolated displaced midshaft: fixation gives higher union and better early outcomes (AAOS 2023, strong). Nail and single plate give equivalent results.",
-      "Lateral displaced (CC torn): fixation often advised; lateral locking plate may do better than a hook plate. Medial: usually non-operative; avoid K-wires."
+      { text: "Sling, not a figure-of-eight. Undisplaced midshaft: mobilise after 1–3 weeks.", ev: "AAOS 2023 · Consensus (sling)" },
+      { text: "Adult, isolated, displaced midshaft: fixation gives higher union and better early outcomes.", ev: "AAOS 2023 · Strong" },
+      { text: "Nail or single plate: equivalent results.", ev: "AAOS 2023 · Moderate" },
+      { text: "Displaced lateral third: fixation may help; a lateral locking plate may do better than a hook plate.", ev: "AAOS 2023 · Consensus / Moderate" },
+      { text: "Adolescent: fixation may offer no benefit. No ultrasound (LIPUS) for acute fractures.", ev: "AAOS 2023 · Limited / Moderate" }
     ],
     flags: [
       "Medial fracture with displacement threatening mediastinal structures.",
-      "Lateral third can be confused with ACJ injury; displacement is underestimated without extra views."
+      "Lateral third can be mistaken for ACJ injury; displacement is underestimated without extra views."
     ],
     numbers: [
-      "Midshaft undisplaced non-union under 5%; displaced 1–15%; lateral 11.5–40%.",
-      "Consider fixation when shortened over 2 cm. Smoking raises non-union; no ultrasound (LIPUS) for acute fractures."
+      "Non-union: undisplaced midshaft under 5%; displaced 1–15%; lateral 11.5–40%.",
+      "Consider fixation when shortened over 2 cm. Smoking raises non-union (AAOS, limited)."
+    ],
+    look: [
+      "Arm held to the chest, lump over the clavicle. Check skin over any sharp fragment and the pulse. Pneumothorax, vessel and plexus injury are very rare.",
+      "AP plus 30° cephalic tilt; extra views for the lateral third; CT for medial fractures."
     ]
   },
   keyPoints: [

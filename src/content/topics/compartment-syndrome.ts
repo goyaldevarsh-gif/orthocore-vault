@@ -22,22 +22,25 @@ export const compartmentSyndrome: Topic = {
   updated: '2026-12-11',
   badges: ['AAOS 2025', 'BOAST 2025'],
   quickCard: {
-    look: [
-      "Pain out of proportion or a bursting feeling (earliest sign), pain on passive stretch of the compartment muscles, later altered sensation and weakness. Pallor and absent pulses are late or absent.",
-      "It is a clinical diagnosis. Inconclusive: repeat hourly, measure pressure with a simultaneous blood pressure, get senior review."
-    ],
+    basis: "BOAST Compartment Syndrome standard (2025) · AAOS Acute Compartment Syndrome CPG (2025)",
+    figure: "figures/apley-23-22-fasciotomy-lines.webp",
     act: [
-      "Suspect it: release every circumferential dressing and split padding down to skin; elevate and reassess within 30 minutes.",
-      "Diagnosed: immediate surgical decompression. Open every involved compartment (two incisions for the leg's four) and leave wounds open.",
-      "After fasciotomy: discuss with plastics within 24 hours; re-explore within 72 hours."
+      { text: "Suspect it: release every circumferential dressing, split padding to skin, elevate, reassess within 30 minutes.", ev: "BOAST 2025" },
+      { text: "Unclear: repeat the exam hourly, measure pressure with a simultaneous blood pressure, get senior review.", ev: "BOAST 2025" },
+      { text: "Diagnosed: immediate decompression. Open every involved compartment (two incisions for the leg), debride dead muscle, leave wounds open.", ev: "BOAST 2025" },
+      { text: "After fasciotomy: plastic surgeon within 24 h, re-explore within 72 h.", ev: "BOAST 2025" }
     ],
     flags: [
       "At risk: elbow and forearm fractures, proximal tibia, crush injuries, tight casts; patients who cannot report pain (sedated, regional block).",
       "Late presentation: two-consultant decision; renal failure from myoglobin."
     ],
     numbers: [
-      "ΔP (diastolic minus compartment pressure) under 30 mmHg: increased risk.",
-      "Compartment pressure over 40 mmHg: consider urgent decompression; muscle dies after 4–6 hours of total ischaemia."
+      "ΔP (diastolic minus compartment pressure) under 30 mmHg: increased risk (AAOS: moderate, for ruling out).",
+      "Pressure over 40 mmHg: consider urgent decompression. Muscle dies after 4–6 hours of total ischaemia."
+    ],
+    look: [
+      "Pain out of proportion or a bursting feeling is earliest. Pain on passive stretch, later altered sensation and weakness. Pallor and absent pulses are late or absent.",
+      "A clinical diagnosis; at-risk patients are assessed hourly and findings documented."
     ]
   },
   keyPoints: [

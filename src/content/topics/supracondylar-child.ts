@@ -20,22 +20,25 @@ export const supracondylarChild: Topic = {
   updated: '2026-12-10',
   badges: ['BOAST 2020', 'AAOS', 'ICMR India', 'Gartland'],
   quickCard: {
-    look: [
-      "Swollen elbow, S-shaped deformity if displaced backwards. Document radial pulse, capillary refill and radial, median (including AIN) and ulnar nerve function at presentation and before surgery. Pain on passive finger extension suggests ischaemia.",
-      "Lateral view shows it best; the anterior humeral line should pass through the middle of the capitellum. Gartland I undisplaced, II angulated, III completely displaced, IV anterior."
-    ],
+    basis: "BOAST Supracondylar Fractures in Children (2020) · AAOS Pediatric SCH CPG (2011) · ICMR",
+    figure: "figures/apley-25-7-supracondylar.webp",
     act: [
-      "Splint at about 30° flexion before X-ray. Type I: above-elbow cast at 90° for 3 weeks.",
-      "Displaced: closed reduction and pinning with at least two K-wires, on the day of injury. Urgent if the pulse is absent, the hand poorly perfused, the injury open or skin threatened.",
-      "Pink, warm hand after reduction needs no brachial artery exploration, with or without a pulse."
+      { text: "Splint at about 30° flexion before X-ray. Gartland I: above-elbow cast at 90° for 3 weeks.", ev: "AAOS 2011 · Moderate" },
+      { text: "Displaced: closed reduction and pinning, at least two K-wires, on the day of injury.", ev: "AAOS 2011 · Moderate; BOAST 2020" },
+      { text: "Urgent if pulse absent, hand poorly perfused, open injury or skin threatened.", ev: "BOAST 2020" },
+      { text: "Pink, warm hand after reduction: no brachial artery exploration, with or without a pulse.", ev: "BOAST 2020" }
     ],
     flags: [
       "Pain on passive stretch, pallor, paraesthesia, pulselessness: think compartment syndrome (ICMR red flags).",
-      "Ulnar nerve injury from a medial pin; new nerve deficit after manipulation needs exploration."
+      "Ulnar nerve injury from a medial pin. A new nerve deficit after manipulation needs exploration."
     ],
     numbers: [
-      "Posterior displacement in 95%; anterior under 5%.",
+      "Gartland I undisplaced, II angulated, III completely displaced, IV anterior. Posterior displacement 95%.",
       "Nerve injury usually recovers in 3–4 months; explore if not."
+    ],
+    look: [
+      "Swollen elbow; S-shaped deformity if displaced. Document radial pulse, capillary refill, radial, median (including AIN) and ulnar nerve before surgery. Pain on passive finger extension suggests ischaemia.",
+      "Lateral view shows it best: the anterior humeral line should pass through the middle of the capitellum."
     ]
   },
   keyPoints: [
