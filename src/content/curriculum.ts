@@ -49,13 +49,13 @@ export const CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', categories: [
     cat('hip-fundamentals', 'Fundamentals and clinical assessment', [
-      ['hip-anatomy', 'Hip anatomy', 'Functional and surgical anatomy'],
-      ['hip-biomechanics', 'Hip biomechanics', 'Joint forces, offset, version and abductor mechanics'],
-      ['hip-examination', 'Hip examination', 'Clinical and functional assessment'],
-      ['hip-xray', 'Hip X-ray', 'Views, interpretation and measurements'],
+      ['hip-anatomy', 'Hip anatomy', 'Functional and surgical anatomy', 'hip-anatomy-guide'],
+      ['hip-biomechanics', 'Hip biomechanics', 'Joint forces, offset, version and abductor mechanics', 'hip-biomechanics-guide'],
+      ['hip-examination', 'Hip examination', 'Clinical and functional assessment', 'hip-examination-guide'],
+      ['hip-xray', 'Hip X-ray', 'Views, interpretation and measurements', 'hip-xray-guide'],
       ['hip-oa-avn', 'Hip OA and AVN', 'Pathophysiology and progression', 'hip-osteoarthritis-tha', 'hip-avn'],
-      ['thr-indications', 'THR indications', 'When to operate and when to wait'],
-      ['hip-oa-avn-nonoperative', 'Non-operative management of hip OA and AVN']
+      ['thr-indications', 'THR indications', 'When to operate and when to wait', 'thr-indications-guide'],
+      ['hip-oa-avn-nonoperative', 'Non-operative management of hip OA and AVN', '', 'hip-nonoperative-guide']
     ]),
     cat('primary-thr', 'Primary THR: surgical principles', [
       ['thr-approaches', 'THR approaches', 'Posterior, lateral, anterolateral and anterior'],

@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-batch5', date: '2026-12-23', kind: 'New topic', title: 'The hip, from anatomy to the decision', text: 'Eight pages: anatomy as the surgeon meets it, biomechanics, examination, X-ray lines, arthritis, necrosis, treatment without surgery, and when to do a THR.', topic: 'hip-anatomy-guide' },
   { id: 'n-2026-12-23-batch4', date: '2026-12-23', kind: 'New topic', title: 'When a replacement goes wrong: seven topics', text: 'TKR complications by calendar, reading the X-ray after TKR, wear and loosening, dislocation and instability, the stiff knee, the painful replacement, and fractures around implants.', topic: 'tkr-complications-guide' },
   { id: 'n-2026-12-23-batch3', date: '2026-12-23', kind: 'New topic', title: 'TKR: implants, robots and trouble on the table', text: 'CR, PS, UC, constrained and hinge with DePuy, Zimmer and Stryker at a glance. Robotics and the RACER-Knee trial. What to do when a gap, ligament, tendon or bone goes wrong.', topic: 'tkr-troubleshooting-guide' },
   { id: 'n-2026-12-23-kneeoa', date: '2026-12-23', kind: 'New topic', title: 'Knee OA without surgery, and alternatives to TKR', text: 'What AAOS and NICE say about exercise, tablets and injections. Osteotomy, half knee and patellofemoral replacement side by side.', topic: 'knee-oa-nonoperative-guide' },

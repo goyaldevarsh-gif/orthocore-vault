@@ -21,7 +21,15 @@ import { instabilityDislocation } from './instability-dislocation';
 import { stiffnessExtensor } from './stiffness-extensor';
 import { painfulArthroplasty } from './painful-arthroplasty';
 import { periprostheticFractures } from './periprosthetic-fractures';
+import { hipAnatomy } from './hip-anatomy';
+import { hipBiomechanics } from './hip-biomechanics';
+import { hipExamination } from './hip-examination';
+import { hipXray } from './hip-xray';
+import { hipOA } from './hip-oa';
+import { hipAVN } from './hip-avn';
+import { thrIndications } from './thr-indications';
+import { hipNonoperative } from './hip-nonoperative';
 import { tkrTroubleshooting } from './tkr-troubleshooting';
 
 /** Every page written as a pack. Add a page here and in curriculum.ts. Nothing else needs wiring. */
-export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures];
+export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative];

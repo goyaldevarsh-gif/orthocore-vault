@@ -61,23 +61,5 @@ export const MISTAKES: Record<string, MistakeSet> = {
     ],
     src: 'figures/insall-145-29-patellar-errors-xray.webp',
     from: 'Insall & Scott ch. 145, 150; Campbell ch. 7; Scott ch. 5.'
-  },
-  'hip-osteoarthritis-tha': {
-    items: [
-      { wrong: 'Calling it “just OA” in a young adult', leads: 'Dysplasia or impingement is missed until the joint is destroyed.', instead: 'Read the shape of the hip on the film. Refer early.' },
-      { wrong: 'Calling fast bone loss simple OA', leads: 'Infection or rapidly destructive disease is missed.', instead: 'Rapid loss of the head, or fever, needs urgent work-up.' },
-      { wrong: 'No X-ray check after replacement because there is no pain', leads: 'Osteolysis can be silent.', instead: 'Look for bone loss around the implant on the film.' }
-    ],
-    src: 'figures/apley-19-34-pincer-crossover.webp',
-    from: 'Apley 10e ch. 5, 19.'
-  },
-  'hip-avn': {
-    items: [
-      { wrong: 'Stopping at a normal X-ray', leads: 'Early disease is missed. Changes seldom show before 3 months.', instead: 'Order an MRI if you suspect it.' },
-      { wrong: 'Calling a collapsed head OA', leads: 'The cause and the other hip are missed.', instead: 'Look at the joint space. In AVN it stays normal until late.' },
-      { wrong: 'Checking only the painful hip', leads: 'Disease on the other side is missed.', instead: 'Look at both hips.' }
-    ],
-    src: 'figures/apley-6-5-avn-xrays.webp',
-    from: 'ARCO/AAOS 2026; Apley 10e ch. 6.'
   }
 };

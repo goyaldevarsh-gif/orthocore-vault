@@ -19,7 +19,6 @@ import { preopAssessment } from './topics/preop-assessment';
 import { antibioticProphylaxisTxa } from './topics/antibiotic-prophylaxis-txa';
 import { tennisElbow } from './topics/tennis-elbow';
 import { ddh } from './topics/ddh';
-import { hipAvn } from './topics/hip-avn';
 import { spinalTb } from './topics/spinal-tb';
 import { goutRa } from './topics/gout-ra';
 import { clubfootCtev } from './topics/clubfoot-ctev';
@@ -46,7 +45,6 @@ import { tibialPlateau } from './topics/tibial-plateau';
 import { septicArthritis } from './topics/septic-arthritis';
 import { cervicalSpine } from './topics/cervical-spine';
 import { tkaBoneCutsAlignment } from './topics/tka-bone-cuts-alignment';
-import { hipOaTha } from './topics/hip-oa-tha';
 import { nails } from './topics/nails';
 import { rotatorCuff } from './topics/rotator-cuff';
 import { frozenShoulder } from './topics/frozen-shoulder';
@@ -81,7 +79,7 @@ import { PATHWAYS as ALL_PATHWAYS } from './pathways';
 import { EVIDENCE as ALL_EVIDENCE } from './evidence';
 
 /** Every built topic, including those hidden at launch (used by content tests). */
-export const ALL_FULL_TOPICS: Topic[] = [...PACKS.map((x) => x.topic), tkaApproaches, tkaBoneCutsAlignment, tkaComponentRotation, tkaGapBalancing, tkaPatellaFinalChecks, tkaDeformityCorrection, distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, hipOaTha, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, hipAvn, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
+export const ALL_FULL_TOPICS: Topic[] = [...PACKS.map((x) => x.topic), tkaApproaches, tkaBoneCutsAlignment, tkaComponentRotation, tkaGapBalancing, tkaPatellaFinalChecks, tkaDeformityCorrection, distalRadius, scaphoid, forearmShaft, humeralShaft, clavicle, hipFracture, intertrochanteric, subtrochanteric, proximalHumerus, shoulderDislocation, rotatorCuff, frozenShoulder, cervicalSpine, septicArthritis, tibialPlateau, preopAssessment, antibioticProphylaxisTxa, theatreSafetyTourniquet, cArmFluoroscopy, fractureFixationPrinciples, surgicalSiteInfection, fractureRelatedInfection, nonunionMalunion, fractureRehabWeightBearing, tennisElbow, meniscalTear, halluxValgus, plantarFasciitis, elbowFracturesDislocation, acetabularFracture, handFractures, calcaneusFracture, lisfrancInjury, limpingChild, cervicalMyelopathy, lumbarSpinalStenosis, ddh, spinalTb, goutRa, clubfootCtev, triggerFingerDeQuervain, nails, femoralShaft, tibialShaft, ankleFracture, openFractures, primarySurvey, pelvicRing, compartmentSyndrome, thoracolumbar, supracondylarChild, physealInjury, paedsForearm, nai, acl, lumbarDisc, carpalTunnel, castsAndSlabs, traction, dressings, wardRound, vteProphylaxis, pressureUlcers, pinSiteCare, npwt, postopFever];
 const fullIds = new Set(ALL_FULL_TOPICS.map((t) => t.id));
 /** Built topics that are archived (kept in the repo, not shown). */
 export const HIDDEN_TOPIC_IDS: ReadonlySet<string> = new Set(ALL_FULL_TOPICS.filter((t) => !VISIBLE_TOPIC_IDS.has(t.id)).map((t) => t.id));
