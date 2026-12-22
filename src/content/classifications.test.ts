@@ -17,3 +17,14 @@ describe('classifications', () => {
     }
   });
 });
+
+import { CHECKLISTS } from './checklists';
+describe('checklists', () => {
+  it('ids unique, refs exist, no empty sections', () => {
+    expect(new Set(CHECKLISTS.map((c) => c.id)).size).toBe(CHECKLISTS.length);
+    for (const c of CHECKLISTS) {
+      for (const r of c.refs) expect(REF_MAP[r], `${c.id} → ${r}`).toBeTruthy();
+      for (const s of c.sections) expect(s.items.length, `${c.id} ${s.title}`).toBeGreaterThan(0);
+    }
+  });
+});

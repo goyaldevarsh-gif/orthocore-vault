@@ -346,23 +346,39 @@ export function cpak(v: Values): CalcResult | null {
     lines: [
       `Arithmetic HKA ${ahka > 0 ? '+' : ''}${ahka}° (MPTA ${v.mpta}° − mLDFA ${v.mldfa}°). Negative is varus, positive is valgus; within ±2° is neutral.`,
       `Joint line obliquity ${jlo}° (mLDFA + MPTA). Under 177° is apex distal, 177° to 183° neutral, over 183° apex proximal.`,
+      `Reference (Paley): mLDFA and MPTA are each about 85° to 90°. ${(v.mldfa ?? 0) < 85 || (v.mldfa ?? 0) > 90 ? 'mLDFA is outside that range, so the femur carries the deformity. ' : ''}${(v.mpta ?? 0) < 85 || (v.mpta ?? 0) > 90 ? 'MPTA is outside that range, so the tibia carries the deformity.' : ''}`.trim(),
       'CPAK describes the knee’s own phenotype before surgery. Use it to see how far a neutral mechanical cut would move the joint line and the limb, not as a rule on its own.'
     ]
   };
 }
 
-/** Insall–Salvati ratio: patellar tendon length / patellar length on a lateral view. */
+/** Patellar height: Insall–Salvati, Caton–Deschamps and Blackburne–Peel, whichever pairs are filled in. */
 export function insallSalvati(v: Values): CalcResult | null {
-  if (!allSet(v, ['lt', 'lp']) || (v.lp ?? 0) <= 0) return null;
-  const r = Math.round(((v.lt ?? 0) / (v.lp ?? 1)) * 100) / 100;
-  const alta = r > 1.2, baja = r < 0.8;
+  const ok = (a: string, b: string) => allSet(v, [a, b]) && (v[b] ?? 0) > 0;
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+  const out: { short: string; ratio: number; verdict: string; flag: boolean; line: string }[] = [];
+  if (ok('lt', 'lp')) {
+    const r = r2((v.lt ?? 0) / (v.lp ?? 1));
+    out.push({ short: 'Insall–Salvati', ratio: r, flag: r > 1.2 || r < 0.8, verdict: r > 1.2 ? 'patella alta (over 1.2)' : r < 0.8 ? 'patella baja (under 0.8)' : 'normal (0.8 to 1.2)', line: 'Insall–Salvati = LT ÷ LP. Lateral film at 30° of flexion. LT is the patellar tendon length (inferior pole of patella to tibial tubercle), LP the greatest diagonal length of the patella.' });
+  }
+  if (ok('at', 'ap')) {
+    const r = r2((v.at ?? 0) / (v.ap ?? 1));
+    out.push({ short: 'Caton–Deschamps', ratio: r, flag: r > 1.2 || r < 0.8, verdict: r > 1.2 ? 'patella alta (over 1.2)' : r < 0.8 ? 'patella baja (under 0.8)' : 'normal (0.8 to 1.2)', line: 'Caton–Deschamps = AT ÷ AP. AT is the distance from the inferior edge of the patellar articular surface to the anterosuperior corner of the tibia, AP the length of the patellar articular surface. It does not depend on the tubercle, so it suits a knee after a replacement.' });
+  }
+  if (ok('ba', 'bb')) {
+    const r = r2((v.ba ?? 0) / (v.bb ?? 1));
+    out.push({ short: 'Blackburne–Peel', ratio: r, flag: r > 1.0 || r < 0.5, verdict: r > 1.0 ? 'patella alta (over 1.0)' : r < 0.5 ? 'patella baja (under 0.5)' : 'normal (0.5 to 1.0)', line: 'Blackburne–Peel = A ÷ B. A is the perpendicular distance from the tibial plateau line to the inferior edge of the patellar articular surface, B the length of that articular surface.' });
+  }
+  if (!out.length) return null;
+  const warn = out.some((o) => o.flag);
+  const baja = out.some((o) => o.verdict.startsWith('patella baja'));
   return {
-    value: `Ratio ${r.toFixed(2)}`,
-    headline: alta ? 'Patella alta (ratio over 1.2)' : baja ? 'Patella baja (ratio under 0.8)' : 'Normal patellar height (0.8 to 1.2)',
-    tone: alta || baja ? 'warn' : 'ok',
+    value: out.map((o) => `${o.short.split('–')[0]} ${o.ratio.toFixed(2)}`).join(' · '),
+    headline: out.map((o) => `${o.short}: ${o.verdict}`).join('. '),
+    tone: warn ? 'warn' : 'ok',
     lines: [
-      'Measured on a lateral film at 30° flexion: LT is the length of the patellar tendon (inferior pole of the patella to the tibial tubercle), LP is the greatest diagonal length of the patella.',
-      baja ? 'In a knee replacement, patella baja makes the patella catch on the tibial insert and limits flexion. Do not raise the joint line, and avoid overstuffing the patellofemoral joint.' : alta ? 'A high patella tends to subluxate and may need a check of the extensor mechanism and tracking.' : 'Compare with the other side if the knee has been operated on before.'
+      ...out.map((o) => o.line),
+      baja ? 'In a knee replacement, patella baja makes the patella catch on the tibial insert and limits flexion. Do not raise the joint line, and avoid overstuffing the patellofemoral joint.' : 'Compare with the other side if the knee has been operated on before.'
     ]
   };
 }
@@ -477,6 +493,76 @@ export function harrisHip(v: Values): CalcResult | null {
     headline: `${band} result (90 to 100 excellent, 80 to 89 good, 70 to 79 fair, under 70 poor)`,
     tone: total >= 80 ? 'ok' : 'warn',
     lines: [`Pain ${pain}/44 + function ${func}/47 + deformity ${def}/4 + range of motion ${rom}/5.`]
+  };
+}
+
+/** BMI with WHO and Asian cut-offs. */
+export function bmiCalc(v: Values): CalcResult | null {
+  if (!allSet(v, ['bmiWt', 'bmiHt']) || (v.bmiHt ?? 0) <= 0 || (v.bmiWt ?? 0) <= 0) return null;
+  const m = (v.bmiHt ?? 0) / 100;
+  const b = rd1((v.bmiWt ?? 0) / (m * m));
+  const who = b < 18.5 ? 'Underweight' : b < 25 ? 'Normal' : b < 30 ? 'Overweight' : b < 35 ? 'Obese class I' : b < 40 ? 'Obese class II' : 'Obese class III';
+  const asia = b < 18.5 ? 'Underweight' : b < 23 ? 'Normal' : b < 25 ? 'Overweight' : 'Obese';
+  return {
+    value: `BMI ${b}`,
+    headline: `WHO: ${who}. Asian cut-offs: ${asia}.`,
+    tone: b >= 40 ? 'warn' : 'ok',
+    lines: [
+      'WHO: under 18.5 underweight, 18.5 to 24.9 normal, 25 to 29.9 overweight, 30 to 34.9 class I, 35 to 39.9 class II, 40 or more class III.',
+      'Asian populations (WHO 2004, also used in India): 23 to 24.9 overweight, 25 or more obese.',
+      'Obesity is an established risk factor for periprosthetic joint infection (Springer & Parvizi). Many units set a BMI limit for elective joint replacement: follow your unit’s policy.'
+    ]
+  };
+}
+
+/** Hip offset and leg length against the other side. */
+export function offsetLength(v: Values): CalcResult | null {
+  const hasOff = allSet(v, ['foOp', 'foCo']);
+  const hasAce = allSet(v, ['aoOp', 'aoCo']);
+  const hasLeg = allSet(v, ['llOp', 'llCo']);
+  if (!hasOff && !hasLeg) return null;
+  const lines: string[] = [];
+  let warn = false;
+  const head: string[] = [];
+  if (hasOff) {
+    const d = rd1((v.foOp ?? 0) - (v.foCo ?? 0));
+    lines.push(`Femoral offset: operated ${v.foOp} mm, other side ${v.foCo} mm, difference ${d > 0 ? '+' : ''}${d} mm.`);
+    if (hasAce) {
+      const g = rd1((v.foOp ?? 0) + (v.aoOp ?? 0) - (v.foCo ?? 0) - (v.aoCo ?? 0));
+      lines.push(`Global offset (femoral + acetabular): operated ${rd1((v.foOp ?? 0) + (v.aoOp ?? 0))} mm, other side ${rd1((v.foCo ?? 0) + (v.aoCo ?? 0))} mm, difference ${g > 0 ? '+' : ''}${g} mm.`);
+      if (Math.abs(g) > 5) warn = true;
+      head.push(`global offset ${g > 0 ? '+' : ''}${g} mm`);
+    } else {
+      if (Math.abs(d) > 5) warn = true;
+      head.push(`femoral offset ${d > 0 ? '+' : ''}${d} mm`);
+    }
+  }
+  if (hasLeg) {
+    const d = rd1((v.llOp ?? 0) - (v.llCo ?? 0));
+    lines.push(`Leg length: ${d === 0 ? 'equal' : d > 0 ? `operated side longer by ${d} mm` : `operated side shorter by ${Math.abs(d)} mm`}.`);
+    if (Math.abs(d) > 5) warn = true;
+    head.push(`leg length ${d > 0 ? '+' : ''}${d} mm`);
+  }
+  lines.push('Positive means the operated side is larger. Measure on a pelvis film with the legs in the same rotation: femoral offset is the perpendicular distance from the stem axis to the centre of the head, acetabular offset the distance from the teardrop to the centre of the head, leg length the height from the interteardrop line to the tip of the lesser trochanter on each side.');
+  lines.push('Aim to match the other side. Loss of offset weakens the abductors and raises the risk of impingement and dislocation; lengthening can stretch the sciatic nerve. A difference of about 5 mm or less is a common target.');
+  return { value: head.join(' · '), headline: warn ? 'More than about 5 mm different from the other side' : 'Within about 5 mm of the other side', tone: warn ? 'warn' : 'ok', lines };
+}
+
+/** Charlson Comorbidity Index (1987) with optional age points. */
+export function charlson(v: Values): CalcResult | null {
+  const items = ['mi', 'chf', 'pvd', 'cva', 'dementia', 'copd', 'ctd', 'pud', 'mliver', 'dm', 'hemi', 'renal', 'dmend', 'tumour', 'leuk', 'lymph', 'sliver', 'mets', 'aids'];
+  if (!allSet(v, ['cciAge', ...items])) return null;
+  const w: Record<string, number> = { mi: 1, chf: 1, pvd: 1, cva: 1, dementia: 1, copd: 1, ctd: 1, pud: 1, mliver: 1, dm: 1, hemi: 2, renal: 2, dmend: 2, tumour: 2, leuk: 2, lymph: 2, sliver: 3, mets: 6, aids: 6 };
+  const base = items.reduce((t, k) => t + (v[k] ?? 0) * w[k], 0);
+  const age = v.cciAge ?? 0;
+  return {
+    value: `CCI ${base}`,
+    headline: `Age-adjusted CCI ${base + age}`,
+    tone: base + age >= 5 ? 'warn' : 'ok',
+    lines: [
+      `Comorbidity points ${base}; age points ${age} (under 50 = 0, 50s = 1, 60s = 2, 70s = 3, 80 or more = 4).`,
+      'A higher score means more comorbidity and a higher risk of complications and death after surgery. It is a summary for planning and counselling, not a cut-off for operating.'
+    ]
   };
 }
 
@@ -731,16 +817,21 @@ export const CALCULATORS: Calculator[] = [
       { id: 'mpta', kind: 'number', label: 'MPTA: medial proximal tibial angle', unit: '°', step: 0.5, help: 'Normal about 87°.' }
     ],
     compute: cpak, refs: ['macdessi-cpak-2021'],
-    check: ['Definitions (arithmetic HKA = MPTA − mLDFA, ±2° neutral; joint line obliquity = mLDFA + MPTA, 177° and 183° limits; nine types) are from memory of MacDessi 2021 and were not read in a supplied source. Check the paper.']
+    check: ['Definitions (arithmetic HKA = MPTA − mLDFA, ±2° neutral; joint line obliquity = mLDFA + MPTA, 177° and 183° limits; nine types) are from memory of MacDessi 2021 and were not read in a supplied source. Check the paper. The 85° to 90° normal ranges for mLDFA and MPTA (Paley) are also from memory.']
   },
   {
-    id: 'insall-salvati', title: 'Insall–Salvati ratio', sub: 'Patellar height on a lateral knee X-ray', group: 'knee',
+    id: 'insall-salvati', title: 'Patellar height', sub: 'Insall–Salvati, Caton–Deschamps and Blackburne–Peel on a lateral X-ray', group: 'knee',
     fields: [
-      { id: 'lt', kind: 'number', label: 'LT: patellar tendon length', unit: 'mm', step: 0.5 },
-      { id: 'lp', kind: 'number', label: 'LP: greatest diagonal length of the patella', unit: 'mm', step: 0.5 }
+      { id: 'lt', kind: 'number', label: 'Insall–Salvati: LT, patellar tendon length', unit: 'mm', step: 0.5 },
+      { id: 'lp', kind: 'number', label: 'Insall–Salvati: LP, patellar length', unit: 'mm', step: 0.5 },
+      { id: 'at', kind: 'number', label: 'Caton–Deschamps: AT, articular edge to tibia', unit: 'mm', step: 0.5 },
+      { id: 'ap', kind: 'number', label: 'Caton–Deschamps: AP, patellar articular length', unit: 'mm', step: 0.5 },
+      { id: 'ba', kind: 'number', label: 'Blackburne–Peel: A, plateau line to articular edge', unit: 'mm', step: 0.5 },
+      { id: 'bb', kind: 'number', label: 'Blackburne–Peel: B, patellar articular length', unit: 'mm', step: 0.5 }
     ],
     compute: insallSalvati, refs: ['insall-salvati-1971'],
-    check: ['Limits of 0.8 and 1.2 are the commonly quoted ones from the 1971 paper, which was not read. Confirm the limits and the measuring points.']
+    check: ['Normal limits (Insall–Salvati 0.8 to 1.2, Caton–Deschamps 0.8 to 1.2, Blackburne–Peel 0.5 to 1.0) and the measuring points are from memory. Some authors use 0.6 to 1.3 for Caton–Deschamps. Not read in a supplied source: confirm before use.'],
+    caveat: 'Fill in one pair or all three. Use the same index each time when you compare films.'
   },
   {
     id: 'cup-position', title: 'Cup position check', sub: 'Lewinnek safe zone and spinopelvic targets', group: 'hip',
@@ -822,6 +913,42 @@ export const CALCULATORS: Calculator[] = [
     ],
     compute: harrisHip, refs: ['harris-1969'],
     check: ['Point values, the deformity rule and the range-of-motion weights (flexion 1.0, 0.6, 0.3 by 45°, 90°, 110°; abduction 0.8 and 0.3; external rotation 0.4; adduction 0.2; total × 0.05) are from memory of Harris 1969, which was not read. They add to exactly 100. Check the paper.']
+  },
+  {
+    id: 'bmi', title: 'BMI', sub: 'WHO and Asian cut-offs, with the arthroplasty link', group: 'periop',
+    fields: [
+      { id: 'bmiWt', kind: 'number', label: 'Weight', unit: 'kg', step: 0.5 },
+      { id: 'bmiHt', kind: 'number', label: 'Height', unit: 'cm' }
+    ],
+    compute: bmiCalc, refs: ['who-expert-2004', 'parvizi-pji-2014'],
+    check: ['Cut-offs are the WHO 1995 and WHO 2004 Asian ones, from memory. Obesity as a PJI risk factor was read in Springer & Parvizi, Table 5.2. Whether your unit uses a BMI limit (often 40) is local policy.']
+  },
+  {
+    id: 'hip-offset-lld', title: 'Hip offset and leg length', sub: 'Compare the operated hip with the other side on a pelvis X-ray', group: 'hip',
+    fields: [
+      { id: 'foOp', kind: 'number', label: 'Femoral offset, operated side', unit: 'mm', step: 0.5 },
+      { id: 'foCo', kind: 'number', label: 'Femoral offset, other side', unit: 'mm', step: 0.5 },
+      { id: 'aoOp', kind: 'number', label: 'Acetabular offset, operated side (optional)', unit: 'mm', step: 0.5 },
+      { id: 'aoCo', kind: 'number', label: 'Acetabular offset, other side (optional)', unit: 'mm', step: 0.5 },
+      { id: 'llOp', kind: 'number', label: 'Interteardrop line to lesser trochanter, operated side (optional)', unit: 'mm', step: 0.5 },
+      { id: 'llCo', kind: 'number', label: 'Interteardrop line to lesser trochanter, other side (optional)', unit: 'mm', step: 0.5 }
+    ],
+    compute: offsetLength, refs: ['campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
+    check: ['The 5 mm target and the measuring points (stem axis to head centre, teardrop to head centre, interteardrop line to lesser trochanter) are standard teaching, not read in a supplied source. Campbell ch. 3 only reports a navigation study that restored leg length and offset within 6 mm in over 95% of hips.']
+  },
+  {
+    id: 'charlson', title: 'Charlson Comorbidity Index', sub: 'Comorbidity burden, with age points', group: 'periop',
+    fields: [
+      { id: 'cciAge', kind: 'choice', label: 'Age', options: [{ label: 'Under 50', value: 0 }, { label: '50 to 59', value: 1 }, { label: '60 to 69', value: 2 }, { label: '70 to 79', value: 3 }, { label: '80 or more', value: 4 }] },
+      YES('mi', 'Myocardial infarction (1)'), YES('chf', 'Congestive heart failure (1)'), YES('pvd', 'Peripheral vascular disease (1)'), YES('cva', 'Cerebrovascular disease (1)'),
+      YES('dementia', 'Dementia (1)'), YES('copd', 'Chronic pulmonary disease (1)'), YES('ctd', 'Connective tissue disease (1)'), YES('pud', 'Peptic ulcer disease (1)'),
+      YES('mliver', 'Mild liver disease (1)'), YES('dm', 'Diabetes without end-organ damage (1)'),
+      YES('hemi', 'Hemiplegia (2)'), YES('renal', 'Moderate or severe renal disease (2)'), YES('dmend', 'Diabetes with end-organ damage (2)'),
+      YES('tumour', 'Any tumour without metastases (2)'), YES('leuk', 'Leukaemia (2)'), YES('lymph', 'Lymphoma (2)'),
+      YES('sliver', 'Moderate or severe liver disease (3)'), YES('mets', 'Metastatic solid tumour (6)'), YES('aids', 'AIDS (6)')
+    ],
+    compute: charlson, refs: ['charlson-1987'],
+    check: ['Item weights (1, 2, 3, 6) and the age points are from memory of Charlson 1987 and the age-adjusted version. Not read in a supplied source.']
   }
 
 ];

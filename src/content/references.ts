@@ -840,6 +840,38 @@ export const REFERENCES: Reference[] = [
     citation: 'Brooker AF, Bowerman JW, Robinson RA, Riley LH Jr. Ectopic ossification following total hip replacement: incidence and a method of classification. J Bone Joint Surg Am. 1973;55(8):1629–1632.'
   },
   {
+    id: 'who-expert-2004', short: 'WHO Expert Consultation, Lancet 2004', kind: 'consensus', year: 2004,
+    citation: 'WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157–163.'
+  },
+  {
+    id: 'charlson-1987', short: 'Charlson, J Chronic Dis 1987', kind: 'review', year: 1987,
+    citation: 'Charlson ME, Pompei P, Ales KL, MacKenzie CR. A new method of classifying prognostic comorbidity in longitudinal studies: development and validation. J Chronic Dis. 1987;40(5):373–383.'
+  },
+  {
+    id: 'outerbridge-1961', short: 'Outerbridge, JBJS Br 1961', kind: 'review', year: 1961,
+    citation: 'Outerbridge RE. The etiology of chondromalacia patellae. J Bone Joint Surg Br. 1961;43-B(4):752–757.'
+  },
+  {
+    id: 'ficat-1985', short: 'Ficat, JBJS Br 1985', kind: 'review', year: 1985,
+    citation: 'Ficat RP. Idiopathic bone necrosis of the femoral head: early diagnosis and treatment. J Bone Joint Surg Br. 1985;67(1):3–9.'
+  },
+  {
+    id: 'pauwels-1935', short: 'Pauwels 1935', kind: 'review', year: 1935,
+    citation: 'Pauwels F. Der Schenkelhalsbruch: ein mechanisches Problem. Stuttgart: Ferdinand Enke; 1935.'
+  },
+  {
+    id: 'gruen-1979', short: 'Gruen, Clin Orthop 1979', kind: 'review', year: 1979,
+    citation: 'Gruen TA, McNeice GM, Amstutz HC. “Modes of failure” of cemented stem-type femoral components: a radiographic analysis of loosening. Clin Orthop Relat Res. 1979;(141):17–27.'
+  },
+  {
+    id: 'delee-charnley-1976', short: 'DeLee & Charnley 1976', kind: 'review', year: 1976,
+    citation: 'DeLee JG, Charnley J. Radiological demarcation of cemented sockets in total hip replacement. Clin Orthop Relat Res. 1976;(121):20–32.'
+  },
+  {
+    id: 'asa-ps-2020', short: 'ASA Physical Status 2020', kind: 'consensus', year: 2020,
+    citation: 'American Society of Anesthesiologists. ASA Physical Status Classification System. Last approved by the ASA House of Delegates, 13 October 2019.'
+  },
+  {
     id: 'garden-1961', short: 'Garden, JBJS Br 1961', kind: 'review', year: 1961,
     citation: 'Garden RS. Low-angle fixation in fractures of the femoral neck. J Bone Joint Surg Br. 1961;43-B(4):647–663.'
   },

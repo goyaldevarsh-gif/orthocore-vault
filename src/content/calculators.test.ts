@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad, ottawaKnee, wellsDvt, beighton, nhfs, cpak, insallSalvati, cupPosition, icm2018, msis2011, allowableBloodLoss, harrisHip } from './calculators';
+import { CALCULATORS, asiaAis, ccr, cts6, sins, tlics, deltaP, gustilo, kocher, lrinec, mess, mirels, ottawa, tad, ottawaKnee, wellsDvt, beighton, nhfs, cpak, insallSalvati, cupPosition, icm2018, msis2011, allowableBloodLoss, harrisHip, bmiCalc, offsetLength, charlson } from './calculators';
 import { REF_MAP } from './references';
 
 describe('calculator registry', () => {
@@ -208,5 +208,31 @@ describe('arthroplasty tools', () => {
     expect(total).toBeGreaterThanOrEqual(100);
     expect(total).toBeLessThanOrEqual(100.6);
     expect(harrisHip({ ...best, pain: 10, limp: 0, support: 0, distance: 2, stairs: 0, shoes: 0, sitting: 0, transport: 0, deform: 0, flex: 40, abd: 5, er: 0, add: 0 })?.tone).toBe('warn');
+  });
+});
+
+describe('more arthroplasty tools', () => {
+  it('patellar height uses whichever pairs are filled', () => {
+    expect(insallSalvati({ at: 30, ap: 30 })?.value).toBe('Caton 1.00');
+    expect(insallSalvati({ ba: 20, bb: 30 })?.value).toBe('Blackburne 0.67');
+    expect(insallSalvati({ ba: 40, bb: 30 })?.tone).toBe('warn');
+    expect(insallSalvati({ lt: 40 })).toBeNull();
+  });
+  it('BMI: WHO and Asian cut-offs', () => {
+    expect(bmiCalc({ bmiWt: 70, bmiHt: 170 })?.value).toBe('BMI 24.2');
+    expect(bmiCalc({ bmiWt: 70, bmiHt: 170 })?.headline).toMatch(/Normal.*Overweight/);
+    expect(bmiCalc({ bmiWt: 130, bmiHt: 170 })?.tone).toBe('warn');
+  });
+  it('offset and leg length compare with the other side', () => {
+    expect(offsetLength({ foOp: 38, foCo: 40 })?.tone).toBe('ok');
+    expect(offsetLength({ foOp: 30, foCo: 40 })?.tone).toBe('warn');
+    expect(offsetLength({ llOp: 62, llCo: 60 })?.lines[0]).toMatch(/longer by 2/);
+    expect(offsetLength({})).toBeNull();
+  });
+  it('Charlson adds weights and age points', () => {
+    const z: Record<string, number> = { cciAge: 0 };
+    for (const k of ['mi','chf','pvd','cva','dementia','copd','ctd','pud','mliver','dm','hemi','renal','dmend','tumour','leuk','lymph','sliver','mets','aids']) z[k] = 0;
+    expect(charlson({ ...z, dm: 1, renal: 1, cciAge: 3 })?.headline).toBe('Age-adjusted CCI 6');
+    expect(charlson({ ...z, mets: 1 })?.value).toBe('CCI 6');
   });
 });

@@ -6,6 +6,7 @@ import { PageHead, RowLink } from '../components/ui';
 import { drfCheck } from '../lib/drfCheck';
 import { LIVE_CALCULATORS as CALCULATORS, CALC_GROUPS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
+import { CHECKLISTS } from '../content/checklists';
 
 function Num({ label, unit, value, onChange }: { label: string; unit: string; value: number; onChange: (n: number) => void }) {
   return (
@@ -55,7 +56,9 @@ export function ToolsPage() {
       <PageHead title="Clinical Tools" sub="Scores, classifications and calculators for knee and hip arthroplasty." />
       <section id="t-classifications">
         <h2 className="h2"><Icon name="ListTree" size={18} /> Classifications</h2>
-        <div className="list-card"><RowLink to="/classifications" title="All classifications" sub={`${CLASSIFICATIONS.length} for the knee and hip: arthritis grades, bone loss, fractures, infection`} /></div>
+        <div className="list-card"><RowLink to="/classifications" title="All classifications" sub={`${CLASSIFICATIONS.length} for the knee and hip: arthritis grades, bone loss, fractures, radiographic zones`} /></div>
+        <h2 className="h2" style={{ marginTop: 14 }}><Icon name="CircleCheck" size={18} /> Checklists</h2>
+        <div className="list-card"><RowLink to="/checklists" title="All checklists" sub={`${CHECKLISTS.length}: examination, planning, theatre, follow-up, painful joint, infection`} /></div>
       </section>
       <section id="t-calculators" className={s === 'calculators' ? 'highlight' : ''}>
         <h2 className="h2"><Icon name="Calculator" size={18} /> Calculators and scores</h2>

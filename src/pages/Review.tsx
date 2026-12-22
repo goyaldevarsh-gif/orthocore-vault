@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FULL_TOPICS, REF_MAP } from '../content';
 import { LIVE_CALCULATORS as CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
+import { CHECKLISTS } from '../content/checklists';
 import { Icon } from '../components/Icon';
 import { PageHead, SectionTitle } from '../components/ui';
 
@@ -19,6 +20,10 @@ const TOPIC_ITEMS: Item[] = FULL_TOPICS.map((t) => ({
 const TOOL_ITEMS: Item[] = [
   ...CALCULATORS.map((c) => ({
     id: `c:${c.id}`, title: c.title, to: `/tools/${c.id}`, kind: 'Tool',
+    sources: c.refs.map((r) => REF_MAP[r]?.short ?? r), flags: c.check ?? []
+  })),
+  ...CHECKLISTS.map((c) => ({
+    id: `l:${c.id}`, title: c.title, to: `/checklists/${c.id}`, kind: 'Checklist',
     sources: c.refs.map((r) => REF_MAP[r]?.short ?? r), flags: c.check ?? []
   })),
   ...CLASSIFICATIONS.map((c) => ({

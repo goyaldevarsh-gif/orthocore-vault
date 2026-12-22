@@ -20,7 +20,7 @@ export interface Classification {
   title: string;
   sub: string;
   joint: 'knee' | 'hip' | 'both';
-  group: 'Arthritis grading' | 'Bone loss and deformity' | 'Fractures' | 'Infection and other';
+  group: 'Arthritis grading' | 'Bone loss and deformity' | 'Fractures' | 'Radiographic zones' | 'Infection and other' | 'Perioperative';
   /** One line on how to apply it. */
   use: string;
   grades: Grade[];
@@ -30,7 +30,7 @@ export interface Classification {
   topic?: string;
 }
 
-export const CLASSIFICATION_GROUPS: Classification['group'][] = ['Arthritis grading', 'Bone loss and deformity', 'Fractures', 'Infection and other'];
+export const CLASSIFICATION_GROUPS: Classification['group'][] = ['Arthritis grading', 'Bone loss and deformity', 'Fractures', 'Radiographic zones', 'Infection and other', 'Perioperative'];
 
 export const CLASSIFICATIONS: Classification[] = [
   // ------------------------------------------------------------ Arthritis grading
@@ -218,6 +218,82 @@ export const CLASSIFICATIONS: Classification[] = [
     ],
     refs: ['brooker-1973', 'campbell-2021-ch3'],
     check: ['Grades read in Campbell ch. 3. Prophylaxis (NSAIDs or low-dose radiation, for high-risk patients only) is described there but is not repeated here.']
+  },
+  {
+    id: 'outerbridge', title: 'Outerbridge grade', sub: 'Cartilage damage seen at arthroscopy or open surgery', joint: 'knee', group: 'Arthritis grading',
+    use: 'Grades the worst area of articular cartilage. Useful for the patella and trochlea when you decide about resurfacing.',
+    grades: [
+      { grade: 'I', features: 'Softening and swelling of the cartilage.' },
+      { grade: 'II', features: 'Fragmentation and fissuring in an area 1.5 cm across or less.' },
+      { grade: 'III', features: 'Fragmentation and fissuring in an area more than 1.5 cm across.' },
+      { grade: 'IV', features: 'Erosion of cartilage down to subchondral bone.' }
+    ],
+    refs: ['outerbridge-1961'],
+    check: ['Grades and the 1.5 cm limit are from memory of the 1961 paper, which was not read.']
+  },
+  {
+    id: 'ficat-arlet', title: 'Ficat–Arlet stage', sub: 'Osteonecrosis of the femoral head, older system', joint: 'hip', group: 'Arthritis grading',
+    use: 'Still quoted in many papers. For new decisions use ARCO 2019, which adds MRI and splits stage III.',
+    grades: [
+      { grade: '0', features: 'No symptoms and a normal X-ray. The lesion is found only on MRI or biopsy.' },
+      { grade: 'I', features: 'Pain, normal X-ray. MRI or bone scan is abnormal.' },
+      { grade: 'II', features: 'Sclerosis, cysts or osteopenia on X-ray. The head keeps its round contour.' },
+      { grade: 'III', features: 'Subchondral collapse: crescent sign and flattening of the head.' },
+      { grade: 'IV', features: 'Secondary osteoarthritis: joint space narrowing and acetabular changes.' }
+    ],
+    refs: ['ficat-1985', 'arco-staging-2019'], topic: 'hip-avn',
+    check: ['Stage wording is from memory of Ficat 1985, which was not read. The AVN topic notes that Apley describes an older Ficat/ARCO table with stages 0 to 6.']
+  },
+  {
+    id: 'pauwels', title: 'Pauwels angle', sub: 'Orientation of a femoral neck fracture', joint: 'hip', group: 'Fractures',
+    use: 'Angle between the fracture line and the horizontal on an AP film. The steeper the line, the more shear on the fracture.',
+    grades: [
+      { grade: 'I', features: 'Fracture line under 30° from the horizontal.' },
+      { grade: 'II', features: 'Fracture line 30° to 50°.' },
+      { grade: 'III', features: 'Fracture line over 50°: vertical, high shear, least stable.' }
+    ],
+    refs: ['pauwels-1935'],
+    check: ['The 30° and 50° limits are from memory of the 1935 monograph, which was not read.']
+  },
+  {
+    id: 'gruen', title: 'Gruen zones', sub: 'Seven zones around a femoral stem', joint: 'hip', group: 'Radiographic zones',
+    use: 'On the AP film, name where a radiolucent line, osteolysis or subsidence lies. Compare every follow-up film with the first one.',
+    grades: [
+      { grade: '1', features: 'Lateral, proximal (greater trochanter side).' },
+      { grade: '2', features: 'Lateral, middle of the stem.' },
+      { grade: '3', features: 'Lateral, distal part of the stem.' },
+      { grade: '4', features: 'Around and below the stem tip.' },
+      { grade: '5', features: 'Medial, distal part of the stem.' },
+      { grade: '6', features: 'Medial, middle of the stem.' },
+      { grade: '7', features: 'Medial, proximal (calcar).' }
+    ],
+    refs: ['gruen-1979'],
+    check: ['Zone layout is from memory of the 1979 paper, which was not read. The zones describe where a finding lies. They do not grade bone loss.']
+  },
+  {
+    id: 'delee-charnley', title: 'DeLee–Charnley zones', sub: 'Three zones around the acetabular cup', joint: 'hip', group: 'Radiographic zones',
+    use: 'On the AP film, record in which zone a radiolucent line lies and whether it is complete (all three zones) or growing.',
+    grades: [
+      { grade: 'I', features: 'Lateral (superior, under the dome).' },
+      { grade: 'II', features: 'Middle (central).' },
+      { grade: 'III', features: 'Medial (near the teardrop).' }
+    ],
+    refs: ['delee-charnley-1976'],
+    check: ['Zone layout is from memory of the 1976 paper, which was not read. Zones describe where a line lies, not bone loss.']
+  },
+  {
+    id: 'asa-ps', title: 'ASA physical status', sub: 'Anaesthetic risk grade, I to VI', joint: 'both', group: 'Perioperative',
+    use: 'Assigned by the anaesthetist. The examples are guides, not a complete list.',
+    grades: [
+      { grade: 'I', features: 'Normal healthy patient.' },
+      { grade: 'II', features: 'Mild systemic disease with no functional limit. Examples: current smoker, social drinker, obesity (BMI 30 to 40), well-controlled diabetes or hypertension, mild lung disease.' },
+      { grade: 'III', features: 'Severe systemic disease with functional limit. Examples: poorly controlled diabetes or hypertension, COPD, BMI 40 or more, active hepatitis, alcohol dependence, pacemaker, dialysis, old heart attack or stroke (over 3 months).' },
+      { grade: 'IV', features: 'Severe systemic disease that is a constant threat to life. Examples: heart attack or stroke within 3 months, ongoing ischaemia, severe valve disease, sepsis, severe heart failure.' },
+      { grade: 'V', features: 'Moribund patient not expected to survive without the operation.' },
+      { grade: 'VI', features: 'Brain-dead patient whose organs are being removed for donation.' }
+    ],
+    refs: ['asa-ps-2020'],
+    check: ['Grades and examples are from memory of the ASA 2020 statement. Not read in a supplied source. Elective joint replacement is usually grade I to III.']
   },
   {
     id: 'tsukayama', title: 'Tsukayama infection type', sub: 'Timing of periprosthetic joint infection', joint: 'both', group: 'Infection and other',
