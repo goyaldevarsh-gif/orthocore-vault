@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { TOPIC_MAP } from '../content';
+import { CATEGORY_MAP, TOPIC_MAP } from '../content';
 import { Icon } from '../components/Icon';
 import { MenuButton, useUnread } from '../components/Menu';
 import { useStore } from '../lib/store';
 import { useProfile } from '../lib/profile';
+import { JOINTS, JOINTS_TITLE, jointLine } from '../content/tree';
 import { Tour } from '../components/Tour';
 
 type SR = new () => { lang: string; interimResults: boolean; onresult: (e: { results: { 0: { 0: { transcript: string } } } }) => void; onend: () => void; onerror: () => void; start: () => void };
@@ -25,7 +26,7 @@ function VoiceButton({ onText }: { onText: (t: string) => void }) {
 }
 
 /**
- * Home, ObGynVault-simple: bell and ☰ on top, logo, one search, an Ask AI line, the two doors, your last reads.
+ * Home, ObGynVault-simple: bell and ☰ on top, logo, one search, an Ask AI line, the joints (Hip, Knee), your last reads.
  * Guidelines, Pathways, Evidence, Tools, Settings and the rest live in the ☰ menu so nothing competes with search.
  */
 export function HomePage() {
@@ -60,8 +61,13 @@ export function HomePage() {
 
       <Link to="/ai" data-tour="ai" className="h4-ai"><Icon name="Sparkles" size={18} /><b>Ask OrthoCore AI</b><Icon name="ChevronRight" size={20} /></Link>
 
-      <nav aria-label="Track" className="h4-doors" data-tour="areas">
-        <Link to="/arthroplasty" className="h4-door cold"><span className="h4-dico"><Icon name="Bone" size={18} /></span><b>Knee &amp; Hip Arthroplasty</b></Link>
+      <nav aria-label={JOINTS_TITLE} className="h4-joints" data-tour="areas">
+        <Link to="/joints" className="h4-jt"><h2>{JOINTS_TITLE}</h2><Icon name="ChevronRight" size={18} /></Link>
+        <div className="h4-doors">
+          {JOINTS.map((j) => (
+            <Link key={j.category} to={`/c/${j.category}`} className="h4-door cold"><span className="h4-dico"><Icon name={CATEGORY_MAP[j.category].icon} size={18} /></span><span className="h4-dt"><b>{j.name}</b><small>{jointLine(j)}</small></span><Icon name="ChevronRight" size={18} className="chev" /></Link>
+          ))}
+        </div>
       </nav>
 
       {recent.length > 0 && (

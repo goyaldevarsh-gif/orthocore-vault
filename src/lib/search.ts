@@ -32,7 +32,7 @@ const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.qui
 const mk = (d: Omit<Doc, 'pw' | 'sw' | 'tn'>): Doc => ({ ...d, tn: norm(d.title), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
-  ['arthroplasty', 'Knee & Hip Arthroplasty', 'Knee · Hip · Replacement', '/arthroplasty', 'knee hip arthroplasty replacement tka tha tkr thr joint'],
+  ['joints', 'Joints & Joint Diseases', 'Hip · Knee', '/joints', 'joints diseases knee hip arthroplasty replacement tka tha tkr thr joint'],
   ['tools', 'Tools & calculators', 'Scores and calculators', '/tools', 'tools calculators scores classification calculator'],
   ['guidelines', 'Guidelines library', 'AAOS, NICE, BOAST, AO', '/guidelines', 'guidelines library aaos nice boast ao esska'],
   ['pathways', 'Pathways', 'Step-by-step decisions', '/pathways', 'pathways flowchart algorithm decision'],
@@ -72,7 +72,7 @@ function build(): Doc[] {
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
   for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
   for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
-  for (const c of CATEGORIES) out.push(mk({ group: 'Browse', id: `cat-${c.id}`, title: c.title, sub: `Arthroplasty · ${c.subtitle}`, to: `/c/${c.id}`, primary: norm(c.title), secondary: norm(`${c.subtitle} ${(c.regions ?? []).join(' ')}`) }));
+  for (const c of CATEGORIES) out.push(mk({ group: 'Browse', id: `cat-${c.id}`, title: c.title, sub: c.subtitle, to: `/c/${c.id}`, primary: norm(c.title), secondary: norm(`${c.subtitle} ${(c.regions ?? []).join(' ')} arthroplasty`) }));
   for (const r of REFERENCES) out.push(mk({ group: 'References', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
   return out;
 }

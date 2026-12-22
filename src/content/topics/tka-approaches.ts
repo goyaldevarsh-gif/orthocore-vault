@@ -7,7 +7,7 @@ export const tkaApproaches: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Knee Arthroplasty / Total Knee Replacement',
+  crumb: 'Knee / Total knee replacement',
   summary: 'The skin incision, the arthrotomies compared, and what to do when the knee will not open',
   aliases: ['TKA', 'TKR', 'medial parapatellar', 'subvastus', 'midvastus', 'lateral parapatellar', 'trivector', 'arthrotomy', 'quadriceps snip', 'rectus snip', 'tibial tubercle osteotomy', 'V-Y turndown', 'exposure', 'patellar tendon avulsion', 'skin incision', 'saphenous nerve', 'minimally invasive'],
   status: 'full',

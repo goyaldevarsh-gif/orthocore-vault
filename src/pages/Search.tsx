@@ -116,7 +116,7 @@ export function SearchPage() {
           ))}
           <h2 className="h2">Browse</h2>
           <div className="sr-browse">
-            <Link to="/arthroplasty" className="btn"><Icon name="Bone" size={16} /> Knee &amp; Hip</Link>
+            <Link to="/joints" className="btn"><Icon name="Bone" size={16} /> Hip &amp; Knee</Link>
             <Link to="/tools" className="btn"><Icon name="Calculator" size={16} /> Tools</Link>
           </div>
         </>
@@ -132,7 +132,7 @@ export function SearchPage() {
           {chips(TRY.slice(0, 5))}
           <div className="sr-browse">
             <Link to={`/ai?q=${encodeURIComponent(q)}`} className="btn primary"><Icon name="Sparkles" size={16} /> Ask Expert AI</Link>
-            <Link to="/arthroplasty" className="btn">Knee &amp; Hip</Link>
+            <Link to="/joints" className="btn">Hip &amp; Knee</Link>
           </div>
         </div>
       )}

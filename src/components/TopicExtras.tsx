@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { TOPIC_MAP, type Topic } from '../content';
-import { MISTAKES, TRACKS } from '../content/mistakes';
+import { MISTAKES } from '../content/mistakes';
+import { joinedIds, jointOf } from '../content/tree';
 import { BlockView } from './Blocks';
 import { Icon } from './Icon';
 
@@ -29,13 +30,14 @@ export function Mistakes({ topic }: { topic: Topic }) {
 
 /** Previous and next topic in the reading order. */
 export function TopicNav({ id }: { id: string }) {
-  const track = TRACKS.find((t) => t.ids.includes(id));
-  if (!track) return null;
-  const i = track.ids.indexOf(id);
-  const prev = TOPIC_MAP[track.ids[i - 1]], next = TOPIC_MAP[track.ids[i + 1]];
+  const joint = jointOf(id);
+  if (!joint) return null;
+  const ids = joinedIds(joint);
+  const i = ids.indexOf(id);
+  const prev = TOPIC_MAP[ids[i - 1]], next = TOPIC_MAP[ids[i + 1]];
   return (
     <nav className="tnav" aria-label="Previous and next topic">
-      <div className="mode-label">{track.name} · {i + 1} of {track.ids.length}</div>
+      <div className="mode-label">{joint.name} · {i + 1} of {ids.length}</div>
       <div className="tnav-row">
         {prev && <Link to={`/topic/${prev.id}`}><Icon name="ChevronLeft" size={18} /><span><small>Previous</small><b>{prev.title}</b></span></Link>}
         {next && <Link className="next" to={`/topic/${next.id}`}><span><small>Next</small><b>{next.title}</b></span><Icon name="ChevronRight" size={18} /></Link>}
