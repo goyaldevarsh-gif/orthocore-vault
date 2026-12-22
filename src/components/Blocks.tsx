@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Block } from '../content';
 import { REF_MAP, PATHWAY_MAP } from '../content';
 import { Icon } from './Icon';
-import { TickSteps, ZoomFigure, ReadMoreP, ShortList } from './Interactive';
+import { Gallery, TickSteps, ZoomFigure, ShortList } from './Interactive';
 import { PathTree } from './Glance';
 import { GapGrid, IfThen, Ladder, Remember } from './Learn';
 
@@ -14,15 +14,32 @@ export function RefLink({ id }: { id: string }) {
     : <span className="ref-link" title={r.citation}>{r.short}</span>;
 }
 
+/** Up to three short columns stay a real grid on a phone. Wider tables become stacked cards there. */
+const fitsPhone = (b: Extract<Block, { t: 'table' }>) => b.head.length <= 3 && b.rows.every((r) => r.every((c) => c.length <= (b.head.length < 3 ? 220 : 100)));
+
+/** One part of a topic, picture first: the tool or the figures lead, and the text follows. */
+export function PartView({ blocks }: { blocks: Block[] }) {
+  const figs = blocks.filter((b) => b.t === 'figure');
+  const tool = blocks.find((b) => b.t === 'gapgrid' || b.t === 'ladder');
+  const rest = blocks.filter((b) => b.t !== 'figure' && b !== tool);
+  return (
+    <>
+      {tool && <BlockView b={tool} />}
+      {figs.length > 1 ? <Gallery>{figs.map((b, i) => <BlockView key={i} b={b} />)}</Gallery> : figs.map((b, i) => <BlockView key={i} b={b} />)}
+      {rest.map((b, i) => <BlockView key={i} b={b} />)}
+    </>
+  );
+}
+
 export function BlockView({ b }: { b: Block }) {
   switch (b.t) {
-    case 'p': return <ReadMoreP text={b.text} />;
+    case 'p': return <p>{b.text}</p>;
     case 'list': {
       return <ShortList ordered={!!b.ordered} items={b.items} />;
     }
     case 'table':
       return (
-        <figure className="tbl">
+        <figure className={`tbl${fitsPhone(b) ? '' : ' stack'}`}>
           {b.caption && <figcaption className="tbl-cap">{b.caption}</figcaption>}
           <div className="tbl-scroll">
             <table>
@@ -46,7 +63,11 @@ export function BlockView({ b }: { b: Block }) {
       );
     case 'warn': return <div className="callout warn"><Icon name="TriangleAlert" size={18} /><p>{b.text}</p></div>;
     case 'pearl': return <div className="callout pearl"><Icon name="Lightbulb" size={18} /><p>{b.text}</p></div>;
-    case 'why': return <div className="callout why"><span className="why-label">Why it matters</span><p>{b.text}</p></div>;
+    case 'why': {
+      // The reason waits behind an "i". When the text opens with a question, that question is the button.
+      const q = b.text.match(/^[^.?!]{5,140}\?/)?.[0];
+      return <details className="why-fold"><summary><i aria-hidden>i</i>{q ?? 'Why it matters'}<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary><p>{q ? b.text.slice(q.length).trim() : b.text}</p></details>;
+    }
     case 'figure':
       return <ZoomFigure src={b.src} caption={b.caption} credit={b.credit} />;
     case 'figneed':

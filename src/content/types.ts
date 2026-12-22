@@ -45,7 +45,7 @@ export type Block =
   /** A link to another screen (a tool or topic). */
   | { t: 'link'; to: string; label: string; sub?: string; always?: boolean }
   /** Tappable 3 x 3 grid: flexion gap against extension gap, with an animated drawing of the fix (data in gaps.ts). */
-  | { t: 'gapgrid'; always?: boolean }
+  | { t: 'gapgrid'; always?: boolean; /** The picture of the Quick page. */ quick?: boolean }
   /** Ordered steps in tabs, each tagged with the gap it opens. */
   | { t: 'ladder'; title: string; tabs: { label: string; tight: string; steps: LadderStep[]; note?: string }[]; credit: string; always?: boolean }
   /** Lines worth memorising: a short hook and what it stands for. */

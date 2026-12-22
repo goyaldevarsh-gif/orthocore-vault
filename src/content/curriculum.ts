@@ -1,0 +1,184 @@
+import { TOPIC_MAP } from './index';
+import { sectionAnchor, sectionTitle, type Topic } from './types';
+
+/**
+ * The master curriculum: 3 sections, their categories, and 71 topics numbered 1 to 71. The menu, Home, section pages, menu search,
+ * progress and Next / Previous all read this list, so nothing is written twice.
+ *
+ * - `id` is permanent. It names the topic in links and saved progress, so never rename or reuse one.
+ * - `pages` are the built learning pages behind a topic. No pages means that it is not written yet.
+ * - To publish a topic, build its page and add the page id here.
+ * - Lesson headings live inside the learning page and are never a fourth menu level.
+ */
+export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
+export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
+export interface CurriculumSection { id: string; no: string; title: string; icon: string; categories: CurriculumCategory[] }
+
+type Row = [id: string, title: string, note?: string, ...pages: string[]];
+const cat = (id: string, title: string, rows: Row[]): CurriculumCategory => ({ id, title, topics: rows.map(([tid, t, note, ...pages]) => ({ id: tid, title: t, ...(note ? { note } : {}), ...(pages.length ? { pages } : {}) })) });
+
+export const CURRICULUM: CurriculumSection[] = [
+  { id: 'knee', no: '01', title: 'Knee Arthroplasty', icon: 'Disc', categories: [
+    cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
+      ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy'],
+      ['knee-biomechanics', 'Knee biomechanics and kinematics'],
+      ['knee-examination', 'Knee examination', 'Clinical and functional assessment'],
+      ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements'],
+      ['knee-oa', 'Knee OA', 'Cartilage degeneration, pathophysiology and deformity', 'knee-osteoarthritis'],
+      ['tkr-indications', 'TKR indications', 'When to operate and when to wait'],
+      ['knee-oa-nonoperative', 'Non-operative management of knee OA'],
+      ['tkr-alternatives', 'Alternatives to TKR', 'UKA, HTO and other joint-preserving options']
+    ]),
+    cat('primary-tkr', 'Primary TKR: surgical principles', [
+      ['tkr-approaches', 'TKR approaches', 'Exposure, positioning and surgical anatomy', 'tka-approaches'],
+      ['tkr-bone-cuts', 'Bone cuts and alignment', 'Mechanical, kinematic, restricted kinematic and functional alignment', 'tka-bone-cuts-alignment'],
+      ['tkr-rotation', 'Femoral rotation and tibial positioning', '', 'tka-component-rotation'],
+      ['tkr-gap-balancing', 'Gap balancing', 'Flexion, extension and soft-tissue releases', 'tka-gap-balancing'],
+      ['tkr-patella', 'Patella management and final checks', 'Patella and final intraoperative checks', 'tka-patella-final-checks'],
+      ['tkr-implant-designs', 'CR, PS, ultracongruent and constrained designs'],
+      ['tkr-deformity-correction', 'Varus, valgus and flexion contracture', 'Deformity correction', 'tka-deformity-correction'],
+      ['tkr-cementing-closure', 'Tourniquet, cementing, fixation and closure'],
+      ['tkr-robotics-navigation', 'Robotics and computer-assisted navigation'],
+      ['tkr-troubleshooting', 'TKR intraoperative troubleshooting', 'Bone defects, ligament injury, fractures and component errors']
+    ]),
+    cat('advanced-tkr', 'TKR complications and advanced assessment', [
+      ['tkr-complications', 'TKR complications', 'Early and late'],
+      ['tkr-postop-xray', 'Postoperative X-ray assessment of TKR'],
+      ['knee-implant-failure', 'Knee implant wear, loosening, osteolysis and failure']
+    ])
+  ] },
+  { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', categories: [
+    cat('hip-fundamentals', 'Fundamentals and clinical assessment', [
+      ['hip-anatomy', 'Hip anatomy', 'Functional and surgical anatomy'],
+      ['hip-biomechanics', 'Hip biomechanics', 'Joint forces, offset, version and abductor mechanics'],
+      ['hip-examination', 'Hip examination', 'Clinical and functional assessment'],
+      ['hip-xray', 'Hip X-ray', 'Views, interpretation and measurements'],
+      ['hip-oa-avn', 'Hip OA and AVN', 'Pathophysiology and progression', 'hip-osteoarthritis-tha', 'hip-avn'],
+      ['thr-indications', 'THR indications', 'When to operate and when to wait'],
+      ['hip-oa-avn-nonoperative', 'Non-operative management of hip OA and AVN']
+    ]),
+    cat('primary-thr', 'Primary THR: surgical principles', [
+      ['thr-approaches', 'THR approaches', 'Posterior, lateral, anterolateral and anterior'],
+      ['thr-cup', 'Acetabular preparation and cup positioning'],
+      ['thr-stem', 'Femoral preparation and stem selection'],
+      ['thr-offset-length', 'Offset, leg length and centre of rotation'],
+      ['thr-stability', 'Stability, impingement and dislocation prevention'],
+      ['thr-fixation', 'Cemented versus cementless fixation'],
+      ['thr-bearings', 'Bearing surfaces and implant selection'],
+      ['thr-spinopelvic', 'Spinopelvic relationship and functional cup positioning'],
+      ['thr-special-hips', 'Special hips', 'DDH, post-traumatic arthritis, AVN and neck of femur'],
+      ['thr-troubleshooting', 'THR intraoperative troubleshooting', 'Perforation, fractures, inadequate fixation and instability']
+    ]),
+    cat('advanced-thr', 'THR complications and advanced assessment', [
+      ['thr-complications', 'THR complications', 'Early and late'],
+      ['thr-postop-xray', 'Postoperative X-ray assessment of THR'],
+      ['hip-implant-failure', 'Hip implant wear, loosening, osteolysis and failure']
+    ])
+  ] },
+  { id: 'common', no: '03', title: 'Common to Hip and Knee', icon: 'Layers', categories: [
+    cat('implant-science', 'Foundation and implant science', [
+      ['comparative-anatomy', 'Comparative anatomy and biomechanics', 'Functional biomechanics of hip and knee'],
+      ['alignment-deformity', 'Alignment and deformity', 'Principles and correction'],
+      ['joint-degeneration', 'Cartilage, OA, AVN and joint degeneration'],
+      ['implant-materials', 'Implant materials and bearing surfaces'],
+      ['fixation-principles', 'Fixation principles', 'Cemented, cementless and hybrid'],
+      ['implant-constraint', 'Implant designs and constraint principles'],
+      ['implant-tribology', 'Implant biomechanics and tribology', 'Wear, corrosion, fretting and trunnionosis']
+    ]),
+    cat('preop-planning', 'Patient selection and preoperative planning', [
+      ['mri-or-ct', 'When to order MRI or CT', 'Indications and clinical utility'],
+      ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures'],
+      ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk'],
+      ['templating', 'Templating', 'Implant sizing and reconstruction planning'],
+      ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
+    ]),
+    cat('perioperative-rehab', 'Perioperative management and rehabilitation', [
+      ['anaesthesia-eras', 'Anaesthesia, ERAS and regional nerve blocks'],
+      ['blood-management-txa', 'Blood management and tranexamic acid'],
+      ['arthroplasty-vte', 'VTE prophylaxis', 'DVT and pulmonary embolism prevention'],
+      ['arthroplasty-antibiotics', 'Antibiotics and infection prevention'],
+      ['arthroplasty-rehab', 'TKR and THR rehabilitation', 'Early, intermediate and advanced phases'],
+      ['outcomes-registries', 'Outcomes and joint registries', 'Patient-reported outcome measures and registries']
+    ]),
+    cat('complications-revision', 'Complications, revision and follow-up', [
+      ['pji-diagnosis', 'Periprosthetic joint infection (PJI)', 'Diagnosis and management'],
+      ['pji-treatment', 'PJI treatment algorithms', 'DAIR, one-stage and two-stage revision'],
+      ['instability-dislocation', 'Instability and dislocation', 'Evaluation and management'],
+      ['stiffness-extensor', 'Stiffness and extensor mechanism complications'],
+      ['painful-arthroplasty', 'Painful arthroplasty', 'Systematic evaluation'],
+      ['arthroplasty-periprosthetic-fractures', 'Periprosthetic fractures', 'Classification and treatment'],
+      ['revision-classifications', 'Revision classifications', 'AORI, Paprosky and Vancouver'],
+      ['complex-primary', 'Complex primary arthroplasty', 'Deformity and bone loss'],
+      ['revision-tkr', 'Revision TKR', 'Stems, augments, cones, sleeves and constraint'],
+      ['revision-thr', 'Revision THR', 'Acetabular and femoral reconstruction'],
+      ['followup-surveillance', 'Arthroplasty follow-up and surveillance'],
+      ['integrated-cases', 'Integrated case discussions', 'Clinical and surgical cases']
+    ])
+  ] }
+];
+
+export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
+/** All 71 topics in order. `n` is the topic's number, 1 to 71. */
+export const PLACES: Place[] = CURRICULUM.flatMap((section) => section.categories.flatMap((category) => category.topics.map((topic) => ({ section, category, topic }))))
+  .map((p, i) => ({ ...p, n: i + 1 }));
+export const SECTION_BY_ID: Record<string, CurriculumSection> = Object.fromEntries(CURRICULUM.map((s) => [s.id, s]));
+export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map((p) => [p.topic.id, p]));
+/** Where a learning page sits. */
+export const PLACE_OF_PAGE: Record<string, Place> = Object.fromEntries(PLACES.flatMap((p) => (p.topic.pages ?? []).map((id) => [id, p])));
+
+export const isLive = (t: CurriculumTopic) => !!t.pages?.length;
+export const topicsOf = (s: CurriculumSection) => s.categories.flatMap((c) => c.topics);
+export const topicLink = (t: CurriculumTopic) => `/topic/${t.pages?.[0] ?? t.id}`;
+/** Learning pages of a section in reading order. */
+export const pagesOf = (s: CurriculumSection) => topicsOf(s).flatMap((t) => t.pages ?? []);
+
+/* ---------- Menu search ---------- */
+export type NavHit =
+  | { kind: 'section'; section: CurriculumSection }
+  | { kind: 'category'; section: CurriculumSection; category: CurriculumCategory }
+  | { kind: 'topic'; place: Place }
+  | { kind: 'lesson'; place: Place; title: string; to: string };
+
+const norm = (s: string) => ` ${s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim()} `;
+/** Short forms that mean the same operation. */
+const SAME: Record<string, string> = { tka: 'tkr', tkr: 'tka', tha: 'thr', thr: 'tha' };
+
+/** Lesson headings inside a page: its sections, and the titled tables, ladders and cards in them. */
+function lessons(t: Topic) {
+  return (t.sections ?? []).filter((s) => s.kind !== 'references').flatMap((s) => {
+    const to = `/topic/${t.id}?s=${sectionAnchor(s)}`;
+    const titles = [...s.quick, ...(s.detailed ?? [])].flatMap((b) => (b.t === 'ladder' || b.t === 'ifthen' ? [b.title] : b.t === 'table' && b.caption ? [b.caption] : []));
+    return [sectionTitle(s), ...titles].map((title) => ({ title, to }));
+  });
+}
+
+let index: { hit: NavHit; title: string; extra: string }[] | undefined;
+function build() {
+  const out: NonNullable<typeof index> = [];
+  for (const section of CURRICULUM) {
+    out.push({ hit: { kind: 'section', section }, title: norm(section.title), extra: '' });
+    for (const category of section.categories) out.push({ hit: { kind: 'category', section, category }, title: norm(category.title), extra: norm(section.title) });
+  }
+  for (const place of PLACES) {
+    const pages = (place.topic.pages ?? []).map((id) => TOPIC_MAP[id]);
+    out.push({ hit: { kind: 'topic', place }, title: norm(place.topic.title), extra: norm([place.topic.note ?? '', place.category.title, place.section.title, ...pages.flatMap((p) => [p.title, ...(p.aliases ?? [])])].join(' ')) });
+    for (const p of pages) for (const l of lessons(p)) out.push({ hit: { kind: 'lesson', place, ...l }, title: norm(l.title), extra: norm(`${place.topic.title} ${p.title}`) });
+  }
+  return out;
+}
+
+/** Topics, categories, sections and lesson headings that contain every word typed. */
+export function searchCurriculum(q: string, max = 30): NavHit[] {
+  const words = norm(q).trim().split(' ').filter(Boolean);
+  if (!words.length) return [];
+  index ??= build();
+  const has = (text: string, w: string) => text.includes(` ${w}`) || (!!SAME[w] && text.includes(` ${SAME[w]} `));
+  // Names in the menu first, then topics matched by an alias or their section, then lessons.
+  const tier = (x: { d: { hit: NavHit }; inTitle: boolean }) => (x.d.hit.kind === 'lesson' ? (x.inTitle ? 2 : 3) : x.inTitle ? 0 : 1);
+  return index
+    .map((d, i) => ({ d, i, inTitle: words.every((w) => has(d.title, w)), ok: words.every((w) => has(d.title, w) || has(d.extra, w)) && (d.hit.kind !== 'lesson' || words.some((w) => has(d.title, w))) }))
+    .filter((x) => x.ok)
+    .sort((a, b) => tier(a) - tier(b) || a.i - b.i)
+    .slice(0, max)
+    .map((x) => x.d.hit);
+}

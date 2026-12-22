@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 import { Fact } from './Why';
 import { haptic } from '../lib/storage';
-import { useStore } from '../lib/store';
 import { HOTSPOTS } from '../content/hotspots';
 
 /**
@@ -125,31 +124,40 @@ export function ScrollProgress() {
   return <div className="scrollbar" aria-hidden="true"><i style={{ transform: `scaleX(${p})` }} /></div>;
 }
 
-/** In Quick, long paragraphs show three lines with "Read more". Detailed always shows the full text. */
-export function ReadMoreP({ text }: { text: string }) {
-  const [open, setOpen] = useState(false);
-  const full = useStore((s) => s.mode === 'detailed');
-  if (full || text.length < 260) return <p>{text}</p>;
+/** Where the opening words of a list item end: at an early colon, or after a short first sentence. 0 when there is no natural break. */
+function leadOf(x: string) {
+  const colon = x.indexOf(': ');
+  if (colon > 0 && colon <= 60) return colon + 1;
+  const m = x.match(/^[^.?!]{4,70}[.?!](?= [A-Z])/);
+  return m ? m[0].length : 0;
+}
+
+/** A list as short cards: the point in bold, its detail underneath. */
+export function ShortList({ items, ordered }: { items: string[]; ordered: boolean }) {
+  const L = ordered ? 'ol' : 'ul';
   return (
-    <div className="rm">
-      <p className={open ? '' : 'rm-clamp'}>{text}</p>
-      <button type="button" className="rm-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Read more'}</button>
-    </div>
+    <L className="cards">
+      {items.map((x, i) => <li key={i}><span className="cards-n" aria-hidden>{ordered ? i + 1 : <Icon name="Check" size={13} strokeWidth={3} />}</span><span className="cards-t"><Fact text={x} lead={leadOf(x)} /></span></li>)}
+    </L>
   );
 }
 
-/** In Quick, lists longer than five items show the first four, then "Show N more". Detailed shows all. */
-export function ShortList({ items, ordered }: { items: string[]; ordered: boolean }) {
-  const [all, setAll] = useState(false);
-  const full = useStore((s) => s.mode === 'detailed');
-  const L = ordered ? 'ol' : 'ul';
-  const long = items.length > 5 && !full;
-  const cut = long && !all;
-  const shown = cut ? items.slice(0, 4) : items;
+/** Several figures in one strip: swipe on a phone, arrows on a computer. */
+export function Gallery({ children }: { children: ReactNode[] }) {
+  const strip = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  const n = children.length;
+  const go = (i: number) => { const el = strip.current; if (el) el.scrollTo({ left: i * el.clientWidth }); };
   return (
-    <div>
-      <L className="blist">{shown.map((x, i) => <li key={i}><Fact text={x} /></li>)}</L>
-      {long && <button type="button" className="rm-btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show ${items.length - 4} more`}</button>}
+    <div className="gal" role="group" aria-label={`${n} figures`}>
+      <div className="gal-strip" ref={strip} tabIndex={0} aria-label="Figures, scroll sideways" onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+        {children.map((c, i) => <div key={i} className="gal-item">{c}</div>)}
+      </div>
+      <div className="gal-bar">
+        <button type="button" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous figure"><Icon name="ChevronLeft" size={18} /></button>
+        <span aria-live="polite">Figure {at + 1} of {n}</span>
+        <button type="button" disabled={at === n - 1} onClick={() => go(at + 1)} aria-label="Next figure"><Icon name="ChevronRight" size={18} /></button>
+      </div>
     </div>
   );
 }

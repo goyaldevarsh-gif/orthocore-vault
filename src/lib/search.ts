@@ -2,38 +2,54 @@ import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
 import { CHECKLISTS } from '../content/checklists';
-import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP, CATEGORIES } from '../content';
+import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP } from '../content';
+import { CURRICULUM } from '../content/curriculum';
+import { MISTAKES } from '../content/mistakes';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
 export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
-export type Hit = { group: Group; id: string; title: string; sub: string; to: string; score: number; stub?: boolean };
+export type Hit = { group: Group; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
 export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string; pw: string[]; sw: string[]; section?: { topicNorm: string } };
+type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string; pw: string[]; sw: string[]; section?: { topicNorm: string; lines: (Line & { doc: Doc })[] } };
 
-function blockText(b: Block): string {
+/** One statement a reader can find on the page: what search shows, and the words to look for in the page. */
+interface Line { show: string; find: string; /** Captions rank a little lower than statements. */ minor?: boolean }
+const sentences = (text: string): Line[] => {
+  const all = text.match(/[^.?!]+(?:[.?!]+(?!\s|$)[^.?!]*)*(?:[.?!]+["”’)]*|$)/g)?.map((x) => x.trim()).filter(Boolean) ?? [];
+  // A short sentence often needs the next one to make sense.
+  return all.map((x, i) => ({ find: x, show: x.length < 90 && all[i + 1] ? `${x} ${all[i + 1]}` : x }));
+};
+const joined = (title: string, text = '') => (text ? `${title.replace(/[.:]$/, '')}: ${text}` : title);
+
+/** Every statement in a block, in reading order. */
+function blockLines(b: Block): Line[] {
   switch (b.t) {
-    case 'p': case 'warn': case 'pearl': case 'why': case 'rec': return b.text;
-    case 'list': return b.items.join(' ');
-    case 'table': return [b.caption ?? '', ...b.head, ...b.rows.flat()].join(' ');
-    case 'steps': return b.items.map((i) => `${i.title} ${i.text ?? ''}`).join(' ');
-    case 'figure': return b.caption;
-    case 'link': return b.label;
-    case 'gapgrid': return GAP_GRID.map((c) => `Extension ${GAP_WORD[c.ext]}, flexion ${GAP_WORD[c.flex]}: ${c.act}. ${c.steps.join(' ')}`).join(' ');
-    case 'ladder': return [b.title, ...b.tabs.map((x) => `${x.label}: ${x.tight} ${x.steps.map((s, i) => `${i + 1}. ${s.name}. ${s.text}`).join(' ')} ${x.note ?? ''}`)].join(' ');
-    case 'remember': return b.items.map((x) => `${x.hook}: ${x.text}`).join(' ');
-    case 'ifthen': return [b.title, ...b.items.map((x) => `If ${x.if}: ${x.then}`)].join(' ');
-    default: return '';
+    case 'p': case 'warn': case 'pearl': case 'why': case 'rec': return sentences(b.text);
+    case 'list': return b.items.map((x) => ({ show: x, find: x }));
+    case 'table': return b.rows.map((r) => ({
+      show: b.head.length === 2 ? `${joined(r[0], r[1])}${b.caption ? ` (${b.caption.replace(/[.?]$/, '')})` : ''}` : joined(r[0], r.slice(1).map((c, i) => (b.head[i + 1] ? `${b.head[i + 1]}: ${c}` : c)).join('. ')),
+      find: r.join(' ')
+    }));
+    case 'steps': return b.items.map((i) => ({ show: joined(i.title, i.text), find: i.title }));
+    case 'figure': return sentences(b.caption).map((l) => ({ ...l, minor: true }));
+    case 'link': return [{ show: b.label, find: b.label }];
+    case 'ladder': return b.tabs.flatMap((x) => [{ show: joined(x.label, x.tight), find: x.tight }, ...x.steps.map((s) => ({ show: `${x.label}: ${s.name}. ${s.text}`, find: s.text })), ...(x.note ? [{ show: x.note, find: x.note }] : [])]);
+    case 'remember': return b.items.map((x) => ({ show: joined(x.hook, x.text), find: x.text }));
+    case 'ifthen': return b.items.map((x) => ({ show: `${x.if}: ${x.then}.${x.why ? ` ${x.why}` : ''}`, find: x.if }));
+    default: return [];
   }
 }
+/** Headings of a block, searchable but never shown as an answer. */
+const blockHeads = (b: Block): string => (b.t === 'gapgrid' ? GAP_GRID.map((c) => `Extension ${GAP_WORD[c.ext]}, flexion ${GAP_WORD[c.flex]}: ${c.act}. ${c.steps.join(' ')}`).join(' ') : b.t === 'table' ? [b.caption ?? '', ...b.head].join(' ') : b.t === 'ladder' || b.t === 'ifthen' ? b.title : '');
 const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.quickCard.act, ...t.quickCard.flags, ...t.quickCard.numbers].join(' ') : '';
 
 const mk = (d: Omit<Doc, 'pw' | 'sw' | 'tn'>): Doc => ({ ...d, tn: norm(d.title), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
-  ['joints', 'Joints & Joint Diseases', 'Hip · Knee', '/joints', 'joints diseases knee hip arthroplasty replacement tka tha tkr thr joint'],
+  ['curriculum', 'Master Curriculum', '71 topics on hip and knee', '/curriculum', 'curriculum topics joints knee hip arthroplasty replacement tka tha tkr thr'],
   ['tools', 'Tools & calculators', 'Scores and calculators', '/tools', 'tools calculators scores classification calculator'],
   ['guidelines', 'Guidelines library', 'AAOS, NICE, BOAST, AO', '/guidelines', 'guidelines library aaos nice boast ao esska'],
   ['pathways', 'Pathways', 'Step-by-step decisions', '/pathways', 'pathways flowchart algorithm decision'],
@@ -42,6 +58,8 @@ const BROWSE: [string, string, string, string, string][] = [
   ['settings', 'Settings', 'Theme, text size, tour', '/settings', 'settings theme dark night text size font tour'],
   ['ai', 'Ask Expert AI', 'Written answers with sources', '/ai', 'ai expert ask chatbot question']
 ];
+
+const WIDE = 'tka tkr tha thr oa avn knee hip arthroplasty replacement osteoarthritis total joint surgery';
 
 let docs: Doc[] | undefined;
 let vocab: string[] | undefined;
@@ -56,13 +74,18 @@ function build(): Doc[] {
       secondary: norm([t.region, CATEGORY_MAP[t.category].title, t.summary, ...(t.keyPoints ?? []), quickCardText(t)].join(' '))
     }));
     if (t.status === 'full') {
-      const topicNorm = norm(`${t.title} ${(t.aliases ?? []).join(' ')}`);
+      // Words that fit the whole topic, not one part of it. A specific other name, such as "peroneal nerve palsy", still finds its lines.
+      const topicNorm = norm(`${t.title} ${WIDE}`);
       for (const s of t.sections ?? []) {
         if (s.kind === 'references') continue;
-        const body = [...s.quick, ...(s.detailed ?? [])].map(blockText).join(' ');
+        const blocks = [...s.quick, ...(s.detailed ?? [])];
+        // Key points and numbers are shown on the first part, common mistakes on the complications part.
+        const extra = s === t.sections![0] ? [...(t.keyPoints ?? []), ...(t.quickCard?.numbers ?? [])] : s.kind === 'complications' ? (MISTAKES[t.id]?.items ?? []).map((m) => `${m.wrong}: ${m.leads} ${m.instead}`) : [];
+        const lines = [...blocks.flatMap(blockLines), ...extra.map((x) => ({ show: x, find: x }))];
+        const body = [...blocks.map(blockHeads), ...lines.map((l) => `${l.show} ${l.find}`)].join(' ');
         out.push(mk({
           group: 'Inside topics', id: `${t.id}#${sectionAnchor(s)}`, title: sectionTitle(s), sub: t.title,
-          to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${body}`), section: { topicNorm }
+          to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${body}`), section: { topicNorm, lines: lines.map((l) => ({ ...l, doc: mk({ group: 'Inside topics', id: '', title: '', sub: '', to: '', primary: norm(l.show), secondary: '' }) })) }
         }));
       }
     }
@@ -74,7 +97,7 @@ function build(): Doc[] {
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
   for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
   for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
-  for (const c of CATEGORIES) out.push(mk({ group: 'Browse', id: `cat-${c.id}`, title: c.title, sub: c.subtitle, to: `/c/${c.id}`, primary: norm(c.title), secondary: norm(`${c.subtitle} ${(c.regions ?? []).join(' ')} arthroplasty`) }));
+  for (const s of CURRICULUM) out.push(mk({ group: 'Browse', id: `sec-${s.id}`, title: s.title, sub: s.categories.map((c) => c.title).join(' · '), to: `/section/${s.id}`, primary: norm(s.title), secondary: norm(s.categories.map((c) => c.title).join(' ')) }));
   for (const r of REFERENCES) out.push(mk({ group: 'References', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
   return out;
 }
@@ -220,12 +243,27 @@ function scoreDoc(d: Doc, units: Unit[]): number {
     const sc = scoreUnit(d, u.text, u.phrase);
     if (!sc) return 0;
     score += sc;
-    if (d.section && (u.phrase || hasPrefix(d.primary, u.text) || !hasPrefix(d.section.topicNorm, u.text))) discriminating = true;
+    if (d.section && (u.phrase || hasPrefix(d.primary, u.text) || ![u.text, ...(SYNONYMS[u.text] ?? []).map(norm)].some((x) => hasPrefix(d.section!.topicNorm, x)))) discriminating = true;
   }
   if (!discriminating) return 0;
   if (d.group === 'Conditions' && !d.stub) score += 6;
-  if (d.section) score -= 3;
+  if (d.section) score = Math.max(1, score - 3);
   return score;
+}
+
+/** The statement in a section that matches the most words. Ties go to the one with a number in it, then to the shorter one. */
+function bestLine(d: Doc, units: Unit[]): { line: Line; all: boolean; score: number } | undefined {
+  let top: { line: Line; n: number; score: number } | undefined;
+  const need = units.filter((u) => u.phrase || !hasPrefix(d.section!.topicNorm, u.text)).length;
+  for (const l of d.section!.lines) {
+    let n = 0, score = 0;
+    for (const u of units) { const sc = scoreUnit(l.doc, u.text, u.phrase); if (sc) { n++; score += Math.min(sc, 10); } }
+    if (!n) continue;
+    const at = l.doc.primary.indexOf(units.map((u) => u.text).join(' '));
+    score += (/\d/.test(l.show) ? 2 : 0) + (at === 0 ? 6 : at > 0 ? 4 : 0) - (l.minor ? 3 : 0) - l.show.length / 200;
+    if (!top || n > top.n || (n === top.n && score > top.score)) top = { line: l, n, score };
+  }
+  return top && { line: top.line, all: top.n >= Math.max(1, need), score: top.score };
 }
 
 function toHit(d: Doc, score: number): Hit {
@@ -241,7 +279,13 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   let hits: Hit[] = [];
   for (const d of docs) {
     const score = scoreDoc(d, units);
-    if (score > 0) hits.push(toHit(d, score));
+    if (score <= 0) continue;
+    const hit = toHit(d, score);
+    if (d.section) {
+      const b = bestLine(d, units);
+      if (b) { hit.line = b.line.show; hit.find = b.line.find; hit.score += b.score / 4 + (b.all ? 5 : 0); }
+    } else hit.named = units.every((u) => scoreUnit(d, u.text, u.phrase) >= 4);
+    hits.push(hit);
   }
   let partial = false;
   if (!hits.length && units.length > 1) {
@@ -260,7 +304,9 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   if (!partial) hits.sort((a, b) => b.score - a.score);
   // Keep "inside topics" to a handful so they do not bury whole topics.
   let inside = 0;
-  return { hits: hits.filter((h) => h.group !== 'Inside topics' || ++inside <= 6).slice(0, limit), partial };
+  const seen = new Set<string>();
+  const fresh = (h: Hit) => { const k = h.line ?? h.id; if (seen.has(k)) return false; seen.add(k); return true; };
+  return { hits: hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).slice(0, limit), partial };
 }
 
 export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit).hits;

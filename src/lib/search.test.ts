@@ -45,14 +45,29 @@ describe('search: arthroplasty scope', () => {
     expect(r.partial).toBe(true);
     expect(r.hits.some((h) => h.id === 'knee-osteoarthritis')).toBe(true);
   });
-  it('finds pages such as Tools and the joints page', () => {
+  it('finds pages such as Tools and the curriculum', () => {
     expect(search('tools')[0].group).toBe('Browse');
-    expect(search('arthroplasty').some((h) => h.to === '/joints')).toBe(true);
+    expect(search('arthroplasty').some((h) => h.to === '/curriculum')).toBe(true);
   });
   it('is quick enough to run on every keystroke', () => {
     search('warm');
     const t = performance.now();
     for (const q of ['hip replacement', 'knee', 'avn', 'dvt']) search(q);
     expect(performance.now() - t).toBeLessThan(400);
+  });
+});
+
+describe('answers inside topics', () => {
+  it('shows the statement itself, with the words to find it on the page', () => {
+    for (const [q, want] of [['peroneal nerve', /peroneal nerve/i], ['tibial slope', /slope/i], ['whiteside', /whiteside/i], ['krackow', /krackow/i], ['manipulation', /manipulation/i]] as const) {
+      const inside = search(q).filter((h) => h.group === 'Inside topics');
+      expect(inside.length, q).toBeGreaterThan(0);
+      expect(inside[0].line, q).toMatch(want);
+      expect(inside[0].find, q).toBeTruthy();
+    }
+  });
+  it('never repeats a line', () => {
+    const lines = search('flexion contracture').filter((h) => h.line).map((h) => h.line);
+    expect(new Set(lines).size).toBe(lines.length);
   });
 });

@@ -8,7 +8,7 @@ export const tkaGapBalancing: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Knee / Total knee replacement',
+  crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Test the gaps, read the grid, release in order, and balance the PCL',
   aliases: ['TKA', 'TKR', 'soft tissue balancing', 'ligament balancing', 'flexion gap', 'extension gap', 'medial release', 'lateral release', 'pie crusting', 'varus knee', 'valgus knee', 'flexion contracture', 'PCL balancing', 'POLO test', 'lift off', 'mid-flexion instability', 'recurvatum', 'constrained implant', 'spacer block'],
   status: 'full',
@@ -19,6 +19,7 @@ export const tkaGapBalancing: Topic = {
     'The gap grid and its animated knee are our own drawing. The two corner cells combine two of Campbell’s single rules.',
     'Release order: Campbell says that the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus. Confirm the order your unit teaches.',
     'Scott rarely releases the MCL formally and prefers shift and resect. Campbell describes stepwise medial release. Both are shown.',
+    'Extra distal femur for a contracture: 4 mm is Campbell’s limit. Scott goes up to 6 mm extra in contractures over 45 degrees and accepts more constraint. His table is in the topic on varus, valgus and flexion contracture.',
     'The lift-off and gap-shape studies are quoted from Insall & Scott, chapter 151, written by surgeons who prefer gap balancing. The original papers were not opened.'
   ],
   updated: '2026-12-22',
@@ -40,7 +41,7 @@ export const tkaGapBalancing: Topic = {
     ],
     numbers: [
       'Aim for 1 to 2 mm of opening on each side.',
-      'Extra distal femur for a flexion contracture: 2 mm, then 2 mm more. Stop at 4 mm.',
+      'Extra distal femur for a flexion contracture: 2 mm, then 2 mm more. Stop at 4 mm (Campbell).',
       'PCL: 1 to 2 mm of give at 90 degrees. More than 75% released: use a more constrained insert.'
     ]
   },
@@ -124,7 +125,7 @@ export const tkaGapBalancing: Topic = {
     {
       kind: 'decision',
       quick: [
-        { t: 'gapgrid' },
+        { t: 'gapgrid', quick: true },
         { t: 'ifthen', title: 'Cut or release?', items: [
           { if: 'Tight or loose in one position, both sides equal', then: 'Change the bone or the implant', why: 'Use the grid.' },
           { if: 'One side tight in extension', then: 'Release that side' },
@@ -165,6 +166,7 @@ export const tkaGapBalancing: Topic = {
         { t: 'figure', src: 'figures/campbell-7-50-mcl-advancement.webp', caption: 'MCL advancement for a stretched medial side. The femoral origin is moved proximally and fixed with a screw and washer.', credit: CAMPBELL('7.50', '447') },
         { t: 'figure', src: 'figures/insall-150-108-extension-gap-too-large.webp', caption: 'When only the extension gap is too large, no bone cut can fix it. The distal femur must be built up.', credit: INSALL('150.108', '1719') },
         { t: 'why', text: 'Why do some surgeons still remove the PCL in a severe flexion contracture? Because it is in the way. With the PCL gone, the posterior capsule is easier to reach and release, and it is the capsule release that lets the knee straighten. A posterior-stabilised implant then does the work of the PCL (Scott ch. 6; Insall & Scott ch. 150, p. 1710).' },
+        { t: 'link', to: '/topic/tka-deformity-correction', label: 'Varus, valgus and flexion contracture', sub: 'Each deformity in detail, with Scott’s table for distal femoral depth' },
         { t: 'list', items: [
           'Hyperextending knee (recurvatum): look for a neuromuscular cause first. Take 2 to 3 mm less distal femur, and choose the smaller femoral size with anterior referencing (Campbell).',
           'With the PCL removed, a varus knee needs less medial release. Do not strip the whole sleeve by habit (Campbell).',

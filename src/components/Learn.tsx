@@ -51,10 +51,11 @@ function KneeDrawing({ c, fixed }: { c: GapCell; fixed: boolean }) {
 
 const KEY = (c: GapCell) => `${c.ext},${c.flex}`;
 
-export function GapGrid() {
-  const [sel, setSel] = useState('-1,0');
+/** `closed`: only the grid at first (Quick); the drawing and steps open when a square is tapped. */
+export function GapGrid({ closed = false }: { closed?: boolean }) {
+  const [sel, setSel] = useState(closed ? '' : '-1,0');
   const [fixed, setFixed] = useState(false);
-  const c = GAP_GRID.find((g) => KEY(g) === sel)!;
+  const c = GAP_GRID.find((g) => KEY(g) === sel);
   const pick = (g: GapCell) => { setSel(KEY(g)); setFixed(false); };
   return (
     <figure className="gapgrid">
@@ -82,7 +83,7 @@ export function GapGrid() {
         <span><i className="w-femur" />Femur: changes one gap</span>
         <span><i className="w-both" />Femur first, then insert</span>
       </div>
-      <div className="gg-info" aria-live="polite">
+      {c ? <div className="gg-info" aria-live="polite">
         <b className="gg-t">Extension {GAP_WORD[c.ext].toLowerCase()}, flexion {GAP_WORD[c.flex].toLowerCase()}</b>
         <p>{c.see}</p>
         <KneeDrawing c={c} fixed={fixed} />
@@ -93,7 +94,7 @@ export function GapGrid() {
         )}
         <ol className="gg-steps">{c.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         {c.trap && <p className="gg-trap"><Icon name="TriangleAlert" size={16} /><span>{c.trap}</span></p>}
-      </div>
+      </div> : <p className="gg-hint">Tap a square to see the knee and the steps.</p>}
       <small className="credit">{GAP_CREDIT}</small>
     </figure>
   );

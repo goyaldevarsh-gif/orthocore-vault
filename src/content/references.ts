@@ -522,6 +522,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Scott RD. Stiffness before and after total knee arthroplasty. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 6.'
   },
   {
+    id: 'scott-tka-3e-ch7', short: 'Scott TKA manual, ch. 7', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Flexion contracture associated with total knee arthroplasty. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 7.'
+  },
+  {
     id: 'insall-6e-ch145', short: 'Insall & Scott, ch. 145', kind: 'textbook', year: 2018,
     citation: 'Schindler OS. Patellar resurfacing in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 145.'
   },

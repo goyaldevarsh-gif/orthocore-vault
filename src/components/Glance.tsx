@@ -105,7 +105,7 @@ export function GlanceView({ g }: { g: Glance }) {
     <section className="glance" aria-label="At a glance">
       <div className="g-tag"><Icon name="Sparkles" size={16} /><span>{g.tagline}</span></div>
       {g.blocks.map((b, i) => <Block key={i} b={b} />)}
-      <small className="g-from">Summarised from: {g.from}</small>
+      {g.from && <small className="g-from">Summarised from: {g.from}</small>}
     </section>
   );
 }

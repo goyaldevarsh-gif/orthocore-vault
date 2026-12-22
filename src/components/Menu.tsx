@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
-import { CATEGORY_MAP, TOPIC_MAP } from '../content';
-import { JOINTS, JOINTS_TITLE } from '../content/tree';
 import { WHATS_NEW } from '../content/whatsnew';
+import { useStored } from '../lib/storage';
 import { useStore } from '../lib/store';
+import { CurriculumNav } from './CurriculumNav';
 
 /* ---------- open/close store ---------- */
 let isOpen = false;
@@ -22,7 +22,14 @@ export function useUnread() {
 
 interface Item { to: string; label: string; icon: string }
 
-/** ☰ menu, below the joints: plain links in a few groups. */
+const TOP: Item[] = [
+  { to: '/', label: 'Home', icon: 'House' },
+  { to: '/curriculum', label: 'Overview', icon: 'BookOpen' },
+  { to: '/progress', label: 'My Learning Progress', icon: 'Gauge' },
+  { to: '/ai', label: 'Expert AI', icon: 'Sparkles' }
+];
+
+/** ☰ menu, below the curriculum: plain links in a few groups. */
 const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[] = [
   { id: 'guidelines', title: 'Guidelines', icon: 'Library', items: [
     { to: '/guidelines', label: 'Guidelines', icon: 'Library' },
@@ -56,104 +63,82 @@ function isActive(pathname: string, search: string, to: string) {
   return pathname === p || pathname.startsWith(p + '/');
 }
 
-/** Joints & Joint Diseases > joint > topic > sub-topics. One joint and one topic are open at a time; the page being read is already open. */
-function JointTree({ current, currentCat, open }: { current?: string; currentCat?: string; open: boolean }) {
-  const groupNow = JOINTS.flatMap((j) => j.groups).find((g) => current && g.ids.includes(current))?.title;
-  const [joint, setJoint] = useState(currentCat);
-  const [group, setGroup] = useState(groupNow);
-  useEffect(() => { if (open) { setJoint(currentCat); setGroup(groupNow); } }, [open, currentCat, groupNow]);
-  const leaf = (id: string, label: string, n?: number) => (
-    <Link to={`/topic/${id}`} className={`tree-leaf${id === current ? ' on' : ''}`} aria-current={id === current ? 'page' : undefined} onClick={menu.close}>{n && <span className="tree-n">{n}</span>}{label}</Link>
+const QUERY = '(min-width: 1100px)';
+const isWide = () => typeof matchMedia !== 'undefined' && matchMedia(QUERY).matches;
+/** Desktop: the sidebar stays open until the reader hides it. */
+const useSide = () => useStored<boolean>('nav.side', true);
+export const useSidebarOpen = () => useSide()[0];
+
+/** Everything in the menu: search and curriculum first, then the other screens. */
+function MenuBody({ onPick }: { onPick: () => void }) {
+  const unread = useUnread();
+  const { pathname, search } = useLocation();
+  const here = pathname.match(/^\/topic\/([^/]+)/)?.[1];
+  const row = (i: Item) => (
+    <li key={i.to}>
+      <Link to={i.to} className={`tree-row${isActive(pathname, search, i.to) ? ' on' : ''}`} onClick={onPick}>
+        <Icon name={i.icon} size={19} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>{i.label}</span>
+      </Link>
+    </li>
   );
   return (
-    <ul className="tree">
-      {JOINTS.map((j) => {
-        const o = joint === j.category;
-        return (
-          <li key={j.category}>
-            <button className={`tree-row sec${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setJoint(o ? undefined : j.category)}>
-              <span className="ico sm"><Icon name={CATEGORY_MAP[j.category].icon} size={16} /></span>
-              <span className="grow" style={{ fontWeight: 700 }}>{j.name}</span>
-              <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
-            </button>
-            {o && (
-              <ul className="tree-sub">
-                {j.groups.map((g) => {
-                  if (g.ids.length === 1) return <li key={g.title}>{leaf(g.ids[0], g.title)}</li>;
-                  const go = group === g.title;
-                  return (
-                    <li key={g.title}>
-                      <button className="tree-leaf tree-grp" aria-expanded={go} onClick={() => setGroup(go ? undefined : g.title)}>
-                        <span className="grow">{g.title}</span><Icon name="ChevronRight" size={16} className={`muted chev${go ? ' rot' : ''}`} />
-                      </button>
-                      {go && <ul className="tree-sub deep">{g.ids.map((id, i) => <li key={id}>{leaf(id, TOPIC_MAP[id].title, i + 1)}</li>)}</ul>}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <nav className="drawer-body" aria-label="All screens">
+      <ul className="tree compact">{TOP.map(row)}</ul>
+      <CurriculumNav here={here} onPick={onPick} />
+      {LINK_SECTIONS.map((g) => (
+        <div className="drawer-group flat" key={g.id}>
+          <p className="drawer-label">{g.title}{g.id === 'more' && unread > 0 ? <span className="news-count">{unread}</span> : null}</p>
+          <ul className="tree compact">{g.items.map(row)}</ul>
+        </div>
+      ))}
+    </nav>
   );
 }
 
+const Brand = () => (
+  <Link to="/" className="row menu-brand" onClick={menu.close}>
+    <img src="./brand/mark.webp" alt="" width={30} height={30} />
+    <span style={{ fontWeight: 800 }}>OrthoCore <span style={{ color: 'var(--teal)' }}>Vault</span></span>
+  </Link>
+);
+
+/** Desktop (1100 px and wider): a fixed, scrollable sidebar that can be hidden completely. */
+export function Sidebar() {
+  const [, setSide] = useSide();
+  return (
+    <aside className="side" aria-label="Menu">
+      <div className="drawer-head"><Brand /><button className="icon-btn" onClick={() => setSide(false)} aria-label="Hide sidebar"><Icon name="ChevronLeft" /></button></div>
+      <MenuBody onPick={() => undefined} />
+    </aside>
+  );
+}
+
+/** Phone and tablet: a full-height drawer. */
 export function MenuDrawer() {
   const open = useMenuOpen();
-  const unread = useUnread();
-  const { pathname, search, key } = useLocation();
+  const { key } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
-  const current = pathname.match(/^\/topic\/(.+)/)?.[1];
-  const currentCat = current ? TOPIC_MAP[current]?.category : pathname.match(/^\/c\/(.+)/)?.[1];
-
   useEffect(() => menu.close(), [key]);
   useEffect(() => { panel.current?.toggleAttribute('inert', !open); }, [open]);
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === 'Escape' && menu.close();
     document.addEventListener('keydown', k);
+    const mq = matchMedia(QUERY);
+    mq.addEventListener('change', menu.close);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     panel.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
-    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = prev; };
+    panel.current?.querySelector('.cn-topic.on')?.scrollIntoView({ block: 'center' });
+    return () => { document.removeEventListener('keydown', k); mq.removeEventListener('change', menu.close); document.body.style.overflow = prev; };
   }, [open]);
 
   return createPortal(
     <div className={`drawer-wrap${open ? ' open' : ''}`} aria-hidden={!open}>
       <div className="drawer-bg" onClick={menu.close} />
       <div className="drawer" ref={panel} role="dialog" aria-modal="true" aria-label="Menu">
-        <div className="drawer-head">
-          <span className="row" style={{ gap: 8 }}>
-            <img src="./brand/mark.webp" alt="" width={30} height={30} />
-            <span style={{ fontWeight: 800 }}>OrthoCore <span style={{ color: 'var(--teal)' }}>Vault</span></span>
-          </span>
-          <button className="icon-btn" data-autofocus onClick={menu.close} aria-label="Close menu"><Icon name="X" /></button>
-        </div>
-        <nav className="drawer-body" aria-label="All screens">
-          <ul className="tree top">
-            <li><Link to="/" className={`tree-row${pathname === '/' ? ' on' : ''}`} onClick={menu.close}><Icon name="House" size={20} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>Home</span></Link></li>
-            <li><Link to="/ai" className={`tree-row${pathname === '/ai' ? ' on' : ''}`} onClick={menu.close}><Icon name="Sparkles" size={20} style={{ color: 'var(--teal)' }} /><span className="grow" style={{ fontWeight: 600 }}>Expert AI</span></Link></li>
-          </ul>
-          <div className="drawer-group flat">
-            <Link to="/joints" className="drawer-label" onClick={menu.close}>{JOINTS_TITLE}</Link>
-            <JointTree current={current} currentCat={currentCat} open={open} />
-          </div>
-          {LINK_SECTIONS.map((g) => (
-            <div className="drawer-group flat" key={g.id}>
-              <p className="drawer-label">{g.title}{g.id === 'more' && unread > 0 ? <span className="news-count">{unread}</span> : null}</p>
-              <ul className="tree">
-                {g.items.map((i) => (
-                  <li key={i.to}>
-                    <Link to={i.to} className={`tree-row${isActive(pathname, search, i.to) ? ' on' : ''}`} onClick={menu.close}>
-                      <Icon name={i.icon} size={20} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>{i.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
+        <div className="drawer-head"><Brand /><button className="icon-btn" data-autofocus onClick={menu.close} aria-label="Close menu"><Icon name="X" /></button></div>
+        <MenuBody onPick={menu.close} />
         <p className="drawer-foot"><Icon name="Check" size={14} /> Works offline: every topic is saved on this device</p>
       </div>
     </div>,
@@ -164,8 +149,10 @@ export function MenuDrawer() {
 export function MenuButton({ label }: { label?: boolean } = {}) {
   const open = useMenuOpen();
   const unread = useUnread();
+  const [side, setSide] = useSide();
+  const press = () => (isWide() ? setSide(!side) : menu.open());
   return (
-    <button data-tour="menu" className={label ? 'menu-pill' : 'icon-btn'} onClick={menu.open} aria-label="Open menu" aria-expanded={open}>
+    <button data-tour="menu" className={label ? 'menu-pill' : 'icon-btn'} onClick={press} aria-label="Menu" aria-expanded={open}>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       {label && <span>Menu</span>}
       {unread > 0 && <span className="news-dot" aria-label="New updates" />}
