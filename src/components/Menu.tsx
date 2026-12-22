@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
-import { CATEGORIES, TOPIC_MAP, topicsIn } from '../content';
+import { CATEGORY_MAP, TOPIC_MAP } from '../content';
+import { JOINTS, JOINTS_TITLE } from '../content/tree';
 import { WHATS_NEW } from '../content/whatsnew';
 import { useStore } from '../lib/store';
 
@@ -21,7 +22,7 @@ export function useUnread() {
 
 interface Item { to: string; label: string; icon: string }
 
-/** ☰ menu: a few broad sections; tap one to open it, then the topic groups inside (max 3 taps to a topic). */
+/** ☰ menu, below the joints: plain links in a few groups. */
 const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[] = [
   { id: 'guidelines', title: 'Guidelines', icon: 'Library', items: [
     { to: '/guidelines', label: 'Guidelines', icon: 'Library' },
@@ -53,15 +54,47 @@ function isActive(pathname: string, search: string, to: string) {
   return pathname === p || pathname.startsWith(p + '/');
 }
 
-const fullCount = (catId: string) => topicsIn(catId).filter((t) => t.status === 'full').length;
-
-interface Section { id: string; title: string; icon: string; count?: number; items: (Item & { n?: number })[] }
-
-function buildSections(): Section[] {
-  const toItems = (list: typeof CATEGORIES) => list.map((c) => ({ to: `/c/${c.id}`, label: c.title, icon: c.icon, n: fullCount(c.id) }));
-  return [
-    { id: 'arthroplasty', title: 'Knee & Hip Arthroplasty', icon: 'Bone', count: CATEGORIES.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/arthroplasty', label: 'All arthroplasty', icon: 'Bone' }, ...toItems(CATEGORIES)] },
-  ];
+/** Joints & Joint Diseases > joint > topic > sub-topics. One joint and one topic are open at a time; the page being read is already open. */
+function JointTree({ current, currentCat, open }: { current?: string; currentCat?: string; open: boolean }) {
+  const groupNow = JOINTS.flatMap((j) => j.groups).find((g) => current && g.ids.includes(current))?.title;
+  const [joint, setJoint] = useState(currentCat);
+  const [group, setGroup] = useState(groupNow);
+  useEffect(() => { if (open) { setJoint(currentCat); setGroup(groupNow); } }, [open, currentCat, groupNow]);
+  const leaf = (id: string, label: string, n?: number) => (
+    <Link to={`/topic/${id}`} className={`tree-leaf${id === current ? ' on' : ''}`} aria-current={id === current ? 'page' : undefined} onClick={menu.close}>{n && <span className="tree-n">{n}</span>}{label}</Link>
+  );
+  return (
+    <ul className="tree">
+      {JOINTS.map((j) => {
+        const o = joint === j.category;
+        return (
+          <li key={j.category}>
+            <button className={`tree-row sec${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setJoint(o ? undefined : j.category)}>
+              <span className="ico sm"><Icon name={CATEGORY_MAP[j.category].icon} size={16} /></span>
+              <span className="grow" style={{ fontWeight: 700 }}>{j.name}</span>
+              <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
+            </button>
+            {o && (
+              <ul className="tree-sub">
+                {j.groups.map((g) => {
+                  if (g.ids.length === 1) return <li key={g.title}>{leaf(g.ids[0], g.title)}</li>;
+                  const go = group === g.title;
+                  return (
+                    <li key={g.title}>
+                      <button className="tree-leaf tree-grp" aria-expanded={go} onClick={() => setGroup(go ? undefined : g.title)}>
+                        <span className="grow">{g.title}</span><Icon name="ChevronRight" size={16} className={`muted chev${go ? ' rot' : ''}`} />
+                      </button>
+                      {go && <ul className="tree-sub deep">{g.ids.map((id, i) => <li key={id}>{leaf(id, TOPIC_MAP[id].title, i + 1)}</li>)}</ul>}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
 export function MenuDrawer() {
@@ -69,12 +102,8 @@ export function MenuDrawer() {
   const unread = useUnread();
   const { pathname, search, key } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
-  const sections = useMemo(buildSections, []);
   const current = pathname.match(/^\/topic\/(.+)/)?.[1];
   const currentCat = current ? TOPIC_MAP[current]?.category : pathname.match(/^\/c\/(.+)/)?.[1];
-  const home = sections.find((sec) => sec.items.some((i) => isActive(pathname, search, i.to) || (currentCat && i.to === `/c/${currentCat}`)))?.id;
-  const [openId, setOpenId] = useState<string | undefined>(home);
-  useEffect(() => { if (open) setOpenId(home); }, [open, home]);
 
   useEffect(() => menu.close(), [key]);
   useEffect(() => { panel.current?.toggleAttribute('inert', !open); }, [open]);
@@ -104,37 +133,9 @@ export function MenuDrawer() {
             <li><Link to="/" className={`tree-row${pathname === '/' ? ' on' : ''}`} onClick={menu.close}><Icon name="House" size={20} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>Home</span></Link></li>
             <li><Link to="/ai" className={`tree-row${pathname === '/ai' ? ' on' : ''}`} onClick={menu.close}><Icon name="Sparkles" size={20} style={{ color: 'var(--teal)' }} /><span className="grow" style={{ fontWeight: 600 }}>Expert AI</span></Link></li>
           </ul>
-          <div className="drawer-group">
-            <ul className="tree">
-              {sections.map((sec) => {
-                const o = openId === sec.id;
-                return (
-                  <li key={sec.id}>
-                    <button className={`tree-row sec${o ? ' on' : ''}`} aria-expanded={o} onClick={() => setOpenId(o ? undefined : sec.id)}>
-                      <span className="ico sm"><Icon name={sec.icon} size={16} /></span>
-                      <span className="grow" style={{ fontWeight: 700 }}>{sec.title}</span>
-                      {sec.id === 'more' && unread > 0 && <span className="news-count">{unread}</span>}
-                      {sec.count ? <span className="tiny muted">{sec.count}</span> : null}
-                      <Icon name="ChevronRight" size={16} className={`muted chev${o ? ' rot' : ''}`} />
-                    </button>
-                    {o && (
-                      <ul className="tree-sub">
-                        {sec.items.map((i) => {
-                          const a = isActive(pathname, search, i.to) || (i.to.startsWith('/c/') && currentCat === i.to.slice(3));
-                          return (
-                            <li key={i.to}>
-                              <Link to={i.to} className={`tree-leaf${a ? ' on' : ''}`} aria-current={a ? 'page' : undefined} onClick={menu.close}>
-                                <span className="row" style={{ justifyContent: 'space-between' }}><span>{i.label}</span><span className="tiny muted">{i.n || ''}</span></span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="drawer-group flat">
+            <Link to="/joints" className="drawer-label" onClick={menu.close}>{JOINTS_TITLE}</Link>
+            <JointTree current={current} currentCat={currentCat} open={open} />
           </div>
           {LINK_SECTIONS.map((g) => (
             <div className="drawer-group flat" key={g.id}>

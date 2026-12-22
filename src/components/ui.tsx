@@ -21,10 +21,11 @@ export function SearchLink({ placeholder }: { placeholder: string }) {
   );
 }
 
-export function RowLink({ to, icon, title, sub, badge, muted }: { to: string; icon?: string; title: string; sub?: string; badge?: string; muted?: boolean }) {
+export function RowLink({ to, icon, num, title, sub, badge, muted }: { to: string; icon?: string; num?: number; title: string; sub?: string; badge?: string; muted?: boolean }) {
   return (
     <Link to={to} className={`rowlink ${muted ? 'is-muted' : ''}`}>
       {icon && <span className="rowlink-icon"><Icon name={icon} size={20} /></span>}
+      {num && <span className="rowlink-icon num">{num}</span>}
       <span className="rowlink-body"><b>{title}</b>{sub && <small>{sub}</small>}</span>
       {badge && <span className="badge">{badge}</span>}
       <Icon name="ChevronRight" size={18} className="chev" />

@@ -8,7 +8,7 @@ export const hipOaTha: Topic = {
   area: 'cold',
   category: 'hip-arthroplasty',
   region: 'Hip',
-  crumb: 'Cold Orthopaedics / Hip Arthroplasty / Hip',
+  crumb: 'Joints / Hip',
   summary: 'Groin pain and stiff hip: cause, X-ray, non-surgical care, when and how to replace',
   aliases: ['hip OA', 'hip arthritis', 'coxarthrosis', 'THA', 'THR', 'total hip replacement', 'total hip arthroplasty', 'cemented', 'uncemented', 'hip resurfacing', 'femoroacetabular impingement', 'FAI', 'cam', 'pincer', 'groin pain', 'dislocation after hip replacement', 'Exeter', 'Charnley'],
   status: 'full',

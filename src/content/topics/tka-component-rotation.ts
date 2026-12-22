@@ -7,7 +7,7 @@ export const tkaComponentRotation: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Knee Arthroplasty / Total Knee Replacement',
+  crumb: 'Knee / Total knee replacement',
   summary: 'Four ways to set femoral rotation, when each one misleads, and where to point the tibial tray',
   aliases: ['TKA', 'TKR', 'femoral component rotation', 'tibial component rotation', 'malrotation', 'Whiteside line', 'AP axis', 'transepicondylar axis', 'TEA', 'posterior condylar axis', 'PCA', 'external rotation', 'tibial tubercle', 'Berger', 'flexion gap'],
   status: 'full',

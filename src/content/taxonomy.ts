@@ -16,8 +16,8 @@ export const CATEGORIES: Category[] = [
   { id: 'periprosthetic', area: 'trauma', title: 'Periprosthetic Fractures', subtitle: 'Fractures around implants', icon: 'Bolt', secondary: true, regions: ['Periprosthetic'] },
   // Cold: subspecialties
   { id: 'sports', area: 'cold', title: 'Arthroscopy & Sports Medicine', subtitle: 'ACL · PCL · Meniscus · Shoulder · Cartilage', icon: 'Activity', regions: ['Knee', 'Shoulder', 'Cartilage'] },
-  { id: 'hip-arthroplasty', area: 'cold', title: 'Hip Arthroplasty', subtitle: 'Primary THA · Revision · Complex hip', icon: 'CircleDot', regions: ['Hip'] },
-  { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Primary TKA · Revision · UKA · PFJ', icon: 'Disc', regions: ['Knee'] },
+  { id: 'hip-arthroplasty', area: 'cold', title: 'Hip', subtitle: 'Osteoarthritis and replacement · Avascular necrosis', icon: 'CircleDot', regions: ['Hip'] },
+  { id: 'knee-arthroplasty', area: 'cold', title: 'Knee', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee'] },
   { id: 'shoulder-elbow', area: 'cold', title: 'Shoulder & Elbow', subtitle: 'Rotator cuff · Instability · Arthroplasty', icon: 'PersonStanding', regions: ['Shoulder', 'Elbow'] },
   { id: 'spine', area: 'cold', title: 'Spine', subtitle: 'Degenerative · Deformity · Infection', icon: 'AlignVerticalSpaceAround', regions: ['Spine'] },
   { id: 'hand-wrist', area: 'cold', title: 'Hand & Wrist', subtitle: 'Tendon · Nerve · Arthritis', icon: 'Hand', regions: ['Hand & Wrist'] },
