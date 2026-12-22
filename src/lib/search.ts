@@ -8,12 +8,31 @@ import { MISTAKES } from '../content/mistakes';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
 export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
-export type Hit = { group: Group; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
+/** What a result is, shown as a small label on its row. */
+export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
+export type Hit = { group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
 export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
 
-const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+/** Spellings that split in two are joined, so that "X-ray", "x ray" and "xray" are one word. */
+const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/\bx ray(s?)\b/g, 'xray$1').replace(/\b(pre|post|intra) op(?=[a-z]*\b)/g, '$1op').replace(/\bstop bang\b/g, 'stopbang');
 
-type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string; pw: string[]; sw: string[]; section?: { topicNorm: string; lines: (Line & { doc: Doc })[] } };
+/** Short forms and everyday names of the tools. The title already counts. */
+const TOOL_NAMES: Record<string, string[]> = {
+  'kellgren-lawrence': ['kl', 'kl grade', 'kellgren', 'xray grade of oa'], ahlback: ['ahlback'], tonnis: ['tonnis'], 'arco-2019': ['arco', 'arco stage'], 'ficat-arlet': ['ficat'], outerbridge: ['cartilage grade'],
+  crowe: ['ddh grade', 'dysplasia grade'], hartofilakidis: ['ddh grade', 'dysplasia grade'], dorr: ['femoral canal type'], aori: ['knee bone loss', 'bone loss', 'bone defect'], 'paprosky-acetabular': ['paprosky', 'cup bone loss', 'bone loss'], 'paprosky-femoral': ['paprosky', 'stem bone loss', 'bone loss'],
+  'aaos-acetabular': ['bone loss'], 'aaos-femoral': ['bone loss'], vancouver: ['periprosthetic fracture', 'periprosthetic hip fracture'], rorabeck: ['lewis rorabeck', 'periprosthetic fracture', 'periprosthetic knee fracture'], felix: ['periprosthetic fracture', 'periprosthetic tibia fracture'], su: ['su', 'su classification', 'periprosthetic fracture'], ucs: ['periprosthetic fracture'], 'ortiguera-berry': ['periprosthetic fracture', 'periprosthetic patella fracture'],
+  brooker: ['ho', 'heterotopic ossification'], gruen: ['stem zones'], 'delee-charnley': ['cup zones'], 'asa-ps': ['asa', 'asa grade'], barrack: ['cement grade', 'cement mantle'], engh: ['cementless stem fixation'], tsukayama: ['pji type', 'infection type'], 'ranawat-valgus': ['ranawat', 'krackow valgus', 'valgus knee type'],
+  'harris-hip': ['hhs', 'hip score'], 'oxford-score': ['oks', 'ohs', 'oxford hip', 'oxford knee', 'oxford hip score', 'oxford knee score'], 'fjs-12': ['fjs', 'forgotten joint', 'forgotten joint score'], 'womac-normalised': ['womac'], 'kss-1989': ['kss', 'knee society score', 'knee score'],
+  'hip-offset-lld': ['lld', 'leg length', 'leg length discrepancy', 'offset', 'hip offset'], 'cup-position': ['safe zone', 'lewinnek', 'cup position', 'inclination', 'anteversion', 'combined anteversion'], 'insall-salvati': ['patella baja', 'patella alta', 'insall salvati', 'caton deschamps', 'blackburne peel', 'patellar height'],
+  'stop-bang': ['stopbang', 'osa', 'sleep apnoea', 'sleep apnea', 'snoring'], 'cockcroft-gault': ['egfr', 'gfr', 'crcl', 'kidney function', 'renal function', 'creatinine clearance'], '4at': ['delirium', 'confusion'], cfs: ['frailty', 'frailty scale'],
+  'icm-2018': ['pji score', 'icm', 'pji criteria'], 'msis-2011': ['msis', 'pji criteria'], 'wells-dvt': ['dvt score', 'wells'], caprini: ['vte risk', 'dvt risk'], 'allowable-blood-loss': ['abl', 'blood loss'], bmi: ['body mass index', 'obesity'], charlson: ['cci', 'comorbidity'], cpak: ['knee phenotype'], 'gap-planner': ['gap calculator', 'flexion extension gap'],
+  'periop-optimisation': ['preop checklist', 'preoperative checklist', 'before surgery'], 'tkr-planning': ['preop tkr', 'tkr checklist'], 'thr-planning': ['preop thr', 'thr checklist'], 'tkr-theatre': ['ot checklist', 'theatre checklist'], 'thr-theatre': ['ot checklist', 'theatre checklist'],
+  'knee-followup': ['follow up'], 'hip-followup': ['follow up'], 'painful-arthroplasty': ['painful tkr', 'painful tka', 'painful thr', 'painful knee replacement', 'painful hip replacement'], 'pji-workup': ['pji', 'infected tkr', 'infected thr']
+};
+const toolNames = (id: string) => TOOL_NAMES[id] ?? [];
+
+type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string; pw: string[]; sw: string[]; /** Full names. Typing one of these exactly opens this result first. */ names: string[]; section?: { topicNorm: string; lines: (Line & { doc: Doc })[] } };
 
 /** One statement a reader can find on the page: what search shows, and the words to look for in the page. */
 interface Line { show: string; find: string; /** Captions rank a little lower than statements. */ minor?: boolean }
@@ -46,7 +65,7 @@ function blockLines(b: Block): Line[] {
 const blockHeads = (b: Block): string => (b.t === 'gapgrid' ? GAP_GRID.map((c) => `Extension ${GAP_WORD[c.ext]}, flexion ${GAP_WORD[c.flex]}: ${c.act}. ${c.steps.join(' ')}`).join(' ') : b.t === 'table' ? [b.caption ?? '', ...b.head].join(' ') : b.t === 'ladder' || b.t === 'ifthen' ? b.title : '');
 const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.quickCard.act, ...t.quickCard.flags, ...t.quickCard.numbers].join(' ') : '';
 
-const mk = (d: Omit<Doc, 'pw' | 'sw' | 'tn'>): Doc => ({ ...d, tn: norm(d.title), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
+const mk = ({ aka = [], ...d }: Omit<Doc, 'pw' | 'sw' | 'tn' | 'names'> & { aka?: string[] }): Doc => ({ ...d, tn: norm(d.title), names: [d.title, ...aka].map(norm), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
   ['curriculum', 'Master Curriculum', '71 topics on hip and knee', '/curriculum', 'curriculum topics joints knee hip arthroplasty replacement tka tha tkr thr'],
@@ -56,6 +75,9 @@ const BROWSE: [string, string, string, string, string][] = [
   ['evidence', 'Evidence feed', 'Trials and consensus', '/evidence', 'evidence trials research papers'],
   ['saved', 'Bookmarks & offline', 'Saved topics', '/saved', 'bookmarks saved library offline'],
   ['settings', 'Settings', 'Theme, text size, tour', '/settings', 'settings theme dark night text size font tour'],
+  ['classifications', 'All classifications', 'Grades, types and zones for knee and hip', '/classifications', 'classification grade type zone'],
+  ['checklists', 'All checklists', 'Tick-off lists for clinic and theatre', '/checklists', 'checklist list tick theatre clinic'],
+  ['whats-new', 'What’s new', 'New topics and changes', '/whats-new', 'whats new news update latest'],
   ['ai', 'Ask Expert AI', 'Written answers with sources', '/ai', 'ai expert ask chatbot question']
 ];
 
@@ -67,8 +89,8 @@ function build(): Doc[] {
   const out: Doc[] = [];
   for (const t of TOPICS) {
     out.push(mk({
-      group: 'Conditions', id: t.id, title: t.title, stub: t.status === 'stub',
-      sub: `${CATEGORY_MAP[t.category].title} · ${t.region}${t.status === 'stub' ? ' · coming soon' : ''}`,
+      group: 'Conditions', kind: t.id.endsWith('-commandments') ? 'Commandments' : 'Topic', aka: t.aliases, id: t.id, title: t.title, stub: t.status === 'stub',
+      sub: `${t.crumb.split(' / ').join(' · ')}${t.status === 'stub' ? ' · coming soon' : ''}`,
       to: `/topic/${t.id}`,
       primary: norm([t.title, ...(t.aliases ?? [])].join(' ')),
       secondary: norm([t.region, CATEGORY_MAP[t.category].title, t.summary, ...(t.keyPoints ?? []), quickCardText(t)].join(' '))
@@ -84,21 +106,21 @@ function build(): Doc[] {
         const lines = [...blocks.flatMap(blockLines), ...extra.map((x) => ({ show: x, find: x }))];
         const body = [...blocks.map(blockHeads), ...lines.map((l) => `${l.show} ${l.find}`)].join(' ');
         out.push(mk({
-          group: 'Inside topics', id: `${t.id}#${sectionAnchor(s)}`, title: sectionTitle(s), sub: t.title,
-          to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${body}`), section: { topicNorm, lines: lines.map((l) => ({ ...l, doc: mk({ group: 'Inside topics', id: '', title: '', sub: '', to: '', primary: norm(l.show), secondary: '' }) })) }
+          group: 'Inside topics', kind: 'Part', id: `${t.id}#${sectionAnchor(s)}`, title: sectionTitle(s), sub: t.title,
+          to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${body}`), section: { topicNorm, lines: lines.map((l) => ({ ...l, doc: mk({ group: 'Inside topics', kind: 'Part', id: '', title: '', sub: '', to: '', primary: norm(l.show), secondary: '' }) })) }
         }));
       }
     }
   }
-  for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} calculator score`) }));
-  for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', id: `cls-${c.id}`, title: c.title, sub: `Classification · ${c.sub}`, to: `/classifications/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
-  for (const c of CHECKLISTS) out.push(mk({ group: 'Tools', id: `chk-${c.id}`, title: c.title, sub: `Checklist · ${c.sub}`, to: `/checklists/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
-  for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
-  for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
-  for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
-  for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
-  for (const s of CURRICULUM) out.push(mk({ group: 'Browse', id: `sec-${s.id}`, title: s.title, sub: s.categories.map((c) => c.title).join(' · '), to: `/section/${s.id}`, primary: norm(s.title), secondary: norm(s.categories.map((c) => c.title).join(' ')) }));
-  for (const r of REFERENCES) out.push(mk({ group: 'References', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
+  for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', kind: 'Calculator', aka: toolNames(c.id), id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} calculator score`) }));
+  for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', kind: 'Classification', aka: toolNames(c.id), id: `cls-${c.id}`, title: c.title, sub: c.sub, to: `/classifications/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
+  for (const c of CHECKLISTS) out.push(mk({ group: 'Tools', kind: 'Checklist', aka: toolNames(c.id), id: `chk-${c.id}`, title: c.title, sub: c.sub, to: `/checklists/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
+  for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', kind: 'Pathway', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
+  for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', kind: 'Guideline', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
+  for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', kind: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
+  for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', kind: 'Page', aka: id === 'ai' ? ['ai'] : [], id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
+  for (const s of CURRICULUM) out.push(mk({ group: 'Browse', kind: 'Page', id: `sec-${s.id}`, title: s.title, sub: s.categories.map((c) => c.title).join(' · '), to: `/section/${s.id}`, primary: norm(s.title), secondary: norm(s.categories.map((c) => c.title).join(' ')) }));
+  for (const r of REFERENCES) out.push(mk({ group: 'References', kind: 'Source', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
   return out;
 }
 
@@ -127,7 +149,7 @@ export const SYNONYMS: Record<string, string[]> = {
   paeds: ['paediatric'], pediatric: ['paediatric'], peds: ['paediatric'], kid: ['child'], children: ['child'],
   snuffbox: ['scaphoid'], boxers: ['metacarpal'], colles: ['distal radius'],
   tennis: ['lateral epicondylitis'], rcr: ['rotator cuff'], cuff: ['rotator cuff'], pott: ['spinal tuberculosis'], tb: ['spinal tuberculosis'],
-  bunion: ['hallux valgus'], hto: ['osteotomy'], xray: ['ottawa'], cspine: ['c spine'], hypermobility: ['beighton'], mortality: ['nottingham']
+  bunion: ['hallux valgus'], hto: ['osteotomy'], apnea: ['apnoea'], hb: ['haemoglobin'], hemoglobin: ['haemoglobin'], anemia: ['anaemia'], txa: ['tranexamic acid'], ddh: ['dysplas', 'dysplastic'], bharat: ['india'], cspine: ['c spine'], hypermobility: ['beighton'], mortality: ['nottingham']
 };
 
 
@@ -267,7 +289,7 @@ function bestLine(d: Doc, units: Unit[]): { line: Line; all: boolean; score: num
 }
 
 function toHit(d: Doc, score: number): Hit {
-  const { primary: _p, secondary: _s, pw: _pw, sw: _sw, section: _sec, tn: _tn, ...rest } = d;
+  const { primary: _p, secondary: _s, pw: _pw, sw: _sw, names: _n, section: _sec, tn: _tn, ...rest } = d;
   return { ...rest, score };
 }
 
@@ -276,10 +298,13 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   const units = queryUnits(q);
   if (!units.length) return { hits: [], partial: false };
   docs ??= build();
+  const whole = norm(q);
   let hits: Hit[] = [];
   for (const d of docs) {
-    const score = scoreDoc(d, units);
+    let score = scoreDoc(d, units);
     if (score <= 0) continue;
+    // A full name typed in full: that tool or topic is what was asked for. A tool beats a topic that only lists the name.
+    if (!d.section && d.names.includes(whole)) score += d.group === 'Tools' ? 30 : 20;
     const hit = toHit(d, score);
     if (d.section) {
       const b = bestLine(d, units);

@@ -1,3 +1,5 @@
+import { PACKS } from './packs';
+
 /**
  * "At a glance" visual summaries for flagship topics.
  * Every number, time and instruction here restates something already written (and referenced) in the
@@ -17,6 +19,7 @@ export type VBlock =
 export interface Glance { tagline: string; blocks: VBlock[]; from: string }
 
 export const GLANCE: Record<string, Glance> = {
+  ...Object.fromEntries(PACKS.map((x) => [x.topic.id, x.glance])),
   'tka-approaches': {
     tagline: 'Through, split or under the quadriceps. See everything, protect the patellar tendon.',
     from: 'Quick card, Classification, Treatment Decision (Campbell ch. 7, Insall & Scott ch. 149, Scott ch. 2).',

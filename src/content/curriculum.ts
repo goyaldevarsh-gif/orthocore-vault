@@ -12,20 +12,20 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export interface CurriculumSection { id: string; no: string; title: string; icon: string; categories: CurriculumCategory[] }
+export interface CurriculumSection { id: string; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
 const cat = (id: string, title: string, rows: Row[]): CurriculumCategory => ({ id, title, topics: rows.map(([tid, t, note, ...pages]) => ({ id: tid, title: t, ...(note ? { note } : {}), ...(pages.length ? { pages } : {}) })) });
 
 export const CURRICULUM: CurriculumSection[] = [
-  { id: 'knee', no: '01', title: 'Knee Arthroplasty', icon: 'Disc', categories: [
+  { id: 'knee', no: '01', title: 'Knee Arthroplasty', icon: 'Disc', rules: { page: 'tkr-commandments', title: 'Commandments of TKR' }, categories: [
     cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
-      ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy'],
-      ['knee-biomechanics', 'Knee biomechanics and kinematics'],
-      ['knee-examination', 'Knee examination', 'Clinical and functional assessment'],
-      ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements'],
+      ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy', 'knee-anatomy-guide'],
+      ['knee-biomechanics', 'Knee biomechanics and kinematics', '', 'knee-biomechanics-guide'],
+      ['knee-examination', 'Knee examination', 'Clinical and functional assessment', 'knee-examination-guide'],
+      ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements', 'knee-xray-guide'],
       ['knee-oa', 'Knee OA', 'Cartilage degeneration, pathophysiology and deformity', 'knee-osteoarthritis'],
-      ['tkr-indications', 'TKR indications', 'When to operate and when to wait'],
+      ['tkr-indications', 'TKR indications', 'When to operate and when to wait', 'tkr-indications-guide'],
       ['knee-oa-nonoperative', 'Non-operative management of knee OA'],
       ['tkr-alternatives', 'Alternatives to TKR', 'UKA, HTO and other joint-preserving options']
     ]),
@@ -88,7 +88,7 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('preop-planning', 'Patient selection and preoperative planning', [
       ['mri-or-ct', 'When to order MRI or CT', 'Indications and clinical utility'],
       ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures'],
-      ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk'],
+      ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk', 'preop-evaluation-guide'],
       ['templating', 'Templating', 'Implant sizing and reconstruction planning'],
       ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
     ]),
@@ -126,6 +126,9 @@ export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map(
 /** Where a learning page sits. */
 export const PLACE_OF_PAGE: Record<string, Place> = Object.fromEntries(PLACES.flatMap((p) => (p.topic.pages ?? []).map((id) => [id, p])));
 
+/** Golden rules pages, by page id. */
+export const RULES_OF_PAGE: Record<string, CurriculumSection> = Object.fromEntries(CURRICULUM.flatMap((s) => (s.rules ? [[s.rules.page, s]] : [])));
+
 export const isLive = (t: CurriculumTopic) => !!t.pages?.length;
 export const topicsOf = (s: CurriculumSection) => s.categories.flatMap((c) => c.topics);
 export const topicLink = (t: CurriculumTopic) => `/topic/${t.pages?.[0] ?? t.id}`;
@@ -136,6 +139,7 @@ export const pagesOf = (s: CurriculumSection) => topicsOf(s).flatMap((t) => t.pa
 export type NavHit =
   | { kind: 'section'; section: CurriculumSection }
   | { kind: 'category'; section: CurriculumSection; category: CurriculumCategory }
+  | { kind: 'rules'; section: CurriculumSection }
   | { kind: 'topic'; place: Place }
   | { kind: 'lesson'; place: Place; title: string; to: string };
 
@@ -157,6 +161,7 @@ function build() {
   const out: NonNullable<typeof index> = [];
   for (const section of CURRICULUM) {
     out.push({ hit: { kind: 'section', section }, title: norm(section.title), extra: '' });
+    if (section.rules) out.push({ hit: { kind: 'rules', section }, title: norm(section.rules.title), extra: norm(`golden rules ${section.title}`) });
     for (const category of section.categories) out.push({ hit: { kind: 'category', section, category }, title: norm(category.title), extra: norm(section.title) });
   }
   for (const place of PLACES) {

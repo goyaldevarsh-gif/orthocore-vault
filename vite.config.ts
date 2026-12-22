@@ -40,6 +40,7 @@ export default defineConfig({
         ]
       },
       workbox: {
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // All app code and content is precached, so every topic works offline.
         globPatterns: ['**/*.{js,css,html,png,webp,svg,webmanifest}'],
         navigateFallback: 'index.html',
