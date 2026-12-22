@@ -1223,6 +1223,36 @@ export const REFERENCES: Reference[] = [
     id: 'ranawat-2012-inside-out', short: 'Ranawat, JBJS EST 2012', kind: 'review', year: 2012,
     citation: 'Ranawat CS, Meftah M, Ranawat AS. The “inside-out” technique for correcting a fixed varus deformity with flexion contracture in total knee arthroplasty. JBJS Essent Surg Tech. 2012;2(3):e16. doi:10.2106/JBJS.ST.L.00002',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6554072/'
+  },
+  {
+    id: 'kim-2020-radius', short: 'Kim, Knee Surg Relat Res 2020', kind: 'review', year: 2020,
+    citation: 'Kim J, Min KD, Lee BI, et al. Comparison of functional outcomes between single-radius and multi-radius femoral components in primary total knee arthroplasty: a meta-analysis of randomized controlled trials. Knee Surg Relat Res. 2020;32:52. doi:10.1186/s43019-020-00067-y',
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7531164/'
+  },
+  {
+    id: 'maker-triathlon', short: 'Stryker, Triathlon rationale', kind: 'reference', year: 2026,
+    citation: 'Stryker. Triathlon Knee System: design rationale (maker’s document). Accessed 22 December 2026.',
+    url: 'https://www.stryker.com/content/dam/stryker/no-index/training-and-education/jr45/june/resources/Triathlon%20Design%20Rationale.pdf'
+  },
+  {
+    id: 'maker-attune', short: 'DePuy Synthes, Attune', kind: 'reference', year: 2026,
+    citation: 'DePuy Synthes (Johnson & Johnson MedTech). ATTUNE Knee System: GRADIUS curve posters and cementless brochure (maker’s documents). Accessed 22 December 2026.',
+    url: 'https://www.jnjmedtech.com/sites/default/files/user_uploaded_assets/pdf_assets/2021-04/ATTUNE_GRADIUS_Curve_Posters.pdf'
+  },
+  {
+    id: 'maker-persona', short: 'Zimmer Biomet, Persona', kind: 'reference', year: 2026,
+    citation: 'Zimmer Biomet. Persona The Personalized Knee: product page (maker’s document). Accessed 22 December 2026.',
+    url: 'https://www.zimmerbiomet.com/medical-professionals/knee/product/persona-knee-system.html'
+  },
+  {
+    id: 'racer-knee-2026', short: 'RACER-Knee, Lancet 2026', kind: 'trial', year: 2026,
+    citation: 'Metcalfe A, et al; RACER-Knee investigators. Robotic arm-assisted versus conventional total knee replacement: the RACER-Knee randomised controlled trial. Lancet. 2026 (published online 20 August 2026). doi:10.1016/S0140-6736(26)00986-4. Read on the trial’s results page.',
+    url: 'https://warwick.ac.uk/fac/sci/med/research/ctu/trials/racer/results/'
+  },
+  {
+    id: 'alesi-2021-valgus', short: 'Alesi, Musculoskelet Surg 2021', kind: 'review', year: 2021,
+    citation: 'Alesi D, Meena A, Fratini S, et al. Total knee arthroplasty in valgus knee deformity: is it still a challenge in 2021? Musculoskelet Surg. 2022;106(1):1–8. doi:10.1007/s12306-021-00695-x',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8881420'
   }
 ];
 
