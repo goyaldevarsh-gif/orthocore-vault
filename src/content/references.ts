@@ -554,6 +554,39 @@ export const REFERENCES: Reference[] = [
     citation: 'Cerciello S, Lustig S, Servien E, Neyret P. Osteotomy for the arthritic knee: a European perspective. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 122.'
   },
   {
+    id: 'insall-6e-ch77', short: 'Insall & Scott, ch. 77', kind: 'textbook', year: 2018,
+    citation: 'Nazemzadeh M. Basics, preoperative assessment, and medical optimization. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 77, pp. 1032–1036. Box 77.1, Table 77.2 and Figure 77.1 are reprinted there from Miller’s Anesthesia, 8th ed.'
+  },
+  {
+    id: 'insall-6e-ch79', short: 'Insall & Scott, ch. 79', kind: 'textbook', year: 2018,
+    citation: 'Ng J. Diabetes mellitus and the knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 79, pp. 1040–1046.'
+  },
+  {
+    id: 'icm-2018-contraindications', short: 'ICM 2018, hip and knee, host factors', kind: 'consensus', year: 2018,
+    citation: 'Second International Consensus Meeting on Musculoskeletal Infection, Philadelphia 2018. Part II, Hip and Knee. Section 1.1, Host related: absolute and relative contraindications to elective primary total joint arthroplasty.',
+    url: 'https://www.orthoracle.com/content/uploads/2019/11/ICM-PHILLY-2018-Hip-and-Knee.pdf'
+  },
+  {
+    id: 'shohat-2021-fructosamine', short: 'Shohat, Sci Rep 2021', kind: 'review', year: 2021,
+    citation: 'Shohat N, Goswami K, Breckenridge L, et al. Fructosamine is a valuable marker for glycemic control and predicting adverse outcomes following total hip arthroplasty: a prospective multi-institutional investigation. Sci Rep. 2021;11:2227.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7838391/'
+  },
+  {
+    id: 'macmahon-2021-optimisation', short: 'MacMahon, HSS J 2021', kind: 'review', year: 2021,
+    citation: 'MacMahon A, Rao SS, Chaudhry YP, et al. Preoperative patient optimization in total joint arthroplasty: the paradigm shift from preoperative clearance: a narrative review. HSS J. 2022;18(3):418–427.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9247589'
+  },
+  {
+    id: 'antonelli-2019-optimisation', short: 'Antonelli & Chen, Arthroplasty 2019', kind: 'review', year: 2019,
+    citation: 'Antonelli B, Chen AF. Reducing the risk of infection after total joint arthroplasty: preoperative optimization. Arthroplasty. 2019;1:4. CC BY 4.0.',
+    url: 'https://doi.org/10.1186/s42836-019-0003-7'
+  },
+  {
+    id: 'cohn-2025-accaha', short: 'Cohn, Cleve Clin J Med 2025 (ACC/AHA 2024)', kind: 'review', year: 2025,
+    citation: 'Cohn SL. 2024 ACC/AHA guideline on perioperative cardiovascular management before noncardiac surgery: what’s new? Cleve Clin J Med. 2025;92(4):213–219. Reviews: Thompson A, Fleischmann KE, et al. J Am Coll Cardiol. 2024;84(19):1869–1969.',
+    url: 'https://www.ccjm.org/content/92/4/213'
+  },
+  {
     id: 'insall-6e-ch123', short: 'Insall & Scott, ch. 123', kind: 'textbook', year: 2018,
     citation: 'Brekke AC, Noble PC, Rodriguez-Quintana D, Parsley BS, Mathis KB. Scoring systems and their validation for the arthritic knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 123.'
   },
