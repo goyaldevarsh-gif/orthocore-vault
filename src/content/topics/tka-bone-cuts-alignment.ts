@@ -1,4 +1,5 @@
 import type { Topic } from '../types';
+import { RELEASE_LADDER } from '../releases';
 
 const SCOTT = (fig: string) => `Courtesy: Scott RD. Total Knee Arthroplasty: A Technique Manual, 3rd ed. (Elsevier), chapter 2, Figure ${fig}.`;
 const CAMPBELL = (fig: string, page: string) => `Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 7, Arthroplasty of the Knee (WM Mihalko), Figure ${fig}, p. ${page}.`;
@@ -18,7 +19,8 @@ export const tkaBoneCutsAlignment: Topic = {
     'Resection depths differ between the two books. For a 9 mm femoral component Scott takes 7 mm of bone if the PCL is kept and 9 mm if it is sacrificed. Campbell matches the component thickness, with an extra 2 mm for a PCL-substituting design. Both are shown; confirm which one your unit teaches.',
     'Tibial slope: Scott aims for about 5 degrees. Campbell says it depends on the implant, and many inserts already contain 3 degrees. Always check the implant’s own technique guide.',
     'AAOS 2022 alignment, navigation, robotics and patient-specific guide statements were read on the AAOS guideline page, not in the full PDF.',
-    'The gap diagram is our own drawing. Check that it is clear and correct.'
+    'The gap diagram and the animated knee in the gap grid are our own drawings. The two corner cells (tight in one position, loose in the other) combine two of Campbell’s rules. Check that they match how you teach it.',
+    'Release order: Campbell says the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus.'
   ],
   updated: '2026-12-22',
   badges: ['AAOS 2022', 'Campbell', 'Scott'],
@@ -50,7 +52,7 @@ export const tkaBoneCutsAlignment: Topic = {
     'Distal femur controls the extension gap. Posterior femur controls the flexion gap. The tibia changes both.',
     'Mechanical and kinematic alignment give the same function and complication rates (AAOS 2022, strong).'
   ],
-  refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'scott-tka-3e-ch2'],
+  refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'scott-tka-3e-ch2', 'insall-6e-ch150'],
   sections: [
     {
       kind: 'fundamentals',
@@ -118,16 +120,26 @@ export const tkaBoneCutsAlignment: Topic = {
     {
       kind: 'decision',
       quick: [
-        { t: 'figure', quick: true, src: 'figures/ocv-gap-cuts.svg', caption: 'Which cut changes which gap. Learn this picture and the table below follows from it.', credit: 'Courtesy: OrthoCore Vault. Original diagram, based on Scott ch. 2 and Campbell Technique 7.2.' },
-        { t: 'table', caption: 'What to do when the gaps do not match', head: ['Trial finding', 'What to do'], rows: [
-          ['Both loose', 'Thicker insert'],
-          ['Both tight', 'Remove more tibia'],
-          ['Tight in extension, good in flexion', 'Clear posterior osteophytes first. Then remove more distal femur or release the posterior capsule'],
-          ['Tight in flexion, good in extension', 'Smaller femoral component, more tibial slope (Scott: never above 10 degrees), or release a tight PCL']
-        ], credit: 'Campbell Technique 7.2, p. 442; Scott ch. 2.' },
+        { t: 'figure', quick: true, src: 'figures/ocv-gap-cuts.svg', caption: 'Which cut changes which gap. Learn this picture and the grid below follows from it.', credit: 'Courtesy: OrthoCore Vault. Original diagram, based on Scott ch. 2 and Campbell Technique 7.2.' },
+        { t: 'gapgrid' },
+        { t: 'remember', items: [
+          { hook: 'Same problem in both: tibia side. Different: femur.', text: 'On the grid, the diagonal is tibia or insert. Everything off the diagonal needs the femur.' },
+          { hook: 'Distal is for straight. Posterior is for bent.', text: 'The distal femoral cut changes only the extension gap. The posterior cut changes only the flexion gap.' },
+          { hook: 'Match first, fill last.', text: 'Make the two gaps equal, then choose the insert thickness.' }
+        ] },
+        { t: 'ifthen', title: 'Cut or release?', items: [
+          { if: 'One position is tight, both sides equal', then: 'Cut bone', why: 'Use the grid above. Clear the back of the knee first if extension is tight.' },
+          { if: 'One side is tight in extension', then: 'Release that side', why: 'Medial in a varus knee, lateral in a valgus knee.' },
+          { if: 'One side is tight only in flexion', then: 'Check femoral rotation first', why: 'Turning the femoral component can make the flexion gap a rectangle. Release only if it is still tight.' }
+        ], credit: 'Campbell ch. 7, pp. 440–445; Scott ch. 2–4.' },
+        RELEASE_LADDER,
+        { t: 'remember', title: 'Which MCL fibres? Think AF/PE', items: [
+          { hook: 'AF: Anterior fibres, Flexion', text: 'Releasing the front of the superficial MCL opens the flexion gap.' },
+          { hook: 'PE: Posterior fibres, Extension', text: 'Releasing the back opens the extension gap. Scott’s hook: atrial fibrillation, pulmonary embolus.' }
+        ], credit: 'Scott ch. 3.' },
         { t: 'pearl', text: 'Remove osteophytes before you judge a gap. Posterior osteophytes block flexion and also tent the capsule in extension.' }
       ],
-      refs: ['campbell-2021-ch7', 'scott-tka-3e-ch2']
+      refs: ['campbell-2021-ch7', 'scott-tka-3e-ch2', 'insall-6e-ch150']
     },
     {
       kind: 'surgical',
@@ -154,7 +166,7 @@ export const tkaBoneCutsAlignment: Topic = {
         { t: 'figure', src: 'figures/scott-2-18-three-degree-rotation-block.webp', caption: 'How a sizing guide builds in 3 degrees of external rotation. In this system the upper hole is pinned medially and the lower hole laterally.', credit: SCOTT('2.18') },
         { t: 'figure', src: 'figures/campbell-7-43-tensioned-flexion-gap.webp', caption: 'Gap balancing. With both collateral ligaments under equal tension, the femoral cutting guide is turned until it is parallel to the tibial cut.', credit: CAMPBELL('7.43', '441') },
         { t: 'list', items: [
-          'With his tensioned technique, Scott finds that well over 90% of knees end at about 5 degrees of external rotation.',
+          'With a tensioned technique, Scott finds that well over 90% of knees end at about 5 degrees of external rotation.',
           'Severe valgus with a small lateral condyle may need 7 to 8 degrees. Some severe varus knees need up to 7 degrees (Scott).',
           'Rarely, no external rotation or even internal rotation is needed: a lax anterior medial collateral ligament, or an osteotomy healed in too much valgus (Scott).'
         ] },
@@ -163,7 +175,7 @@ export const tkaBoneCutsAlignment: Topic = {
         { t: 'figure', src: 'figures/scott-2-35-upslope-xray.webp', caption: 'Do not add posterior slope when the tibia slopes upward after a healed osteotomy or fracture.', credit: SCOTT('2.35') },
         { t: 'list', items: [
           'Scott aims for about 5 degrees of slope. Moving the ankle end of the jig forward by 5 mm adds 1 to 2 degrees, more in a short leg.',
-          'He adds none in three situations: severe flexion contracture, an upward-sloping tibia, or a design that allows little hyperextension, most often posterior stabilised.',
+          'Scott adds none in three situations: severe flexion contracture, an upward-sloping tibia, or a design that allows little hyperextension, most often posterior stabilised.',
           'If a 2 mm or smaller cut from the worn side would take more than 12 to 13 mm from the good side, stop. Fill the defect instead (Scott).',
           'Place the femoral component flush with the lateral cortex, and avoid overhang on either side (Scott).'
         ] }
@@ -216,6 +228,6 @@ export const tkaBoneCutsAlignment: Topic = {
       ],
       refs: ['aaos-knee-surgical-2022']
     },
-    { kind: 'references', quick: [], refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'scott-tka-3e-ch2'] }
+    { kind: 'references', quick: [], refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'scott-tka-3e-ch2', 'insall-6e-ch150'] }
   ]
 };

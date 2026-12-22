@@ -27,12 +27,12 @@ export const GLANCE: Record<string, Glance> = {
         { v: '3°', l: 'Femoral external rotation from the posterior condyles', tone: 'info' },
         { v: '8–10 mm', l: 'Tibial depth, measured from the good side', tone: 'info' }
       ] },
-      { k: 'flow', title: 'Trial in. What do the gaps show?', steps: [
-        { q: 'Compare flexion and extension', note: 'Remove all osteophytes first', branches: [
-          { label: 'Both loose', text: 'Thicker insert.', tone: 'ok' },
-          { label: 'Both tight', text: 'Remove more tibia.', tone: 'ok' },
-          { label: 'Tight in extension only', text: 'Remove more distal femur, or release the posterior capsule.', tone: 'op' },
-          { label: 'Tight in flexion only', text: 'Smaller femoral component, more slope, or release a tight PCL.', tone: 'warn' }
+      { k: 'flow', title: 'Trial in. Does something feel wrong?', steps: [
+        { q: 'Compare the two sides, then the two positions', note: 'Remove all osteophytes first', branches: [
+          { label: 'One side tight', text: 'Release that side, one step at a time.', tone: 'warn' },
+          { label: 'One position tight or loose', text: 'Change the femur.', tone: 'op' },
+          { label: 'Both positions tight', text: 'Remove more tibia.', tone: 'ok' },
+          { label: 'Both positions loose', text: 'Thicker insert.', tone: 'ok' }
         ] }
       ] },
       { k: 'cards', title: 'Three classic errors', items: [

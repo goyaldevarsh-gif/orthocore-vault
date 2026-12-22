@@ -506,6 +506,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Scott RD. Primary total knee arthroplasty surgical technique. In: Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 2.'
   },
   {
+    id: 'insall-6e-ch150', short: 'Insall & Scott, ch. 150', kind: 'textbook', year: 2018,
+    citation: 'Surgical techniques and instrumentation in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 150.'
+  },
+  {
     id: 'campbell-2021-ch7', short: 'Campbell ch. 7 (knee)', kind: 'textbook', year: 2021,
     citation: 'Mihalko WM. Arthroplasty of the knee. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 7.'
   },

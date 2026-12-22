@@ -19,7 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
-  { id: 'n-2026-12-22-tka-cuts', date: '2026-12-22', kind: 'New topic', title: 'TKA bone cuts and alignment', text: 'The axes, each bone cut, rotation landmarks and how to fix a gap mismatch, with tappable textbook figures and AAOS 2022 recommendations.', topic: 'tka-bone-cuts-alignment' },
+  { id: 'n-2026-12-22-tka-cuts', date: '2026-12-22', kind: 'New topic', title: 'TKA bone cuts and alignment', text: 'The axes, each bone cut, rotation landmarks, a tappable 3 × 3 gap grid that shows the fix, the release order for varus and valgus knees, textbook figures and AAOS 2022 recommendations.', topic: 'tka-bone-cuts-alignment' },
   { id: 'n-2026-12-22-focus', date: '2026-12-22', kind: 'App', title: 'OrthoCore Vault now focuses on knee and hip arthroplasty', text: 'The app is now one track: Knee & Hip Arthroplasty. Trauma and other topics are saved and hidden for now; new arthroplasty topics, figures and tools are added step by step.' },
   { id: 'n-2026-12-17-stories', date: '2026-12-17', kind: 'App', title: 'Tap the figures, swipe the pearls', text: 'Garden, Weber, supracondylar, Hill–Sachs and other figures now explain each panel when you tap it. Every topic shows its red flags and pearls as swipeable cards.' },
   { id: 'n-2026-12-17-visual', date: '2026-12-17', kind: 'App', title: 'Topics are now visual and interactive', text: 'Hip, intertrochanteric, ankle, open fracture, distal radius, clavicle, supracondylar, shoulder dislocation and tibial shaft open with an “At a glance” view: key numbers, timelines, flowcharts, Do and Don’t cards. All topics have collapsible sections, step-by-step walkthroughs, tap-to-enlarge figures and “Read more”.' },

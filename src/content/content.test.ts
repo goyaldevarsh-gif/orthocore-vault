@@ -118,3 +118,11 @@ describe('live scope', () => {
     expect(LIVE_CALCULATORS.length).toBe(1);
   });
 });
+
+describe('gap grid', () => {
+  it('covers all nine combinations and every fix closes both gaps', async () => {
+    const { GAP_GRID, gapAfter } = await import('./gaps');
+    expect(new Set(GAP_GRID.map((c) => `${c.ext},${c.flex}`)).size).toBe(9);
+    for (const c of GAP_GRID) expect(gapAfter(c), c.act).toEqual({ ext: 0, flex: 0 });
+  });
+});

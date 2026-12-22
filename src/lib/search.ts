@@ -1,3 +1,4 @@
+import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP, CATEGORIES } from '../content';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
@@ -18,6 +19,10 @@ function blockText(b: Block): string {
     case 'steps': return b.items.map((i) => `${i.title} ${i.text ?? ''}`).join(' ');
     case 'figure': return b.caption;
     case 'link': return b.label;
+    case 'gapgrid': return GAP_GRID.map((c) => `Extension ${GAP_WORD[c.ext]}, flexion ${GAP_WORD[c.flex]}: ${c.act}. ${c.steps.join(' ')}`).join(' ');
+    case 'ladder': return [b.title, ...b.tabs.map((x) => `${x.label}: ${x.tight} ${x.steps.map((s, i) => `${i + 1}. ${s.name}. ${s.text}`).join(' ')} ${x.note ?? ''}`)].join(' ');
+    case 'remember': return b.items.map((x) => `${x.hook}: ${x.text}`).join(' ');
+    case 'ifthen': return [b.title, ...b.items.map((x) => `If ${x.if}: ${x.then}`)].join(' ');
     default: return '';
   }
 }
