@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-22-why', date: '2026-12-22', kind: 'App', title: 'Tap the “i” to see why', text: 'Rules and key numbers in all knee and hip topics now have a small “i” button. Tap it to read the basic reason behind the rule.' },
   { id: 'n-2026-12-22-modes', date: '2026-12-22', kind: 'App', title: 'Quick and Detailed are now clearly different', text: 'Quick is short: key numbers, one tool, red flags, one figure and memory lines, with the rest on tap. Detailed is the full topic, with every section open.' },
   { id: 'n-2026-12-22-tka-batch1', date: '2026-12-22', kind: 'New topic', title: 'Four new knee replacement topics', text: 'Surgical approaches, femoral rotation and tibial position, gap balancing and releases, and patella with final checks and rehabilitation. Each has memory lines, “if this, then that” cards and step-by-step ladders, with figures from Campbell, Insall & Scott and Scott.', topic: 'tka-gap-balancing' },
   { id: 'n-2026-12-22-tka-cuts', date: '2026-12-22', kind: 'New topic', title: 'TKA bone cuts and alignment', text: 'The axes, each bone cut, rotation landmarks, a tappable 3 × 3 gap grid that shows the fix, the release order for varus and valgus knees, textbook figures and AAOS 2022 recommendations.', topic: 'tka-bone-cuts-alignment' },

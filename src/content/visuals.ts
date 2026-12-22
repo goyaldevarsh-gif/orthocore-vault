@@ -74,7 +74,7 @@ export const GLANCE: Record<string, Glance> = {
           { label: 'No, both loose', text: 'Thicker insert.', tone: 'info' }
         ] }
       ] },
-      { k: 'dodont', do: ['Test again after every step', 'Keep the knee bent near the peroneal nerve', 'Have a constrained implant in the room'], dont: ['Release before removing osteophytes', 'Divide the iliotibial band completely', 'Release the PCL to treat a flexion contracture'] }
+      { k: 'dodont', do: ['Test again after every step', 'Keep the knee bent near the peroneal nerve', 'Have a constrained implant in the room'], dont: ['Release before removing osteophytes', 'Divide the iliotibial band completely', 'Rely on PCL release to treat a flexion contracture'] }
     ]
   },
   'tka-patella-final-checks': {

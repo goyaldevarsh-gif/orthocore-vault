@@ -13,6 +13,7 @@ export const tkaComponentRotation: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'WEPT is our own memory aid. The four methods behind it are the ones Scott lists.',
     'Insall’s rule is never to rotate the femur internally from the posterior condyles. Scott describes rare exceptions. Both are shown; confirm what your unit teaches.',
     'Tibial rotation: Campbell and Insall use the medial third of the tubercle. Scott prefers to match the femur in extension for fixed bearings.',

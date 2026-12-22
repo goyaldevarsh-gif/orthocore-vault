@@ -14,6 +14,7 @@ export const hipAvn: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'Recommendations, evidence quality, strength and agreement figures come from the ARCO guideline "Management of Nontraumatic Osteonecrosis of the Femoral Head" (ARCO adopted 20 January 2026, AAOS endorsed 4 June 2026). The PDF was read through a web summary tool, so wording may be paraphrased and the last part of the document (after recommendation 12) was not fully read. Check the PDF before relying on any exact wording.',
     'Whether this guideline is also the JBJS publication that appeared in a search (a 2026 JBJS supplement file) was not confirmed. The journal is not stated on the ARCO PDF.',
     'ARCO staging is from the 2019 revision (J Arthroplasty 2020;35:933–940). Only the PubMed abstract was read, so the table is a summary. The authors were not shown on the page that was read.',
@@ -143,7 +144,6 @@ export const hipAvn: Topic = {
       kind: 'surgical',
       quick: [
         { t: 'list', items: [
-          'Procedures named by the guideline: core decompression (drilling the femoral neck, with or without bone marrow concentrate), vascularised fibular graft, osteotomy, and arthroplasty (total or hemi).',
           'Procedures named by the guideline: core decompression (drilling the femoral neck into the necrotic area, with or without bone marrow concentrate), vascularised fibular graft, osteotomy, and arthroplasty (total or hemi).',
           'Apley shows a hip treated by drilling of the femoral neck (medullary decompression) that was still in place 8 years later, with the other hip replaced.',
           'Operative technique steps were not found in the sources opened and are not given here.'

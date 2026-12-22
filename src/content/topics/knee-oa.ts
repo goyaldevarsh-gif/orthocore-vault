@@ -14,6 +14,7 @@ export const kneeOA: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'AAOS 2021 knee OA CPG: summary table read through a web tool as a paraphrase; the last 20,000 characters (later rationale and appendices) were not read, and per-item quality grades are not shown in the summary. Check the PDF (aaos.org oak3cpg.pdf) before relying on exact wording.',
     'Kellgren–Lawrence wording as commonly reproduced from the 1957 paper.',
     'HTO age cut-off (about 55) and TKR after 3 months of non-operative care are from Apley ch. 20, not NICE.',
@@ -28,7 +29,7 @@ export const kneeOA: Topic = {
   quickCard: {
     basis: 'NICE NG226 (2022) for non-surgical care, AAOS surgical management of knee OA (2022) for replacement, and Apley and Solomon 10e, chapter 20',
     look: [
-      "Activity-related pain, stiffness under 30 minutes, age 45 or over: diagnose clinically without imaging. Check varus or valgus, effusion, fixed flexion, and always examine the hip.",
+      "Activity-related pain, stiffness of 30 minutes or less, age 45 or over: diagnose clinically without imaging. Check varus or valgus, effusion, fixed flexion, and always examine the hip.",
       "Image only for atypical features or surgical planning (standing AP, lateral, skyline; long-leg films for osteotomy). X-ray grade correlates poorly with symptoms."
     ],
     act: [
@@ -179,12 +180,17 @@ export const kneeOA: Topic = {
         ], credit: 'AAOS. Surgical Management of Osteoarthritis of the Knee: Clinical Practice Guideline (published 2 December 2022). Selected statements, summarised. “Downgraded” notes in the source are omitted from this table; see Review.', always: true },
         { t: 'steps', items: [
           { title: 'Aims of a total knee replacement (Apley)', text: 'Replace all joint surfaces: metal on the femur, polyethylene on a metal tray on the tibia, usually polyethylene on the patella.' },
-          { title: 'Correct the deformity', text: 'The finished knee should be about 7° valgus.' },
+          { title: 'Correct the deformity', text: 'The femur and tibia should meet at about 7° of valgus, measured along the shafts.' },
           { title: 'Make it stable', text: 'Cut the bone so the collateral ligaments are equally tight in flexion and in extension.' },
           { title: 'Allow rotation', text: 'Otherwise cemented components tend to loosen.' },
           { title: 'Fixation and defects', text: 'The tibial and patellar components are usually cemented. The femoral component is usually cemented but may be press-fit. Fill bone defects with bone graft, metal wedges or cement.' },
           { title: 'Designs', text: 'Most modern designs give up the ACL. They keep the posterior cruciate (cruciate retaining) or replace it with a post (posterior stabilised).' }
         ], always: true },
+        { t: 'link', to: '/topic/tka-approaches', label: 'Knee replacement 1: approaches', sub: 'Then bone cuts, rotation, gaps and patella' },
+        { t: 'link', to: '/topic/tka-bone-cuts-alignment', label: 'Knee replacement 2: bone cuts and alignment' },
+        { t: 'link', to: '/topic/tka-component-rotation', label: 'Knee replacement 3: rotation and tibial position' },
+        { t: 'link', to: '/topic/tka-gap-balancing', label: 'Knee replacement 4: gap balancing and releases' },
+        { t: 'link', to: '/topic/tka-patella-final-checks', label: 'Knee replacement 5: patella, final checks and rehabilitation' },
         { t: 'p', text: 'About 85% of patients are satisfied after knee replacement. Up to 15% do not do well, and some are dissatisfied. Say this when consenting (Apley).' }
       ],
       refs: ['apley10-knee-oa', 'aaos-knee-surgical-2022']

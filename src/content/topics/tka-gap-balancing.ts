@@ -14,6 +14,8 @@ export const tkaGapBalancing: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
+    'PCL and flexion contracture: Campbell says that the PCL does not contribute to the contracture. Insall & Scott says that it can be part of the deformity in severe cases, and Scott removes it there to reach the posterior capsule. Both views are shown.',
     'The gap grid and its animated knee are our own drawing. The two corner cells combine two of Campbell’s single rules.',
     'Release order: Campbell says that the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus. Confirm the order your unit teaches.',
     'Scott rarely releases the MCL formally and prefers shift and resect. Campbell describes stepwise medial release. Both are shown.',
@@ -47,9 +49,9 @@ export const tkaGapBalancing: Topic = {
     'The distal femur changes only extension. The posterior femur changes only flexion. The tibia changes both.',
     'Osteophytes tent the ligaments. Removing them may be all the release you need.',
     'Front structures open flexion. Back structures open extension.',
-    'Releasing the PCL opens the flexion gap. It does not correct a flexion contracture.'
+    'Releasing the PCL opens the flexion gap. By itself, it does not correct a flexion contracture.'
   ],
-  refs: ['campbell-2021-ch7', 'insall-6e-ch150', 'insall-6e-ch151', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'aaos-knee-surgical-2022'],
+  refs: ['campbell-2021-ch7', 'insall-6e-ch150', 'insall-6e-ch151', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch6', 'aaos-knee-surgical-2022'],
   sections: [
     {
       kind: 'fundamentals',
@@ -162,13 +164,14 @@ export const tkaGapBalancing: Topic = {
         { t: 'figure', src: 'figures/campbell-7-52-tight-flexion-liftoff.webp', caption: 'Lift-off of the trial insert in flexion. The flexion gap is tight.', credit: CAMPBELL('7.52', '449') },
         { t: 'figure', src: 'figures/campbell-7-50-mcl-advancement.webp', caption: 'MCL advancement for a stretched medial side. The femoral origin is moved proximally and fixed with a screw and washer.', credit: CAMPBELL('7.50', '447') },
         { t: 'figure', src: 'figures/insall-150-108-extension-gap-too-large.webp', caption: 'When only the extension gap is too large, no bone cut can fix it. The distal femur must be built up.', credit: INSALL('150.108', '1719') },
+        { t: 'why', text: 'Why do some surgeons still remove the PCL in a severe flexion contracture? Because it is in the way. With the PCL gone, the posterior capsule is easier to reach and release, and it is the capsule release that lets the knee straighten. A posterior-stabilised implant then does the work of the PCL (Scott ch. 6; Insall & Scott ch. 150, p. 1710).' },
         { t: 'list', items: [
           'Hyperextending knee (recurvatum): look for a neuromuscular cause first. Take 2 to 3 mm less distal femur, and choose the smaller femoral size with anterior referencing (Campbell).',
           'With the PCL removed, a varus knee needs less medial release. Do not strip the whole sleeve by habit (Campbell).',
           'Valgus knee, extension: Scott divides the lateral retinaculum and iliotibial band in an inverted cross, below the lateral superior genicular vessels.'
         ] }
       ],
-      refs: ['insall-6e-ch151', 'insall-6e-ch150', 'campbell-2021-ch7', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4']
+      refs: ['insall-6e-ch151', 'insall-6e-ch150', 'campbell-2021-ch7', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch6']
     },
     {
       kind: 'postop',
@@ -218,6 +221,6 @@ export const tkaGapBalancing: Topic = {
       ],
       refs: ['aaos-knee-surgical-2022']
     },
-    { kind: 'references', quick: [], refs: ['campbell-2021-ch7', 'insall-6e-ch150', 'insall-6e-ch151', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'aaos-knee-surgical-2022'] }
+    { kind: 'references', quick: [], refs: ['campbell-2021-ch7', 'insall-6e-ch150', 'insall-6e-ch151', 'scott-tka-3e-ch2', 'scott-tka-3e-ch3', 'scott-tka-3e-ch4', 'scott-tka-3e-ch6', 'aaos-knee-surgical-2022'] }
   ]
 };

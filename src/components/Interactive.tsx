@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
+import { Fact } from './Why';
 import { haptic } from '../lib/storage';
 import { useStore } from '../lib/store';
 import { HOTSPOTS } from '../content/hotspots';
@@ -32,7 +33,7 @@ export function TickSteps({ items }: { items: { title: string; text?: string }[]
               </button>
               {isOpen && (
                 <div className="tick-detail">
-                  {s.text && <p>{s.text}</p>}
+                  {s.text && <p><Fact text={s.text} id={s.title} /></p>}
                   <div className="tick-actions">
                     {done[i]
                       ? <button type="button" className="tick-reset" onClick={() => untick(i)}>Mark not done</button>
@@ -147,7 +148,7 @@ export function ShortList({ items, ordered }: { items: string[]; ordered: boolea
   const shown = cut ? items.slice(0, 4) : items;
   return (
     <div>
-      <L className="blist">{shown.map((x, i) => <li key={i}>{x}</li>)}</L>
+      <L className="blist">{shown.map((x, i) => <li key={i}><Fact text={x} /></li>)}</L>
       {long && <button type="button" className="rm-btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show ${items.length - 4} more`}</button>}
     </div>
   );

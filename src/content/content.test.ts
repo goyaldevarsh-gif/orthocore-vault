@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { TOPICS, ALL_FULL_TOPICS as FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
+import { WHY } from './why';
+import { GLANCE } from './visuals';
 import type { Block } from './types';
 
 const blocksOf = (t: (typeof TOPICS)[number]): Block[] => (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
@@ -124,5 +126,23 @@ describe('gap grid', () => {
     const { GAP_GRID, gapAfter } = await import('./gaps');
     expect(new Set(GAP_GRID.map((c) => `${c.ext},${c.flex}`)).size).toBe(9);
     for (const c of GAP_GRID) expect(gapAfter(c), c.act).toEqual({ ext: 0, flex: 0 });
+  });
+  it('every reason behind an info button is in use, and every key point of a visible topic has one', () => {
+    const shown = TOPICS.filter((t) => t.status === 'full');
+    const inUse = new Set<string>();
+    for (const t of shown) {
+      for (const k of t.keyPoints ?? []) { inUse.add(k); expect(WHY[k], `${t.id}: no reason for "${k}"`).toBeTruthy(); }
+      if (t.quickCard) for (const k of ['look', 'act', 'flags', 'numbers'] as const) t.quickCard[k].forEach((x) => inUse.add(x));
+      for (const b of (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])])) {
+        if (b.t === 'list') b.items.forEach((x) => inUse.add(x));
+        if (b.t === 'steps') b.items.forEach((x) => inUse.add(x.title));
+        if (b.t === 'ifthen') b.items.filter((x) => !x.why).forEach((x) => inUse.add(`${x.if} > ${x.then}`));
+      }
+      for (const g of GLANCE[t.id]?.blocks ?? []) {
+        if (g.k === 'dodont') [...g.do, ...g.dont].forEach((x) => inUse.add(x));
+        if (g.k === 'stats') g.items.forEach((x) => inUse.add(x.l));
+      }
+    }
+    for (const k of Object.keys(WHY)) expect(inUse.has(k), `not shown anywhere: "${k}"`).toBe(true);
   });
 });

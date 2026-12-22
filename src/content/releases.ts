@@ -40,7 +40,7 @@ export const RELEASE_LADDER: Extract<Block, { t: 'ladder' }> = {
         { name: 'Distal femur, 2 mm more', gap: 'ext', text: 'Then another 2 mm at most. Beyond 4 mm the knee can become unstable in mid-flexion.' },
         { name: 'Constrained implant', gap: 'last', text: 'If mid-flexion instability appears.' }
       ],
-      note: 'Releasing the PCL does not correct a flexion contracture. It opens the flexion gap and makes the mismatch bigger.'
+      note: 'PCL release alone does not correct a flexion contracture. The PCL is tight mainly in flexion, so cutting it loosens flexion and leaves extension tight. In severe cases, Scott removes it to reach the posterior capsule.'
     }
   ],
   credit: 'Campbell ch. 7, Techniques 7.4–7.7, pp. 444–448; Scott ch. 3 and 4.'
