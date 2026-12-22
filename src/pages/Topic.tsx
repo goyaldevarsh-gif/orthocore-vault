@@ -190,7 +190,7 @@ export function TopicPage() {
                 {part.kind === 'references' ? <References topic={topic} /> : <PartView blocks={visibleBlocks(part, 'detailed', true)} />}
               </section>
               {at === 0 && topic.keyPoints && (
-                <details className="kp-fold">
+                <details className="kp-fold" open>
                   <summary><Icon name="CircleCheck" size={18} />Key points and numbers<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary>
                   <ul>{[...topic.keyPoints, ...(topic.quickCard?.numbers ?? [])].map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
                 </details>
