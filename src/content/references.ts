@@ -1269,6 +1269,55 @@ export const REFERENCES: Reference[] = [
   {
     id: 'measure-msk-ch12', short: 'Measurements in MSK Radiology, ch. 12', kind: 'textbook', year: 2020,
     citation: 'Karantanas A. Pelvis/hip: adult. In: Cassar-Pullicino VN, Davies AM, eds. Measurements in Musculoskeletal Radiology. Springer; 2020: chapter 12, pp. 461–520.'
+  },
+  {
+    id: 'blumenfeld-2017-ranawat', short: 'Blumenfeld, CORR 2017 (Ranawat sign)', kind: 'review', year: 2017,
+    citation: 'Blumenfeld TJ. Pearls: clinical application of Ranawat’s sign. Clin Orthop Relat Res. 2017;475(7):1789–1790. doi:10.1007/s11999-017-5376-8',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5449346'
+  },
+  {
+    id: 'pennington-2013', short: 'Pennington, PLoS ONE 2013', kind: 'review', year: 2013,
+    citation: 'Pennington M, Grieve R, Black N, van der Meulen JH. Functional outcome, revision rates and mortality after primary total hip replacement: a national comparison of nine prosthesis brands in England. PLoS ONE. 2013;8(9):e73228. doi:10.1371/journal.pone.0073228',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3762902'
+  },
+  {
+    id: 'maker-trident', short: 'Stryker, Trident II', kind: 'reference', year: 2026,
+    citation: 'Stryker. Trident II acetabular system, product page. Read December 2026.',
+    url: 'https://www.stryker.com/hk/en/joint-replacement/products/trident-ii.html'
+  },
+  {
+    id: 'sharrock-hea-review', short: 'Sharrock & Salvati, Acta Orthop Scand 1996', kind: 'review', year: 1996,
+    citation: 'Sharrock NE, Salvati EA. Hypotensive epidural anesthesia for total hip arthroplasty: a review. Acta Orthop Scand. 1996;67(1):91–107. doi:10.3109/17453679608995620',
+    url: 'https://actaorthop.org/actao/article/view/20983'
+  },
+  {
+    id: 'badiola-2016', short: 'Badiola, Anesth Analg 2016', kind: 'review', year: 2016,
+    citation: 'Badiola IJ, Liu J, Neuman MD. Deliberate hypotension for hip arthroplasty: still more questions than answers. Anesth Analg. 2016;122(1):15–16. doi:10.1213/ANE.0000000000001000',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4686153'
+  },
+  {
+    id: 'elkayali-2026', short: 'El Kayali, Arthroplasty 2026', kind: 'review', year: 2026,
+    citation: 'El Kayali MKD, Imtiaz F, Bürck LV, Braun S, Gwinner C, Pichler L, et al. Consistently high accuracy of digital 2D templating in total knee arthroplasty across different levels of surgical training. Arthroplasty. 2026;8:1. doi:10.1186/s42836-025-00356-5',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12772012'
+  },
+  {
+    id: 'wallace-2020', short: 'Wallace, Knee Surg Relat Res 2020', kind: 'review', year: 2020,
+    citation: 'Wallace SJ, Murphy MP, Schiffman CJ, Hopkinson WJ, Brown NM. Demographic data is more predictive of component size than digital radiographic templating in total knee arthroplasty. Knee Surg Relat Res. 2020;32:63. doi:10.1186/s43019-020-00075-y',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7682037'
+  },
+  {
+    id: 'jiang-2019-hypotension', short: 'Jiang, J Orthop Surg Res 2019', kind: 'review', year: 2019,
+    citation: 'Jiang J, Zhou R, Li B, Xue F. Is deliberate hypotension a safe technique for orthopedic surgery? A systematic review and meta-analysis of parallel randomized controlled trials. J Orthop Surg Res. 2019;14:409. doi:10.1186/s13018-019-1473-6',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6889611'
+  },
+  {
+    id: 'salmasi-2017', short: 'Anesthesiology 2017 (MAP 65)', kind: 'review', year: 2017,
+    citation: 'Relationship between intraoperative hypotension, defined by either reduction from baseline or absolute thresholds, and acute kidney and myocardial injury after noncardiac surgery: a retrospective cohort analysis. Anesthesiology. 2017;126(1):47–65. doi:10.1097/ALN.0000000000001432',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/27792044/'
+  },
+  {
+    id: 'insall-6e-ch83', short: 'Insall & Scott, ch. 83', kind: 'textbook', year: 2018,
+    citation: 'Maung CN, Nazemzadeh M. Spinal or general anesthesia? In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 83.'
   }
 ];
 

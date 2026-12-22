@@ -47,7 +47,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['knee-implant-failure', 'Knee implant wear, loosening, osteolysis and failure', '', 'knee-implant-failure-guide']
     ])
   ] },
-  { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', categories: [
+  { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', rules: { page: 'thr-commandments', title: 'Commandments of THR' }, categories: [
     cat('hip-fundamentals', 'Fundamentals and clinical assessment', [
       ['hip-anatomy', 'Hip anatomy', 'Functional and surgical anatomy', 'hip-anatomy-guide'],
       ['hip-biomechanics', 'Hip biomechanics', 'Joint forces, offset, version and abductor mechanics', 'hip-biomechanics-guide'],
@@ -58,13 +58,13 @@ export const CURRICULUM: CurriculumSection[] = [
       ['hip-oa-avn-nonoperative', 'Non-operative management of hip OA and AVN', '', 'hip-nonoperative-guide']
     ]),
     cat('primary-thr', 'Primary THR: surgical principles', [
-      ['thr-approaches', 'THR approaches', 'Posterior, lateral, anterolateral and anterior'],
-      ['thr-cup', 'Acetabular preparation and cup positioning'],
-      ['thr-stem', 'Femoral preparation and stem selection'],
-      ['thr-offset-length', 'Offset, leg length and centre of rotation'],
-      ['thr-stability', 'Stability, impingement and dislocation prevention'],
-      ['thr-fixation', 'Cemented versus cementless fixation'],
-      ['thr-bearings', 'Bearing surfaces and implant selection'],
+      ['thr-approaches', 'THR approaches', 'Posterior, lateral, anterolateral and anterior', 'thr-approaches-guide'],
+      ['thr-cup', 'Acetabular preparation and cup positioning', '', 'thr-cup-guide'],
+      ['thr-stem', 'Femoral preparation and stem selection', '', 'thr-stem-guide'],
+      ['thr-offset-length', 'Offset, leg length and centre of rotation', '', 'thr-offset-length-guide'],
+      ['thr-stability', 'Stability, impingement and dislocation prevention', '', 'thr-stability-guide'],
+      ['thr-fixation', 'Cemented versus cementless fixation', '', 'thr-fixation-guide'],
+      ['thr-bearings', 'Bearing surfaces and implant selection', '', 'thr-bearings-guide'],
       ['thr-spinopelvic', 'Spinopelvic relationship and functional cup positioning'],
       ['thr-special-hips', 'Special hips', 'DDH, post-traumatic arthritis, AVN and neck of femur'],
       ['thr-troubleshooting', 'THR intraoperative troubleshooting', 'Perforation, fractures, inadequate fixation and instability']
@@ -90,12 +90,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['mri-or-ct', 'When to order MRI or CT', 'Indications and clinical utility'],
       ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures'],
       ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk', 'preop-evaluation-guide'],
-      ['templating', 'Templating', 'Implant sizing and reconstruction planning'],
+      ['templating', 'Templating', 'Implant sizing and reconstruction planning', 'templating-guide'],
       ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
     ]),
     cat('perioperative-rehab', 'Perioperative management and rehabilitation', [
       ['ot-setup', 'OT setup: marking, positioning, painting and draping', 'With retractors, limb position at each step, and washes', 'ot-setup-guide'],
-      ['anaesthesia-eras', 'Anaesthesia, ERAS and regional nerve blocks'],
+      ['anaesthesia-eras', 'Anaesthesia, ERAS and regional nerve blocks', '', 'hypotensive-anaesthesia-guide'],
       ['blood-management-txa', 'Blood management and tranexamic acid'],
       ['arthroplasty-vte', 'VTE prophylaxis', 'DVT and pulmonary embolism prevention'],
       ['arthroplasty-antibiotics', 'Antibiotics and infection prevention'],
