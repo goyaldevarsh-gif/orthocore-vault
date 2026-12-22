@@ -19,7 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
-  { id: 'n-2026-12-22-joints', date: '2026-12-22', kind: 'App', title: 'Simpler menu: joint, topic, part', text: 'Home and the menu now start with Joints & Joint Diseases. Pick Hip or Knee, then a topic. Total knee replacement opens into five numbered parts.' },
+  { id: 'n-2026-12-22-curriculum', date: '2026-12-22', kind: 'App', title: 'New menu: the full curriculum', text: 'All 71 topics in three sections: knee, hip, and common to both. Open a section, then a category, then a topic. Topics in grey are not written yet. Mark a topic as completed to track your progress.' },
   { id: 'n-2026-12-22-mistakes', date: '2026-12-22', kind: 'App', title: 'Common mistakes, and Next / Previous', text: 'Every knee and hip topic now lists three common mistakes in Quick: what goes wrong and what to do instead. Next and Previous at the end of each topic let you read them in order.', topic: 'tka-patella-final-checks' },
   { id: 'n-2026-12-22-why', date: '2026-12-22', kind: 'App', title: 'Tap the “i” to see why', text: 'Rules and key numbers in all knee and hip topics now have a small “i” button. Tap it to read the basic reason behind the rule.' },
   { id: 'n-2026-12-22-modes', date: '2026-12-22', kind: 'App', title: 'Quick and Detailed are now clearly different', text: 'Quick is short: key numbers, one tool, red flags, one figure and memory lines, with the rest on tap. Detailed is the full topic, with every section open.' },

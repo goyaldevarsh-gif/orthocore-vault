@@ -1,14 +1,14 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Icon } from './Icon';
-import { MenuButton, MenuDrawer } from './Menu';
+import { MenuButton, MenuDrawer, Sidebar, useSidebarOpen } from './Menu';
 import { updateNow, useUpdateReady } from '../lib/update';
 import { CopyrightFooter, ToastHost } from './ui';
 import { startTeam } from '../lib/team';
 
 /**
  * One header on every screen (back · brand · search · ☰) and one ☰ menu for the whole app,
- * UpToDate / ObGynVault style. No bottom tab bar: reading gets the full screen.
+ * UpToDate / ObGynVault style. On a desktop the menu is a sidebar that can be hidden. No bottom tab bar: reading gets the full screen.
  * Home has no bar at all, just the ☰ in the top-right corner.
  */
 export function Shell() {
@@ -16,6 +16,7 @@ export function Shell() {
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/welcome';
   const ready = useUpdateReady();
+  const side = useSidebarOpen() && pathname !== '/welcome';
   useEffect(() => { startTeam(); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
@@ -26,7 +27,8 @@ export function Shell() {
     return () => removeEventListener('keydown', k);
   }, [nav]);
   return (
-    <div className="shell">
+    <div className={`shell${side ? ' has-side' : ''}`}>
+      {side && <Sidebar />}
       {home ? null : (
         <header className="topbar">
           <MenuButton />

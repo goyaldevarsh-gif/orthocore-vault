@@ -4,7 +4,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { HomePage } from './pages/Home';
 import { ExplorePage } from './pages/Explore';
-import { AreaPage } from './pages/Area';
+import { OverviewPage, ProgressPage, SectionPage } from './pages/Curriculum';
 import { CategoryPage } from './pages/Category';
 import { TopicPage } from './pages/Topic';
 import { SearchPage } from './pages/Search';
@@ -26,10 +26,13 @@ export function App() {
         <Route element={<Shell />}>
           <Route index element={<HomePage />} />
           <Route path="explore" element={<ExplorePage />} />
-          <Route path="joints" element={<AreaPage />} />
-          <Route path="arthroplasty" element={<Navigate to="/joints" replace />} />
-          <Route path="trauma" element={<Navigate to="/joints" replace />} />
-          <Route path="cold" element={<Navigate to="/joints" replace />} />
+          <Route path="curriculum" element={<OverviewPage />} />
+          <Route path="section/:id" element={<SectionPage />} />
+          <Route path="progress" element={<ProgressPage />} />
+          <Route path="joints" element={<Navigate to="/curriculum" replace />} />
+          <Route path="arthroplasty" element={<Navigate to="/curriculum" replace />} />
+          <Route path="trauma" element={<Navigate to="/curriculum" replace />} />
+          <Route path="cold" element={<Navigate to="/curriculum" replace />} />
           <Route path="c/:id" element={<CategoryPage />} />
           <Route path="topic/:id" element={<TopicPage />} />
           <Route path="search" element={<SearchPage />} />

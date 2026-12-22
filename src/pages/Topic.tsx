@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP, CATEGORY_MAP } from '../content';
-import type { Topic } from '../content';
-import { BlockView } from '../components/Blocks';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP } from '../content';
+import type { Section, Topic } from '../content';
+import { BlockView, PartView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
-import { detailedSize, hasDetailedContent, quickPage, sectionHasMore, visibleBlocks } from '../content/mode';
+import { detailedSize, quickPage, visibleBlocks } from '../content/mode';
 import { markViewed, setMode, toggleSaved, useStore } from '../lib/store';
 import { NotFound } from './Misc';
 import { ReadBar } from '../components/ReadBar';
@@ -16,8 +16,12 @@ import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
 import { Stories } from '../components/Stories';
 import { Fact } from '../components/Why';
-import { Mistakes, TopicNav } from '../components/TopicExtras';
+import { MarkDone, Mistakes, PageSwitch, TopicNav } from '../components/TopicExtras';
 import { GLANCE } from '../content/visuals';
+import { PLACE_BY_ID, PLACE_OF_PAGE, topicLink } from '../content/curriculum';
+import { trackNav } from '../components/CurriculumNav';
+import { markStarted } from '../lib/progress';
+import { NotWritten } from './Curriculum';
 
 
 const SEC_ICON: Record<string, string> = {
@@ -25,19 +29,6 @@ const SEC_ICON: Record<string, string> = {
   surgical: 'Scale', postop: 'ClipboardCheck', rehab: 'Dumbbell', complications: 'TriangleAlert', guidelines: 'ShieldCheck', references: 'Library', guide: 'Layers'
 };
 const num = (i: number) => String(i + 1).padStart(2, '0');
-
-/** Jump to a section, and hold it there while the figures above it load and push it down. Stops as soon as the reader touches the page. */
-function scrollToSection(kind: string) {
-  const el = document.getElementById(`s-${kind}`);
-  if (!el) return;
-  const go = () => el.scrollIntoView({ behavior: 'instant', block: 'start' });
-  go();
-  const ro = new ResizeObserver(go);
-  ro.observe(document.body);
-  const stop = () => { ro.disconnect(); ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach((e) => window.removeEventListener(e, stop)); };
-  ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach((e) => window.addEventListener(e, stop, { passive: true }));
-  setTimeout(stop, 2500);
-}
 
 function References({ topic }: { topic: Topic }) {
   const ids = [...new Set([...(topic.refs ?? []), ...(topic.sections ?? []).flatMap((s) => s.refs ?? [])])];
@@ -126,6 +117,30 @@ function QuickView({ topic }: { topic: Topic }) {
   );
 }
 
+/** Which part is on screen, and the list of parts behind it. */
+function PartBar({ parts, at, go }: { parts: Section[]; at: number; go: (i: number) => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <nav className="pbar" aria-label="Parts of this topic">
+      <div className="pbar-row">
+        <button type="button" className="pbar-step" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous part"><Icon name="ChevronLeft" size={20} /></button>
+        <button type="button" className="pbar-now" aria-expanded={open} onClick={() => setOpen(!open)}><small>Part {at + 1} of {parts.length}</small><b>{sectionTitle(parts[at])}<Icon name="ChevronDown" size={16} /></b></button>
+        <button type="button" className="pbar-step" disabled={at === parts.length - 1} onClick={() => go(at + 1)} aria-label="Next part"><Icon name="ChevronRight" size={20} /></button>
+      </div>
+      <span className="pbar-line" aria-hidden><i style={{ width: `${(100 * (at + 1)) / parts.length}%` }} /></span>
+      {open && (
+        <ol className="pbar-list">
+          {parts.map((s, i) => <li key={sectionAnchor(s)}><button type="button" className={i === at ? 'on' : ''} aria-current={i === at ? 'step' : undefined} onClick={() => { setOpen(false); go(i); }}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</button></li>)}
+        </ol>
+      )}
+    </nav>
+  );
+}
+
+/**
+ * Quick is one short page. Detailed shows one part at a time, so that only what is being read is on screen.
+ * The part is in the address (`?s=`), so links, Back and Forward work.
+ */
 export function TopicPage() {
   const { id = '' } = useParams();
   const topic = TOPIC_MAP[id];
@@ -133,39 +148,26 @@ export function TopicPage() {
   const saved = useStore((s) => s.saved.includes(id));
   const [params, setParams] = useSearchParams();
   const jump = params.get('s');
-  // The one-page Quick view has no sections, so a link to a section opens in Detailed.
-  const mode = jump && topic?.quickCard ? 'detailed' : stored;
+  const mode = jump ? 'detailed' : stored;
   const pick = (m: 'quick' | 'detailed') => { setMode(m); if (jump) setParams({}, { replace: true }); };
-  const [closed, setClosed] = useState<string[]>([]);
-  const [seen, setSeen] = useState<string[]>([]);
-  useEffect(() => { setSeen([]); }, [id]);
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { const a = e.target.id.replace(/^s-/, ''); setSeen((x) => (x.includes(a) ? x : [...x, a])); }
-    }), { threshold: 0.25 });
-    document.querySelectorAll('.tsection').forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  });
-  useEffect(() => { if (topic) markViewed(topic.id); }, [topic]);
-  // Everything starts open in both modes: a closed Detailed page looked shorter than Quick.
-  useEffect(() => { setClosed([]); }, [topic, mode]);
-  useEffect(() => {
-    if (!jump) return;
-    setClosed((c) => c.filter((a) => a !== jump));
-    setTimeout(() => scrollToSection(jump), 80);
-  }, [jump]);
+  const top = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useEffect(() => { if (topic) { markViewed(topic.id); if (PLACE_OF_PAGE[topic.id]) { markStarted(topic.id); trackNav(topic.id); } } }, [topic]);
+  // After Next or Previous, start the new part at its top.
+  useEffect(() => { if (moved.current) { moved.current = false; top.current?.scrollIntoView({ behavior: 'instant', block: 'start' }); } }, [jump]);
+  // A curriculum id opens its first page, or says that the topic is not written yet.
+  const slot = PLACE_BY_ID[id];
+  if (slot) return slot.topic.pages ? <Navigate to={topicLink(slot.topic)} replace /> : <NotWritten title={slot.topic.title} section={slot.section} />;
   if (!topic) return <NotFound />;
-  const openAndGo = (a: string) => { setClosed((c) => c.filter((x) => x !== a)); setTimeout(() => scrollToSection(a), 60); };
-  const toggle = (a: string) => setClosed((c) => (c.includes(a) ? c.filter((x) => x !== a) : [...c, a]));
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
-  const sections = topic.sections ?? [];
+  const parts = topic.sections ?? [];
+  const at = Math.max(0, parts.findIndex((s) => sectionAnchor(s) === jump));
+  const part = parts[at];
+  const go = (i: number) => { moved.current = true; setMode('detailed'); setParams({ s: sectionAnchor(parts[i]) }); };
   const related = relatedLinks(topic.id);
-  const hasDetailed = hasDetailedContent(topic);
-  const card = !!topic.quickCard;
-  const onePage = mode === 'quick' && card;
-  const size = detailedSize(topic);
-  const shown = sections.filter((s) => s.kind === 'references' || mode === 'detailed' || visibleBlocks(s, 'quick', card).length > 0);
+  const quick = mode === 'quick' && !!topic.quickCard;
+  const { figures } = detailedSize(topic);
+  const last = at === parts.length - 1;
 
   return (
     <div className="page topic">
@@ -174,109 +176,63 @@ export function TopicPage() {
         <article className="topic-main">
           <PageHead back eyebrow={topic.crumb} title={topic.title}
             right={<button className={`icon-btn save ${saved ? 'on' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove bookmark' : 'Bookmark'} onClick={() => toggleSaved(topic.id)}><Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={22} /></button>} />
-          <div className="badges">
-            <StatusBadge topic={topic} />
-            {topic.badges?.map((b) => <span key={b} className="pill teal">{b}</span>)}
-            <Link to={`/c/${topic.category}`} className="pill">{CATEGORY_MAP[topic.category].title}</Link>
-            {topic.updated && <span className="pill">Updated {topic.updated}</span>}
+          <PageSwitch id={topic.id} />
+          <div className="segmented tmode" role="tablist" aria-label="Reading mode">
+            <button role="tab" aria-selected={quick} className={quick ? 'on' : ''} onClick={() => pick('quick')}><Icon name="Zap" size={16} /><span><b>Quick</b><small>One short page</small></span></button>
+            <button role="tab" aria-selected={!quick} className={!quick ? 'on' : ''} onClick={() => pick('detailed')}><Icon name="BookOpen" size={16} /><span><b>Detailed</b><small>{parts.length} parts{figures > 0 ? `, ${figures} figures` : ''}</small></span></button>
           </div>
 
-          {hasDetailed && <div className="mode">
-            <div className="mode-label">Choose your reading mode</div>
-            <div className="segmented" role="tablist">
-              <button role="tab" aria-selected={mode === 'quick'} className={mode === 'quick' ? 'on' : ''} onClick={() => pick('quick')}>
-                <Icon name="Zap" size={16} /><span><b>Quick</b><small>{card ? 'Short, act now' : 'Rapid clinical reference'}</small></span>
-              </button>
-              <button role="tab" aria-selected={mode === 'detailed'} className={mode === 'detailed' ? 'on' : ''} onClick={() => pick('detailed')}>
-                <Icon name="BookOpen" size={16} /><span><b>Detailed</b><small>{size.sections} sections{size.figures > 0 ? `, ${size.figures} figures` : ''}</small></span>
-              </button>
+          {quick ? <QuickView topic={topic} /> : (
+            <div className="part" ref={top}>
+              <PartBar key={topic.id} parts={parts} at={at} go={go} />
+              <section key={sectionAnchor(part)} id={`s-${sectionAnchor(part)}`} className="part-body">
+                <h2><Icon name={SEC_ICON[part.kind] ?? 'FileText'} size={20} /> {sectionTitle(part)}</h2>
+                {part.kind === 'references' ? <References topic={topic} /> : <PartView blocks={visibleBlocks(part, 'detailed', true)} />}
+              </section>
+              {at === 0 && topic.keyPoints && (
+                <details className="kp-fold">
+                  <summary><Icon name="CircleCheck" size={18} />Key points and numbers<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary>
+                  <ul>{[...topic.keyPoints, ...(topic.quickCard?.numbers ?? [])].map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
+                </details>
+              )}
+              {!last && <button type="button" className="part-next" onClick={() => go(at + 1)}><span><small>Next part</small><b>{sectionTitle(parts[at + 1])}</b></span><Icon name="ArrowRight" size={20} /></button>}
             </div>
-          </div>}
+          )}
 
-          {related.length > 0 && (
-            <nav className="related" aria-label="Related tools and topics">
-              <div className="related-title">Use now</div>
-              <div className="related-row">
-                {related.map((l) => (
-                  <Link key={l.to} to={l.to} className={`related-chip k-${l.kind}`}>
-                    <Icon name={l.kind === 'tool' ? 'Calculator' : l.kind === 'splint' ? 'Layers' : l.kind === 'pathway' ? 'Route' : 'BookOpen'} size={15} />{l.label}
-                  </Link>
-                ))}
+          {quick && <button className="more-link block" onClick={() => { pick('detailed'); window.scrollTo(0, 0); }}>Read the full topic: {parts.length} parts{figures > 0 ? `, ${figures} figures` : ''} <Icon name="ArrowRight" size={14} /></button>}
+
+          {/* Everything that is not the reading itself waits for the end of the topic. */}
+          {(quick || last) && (
+            <>
+              <MarkDone id={topic.id} />
+              <TopicNav id={topic.id} />
+              {related.length > 0 && (
+                <nav className="related" aria-label="Related tools and topics">
+                  <div className="related-title">Use now</div>
+                  <div className="related-row">
+                    {related.map((l) => (
+                      <Link key={l.to} to={l.to} className={`related-chip k-${l.kind}`}>
+                        <Icon name={l.kind === 'tool' ? 'Calculator' : l.kind === 'splint' ? 'Layers' : l.kind === 'pathway' ? 'Route' : 'BookOpen'} size={15} />{l.label}
+                      </Link>
+                    ))}
+                  </div>
+                </nav>
+              )}
+              <DailyFinish topicId={topic.id} />
+              <ReadBar title={topic.title} />
+              <div className="badges">
+                <StatusBadge topic={topic} />
+                {topic.badges?.map((b) => <span key={b} className="pill teal">{b}</span>)}
+                {topic.updated && <span className="pill">Updated {topic.updated}</span>}
               </div>
-            </nav>
+              <VerifyCard topic={topic} />
+            </>
           )}
 
-          {onePage && <QuickView topic={topic} />}
-
-          {!card && GLANCE[topic.id] && <GlanceView g={GLANCE[topic.id]} />}
-          {!card && <Stories topic={topic} />}
-
-          {topic.keyPoints && !onePage && (
-            <div className="keypoints">
-              <div className="kp-title"><Icon name="CircleCheck" size={16} /> Key points</div>
-              <ul>{topic.keyPoints.map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
-              {topic.quickCard && topic.quickCard.numbers.length > 0 && (
-                <>
-                  <div className="kp-title kp-2"><Icon name="Gauge" size={16} /> Key numbers</div>
-                  <ul>{topic.quickCard.numbers.map((k) => <li key={k}><Fact text={k} /></li>)}</ul>
-                </>
-              )}
-            </div>
-          )}
-
-          <ReadBar title={topic.title} />
-
-          {!onePage && <nav className="toc toc-inline" aria-label="Topic navigation">
-            <div className="toc-title"><span>Topic navigation · {Math.min(seen.length, shown.length)}/{shown.length} read</span>
-              <button type="button" className="toc-all" onClick={() => setClosed(closed.length ? [] : shown.map(sectionAnchor))}>{closed.length ? 'Open all' : 'Close all'}</button>
-            </div>
-            {shown.map((s, i) => (
-              <button key={sectionAnchor(s)} onClick={() => openAndGo(sectionAnchor(s))}><span className={`toc-num${seen.includes(sectionAnchor(s)) ? ' seen' : ''}`}>{seen.includes(sectionAnchor(s)) ? <Icon name="Check" size={13} strokeWidth={3} /> : num(i)}</span>{sectionTitle(s)}<Icon name="ChevronRight" size={16} className="chev" /></button>
-            ))}
-          </nav>}
-
-          {!onePage && shown.map((s, i) => (
-            <section key={sectionAnchor(s)} id={`s-${sectionAnchor(s)}`} className={`tsection${closed.includes(sectionAnchor(s)) ? ' shut' : ''}`}>
-              <h2>
-                <button type="button" className="tsec-toggle" aria-expanded={!closed.includes(sectionAnchor(s))} aria-controls={`b-${sectionAnchor(s)}`} onClick={() => toggle(sectionAnchor(s))}>
-                  <span className="toc-num">{num(i)}</span><Icon name={SEC_ICON[s.kind] ?? 'FileText'} size={18} className="tsec-ico" /><span className="grow">{sectionTitle(s)}</span>
-                  <Icon name="ChevronDown" size={18} className="tsec-chev" />
-                </button>
-              </h2>
-              {!closed.includes(sectionAnchor(s)) && (
-                <div className="tsec-body" id={`b-${sectionAnchor(s)}`}>
-                  {s.kind === 'references'
-                    ? <References topic={topic} />
-                    : visibleBlocks(s, mode, card).map((b, j) => <BlockView key={j} b={b} />)}
-                  {mode === 'quick' && !card && sectionHasMore(s) && (
-                    <button className="more-link" onClick={() => setMode('detailed')}>More in Detailed mode <Icon name="ArrowRight" size={14} /></button>
-                  )}
-                </div>
-              )}
-            </section>
-          ))}
-
-          {mode === 'quick' && hasDetailed && (
-            <button className="more-link block" onClick={() => { pick('detailed'); window.scrollTo(0, 0); }}>Read the full topic: {size.sections} sections{size.figures > 0 ? `, ${size.figures} figures` : ''} <Icon name="ArrowRight" size={14} /></button>
-          )}
-
-          <TopicNav id={topic.id} />
-
-          <DailyFinish topicId={topic.id} />
-
-          <VerifyCard topic={topic} />
-
-          <p className="disclaimer">
+          {(quick || last) && <p className="disclaimer">
             Educational reference for clinicians. Recommendations are summarised in our own words from the cited sources; read the source before acting and follow local protocols and senior advice. <Link to="/sources">Sources &amp; methodology</Link>.
-          </p>
+          </p>}
         </article>
-
-        {!onePage && <aside className="toc toc-rail" aria-label="On this page">
-          <div className="toc-title">On this page</div>
-          {shown.map((s, i) => (
-            <button key={sectionAnchor(s)} onClick={() => openAndGo(sectionAnchor(s))}><span className="toc-num">{num(i)}</span>{sectionTitle(s)}</button>
-          ))}
-        </aside>}
       </div>
     </div>
   );

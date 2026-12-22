@@ -7,7 +7,7 @@ export const tkaPatellaFinalChecks: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Knee / Total knee replacement',
+  crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Resurface or not, cut the patella, fix maltracking, cement, close, and rehabilitate',
   aliases: ['TKA', 'TKR', 'patella', 'patellar resurfacing', 'patellar tracking', 'maltracking', 'no thumb test', 'lateral release', 'Q angle', 'patellar thickness', 'overstuffing', 'patellar clunk', 'anterior knee pain', 'cementing', 'closure', 'rehabilitation', 'physiotherapy', 'manipulation under anaesthesia', 'MUA', 'driving after knee replacement'],
   status: 'full',

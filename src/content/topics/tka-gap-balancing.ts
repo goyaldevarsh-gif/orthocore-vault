@@ -8,7 +8,7 @@ export const tkaGapBalancing: Topic = {
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',
-  crumb: 'Knee / Total knee replacement',
+  crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Test the gaps, read the grid, release in order, and balance the PCL',
   aliases: ['TKA', 'TKR', 'soft tissue balancing', 'ligament balancing', 'flexion gap', 'extension gap', 'medial release', 'lateral release', 'pie crusting', 'varus knee', 'valgus knee', 'flexion contracture', 'PCL balancing', 'POLO test', 'lift off', 'mid-flexion instability', 'recurvatum', 'constrained implant', 'spacer block'],
   status: 'full',

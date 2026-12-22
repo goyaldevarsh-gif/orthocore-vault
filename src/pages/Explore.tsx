@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { CATEGORIES, topicsIn } from '../content';
+import { SectionRows } from './Curriculum';
 import { Icon } from '../components/Icon';
 import { PageHead, RowLink, SearchLink, SectionTitle } from '../components/ui';
 const EXPLORE_CARDS = [
-  { to: '/joints', title: 'Joints & Joint Diseases', sub: 'Hip and knee, from clinic to replacement', icon: 'Bone' },
+  { to: '/curriculum', title: 'Master Curriculum', sub: '71 topics on hip and knee', icon: 'Bone' },
   { to: '/guidelines', title: 'Guidelines', sub: 'NICE, AAOS and more', icon: 'Library' },
   { to: '/evidence', title: 'Evidence Hub', sub: 'Trials, reviews, consensus', icon: 'FlaskConical' }
 ];
@@ -20,8 +20,8 @@ export function ExplorePage() {
           </Link>
         ))}
       </div>
-      <SectionTitle to="/joints" action="Open">Joints &amp; Joint Diseases</SectionTitle>
-      <div className="list-card">{CATEGORIES.map((c) => <RowLink key={c.id} to={`/c/${c.id}`} icon={c.icon} title={c.title} sub={c.subtitle} badge={String(topicsIn(c.id).length)} />)}</div>
+      <SectionTitle to="/curriculum" action="Open">Master Curriculum</SectionTitle>
+      <SectionRows />
       <SectionTitle>Clinical tools</SectionTitle>
       <div className="list-card">
         <RowLink to="/pathways" icon="Route" title="Clinical Pathways" sub="Interactive decision algorithms" />
