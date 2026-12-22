@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { RefLink } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';
+import { ZoomFigure } from '../components/Interactive';
 import { CALC_MAP, type Field, type Values } from '../content/calculators';
 import { TOPIC_MAP } from '../content';
 import { topicsUsingCalc } from '../content/related';
@@ -57,6 +58,7 @@ export function CalcPage() {
   return (
     <div className="page">
       <PageHead eyebrow="Clinical tool" title={c.title} sub={c.sub} />
+      {c.figures?.map((f) => <ZoomFigure key={f.src} src={f.src} caption={f.caption} credit={f.credit} />)}
       <div className="tool">{shown.map((f) => <FieldView key={f.id} f={f} v={v} set={set} />)}</div>
       <div className={`flow-result tone-${r?.tone ?? 'ok'}${r ? '' : ' pending'}`} aria-live="polite">
         {r ? (

@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';
-import { CLASSIFICATIONS, CLASSIFICATION_GROUPS, CLASSIFICATION_MAP } from '../content/classifications';
+import { CLASSIFICATIONS, CLASSIFICATION_GROUPS, CLASSIFICATION_MAP, type ClsFigure } from '../content/classifications';
+import { ZoomFigure } from '../components/Interactive';
+import { Icon } from '../components/Icon';
 import { TOPIC_MAP, isVisibleTopic } from '../content';
 
 const JOINT_LABEL = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip' } as const;
@@ -34,23 +36,54 @@ export function ClassificationsPage() {
   );
 }
 
+const badgeColour = (i: number, n: number) => `hsl(${Math.round(170 - (n <= 1 ? 0 : i / (n - 1)) * 160)} 62% 36%)`;
+
+/** A drawn figure with evenly spaced panels: tap a panel to pick that grade, or pick a grade to light up its panel. */
+function PanelFigure({ fig, panelOf, sel, onPick }: { fig: ClsFigure; panelOf: (g: number) => number; sel: number | null; onPick: (grade: number) => void }) {
+  const n = fig.panels ?? 1;
+  const w = 580 / n;
+  const selPanel = sel === null ? -1 : panelOf(sel);
+  return (
+    <figure className="figure">
+      <div className="figure-art cls-panels">
+        <img src={fig.src} alt={fig.caption} loading="lazy" />
+        {Array.from({ length: n }, (_, p) => (
+          <button key={p} type="button" className={`cls-panel${selPanel === p ? ' on' : ''}`} aria-label={`Show grade ${p + 1}`}
+            style={{ left: `${(10 + p * w) / 6}%`, width: `${w / 6}%` }}
+            onClick={() => { const g = Array.from({ length: 99 }, (_, i) => i).find((i) => i < 99 && panelOf(i) === p); if (g !== undefined) onPick(g); }} />
+        ))}
+      </div>
+      <figcaption>{fig.caption}<small className="credit">{fig.credit}</small></figcaption>
+    </figure>
+  );
+}
+
 export function ClassificationPage() {
   const { id = '' } = useParams();
   const c = CLASSIFICATION_MAP[id];
+  const [sel, setSel] = useState<number | null>(null);
   if (!c) return <Navigate to="/classifications" replace />;
   const topic = c.topic && TOPIC_MAP[c.topic] && isVisibleTopic(c.topic) ? TOPIC_MAP[c.topic] : null;
+  const panelOf = (g: number) => (c.panelMap ? c.panelMap[g] ?? -1 : g);
+  const n = c.grades.length;
   return (
     <div className="page">
       <PageHead back eyebrow={`Classification · ${JOINT_LABEL[c.joint]}`} title={c.title} sub={c.sub} />
+      {c.hook && <p className="cls-hook"><Icon name="Lightbulb" size={18} /><span><b>Remember</b> {c.hook}</span></p>}
+      {c.figures?.map((f) => f.panels
+        ? <PanelFigure key={f.src} fig={f} panelOf={(g) => panelOf(Math.min(g, n - 1))} sel={sel} onPick={(g) => setSel(Math.min(g, n - 1))} />
+        : <ZoomFigure key={f.src} src={f.src} caption={f.caption} credit={f.credit} />)}
       <p className="cls-use">{c.use}</p>
       <ol className="cls-grades">
-        {c.grades.map((g) => (
-          <li key={g.grade} className="cls-grade">
-            <span className="cls-badge">{g.grade}</span>
-            <div>
-              <p>{g.features}</p>
-              {g.plan && <p className="cls-plan"><b>Surgery:</b> {g.plan}</p>}
-            </div>
+        {c.grades.map((g, i) => (
+          <li key={g.grade}>
+            <button type="button" className={`cls-grade${sel === i ? ' on' : ''}`} aria-pressed={sel === i} onClick={() => setSel(sel === i ? null : i)}>
+              <span className="cls-badge" style={{ background: badgeColour(i, n) }}>{g.grade}</span>
+              <span className="cls-text">
+                <span>{g.features}</span>
+                {g.plan && <span className="cls-plan"><b>Surgery:</b> {g.plan}</span>}
+              </span>
+            </button>
           </li>
         ))}
       </ol>
