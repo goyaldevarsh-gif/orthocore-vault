@@ -16,6 +16,7 @@ import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
 import { Stories } from '../components/Stories';
 import { Fact } from '../components/Why';
+import { Mistakes, TopicNav } from '../components/TopicExtras';
 import { GLANCE } from '../content/visuals';
 
 
@@ -110,6 +111,7 @@ function QuickView({ topic }: { topic: Topic }) {
       <Stories topic={topic} />
       {q.figure && <BlockView b={q.figure} />}
       {q.remember && <BlockView b={q.remember} />}
+      <Mistakes key={topic.id} topic={topic} />
       {(q.more.length > 0 || glance) && (
         <div className="qmore">
           <div className="mode-label">Tap to open</div>
@@ -257,6 +259,8 @@ export function TopicPage() {
           {mode === 'quick' && hasDetailed && (
             <button className="more-link block" onClick={() => { pick('detailed'); window.scrollTo(0, 0); }}>Read the full topic: {size.sections} sections{size.figures > 0 ? `, ${size.figures} figures` : ''} <Icon name="ArrowRight" size={14} /></button>
           )}
+
+          <TopicNav id={topic.id} />
 
           <DailyFinish topicId={topic.id} />
 
