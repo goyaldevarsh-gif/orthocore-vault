@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { PATHWAYS, PATHWAY_MAP, TOPIC_MAP } from '../content';
+import { LIVE_PATHWAYS as PATHWAYS, PATHWAY_MAP, TOPIC_MAP } from '../content';
 import { Icon } from '../components/Icon';
 import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';

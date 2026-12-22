@@ -151,7 +151,7 @@ export function AboutPage() {
     <div className="page">
       <PageHead back title="About OrthoCore Vault" />
       <div className="prose">
-        <p>OrthoCore Vault is a clinical knowledge platform for orthopaedic surgeons and residents: guideline- and evidence-linked condition pathways for Trauma and Cold orthopaedics, with Quick and Detailed reading modes.</p>
+        <p>OrthoCore Vault is a clinical knowledge platform for orthopaedic surgeons and residents: guideline- and evidence-linked condition pathways for knee and hip arthroplasty, with Quick and Detailed reading modes.</p>
         <p>It is an installable app (PWA) that works offline once opened. No account is needed; bookmarks and history stay on your device.</p>
         <p className="muted">{APP_VERSION}</p>
       </div>

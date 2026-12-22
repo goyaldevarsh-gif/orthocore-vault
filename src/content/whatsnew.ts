@@ -16,7 +16,10 @@ export interface NewsItem {
   topic?: string;
 }
 
-export const WHATS_NEW: NewsItem[] = [
+import { VISIBLE_TOPIC_IDS } from './scope';
+
+const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-22-focus', date: '2026-12-22', kind: 'App', title: 'OrthoCore Vault now focuses on knee and hip arthroplasty', text: 'The app is now one track: Knee & Hip Arthroplasty. Trauma and other topics are saved and hidden for now; new arthroplasty topics, figures and tools are added step by step.' },
   { id: 'n-2026-12-17-stories', date: '2026-12-17', kind: 'App', title: 'Tap the figures, swipe the pearls', text: 'Garden, Weber, supracondylar, Hill–Sachs and other figures now explain each panel when you tap it. Every topic shows its red flags and pearls as swipeable cards.' },
   { id: 'n-2026-12-17-visual', date: '2026-12-17', kind: 'App', title: 'Topics are now visual and interactive', text: 'Hip, intertrochanteric, ankle, open fracture, distal radius, clavicle, supracondylar, shoulder dislocation and tibial shaft open with an “At a glance” view: key numbers, timelines, flowcharts, Do and Don’t cards. All topics have collapsible sections, step-by-step walkthroughs, tap-to-enlarge figures and “Read more”.' },
   { id: 'n-2026-12-11-search-tour', date: '2026-12-11', kind: 'App', title: 'Smarter search, app tour and Topic of Today', text: 'Search now shows results as you type, understands short forms, typos and Hinglish (try “kamar dard”), jumps into sections, and remembers recent searches. A 5-step tour shows where everything is (replay in Settings). Topic of Today gives one topic a day with points, a streak and medals; switch it off in Settings.' },
@@ -77,3 +80,7 @@ export const WHATS_NEW: NewsItem[] = [
   { id: 'n-2026-12-10-drf', date: '2026-12-10', kind: 'New topic', title: 'Distal Radius Fracture', text: 'Full clinical pathway built on AAOS/ASSH 2020, BOAST 2017, DRAFFT and CROSSFIRE.', topic: 'distal-radius-fracture' },
   { id: 'n-2026-12-10-v2', date: '2026-12-10', kind: 'App', title: 'OrthoCore Vault 2.0', text: 'Guideline-based content: Trauma and Cold libraries, Guidelines Library, Evidence Updates and interactive pathways. Guideline changes now appear here on the 1st and 16th of each month.' }
 ];
+
+/** Shown feed: the pivot note, plus items about topics that are still live. Older items stay in ALL_NEWS. */
+export const WHATS_NEW: NewsItem[] = ALL_NEWS.filter((n) => n.id === 'n-2026-12-22-focus' || (n.topic && VISIBLE_TOPIC_IDS.has(n.topic)));
+

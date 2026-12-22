@@ -1,6 +1,5 @@
-import { CALCULATORS } from '../content/calculators';
-import { DEVICE_MAP, INJURIES } from '../content/immobilisation';
-import { TOPICS, GUIDELINES, PATHWAYS, REFERENCES, EVIDENCE, CATEGORY_MAP, CATEGORIES } from '../content';
+import { LIVE_CALCULATORS } from '../content/calculators';
+import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP, CATEGORIES } from '../content';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
 export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
@@ -27,10 +26,8 @@ const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.qui
 const mk = (d: Omit<Doc, 'pw' | 'sw' | 'tn'>): Doc => ({ ...d, tn: norm(d.title), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
-  ['trauma', 'Trauma Orthopaedics', 'Fractures · Polytrauma', '/trauma', 'trauma fracture fractures casualty emergency'],
-  ['cold', 'Cold Orthopaedics', 'Joints · Spine · Sports', '/cold', 'cold elective arthritis joint spine sports clinic opd'],
-  ['tools', 'Tools & calculators', 'Scores, classifications, splint finder', '/tools', 'tools calculators scores classification calculator'],
-  ['finder', 'Splint & cast finder', 'Pick the right support for an injury', '/finder', 'splint cast finder plaster brace slab immobilisation'],
+  ['arthroplasty', 'Knee & Hip Arthroplasty', 'Knee · Hip · Replacement', '/arthroplasty', 'knee hip arthroplasty replacement tka tha tkr thr joint'],
+  ['tools', 'Tools & calculators', 'Scores and calculators', '/tools', 'tools calculators scores classification calculator'],
   ['guidelines', 'Guidelines library', 'AAOS, NICE, BOAST, AO', '/guidelines', 'guidelines library aaos nice boast ao esska'],
   ['pathways', 'Pathways', 'Step-by-step decisions', '/pathways', 'pathways flowchart algorithm decision'],
   ['evidence', 'Evidence feed', 'Trials and consensus', '/evidence', 'evidence trials research papers'],
@@ -63,13 +60,12 @@ function build(): Doc[] {
       }
     }
   }
-  for (const c of CALCULATORS) out.push(mk({ group: 'Tools', id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} calculator score`) }));
-  for (const i of INJURIES) out.push(mk({ group: 'Tools', id: `finder-${i.id}`, title: `Splint: ${i.name}`, sub: i.sub, to: `/finder/${i.id}`, primary: norm(`splint cast ${i.name}`), secondary: norm(`${i.sub} ${i.area} ${i.use.map((d) => DEVICE_MAP[d]?.name ?? '').join(' ')} backslab slab brace immobilisation`) }));
+  for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm(c.title), secondary: norm(`${c.sub} calculator score`) }));
   for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
   for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
   for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
-  for (const c of CATEGORIES) out.push(mk({ group: 'Browse', id: `cat-${c.id}`, title: c.title, sub: `${c.area === 'trauma' ? 'Trauma' : 'Cold'} · ${c.subtitle}`, to: `/c/${c.id}`, primary: norm(c.title), secondary: norm(`${c.subtitle} ${(c.regions ?? []).join(' ')}`) }));
+  for (const c of CATEGORIES) out.push(mk({ group: 'Browse', id: `cat-${c.id}`, title: c.title, sub: `Arthroplasty · ${c.subtitle}`, to: `/c/${c.id}`, primary: norm(c.title), secondary: norm(`${c.subtitle} ${(c.regions ?? []).join(' ')}`) }));
   for (const r of REFERENCES) out.push(mk({ group: 'References', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
   return out;
 }

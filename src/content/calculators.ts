@@ -6,6 +6,7 @@
  * Each tool cites its source ids from references.ts. Do not add a tool whose
  * numbers have not been checked against a named source.
  */
+import { LIVE_CALC_IDS } from './scope';
 
 export interface ChoiceOption { label: string; sub?: string; value: number }
 
@@ -567,4 +568,6 @@ export const CALCULATORS: Calculator[] = [
   }
 ];
 
+/** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
+export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));
 export const CALC_MAP: Record<string, Calculator> = Object.fromEntries(CALCULATORS.map((c) => [c.id, c]));

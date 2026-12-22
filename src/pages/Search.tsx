@@ -6,7 +6,7 @@ import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
-const TRY = ['Fracture NOF', 'kamar dard', 'wrist pain', 'plaster', 'Gustilo', 'DVT', 'tight cast', 'bachche ki haddi'];
+const TRY = ['knee replacement', 'hip replacement', 'TKA', 'THA', 'knee osteoarthritis', 'AVN hip', 'DVT', 'ghutna'];
 const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
 const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Tools & splints', 'Inside topics': 'Inside topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
@@ -116,10 +116,8 @@ export function SearchPage() {
           ))}
           <h2 className="h2">Browse</h2>
           <div className="sr-browse">
-            <Link to="/trauma" className="btn"><Icon name="Bone" size={16} /> Trauma</Link>
-            <Link to="/cold" className="btn"><Icon name="Activity" size={16} /> Cold</Link>
+            <Link to="/arthroplasty" className="btn"><Icon name="Bone" size={16} /> Knee &amp; Hip</Link>
             <Link to="/tools" className="btn"><Icon name="Calculator" size={16} /> Tools</Link>
-            <Link to="/finder" className="btn"><Icon name="Layers" size={16} /> Splints</Link>
           </div>
         </>
       )}
@@ -134,8 +132,7 @@ export function SearchPage() {
           {chips(TRY.slice(0, 5))}
           <div className="sr-browse">
             <Link to={`/ai?q=${encodeURIComponent(q)}`} className="btn primary"><Icon name="Sparkles" size={16} /> Ask Expert AI</Link>
-            <Link to="/trauma" className="btn">Trauma</Link>
-            <Link to="/cold" className="btn">Cold</Link>
+            <Link to="/arthroplasty" className="btn">Knee &amp; Hip</Link>
           </div>
         </div>
       )}
