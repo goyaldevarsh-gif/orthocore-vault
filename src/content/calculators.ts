@@ -816,7 +816,7 @@ const CORE_CALCULATORS: Calculator[] = [
   },
   {
     id: 'cpak', title: 'CPAK: coronal plane alignment of the knee', sub: 'Pre-operative phenotype from two long-leg angles', group: 'knee',
-    figures: [{ src: 'figures/cpak-grid.svg', caption: 'The nine CPAK phenotypes: aHKA across, joint line obliquity down.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }, { src: 'figures/knee-angles.svg', caption: 'Where mLDFA, MPTA and the joint line convergence angle are measured.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }],
+    figures: [{ src: 'figures/cpak-grid.svg', caption: 'The nine CPAK phenotypes: aHKA across, joint line obliquity down.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }],
     fields: [
       { id: 'mldfa', kind: 'number', label: 'mLDFA: mechanical lateral distal femoral angle', unit: '°', step: 0.5, help: 'Normal about 87°.' },
       { id: 'mpta', kind: 'number', label: 'MPTA: medial proximal tibial angle', unit: '°', step: 0.5, help: 'Normal about 87°.' }
@@ -826,7 +826,6 @@ const CORE_CALCULATORS: Calculator[] = [
   },
   {
     id: 'insall-salvati', title: 'Patellar height', sub: 'Insall–Salvati, Caton–Deschamps and Blackburne–Peel on a lateral X-ray', group: 'knee',
-    figures: [{ src: 'figures/patellar-height.svg', caption: 'Where LT, LP, AT, AP, A and B are measured on a lateral film.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }],
     fields: [
       { id: 'lt', kind: 'number', label: 'Insall–Salvati: LT, patellar tendon length', unit: 'mm', step: 0.5 },
       { id: 'lp', kind: 'number', label: 'Insall–Salvati: LP, patellar length', unit: 'mm', step: 0.5 },
@@ -841,7 +840,7 @@ const CORE_CALCULATORS: Calculator[] = [
   },
   {
     id: 'cup-position', title: 'Cup position check', sub: 'Lewinnek safe zone and spinopelvic targets', group: 'hip',
-    figures: [{ src: 'figures/cup-position.svg', caption: 'Cup inclination (AP view) and anteversion (axial view).', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }, { src: 'figures/cls-femoral-anteversion.webp', caption: 'Stem anteversion is estimated against the tibial axis with the knee at 90°. Neutral is 90°.', credit: 'Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 3, Arthroplasty of the Hip (Harkess JW, Crockarell JR Jr), Figure 3.114, p. 261.' }],
+    figures: [{ src: 'figures/cls-femoral-anteversion.webp', caption: 'Stem anteversion is estimated against the tibial axis with the knee at 90°. Neutral is 90°.', credit: 'Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 3, Arthroplasty of the Hip (Harkess JW, Crockarell JR Jr), Figure 3.114, p. 261.' }],
     fields: [
       { id: 'inc', kind: 'number', label: 'Cup inclination', unit: '°' },
       { id: 'ante', kind: 'number', label: 'Cup anteversion', unit: '°' },
@@ -932,7 +931,6 @@ const CORE_CALCULATORS: Calculator[] = [
   },
   {
     id: 'hip-offset-lld', title: 'Hip offset and leg length', sub: 'Compare the operated hip with the other side on a pelvis X-ray', group: 'hip',
-    figures: [{ src: 'figures/hip-offset.svg', caption: 'Femoral offset, acetabular offset and leg length.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }],
     fields: [
       { id: 'foOp', kind: 'number', label: 'Femoral offset, operated side', unit: 'mm', step: 0.5 },
       { id: 'foCo', kind: 'number', label: 'Femoral offset, other side', unit: 'mm', step: 0.5 },
