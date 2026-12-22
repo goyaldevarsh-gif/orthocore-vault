@@ -13,6 +13,16 @@ export interface Grade {
   features: string;
   /** What it means for surgery, if the source says so. */
   plan?: string;
+  /** Which panel of an evenly spaced figure shows this grade (0 = first). -1 = none. Default: its position. */
+  panel?: number;
+}
+
+export interface ClsFigure {
+  src: string;
+  caption: string;
+  credit: string;
+  /** Number of evenly spaced panels, so a tapped grade can light up its panel. */
+  panels?: number;
 }
 
 export interface Classification {
@@ -20,19 +30,24 @@ export interface Classification {
   title: string;
   sub: string;
   joint: 'knee' | 'hip' | 'both';
-  group: 'Arthritis grading' | 'Bone loss and deformity' | 'Fractures' | 'Radiographic zones' | 'Infection and other' | 'Perioperative';
+  group: 'Arthritis grading' | 'Bone loss and deformity' | 'Fractures' | 'Radiographic zones and fixation' | 'Infection and other' | 'Perioperative';
   /** One line on how to apply it. */
   use: string;
   grades: Grade[];
+  /** One line that makes the grades easy to remember. */
+  hook?: string;
+  figures?: ClsFigure[];
+  /** For ARCO-style tables where two grades share a panel: panel index per grade. */
+  panelMap?: number[];
   refs: string[];
   /** What a consultant should double-check (shown on the Review checklist). */
   check?: string[];
   topic?: string;
 }
 
-export const CLASSIFICATION_GROUPS: Classification['group'][] = ['Arthritis grading', 'Bone loss and deformity', 'Fractures', 'Radiographic zones', 'Infection and other', 'Perioperative'];
+export const CLASSIFICATION_GROUPS: Classification['group'][] = ['Arthritis grading', 'Bone loss and deformity', 'Fractures', 'Radiographic zones and fixation', 'Infection and other', 'Perioperative'];
 
-export const CLASSIFICATIONS: Classification[] = [
+const RAW: Classification[] = [
   // ------------------------------------------------------------ Arthritis grading
   {
     id: 'kellgren-lawrence', title: 'Kellgren–Lawrence grade', sub: 'Radiographic osteoarthritis, knee and hip', joint: 'both', group: 'Arthritis grading',
@@ -256,7 +271,7 @@ export const CLASSIFICATIONS: Classification[] = [
     check: ['The 30° and 50° limits are from memory of the 1935 monograph, which was not read.']
   },
   {
-    id: 'gruen', title: 'Gruen zones', sub: 'Seven zones around a femoral stem', joint: 'hip', group: 'Radiographic zones',
+    id: 'gruen', title: 'Gruen zones', sub: 'Seven zones around a femoral stem', joint: 'hip', group: 'Radiographic zones and fixation',
     use: 'On the AP film, name where a radiolucent line, osteolysis or subsidence lies. Compare every follow-up film with the first one.',
     grades: [
       { grade: '1', features: 'Lateral, proximal (greater trochanter side).' },
@@ -271,7 +286,7 @@ export const CLASSIFICATIONS: Classification[] = [
     check: ['Zone layout is from memory of the 1979 paper, which was not read. The zones describe where a finding lies. They do not grade bone loss.']
   },
   {
-    id: 'delee-charnley', title: 'DeLee–Charnley zones', sub: 'Three zones around the acetabular cup', joint: 'hip', group: 'Radiographic zones',
+    id: 'delee-charnley', title: 'DeLee–Charnley zones', sub: 'Three zones around the acetabular cup', joint: 'hip', group: 'Radiographic zones and fixation',
     use: 'On the AP film, record in which zone a radiolucent line lies and whether it is complete (all three zones) or growing.',
     grades: [
       { grade: 'I', features: 'Lateral (superior, under the dome).' },
@@ -296,6 +311,125 @@ export const CLASSIFICATIONS: Classification[] = [
     check: ['Grades and examples are from memory of the ASA 2020 statement. Not read in a supplied source. Elective joint replacement is usually grade I to III.']
   },
   {
+    id: 'su', title: 'Su classification', sub: 'Distal femur fracture above a knee replacement, by level', joint: 'knee', group: 'Fractures',
+    use: 'Where the fracture lies in relation to the femoral component. It complements Rorabeck, which asks whether the component is stable.',
+    grades: [
+      { grade: 'I', features: 'Fracture proximal to the femoral component.' },
+      { grade: 'II', features: 'Fracture starts at the proximal end of the femoral component and extends proximally.' },
+      { grade: 'III', features: 'Fracture distal to the upper edge of the anterior flange of the component, so it passes through the box region.' }
+    ],
+    hook: 'Count from the top: I is above the implant, II is at its upper edge, III is down at the box.',
+    refs: ['su-2004', 'campbell-2021-ch7'],
+    check: ['Types from memory of Su 2004 (not read in a supplied source). Campbell ch. 7 gives Rorabeck only.']
+  },
+  {
+    id: 'ortiguera-berry', title: 'Ortiguera–Berry', sub: 'Patellar fracture after knee replacement', joint: 'knee', group: 'Fractures',
+    use: 'Two questions decide it: is the extensor mechanism working and is the patellar implant fixed.',
+    grades: [
+      { grade: 'I', features: 'Extensor mechanism intact, implant stable.' },
+      { grade: 'II', features: 'Extensor mechanism disrupted.' },
+      { grade: 'IIIA', features: 'Extensor mechanism intact, implant loose, reasonable bone stock.' },
+      { grade: 'IIIB', features: 'Extensor mechanism intact, implant loose, poor bone stock.' }
+    ],
+    hook: 'Does the quadriceps still pull (I, III) or not (II)? If it pulls, is the button loose (III) and is there bone left (A or B)?',
+    refs: ['ortiguera-2002'],
+    check: ['Types from memory of Ortiguera and Berry 2002 (not read in a supplied source).']
+  },
+  {
+    id: 'ucs', title: 'Unified Classification System (UCS)', sub: 'Periprosthetic fractures of any joint', joint: 'both', group: 'Fractures',
+    use: 'A letter for where the fracture is. Type B (around the implant) is subdivided like Vancouver B.',
+    grades: [
+      { grade: 'A', features: 'Apophyseal: a bony prominence such as the greater trochanter.' },
+      { grade: 'B', features: 'Bed of the implant. B1 implant well fixed, B2 loose with good bone stock, B3 loose with poor bone stock.' },
+      { grade: 'C', features: 'Clear of the implant, away from it.' },
+      { grade: 'D', features: 'Dividing the bone between two implants (for example hip and knee in one femur).' },
+      { grade: 'E', features: 'Each of two bones supporting one arthroplasty (for example the elbow).' },
+      { grade: 'F', features: 'Facing or articulating with a hemiarthroplasty (for example acetabulum, glenoid or patella).' }
+    ],
+    hook: 'A for apophysis, B for bed, C for clear, D for dividing, E for each, F for facing.',
+    refs: ['ucs-2014', 'campbell-2021-ch3'],
+    check: ['Letters from memory of Duncan and Haddad 2014. Campbell ch. 3 confirms only that type D involves the femur with ipsilateral hip and knee arthroplasties.']
+  },
+  {
+    id: 'ranawat-valgus', title: 'Ranawat valgus knee types', sub: 'Valgus deformity before knee replacement', joint: 'knee', group: 'Bone loss and deformity',
+    use: 'Decide how much medial soft tissue is stretched and how much bone is deformed, so you can plan releases and constraint.',
+    grades: [
+      { grade: 'I', features: 'Valgus under about 10° and correctable, medial soft tissues intact.' },
+      { grade: 'II', features: 'Fixed valgus over about 10°, medial soft tissues stretched.' },
+      { grade: 'III', features: 'Severe bony deformity with an incompetent medial collateral ligament.' }
+    ],
+    hook: 'I small and correctable, II big with a stretched medial side, III big and the MCL has given up.',
+    refs: ['ranawat-2005'],
+    check: ['Types from memory of Ranawat 2005 (not read). Scott ch. 4 covers severe valgus technique but the classification was not checked there.']
+  },
+  {
+    id: 'aaos-acetabular', title: 'AAOS acetabular defect', sub: 'Bone loss before revision cup', joint: 'hip', group: 'Bone loss and deformity',
+    use: 'Describes what is missing. Paprosky predicts what you will find from the X-ray; AAOS names the defect found at surgery.',
+    grades: [
+      { grade: 'I', features: 'Segmental: a loss of the supporting rim or wall. Peripheral (superior, anterior, posterior) or central (medial wall absent).' },
+      { grade: 'II', features: 'Cavitary: a volumetric hollow with the rim intact. Peripheral (superior, anterior, posterior) or central (medial wall intact).' },
+      { grade: 'III', features: 'Combined: segmental and cavitary together.' },
+      { grade: 'IV', features: 'Pelvic discontinuity.' },
+      { grade: 'V', features: 'Arthrodesis.' }
+    ],
+    hook: 'Missing wall (I), hole in the wall (II), both (III), broken pelvis (IV), fused (V).',
+    refs: ['campbell-2021-ch3'],
+    check: ['Table 3.7 read in Campbell ch. 3 (D’Antonio 1989).']
+  },
+  {
+    id: 'aaos-femoral', title: 'AAOS femoral defect', sub: 'Bone loss before revision stem', joint: 'hip', group: 'Bone loss and deformity',
+    use: 'A descriptive system, mostly used in revision work. Paprosky is more often used to choose the stem.',
+    grades: [
+      { grade: 'I', features: 'Segmental: proximal (partial or complete), intercalary, or greater trochanter.' },
+      { grade: 'II', features: 'Cavitary: cancellous, cortical, or ectasia.' },
+      { grade: 'III', features: 'Combined: segmental and cavitary.' },
+      { grade: 'IV', features: 'Malalignment: rotational or angular.' },
+      { grade: 'V', features: 'Femoral stenosis.' },
+      { grade: 'VI', features: 'Femoral discontinuity.' }
+    ],
+    hook: 'Missing piece (I), hollow (II), both (III), crooked (IV), narrow (V), broken across (VI).',
+    refs: ['campbell-2021-ch3'],
+    check: ['Table 3.9 read in Campbell ch. 3 (D’Antonio 1993).']
+  },
+  {
+    id: 'barrack', title: 'Barrack cement grade', sub: 'Quality of the cement mantle around a femoral stem', joint: 'hip', group: 'Radiographic zones and fixation',
+    use: 'Grade the cement on the first post-operative films. Grades C and D carry a higher risk of loosening.',
+    grades: [
+      { grade: 'A', features: 'Complete filling of the canal around the stem (“white-out”).' },
+      { grade: 'B', features: 'Slight radiolucency at the bone–cement interface, under 50%.' },
+      { grade: 'C', features: 'Radiolucency around 50% to 99% of the interface, or any defect in the cement mantle.' },
+      { grade: 'D', features: 'Complete lucency in any projection, or a defect in the mantle at the tip of the stem.' }
+    ],
+    hook: 'A is white, B a thin line, C a half-line or a hole, D a full line or a hole at the tip.',
+    refs: ['campbell-2021-ch3'],
+    check: ['Grades A to D read in Campbell ch. 3. Campbell reports that grades C and D were linked with higher loosening risk.']
+  },
+  {
+    id: 'engh', title: 'Engh fixation of a cementless stem', sub: 'Is the uncemented femoral stem fixed?', joint: 'hip', group: 'Radiographic zones and fixation',
+    use: 'Judge on serial films, not one film. Look for subsidence, a pedestal at the tip, and spot welds.',
+    grades: [
+      { grade: 'Bone ingrowth', features: 'Stable fixation: no subsidence and no progressive radiolucent lines, often with spot welds where bone meets the porous coating.' },
+      { grade: 'Stable fibrous', features: 'The stem is not moving, but a radiolucent line separates it from bone.' },
+      { grade: 'Unstable', features: 'The stem migrates or subsides, often with a pedestal at the tip and radiolucent lines around the coating.' }
+    ],
+    hook: 'Welded, glued by scar, or moving.',
+    refs: ['campbell-2021-ch3'],
+    check: ['Campbell ch. 3 gives the three groups (bone ingrowth, stable fibrous, unstable). The radiographic descriptions here are standard teaching and were not read in a supplied source.']
+  },
+  {
+    id: 'endo-klinik', title: 'Endo-Klinik grades', sub: 'Loosening of a cemented femoral stem', joint: 'hip', group: 'Radiographic zones and fixation',
+    use: 'Grades loose cemented stems by how much the upper femur has been eroded.',
+    grades: [
+      { grade: '1', features: 'Radiolucent lines confined to the upper half of the cement mantle, with clinical signs of loosening.' },
+      { grade: '2', features: 'Generalised radiolucent zones and endosteal erosion of the upper femur.' },
+      { grade: '3', features: 'Widening of the medullary cavity by expansion of the upper femur.' },
+      { grade: '4', features: 'Gross destruction of the upper third of the femur, reaching the middle third, so even a long stem cannot be inserted.' }
+    ],
+    hook: 'Lines in the top half, lines everywhere, the canal balloons, the upper femur is gone.',
+    refs: ['rodriguez-merchan-revision-2015'],
+    check: ['Read in Rodríguez-Merchán ch. 5. The text of grades 2 and 3 was split across columns in the extraction; confirm the wording against the page.']
+  },
+  {
     id: 'tsukayama', title: 'Tsukayama infection type', sub: 'Timing of periprosthetic joint infection', joint: 'both', group: 'Infection and other',
     use: 'Timing and route decide whether the implant can be kept. The treatment choice (debridement with implant retention or two-stage exchange) depends on type, organism, soft tissue and fixation (Springer & Parvizi).',
     grades: [
@@ -309,4 +443,6 @@ export const CLASSIFICATIONS: Classification[] = [
   }
 ];
 
+import { VISUALS } from './classification-visuals';
+export const CLASSIFICATIONS: Classification[] = RAW.map((c) => ({ ...c, ...(VISUALS[c.id] ?? {}) }));
 export const CLASSIFICATION_MAP: Record<string, Classification> = Object.fromEntries(CLASSIFICATIONS.map((c) => [c.id, c]));

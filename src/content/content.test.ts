@@ -121,7 +121,7 @@ describe('live scope', () => {
     const { LIVE_CALCULATORS } = await import('./calculators');
     expect(LIVE_PATHWAYS.length).toBe(4);
     expect(LIVE_GUIDELINES.length).toBe(3);
-    expect(LIVE_CALCULATORS.length).toBe(11);
+    expect(LIVE_CALCULATORS.length).toBe(25);
   });
 });
 

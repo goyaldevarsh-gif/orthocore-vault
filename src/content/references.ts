@@ -938,6 +938,74 @@ export const REFERENCES: Reference[] = [
     citation: 'American Society of Anesthesiologists. ASA Physical Status Classification System. Last approved by the ASA House of Delegates, 13 October 2019.'
   },
   {
+    id: 'su-2004', short: 'Su, JAAOS 2004', kind: 'review', year: 2004,
+    citation: 'Su ES, DeWal H, Di Cesare PE. Periprosthetic femoral fractures above total knee replacements. J Am Acad Orthop Surg. 2004;12(1):12–20.'
+  },
+  {
+    id: 'ortiguera-2002', short: 'Ortiguera & Berry, JBJS Am 2002', kind: 'review', year: 2002,
+    citation: 'Ortiguera CJ, Berry DJ. Patellar fracture after total knee arthroplasty. J Bone Joint Surg Am. 2002;84(4):532–540.'
+  },
+  {
+    id: 'ucs-2014', short: 'Duncan & Haddad, Bone Joint J 2014', kind: 'review', year: 2014,
+    citation: 'Duncan CP, Haddad FS. The Unified Classification System (UCS): improving our understanding of periprosthetic fractures. Bone Joint J. 2014;96-B(6):713–716.'
+  },
+  {
+    id: 'ranawat-2005', short: 'Ranawat, JBJS Am 2005', kind: 'review', year: 2005,
+    citation: 'Ranawat AS, Ranawat CS, Elkus M, Rasquinha VJ, Rossi R, Babhulkar S. Total knee arthroplasty for severe valgus deformity. J Bone Joint Surg Am. 2005;87(Suppl 1, Pt 2):271–284.'
+  },
+  {
+    id: 'caprini-2005', short: 'Caprini, Dis Mon 2005', kind: 'review', year: 2005,
+    citation: 'Caprini JA. Thrombosis risk assessment as a guide to quality patient care. Dis Mon. 2005;51(2–3):70–78.'
+  },
+  {
+    id: 'padua-2010', short: 'Barbar, J Thromb Haemost 2010', kind: 'review', year: 2010,
+    citation: 'Barbar S, Noventa F, Rossetto V, et al. A risk assessment model for the identification of hospitalized medical patients at risk for venous thromboembolism: the Padua Prediction Score. J Thromb Haemost. 2010;8(11):2450–2457.'
+  },
+  {
+    id: 'chung-2008', short: 'Chung, Anesthesiology 2008', kind: 'review', year: 2008,
+    citation: 'Chung F, Yegneswaran B, Liao P, et al. STOP questionnaire: a tool to screen patients for obstructive sleep apnea. Anesthesiology. 2008;108(5):812–821.'
+  },
+  {
+    id: 'bellelli-2014', short: 'Bellelli, Age Ageing 2014', kind: 'review', year: 2014,
+    citation: 'Bellelli G, Morandi A, Davis DH, et al. Validation of the 4AT, a new instrument for rapid delirium screening. Age Ageing. 2014;43(4):496–502.'
+  },
+  {
+    id: 'rockwood-2005', short: 'Rockwood, CMAJ 2005', kind: 'review', year: 2005,
+    citation: 'Rockwood K, Song X, MacKnight C, et al. A global clinical measure of fitness and frailty in elderly people. CMAJ. 2005;173(5):489–495.'
+  },
+  {
+    id: 'cockcroft-1976', short: 'Cockcroft & Gault, Nephron 1976', kind: 'review', year: 1976,
+    citation: 'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31–41.'
+  },
+  {
+    id: 'lee-1999', short: 'Lee, Circulation 1999', kind: 'review', year: 1999,
+    citation: 'Lee TH, Marcantonio ER, Mangione CM, et al. Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery. Circulation. 1999;100(10):1043–1049.'
+  },
+  {
+    id: 'noble-1988', short: 'Noble, Clin Orthop 1988', kind: 'review', year: 1988,
+    citation: 'Noble PC, Alexander JW, Lindahl LJ, et al. The anatomic basis of femoral component design. Clin Orthop Relat Res. 1988;(235):148–165.'
+  },
+  {
+    id: 'stefl-2017', short: 'Stefl, Bone Joint J 2017', kind: 'review', year: 2017,
+    citation: 'Stefl M, Lundergan W, Heckmann N, et al. Spinopelvic mobility and acetabular component position for total hip arthroplasty. Bone Joint J. 2017;99-B(1 Suppl A):37–45.'
+  },
+  {
+    id: 'murray-2007', short: 'Murray, JBJS Br 2007', kind: 'review', year: 2007,
+    citation: 'Murray DW, Fitzpatrick R, Rogers K, et al. The use of the Oxford hip and knee scores. J Bone Joint Surg Br. 2007;89(8):1010–1014.'
+  },
+  {
+    id: 'bellamy-1988', short: 'Bellamy, J Rheumatol 1988', kind: 'review', year: 1988,
+    citation: 'Bellamy N, Buchanan WW, Goldsmith CH, Campbell J, Stitt LW. Validation study of WOMAC: a health status instrument for measuring clinically important patient relevant outcomes to antirheumatic drug therapy in patients with osteoarthritis of the hip or knee. J Rheumatol. 1988;15(12):1833–1840.'
+  },
+  {
+    id: 'behrend-2012', short: 'Behrend, J Arthroplasty 2012', kind: 'review', year: 2012,
+    citation: 'Behrend H, Giesinger K, Giesinger JM, Kuster MS. The “forgotten joint” as the ultimate goal in joint arthroplasty: validation of a new patient-reported outcome measure. J Arthroplasty. 2012;27(3):430–436.'
+  },
+  {
+    id: 'insall-1989', short: 'Insall, Clin Orthop 1989', kind: 'review', year: 1989,
+    citation: 'Insall JN, Dorr LD, Scott RD, Scott WN. Rationale of the Knee Society clinical rating system. Clin Orthop Relat Res. 1989;(248):13–14.'
+  },
+  {
     id: 'garden-1961', short: 'Garden, JBJS Br 1961', kind: 'review', year: 1961,
     citation: 'Garden RS. Low-angle fixation in fractures of the femoral neck. J Bone Joint Surg Br. 1961;43-B(4):647–663.'
   },
