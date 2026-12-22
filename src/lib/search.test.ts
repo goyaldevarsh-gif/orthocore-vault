@@ -24,8 +24,8 @@ describe('search: arthroplasty scope', () => {
   ])('%s finds %s in the top results', (q, id) => {
     expect(top(q, 6)).toContain(id);
   });
-  it('shows planned arthroplasty topics as coming soon', () => {
-    expect(search('tka').some((h) => h.id === 'primary-tka')).toBe(true);
+  it('does not show planned (coming soon) topics', () => {
+    for (const q of ['tka', 'uka', 'revision']) expect(search(q).some((h) => ['primary-tka', 'uka', 'revision-tha'].includes(h.id))).toBe(false);
   });
   it('does not surface archived trauma and other content', () => {
     const ids = new Set(['ctev', 'pressure-ulcers', 'scaphoid-fracture', 'neck-of-femur-fracture', 'acl-injury', 'casts-and-slabs', 'ankle-fracture']);

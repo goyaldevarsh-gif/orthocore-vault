@@ -83,8 +83,8 @@ export { VISIBLE_TOPIC_IDS };
 export const isVisibleTopic = (id: string) => VISIBLE_TOPIC_IDS.has(id);
 /** Built topics shown in the app. */
 export const FULL_TOPICS: Topic[] = ALL_FULL_TOPICS.filter((t) => isVisibleTopic(t.id));
-/** Shown topics plus planned ("Coming soon") ones in the live categories. */
-export const TOPICS: Topic[] = [...FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id) && VISIBLE_CATEGORY_IDS.has(t.category))];
+/** Only built topics are shown; planned (stub) topics stay out until they are written. */
+export const TOPICS: Topic[] = FULL_TOPICS;
 /** Lookup by id covers archived and planned topics too, so old links and saved items never break. */
 export const TOPIC_MAP: Record<string, Topic> = Object.fromEntries([...ALL_FULL_TOPICS, ...STUB_TOPICS.filter((t) => !fullIds.has(t.id))].map((t) => [t.id, t]));
 

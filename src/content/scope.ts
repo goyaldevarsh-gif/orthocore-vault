@@ -9,7 +9,7 @@ export const VISIBLE_TOPIC_IDS: ReadonlySet<string> = new Set([
   'knee-osteoarthritis', 'hip-osteoarthritis-tha', 'hip-avn'
 ]);
 
-/** Categories shown in the app. Planned (stub) topics in these categories show as "Coming soon". */
+/** Categories shown in the app. Planned (stub) topics are not shown until built. */
 export const VISIBLE_CATEGORY_IDS: ReadonlySet<string> = new Set(['knee-arthroplasty', 'hip-arthroplasty']);
 
 export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt']);
