@@ -4,7 +4,7 @@ import { Icon } from '../components/Icon';
 import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';
 import { drfCheck } from '../lib/drfCheck';
-import { CALCULATORS, CALC_GROUPS } from '../content/calculators';
+import { LIVE_CALCULATORS as CALCULATORS, CALC_GROUPS } from '../content/calculators';
 
 function Num({ label, unit, value, onChange }: { label: string; unit: string; value: number; onChange: (n: number) => void }) {
   return (
@@ -45,32 +45,13 @@ export function DrfCheckTool() {
   );
 }
 
-const SECTIONS = [
-  { id: 'classifications', title: 'Classifications & Scores', icon: 'ListTree', items: [
-    { to: '/topic/distal-radius-fracture', title: 'AO/OTA 2R3: distal radius', sub: 'Inside Distal Radius Fracture, section 04' },
-    { to: '/topic/acl-injury', title: 'ACL injury types and laxity grades', sub: 'Inside ACL Injury, section 04' }
-  ] },
-  { id: 'rehab', title: 'Rehabilitation Protocols', icon: 'Dumbbell', items: [
-    { to: '/topic/acl-injury', title: 'ACL reconstruction rehabilitation', sub: 'Phases and return-to-sport criteria' },
-    { to: '/topic/distal-radius-fracture', title: 'Distal radius rehabilitation', sub: 'Home programme and milestones' }
-  ] },
-  { id: 'imaging', title: 'Imaging & Investigation Guide', icon: 'ScanLine', items: [
-    { to: '/topic/distal-radius-fracture', title: 'Distal radius: normal X-ray parameters', sub: 'Inclination, height, volar tilt, variance' },
-    { to: '/topic/acl-injury', title: 'MRI signs of ACL tear', sub: 'Primary and secondary signs' }
-  ] }
-];
-
 export function ToolsPage() {
   const [p] = useSearchParams();
   const s = p.get('s');
   useEffect(() => { if (s) document.getElementById(`t-${s}`)?.scrollIntoView({ block: 'start' }); }, [s]);
   return (
     <div className="page">
-      <PageHead title="Clinical Tools" sub="Scores, classifications, calculators, measurements and decision aids." />
-      <section id="t-finder" className={s === 'finder' ? 'highlight' : ''}>
-        <h2 className="h2"><Icon name="Layers" size={18} /> Splint, cast or brace finder</h2>
-        <div className="list-card"><RowLink to="/finder" icon="Layers" title="Which splint, cast or brace?" sub="Pick the injury, get the support and how to apply it" /></div>
-      </section>
+      <PageHead title="Clinical Tools" sub="Scores, classifications and calculators for knee and hip arthroplasty." />
       <section id="t-calculators" className={s === 'calculators' ? 'highlight' : ''}>
         <h2 className="h2"><Icon name="Calculator" size={18} /> Calculators and scores</h2>
         {CALC_GROUPS.map((g) => {
@@ -84,14 +65,7 @@ export function ToolsPage() {
           );
         })}
       </section>
-      {SECTIONS.map((sec) => (
-        <section key={sec.id} id={`t-${sec.id}`} className={s === sec.id ? 'highlight' : ''}>
-          <h2 className="h2"><Icon name={sec.icon} size={18} /> {sec.title}</h2>
-          <div className="list-card">
-            {sec.items.map((i) => <RowLink key={i.title} to={i.to} title={i.title} sub={i.sub} />)}
-          </div>
-        </section>
-      ))}
+      <p className="tiny muted">Knee and hip arthroplasty scores and classifications (KSS, Oxford, HHS, Kellgren–Lawrence, Vancouver, AORI and more) are added as topics are built.</p>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { isBackendConfigured } from '../lib/backend';
 import { signInEmail, signInGoogle, startTeam, useTeam } from '../lib/team';
 
 const GET = [
-  { icon: 'Bone', text: 'Trauma & Cold orthopaedics' },
+  { icon: 'Bone', text: 'Knee & Hip arthroplasty' },
   { icon: 'ClipboardCheck', text: 'Guidelines with sources' },
   { icon: 'Calculator', text: 'Calculators, scores & classifications' },
   { icon: 'ScanLine', text: 'X-ray, CT & MRI reading' }

@@ -3,9 +3,8 @@ import { CATEGORIES, topicsIn } from '../content';
 import { Icon } from '../components/Icon';
 import { PageHead, RowLink, SearchLink, SectionTitle } from '../components/ui';
 const EXPLORE_CARDS = [
-  { to: '/trauma', title: 'Trauma', sub: 'Fractures, fixation, polytrauma', icon: 'Bone' },
-  { to: '/cold', title: 'Cold Orthopaedics', sub: 'Arthroscopy, arthroplasty, spine', icon: 'Activity' },
-  { to: '/guidelines', title: 'Guidelines', sub: 'AAOS, AO, BOA, NICE, ESSKA', icon: 'Library' },
+  { to: '/arthroplasty', title: 'Knee & Hip Arthroplasty', sub: 'Replacement, from clinic to complications', icon: 'Bone' },
+  { to: '/guidelines', title: 'Guidelines', sub: 'NICE, AAOS and more', icon: 'Library' },
   { to: '/evidence', title: 'Evidence Hub', sub: 'Trials, reviews, consensus', icon: 'FlaskConical' }
 ];
 
@@ -21,10 +20,8 @@ export function ExplorePage() {
           </Link>
         ))}
       </div>
-      <SectionTitle to="/trauma" action="Open">Trauma</SectionTitle>
-      <div className="list-card">{CATEGORIES.filter((c) => c.area === 'trauma').map((c) => <RowLink key={c.id} to={`/c/${c.id}`} icon={c.icon} title={c.title} sub={c.subtitle} badge={String(topicsIn(c.id).length)} />)}</div>
-      <SectionTitle to="/cold" action="Open">Cold Orthopaedics</SectionTitle>
-      <div className="list-card">{CATEGORIES.filter((c) => c.area === 'cold').map((c) => <RowLink key={c.id} to={`/c/${c.id}`} icon={c.icon} title={c.title} sub={c.subtitle} badge={String(topicsIn(c.id).length)} />)}</div>
+      <SectionTitle to="/arthroplasty" action="Open">Knee &amp; Hip Arthroplasty</SectionTitle>
+      <div className="list-card">{CATEGORIES.map((c) => <RowLink key={c.id} to={`/c/${c.id}`} icon={c.icon} title={c.title} sub={c.subtitle} badge={String(topicsIn(c.id).length)} />)}</div>
       <SectionTitle>Clinical tools</SectionTitle>
       <div className="list-card">
         <RowLink to="/pathways" icon="Route" title="Clinical Pathways" sub="Interactive decision algorithms" />

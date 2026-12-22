@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { GUIDELINES, TOPIC_MAP, SOURCE_ORGS, isVisibleTopic } from '../content';
+import { LIVE_GUIDELINES as GUIDELINES, TOPIC_MAP, SOURCE_ORGS, isVisibleTopic } from '../content';
 import type { Guideline } from '../content';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/ui';

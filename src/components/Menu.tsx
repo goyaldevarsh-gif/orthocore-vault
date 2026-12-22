@@ -22,7 +22,6 @@ export function useUnread() {
 interface Item { to: string; label: string; icon: string }
 
 /** ☰ menu: a few broad sections; tap one to open it, then the topic groups inside (max 3 taps to a topic). */
-const WARD_CATS = ['ward', 'essentials'];
 const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[] = [
   { id: 'guidelines', title: 'Guidelines', icon: 'Library', items: [
     { to: '/guidelines', label: 'Guidelines', icon: 'Library' },
@@ -31,9 +30,7 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
   ] },
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
-    { to: '/finder', label: 'Splint, cast or brace finder', icon: 'Layers' },
-    { to: '/tools?s=calculators', label: 'Calculators & scores', icon: 'Calculator' },
-    { to: '/tools?s=classifications', label: 'Classifications, rehab & imaging', icon: 'ListTree' }
+    { to: '/tools?s=calculators', label: 'Calculators & scores', icon: 'Calculator' }
   ] },
   { id: 'me', title: 'My Library', icon: 'Bookmark', items: [
     { to: '/saved', label: 'Bookmarks & offline', icon: 'Bookmark' },
@@ -61,13 +58,9 @@ const fullCount = (catId: string) => topicsIn(catId).filter((t) => t.status === 
 interface Section { id: string; title: string; icon: string; count?: number; items: (Item & { n?: number })[] }
 
 function buildSections(): Section[] {
-  const cats = (area: string, wardOnly = false) => CATEGORIES.filter((c) => c.area === area && (wardOnly ? WARD_CATS.includes(c.id) : !WARD_CATS.includes(c.id)));
   const toItems = (list: typeof CATEGORIES) => list.map((c) => ({ to: `/c/${c.id}`, label: c.title, icon: c.icon, n: fullCount(c.id) }));
-  const trauma = cats('trauma'), cold = cats('cold'), ward = cats('trauma', true);
   return [
-    { id: 'trauma', title: 'Trauma Orthopaedics', icon: 'Bone', count: trauma.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/trauma', label: 'All trauma', icon: 'Bone' }, ...toItems(trauma)] },
-    { id: 'cold', title: 'Cold Orthopaedics', icon: 'Activity', count: cold.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/cold', label: 'All subspecialties', icon: 'Activity' }, ...toItems(cold)] },
-    { id: 'ward', title: 'Ward & Perioperative', icon: 'Stethoscope', count: ward.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/finder', label: 'Which splint, cast or brace?', icon: 'Layers' }, ...toItems(ward)] },
+    { id: 'arthroplasty', title: 'Knee & Hip Arthroplasty', icon: 'Bone', count: CATEGORIES.reduce((a, c) => a + fullCount(c.id), 0), items: [{ to: '/arthroplasty', label: 'All arthroplasty', icon: 'Bone' }, ...toItems(CATEGORIES)] },
   ];
 }
 

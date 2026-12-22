@@ -3,8 +3,8 @@ import { Icon } from './Icon';
 import { setTourDone, useTourDone } from '../lib/daily';
 
 const STEPS = [
-  { sel: '[data-tour="search"]', title: 'Search first', text: 'Type a topic, a short form like NOF or DVT, or a word like “kamar dard”. Results appear as you type. The mic works too.' },
-  { sel: '[data-tour="areas"]', title: 'Trauma and Cold', text: 'Two doors: Trauma for fractures and emergencies, Cold for joints, spine and elective work.' },
+  { sel: '[data-tour="search"]', title: 'Search first', text: 'Type a topic, a short form like TKA or THA, or a word like “ghutna”. Results appear as you type. The mic works too.' },
+  { sel: '[data-tour="areas"]', title: 'Knee and Hip Arthroplasty', text: 'Everything on knee and hip replacement lives behind this door: topics, pathways and tools.' },
   { sel: '[data-tour="menu"]', title: 'The menu', text: 'Everything else is here: Guidelines, Pathways, Evidence, Tools, My Library, Settings and What’s new. You can replay this tour from Settings.' },
   { sel: '[data-tour="ai"]', title: 'Ask AI', text: 'Stuck on a question? Ask Expert AI. It answers from the topics in this app, with sources.' }
 ] as const;
