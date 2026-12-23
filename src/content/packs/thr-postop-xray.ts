@@ -1,4 +1,4 @@
-import { CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
+import { CAMPBELL_HIP_FIG as CAMPBELL, HKB_FIG as HKB } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const thrPostopXray = pack({
@@ -62,6 +62,7 @@ export const thrPostopXray = pack({
         ['Cement or contact', 'White to the wall? 2 cm below the tip?'],
         ['Head in the middle?', 'Same distance to the cup above and below.', 'If not: liner not seated, dislocated, or later wear.'])
       ,
+      fig('hkb-tha-cup-inclination-depth-height', 'Three cup checks on one film. Inclination: the angle between the line across both ischial tuberosities and the cup rim. Depth: the cup should sit against the ilioischial (Köhler) line. Height: the bottom of the cup should sit at the teardrop, so compare with the other side.', HKB('https://hipandkneebook.com/tha-chapters/2017/3/1/basic-hip-biomechanics', 'THA chapters, Basic hip biomechanics')),
       link('/topic/instability-dislocation-guide', 'A cup that is too steep'),
     ] },
     { id: 'version', title: 'Is the cup turned forward?', blocks: [

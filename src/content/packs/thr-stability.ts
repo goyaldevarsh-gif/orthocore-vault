@@ -1,4 +1,4 @@
-import { CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
+import { CAMPBELL_HIP_FIG as CAMPBELL, HKB_FIG as HKB } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const thrStability = pack({
@@ -82,6 +82,7 @@ export const thrStability = pack({
         ['Put a finger in front and one behind while the assistant moves the leg.', 'You can feel the bone that hits before you see it.']
       ),
       quickFig('camp-hip-3-13-rom', 'A, wide free movement with a normal neck. B, the same hip with a skirted head: much less.', CAMPBELL('3.13', '186')),
+      fig('hkb-tha-motion-overlap', 'Picture the free movement of the natural hip (red) and of the implant (orange) as two ovals. The hip can only move where they overlap. Left: the ovals do not match, so movement is limited to the overlap. Right: a badly placed cup shifts the implant oval, so the neck hits the rim before the natural hip has finished its movement.', HKB('https://hipandkneebook.com/tha-complications/2017/3/13/instability', 'THA complications, Instability')),
       link('/topic/hip-biomechanics-guide', 'Head size and jump distance'),
     ] },
     { id: 'change', title: 'Not stable: what do I change?', blocks: [

@@ -1,8 +1,9 @@
-import { INSALL_FIG, MEASURE_FIG, MRIBOOK_FIG } from '../courtesy';
+import { FREITAS_FIG, INSALL_FIG, MEASURE_FIG, MRIBOOK_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const INS = (fg: string, pg: string) => INSALL_FIG(fg, pg);
 const MRI = (fg: string, pg: string) => MRIBOOK_FIG(fg, pg);
+const FRK = (n: number) => FREITAS_FIG(`MRI Knee Anatomy atlas, image ${n}`, 'Knee/knee.php');
 
 /* ------------------------------------------------------------------ K8 */
 export const scopyMriRead = pack({
@@ -49,10 +50,11 @@ export const scopyMriRead = pack({
     ['Reading one sequence only', 'A T2 area that is vague may be clear on the T1 or on another plane.', 'Go through every sequence and match them (MRI for Orthopaedic Surgeons ch. 3).']
   ],
   from: 'MRI for Orthopaedic Surgeons ch. 3 and 8; Insall & Scott ch. 1; Atlas of Knee Arthroscopy ch. 2.',
-  refs: ['mri-ortho-knee', 'insall-6e-ch1', 'atlas-knee-ch1'],
+  refs: ['mri-ortho-knee', 'insall-6e-ch1', 'atlas-knee-ch1', 'freitas-knee-atlas', 'freitas-knee-basic', 'freitas-knee-checklist'],
   verify: [
     'The order of reading is one author’s method (MRI for Orthopaedic Surgeons ch. 3). Other radiologists use other orders. A fixed order matters more than which one.',
     'The magic angle effect is named in the Atlas but we did not open an explanation, so we give no rule for it.',
+    'The labelled slices are from Freitas’ knee atlas. It does not say which sequence each slice is, so no sequence is named in the captions. His checklist groups the knee by sequence (sagittal proton density for the cruciates and extensor mechanism, fat-suppressed sagittal for menisci and cartilage, coronal for the collaterals and back corner); our order goes by plane. Both are valid; keep one fixed.',
     'Normal signal values are not given in numbers because our sources describe them in words and figures.'
   ],
   parts: [
@@ -75,6 +77,9 @@ export const scopyMriRead = pack({
       link('/checklists/scopy-knee-mri-read', 'Knee MRI: reading checklist')
     ] },
     { id: 'normal', title: 'Normal cruciates and collaterals', blocks: [
+      fig('freitas-knee-sagittal-cruciates', 'A labelled normal sagittal slice. Find the ACL and PCL, the patellar ligament and the patellar cartilage in front, and the medial intercondylar tubercle of the tibia.', FRK(13)),
+      fig('freitas-knee-coronal-cruciates-collaterals', 'A labelled normal coronal slice. The ACL and PCL meet in the notch (the ACL on the lateral side of the PCL). Also labelled: both menisci, the tibial collateral ligament, the pes anserinus and the articular cartilage.', FRK(68)),
+      fig('freitas-knee-axial-cruciates-corner', 'A labelled normal axial slice at the level of the cruciates, with the patellar ligament and fat pad in front and the popliteal vessels and nerves behind.', FRK(41)),
       p('The ACL runs obliquely and is lateral to the PCL on the coronal image. The PCL is uniformly low signal and sharply curved. Low-signal tendons and fat in front of the joint are easy to identify.'),
       fig('scopy-ins-mri-normal-cruciates', 'Normal ACL (A) and PCL (B) on sagittal MRI, with the low-signal patellar (C) and quadriceps (D) tendons and the high-signal fat pad (asterisk). Coronal view: the ACL (a) lateral to the PCL (p), the low-signal MCL (m), the LCL (L) and a small tear in the medial meniscus (arrow).', INS('1.51', '26'))
     ] },
@@ -135,7 +140,7 @@ export const scopyMriMeniscus = pack({
     ['Taking MRI as proof of the plan', 'Even pooled MRI misses some tears, and the picture can differ from the arthroscopic view.', 'Relate the MRI to the history and examination, and to the arthroscopic picture (Smoak 2020).']
   ],
   from: 'MRI for Orthopaedic Surgeons ch. 8; Insall & Scott ch. 1; Atlas of Knee Arthroscopy ch. 2; Smoak et al, OJSM 2020.',
-  refs: ['mri-ortho-knee', 'insall-6e-ch1', 'atlas-knee-ch1', 'smoak-2020'],
+  refs: ['mri-ortho-knee', 'insall-6e-ch1', 'atlas-knee-ch1', 'smoak-2020', 'freitas-knee-atlas', 'freitas-knee-checklist'],
   verify: [
     'We did not find a source for ramp lesions (a tear at the posterior horn’s capsular attachment) in the books we opened. MRI for Orthopaedic Surgeons (2010) predates that teaching. They are not covered on this page.',
     'Pooled MRI accuracy is quoted second-hand from Smoak 2020, which summarises meta-analyses.',
@@ -145,6 +150,8 @@ export const scopyMriMeniscus = pack({
   parts: [
     { id: 'patterns', title: 'The tear patterns', blocks: [
       p('Six patterns cover most tears. Name the pattern first. Then look for the rest of the knee.'),
+      fig('freitas-knee-sagittal-medial-meniscus', 'A normal medial meniscus on a sagittal slice: the anterior and posterior horns are low-signal triangles, with the femoral and tibial articular cartilage above and below.', FRK(17)),
+      fig('freitas-knee-sagittal-lateral-meniscus', 'A normal lateral meniscus on a sagittal slice, labelled anterior and posterior horn. The popliteus tendon lies just behind the posterior horn.', FRK(7)),
       quickFig('scopy-ins-arthro-meniscal-tears', 'Arthroscopic views of meniscal tears. (A) Vertical cleavage tear with separation from the peripheral attachment. (B) Horizontal cleavage tear. (C) Radial tear of the mid-body. (D) Detached bucket-handle tear displaced into the notch. (E) Complex degenerative tear of the posterior body and horn. (F) Degenerative fraying without a gross tear.', INS('1.29', '16')),
       table('Tear patterns on MRI', ['Pattern', 'What it is', 'On MRI'], [
         ['Horizontal', 'Splits the meniscus into upper (femoral) and lower (tibial) pieces', 'Mainly horizontal signal on sagittal images'],
@@ -233,7 +240,7 @@ export const scopyMriLigament = pack({
     ['Treating all collateral injuries alike', 'A complete MCL tear is usually managed without surgery. A complete LCL tear is not.', 'Grade and name the ligament, and look at the posterolateral corner on coronal oblique images.']
   ],
   from: 'MRI for Orthopaedic Surgeons ch. 8; Insall & Scott Surgery of the Knee, 6th ed., ch. 1.',
-  refs: ['mri-ortho-knee', 'insall-6e-ch1'],
+  refs: ['mri-ortho-knee', 'insall-6e-ch1', 'freitas-knee-atlas', 'freitas-knee-checklist'],
   verify: [
     'The MCL grading is given in two schemes: MRI for Orthopaedic Surgeons Table 8.5 (mild, moderate, severe) and Insall & Scott Fig. 1.68 (grade I, II, III). We show both side by side without merging them.',
     'The statements about treatment of MCL and LCL tears are quoted from MRI for Orthopaedic Surgeons ch. 8 in one line. We did not compare them with guidelines.',
@@ -274,6 +281,7 @@ export const scopyMriLigament = pack({
       link('/topic/scopy-ligament-exam-guide', 'Posterior drawer grades in the examination')
     ] },
     { id: 'collaterals', title: 'MCL, LCL and the corners', blocks: [
+      fig('freitas-knee-coronal-posterior-corner', 'Normal structures at the back of the knee on a coronal slice: the posterior cruciate ligament and the meniscofemoral ligament of Wrisberg, the fibular collateral ligament, the popliteus tendon and the biceps tendon.', FRK(70)),
       table('Collateral ligament tears on MRI', ['Grade', 'Description', 'MRI'], [
         ['Mild', 'Some torn or stretched fibres', 'Oedema around the ligament, ligament intact, haematoma possible'],
         ['Moderate', 'Incomplete tear, no laxity', 'Partial tear with oedema'],
@@ -430,7 +438,7 @@ export const scopyMriPatella = pack({
     ['Looking at the ligament and missing the cartilage', 'A lateral dislocation often damages the medial patellar facet and the lateral femoral condyle.', 'Check the cartilage and for loose bodies as well as the MPFL (MRI for Orthopaedic Surgeons ch. 8).']
   ],
   from: 'MRI for Orthopaedic Surgeons ch. 8; Measurements in Musculoskeletal Radiology ch. 14; Insall & Scott ch. 1.',
-  refs: ['mri-ortho-knee', 'measure-msk-ch14', 'insall-6e-ch1'],
+  refs: ['mri-ortho-knee', 'measure-msk-ch14', 'insall-6e-ch1', 'freitas-knee-atlas'],
   verify: [
     'Cut-offs for TT-TG vary between studies: Dejour 20 mm, Wittstein 10 mm for anterior knee pain, Pandit 10 ± 1 mm in controls. The book gives 15 mm as a compromise. We show the book’s three bands and name the spread.',
     'The measurements shown on X-ray in this app (sulcus angle, congruence angle, patellar height) are on the knee X-ray page. They are not repeated here.',
@@ -438,6 +446,7 @@ export const scopyMriPatella = pack({
   ],
   parts: [
     { id: 'dislocation', title: 'After a lateral dislocation', blocks: [
+      fig('freitas-knee-axial-patellofemoral', 'A normal axial slice through the kneecap. Medial and lateral patellofemoral retinaculum, the cartilage of both patellar facets and of the trochlea. The medial retinaculum is where the MPFL tears.', FRK(34)),
       p('The usual picture is a bruise on the lateral femoral condyle, a bruise or fracture of the medial patella, and a torn medial retinaculum or MPFL.'),
       quickFig('scopy-mri-patellar-dislocation', 'Lateral patellar dislocation. (A) Axial T2: lateral patellar subluxation and chondral injury of the medial facet. (B) Sagittal fat-suppressed T2: a patellar fracture and bone bruise (arrow).', MRI('8.30 (A, B)', '183')),
       fig('scopy-mri-patellar-bone-bruise', 'The same series, sagittal fat-suppressed T2: impaction bone bruise of the anterolateral lateral femoral condyle (arrow).', MRI('8.30 (C)', '183')),

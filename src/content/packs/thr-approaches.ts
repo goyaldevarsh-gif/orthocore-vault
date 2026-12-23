@@ -1,4 +1,4 @@
-import { CAMPBELL_HIP_FIG as CAMPBELL, HOPPENFELD_FIG as HOPPENFELD } from '../courtesy';
+import { CAMPBELL_HIP_FIG as CAMPBELL, HKB_FIG as HKB, HOPPENFELD_FIG as HOPPENFELD } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const thrApproaches = pack({
@@ -53,6 +53,7 @@ export const thrApproaches = pack({
   ],
   parts: [
     { id: 'compare', title: 'Compare the four doors', blocks: [
+      fig('hkb-tha-approaches-axial', 'Three of the doors on one slice of the hip, seen from below. Anterior goes between the sartorius side and the tensor, anterolateral between tensor and medius, posterior through the maximus to the short rotators. Note the femoral vessels and nerve in front, close to the anterior door.', HKB('https://hipandkneebook.com/tha-chapters/2017/3/13/basic-hip-surgical-approaches', 'THA chapters, Surgical approaches')),
       table('What does each one cost?', ['Approach', 'Goes through', 'Main risk'], [
         ['Posterior', 'Gluteus maximus split, short rotators cut', 'Sciatic nerve. Posterior dislocation'],
         ['Direct lateral', 'Front third of medius and vastus lifted', 'Superior gluteal nerve. Limp'],
