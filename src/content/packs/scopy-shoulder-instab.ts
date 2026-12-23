@@ -1,0 +1,280 @@
+import { cards, dodont, facts, fig, how, link, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { AANA_SHOULDER_FIG as AA } from '../courtesy';
+
+const A2 = (f: string, pg: string) => AA(2, 'Song FS, Abrams JS', f, pg);
+const A3 = (f: string, pg: string) => AA(3, 'Mallo GC, Golijanin P, Doran M, Provencher MT', f, pg);
+const A10 = (f: string, pg: string) => AA(10, 'Faulkner ND, Driscoll MD, Getelman MH', f, pg);
+
+/* ------------------------------------------------------------------ S23 */
+export const scopyInstabilityChoose = pack({
+  id: 'scopy-instability-choose-guide', title: 'Front Instability: Choosing the Operation', place: 'scopyShoulderInstab', updated: '2026-12-23',
+  summary: 'Surgery or not, then Bankart repair, Bankart with remplissage, or a bone procedure: the scores and measurements that decide',
+  aliases: ['anterior shoulder instability', 'instability severity index score', 'ISIS score', 'glenoid track', 'on track off track', 'Hill-Sachs lesion', 'engaging Hill-Sachs', 'inverted pear glenoid', 'glenoid bone loss decision', 'Bankart or Latarjet', 'first time dislocation surgery', 'contact athlete shoulder'],
+  badges: ['AANA Shoulder ch. 2, 4, 10', 'DeLee & Drez ch. 46'],
+  basis: 'DeLee & Drez ch. 46 (anterior instability) · AANA The Shoulder ch. 2 (Song, Abrams), ch. 4 (Cole et al.) and ch. 10 (Faulkner et al.)',
+  tagline: 'Age, sport and bone loss decide the operation. A soft-tissue repair fails when the glenoid or the humeral head has lost too much bone.',
+  stats: [
+    ['>6', 'ISIS score: recurrence about 70% after arthroscopic repair', 'danger', 'DeLee ch. 46 and AANA ch. 4 (Balg and Boileau).'],
+    ['25%', 'Glenoid bone loss at or above this: bone procedure in the Di Giacomo plan', 'warn', 'AANA ch. 10, Table 10-2. Other sources use 20%.'],
+    ['GT = 0.83 D − d', 'The glenoid track', 'info', 'AANA ch. 10: D is the normal lower glenoid width, d the bone lost.']
+  ],
+  look: [
+    ['Age under 20, contact or overhead sport, loose joints', 'DeLee ch. 46 and AANA ch. 4: each adds to the ISIS score.'],
+    ['Inverted pear glenoid on the monitor, or a Hill-Sachs that engages', 'DeLee ch. 46: signs of important bone loss.']
+  ],
+  act: [
+    ['Add up the ISIS score and measure the bone with a 3D CT', 'AANA ch. 4 and ch. 2: CT with humeral head subtraction when bone loss is suspected.'],
+    ['Work out whether the Hill-Sachs is on or off the track', 'AANA ch. 10.'],
+    ['Pick the operation from the table, then talk it through with the patient', 'AANA ch. 10: a shared decision when loss is above 20%.']
+  ],
+  flags: [
+    ['Glenoid loss above 20 to 25%', 'AANA ch. 4 and ch. 10: arthroscopic soft-tissue repair alone is not enough.'],
+    ['Off-track Hill-Sachs with glenoid loss', 'AANA ch. 4: a contraindication to arthroscopic revision stabilisation.'],
+    ['Poor capsule, voluntary dislocation', 'AANA ch. 4: contraindications.']
+  ],
+  numbers: ['ISIS ≤3: recurrence 5%. Above 6: 70% (AANA ch. 4).', 'Age under 20: recurrence 70–95% (DeLee ch. 46).', 'Inverted pear glenoid: failure 61% vs 4% (DeLee ch. 46).'],
+  key: [
+    ['Three questions: how old and how active, how much bone is gone, is the Hill-Sachs on track.', 'Our summary of DeLee ch. 46 and AANA ch. 10.'],
+    ['A bad Hill-Sachs can be treated with remplissage. A bad glenoid needs bone.', 'AANA ch. 10, Table 10-2.'],
+    ['Measure the bone before you pick the operation.', 'AANA ch. 2 and ch. 4.']
+  ],
+  glance: [
+    sequence('Choosing the operation', 'Operate or not: age, sport, first or recurrent', 'Score: ISIS', 'Bone: 3D CT, glenoid loss and Hill-Sachs', 'On or off track', 'Pick the operation from the table'),
+    cards('Bone loss plan (Di Giacomo, in AANA ch. 10)', ['Anchor', 'Glenoid <25%, on track', 'Bankart repair', 'ok'], ['Anchor', 'Glenoid <25%, off track', 'Bankart repair plus remplissage', 'op'], ['Layers', 'Glenoid ≥25%, on track', 'Latarjet', 'warn'], ['AlertTriangle', 'Glenoid ≥25%, off track', 'Latarjet, with or without a humeral procedure', 'danger']),
+    dodont(['Use a 3D CT to measure bone', 'Check the Hill-Sachs against the glenoid track', 'Tell contact athletes the risk of failure'], ['Do a soft-tissue repair alone with big bone loss', 'Judge bone loss on a plain film only', 'Forget that a small Hill-Sachs can matter if the glenoid is short'])
+  ],
+  mistakes: [
+    ['Repairing a Bankart lesion alone when there is big bone loss', 'Failure was up to 67% with major bone loss, and 89% with bone loss in a contact athlete.', 'Measure the bone. Use remplissage or a bone procedure as the plan says (AANA ch. 2 and ch. 10).'],
+    ['Calling a Hill-Sachs “small” by its size alone', 'What matters is where it sits against the glenoid track. A small one can engage if the glenoid is short.', 'Calculate the track and the interval (AANA ch. 10).'],
+    ['Using one score for every patient', 'The score is a guide. Books give different cut-offs.', 'Use the ISIS with imaging, sport and the patient’s wishes (DeLee ch. 46 and AANA ch. 4).']
+  ],
+  from: 'DeLee & Drez ch. 46; Song FS, Abrams JS, AANA ch. 2; Cole BJ et al., ch. 4; Faulkner ND et al., ch. 10.',
+  refs: ['delee-4e-ch46', 'aana-shoulder-ch2', 'aana-shoulder-ch4', 'aana-shoulder-ch10'],
+  verify: [
+    'The ISIS cut-offs differ. AANA ch. 4: 3 or less = 5% recurrence, above 6 = 70%, and 4 to 6 is debated. DeLee ch. 46: 6 or less = 10%, above 6 = 70%. We show both.',
+    'The size of glenoid loss that needs a bone procedure differs: above 10% in a revision (AANA ch. 4, Fig. 4-1), 15–20% debated and above 20% a contraindication to arthroscopic revision (AANA ch. 4), 25% in the Di Giacomo plan (AANA ch. 10), about 20% of glenoid length critical in a lab study (DeLee ch. 46). We show them all and give no single number.',
+    'Burkhart and De Beer’s case series is described as 194 patients in AANA ch. 2 and 197 in AANA ch. 10. We did not open the original paper.',
+    'DeLee ch. 46 says its clinic offers contact athletes under 20 either a Latarjet or an arthroscopic Bankart repair, after counselling. That is the authors’ own practice.',
+    'The Hill-Sachs grading schemes (Rowe, Calandra, Flatow and Warner) are listed in AANA ch. 10 with the comment that none has been shown to guide treatment. DeLee ch. 46 says the same.'
+  ],
+  parts: [
+    { id: 'whether', title: 'Surgery or not', blocks: [
+      quickFig('scopy-sh-aa10_3', 'The glenoid track. I: the Hill-Sachs interval (HSI) is shorter than the track (GT), so the lesion is on track and cannot engage. II: the lesion reaches past the inner edge of the track, so it is off track and can engage.', A10('10-3', '111')),
+      table('Risk of another dislocation by age (DeLee ch. 46)', ['Age at first dislocation', 'Recurrence'], [
+        ['Under 20', '70–95% (about 90% in one classic study)'],
+        ['20 to 30', '60–80%'],
+        ['Over 40', '15–20% (10% in the classic study)'],
+        ['Children with open growth plates', '100% in one series'],
+        ['Over 60', '22% in one series']
+      ], 'Source: DeLee & Drez ch. 46 (Provencher et al.), quoting McLaughlin, Rowe, Hovelius, Marans and Gumina.'),
+      facts(
+        ['After a first dislocation surgery is controversial. Pooled results show Bankart repair lowers recurrence at 2 to 10 years compared with a sling.', 'DeLee ch. 46: four randomised trials and two meta-analyses.'],
+        ['An athlete with a first in-season dislocation, with bone loss under 25% and early in the season, can try therapy and a brace. In one study 75% returned to sport, 37% had another episode, and 53% had surgery in the end.', 'DeLee ch. 46.'],
+        ['In contact sports surgery is usually needed. Open Bankart was the old standard. The authors now offer a Latarjet or an arthroscopic Bankart.', 'DeLee ch. 46.'],
+        ['A trial comparing open and arthroscopic repair found failure in 22% of arthroscopic and 11% of open repairs.', 'AANA ch. 2 (Mohtadi et al.).'],
+        ['Older patients: about 15% have a greater tuberosity fracture, 10% a cuff tear and 5% a nerve palsy. Fix a tuberosity fracture displaced more than 5 mm. Rule out a cuff tear in a suspected axillary nerve palsy.', 'DeLee ch. 46.']
+      ),
+      link('/topic/scopy-instability-exam-guide', 'Instability examination', 'Apprehension, relocation, load and shift'),
+      link('/topic/scopy-labrum-mri-guide', 'Labrum on MRI', 'Bankart and its variants')
+    ] },
+    { id: 'score', title: 'The ISIS score', blocks: [
+      table('Instability Severity Index Score (Balg and Boileau, as in DeLee ch. 46)', ['Factor', 'Points'], [
+        ['Age 20 or under', '2'],
+        ['Competitive sport', '2'],
+        ['Contact sport or forced overhead sport', '1'],
+        ['Loose joints (anterior or inferior)', '1'],
+        ['Hill-Sachs lesion visible on the AP X-ray in outward turn', '2'],
+        ['Loss of glenoid outline on the AP X-ray', '2'],
+        ['Total', '10 at most']
+      ], 'Source: DeLee & Drez ch. 46, Table 46-2 (Balg and Boileau).'),
+      table('What the books say about the score', ['Score', 'DeLee ch. 46', 'AANA ch. 4'], [
+        ['3 or less', '', 'Recurrence 5%'],
+        ['6 or less', 'Recurrence 10%. Arthroscopic Bankart is acceptable', ''],
+        ['4 to 6', '', 'Open or arthroscopic is debated'],
+        ['Above 6', 'Recurrence 70%. The authors of the score advise an open Latarjet', 'Recurrence 70%. They advise an open bone block']
+      ], 'Source: DeLee & Drez ch. 46 and AANA The Shoulder ch. 4.'),
+      remember(['2 + 2 + 1 + 1 + 2 + 2', 'Young, competitive, contact, loose, Hill-Sachs, glenoid line.']),
+      pearl('The score uses a plain X-ray. It does not replace a 3D CT when you suspect bone loss.')
+    ] },
+    { id: 'bone', title: 'Bone loss and the track', blocks: [
+      fig('scopy-sh-aa10_1', 'How to find the glenoid track. GT = 0.83 D − d. D is the normal lower glenoid diameter and d is the width of bone lost. A2–B2 is the long axis of the glenoid.', A10('10-1', '110')),
+      fig('scopy-sh-aa10_2', 'How to find the Hill-Sachs interval: HSI = HS + BB. HS is the width of the lesion and BB is the bony bridge between the lesion and the cuff attachment. L1 is the inner edge of the cuff footprint and L2 the inner edge of the lesion.', A10('10-2', '110')),
+      table('Plan by bone loss and track (Di Giacomo, AANA ch. 10, Table 10-2)', ['Group', 'Glenoid defect', 'Hill-Sachs', 'Treatment'], [
+        ['1', 'Under 25%', 'On track', 'Arthroscopic Bankart repair'],
+        ['2', 'Under 25%', 'Off track', 'Bankart repair plus remplissage'],
+        ['3', '25% or more', 'On track', 'Latarjet'],
+        ['4', '25% or more', 'Off track', 'Latarjet, with or without a humeral procedure (bone graft or remplissage), depending on engagement after remplissage']
+      ], 'Source: AANA The Shoulder ch. 10 (Faulkner et al.), quoting Di Giacomo et al.'),
+      facts(
+        ['The track is the zone where the glenoid meets the back of the head when the arm is out to the side, turned out and pulled back. It is about 83% of the lower glenoid diameter.', 'AANA ch. 10 (Itoi; Omori).'],
+        ['Glenoid bone loss makes the track narrower. A lesion that reaches past the inner edge of the track is off track and can engage.', 'AANA ch. 10 and DeLee ch. 46.'],
+        ['Measure on 3D CT with the humerus subtracted, or in the operating room with a calibrated probe.', 'AANA ch. 10.'],
+        ['A lab study found a 6 mm glenoid defect (about 28% of the width, or 20% of the length) lost stability. An inverted pear glenoid on the monitor was seen at about 6.5 mm (29% of the width).', 'DeLee ch. 46 (Itoi; Lo, Parten and Burkhart).'],
+        ['Many Hill-Sachs grading schemes exist (Rowe: mild 2 cm by 3 mm, moderate 4 cm by 3 mm to 1 cm, severe 4 cm by 1 cm or more; Flatow and Warner: under 20% unimportant, over 40% important). None has been shown to guide the surgery.', 'AANA ch. 10.'],
+        ['In a revision, glenoid loss above 10% on 3D CT points to an open bone block. Above 20% is a contraindication to arthroscopic revision.', 'AANA ch. 4.']
+      ),
+      link('/topic/scopy-bone-loss-guide', 'Bone loss on imaging', 'How to measure glenoid and humeral loss'),
+      warn('The Hill-Sachs on-track plan is a recent concept. DeLee ch. 46 says it has not yet been shown clearly in clinical use, though it is a good framework.')
+    ] },
+    { id: 'imaging', title: 'Imaging for the decision', blocks: [
+      facts(
+        ['X-rays: AP, glenoid view, scapular Y and axillary. Add the Stryker notch (Hill-Sachs), West Point (front lower glenoid rim) and Bernageau (lower front rim).', 'AANA ch. 2.'],
+        ['MRI or MR arthrogram for soft tissue, biceps and cuff.', 'AANA ch. 2 and ch. 10.'],
+        ['3D CT with humeral subtraction if you suspect bone loss, or in any failed surgery. It is the gold standard for measuring bone defects.', 'AANA ch. 2 and ch. 10.'],
+        ['Apprehension at mid abduction and low outward turn is a clue to bone loss. At the exam under anaesthesia a large Hill-Sachs may clunk as it engages.', 'AANA ch. 10.']
+      ),
+      link('/topic/scopy-shoulder-xray-guide', 'Shoulder X-rays', 'The views'),
+      link('/topic/scopy-instability-repair-guide', 'Bankart repair and HAGL', 'The operation step by step')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ S24 */
+export const scopyInstabilityRepair = pack({
+  id: 'scopy-instability-repair-guide', title: 'Arthroscopic Bankart Repair and HAGL', place: 'scopyShoulderInstab', updated: '2026-12-23',
+  summary: 'Step by step on the monitor: portals, freeing the capsule, anchors from low to high, rotator interval, rehab and the HAGL lesion',
+  aliases: ['Bankart repair', 'arthroscopic Bankart', 'anterior labral repair', 'IGHL', 'capsular shift', 'anchors at 6 o clock', 'rotator interval closure', 'HAGL', 'humeral avulsion of the glenohumeral ligament', 'reverse HAGL', 'bipolar lesion', 'J sign', 'Bankart rehab'],
+  badges: ['AANA Shoulder ch. 2, 3'],
+  basis: 'AANA The Shoulder ch. 2 (Song, Abrams): Arthroscopic Anterior Bankart Repair · ch. 3 (Mallo et al.): Arthroscopic HAGL Repair',
+  tagline: 'Free the capsule until you see the subscapularis muscle. Put anchors in from the lowest point up, and shift the tissue up as you tie. Check for a HAGL if the joint still feels loose.',
+  stats: [
+    ['4 anchors', 'Lowest (6 to 7 o’clock), lower front, middle and upper', 'info', 'AANA ch. 2: anchors about 8–10 mm apart.'],
+    ['2 mm', 'Distance of the lower front anchor from the joint surface edge', 'op', 'AANA ch. 2.'],
+    ['43%', 'Of HAGL lesions in one series also had a Bankart or labral tear', 'warn', 'AANA ch. 3.']
+  ],
+  look: [
+    ['The labrum torn and the capsule stuck down on the glenoid neck', 'AANA ch. 2: it has to be freed.'],
+    ['The muscle seen behind the capsule', 'AANA ch. 2: this tells you the release is enough.']
+  ],
+  act: [
+    ['Use the lateral position and two front portals, high and low in the rotator interval', 'AANA ch. 2.'],
+    ['Place the lowest anchor first and shift the capsule up', 'AANA ch. 2: stab the capsule below the anchor to get the shift.'],
+    ['Look for a HAGL and repair it first if present', 'AANA ch. 3.']
+  ],
+  flags: [
+    ['Bone loss or an engaging Hill-Sachs', 'AANA ch. 2: consider remplissage or a bone procedure.'],
+    ['A sublabral foramen anteriorly', 'AANA ch. 2: tying it down can cost much outward turn.'],
+    ['Overtight capsule', 'AANA ch. 2 and ch. 3: stiffness.']
+  ],
+  numbers: ['Anchor spacing 8–10 mm (AANA ch. 2).', 'Lower anchor 2 mm from the joint edge.', 'Sling 4 weeks after HAGL repair (AANA ch. 3).'],
+  key: [
+    ['Free it, shift it, fix it: mobilise, shift up, anchor.', 'Our summary of AANA ch. 2.'],
+    ['Watch the muscle: if you can see the subscapularis through the capsule, you have freed enough.', 'AANA ch. 2.'],
+    ['Do not close the rotator interval in a thrower.', 'AANA ch. 2: it loses outward turn.']
+  ],
+  glance: [
+    sequence('Bankart repair', 'Exam under anaesthesia', 'Portals and diagnostic scope', 'Free the capsule off the glenoid neck', 'Lowest anchor, then lower front, middle, upper', 'Rotator interval if lax, then sling'),
+    cards('Common problems', ['Lock', 'Stiffness', 'Overtight, or a tied sublabral foramen', 'warn'], ['AlertTriangle', 'Glenoid rim fracture', 'Many anchors close together', 'danger'], ['Anchor', 'Squeaky shoulder', 'Prominent knots', 'info'], ['Hand', 'Recurrence', 'Bone loss, contact sport, loose joints', 'warn']),
+    dodont(['Free the capsule until the muscle shows', 'Keep anchor holes spaced out', 'Check the humeral side for HAGL'], ['Burr the glenoid neck hard', 'Crowd the two front cannulas', 'Close the interval in a thrower'])
+  ],
+  mistakes: [
+    ['Tying down tissue that is not freed', 'The capsule does not reach, so the shift is lost.', 'Free it until you see the subscapularis through the tissue, then shift up (AANA ch. 2).'],
+    ['Missing a HAGL lesion', 'Instability persists after a perfect labral repair. In one series 43% of HAGLs also had a Bankart.', 'Check the humeral insertion of the ligaments. Repair both (AANA ch. 3).'],
+    ['Placing anchors too close and with big holes', 'It makes a weak line in the bone, and a fall can break the rim.', 'Keep spacing and use narrow holes (AANA ch. 2).']
+  ],
+  from: 'Song FS, Abrams JS, AANA The Shoulder ch. 2; Mallo GC et al., ch. 3.',
+  refs: ['aana-shoulder-ch2', 'aana-shoulder-ch3'],
+  verify: [
+    'This page rests on two AANA chapters. DeLee ch. 46 technique text was not used, so books are not compared.',
+    'Rotator interval closure and capsular plication have mixed results. AANA ch. 2 says so and does not recommend interval closure in throwers. The separate capsular plication chapter (AANA ch. 11) was not used.',
+    'AANA ch. 2 and ch. 3 use brand names. We removed them.',
+    'The rehab timetable is the authors’ own plan, not a trial.'
+  ],
+  parts: [
+    { id: 'setup', title: 'Set-up and portals', blocks: [
+      quickFig('scopy-sh-aa2_4', 'Anterior Bankart lesion seen from the back portal.', A2('2-4', '19')),
+      facts(
+        ['Lateral position is preferred, with the glenoid parallel to the floor. It gives a view and access to the low part of the joint. A beach chair makes it harder to retension the lower ligament.', 'AANA ch. 2.'],
+        ['Back portal: 2 cm below the outer edge of the corner of the acromion, 1 to 2 cm further out than usual. This helps the 30° scope see forward without levering on the glenoid rim.', 'AANA ch. 2.'],
+        ['Two front portals through the rotator interval: upper one under the AC joint, just behind the biceps. Lower one about 2 cm lateral to the coracoid, just above the upper edge of the subscapularis.', 'AANA ch. 2: keep the cannulas apart so they do not crowd.'],
+        ['Check the exam under anaesthesia first: range, load and shift in neutral and in 45° abduction and 45° outward turn, sulcus sign, back translation.', 'AANA ch. 2.']
+      ),
+      how(
+        ['Diagnostic scope', 'Look at the whole joint. Measure any Hill-Sachs against the track. Check the front and the top and bottom ends of the labral tear.', 'AANA ch. 2.'],
+        ['View from the upper front portal', 'It gives the best view of the lower front pathology. Rotate and shift the arm to see if the Hill-Sachs engages.', 'AANA ch. 2.']
+      ),
+      fig('scopy-sh-aa2_5', 'Anterior and lower Bankart lesion seen from the anterosuperior portal.', A2('2-5', '19'))
+    ] },
+    { id: 'steps', title: 'The repair step by step', blocks: [
+      how(
+        ['Free the capsule', 'Use an elevator through front and back portals until the tissue can slide up and the defect closes. Seeing the subscapularis muscle through the freed tissue means the release is enough. The tear may reach past 6 o’clock, so extra anchors are needed.', 'AANA ch. 2.'],
+        ['Prepare the bone', 'Roughen the glenoid neck gently with a shaver. Do not burr hard, because that makes more bone loss.', 'AANA ch. 2.']
+      ),
+      fig('scopy-sh-aa2_6', 'The capsule and labrum freed from the glenoid neck and the subscapularis muscle below.', A2('2-6', '19')),
+      fig('scopy-sh-aa2_7', 'Gentle roughening of the glenoid neck before the anchors.', A2('2-7', '20')),
+      how(
+        ['Lowest anchor (6 to 7 o’clock)', 'A side portal 2 cm in front of and 2 cm lateral to the back portal. Check the angle with a spinal needle. Curved hooks re-tension the back band of the lower ligament with simple or mattress stitches. Add stitches for a big lower pouch.', 'AANA ch. 2.']
+      ),
+      fig('scopy-sh-aa2_8', 'A mattress stitch through an anchor at 7 o’clock re-establishes the back band of the inferior glenohumeral ligament.', A2('2-8', '20')),
+      how(
+        ['Remplissage first if needed', 'A big engaging Hill-Sachs is filled by taking the infraspinatus into the defect. Doing it before the Bankart gives a better view.', 'AANA ch. 2.']
+      ),
+      fig('scopy-sh-aa2_9ab', 'Remplissage for a big Hill-Sachs. A An anchor is placed in the defect. B Sutures are retrieved through the back capsule and infraspinatus as mattress stitches.', A2('2-9 A and B', '21')),
+      fig('scopy-sh-aa2_9c', 'The finished tenodesis and capsule plication fill the head defect.', A2('2-9 C', '21')),
+      how(
+        ['Lower front anchor', 'Through a drill guide in the lower front portal, viewed from the upper front portal. The guide pushes the head back. The hole sits about 2 mm from the joint edge. Use a mattress stitch if the tissue is strong, and simple stitches if it is thin.', 'AANA ch. 2.'],
+        ['Shift', 'Take the capsule with a curved hook below the anchor so it moves up as you tie. A second simple stitch placed further in gives extra hold. Tie before the next anchor.', 'AANA ch. 2.']
+      ),
+      fig('scopy-sh-aa2_10', 'The lower front anchor on the joint edge of the glenoid, placed through the lower front portal with a drill guide.', A2('2-10', '22')),
+      fig('scopy-sh-aa2_11', 'Taking the capsule below the anchor gives a shift upward as the stitches are tied.', A2('2-11', '23')),
+      fig('scopy-sh-aa2_12', 'A multistitch anchor allows a mattress stitch and a simple stitch together.', A2('2-12', '23')),
+      fig('scopy-sh-aa2_13', 'A plication made when the hook takes the capsule and the labrum separately.', A2('2-13', '23')),
+      how(
+        ['Middle anchor', 'About 8 to 10 mm above the lower anchor. A reinforced mattress stitch supports the upper third of the lower ligament.', 'AANA ch. 2.'],
+        ['Upper anchor', 'Near the glenoid notch on the joint edge, with a simple stitch. It fixes the upper border of the lower ligament and part of the middle ligament.', 'AANA ch. 2.'],
+        ['Rotator interval (select cases)', 'Only for lax shoulders. A stitch takes the middle ligament, the top of the subscapularis and the superior ligament. Not for overhead throwers.', 'AANA ch. 2.'],
+        ['Finish', 'Close the portals. Pillow splint with the arm in slight inward turn.', 'AANA ch. 2.']
+      ),
+      fig('scopy-sh-aa2_14', 'The middle anchor strengthens the upper third of the lower glenohumeral ligament with a reinforced mattress stitch.', A2('2-14', '24')),
+      fig('scopy-sh-aa2_15', 'The upper anchor placed with a simple stitch.', A2('2-15', '25')),
+      fig('scopy-sh-aa2_16', 'Rotator interval closure. A Suture introduction and retrieval. B The interval closed.', A2('2-16', '25'))
+    ] },
+    { id: 'haglpart', title: 'HAGL', blocks: [
+      facts(
+        ['HAGL is a tear of the glenohumeral ligament off the humerus. It may be front, lower, back (reverse HAGL) or a mix.', 'AANA ch. 3.'],
+        ['It was found in 7.5% of 547 shoulders with instability in one series.', 'AANA ch. 3 (Bokor).'],
+        ['No test tells HAGL from Bankart. Think of it if instability and no grating sensation as the head slides. MR arthrogram is the best test.', 'AANA ch. 3.'],
+        ['MR signs: thick, bright inferior capsule, contrast running down the medial humeral neck, and a J-shaped axillary pouch instead of the normal U.', 'AANA ch. 3.'],
+        ['Repair first if you also have a Bankart, then the labrum. Treat bone loss or an engaging Hill-Sachs too.', 'AANA ch. 3.']
+      ),
+      fig('scopy-sh-aa3_1a', 'MR arthrogram: contrast runs down the humeral neck in a HAGL.', A3('3-1 A', '32')),
+      fig('scopy-sh-aa3_1bc', 'B MRI with an intact capsule. C MRI with an obvious HAGL: the lower capsule is torn off the humerus.', A3('3-1 B and C', '32')),
+      fig('scopy-sh-aa3_3', 'HAGL tear of the lower front capsule showing the classic striations and the tear off the humeral head.', A3('3-3', '35')),
+      fig('scopy-sh-aa3_4', 'A reverse HAGL: the back lower capsule is torn off the humerus. The infraspinatus muscle shows through the tear (arrow).', A3('3-4', '35')),
+      fig('scopy-sh-aa3_2', 'A Two horizontal stitches in the capsule for repair to the humerus in a reverse HAGL. B A bipolar lesion: the Bankart is repaired and the HAGL will be repaired.', A3('3-2', '34')),
+      how(
+        ['Portals', 'Back portal, upper front portal, an extra back-outer portal at 7 o’clock (about 4 cm lateral to the back corner of the acromion), a low front portal, and a 5 o’clock portal through the subscapularis for the best angle to the humerus. Arm in about 50° abduction and 15° flexion with 10 lb.', 'AANA ch. 3.'],
+        ['Look', 'A 70° scope from behind shows the humeral insertion well. Probe the ligament.', 'AANA ch. 3.'],
+        ['Prepare and anchor', 'Lift the capsule off the subscapularis. Roughen the bone of the humeral neck. Place anchors through the 7 o’clock or 5 o’clock portal and pass mattress stitches through the capsule just inside the avulsion.', 'AANA ch. 3: the humeral bone is soft. Use a screw-in anchor over 3.5 mm.']
+      ),
+      warn('The axillary nerve is at risk with deep front or lower portals, and about 5 cm lateral to the acromion. Use the portals the chapter names and keep lateral to the humerus (AANA ch. 3).')
+    ] },
+    { id: 'after', title: 'After surgery and risks', blocks: [
+      table('Bankart rehab (authors’ plan, AANA ch. 2)', ['Time', 'What'], [
+        ['Week 1', 'Sling. Elbow, wrist, grip, shoulder blade posture'],
+        ['Weeks 2 to 5', 'Pendulum. Outward turn helped to 20° with the elbow at the side'],
+        ['Weeks 5 to 8', 'Forward lift to 150°. Outward turn to 40°. Shoulder blade exercises. Wean from the sling'],
+        ['Weeks 8 to 12', 'Nearly full lift. Outward turn to 50°. Start cuff and shoulder blade strength'],
+        ['Weeks 12 to 16', 'Sport motion. Closed chain work. Throwing motion without the ball'],
+        ['16 weeks to 6 months', 'Gradual weights. No contact until the shoulder is symptom free'],
+        ['Months 4 to 8', 'Return to sport if symptom free']
+      ], 'Source: AANA The Shoulder ch. 2 (Song, Abrams).'),
+      table('HAGL repair rehab (AANA ch. 3)', ['Time', 'What'], [
+        ['4 weeks', 'Sling. Lift to 90° by the other hand. Outward turn at the side to 30°. Grip and hand motion'],
+        ['4 to 6 weeks', 'Active and helped lift to 140°. Outward turn to 40°. Shoulder blade exercises'],
+        ['8 weeks', 'Full motion, gentle stretches, light resistance'],
+        ['10 to 12 weeks', 'Outward turn in 45° abduction'],
+        ['After 3 months', 'Strengthening. Return to sport usually 5 to 6 months']
+      ], 'Source: AANA The Shoulder ch. 3 (Mallo et al.).'),
+      facts(
+        ['The commonest failure is another subluxation or dislocation. Risk is higher in young, contact, loose and bone-loss patients.', 'AANA ch. 2 (Balg and Boileau).'],
+        ['Stiffness: some loss of outward turn is normal. Severe loss is not. Tying a sublabral foramen can cost throwing motion.', 'AANA ch. 2.'],
+        ['Knots can rub the cartilage. Mattress stitches or alternating stitches help.', 'AANA ch. 2.'],
+        ['Many anchors can leave stress risers. A fall can fracture the rim through the holes. Keep spacing and use narrow holes.', 'AANA ch. 2.'],
+        ['Cysts around anchors have been reported. Check with X-ray, 3D CT and tests for hidden infection.', 'AANA ch. 2.']
+      ),
+      pearl('Pearls from the chapter: avoid cannula crowding, free the capsule until you see the subscapularis, use the 6 o’clock anchor for the lower capsule, and add remplissage in an at-risk shoulder (AANA ch. 2).'),
+      link('/topic/scopy-instability-choose-guide', 'Choosing the operation', 'Scores and bone loss')
+    ] }
+  ]
+});

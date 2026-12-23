@@ -240,6 +240,10 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-cuff-mobilise', 'Mobilising a stiff cuff: releases and interval slides', 'Bursal release, excavation, capsular release, posterior and anterior slide, nerve danger', 'scopy-cuff-mobilise-guide'],
       ['scopy-s-cuff-irreparable', 'Massive, irreparable and failed repairs: options', 'Partial repair, graft patch, nerve release, reverse replacement, revision', 'scopy-cuff-irreparable-guide'],
       ['scopy-s-subscap', 'Subscapularis tears: find, classify, repair', 'Tests, MRI, comma sign, biceps, repair from low to high, rehab, risks', 'scopy-subscapularis-guide']
+    ]),
+    cat('scopy-shoulder-instab', 'Instability surgery', [
+      ['scopy-s-instab-choose', 'Front instability: choosing the operation', 'Age, ISIS score, bone loss, glenoid track, the plan by group', 'scopy-instability-choose-guide'],
+      ['scopy-s-instab-repair', 'Arthroscopic Bankart repair and HAGL', 'Portals, freeing the capsule, anchors low to high, interval, HAGL, rehab', 'scopy-instability-repair-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */

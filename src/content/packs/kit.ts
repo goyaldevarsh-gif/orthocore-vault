@@ -41,6 +41,7 @@ const PLACE = {
   scopyShoulderImaging: ['Shoulder Arthroscopy / Imaging', 'Arthroscopy'],
   scopyShoulderSetup: ['Shoulder Arthroscopy / Set-up and survey', 'Arthroscopy'],
   scopyShoulderCuff: ['Shoulder Arthroscopy / Rotator cuff surgery', 'Arthroscopy'],
+  scopyShoulderInstab: ['Shoulder Arthroscopy / Instability surgery', 'Arthroscopy'],
   traumaCasualty: ['Casualty and Emergency / Initial assessment', 'Trauma'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
