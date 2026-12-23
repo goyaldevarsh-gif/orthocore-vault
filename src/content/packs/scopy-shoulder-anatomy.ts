@@ -311,6 +311,7 @@ export const scopyShoulderStability = pack({
         ['The scapula links the legs and trunk to the arm: the kinetic chain. Energy moves from the legs and trunk through the scapula to the hand in throwing.', 'DeLee ch. 42 (Kibler 1998).'],
         ['Scapular dyskinesis is common with instability and impingement. Causes include weak scapular muscles, poor posture, and joint stiffness.', 'DeLee ch. 42.']
       ),
+      link('/topic/scopy-dyskinesis-guide', 'Scapular dyskinesis and the overhead athlete'),
       link('/topic/scopy-shoulder-anatomy-guide', 'Shoulder anatomy for the arthroscopist')
     ], more: [
       table('Muscles of the scapula', ['Muscle', 'Job', 'Nerve'], [
@@ -398,7 +399,10 @@ export const scopyShoulderPain = pack({
         ['Frozen shoulder is more common with diabetes, thyroid disease, autoimmune disease or after cuff tears, fractures or surgery.', 'DeLee ch. 43.'],
         ['Cuff disease: the “intrinsic” theory puts the problem in the tendon (poor blood supply, overload). The “extrinsic” theory blames pressure from the acromion, coracoid or bone spurs.', 'DeLee ch. 43.'],
         ['Impingement stages: 1 oedema and bleeding, 2 fibrosis and tendinitis, 3 cuff tear, biceps rupture and bone change.', 'DeLee ch. 43.']
-      )
+      ),
+      link('/topic/scopy-instability-exam-guide', 'Instability examination'),
+      link('/topic/scopy-cuff-exam-guide', 'Cuff and impingement examination'),
+      link('/topic/scopy-biceps-slap-exam-guide', 'Biceps, SLAP and AC examination')
     ] },
     { id: 'examine', title: 'Look, feel, move', blocks: [
       facts(

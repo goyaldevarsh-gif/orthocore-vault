@@ -216,7 +216,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-stability', 'How the shoulder stays stable and moves', 'Labrum, ligaments, capsule, cuff, scapula and rhythm', 'scopy-shoulder-stability-guide']
     ]),
     cat('scopy-shoulder-assess', 'Assessment', [
-      ['scopy-s-pain', 'Approach to shoulder pain', 'History by age, five common diagnoses, inspection, motion, neck versus shoulder', 'scopy-shoulder-pain-guide']
+      ['scopy-s-pain', 'Approach to shoulder pain', 'History by age, five common diagnoses, inspection, motion, neck versus shoulder', 'scopy-shoulder-pain-guide'],
+      ['scopy-s-cuff-exam', 'Cuff and impingement examination', 'Neer, Hawkins, full can, lag signs, lift-off, belly press, bear hug', 'scopy-cuff-exam-guide'],
+      ['scopy-s-biceps-exam', 'Biceps, SLAP and AC examination', 'Speed, Yergason, Popeye, O’Brien, crank, cross-body adduction', 'scopy-biceps-slap-exam-guide'],
+      ['scopy-s-instab-exam', 'Instability examination', 'Apprehension, relocation, jerk, load and shift, sulcus, laxity versus instability', 'scopy-instability-exam-guide'],
+      ['scopy-s-dyskinesis', 'Scapular dyskinesis and the overhead athlete', 'Throwing phases, GIRD, SICK scapula, internal impingement, rehab', 'scopy-dyskinesis-guide']
     ])
   ] }
 ];
