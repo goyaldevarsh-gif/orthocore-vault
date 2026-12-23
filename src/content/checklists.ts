@@ -112,9 +112,49 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'Blood', items: ['ESR and CRP (raised for weeks after surgery, so read early values with care)'] },
       { title: 'Aspirate the joint', items: ['Cell count and neutrophil percentage', 'Culture, ideally before any antibiotic', 'Leucocyte esterase, alpha-defensin, synovial CRP if available'] },
       { title: 'At surgery', items: ['Several tissue samples for culture', 'Histology of periprosthetic tissue', 'Sonication of removed implants if available', 'Look for a sinus tract and purulence'] },
-      { title: 'Decide', items: ['Apply MSIS 2011 and ICM 2018 (see the tools)', 'Classify by timing (Tsukayama)', 'Plan with the infection team: debridement with implant retention or exchange'] }
+      { title: 'Decide', items: ['Apply EBJIS 2021 or ICM 2018 (see the tools)', 'Classify by timing (Tsukayama)', 'Plan with the infection team: debridement with implant retention or exchange'] }
     ],
-    refs: ['parvizi-pji-2014', 'parvizi-icm-2018'], check: ['MSIS items and the timing types were read in Springer & Parvizi. The test list follows the project owner’s infection tool list. EBJIS 2021 criteria were not added because no source was supplied.']
+    refs: ['parvizi-pji-2014', 'parvizi-icm-2018', 'ebjis-2021'], check: ['MSIS items and the timing types were read in Springer & Parvizi. The test list follows the project owner’s infection tool list.']
+  },
+  {
+    id: 'dair', title: 'DAIR: wash and keep the implant', sub: 'Before, during and after', joint: 'both',
+    sections: [
+      { title: 'Is it the right patient?', items: ['Early after surgery, or sudden and short symptoms', 'Implant firm on film', 'Skin good, no sinus', 'Germ known, or the infection team agrees'] },
+      { title: 'Before', items: ['Joint fluid taken before any antibiotic, if the patient is stable', 'Implant names known, new insert, liner and head in all sizes', 'Full revision set in the room, if a part is loose', 'Consent: infection may come back, a bigger operation may follow'] },
+      { title: 'In theatre', items: ['Fluid and at least 5 tissue samples', 'Moving parts out, back of the joint reached', 'All infected tissue removed until it bleeds', 'Every fixed part tested for loosening', 'Wash, new gloves, drapes and tools, then new parts'] },
+      { title: 'After', items: ['Antibiotic plan written with the infection team, and a date to review it', 'Wound looked at early: a leaking wound goes back', 'Film and CRP at follow-up'] }
+    ],
+    refs: ['boa-specs-pji-2024', 'boast-pji-2023', 'parvizi-pji-2014', 'insall-6e-ch172'], check: ['Summarises our PJI treatment page. Time limits for DAIR differ between sources and are discussed there. No doses are given.']
+  },
+  {
+    id: 'revision-tkr-planning', title: 'Revision TKR planning', sub: 'Reason, tools, bone, backup', joint: 'knee',
+    sections: [
+      { title: 'Reason', items: ['Cause of failure written in one line', 'Infection tested: CRP, ESR, joint fluid', 'Old operation notes and implant stickers found'] },
+      { title: 'Patient', items: ['Scars, skin, pulses', 'Movement, lag, and stability in straight and in bend', 'Patella: height, bone, tracking'] },
+      { title: 'Films', items: ['Standing AP, lateral, skyline, long leg film', 'AORI class for femur and tibia, one level worse expected', 'Joint line compared with the other knee', 'Shafts templated: length, width, offset'] },
+      { title: 'Order', items: ['Extraction tools of that maker, thin osteotomes, small saw, wire saw, burr', 'Blocks, stems (offset too), cones or sleeves', 'Semi-constrained insert and a hinge', 'Cement, cables, graft, blood', 'Plan for exposure: snip, tubercle osteotomy'] }
+    ],
+    refs: ['rodriguez-merchan-revision-2015', 'insall-6e-ch171'], check: ['Summarises our Revision TKR page (Rodríguez-Merchán ch. 2, Insall & Scott ch. 171).']
+  },
+  {
+    id: 'revision-thr-planning', title: 'Revision THR planning', sub: 'Cup, stem, bone, backup', joint: 'hip',
+    sections: [
+      { title: 'Reason', items: ['Pain place and start-up pain fit the finding', 'Infection tested: CRP, ESR, joint fluid if in doubt', 'Old notes: cup, liner, head size, taper'] },
+      { title: 'Patient', items: ['Old scars and approach', 'Leg length, abductors, sciatic nerve written down', 'Any dislocation before, and the direction'] },
+      { title: 'Films', items: ['Pelvis AP and whole femur in two planes', 'Paprosky class for cup and stem', 'CT if there is a big hole or a possible pelvic break', 'Cement or cup inside the pelvis: vessels studied', 'Osteotomy length measured, shaft left below it'] },
+      { title: 'Order', items: ['Head and stem extractors, curved cup blades, flexible osteotomes, trephines, burr', 'Porous cups, screws, augments, cage', 'Long and tapered fluted stems', 'Large heads, dual mobility, constrained liner', 'Cables, plates, graft, blood'] }
+    ],
+    refs: ['campbell-2021-ch3', 'rodriguez-merchan-revision-2015'], check: ['Summarises our Revision THR page (Campbell ch. 3, pp. 286–321; Rodríguez-Merchán ch. 5).']
+  },
+  {
+    id: 'safe-discharge', title: 'Ready to go home', sub: 'After a knee or hip replacement', joint: 'both',
+    sections: [
+      { title: 'Patient', items: ['Pain controlled with tablets', 'Walks safely with an aid, manages the toilet and the stairs at home', 'Eats, drinks, passes urine', 'Wound dry, observations normal, clear mind'] },
+      { title: 'Limb', items: ['Nerves and pulses checked and written down', 'Film after surgery seen by the team', 'Hip: knows the movements to avoid, if your team uses precautions', 'Knee: knows how to work on full straightening'] },
+      { title: 'Papers', items: ['Clot prevention: drug, dose and last day written', 'Old medicines: what to restart and when', 'Dates for wound check, physiotherapy and clinic', 'Implant names and side given to the patient'] },
+      { title: 'Knows when to call', items: ['Leaking or red wound, fever', 'New calf pain, chest pain or breathlessness', 'Fall, sudden pain, short or turned leg', 'A phone number that is answered'] }
+    ],
+    refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'nice-ng157'], check: ['Built from our rehabilitation, clot prevention and follow-up pages and standard practice. Not a published list. Use your unit’s discharge criteria.']
   }
 ];
 

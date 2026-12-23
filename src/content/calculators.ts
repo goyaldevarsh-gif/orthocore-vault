@@ -572,6 +572,7 @@ export function charlson(v: Values): CalcResult | null {
 const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => boolean): Field => ({ id, kind: 'yesno', label, help, showIf });
 
 import { EXTRA_CALCULATORS } from './calculators-extra';
+import { JOINT_CALCULATORS } from './calculators-joint';
 const CORE_CALCULATORS: Calculator[] = [
   {
     id: 'mess', title: 'Mangled Extremity Severity Score (MESS)', sub: 'Salvage or amputation discussion in severe limb trauma', group: 'trauma',
@@ -866,7 +867,7 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('scrp', 'Synovial CRP over 6.9 mg/L?', 'Worth 1 point.')
     ],
     compute: icm2018, refs: ['parvizi-icm-2018'],
-    check: ['Thresholds and weights (2, 1, 3, 3, 2, 1; infected at 6 or more, possible 2 to 5, not infected 0 to 1) are from memory of Parvizi 2018 and were not read in a supplied source. Check the paper before use.'],
+    check: ['Checked against the ICM 2018 table printed in Campbell (2021) ch. 3, p. 274: serum CRP or D-dimer 2, ESR 1, synovial cells 3, alpha-defensin 3, neutrophils 2, infected at 6 or more. Two points differ there: the neutrophil limit is 70% (here 80%, as in the 2018 paper), and the middle band is 3 to 5 (here 2 to 5). Synovial CRP (1 point) is not in that table and is from memory of the paper.'],
     caveat: 'Serum markers stay raised for weeks after surgery, so read early postoperative values with care.'
   },
   {
@@ -959,7 +960,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));

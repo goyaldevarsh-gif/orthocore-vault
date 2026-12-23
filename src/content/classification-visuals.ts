@@ -32,5 +32,22 @@ export const VISUALS: Record<string, Visual> = {
   'delee-charnley': { hook: 'Three zones across the cup, outside to inside: I, II, III.', figures: [{ src: 'figures/cls-gruen-delee.webp', caption: 'B, the three DeLee–Charnley zones of the cup. A shows the Gruen zones of the stem.', credit: HIP('3.134', '278', '(Redrawn from Amstutz HC, Smith RK, J Bone Joint Surg 61A:1161, 1979.)') }] },
   brooker: { hook: 'Islands, spurs with a gap of 1 cm or more, spurs with a gap under 1 cm, then a bridge.', figures: [{ src: 'figures/cls-brooker.webp', caption: 'Brooker classes I to IV: the bone (blue) grows from islands to a bridge between pelvis and femur.', credit: 'Courtesy: Varshney MK, ed. Essential Orthopedics: Principles and Practice (Jaypee Brothers, 2016), chapter 66, Fig. 12, p. 1207.' }] },
   tsukayama: { hook: 'Cultures at surgery (I), early (II), sudden and late (III), slow and late (IV).' },
-  'asa-ps': { hook: 'I healthy, II mild disease, III severe but stable, IV threat to life, V dying, VI donor.' }
+  'asa-ps': { hook: 'I healthy, II mild disease, III severe but stable, IV threat to life, V dying, VI donor.' },
+  'ebjis-levels': { hook: 'Traffic light: quiet, two hints, one proof.' },
+  'morgan-jones-zones': { hook: 'Surface, funnel, tube. Two of three must hold.', figures: [{ src: 'figures/rev-2-9.webp', caption: 'A, bone lost in zone 1. B and C, a sleeve holds in zone 2 and a stem in zone 3.', credit: REV('2.9', '23') }] },
+  'rand-tibia': { hook: 'Small hole, big hole, rim gone.', figures: [{ src: 'figures/campbell-7-53.webp', caption: 'A, rim intact (types I and II). B, rim lost (type III).', credit: KNEE('7.53', '450') }] },
+  'tibial-loss-patterns': { hook: 'Flat, step, slope, cone, tilted cone, hole.', figures: [{ src: 'figures/insall-171-20.webp', caption: 'The six patterns, A to F.', credit: 'Courtesy: Insall & Scott Surgery of the Knee, 6th ed. (Elsevier, 2018), chapter 171, Figure 171.20, p. 1908.' }] },
+  'berry-discontinuity': { hook: 'a: some bone. b: little bone. c: burnt bone.', figures: [{ src: 'figures/camp-hip-3-175.webp', caption: 'Discontinuity after radiation (type IVc). A, crack through the posterior column. B, cage and graft.', credit: HIP('3.175', '309') }] },
+  'cemented-stem-loosening': { hook: 'Moved is definite. All around is probable. More than half is possible.', figures: [{ src: 'figures/camp-hip-3-137.webp', caption: 'Definite: the stem has moved down.', credit: HIP('3.137', '279') }] },
+  'vancouver-intraop': { hook: 'Letter: how far down. Number: hole, crack, shifted.', figures: [{ src: 'figures/cls-vancouver.webp', caption: 'Vancouver types A, B and C, each with subtypes 1 to 3 for fractures during surgery.', credit: HIP('3.118', '265', '(Redrawn from Greidanus NV et al., Instr Course Lect 52:309, 2003.)') }] },
+  'wera-instability': { hook: 'Cup, stem, muscle, hit, wear, unknown.', figures: [{ src: 'figures/camp-hip-3-116.webp', caption: 'Type IV: a spur in front (arrow) pushes the head out behind. The cup also faced too little forward (type I).', credit: HIP('3.116', '262') }] },
+  'khanuja-stems': { hook: '1 flat, 2 wedge, 3 cone, 4 full coat, 5 parts, 6 curved.', figures: [
+    { src: 'figures/camp-hip-3-21-taperloc.webp', caption: 'Type 1, single wedge.', credit: HIP('3.21', '190') },
+    { src: 'figures/camp-hip-3-22-synergy.webp', caption: 'Type 2, double wedge.', credit: HIP('3.22', '191') },
+    { src: 'figures/camp-hip-3-23-restoration.webp', caption: 'Type 3B, round cone with flutes.', credit: HIP('3.23', '191') },
+    { src: 'figures/camp-hip-3-24-alloclassic.webp', caption: 'Type 3C, square.', credit: HIP('3.24', '191') },
+    { src: 'figures/camp-hip-3-25-aml.webp', caption: 'Type 4, extensively coated.', credit: HIP('3.25', '191') },
+    { src: 'figures/camp-hip-3-26-srom.webp', caption: 'Type 5, modular.', credit: HIP('3.26', '192') },
+    { src: 'figures/camp-hip-3-27-anato.webp', caption: 'Type 6, anatomic.', credit: HIP('3.27', '192') }
+  ] }
 };

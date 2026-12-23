@@ -1628,6 +1628,21 @@ export const REFERENCES: Reference[] = [
     id: 'mhra-mom-2017', short: 'MHRA metal-on-metal alert 2017', kind: 'guideline', year: 2017,
     citation: 'Medicines and Healthcare products Regulatory Agency. All metal-on-metal (MoM) hip replacements: updated advice for follow-up of patients. MDA/2017/018. 29 June 2017.',
     url: 'https://www.gov.uk/drug-device-alerts/all-metal-on-metal-mom-hip-replacements-updated-advice-for-follow-up-of-patients'
+  },
+  {
+    id: 'tornero-2015', short: 'KLIC score, Tornero 2015', kind: 'trial', year: 2015,
+    citation: 'Tornero E, Morata L, Martínez-Pastor JC, et al. KLIC-score for predicting early failure in prosthetic joint infections treated with debridement, implant retention and antibiotics. Clin Microbiol Infect. 2015;21:786.e9–786.e17. doi:10.1016/j.cmi.2015.04.012.',
+    url: 'https://doi.org/10.1016/j.cmi.2015.04.012'
+  },
+  {
+    id: 'wouthuyzen-2019', short: 'CRIME80 score, Wouthuyzen-Bakker 2019', kind: 'trial', year: 2019,
+    citation: 'Wouthuyzen-Bakker M, Sebillotte M, Lomas J, et al. Clinical outcome and risk factors for failure in late acute prosthetic joint infections treated with debridement and implant retention. J Infect. 2019;78(1):40–47.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/30092305/'
+  },
+  {
+    id: 'contente-2025', short: 'KLIC and CRIME80 tested, 2025', kind: 'trial', year: 2025,
+    citation: 'Contente J, Ferreira C, Silva M, Madeira G, Ribau A, Sousa R. Are KLIC and CRIME-80 scores useful to assist decision-making initially or at the moment of repeat DAIR? A retrospective study. J Bone Jt Infect. 2025;10(5):403–410. doi:10.5194/jbji-10-403-2025.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12604571/'
   }
 ];
 
