@@ -113,8 +113,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['complex-primary', 'Complex primary arthroplasty', 'Deformity and bone loss', 'complex-primary-guide'],
       ['revision-tkr', 'Revision TKR', 'Stems, augments, cones, sleeves and constraint', 'revision-tkr-guide'],
       ['revision-thr', 'Revision THR', 'Acetabular and femoral reconstruction', 'revision-thr-guide'],
-      ['followup-surveillance', 'Arthroplasty follow-up and surveillance'],
-      ['integrated-cases', 'Integrated case discussions', 'Clinical and surgical cases']
+      ['followup-surveillance', 'Arthroplasty follow-up and surveillance', '', 'followup-surveillance-guide'],
+      ['integrated-cases', 'Integrated case discussions', 'Clinical and surgical cases', 'integrated-cases-guide']
     ])
   ] }
 ];
