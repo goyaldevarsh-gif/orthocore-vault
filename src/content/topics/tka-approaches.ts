@@ -67,18 +67,11 @@ export const tkaApproaches: Topic = {
           ['Subvastus', 'Lifts the whole vastus medialis', 'Leaves the extensor mechanism intact', 'Obesity, previous surgery, low patella'],
           ['Trivector', 'Cuts vastus medialis fibres 1.5 to 2 cm medial to the tendon', 'Spares the tendon', 'Little evidence'],
           ['Lateral parapatellar', 'Lateral edge of the tendon', 'Reaches the tight side of a fixed valgus knee', 'Fixed varus. Patella is hard to move medially']
-        ], credit: 'Campbell ch. 7, pp. 436–438; Insall & Scott ch. 149, pp. 1652–1660; Scott ch. 2.' },
-        { t: 'ifthen', title: 'Which approach?', items: [
-          { if: 'Ordinary primary knee', then: 'Medial parapatellar' },
-          { if: 'Slim, mobile knee, small deformity', then: 'Any of the medial approaches', why: 'Use the one that lets you see the whole joint.' },
-          { if: 'Obese, muscular or stiff', then: 'Medial parapatellar, full length' },
-          { if: 'Fixed valgus', then: 'Medial parapatellar, or lateral if you are trained in it' },
-          { if: 'Several parallel scars', then: 'Most lateral usable scar', why: 'Raise the medial flap deep to the fascia.' }
-        ], credit: 'Campbell ch. 7, p. 436; Insall & Scott ch. 149; Scott ch. 2.' }
+        ], credit: 'Campbell ch. 7, pp. 436–438; Insall & Scott ch. 149, pp. 1652–1660; Scott ch. 2.' }
       ]
     },
     {
-      kind: 'guide', id: 'look-first', title: 'Look before you cut',
+      kind: 'guide', id: 'look-first', title: 'Look first, then choose the approach',
       quick: [
         { t: 'list', items: [
           'Scars: draw them all. Old transverse scars and direct medial or lateral scars can usually be ignored (Campbell).',
@@ -92,6 +85,13 @@ export const tkaApproaches: Topic = {
           'Revision: a well-fixed tibial stem or a very low patella may need a tibial tubercle osteotomy. Plan it on the film.'
         ] },
         { t: 'figure', src: 'figures/insall-149-1-blood-supply.webp', caption: 'Blood supply. A, skin vessels run deep to the fascia, so raise flaps deep to it. B, vessels to the skin. C, the ring of vessels around the patella.', credit: INSALL('149.1', '1653', '(A and B redrawn from Younger AS et al., J Am Acad Orthop Surg 1998;6:55.)') },
+        { t: 'ifthen', title: 'Which approach?', items: [
+          { if: 'Ordinary primary knee', then: 'Medial parapatellar' },
+          { if: 'Slim, mobile knee, small deformity', then: 'Any of the medial approaches', why: 'Use the one that lets you see the whole joint.' },
+          { if: 'Obese, muscular or stiff', then: 'Medial parapatellar, full length' },
+          { if: 'Fixed valgus', then: 'Medial parapatellar, or lateral if you are trained in it' },
+          { if: 'Several parallel scars', then: 'Most lateral usable scar', why: 'Raise the medial flap deep to the fascia.' }
+        ], credit: 'Campbell ch. 7, p. 436; Insall & Scott ch. 149; Scott ch. 2.' },
         { t: 'why', text: 'A medial arthrotomy cuts the medial genicular vessels, and the lateral inferior genicular artery is lost with the lateral meniscus. The lateral superior genicular artery may be the main vessel left to the patella. Protect it if you do a lateral release.' }
       ]
     },

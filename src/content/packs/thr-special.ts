@@ -66,27 +66,30 @@ export const thrSpecial = pack({
         ['Ream more from the back wall', 'The front wall is thin.', 'In soft bone run the last reamer in reverse. It presses the bone and does not remove it.'],
         ['Small cup, screws, small head', '40 mm or less may be needed. 22 mm head.', 'So that enough plastic is left.'],
         ['Femur: correct the twist', 'Turn a modular stem inside its sleeve.', 'Following the natural neck gives too much anteversion, and the hip goes out in front.'])
-      ,
+    ], more: [
+      link('/classifications/crowe', 'Crowe classification'),
+      link('/classifications/hartofilakidis', 'Hartofilakidis classification')
+    ] },
+    { id: 'ddh-bone', title: 'Dysplasia: missing bone, high hip', blocks: [
+      p('Two problems stay after the true socket is found: the roof is missing, or the femur will not come down.'),
+      ifthen('Bone missing above the cup', [
+        ['Up to about 1 cm higher, but still deep', 'Accept it', 'No loosening in one series with 1 cm. Lateral position is what wears out.'],
+        ['More of the cup is open', 'Graft from the femoral head, fixed with screws', 'Put it in line with the load.'],
+        ['Cup would sit in the false socket', 'No', 'Leg stays short and the cup loosens earlier.']
+      ], 'Campbell ch. 3, pp. 236–238.'),
+      p('High dislocation: when the cup is low and the femur is high, something must give. Cut a piece out of the femur just below the lesser trochanter. This protects the nerve and corrects the twist in one step.'),
+      fig('camp-hip-3-91-subtroch', 'Shortening. A, cut below the lesser trochanter. B, cup in the true socket. C, trial, pull, and remove the overlap. D, turn and join over the stem.', CAMPBELL('3.91', '240'))
+    ], more: [
+      fig('camp-hip-3-87-ddh-graft', 'Graft from the patient’s own head covers about 30% of the cup. United at 5 years.', CAMPBELL('3.87', '238')),
+      fig('camp-hip-3-86-ddh-false', 'What not to do: cup in the false socket. The leg stayed 4 cm short.', CAMPBELL('3.86', '238')),
       table('After an old pelvic osteotomy', ['Expect', 'So'], [
         ['Socket may face backwards more than it looks', 'Read the true walls and the ligament. Do not copy the old rim'],
         ['Scar, old screws, more bleeding', 'Longer operation, blood ready, screwdriver ready'],
         ['Dislocation and loosening lead the revisions', 'Check the cup angle twice'],
         ['More bone in the soft tissue afterwards', '13 of 29 hips in one series']
       ], 'Shapira 2021: 783 hips, complications 8.8% after osteotomy and 4.5% without; Czwojdziński 2025 for the last row.'),
-      ifthen('Bone missing above the cup', [
-        ['Up to about 1 cm higher, but still deep', 'Accept it', 'No loosening in one series with 1 cm. Lateral position is what wears out.'],
-        ['More of the cup is open', 'Graft from the femoral head, fixed with screws', 'Put it in line with the load.'],
-        ['Cup would sit in the false socket', 'No', 'Leg stays short and the cup loosens earlier.']
-      ], 'Campbell ch. 3, pp. 236–238.')
-    ], more: [
-      fig('camp-hip-3-87-ddh-graft', 'Graft from the patient’s own head covers about 30% of the cup. United at 5 years.', CAMPBELL('3.87', '238')),
-      fig('camp-hip-3-86-ddh-false', 'What not to do: cup in the false socket. The leg stayed 4 cm short.', CAMPBELL('3.86', '238')),
-      p('High dislocation: when the cup is low and the femur is high, something must give. Cut a piece out of the femur just below the lesser trochanter. This protects the nerve and corrects the twist in one step.'),
-      fig('camp-hip-3-91-subtroch', 'Shortening. A, cut below the lesser trochanter. B, cup in the true socket. C, trial, pull, and remove the overlap. D, turn and join over the stem.', CAMPBELL('3.91', '240')),
       fig('camp-hip-3-92-subtroch-xray', 'Both sides done. 6 cm of femur removed, legs still 3 cm longer.', CAMPBELL('3.92', '241')),
-      fig('camp-hip-3-93-troch-imp', 'Little offset: the trochanter hits the pelvis. More offset gave the movement back.', CAMPBELL('3.93', '242')),
-      link('/classifications/crowe', 'Crowe classification'),
-      link('/classifications/hartofilakidis', 'Hartofilakidis classification')
+      fig('camp-hip-3-93-troch-imp', 'Little offset: the trochanter hits the pelvis. More offset gave the movement back.', CAMPBELL('3.93', '242'))
     ] },
     { id: 'protrusio', title: 'Protrusio', blocks: [
       p('The head has pushed the floor of the socket into the pelvis. The mouth of the socket is now narrower than the inside, like an hourglass.'),
