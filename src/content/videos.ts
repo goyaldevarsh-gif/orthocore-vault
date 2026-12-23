@@ -70,10 +70,13 @@ export const VIDEOS: Video[] = [
   { id: 'sonosite-acb-ipack', title: 'Adductor canal and iPACK block with ultrasound', by: 'Teames R (John Peter Smith Hospital, Fort Worth)', source: 'FUJIFILM Sonosite webinar', url: 'https://www.sonosite.com/webinars/ultrasound-guided-adductor-canal-and-ipack-blocks-knee-surgery', access: 'free', note: 'From an ultrasound maker, and the speaker is paid by it. Watch it for the technique', topics: ['anaesthesia-eras-guide'] },
   { id: 'aaos-daa-instability', title: 'Anterior approach THR: how to keep it stable', by: 'Authors not named on the open page, 2021', source: OVT, url: aaos(23247), access: 'login', note: '20 min. Plan, capsule, cup, test', topics: ['instability-dislocation-guide', 'thr-stability-guide'] },
   { id: 'aaos-dual-mobility', title: 'Dual mobility THR to lower the risk of dislocation', by: 'Authors not named on the open page', source: OVT, url: aaos(21587), access: 'login', note: 'One implant, 91 patients, followed 6 years', topics: ['instability-dislocation-guide', 'thr-bearings-guide', 'adv-dual-mobility-guide'] },
-  { id: 'aaos-rev-tka-case', title: 'Case: revision TKR, discussed from start to end', by: 'Do A (Boston University), 2024', source: OVT, url: aaos(27099), access: 'login', note: '23 min', topics: ['integrated-cases-guide', 'revision-tkr-guide'] }
+  { id: 'aaos-rev-tka-case', title: 'Case: revision TKR, discussed from start to end', by: 'Do A (Boston University), 2024', source: OVT, url: aaos(27099), access: 'login', note: '23 min', topics: ['integrated-cases-guide', 'revision-tkr-guide'] },
+  /* Arthroscopy */
+  { id: 'eats-beach-chair', title: 'Shoulder arthroscopy in the beach chair position', by: 'Higgins JD, Frank RM, Hamamoto JT, Provencher MT, Romeo AA, Verma NN (Rush University), 2017', source: 'Arthroscopy Techniques, on PubMed Central', url: pmc('5621929'), access: 'free', note: '3 min. Narrated set-up: table, head, arm holder, portal marking', topics: ['scopy-positioning-guide'] },
+  { id: 'eats-diagnostic-shoulder', title: 'Diagnostic shoulder arthroscopy, step by step', by: 'Crimmins IM, Mulcahey MK, O’Brien MJ (Tulane), 2019', source: 'Arthroscopy Techniques, on PubMed Central', url: pmc('6551420'), access: 'free', note: 'About 4 min. The glenoid circle, the humeral circle and the subacromial space', topics: ['scopy-portals-guide'] },
 ];
 
-export interface VideoGroup { joint: 'knee' | 'hip' | 'both'; title: string; ids: string[] }
+export interface VideoGroup { joint: 'knee' | 'hip' | 'both' | 'scopy'; title: string; ids: string[] }
 
 /** The video library: every video sits in exactly one group. The order is the order of the page. */
 export const VIDEO_GROUPS: VideoGroup[] = [
@@ -89,6 +92,7 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'hip', title: 'Difficult hips', ids: ['jbjs-hemi', 'aaos-crowe4', 'aaos-perthes', 'aaos-protrusio', 'aaos-pao', 'aaos-3d-pelvis'] },
   { joint: 'hip', title: 'Revision', ids: ['jbjs-eto', 'aaos-rev-posterior', 'aaos-cement-in-cement', 'jbjs-impaction'] },
   { joint: 'both', title: 'Infection and fracture', ids: ['jbjs-spacer', 'aaos-spacer-static', 'aaos-hip-one-stage', 'aaos-uka-pji', 'aaos-interprosthetic'] },
+  { joint: 'scopy', title: 'Shoulder arthroscopy: set-up and survey', ids: ['eats-beach-chair', 'eats-diagnostic-shoulder'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
   { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
 ];

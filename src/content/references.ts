@@ -2171,6 +2171,57 @@ export const REFERENCES: Reference[] = [
     id: 'shapira-2021', short: 'Shapira, J Orthop 2021', kind: 'review', year: 2021,
     citation: 'Shapira J, Annin S, Rosinsky PJ, Maldonado DR, Lall AC, Domb BG. Total hip arthroplasty after pelvic osteotomy for acetabular dysplasia: A systematic review. J Orthop. 2021;25:112–119. Full text: PMC8113803.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8113803/'
+  },
+  // ---------- Arthroscopy ----------
+  {
+    id: 'aana-knee-ch1', short: 'AANA Knee, ch. 1', kind: 'textbook', year: 2016,
+    citation: 'Goradia VK. Knee arthroscopy: setup, diagnosis, portals, and approaches. In: Sgaglione NA, Lubowitz JH, Provencher MT, eds. The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 1, pp. 3–22.'
+  },
+  {
+    id: 'aana-knee-book', short: 'AANA Knee (chapters named in text)', kind: 'textbook', year: 2016,
+    citation: 'Sgaglione NA, Lubowitz JH, Provencher MT, eds. The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 3 (popliteal cysts), 4 (tibial plateau fractures), 6 (meniscal resection), 7 (meniscal repair).'
+  },
+  {
+    id: 'aana-shoulder-ch1', short: 'AANA Shoulder, ch. 1', kind: 'textbook', year: 2016,
+    citation: 'Pedowitz RA. Arthroscopic knot tying. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 1, pp. 1–11.'
+  },
+  {
+    id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
+    citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
+  },
+  {
+    id: 'atlas-knee-ch1', short: 'Atlas of Knee Arthroscopy, ch. 1', kind: 'textbook', year: 2015,
+    citation: 'Vermesan D, Prejbeanu R. Operating setup and normal anatomy. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. London: Springer; 2015: chapter 1, pp. 1–18. doi:10.1007/978-1-4471-6593-4_1.'
+  },
+  {
+    id: 'mcdermott-2023', short: 'McDermott, Clin Shoulder Elb 2023', kind: 'review', year: 2023,
+    citation: 'McDermott ER, Tennent DJ, Song DJ. Improving visualization in shoulder arthroscopy. Clin Shoulder Elb. 2023;26(4):455–461. doi:10.5397/cise.2022.01291. Full text (CC BY-NC): PMC10698137.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10698137/'
+  },
+  {
+    id: 'vier-2019', short: 'Vier, Patient Saf Surg 2019 (case report)', kind: 'review', year: 2019,
+    citation: 'Vier BR, Mombell KW, Gagliano EL, King NM, McDonald LS. Extravasation of fluid in arthroscopic shoulder surgery requiring prolonged intubation: a case report. Patient Saf Surg. 2019;13:21. doi:10.1186/s13037-019-0202-8. Full text (CC BY 4.0): PMC6560911.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6560911/'
+  },
+  {
+    id: 'siemieniuk-2017', short: 'Siemieniuk, BMJ 2017 (Rapid Recommendation)', kind: 'guideline', year: 2017,
+    citation: 'Siemieniuk RAC, Harris IA, Agoritsas T, et al. Arthroscopic surgery for degenerative knee arthritis and meniscal tears: a clinical practice guideline. BMJ. 2017;357:j1982. doi:10.1136/bmj.j1982. Full text (CC BY-NC): PMC5426368.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5426368/'
+  },
+  {
+    id: 'kanto-2025', short: 'Kanto, BMJ 2025 (FIMPACT 10 years)', kind: 'trial', year: 2025,
+    citation: 'Kanto K, Bäck M, Ibounig T, et al. Arthroscopic subacromial decompression versus placebo surgery for subacromial pain syndrome: 10 year follow-up of the FIMPACT randomised, placebo surgery controlled trial. BMJ. 2025;391:e086201. doi:10.1136/bmj-2025-086201. Full text (CC BY): PMC12670246.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246/'
+  },
+  {
+    id: 'higgins-2017', short: 'Higgins, Arthrosc Tech 2017', kind: 'reference', year: 2017,
+    citation: 'Higgins JD, Frank RM, Hamamoto JT, Provencher MT, Romeo AA, Verma NN. Shoulder arthroscopy in the beach chair position. Arthrosc Tech. 2017;6(4):e1153–e1158. doi:10.1016/j.eats.2017.04.002. Full text and video (CC BY-NC-ND): PMC5621929.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5621929/'
+  },
+  {
+    id: 'crimmins-2019', short: 'Crimmins, Arthrosc Tech 2019', kind: 'reference', year: 2019,
+    citation: 'Crimmins IM, Mulcahey MK, O’Brien MJ. Diagnostic shoulder arthroscopy: surgical technique. Arthrosc Tech. 2019;8(5):e443–e449. doi:10.1016/j.eats.2018.12.003. Full text and video (CC BY-NC-ND): PMC6551420.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6551420/'
   }
 ];
 

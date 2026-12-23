@@ -12,13 +12,15 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export interface CurriculumSection { id: string; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
+export type Group = 'arthroplasty' | 'arthroscopy';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }];
+export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
 const cat = (id: string, title: string, rows: Row[]): CurriculumCategory => ({ id, title, topics: rows.map(([tid, t, note, ...pages]) => ({ id: tid, title: t, ...(note ? { note } : {}), ...(pages.length ? { pages } : {}) })) });
 
 export const CURRICULUM: CurriculumSection[] = [
-  { id: 'knee', no: '01', title: 'Knee Arthroplasty', icon: 'Disc', rules: { page: 'tkr-commandments', title: 'Commandments of TKR' }, categories: [
+  { id: 'knee', group: 'arthroplasty', no: '01', title: 'Knee Arthroplasty', icon: 'Disc', rules: { page: 'tkr-commandments', title: 'Commandments of TKR' }, categories: [
     cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
       ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy', 'knee-anatomy-guide'],
       ['knee-biomechanics', 'Knee biomechanics and kinematics', '', 'knee-biomechanics-guide'],
@@ -52,7 +54,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['adv-uka', 'Half knee (UKA) in depth', 'Selection, technique, failure and conversion', 'adv-uka-guide']
     ])
   ] },
-  { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', rules: { page: 'thr-commandments', title: 'Commandments of THR' }, categories: [
+  { id: 'hip', group: 'arthroplasty', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', rules: { page: 'thr-commandments', title: 'Commandments of THR' }, categories: [
     cat('hip-fundamentals', 'Fundamentals and clinical assessment', [
       ['hip-anatomy', 'Hip anatomy', 'Functional and surgical anatomy', 'hip-anatomy-guide'],
       ['hip-biomechanics', 'Hip biomechanics', 'Joint forces, offset, version and abductor mechanics', 'hip-biomechanics-guide'],
@@ -86,7 +88,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['adv-neck-femur', 'Neck of femur fracture', 'Fix, hemiarthroplasty or THR', 'adv-neck-femur-guide']
     ])
   ] },
-  { id: 'common', no: '03', title: 'Common to Hip and Knee', icon: 'Layers', categories: [
+  { id: 'common', group: 'arthroplasty', no: '03', title: 'Common to Hip and Knee', icon: 'Layers', categories: [
     cat('implant-science', 'Foundation and implant science', [
       ['comparative-anatomy', 'Comparative anatomy and biomechanics', 'Functional biomechanics of hip and knee', 'comparative-anatomy-guide'],
       ['alignment-deformity', 'Alignment and deformity', 'Principles and correction', 'alignment-deformity-guide'],
@@ -133,13 +135,25 @@ export const CURRICULUM: CurriculumSection[] = [
       ['adv-ra-as', 'Rheumatoid arthritis and ankylosing spondylitis', 'Medicines, soft bone, fused hip and stiff spine', 'adv-ra-as-guide'],
       ['adv-old-infection', 'Arthroplasty after old infection or TB', 'One stage or two, and how long the drugs', 'adv-old-infection-guide']
     ])
+  ] },
+  /* ---------- Arthroscopy ---------- */
+  { id: 'scopy-common', group: 'arthroscopy', no: '01', title: 'Common Foundations', icon: 'Layers', categories: [
+    cat('scopy-basics', 'Equipment, set-up and decisions', [
+      ['scopy-tower', 'The arthroscopy tower: scope, camera, light and video', 'Which scope, how to keep the picture upright, and what to check before you cut', 'scopy-tower-guide'],
+      ['scopy-fluid', 'Fluid, pump and swelling', 'Pressure, flow, bleeding and fluid that escapes into the tissues', 'scopy-fluid-guide'],
+      ['scopy-instruments', 'Instruments: shavers, burrs, punches, graspers and probes', 'Which tool for which job, and how to use a shaver safely', 'scopy-instruments-guide'],
+      ['scopy-sutures', 'Sutures, anchors and arthroscopic knots', 'Why knots fail and the rules that hold', 'scopy-sutures-anchors-guide'],
+      ['scopy-portals', 'Portals and the systematic survey', 'Knee and shoulder portals and the order of looking', 'scopy-portals-guide'],
+      ['scopy-positioning', 'Positioning, tourniquet and anaesthesia', 'Leg holder, beach chair, lateral, and what to pad', 'scopy-positioning-guide'],
+      ['scopy-choose', 'When arthroscopy helps and when it does not', 'The knee and shoulder trials, indications and what to tell the patient', 'scopy-choose-guide']
+    ])
   ] }
 ];
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
-/** All 84 topics in order. `n` is the topic's number, 1 to 84. */
+/** All topics in order. `n` is the topic's number inside its menu category (Arthroplasty or Arthroscopy). */
 export const PLACES: Place[] = CURRICULUM.flatMap((section) => section.categories.flatMap((category) => category.topics.map((topic) => ({ section, category, topic }))))
-  .map((p, i) => ({ ...p, n: i + 1 }));
+  .map((p, i, all) => ({ ...p, n: all.slice(0, i).filter((q) => q.section.group === p.section.group).length + 1 }));
 export const SECTION_BY_ID: Record<string, CurriculumSection> = Object.fromEntries(CURRICULUM.map((s) => [s.id, s]));
 export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map((p) => [p.topic.id, p]));
 /** Where a learning page sits. */

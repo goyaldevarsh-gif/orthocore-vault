@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon';
 import { StatusDot } from '../components/CurriculumNav';
 import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
 import { TOPIC_MAP } from '../content';
-import { CURRICULUM, isLive, PLACE_BY_ID, PLACES, SECTION_BY_ID, topicLink, topicsOf, type CurriculumSection } from '../content/curriculum';
+import { CURRICULUM, GROUPS, isLive, PLACE_BY_ID, PLACES, SECTION_BY_ID, topicLink, topicsOf, type CurriculumSection } from '../content/curriculum';
 import { useProgress, type Tally } from '../lib/progress';
 import { useStore } from '../lib/store';
 import { NotFound } from './Misc';
@@ -12,22 +12,29 @@ function Bar({ t }: { t: Tally }) {
   return <span className="cu-bar" role="img" aria-label={`${t.done} of ${t.live} written topics completed`}><i style={{ width: `${t.live ? (100 * t.done) / t.live : 0}%` }} /></span>;
 }
 
-/** The sections as rows. Used on Home and on Overview. */
+/** The sections as rows, under their menu category (Arthroplasty, Arthroscopy). Used on Home and on Overview. */
 export function SectionRows({ bars }: { bars?: boolean }) {
   const { tally } = useProgress();
   return (
-    <div className="list-card">
-      {CURRICULUM.map((s) => {
-        const t = tally(topicsOf(s));
-        return (
-          <Link key={s.id} to={`/section/${s.id}`} className="rowlink">
-            <span className="rowlink-icon"><Icon name={s.icon} size={20} /></span>
-            <span className="rowlink-body"><b>{s.title}</b><small>{t.live} of {t.total} topics ready{t.done ? ` · ${t.done} completed` : ''}</small>{bars && t.live > 0 && <Bar t={t} />}</span>
-            <Icon name="ChevronRight" size={18} className="chev" />
-          </Link>
-        );
-      })}
-    </div>
+    <>
+      {GROUPS.map((g) => (
+        <section key={g.id} aria-label={g.title}>
+          <h3 className="cu-group"><Icon name={g.icon} size={15} />{g.title}</h3>
+          <div className="list-card">
+            {CURRICULUM.filter((s) => s.group === g.id).map((s) => {
+              const t = tally(topicsOf(s));
+              return (
+                <Link key={s.id} to={`/section/${s.id}`} className="rowlink">
+                  <span className="rowlink-icon"><Icon name={s.icon} size={20} /></span>
+                  <span className="rowlink-body"><b>{s.title}</b><small>{t.live} of {t.total} topics ready{t.done ? ` · ${t.done} completed` : ''}</small>{bars && t.live > 0 && <Bar t={t} />}</span>
+                  <Icon name="ChevronRight" size={18} className="chev" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </>
   );
 }
 
@@ -35,7 +42,7 @@ export function OverviewPage() {
   const live = PLACES.filter((p) => isLive(p.topic)).length;
   return (
     <div className="page">
-      <PageHead title="Master Curriculum" sub={`Three sections, ${PLACES.length} topics. ${live} are ready to read, and more are added in batches.`} />
+      <PageHead title="Master Curriculum" sub={`Two categories, Arthroplasty and Arthroscopy, with ${PLACES.length} topics. ${live} are ready to read, and more are added in batches.`} />
       <SectionRows bars />
     </div>
   );
@@ -49,7 +56,7 @@ export function SectionPage() {
   if (!s) return <NotFound />;
   return (
     <div className="page">
-      <PageHead eyebrow={`Section ${s.no}`} title={s.title} />
+      <PageHead eyebrow={`${GROUPS.find((g) => g.id === s.group)!.title} · section ${s.no}`} title={s.title} />
       {s.rules && (
         <div className="list-card cu-rules">
           <Link to={`/topic/${s.rules.page}`} className="rowlink"><span className="rowlink-icon"><Icon name="Star" size={20} /></span><span className="rowlink-body"><b>{s.rules.title}</b><small>{TOPIC_MAP[s.rules.page].summary}</small></span><Icon name="ChevronRight" size={18} className="chev" /></Link>

@@ -1531,3 +1531,8 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 /* Word grades (Confirmed, Definite) need smaller letters than IIIA. */
 .cls-badge.word { font-size: 11px; padding: 4px 3px; }
 .cls-grade:has(.cls-badge.word) { grid-template-columns: 72px 1fr; }
+
+/* Menu categories: Arthroplasty and Arthroscopy */
+.cn-group, .cu-group { display: flex; align-items: center; gap: 7px; margin: 14px 0 4px; padding: 0 10px; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-d, var(--muted)); }
+.cu-group { padding: 0 2px; margin: 18px 0 8px; }
+.cn-l1 > li:first-child .cn-group { margin-top: 4px; }

@@ -4,9 +4,9 @@ import { CURRICULUM, isLive, pagesOf, PLACE_OF_PAGE, PLACES, searchCurriculum, t
 import { statusOf } from '../lib/progress';
 
 describe('master curriculum', () => {
-  it('has three sections and 84 topics in the agreed counts', () => {
-    expect(CURRICULUM.map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 24], ['hip', 24], ['common', 36]]);
-    expect(PLACES.length).toBe(84);
+  it('has three arthroplasty sections with 84 topics and the arthroscopy section', () => {
+    expect(CURRICULUM.map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 24], ['hip', 24], ['common', 36], ['scopy-common', 7]]);
+    expect(PLACES.length).toBe(91);
     const at = (n: number) => PLACES[n - 1].topic.id;
     expect([at(12), at(25), at(49), at(65), at(84)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'adv-old-infection']);
   });

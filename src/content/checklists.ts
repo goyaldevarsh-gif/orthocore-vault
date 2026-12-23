@@ -8,7 +8,7 @@ export interface Checklist {
   id: string;
   title: string;
   sub: string;
-  joint: 'knee' | 'hip' | 'both';
+  joint: 'knee' | 'hip' | 'both' | 'scopy';
   sections: { title: string; items: string[] }[];
   refs: string[];
   check?: string[];
@@ -155,6 +155,45 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'Knows when to call', items: ['Leaking or red wound, fever', 'New calf pain, chest pain or breathlessness', 'Fall, sudden pain, short or turned leg', 'A phone number that is answered'] }
     ],
     refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'nice-ng157'], check: ['Built from our rehabilitation, clot prevention and follow-up pages and standard practice. Not a published list. Use your unit’s discharge criteria.']
+  },
+  {
+    id: 'scopy-setup', title: 'Arthroscopy: before the first incision', sub: 'Room, equipment, patient and side. Knee and shoulder.', joint: 'scopy',
+    sections: [
+      { title: 'Before the day', items: ['VTE and anaesthetic risk identified and discussed in clinic', 'List of instruments and implants you need, and a second list of what you may need, given to theatre', 'Assistants and their roles told to theatre, and a short meeting with the team'] },
+      { title: 'Equipment', items: ['Scope, camera, light cord, pump and shaver connected and working', 'Spare camera and spare light cord in the room', '30° scope on the tray, and a 70° scope available', 'Probe, spinal needle, punches in several shapes, graspers, blades and burr, cautery', 'Cannulas of several sizes, and you know the smallest each instrument needs', 'Monitor at your eye level and every control visible'] },
+      { title: 'Patient', items: ['You saw the patient before sedation, history reviewed', 'Correct limb marked with your initials', 'Time-out before positioning', 'Table and holder set so every compartment can be reached', 'Other leg padded and hip flexed if in a holder (knee)', 'Head neutral, arms and knees padded, blood pressure plan agreed (beach chair)', 'Tourniquet decided and placed so the field is large enough'] },
+      { title: 'After draping', items: ['Initials visible on the right limb', 'Time-out again', 'Fluid and pump ready, and you know how your pump reads'] }
+    ],
+    refs: ['aana-knee-ch1', 'atlas-knee-ch1', 'higgins-2017'], check: ['Built from the pearls and pitfalls of AANA The Knee ch. 1, and from Atlas ch. 1 and Higgins 2017 for the shoulder. Not a published list. Use your hospital’s own safety checklist as well.']
+  },
+  {
+    id: 'scopy-knee-survey', title: 'Knee arthroscopy: look in this order', sub: 'A complete look before you treat the lesion', joint: 'scopy',
+    sections: [
+      { title: 'Enter', items: ['High anterolateral portal, sheath with a blunt obturator, knee extended to the suprapatellar pouch', 'Pump on at 30 to 40 mm Hg, suction only in bursts'] },
+      { title: 'Front and sides', items: ['Suprapatellar pouch', 'Lateral gutter', 'Patellofemoral joint, with the knee bent and straight', 'Medial gutter'] },
+      { title: 'Medial and notch', items: ['Medial compartment with gentle valgus', 'Back, middle and front of the medial meniscus', 'Whole medial femoral condyle cartilage, flexing and extending', 'ACL and PCL, and the ligamentum mucosum if it blocks the view'] },
+      { title: 'Lateral', items: ['Figure-4 position', 'Back horn, body and front horn of the lateral meniscus', 'Lateral femoral condyle'] },
+      { title: 'Work and finish', items: ['Anteromedial portal made with a spinal needle, under vision', 'Probe the menisci and the cruciates', 'Look behind the cruciates: posteromedial and posterolateral compartments', 'If the first look was limited, clear the block and look again', 'Irrigate, check no loose pieces remain', 'Close portals'] }
+    ],
+    refs: ['aana-knee-ch1', 'atlas-knee-ch1'], check: ['The order is the AANA author’s routine (ch. 1), with the Atlas ch. 1 additions. Both say any fixed routine works if you use it every time.']
+  },
+  {
+    id: 'scopy-shoulder-survey', title: 'Shoulder arthroscopy: the 14-point survey', sub: 'Glenoid circle, humeral circle, subacromial space', joint: 'scopy',
+    sections: [
+      { title: 'Glenoid circle (1 to 9)', items: ['1. Rotator interval, superior labrum and biceps anchor', '2. Long head of biceps, pulled into the joint with a probe', '3. Superior glenohumeral ligament', '4. Middle glenohumeral ligament, and variants', '5. Subscapularis tendon, with arm rotation', '6. Anteroinferior labrum', '7. Inferior glenohumeral ligament and axillary recess', '8. Posterior labrum', '9. Posterior superior labrum, and the peel-back test'] },
+      { title: 'Humeral circle (10 to 13)', items: ['10. Supraspinatus attachment', '11. Infraspinatus attachment', '12. Humeral head and bare area', '13. Capsule and its humeral attachment'] },
+      { title: 'Subacromial space (14)', items: ['14. Trocar under the acromion, then bursa, coracoacromial ligament and the cuff'] }
+    ],
+    refs: ['crimmins-2019'], check: ['From Crimmins et al, Arthrosc Tech 2019, based on the SCOI 15-point system. One author group, one method.']
+  },
+  {
+    id: 'scopy-knot', title: 'Arthroscopic knot: before and after', sub: 'The rules that decide whether the repair holds', joint: 'scopy',
+    sections: [
+      { title: 'Before you tie', items: ['The path of every suture rehearsed in your head', 'Only the two strands you will tie are in the cannula', 'The post slides in tissue and anchor, or you plan a nonsliding knot', 'A knot you know: one sliding, one nonsliding'] },
+      { title: 'While you tie', items: ['The loop is snug: slack taken out with the post limb', 'The assistant watches the loop on the monitor and calls a loose loop', 'The first knot is checked before any half-hitches are added', 'At least 3 reversed half-hitches on alternating posts', 'Every half-hitch seen going down'] },
+      { title: 'If it goes wrong', items: ['A knot locks in the cannula: stop pulling and free it without tension', 'The loop slips: keep tension on the post until the first hitch', 'Suture nicked or frayed: replace it'] }
+    ],
+    refs: ['aana-shoulder-ch1'], check: ['From AANA The Shoulder ch. 1 (Pedowitz), one author. The three-hitch rule is the chapter’s rule for every knee and shoulder repair.']
   }
 ];
 
