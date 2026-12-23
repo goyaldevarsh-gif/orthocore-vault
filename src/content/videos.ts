@@ -93,6 +93,8 @@ export const VIDEOS: Video[] = [
   { id: 'eats-pcl-quad', title: 'Quadriceps tendon autograft for PCL reconstruction', by: 'Germon V et al., 2023', source: ARTH, url: pmc('10265690'), access: 'free', note: 'Transseptal and posteromedial portals, right knee. Open-access licence CC BY', topics: ['scopy-pcl-guide'] },
   { id: 'eats-microfracture', title: 'Microfracture of a tibial plateau defect', by: 'Wang KC et al., 2017', source: ARTH, url: pmc('5793087'), access: 'free', note: 'With a lateral meniscal tear and a cartilage adjunct', topics: ['scopy-cartilage-choose-guide'] },
   { id: 'eats-oats', title: 'Osteochondral autograft transfer (OATS), arthroscopic', by: 'Rowland R et al., 2019', source: ARTH, url: pmc('6713909'), access: 'free', note: 'Defect on the medial femoral condyle, harvest from the sulcus terminalis', topics: ['scopy-cartilage-restore-guide'] },
+  { id: 'eats-mpfl-allograft', title: 'MPFL reconstruction with allograft, double bundle', by: 'Rosinski A et al., 2019', source: ARTH, url: pmc('6552203'), access: 'free', note: 'Scans, then the operation, right knee', topics: ['scopy-patella-surgery-guide'] },
+  { id: 'eats-mpfl-anchors', title: 'MPFL reconstruction with all-suture anchors', by: 'Su F et al., 2024', source: ARTH, url: pmc('10995641'), access: 'free', note: 'Time-stamped captions; starts with the diagnostic scope', topics: ['scopy-patella-surgery-guide'] },
   { id: 'yt-ebraheim-lachman', title: 'Lachman test for ACL injury', by: 'Nabil Ebraheim, MD (University of Toledo)', source: 'YouTube', url: 'https://www.youtube.com/watch?v=tf2xBJZFcg4', access: 'free', note: 'Found by search, not played: YouTube cannot be opened from our build environment. Title and channel are as the listing shows them.', topics: ['scopy-ligament-exam-guide'] },
   { id: 'yt-ebraheim-pivot', title: 'Pivot shift test: everything you need to know', by: 'Nabil Ebraheim, MD (University of Toledo)', source: 'YouTube', url: 'https://www.youtube.com/watch?v=cy20eA9qTlM', access: 'free', note: 'Found by search, not played: YouTube cannot be opened from our build environment. Title and channel are as the listing shows them.', topics: ['scopy-ligament-exam-guide'] },
   { id: 'yt-dold-lachman-pivot', title: 'The ACL-deficient knee exam: Lachman and pivot-shift tests', by: 'Andrew Dold, MD, orthopaedic surgeon', source: 'YouTube', url: 'https://www.youtube.com/watch?v=PpHa2DPi1Vo', access: 'free', note: 'Found by search, not played: YouTube cannot be opened from our build environment. Title and channel are as the listing shows them.', topics: ['scopy-ligament-exam-guide'] },
@@ -131,6 +133,7 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'scopy', title: 'Knee arthroscopy: ACL', ids: ['eats-acl-btb', 'eats-acl-transtibial', 'eats-acl-braid'] },
   { joint: 'scopy', title: 'Knee arthroscopy: PCL', ids: ['eats-pcl-double', 'eats-pcl-quad'] },
   { joint: 'scopy', title: 'Knee arthroscopy: cartilage', ids: ['eats-microfracture', 'eats-oats'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: patella', ids: ['eats-mpfl-allograft', 'eats-mpfl-anchors'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
   { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
 ];

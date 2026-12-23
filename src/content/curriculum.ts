@@ -196,6 +196,10 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-cartilage-restore', 'Cartilage restoration', 'Plug transfer, fresh allograft, cell implant, selection and rehab', 'scopy-cartilage-restore-guide'],
       ['scopy-k-ocd', 'Osteochondritis dissecans', 'Stable or unstable, drilling, fixation, lost fragment', 'scopy-ocd-guide']
     ])
+    ,cat('scopy-knee-patella', 'Patella and synovium', [
+      ['scopy-k-patella-surgery', 'Patellar instability surgery', 'Lateral release limits, MPFL reefing and reconstruction, tubercle transfer, rehab', 'scopy-patella-surgery-guide'],
+      ['scopy-k-synovium', 'Synovium, plica, fat pad, loose bodies', 'Plica, synovectomy and PVNS, Hoffa fat pad, loose body removal', 'scopy-synovium-guide']
+    ])
   ] }
 ];
 

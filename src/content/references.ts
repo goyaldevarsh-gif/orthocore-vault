@@ -2434,6 +2434,42 @@ export const REFERENCES: Reference[] = [
     citation: 'Prejbeanu R, Vermesan D. Chondral pathology. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. Springer; 2015: chapter 7, pp. 149–160.'
   },
   {
+    id: 'aana-knee-ch2', short: 'AANA Knee, ch. 2', kind: 'textbook', year: 2016,
+    citation: 'Anavian J, Born T, Fadale P. Arthroscopic synovectomy. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 2, from p. 23.'
+  },
+  {
+    id: 'aana-knee-ch10', short: 'AANA Knee, ch. 10', kind: 'textbook', year: 2016,
+    citation: 'Koh JL, Dunleavy NC. Arthroscopic treatment of patellar tendinopathy (jumper’s knee). In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 10, from p. 135.'
+  },
+  {
+    id: 'aana-knee-ch11', short: 'AANA Knee, ch. 11', kind: 'textbook', year: 2016,
+    citation: 'Halbrecht J. Arthroscopic treatment of patellar instability. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 11, from p. 145.'
+  },
+  {
+    id: 'aana-knee-ch12', short: 'AANA Knee, ch. 12', kind: 'textbook', year: 2016,
+    citation: 'Carney J, Pifer MA, Suzuki KP, Fithian DC. Reconstruction of the medial patellofemoral ligament for instability. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 12, from p. 161.'
+  },
+  {
+    id: 'aana-knee-ch13', short: 'AANA Knee, ch. 13', kind: 'textbook', year: 2016,
+    citation: 'Spang JT, Parker BR, Fulkerson JP. Tibial tubercle transfer. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 13, from p. 173.'
+  },
+  {
+    id: 'atlas-knee-ch8', short: 'Atlas of Knee Arthroscopy, ch. 8 (patellar instability)', kind: 'textbook', year: 2015,
+    citation: 'Ramadani F, Haragus H. Patellar instability. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. Springer; 2015: chapter 8, pp. 163–177.'
+  },
+  {
+    id: 'atlas-knee-ch9', short: 'Atlas of Knee Arthroscopy, ch. 9 (synovial pathology)', kind: 'textbook', year: 2015,
+    citation: 'Vermesan D, Crisan D. Synovial pathology. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. Springer; 2015: chapter 9, pp. 179–187.'
+  },
+  {
+    id: 'delee-4e-ch104', short: 'DeLee & Drez, ch. 104 (patellar instability)', kind: 'textbook', year: 2015,
+    citation: 'Tan EW, Cosgarea AJ. Patellar instability. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 104.'
+  },
+  {
+    id: 'delee-4e-ch105', short: 'DeLee & Drez, ch. 105 (patellofemoral pain)', kind: 'textbook', year: 2015,
+    citation: 'McCoy BW, Hussain WM, Griesser MJ, Parker RD. Patellofemoral pain. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 105.'
+  },
+  {
     id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
     citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
   },
