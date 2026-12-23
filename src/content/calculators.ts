@@ -830,9 +830,7 @@ const CORE_CALCULATORS: Calculator[] = [
   {
     id: 'insall-salvati', title: 'Patellar height', sub: 'Insall–Salvati, Caton–Deschamps and Blackburne–Peel on a lateral X-ray', group: 'knee',
     figures: [
-      { src: 'figures/measure-14-23-insall-salvati.webp', caption: 'Insall–Salvati: tendon length divided by patella length.', credit: MEASURE_FIG('14.23', '579') },
-      { src: 'figures/measure-14-24-caton-deschamps.webp', caption: 'Caton–Deschamps: patella joint surface to the front corner of the tibia (B), divided by the joint surface (A).', credit: MEASURE_FIG('14.24', '580') },
-      { src: 'figures/measure-14-26-blackburne-peel.webp', caption: 'Blackburne–Peel: height above the plateau line (A), divided by the joint surface (B).', credit: MEASURE_FIG('14.26', '581') }
+      { src: 'figures/measure-14-patellar-height.webp', caption: 'Tap to enlarge. Insall–Salvati: tendon (B) ÷ patella (A). Caton–Deschamps: joint surface to front corner of tibia (B) ÷ joint surface (A). Blackburne–Peel: height above the plateau line (A) ÷ joint surface (B).', credit: MEASURE_FIG('14.23', '579 (with Figures 14.24 and 14.26, pp. 580–581, placed side by side)') }
     ],
     fields: [
       { id: 'lt', kind: 'number', label: 'Insall–Salvati: LT, patellar tendon length', unit: 'mm', step: 0.5 },
