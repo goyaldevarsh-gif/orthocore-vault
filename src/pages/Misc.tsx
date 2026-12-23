@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon';
 import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
 import { clearRecent, FS_LABELS, setFs, setMode, setTheme, useStore } from '../lib/store';
 import { dateKey, medalsFor, setDailyHidden, setTourDone, streakOf, useDaily } from '../lib/daily';
-import { APP_VERSION, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
+import { APP_VERSION, UPDATE_TEXT, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
 
 const ago = (t: number) => {
   const m = Math.round((Date.now() - t) / 60000);
@@ -25,7 +25,7 @@ export function SavedPage() {
         : <Empty icon="Bookmark" title="No bookmarks yet" text="Tap the bookmark icon on any topic to keep it here." />}
       <div id="offline" className={p.get('s') === 'offline' ? 'highlight' : ''}>
         <SectionTitle>Offline library</SectionTitle>
-        <div className="placeholder-card"><Icon name="Download" size={20} /><span><b>Everything is available offline</b><small>Install the app (Add to Home Screen). All {full.length} complete topics, pathways and the guideline index are stored on this device after the first visit.</small></span></div>
+        <div className="placeholder-card"><Icon name="Download" size={20} /><span><b>Everything is available offline</b><small>Install the app (Add to Home Screen). All {full.length} complete topics, pathways and the guideline index are stored on this device after the first visit. Figures follow in the background over the next few minutes.</small></span></div>
       </div>
     </div>
   );
@@ -59,7 +59,7 @@ export function SettingsPage() {
   const check = async () => {
     setMsg('Checking…');
     const r = await checkForUpdate();
-    setMsg(r === 'update' ? 'New version ready' : r === 'latest' ? 'You have the latest version' : r === 'offline' ? 'Offline: try again later' : 'Updates work in the installed app');
+    setMsg(UPDATE_TEXT[r]);
   };
   return (
     <div className="page">
@@ -100,7 +100,7 @@ export function SettingsPage() {
       </div>
       <SectionTitle>Offline & saved</SectionTitle>
       <div className="list-card">
-        <RowLink to="/saved" icon="Bookmark" title="Bookmarks & offline" sub="Everything works offline once opened" />
+        <RowLink to="/saved" icon="Bookmark" title="Bookmarks & offline" sub="Text at once, figures a few minutes after opening" />
         <RowLink to="/workspace" icon="History" title="Recently viewed" />
       </div>
       <SectionTitle>Account</SectionTitle>
