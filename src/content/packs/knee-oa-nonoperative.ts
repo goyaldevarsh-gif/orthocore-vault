@@ -63,8 +63,7 @@ export const kneeOaNonoperative = pack({
         ['Injection', 'Steroid for a flare, so that exercise can start.', 'Use the weeks of relief to build muscle.'],
         ['Review', 'After 6 to 12 weeks. Better, same or worse?', 'If it is worse in spite of good care, talk about surgery.']
       ),
-      quickFig('insall-1-58-quadriceps', 'The muscle to train. The quadriceps takes the shock at every step, before the joint does.', INSALL('1.58', '29')),
-      fig('insall-103-1', 'The same plan as a pyramid. Start at the wide base, climb only if you must. The two sides, gel and injection, can be added at any floor. (NICE no longer puts paracetamol on it as a routine.)', INSALL('103.1', '1135')),
+      quickFig('insall-103-1', 'The same plan as a pyramid. Start at the wide base, climb only if you must. The two sides, gel and injection, can be added at any floor. (NICE no longer puts paracetamol on it as a routine.)', INSALL('103.1', '1135')),
       table('Easy exercises to teach today', ['Exercise', 'How', 'Aim'], [
         ['Quadriceps press', 'Leg straight, push the knee down, hold 5 seconds', 'Wake up the muscle'],
         ['Straight leg raise', 'Lift to the height of the other knee', 'Strength without bending'],
@@ -72,7 +71,8 @@ export const kneeOaNonoperative = pack({
         ['Heel slide', 'Bend and straighten on the bed', 'Keep the range'],
         ['Side lift of the leg', 'Lying on the other side', 'Hip muscles steady the knee']
       ], 'Common physiotherapy set, chosen by us. Insall & Scott ch. 120 supports strength and aerobic work.'),
-      remember(['MEDALS', 'Move, Educate, Diet, Anti-inflammatory gel, Load off, Steroid last.'])
+      remember(['MEDALS', 'Move, Educate, Diet, Anti-inflammatory gel, Load off, Steroid last.']),
+      link('/topic/knee-anatomy-guide', 'The quadriceps in a picture'),
     ], more: [
       facts(
         ['Water at 34 to 37 °C is a good start for a very painful knee.', 'It carries the weight and relaxes the muscle.'],

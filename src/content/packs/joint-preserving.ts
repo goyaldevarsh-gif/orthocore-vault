@@ -1,4 +1,4 @@
-import { APLEY_FIG as APLEY, CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
+import { APLEY_FIG as APLEY, INSALL_FIG as INSALL } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const jointPreserving = pack({
@@ -85,17 +85,14 @@ export const jointPreserving = pack({
     { id: 'avn', title: 'Necrosis: before the crack', refs: ['arco-aaos-onfh-2026', 'apley10-ch19'], blocks: [
       p('The idea: drill a channel into the dead zone. The pressure falls, blood can come in, and new bone gets a chance. It works only while the roof still stands.'),
       rec('ARCO/AAOS 2026', 'Head not collapsed (stage I to II): core decompression can be considered. Added bone marrow concentrate may lower the risk of collapse.', 'arco-aaos-onfh-2026', 'Limited'),
-      rec('ARCO/AAOS 2026', 'Vascularised fibula may be considered, against more trouble at the donor leg. A fibula without its vessels is not recommended.', 'arco-aaos-onfh-2026', 'Limited'),
-      rec('ARCO/AAOS 2026', 'Osteotomy may occasionally be considered to turn dead bone out of the load. Think of the later THR.', 'arco-aaos-onfh-2026', 'Limited'),
       facts(
         ['Large dead area in the load zone: it usually collapses.', 'Apley puts the border at about a quarter of the head.'],
         ['After collapse: THR is more reliable.', 'ARCO asks for a shared decision, mainly in the young.']
       ),
-      link('/topic/hip-avn', 'Stages and full guideline'), link('/topic/hip-nonoperative-guide', 'When may you wait?')
+      link('/topic/hip-avn', 'Stages and full guideline', 'Also fibula graft and osteotomy'), link('/topic/hip-nonoperative-guide', 'When may you wait?')
     ] },
     { id: 'knee', title: 'Knee: shift the load, fill the hole', refs: ['insall-6e-ch121', 'insall-6e-ch125', 'aaos-knee-surgical-2022'], blocks: [
       p('Bow leg with a worn inner side: osteotomy of the tibia. You find it step by step on another page. Knock knee is different: the fault is mostly in the femur, so the cut is made there.'),
-      fig('insall-121-10', 'Knock knee: the line of load is brought back to the middle of the knee, not beyond.', INSALL('121.10', '1332')),
       fig('insall-122-29', 'Very bent leg: one cut in the femur and one in the tibia keep the joint line level.', INSALL('122.29', '1359')),
       table('A hole in the cartilage', ['Method', 'Idea', 'Good for'], [
         ['Microfracture', 'Small holes in bone, blood forms a scar', 'Small defect. Poor on the patella'],
@@ -116,13 +113,13 @@ export const jointPreserving = pack({
         ['Price', 'Back pain in 75% and knee pain in 54% of those followed, after about 24 years']
       ], 'Campbell ch. 5, pp. 348 and following.'),
       fig('camp-hip-5-1', 'Hip fusion with a plate in front, from the pelvis to the femur, and one long screw through the head into the pelvis.', 'Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 5, Arthrodesis of the Hip, Figure 5.1, p. 349.'),
-      fig('camp-hip-3-101-fusion', 'An old fusion that must become a THR: it can be done, but it is a hard operation.', HIP('3.101', '249')),
       facts(
         ['Knee fusion: after a hopeless infection, or without an extensor mechanism.', 'A stiff straight leg is better than a loose, infected one.'],
         ['Position decides everything.', 'A badly placed fusion hurts the back and the next joint within a few years.']
       ),
       pearl('Say to the young patient: we choose the operation that gives you the best next 15 years, and leaves the next step possible.'),
-      remember(['YOUNG, ALIVE, CORRECTABLE', 'Three times yes means: try to save it.'])
+      remember(['YOUNG, ALIVE, CORRECTABLE', 'Three times yes means: try to save it.']),
+      link('/topic/thr-special-hips-guide', 'From a fusion to a THR'),
     ] }
   ]
 });

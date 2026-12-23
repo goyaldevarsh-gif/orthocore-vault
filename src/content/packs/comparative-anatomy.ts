@@ -1,4 +1,4 @@
-import { APLEY_FIG as APLEY, CAMPBELL_FIG as KNEE, CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
+import { APLEY_FIG as APLEY, INSALL_FIG as INSALL } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table } from './kit';
 
 export const comparativeAnatomy = pack({
@@ -58,8 +58,7 @@ export const comparativeAnatomy = pack({
         ['Blood supply at risk', 'Femoral head', 'Skin and patella'],
         ['Nerve at risk', 'Sciatic', 'Common peroneal']
       ], 'Our own summary of Campbell ch. 3 and 7 and Insall & Scott ch. 1.'),
-      quickFig('camp-hip-3-1-lever-arms', 'The hip is a seesaw. The body has the long arm (B), the abductors have the short arm (A).', HIP('3.1', '179')),
-      fig('insall-20-1', 'The knee in bending. The coloured contact spots move back, on the outer side more than on the inner side.', INSALL('20.1', '330')),
+      quickFig('insall-20-1', 'The knee in bending. The coloured contact spots move back, on the outer side more than on the inner side.', INSALL('20.1', '330')),
       pearl('One sentence for the exam: the hip rotates around one point, the knee rolls, slides and turns around many.')
     ] },
     { id: 'load', title: 'Who carries how much?', blocks: [
@@ -76,8 +75,8 @@ export const comparativeAnatomy = pack({
         ['Bring the hip centre inwards and give offset.', 'Lever arms closer to 1 to 1 can lower the load by 30% (Campbell).'],
         ['Keep the leg straight.', 'In a bow leg the line of load runs over the inner side of the knee and overloads it.']
       ),
-      fig('campbell-7-18-limb-axes', 'The line of load runs from the hip centre to the ankle. It should cross the middle of the knee.', KNEE('7.18', '417')),
-      link('/topic/hip-biomechanics-guide', 'Hip biomechanics'), link('/topic/knee-biomechanics-guide', 'Knee biomechanics')
+      link('/topic/hip-biomechanics-guide', 'Hip biomechanics'), link('/topic/knee-biomechanics-guide', 'Knee biomechanics'),
+      link('/topic/tka-bone-cuts-alignment', 'Axes of the leg in a picture'),
     ] },
     { id: 'surgery', title: 'What this means in theatre', blocks: [
       table('Same step, other thought', ['Step', 'THR', 'TKR'], [

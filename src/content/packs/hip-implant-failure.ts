@@ -57,12 +57,12 @@ export const hipImplantFailure = pack({
         ['Closed doors help.', 'A stem coated all around, a cup without holes and good cement keep the fluid out.'],
         ['Not only plastic.', 'Cement, metal and ceramic particles do the same. Plastic is just the most.']
       ),
-      fig('camp-hip-3-142-femur-lysis', 'The coating did not go all around this stem. Fluid ran down and made large holes at the tip (arrows).', CAMPBELL('3.142', '284')),
       table('What makes wear faster', ['Patient', 'Surgeon', 'Implant'], [
         ['Young, active, heavy', 'Cup too steep', 'Old plastic, not cross-linked'],
         ['Many steps a year', 'Neck hits the rim', 'Thin liner, large metal head'],
         ['Third body: cement, wire', 'Liner not locked', 'Rough or scratched head']
-      ], 'Campbell ch. 3, pp. 191–199 and 282–285.')
+      ], 'Campbell ch. 3, pp. 191–199 and 282–285.'),
+      link('/topic/followup-surveillance-guide', 'Holes around a stem on a film'),
     ] },
     { id: 'holes', title: 'You see a hole. Now what?', blocks: [
       quickFig('camp-hip-3-143-cup-lysis', 'Worn plastic and a hole above the cup, but the parts were firm. New liner and head, and bone graft into the hole.', CAMPBELL('3.143', '284')),
@@ -77,7 +77,6 @@ export const hipImplantFailure = pack({
     ] },
     { id: 'loose', title: 'Is it loose?', blocks: [
       p('Listen first. “The first steps hurt, then it gets better.” “My leg gets shorter and turns out.” This is a loose stem until you prove something else.'),
-      table('Where is the pain?', ['Pain', 'First guess'], [['Groin or buttock', 'Cup'], ['Thigh', 'Stem'], ['Only at the first steps', 'Loose part'], ['At rest and at night', 'Infection'], ['Never good since surgery', 'Infection, never fixed, or not from the hip']], 'Campbell ch. 3, pp. 281 and 286.'),
       how(
         ['ESR and CRP', 'High? Aspirate the joint.', 'Because infection changes everything.'],
         ['Old films, all of them', 'Side by side.', 'Only movement proves it.'],
@@ -88,7 +87,7 @@ export const hipImplantFailure = pack({
         ['Why do parts get loose?', 'They never joined with bone, or the bond was lost. Poor cement work is a common cause for the first group of years. Particles for the later years.'],
         ['Films can show loosening before the patient feels it.', 'That is the reason for follow-up.']
       ),
-      link('/topic/thr-postop-xray-guide', 'Signs on the film'), link('/topic/painful-arthroplasty-guide', 'Painful joint step by step')
+      link('/topic/thr-postop-xray-guide', 'Signs on the film'), link('/topic/painful-arthroplasty-guide', 'Where is the pain, and what does it mean?', 'Painful joint step by step')
     ] },
     { id: 'metal', title: 'Metal reaction', blocks: [
       p('Metal against metal, or metal that corrodes at a joint between two parts, sets free cobalt and chromium. In some patients the soft tissue dies. The film looks normal.'),
@@ -106,7 +105,6 @@ export const hipImplantFailure = pack({
         ['Rule out infection', 'Manual cell count. Be careful with alpha-defensin.', 'It was falsely positive in 31%.'],
         ['Decide on all together', 'Symptoms, ions, scan, implant type.'])
     ], more: [
-      fig('camp-hip-3-144', 'A, painful metal-on-metal hip. B, new cup with a plastic liner.', CAMPBELL('3.144', '287')),
       facts(
         ['At revision: remove dead tissue, keep the sciatic nerve safe.', 'The mass may lie around it.'],
         ['Stem firm and taper clean enough: keep the stem.', 'New ceramic head with a titanium sleeve.'],

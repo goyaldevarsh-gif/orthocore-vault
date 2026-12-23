@@ -2,16 +2,17 @@ import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
 import { CHECKLISTS } from '../content/checklists';
+import { VIDEOS } from '../content/videos';
 import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP } from '../content';
 import { CURRICULUM } from '../content/curriculum';
 import { MISTAKES } from '../content/mistakes';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
-export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
+export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
 /** What a result is, shown as a small label on its row. */
-export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
+export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Video' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
 export type Hit = { group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
-export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
+export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Videos', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
 
 /** Spellings that split in two are joined, so that "X-ray", "x ray" and "xray" are one word. */
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -81,6 +82,7 @@ const BROWSE: [string, string, string, string, string][] = [
   ['settings', 'Settings', 'Theme, text size, tour', '/settings', 'settings theme dark night text size font tour'],
   ['classifications', 'All classifications', 'Grades, types and zones for knee and hip', '/classifications', 'classification grade type zone'],
   ['checklists', 'All checklists', 'Tick-off lists for clinic and theatre', '/checklists', 'checklist list tick theatre clinic'],
+  ['videos', 'Video library', 'Operations and examination, by joint', '/videos', 'video videos library watch operation film'],
   ['whats-new', 'What’s new', 'New topics and changes', '/whats-new', 'whats new news update latest'],
   ['ai', 'Ask Expert AI', 'Written answers with sources', '/ai', 'ai expert ask chatbot question']
 ];
@@ -119,6 +121,7 @@ function build(): Doc[] {
   for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', kind: 'Calculator', aka: toolNames(c.id), id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} calculator score`) }));
   for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', kind: 'Classification', aka: toolNames(c.id), id: `cls-${c.id}`, title: c.title, sub: c.sub, to: `/classifications/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
   for (const c of CHECKLISTS) out.push(mk({ group: 'Tools', kind: 'Checklist', aka: toolNames(c.id), id: `chk-${c.id}`, title: c.title, sub: c.sub, to: `/checklists/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
+  for (const v of VIDEOS) out.push(mk({ group: 'Videos', kind: 'Video', id: `vid-${v.id}`, title: v.title, sub: v.by, to: `/videos?v=${v.id}`, primary: norm(v.title), secondary: norm(`${v.note} ${v.by} ${v.source} video`) }));
   for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', kind: 'Pathway', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', kind: 'Guideline', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
   for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', kind: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));

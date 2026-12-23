@@ -86,9 +86,9 @@ export const thrCup = pack({
         ['Shape', 'Half ball. The trial cup sits and holds', 'Trial rocks: ream again in the same line'],
         ['Walls', 'Front and back equally thick', 'Back wall thin: you pushed backwards']
       ], 'Campbell ch. 3, pp. 209–210. The right column is our summary.'),
-      p('Cysts: scoop them out and fill them with bone from the head.')
+      p('Cysts: scoop them out and fill them with bone from the head.'),
+      link('/topic/thr-special-hips-guide', 'Protrusio: where the cup should sit'),
     ], more: [
-      fig('camp-hip-3-83-protrusio-cup', 'Protrusio. Do not deepen. Ream only the rim, put graft on the floor, and bring the centre back out.', CAMPBELL('3.83', '235')),
       facts(
         ['Ranawat, Dorr and Inglis: a method to find the normal hip centre on the film when the socket is destroyed.', 'It uses the Köhler line, the Shenton line and the height of the pelvis. It helps you plan. In theatre you still need the rim and the bone that is left (Campbell, p. 234).'],
         ['High hip centre: use it only when there is no other bone.', 'The leg gets short and the abductors lose their pull. Moving the centre up and out is the worst mix.']
@@ -110,13 +110,12 @@ export const thrCup = pack({
         ['Too much anteversion', 'Dislocates forwards in extension and external rotation'],
         ['Too high or too far out', 'Short leg, weak abductors, limp']
       ], 'Campbell ch. 3, pp. 259–260.'),
-      fig('camp-hip-3-113', 'Too steep: 65 degrees. This hip came out when the patient stood with the leg adducted.', CAMPBELL('3.113', '261')),
       facts(
         ['Broad hips and a narrow waist: the cup tends to end too flat. Narrow hips and broad shoulders: too steep.', 'On the side, the shape of the body tilts the pelvis on the table.'],
         ['A stiff or fused lower spine changes the target.', 'Normally the pelvis rolls back when you sit and opens the cup by about 15 degrees. A stiff spine cannot do this.']
-      )
+      ),
+      link('/topic/thr-spinopelvic-guide', 'Pelvis sitting and standing'),
     ], more: [
-      fig('camp-hip-3-40-sit-stand', 'Standing and sitting. The pelvis rolls back in sitting, and the cup opens forward.', CAMPBELL('3.40', '205')),
       link('/tools/cup-position', 'Cup position calculator', 'Put in the angles and read the zone'),
       link('/tools/spinopelvic', 'Hip and spine', 'Stiff or mobile?')
     ] },
@@ -131,12 +130,12 @@ export const thrCup = pack({
         ['Liner: dry, clean and seated all around', 'Test it with an instrument.', 'A thread or a piece of tissue under the edge makes it come out later.']
       ),
       fig('camp-hip-3-46-quadrants', 'The four quadrants. Line A runs from the front hip spine through the centre. Line B crosses it at a right angle.', CAMPBELL('3.46', '210')),
-      fig('camp-hip-3-116', 'CT: a front osteophyte (arrow) that was left behind made this hip dislocate.', CAMPBELL('3.116', '262')),
       ifthen('The cup does not hold', [
         ['It rocks', 'Look for soft tissue or a high spot. Ream again in line', 'Most often the bed is not a clean half ball.'],
         ['Bone is soft', '1 to 2 mm bigger, with screws', 'Soft bone needs more help.'],
         ['The rim has cracked', 'Is it still stable? Screws. If not, a cup that takes more screws', 'In one series 0.4% cracked. Most were stable.']
-      ], 'Campbell ch. 3, pp. 194, 210–212 and 265.')
+      ], 'Campbell ch. 3, pp. 194, 210–212 and 265.'),
+      link('/topic/instability-dislocation-guide', 'A spur left behind, and a cup at a wrong angle'),
     ], more: [
       otTips('Campbell ch. 3, pp. 208–212. The first and the last tip are ours.',
         ['Look again after three blows', 'The cup can tilt while you hit it. Check ligament and handle before you go on.'],
@@ -154,7 +153,6 @@ export const thrCup = pack({
       ], 'Campbell ch. 3, pp. 193–197 and 262–263; Apley p. 565.'),
       fig('camp-hip-3-31-tm-cup', 'Highly porous shell with augments for missing bone.', CAMPBELL('3.31', '194')),
       fig('camp-hip-3-33-liners', 'Four liners for one shell: flat, raised lip, lateralised, and turned by 20 degrees.', CAMPBELL('3.33', '196')),
-      fig('camp-hip-3-35-dual-mobility', 'Dual mobility: a small head inside a large plastic ball that turns in a polished shell.', CAMPBELL('3.35', '197')),
       table('Names you will hear', ['Maker', 'Cups', 'Note'], [
         ['DePuy Synthes', 'Pinnacle', 'Cementless shell, often with the Corail stem'],
         ['Zimmer Biomet', 'Trabecular Metal, Trilogy', 'Highly porous tantalum with augments'],
@@ -168,7 +166,8 @@ export const thrCup = pack({
       remember(['IN first, then OUT', 'First reamer inward, later reamers in the direction of the face.'], ['TAL tells', 'Parallel to the ligament, just inside it.'], ['FRONT is forbidden', 'No screws in the front half.']),
       link('/topic/cementing-guide', 'Cement the cup', 'Step by step'),
       link('/topic/thr-bearings-guide', 'Bearings', 'Plastic, ceramic and metal'),
-      link('/topic/thr-stability-guide', 'Stability', 'Cup and stem together')
+      link('/topic/thr-stability-guide', 'Stability', 'Cup and stem together'),
+      link('/topic/constraint-principles-guide', 'Dual mobility and constrained liners'),
     ] }
   ]
 });

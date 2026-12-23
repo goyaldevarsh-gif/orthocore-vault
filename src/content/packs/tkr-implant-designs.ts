@@ -74,10 +74,10 @@ export const tkrImplantDesigns = pack({
         ['Old patella removal, rheumatoid knee, PCL gone', 'PS or UC', 'The PCL cannot be trusted. Rheumatoid knees still did well with CR in one series (95% good at 10.5 years).'],
         ['Large fixed deformity', 'PS is easier', 'The PCL is part of the tight tissue.'],
         ['PCL released by more than 75%', 'PS or UC', 'Campbell, p. 449.']
-      ], 'Campbell ch. 7; Insall & Scott ch. 136.')
+      ], 'Campbell ch. 7; Insall & Scott ch. 136.'),
+      link('/topic/knee-biomechanics-guide', 'Rollback in a picture'),
     ], more: [
       fig('insall-136-5', 'An island of bone is left for the PCL.', INSALL('136.5', '1506')),
-      fig('campbell-7-3', 'Why a small posterior condyle stops the bend: the bones meet too early (A). Restored offset gives space (B).', CAMPBELL('7.3', '408')),
       fig('campbell-7-4', 'The first posterior-stabilised knee: post on the tibia, cam between the condyles.', CAMPBELL('7.4', '408')),
       fig('campbell-7-15', 'The argument against PS: the post passes force to the bone and cement.', CAMPBELL('7.15', '415')),
       fig('campbell-7-17', 'Flat insert: small contact, high pressure. Dished insert: large contact, low pressure.', CAMPBELL('7.17', '416')),
@@ -111,11 +111,7 @@ export const tkrImplantDesigns = pack({
       fig('insall-124-44', 'A constrained condylar knee with stems.', INSALL('124.44', '1395')),
       fig('insall-124-47', 'A rotating hinge from the front and from the side.', INSALL('124.47', '1396')),
       fig('campbell-7-94', 'A modular system: inserts, wedges and stems that fit one another.', CAMPBELL('7.94', '475')),
-      ifthen('Side ligament problem on the table', [
-        ['MCL stretched but with an end point', 'Tighten the other side to match, thicker insert', 'No constraint needed.'],
-        ['MCL cut or torn', 'Repair. Brace. Or CCK in an old patient', 'See troubleshooting.'],
-        ['MCL and LCL gone', 'Hinge', 'Nothing else holds.']
-      ], 'Campbell ch. 7; Scott ch. 13.')
+      link('/topic/constraint-principles-guide', 'Which ligament is missing, and what it needs'),
     ] },
     { id: 'systems', title: 'DePuy, Zimmer, Stryker at a glance', refs: ['maker-triathlon', 'maker-attune', 'maker-persona', 'kim-2020-radius', 'campbell-2021-ch7', 'insall-6e-ch124'], blocks: [
       p('In theatre you will hear names, not letters. This table tells you what each maker says is special. The steps of a knee replacement stay the same in all of them.'),

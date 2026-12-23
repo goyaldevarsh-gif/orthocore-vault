@@ -1,4 +1,4 @@
-import { CAMPBELL_FIG as CAMPBELL, INSALL_FIG as INSALL } from '../courtesy';
+import { INSALL_FIG as INSALL } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, remember, sequence, table, warn } from './kit';
 
 export const tkrPostopXray = pack({
@@ -105,7 +105,6 @@ export const tkrPostopXray = pack({
     ], more: [
       fig('insall-13-13', 'A bone hole looks small on X-ray (A, B). CT and MRI show its true size (C to F).', INSALL('13.13', '252')),
       fig('insall-169-19', 'Loose femur. In the side view it has moved forward and bent.', INSALL('169.19', '1874')),
-      fig('campbell-7-85', 'Line under the whole tray. It has tilted and sunk.', CAMPBELL('7.85', '471')),
       facts(['X-ray for loosening: finds about 83% of loose trays and 77% of loose femurs.', 'So a normal film does not rule it out (23 operated knees, Marx).'])
     ] },
     { id: 'followup', title: 'Say it in one minute', refs: ['insall-6e-ch13'], blocks: [

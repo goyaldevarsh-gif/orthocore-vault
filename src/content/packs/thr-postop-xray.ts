@@ -62,7 +62,7 @@ export const thrPostopXray = pack({
         ['Cement or contact', 'White to the wall? 2 cm below the tip?'],
         ['Head in the middle?', 'Same distance to the cup above and below.', 'If not: liner not seated, dislocated, or later wear.'])
       ,
-      fig('camp-hip-3-113', 'Step 2 failed: this cup stands at 65 degrees. The hip came out again and again when standing.', CAMPBELL('3.113', '261'))
+      link('/topic/instability-dislocation-guide', 'A cup that is too steep'),
     ] },
     { id: 'version', title: 'Is the cup turned forward?', blocks: [
       p('On a front film the rim of the cup is an oval. The more open it looks, the more the cup is turned. But forward or backward? The front film cannot tell you.'),
@@ -115,9 +115,9 @@ export const thrPostopXray = pack({
       facts(
         ['Thin bone at the top after two years.', 'Stress shielding. The stiff stem carries the load to the lower femur, so the upper bone rests. It looks bad, but the stem is firm.'],
         ['Small metal beads on the first film.', 'They can come off when the stem goes in. More of them each year means movement.']
-      )
+      ),
+      link('/topic/implant-materials-guide', 'Stress shielding explained'),
     ], more: [
-      fig('camp-hip-3-4-stress-shielding', 'Same stem, two years apart. The bone at the top became thinner.', CAMPBELL('3.4', '182')),
       link('/classifications/engh', 'Engh classification')
     ] },
     { id: 'cup', title: 'The cup over the years', blocks: [

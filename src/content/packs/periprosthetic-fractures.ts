@@ -65,7 +65,6 @@ export const periprostheticFractures = pack({
     ] },
     { id: 'hip-theatre', title: 'Hip: it cracks in theatre', refs: ['campbell-2021-ch3'], blocks: [
       p('It happens when you dislocate the hip, when you broach, or when you hit in the final stem. The sound changes, or the stem suddenly goes in easily.'),
-      quickFig('camp-hip-3-118', 'In theatre: A upper end, B around the stem, C below. 1 hole, 2 crack, 3 moved.', HIP('3.118', '265')),
       link('/topic/thr-troubleshooting-guide', 'What to do, step by step', 'Crack, hole and loose cup in theatre'),
       facts(['Cup side: 0.4% in cementless cups.', 'Stable: add screws. Not stable: change to a cup with many screws, or plate the back column.']),
       fig('camp-hip-3-125', 'Plan for fractures around the cup.', HIP('3.125', '270'))

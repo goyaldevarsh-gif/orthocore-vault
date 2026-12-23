@@ -1,5 +1,5 @@
-import { CAMPBELL_HIP_FIG as CAMPBELL, HOPPENFELD_EXAM_FIG as HEXAM } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
+import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const hipBiomechanics = pack({
   id: 'hip-biomechanics-guide', title: 'Hip Biomechanics', place: 'hipBasics', updated: '2026-12-23',
@@ -65,20 +65,13 @@ export const hipBiomechanics = pack({
         ['The patient leans over the bad hip.', 'This brings the body weight closer to the hip and shortens the long arm. The lurch is a clever trick, not a bad habit.'],
         ['Losing weight helps more than it seems.', 'Each kilogram lost comes off the hip about three times.']
       ),
-      fig('hoppexam-6-56-trendelenburg', 'Left, normal: the pelvis stays level or rises on the lifted side. Right, positive: the pelvis drops, because the abductors of the standing leg are weak.', HEXAM('56', '164'))
+      link('/topic/hip-examination-guide', 'Trendelenburg test in pictures'),
     ] },
     { id: 'offset', title: 'Offset and neck length', blocks: [
       p('Offset is the most useful word in hip replacement. Picture a clothes line. Move the pole sideways and the line gets tight. Lift the pole and it also gets tight, but now everything is higher.'),
-      fig('camp-hip-3-6-stem-features', 'Read the stem. Head-stem offset is the sideways distance. Vertical height is the distance up from the lesser trochanter.', CAMPBELL('3.6', '184')),
-      ifthen('The trial hip is…', [
-        ['Loose, leg short', 'Longer neck', 'It adds both length and offset.'],
-        ['Loose, leg equal', 'More offset, same length', 'It tightens the abductors without making the leg longer.'],
-        ['Tight, leg long', 'Shorter neck, or seat the stem deeper', 'First check that the cup is not too low.'],
-        ['Trochanter hits the pelvis', 'More offset, and remove osteophytes', 'Bone hits bone when the femur sits too close.']
-      ], 'Based on Campbell ch. 3, pp. 184–185 and 257–261.'),
-      fig('camp-hip-3-9-offset', 'Two ways to build more offset. A, a lower neck angle, which also lowers the head. B, the neck starts more medially, which leaves the height alone.', CAMPBELL('3.9', '185')),
       warn('More offset also bends and twists the stem more. This matters for small stems and heavy patients.'),
-      link('/topic/instability-dislocation-guide', 'Instability and dislocation', 'What happens when tension is wrong')
+      link('/topic/instability-dislocation-guide', 'Instability and dislocation', 'What happens when tension is wrong'),
+      link('/topic/thr-offset-length-guide', 'Offset and leg length in theatre', 'Pictures of the stem, and what to change at the trial'),
     ] },
     { id: 'head', title: 'Head size, neck and impingement', blocks: [
       p('A hip dislocates in two steps. First the neck hits the rim. Then the head is levered out over the edge.'),
@@ -101,8 +94,8 @@ export const hipBiomechanics = pack({
         ['Titanium is less stiff than cobalt-chrome.', 'So it leaves more load for the bone, and is used for most cementless stems.'],
         ['Stress shielding looks bad, but seldom hurts.', 'The upper femur is grey and thin on the X-ray. It matters most at a revision.']
       ),
-      fig('camp-hip-3-4-stress-shielding', 'A, soon after a fully coated stem. B, two years later the upper cortex is thinner, because the load now goes in lower down.', CAMPBELL('3.4', '182')),
-      remember(['LOAD = LIFE', 'Bone that carries load lives. Bone that is shielded fades.'], ['OUT, not UP', 'To tighten a hip without making the leg longer, go out (offset), not up (length).'], ['BIG head, THIN neck', 'More range and a longer jump.'])
+      remember(['LOAD = LIFE', 'Bone that carries load lives. Bone that is shielded fades.'], ['OUT, not UP', 'To tighten a hip without making the leg longer, go out (offset), not up (length).'], ['BIG head, THIN neck', 'More range and a longer jump.']),
+      link('/topic/implant-materials-guide', 'Stress shielding on a film'),
     ] }
   ]
 });

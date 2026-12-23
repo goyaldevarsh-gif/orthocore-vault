@@ -67,12 +67,7 @@ export const thrComplications = pack({
     ] },
     { id: 'blood', title: 'Bleeding and vessels', blocks: [
       p('Most bleeding is stopped on the table. What is missed shows itself on the ward: a tense thigh, more pain, falling Hb.'),
-      table('Usual bleeders', ['Vessel', 'Where'], [
-        ['Branches of the obturator', 'Near the transverse ligament'],
-        ['First perforating branch', 'Under the gluteus maximus tendon'],
-        ['Femoral or iliac', 'In front of the cup'],
-        ['Superior and inferior gluteal', 'Behind, in the notch']
-      ], 'Campbell ch. 3, pp. 253 and 256–257.'),
+      link('/topic/thr-troubleshooting-guide', 'Sudden bleeding in theatre', 'Where each vessel lies and what to do'),
       ifthen('Haematoma: when to open again?', [
         ['Wound edges come apart', 'Theatre'], ['New nerve weakness', 'Theatre, soon', 'Pressure on the nerve can be removed.'], ['Infected', 'Theatre'], ['None of these', 'Watch, stop drugs that thin the blood if safe', 'Most go away.']
       ], 'Campbell ch. 3, p. 253.'),

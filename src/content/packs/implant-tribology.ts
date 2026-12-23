@@ -1,4 +1,4 @@
-import { CAMPBELL_FIG as KNEE, CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
+import { INSALL_FIG as INSALL } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const implantTribology = pack({
@@ -85,7 +85,6 @@ export const implantTribology = pack({
         ['Galvanic corrosion', 'Two different metals in one fluid make a small battery'],
         ['Trunnionosis', 'All of this at the taper between head and neck']
       ]),
-      fig('camp-hip-3-7-modular-heads', 'Different neck lengths on one stem. Each joint between two parts is also a place that can corrode.', HIP('3.7', '185')),
       table('Who is at risk?', ['Factor', 'What is known'], [
         ['Thin, short, flexible taper', 'More movement'],
         ['High offset, long neck', 'Longer lever'],
@@ -99,7 +98,8 @@ export const implantTribology = pack({
         ['Reaction proven, stem firm, taper usable', 'Clean it, ceramic head on a titanium sleeve'],
         ['Taper badly eaten', 'Change the stem']
       ], 'Berstock 2018; Campbell ch. 3, pp. 285–287.'),
-      link('/topic/hip-implant-failure-guide', 'Metal reaction: levels and treatment')
+      link('/topic/hip-implant-failure-guide', 'Metal reaction: levels and treatment'),
+      link('/topic/thr-offset-length-guide', 'Head and neck lengths in a picture'),
     ] },
     { id: 'prevent', title: 'Ten seconds that count', blocks: [
       otTips('Berstock 2018; Insall & Scott ch. 24; Campbell ch. 3.',
@@ -114,7 +114,6 @@ export const implantTribology = pack({
         ['Position is also tribology.', 'A steep cup or a varus tray puts all load on one edge. The best plastic cannot save it.'],
         ['Lubrication helps when surfaces are smooth, hard and wet.', 'So ceramic runs best, and so a scratch is so expensive.']
       ),
-      fig('campbell-7-77', 'Load on one edge. Position makes wear.', KNEE('7.77', '466')),
       warn('Diathermy near the taper or the head leaves marks and melts metal. Keep it away.'),
       pearl('Ask at every revision: what rubbed, why did it rub, and will it rub again after my operation?'),
       remember(['DRY, STRAIGHT, ONE BLOW', 'Three words for every head you put on.']),

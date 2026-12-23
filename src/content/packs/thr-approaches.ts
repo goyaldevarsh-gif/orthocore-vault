@@ -59,7 +59,6 @@ export const thrApproaches = pack({
         ['Anterolateral', 'Gap between tensor and medius', 'Femoral nerve under the retractor'],
         ['Direct anterior', 'Gap between sartorius and tensor', 'Skin nerve. Fracture of the trochanter']
       ], 'Hoppenfeld ch. 8; Campbell ch. 3; Apley Table 19.3.'),
-      fig('hopp-8-1', 'The three classic gaps around the hip, seen from the side.', HOPPENFELD('8-1', '404')),
       ifthen('Which one fits?', [
         ['You need the best view, difficult hip, old metal', 'Posterior', 'It can be extended up and down.'],
         ['High risk of dislocation: neck fracture, dementia', 'Direct lateral, or posterior with a strong repair', 'The posterior capsule stays closed in the lateral approach.'],
@@ -119,8 +118,6 @@ export const thrApproaches = pack({
         ['Femur: extend, adduct, turn out, lift with a hook', 'Release the capsule at the inside of the trochanter until the femur comes up.', 'Pulling without release breaks the trochanter.']
       ),
       fig('hopp-8-4', 'The gap between the sartorius and the tensor.', HOPPENFELD('8-4', '408')),
-      fig('camp-hip-3-61-daa-position', 'Supine, with the break of the table at the hip, so that the leg can be extended.', CAMPBELL('3.61', '222')),
-      fig('camp-hip-3-63-daa-retractors', 'Retractors around the neck, and later around the socket.', CAMPBELL('3.63', '224')),
       pearl('With the patient on the back, the pelvis does not roll and you can use the C-arm. This makes the cup angle easier to judge.')
     ] },
     { id: 'danger', title: 'Nerves and how to protect them', blocks: [
@@ -135,7 +132,6 @@ export const thrApproaches = pack({
         ['Nerve injury after a first hip replacement for arthritis: about 0.5%. In dysplasia 2.3%, in revision 3.5%.', 'Dysplastic legs are lengthened, and revisions have scar.'],
         ['After the operation, test the foot before the spinal is forgotten.', 'If it is weak, bend the knee, loosen the dressings and look for a haematoma.']
       ),
-      fig('hopp-8-54', 'The sciatic nerve comes out below the piriformis and runs down behind the rotators.', HOPPENFELD('8-54', '451')),
       remember(['TURN IN, then cut', 'Posterior approach: internal rotation protects the sciatic nerve.'], ['FIVE and stop', 'Never split the medius higher than 5 cm.'], ['OPEN it, CLOSE it', 'Each approach has one layer that must be repaired: capsule behind, medius at the side.']),
       link('/topic/hip-anatomy-guide', 'Hip anatomy', 'The layers in pictures'),
       link('/topic/ot-setup-guide', 'OT setup', 'Position, drape and retractors'),

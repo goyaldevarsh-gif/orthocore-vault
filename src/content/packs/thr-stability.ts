@@ -82,25 +82,23 @@ export const thrStability = pack({
         ['Put a finger in front and one behind while the assistant moves the leg.', 'You can feel the bone that hits before you see it.']
       ),
       quickFig('camp-hip-3-13-rom', 'A, wide free movement with a normal neck. B, the same hip with a skirted head: much less.', CAMPBELL('3.13', '186')),
-      fig('camp-hip-3-12-jump', 'Jump distance: a bigger head must climb further to get out.', CAMPBELL('3.12', '186'))
+      link('/topic/hip-biomechanics-guide', 'Head size and jump distance'),
     ] },
     { id: 'change', title: 'Not stable: what do I change?', blocks: [
       ifthen('From simple to big', [
         ['Bone or cement hits', 'Take it off', 'Costs nothing.'],
         ['Neck hits a raised liner', 'Turn the liner, or take a flat one', 'The help has become the problem.'],
-        ['Loose, length right', 'High-offset stem or lateral liner', 'Tension without length.'],
-        ['Loose and short', 'Longer neck without a skirt', 'One move for both.'],
         ['Small head', 'Biggest head that leaves about 5 mm of plastic', 'More movement, more jump.'],
         ['Comes out early in one direction', 'Change the cup. If it is right, change the stem version', 'A wrong angle cannot be hidden.'],
         ['All correct, but no abductors', 'Dual mobility. Constrained as the last choice', 'No muscle, no tension.']
       ], 'Campbell ch. 3, pp. 216–217 and 259–263. The order is our summary.'),
-      fig('camp-hip-3-116', 'What a hidden front spur looks like on CT.', CAMPBELL('3.116', '262')),
-      fig('camp-hip-3-111', 'The last stabiliser is your suture.', CAMPBELL('3.111', '259')),
+      link('/topic/thr-offset-length-guide', 'Loose, with the length right or short', 'Offset or neck: which one to change'),
       otTips('Campbell ch. 3. The last tip is ours.',
         ['Pull the front retractor less', 'Strong pull tips the patient forward, and the cup ends up turned back.'],
         ['Trial again after the final stem', 'A cementless stem may sit a few millimetres higher or lower than the broach.'],
         ['Check the liner edge', 'Tissue between head and liner feels like tightness.'],
-        ['Say it aloud', 'Front stable, back stable, sleep stable, length equal. Then close.'])
+        ['Say it aloud', 'Front stable, back stable, sleep stable, length equal. Then close.']),
+      link('/topic/thr-approaches-guide', 'Repair of the back capsule'),
     ] },
     { id: 'risk', title: 'Who dislocates? Plan for it', blocks: [
       table('High risk', ['Patient', 'Hip', 'You'], [
@@ -108,7 +106,6 @@ export const thrStability = pack({
         ['Stiff or fused lower spine', 'Earlier hip surgery, revision', 'No capsule repair'],
         ['Woman, high age', 'Weak abductors, loose trochanter', 'Small head, low offset']
       ], 'Campbell ch. 3, p. 259.'),
-      fig('camp-hip-3-39-spinopelvic', 'The pelvis turns between lying, standing and sitting. The cup turns with it.', CAMPBELL('3.39', '205')),
       warn('Fused spine: twice as many early dislocations and more than three times as many revisions (Campbell). Ask about spine surgery in every THR clinic.'),
       facts(
         ['Dual mobility is a good plan for high risk.', 'Dislocation was about 0.9% in first hips. The inner head can come out of the plastic ball, which is rare but always needs surgery.'],

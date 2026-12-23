@@ -81,7 +81,6 @@ export const tkaBoneCutsAlignment: Topic = {
           { title: 'Mark the entry point', text: 'Where the shaft line leaves the notch is where the rod should go in. It is usually a few millimetres medial to the centre.' }
         ] },
         { t: 'figure', src: 'figures/campbell-7-19-femoral-valgus-cut.webp', caption: 'Placing the femoral component in 5 to 7 degrees of valgus usually restores a neutral mechanical axis of the femur.', credit: CAMPBELL('7.19', '418') },
-        { t: 'figure', src: 'figures/scott-2-14-neutral-axis-varus-knee.webp', caption: 'In most varus knees, the neutral cut line touches bone medially and intact cartilage laterally. If your jig sits differently from this, check the plan again.', credit: SCOTT('2.14') },
         { t: 'figure', src: 'figures/campbell-7-40-bowed-tibia-em-guide.webp', caption: 'A, a bowed tibia may rule out an intramedullary guide. B, use an extramedullary guide in this situation.', credit: CAMPBELL('7.40', '439') },
         { t: 'list', items: [
           'Varus or valgus: does it correct when you stress the knee? A deformity that does not correct will need soft-tissue release.',
@@ -169,7 +168,6 @@ export const tkaBoneCutsAlignment: Topic = {
           { hook: 'Check every cut', text: 'Put the block or a flat plate back on. A wedge of light under it means one more light pass.' }
         ], credit: 'Insall & Scott ch. 150, p. 1684; Scott ch. 2 and 13.' },
         { t: 'figure', src: 'figures/insall-150-39-slotted-saw.webp', caption: 'A slot guides the blade and limits its play, but it also hides the tip.', credit: 'Courtesy: Insall & Scott Surgery of the Knee, 6th ed. (Elsevier), chapter 150, Figure 150.39, p. 1684.' },
-        { t: 'figure', src: 'figures/scott-13-6-tibial-mcl-retractor.webp', caption: 'Retractor between the MCL and the saw during the tibial cut.', credit: SCOTT('13.6').replace('chapter 2', 'chapter 13') }
       ]
     },
     {

@@ -66,10 +66,10 @@ export const thrStem = pack({
       ),
       quickFig('camp-hip-3-53-broaching', 'Push the broach handle to the outer side while you hit. This keeps the stem out of varus.', CAMPBELL('3.53', '215')),
       fig('camp-hip-3-54-stem-version', 'A: in line with the neck, the largest stem fits. B: turned too much, the stem is small and will turn back.', CAMPBELL('3.54', '216')),
-      link('/topic/cementing-guide', 'Canal for a cemented stem', 'Keep cancellous bone, wash, dry, plug')
+      link('/topic/cementing-guide', 'Canal for a cemented stem', 'Keep cancellous bone, wash, dry, plug'),
+      link('/topic/thr-stability-guide', 'How to read the stem anteversion'),
     ], more: [
       fig('camp-hip-3-55-calcar', 'Plane the calcar only if the stem has a collar.', CAMPBELL('3.55', '216')),
-      fig('camp-hip-3-114-version-114', 'How to read stem version. Knee at 90 degrees: compare the neck with the shin.', CAMPBELL('3.114', '261')),
       otTips('Campbell ch. 3, pp. 212–217.',
         ['Thin or weak bone', 'Put a wire above the lesser trochanter before you broach.'],
         ['Mark the shoulder', 'Mark on the trochanter how deep the last broach was. The stem must reach the same place.'],
@@ -90,7 +90,8 @@ export const thrStem = pack({
       fig('camp-hip-3-24-alloclassic', 'Type 3, square. Four corners bite into the shaft.', CAMPBELL('3.24', '191')),
       fig('camp-hip-3-25-aml', 'Type 4, extensively coated. A for first operations, B and C long versions for revision.', CAMPBELL('3.25', '191')),
       fig('camp-hip-3-26-srom', 'Type 5, modular. The stem can be turned inside the sleeve to correct a twisted femur.', CAMPBELL('3.26', '192')),
-      fig('camp-hip-3-27-anato', 'Type 6, anatomic. The neck is already turned forward, so there is a left and a right.', CAMPBELL('3.27', '192'))
+      fig('camp-hip-3-27-anato', 'Type 6, anatomic. The neck is already turned forward, so there is a left and a right.', CAMPBELL('3.27', '192')),
+      link('/topic/implant-materials-guide', 'Ingrowth and ongrowth surfaces'),
     ], more: [
       fig('camp-hip-3-23-restoration', 'A fluted cone with a separate top piece. Mostly for revision.', CAMPBELL('3.23', '191')),
       fig('camp-hip-3-28-metha', 'A short stem that sits in the neck.', CAMPBELL('3.28', '193')),
@@ -99,8 +100,6 @@ export const thrStem = pack({
         ['Surface: bone grows into pores or onto a rough skin.', 'Pores are made with beads, mesh or foam metal. Rough skin comes from grit or plasma spray. The coat must go all around the top, or joint fluid carries wear dust down.'],
         ['Hydroxyapatite helps bone to come near.', 'Results are mixed, but it does no harm (Campbell).']
       ),
-      fig('camp-hip-3-19-ingrowth', 'Surfaces that bone grows into: beads, wire mesh, foam-like tantalum.', CAMPBELL('3.19', '189')),
-      fig('camp-hip-3-20-ongrowth', 'Surfaces that bone grows onto: grit blast, titanium spray, hydroxyapatite.', CAMPBELL('3.20', '189'))
     ] },
     { id: 'choose', title: 'Which stem for this femur?', blocks: [
       fig('camp-hip-3-3-dorr', 'Read the canal first. A funnel, B in between, C stovepipe.', CAMPBELL('3.3', '181')),
@@ -123,11 +122,6 @@ export const thrStem = pack({
     ] },
     { id: 'crack', title: 'If the femur cracks', blocks: [
       p('It happens to good surgeons. The mistake is not the crack. The mistake is not looking.'),
-      how(
-        ['Stop, and leave the broach in', 'Look at the whole neck and follow the line down to healthy bone.', 'The broach holds the crack open. Without it the crack closes and looks shorter.'],
-        ['Wire, then stem', 'One wire above the lesser trochanter, one below the end of the crack.', 'The wires should get tighter as the stem goes down.'],
-        ['Test', 'Does it sink? Does it turn?', 'If yes, take a longer stem that holds below.']
-      ),
       ifthen('Where does the crack end?', [
         ['Above the lesser trochanter', 'Wire and the same stem', 'The stem can still hold.'],
         ['Below the lesser trochanter', 'Longer stem with hold in the shaft, plus wires', 'The top can no longer hold a stem alone.'],

@@ -104,13 +104,16 @@ export const arthroplastyRehab = pack({
     ] },
     { id: 'life', title: 'Back to life', refs: ['scott-tka-3e-ch14', 'campbell-2021-ch3', 'mackenzie-2019-driving'], blocks: [
       table('When may I?', ['', 'TKR', 'THR'], [
+        ['Walk without support', 'After about 4 weeks at home', 'When limp and pain are gone'],
         ['Shower', 'With a tight dressing, at once', 'When the wound is fine'],
         ['Bath, pool', '3 weeks, wound healed', 'When healed'],
         ['Drive', 'Left (automatic): when comfortable. Right: about 4 weeks', '2 to 4 weeks'],
         ['Desk work', 'When comfortable', '4 weeks'],
         ['Heavy work', 'Up to 3 months', 'Not advised'],
         ['Sex', 'When comfortable', 'When comfortable, lying on the back'],
-        ['Fly', 'Better after 1 month', 'Ask']
+        ['Fly', 'Better after 1 month', 'Ask'],
+        ['Sports', 'Walk, swim, cycle, golf', 'Same. No running'],
+        ['Full recovery', 'About 3 months, sometimes longer', 'Strength needs up to a year']
       ], 'Scott ch. 2 and 14; Campbell ch. 3, pp. 322–323.'),
       ifthen('Slow or worse? Think of', [
         ['Knee stiff at 6 weeks', 'Stiffness page. Manipulation at 6 to 8 weeks'],

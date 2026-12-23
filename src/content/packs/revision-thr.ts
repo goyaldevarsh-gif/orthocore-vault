@@ -89,13 +89,13 @@ export const revisionThr = pack({
       fig('camp-hip-3-161', 'Cemented cup: a curved osteotome breaks the plastic from the cement, then the cup is levered out gently.', HIP('3.161', '300')),
       fig('camp-hip-3-165', 'Curved blades turn around the centre of the cup. Short blade first, then long. Very little bone is lost.', HIP('3.165', '301')),
       fig('rev-5-9', 'Old-school tools: straight and curved osteotomes, hooks for the plug, stem extractor.', REV('5.9', '71')),
-      fig('camp-hip-3-156-cement-splits', 'Split the cement lengthwise first. Then pull the pieces inwards, away from the bone.', HIP('3.156', '297')),
       otTips('Campbell ch. 3, pp. 289–301; Rodríguez-Merchán ch. 5, pp. 68–71.',
         ['Keep the liner in when you use the blades.', 'It is the centre of the tool. Screws out first, then the liner back.'],
         ['Cement: three floors.', 'Above the lesser trochanter, below it, then the plug.'],
         ['Drill in the middle of the plug, under the C-arm, with a sleeve.', 'The drill slides off cement and goes through the soft bone.'],
         ['Cool the burr and the trephine.', 'Heat kills the bone you want to save.'],
-        ['Send 5 + 2 samples, always.', 'Some “loose” hips grow a bug.'])
+        ['Send 5 + 2 samples, always.', 'Some “loose” hips grow a bug.']),
+      link('/topic/cementing-guide', 'Taking old cement out'),
     ] },
     { id: 'cup', title: 'Rebuild the socket', refs: ['campbell-2021-ch3'], blocks: [
       p('Three jobs: bring the centre back down, touch as much living bone as possible, and hold firm on day one.'),

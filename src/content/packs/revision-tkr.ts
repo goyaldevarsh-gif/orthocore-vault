@@ -133,12 +133,9 @@ export const revisionTkr = pack({
       ], 'Rodríguez-Merchán ch. 2, pp. 24–25; Scott ch. 10. “Easier to take out” is general teaching.'),
       fig('insall-171-24', 'Offset stem: the canal is not in the middle of the bone. The step in the stem solves it.', INSALL('171.24', '1912')),
       fig('rev-2-13', 'Long press-fit stems on both sides.', REV('2.13', '26')),
-      ifthen('Constraint', [
-        ['Both collaterals good', 'PS'], ['One weak, some bone loss', 'Semi-constrained (CCK)'], ['Both gone, big bone loss, or hyperextension', 'Rotating hinge']
-      ], 'Rodríguez-Merchán ch. 2, pp. 26–27.'),
       fig('rev-2-15', 'Patella after removal. Over 10 mm: new button. Thin: leave it, graft it, or porous metal.', REV('2.15', '28')),
       facts(['Rebuilding a collateral ligament with a graft gave poor results.', 'So surgeons use more constraint instead.'], ['Weight at once is usual, if the build is firm.', 'If in doubt: part weight for 6 weeks, then a film.']),
-      link('/topic/constraint-principles-guide', 'Constraint'), link('/topic/stiffness-extensor-guide', 'Extensor mechanism'), link('/checklists/tkr-planning', 'TKR planning'),
+      link('/topic/constraint-principles-guide', 'PS, CCK or hinge?', 'Read it from the ligament that is missing'), link('/topic/stiffness-extensor-guide', 'Extensor mechanism'), link('/checklists/tkr-planning', 'TKR planning'),
       pearl('Before closing, ask: is the reason for the failure gone? If the answer is not clear, look again.'),
       remember(['FLOOR, BEND, STRAIGHT', 'And two zones that hold.'])
     ] }

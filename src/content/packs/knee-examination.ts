@@ -57,7 +57,6 @@ export const kneeExamination = pack({
   parts: [
     { id: 'stand-walk', title: 'Stand and walk', blocks: [
       p('The knee tells its story when it carries weight. So look at the patient standing and walking first. On the couch, half of the signs disappear.'),
-      fig('apley-20-17-deformity', 'Look from the front and the side: varus, valgus, and a knee that does not straighten.', APLEY('20.17', '580')),
       fig('insall-3-1', 'Thrust. In the stance phase the knee jumps to one side. A, medial thrust. B, lateral thrust.', INSALL('3.1', '66', TRIA)),
       fig('insall-3-3', 'Drop a plumb line from the hip to the ankle. In a varus knee it falls medially, in a valgus knee laterally.', INSALL('3.3', '66', TRIA)),
       table('What the walk tells you', ['You see', 'It means'], [
