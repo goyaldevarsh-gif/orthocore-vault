@@ -77,18 +77,18 @@ export const CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'common', no: '03', title: 'Common to Hip and Knee', icon: 'Layers', categories: [
     cat('implant-science', 'Foundation and implant science', [
-      ['comparative-anatomy', 'Comparative anatomy and biomechanics', 'Functional biomechanics of hip and knee'],
-      ['alignment-deformity', 'Alignment and deformity', 'Principles and correction'],
-      ['joint-degeneration', 'Cartilage, OA, AVN and joint degeneration'],
-      ['implant-materials', 'Implant materials and bearing surfaces'],
-      ['fixation-principles', 'Fixation principles', 'Cemented, cementless and hybrid'],
+      ['comparative-anatomy', 'Comparative anatomy and biomechanics', 'Functional biomechanics of hip and knee', 'comparative-anatomy-guide'],
+      ['alignment-deformity', 'Alignment and deformity', 'Principles and correction', 'alignment-deformity-guide'],
+      ['joint-degeneration', 'Cartilage, OA, AVN and joint degeneration', '', 'joint-degeneration-guide'],
+      ['implant-materials', 'Implant materials and bearing surfaces', '', 'implant-materials-guide'],
+      ['fixation-principles', 'Fixation principles', 'Cemented, cementless and hybrid', 'fixation-principles-guide'],
       ['cementing', 'Cementing: the complete guide', 'Technique, antibiotic cement, cement reaction and removal', 'cementing-guide'],
-      ['implant-constraint', 'Implant designs and constraint principles'],
-      ['implant-tribology', 'Implant biomechanics and tribology', 'Wear, corrosion, fretting and trunnionosis']
+      ['implant-constraint', 'Implant designs and constraint principles', '', 'constraint-principles-guide'],
+      ['implant-tribology', 'Implant biomechanics and tribology', 'Wear, corrosion, fretting and trunnionosis', 'implant-tribology-guide']
     ]),
     cat('preop-planning', 'Patient selection and preoperative planning', [
-      ['mri-or-ct', 'When to order MRI or CT', 'Indications and clinical utility'],
-      ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures'],
+      ['mri-or-ct', 'When to order MRI or CT', 'Indications and clinical utility', 'mri-ct-guide'],
+      ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures', 'joint-preserving-guide'],
       ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk', 'preop-evaluation-guide'],
       ['templating', 'Templating', 'Implant sizing and reconstruction planning', 'templating-guide'],
       ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
