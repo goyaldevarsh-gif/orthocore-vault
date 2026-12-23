@@ -7,8 +7,8 @@ import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
 const TRY = ['knee replacement', 'hip replacement', 'TKA', 'THA', 'peroneal nerve', 'tibial slope', 'flexion contracture', 'AVN hip', 'DVT'];
-const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
-const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
+const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Videos: 'Video', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
+const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Videos: 'Videos', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
 
 const KIND_ICON: Partial<Record<Kind, string>> = { Commandments: 'Star', Classification: 'ListTree', Checklist: 'CircleCheck' };

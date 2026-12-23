@@ -73,9 +73,9 @@ export const instabilityDislocation = pack({
         ['Stiff spine', 'Earlier fusion', 'Side film, sitting and standing'],
         ['Worn plastic', 'Years later', 'Head is not in the centre']
       ], 'Campbell ch. 3, pp. 259–262.'),
-      fig('camp-hip-3-112', 'A, the cup looks fine from the front. B, CT: it faces 20 degrees backwards.', HIP('3.112', '260')),
       fig('camp-hip-3-116', 'A bony spur in front (arrow) pushes the hip out backwards.', HIP('3.116', '262')),
-      fig('camp-hip-3-115', 'Stem turned 70 degrees forward. The hip came out in front.', HIP('3.115', '261'))
+      fig('camp-hip-3-115', 'Stem turned 70 degrees forward. The hip came out in front.', HIP('3.115', '261')),
+      link('/topic/thr-postop-xray-guide', 'Measure the cup on the film'),
     ], more: [
       facts(
         ['When you sit, the pelvis rolls back and opens the cup.', 'A stiff spine cannot roll. The neck then hits the front of the cup, and the head goes out behind.'],
@@ -97,12 +97,12 @@ export const instabilityDislocation = pack({
         ['Out again: 0.9% primary, 1.3% revision', 'Out again: about 10%'],
         ['Special risk: small head comes out of the ball', 'Special risk: rim is hit, cup gets loose']
       ], 'Campbell ch. 3, pp. 262–263 (reviews quoted there).'),
-      quickFig('camp-hip-3-111', 'Best prevention in a posterior approach: sew capsule and short rotators back to the trochanter.', HIP('3.111', '259')),
       facts(
         ['With repair 0.4%, without repair 4.5%.', 'Meta-analysis of posterior approaches. Ten times less.'],
         ['First dislocation, good position: closed reduction is enough.', 'Then move again. A brace is optional.'],
         ['Approach alone does not decide.', 'High-level trials found no difference between direct anterior and posterior.']
-      )
+      ),
+      link('/topic/thr-approaches-guide', 'Repair of the back capsule in a picture'),
     ] },
     { id: 'knee-why', title: 'Knee: what kind of loose?', refs: ['insall-6e-ch173', 'insall-6e-ch169'], blocks: [
       p('Test at three points: straight, 30 degrees and 90 degrees. Sit the patient on the edge of the table for the last one.'),

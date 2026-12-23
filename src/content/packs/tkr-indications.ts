@@ -1,5 +1,5 @@
-import { CAMPBELL_FIG as CAMPBELL, INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { INSALL_FIG as INSALL } from '../courtesy';
+import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const tkrIndications = pack({
   id: 'tkr-indications-guide', title: 'TKR: When to Operate and When to Wait', place: 'kneeBasics', updated: '2026-12-22',
@@ -58,7 +58,6 @@ export const tkrIndications = pack({
   parts: [
     { id: 'right-patient', title: 'The right patient', blocks: [
       p('A knee replacement is good at one thing: it takes away the pain of a worn joint. So look for a patient whose main problem is pain, whose pain comes from the joint surface, and whose life is small because of it.'),
-      quickFig('insall-5-1', 'The same knee, standing (A) and lying down (B). Decide on the standing film.', INSALL('5.1', '87')),
       table('The four conditions', ['Ask', 'Yes means'], [
         ['Is the pain bad?', 'Moderate to severe pain, or real loss of function'],
         ['Does the X-ray agree?', 'Moderate to severe arthritis on a standing film'],
@@ -69,7 +68,8 @@ export const tkrIndications = pack({
         ['An X-ray with cartilage left predicts a less satisfied patient.', 'The operation replaces a surface. If the surface is still there, the pain may come from somewhere else (Campbell, p. 425).'],
         ['Ask the patient to point at the pain with one finger.', 'A pointed joint line fits a mechanical cause. A pain that is everywhere and that you must not touch is a warning sign for a poor result (Insall & Scott).'],
         ['Ask what the patient wants to do after surgery.', 'Kneeling, squatting and running are the usual disappointments. It is better to hear this before the operation.']
-      )
+      ),
+      link('/topic/knee-xray-guide', 'The films you need'),
     ], more: [
       how(
         ['Hip', 'Rotate it. Pain in the groin or on rotation means hip.', 'The hip and the knee share nerves, so hip pain can be felt in the knee.'],
@@ -113,12 +113,7 @@ export const tkrIndications = pack({
       table('Delay or not?', ['Finding', 'ACR/AAHKS 2023'], [
         ['Poorly controlled diabetes', 'Delay, to improve sugar control'], ['Nicotine', 'Delay, to stop or reduce it'], ['BMI 35 to 39, 40 to 49, 50 or more', 'Do not delay to reach a weight'], ['Bone loss with severe deformity', 'Do not delay'], ['Neuropathic joint', 'Do not delay']
       ], 'ACR/AAHKS 2023. All conditional.'),
-      rec('ACR/AAHKS 2023, conditional', 'Delay surgery to improve glycaemic control in people with poorly controlled diabetes.', 'acr-aahks-2023-timing'),
-      rec('ACR/AAHKS 2023, conditional', 'Delay surgery for nicotine cessation or reduction.', 'acr-aahks-2023-timing'),
       facts(
-        ['HbA1c: aim below 7.5.', 'High sugar weakens white cells and slows healing (Campbell gives the limit).'],
-        ['Albumin: aim for 3.5 g/dL or more.', 'It is a simple sign of nutrition. An obese patient can still be malnourished.'],
-        ['BMI below 20 is a risk too.', 'Thin patients have poor reserves for wound healing.'],
         ['Taking up to 8 months to improve a risk factor does not harm the result.', 'This is the AAOS position quoted by Campbell. So a useful delay is safe, and an empty delay is not needed.']
       ),
       link('/topic/preop-evaluation-guide', 'Pre-OT evaluation: every value and what to do')
@@ -131,7 +126,7 @@ export const tkrIndications = pack({
         ['Three compartments, or inflammatory arthritis', 'Total replacement', 'The disease is in the whole joint, so a partial solution fails early.'],
         ['Stiff varus or fixed flexion of more than 15 degrees', 'Total replacement', 'A partial knee cannot balance a fixed deformity.']
       ], 'Insall & Scott ch. 125, pp. 1405–1407.'),
-      fig('insall-125-1-algorithm', 'The same choice as a flow chart.', INSALL('125.1', '1407')),
+      quickFig('insall-125-1-algorithm', 'The same choice as a flow chart.', INSALL('125.1', '1407')),
       table('How long do they last?', ['Operation', 'Survival'], [
         ['High tibial osteotomy', 'About 50% at 20 years'], ['Partial replacement', '96% at 10 years, 93% at 15 years (expert centres)'], ['Total replacement', '92 to 93% at 15 years']
       ], 'Series quoted in Insall & Scott ch. 125. Registries show more revisions for partial knees than for total knees.'),
@@ -144,7 +139,6 @@ export const tkrIndications = pack({
         ['Similar scores and infection rates in many series', 'More heart and brain problems over the age of 70'],
         ['One rehabilitation', 'Higher risk of fat embolism']
       ], 'Campbell ch. 7, p. 431.'),
-      fig('campbell-7-34', 'The mechanical axis on a long standing film. This is the plan that you show the patient.', CAMPBELL('7.34', '434')),
       how(
         ['Say what it does well', 'It takes away most of the arthritis pain. The leg gets straighter.'],
         ['Say what it does not do', 'It never feels like the original knee. Kneeling and floor sitting may stay difficult.', 'Metal and plastic have no nerves, and the implant does not copy the rolling and turning of a normal knee.'],

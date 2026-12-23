@@ -1,5 +1,5 @@
-import { CAMPBELL_HIP_FIG as CAMPBELL, HOPPENFELD_FIG as HOPP, MEASURE_FIG as MEASURE } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { HOPPENFELD_FIG as HOPP } from '../courtesy';
+import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const hipAnatomy = pack({
   id: 'hip-anatomy-guide', title: 'Hip Anatomy', place: 'hipBasics', updated: '2026-12-23',
@@ -69,7 +69,7 @@ export const hipAnatomy = pack({
         ['The medial wall is thin: about 1 mm.', 'It cannot be judged from an X-ray. Ream towards it, not through it.']
       ),
       fig('hopp-8-18', 'The same bones from the front. Note the front spines, where the sartorius and the rectus femoris start.', HOPP('8-18', '420')),
-      fig('measure-12-35-neck-shaft', 'The neck-shaft angle. Normal is 125 to 135 degrees. Measure it with the leg turned inward by about 20 degrees.', MEASURE('12.35', '503'))
+      link('/topic/hip-xray-guide', 'Neck-shaft angle and other hip lines'),
     ] },
     { id: 'outer', title: 'Outer layer: the pelvic deltoid', blocks: [
       p('Open the skin and you meet a sheet. The fascia lata joins the tensor in front to the gluteus maximus behind. Every approach goes through this sheet first.'),
@@ -96,7 +96,6 @@ export const hipAnatomy = pack({
         ['', 'Posterior cutaneous nerve of the thigh'],
         ['', 'Nerves to obturator internus and quadratus femoris']
       ], 'Hoppenfeld ch. 8, p. 454.'),
-      fig('hopp-8-50', 'Turn the hip inward. The rotators stretch and the sciatic nerve moves away from the line of the cut.', HOPP('8-50', '448')),
       facts(
         ['The sciatic nerve crosses behind obturator internus, the gemelli and quadratus femoris.', 'After you cut the rotators close to the femur, turn them back over the nerve. They become its cushion.'],
         ['The piriformis enters the upper edge of the trochanter.', 'Just medial to it is the straight way into the canal of the femur.'],
@@ -123,21 +122,10 @@ export const hipAnatomy = pack({
     { id: 'gaps', title: 'Four doors to the joint', blocks: [
       p('Each approach is only a gap between two muscles. Learn the gaps and the names become easy.'),
       quickFig('hopp-8-1', 'The three common gaps, shown as arrows: anterior, anterolateral and posterior.', HOPP('8-1', '404')),
-      table('Which gap?', ['Approach', 'Between', 'Main risk'], [
-        ['Anterior', 'Sartorius and tensor', 'Skin nerve, femoral nerve, femur fracture'],
-        ['Anterolateral', 'Tensor and gluteus medius', 'Nerve to the tensor, abductors'],
-        ['Direct lateral', 'Through the medius and vastus', 'Abductor weakness'],
-        ['Posterior', 'Through gluteus maximus', 'Sciatic nerve, dislocation']
-      ], 'Hoppenfeld ch. 8; Campbell ch. 3.'),
-      ifthen('What did you injure?', [
-        ['Pelvis drops when standing on that leg', 'Superior gluteal nerve or medius', 'The abductors no longer hold the pelvis.'],
-        ['Foot drop', 'Sciatic nerve, peroneal part', 'This part is the more easily injured one.'],
-        ['Cannot straighten the knee', 'Femoral nerve', 'It drives the quadriceps.'],
-        ['Numb outer thigh', 'Lateral femoral cutaneous nerve', 'It is a skin nerve only. Strength is normal.']
-      ], 'Hoppenfeld ch. 8; Campbell ch. 3, pp. 255–257.'),
       remember(['SUPERIOR = above', 'The superior gluteal nerve and artery are named for coming out above the piriformis.'], ['NAV', 'From lateral to medial in the groin: Nerve, Artery, Vein.'], ['Front cover of a book', 'The gluteus maximus lies over the rest like the cover of a book. Open it and read the inner layer.']),
       link('/classifications/dorr', 'Dorr types of the femur', 'Shape of the canal'),
-      fig('camp-hip-3-3-dorr', 'The canal differs too. Type A is a narrow funnel, type B is wider, type C is a stovepipe with thin walls.', CAMPBELL('3.3', '181'))
+      link('/topic/thr-approaches-guide', 'Which gap for which patient', 'The five approaches side by side'),
+      link('/topic/thr-complications-guide', 'Which nerve did you injure?', 'Weak foot, weak knee, limp'),
     ] }
   ]
 });

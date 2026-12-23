@@ -1,4 +1,4 @@
-import { APLEY_FIG as APLEY, CAMPBELL_FIG as KNEE, CAMPBELL_HIP_FIG as CAMPBELL, SCOTT_FIG as SCOTT } from '../courtesy';
+import { APLEY_FIG as APLEY, SCOTT_FIG as SCOTT } from '../courtesy';
 import { dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const templating = pack({
@@ -88,7 +88,8 @@ export const templating = pack({
         ['Stem', 'Head centre 10 mm above the cup centre', '4 mm come from the cup, 6 mm from the neck'],
         ['Neck cut', '12 mm above the lesser trochanter', 'Write it down'],
         ['Offset', 'Good side 44, plan 38 with standard neck', 'Choose the high-offset neck']
-      ], 'Invented numbers to show the arithmetic.')
+      ], 'Invented numbers to show the arithmetic.'),
+      link('/topic/thr-stem-guide', 'Shape of the canal, and the stem that fits'),
     ], more: [
       facts(
         ['Wide canal at the top and narrow below: the stem will jam at its tip.', 'Plan distal reaming or a slim-tip design.'],
@@ -96,7 +97,6 @@ export const templating = pack({
         ['Protrusio: put the cup out to the true place on the plan.', 'The gap behind it is the amount of graft you need.'],
         ['Dysplasia: draw the cup in the true socket and see how far the leg must come down.', 'If it is more than about 4 cm, plan to shorten the femur.']
       ),
-      fig('camp-hip-3-3-dorr', 'Look at the canal type while you template.', CAMPBELL('3.3', '181')),
       link('/tools/hip-offset-lld', 'Offset and leg length calculator')
     ] },
     { id: 'knee', title: 'TKR: step by step', blocks: [
@@ -112,7 +112,6 @@ export const templating = pack({
       ),
       fig('scott-2-13-mechanical-anatomic-axis', 'The angle between the shaft and the mechanical axis. Usually 5 to 7 degrees.', SCOTT('2.13')),
       fig('scott-2-14-neutral-axis-varus-knee', 'The planned line in a varus knee touches bone medially and cartilage laterally.', SCOTT('2.14')),
-      fig('campbell-7-34', 'One long film shows hip, knee and ankle.', KNEE('7.34', '434')),
       table('How good is it?', ['Study', 'Exact size', 'Within one size'], [
         ['El Kayali 2026 (424 knees)', 'Femur 52%, tibia 43%', '92% and 88%'],
         ['Wallace 2020 (181 knees)', 'Femur 35%, tibia 37%', '86% and 85%']

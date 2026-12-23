@@ -93,7 +93,7 @@ export const fixationPrinciples = pack({
       ),
       fig('campbell-7-30', 'A modern porous, printed tray without cement.', KNEE('7.30', '424')),
       fig('insall-144-7-cementless-femur', 'Cementless femur: the trial must touch bone everywhere.', INSALL('144.7', '1582')),
-      fig('insall-144-8-cementless-tray', 'Cementless tray, flush with the cut.', INSALL('144.8', '1583'))
+      link('/topic/tkr-cementing-closure-guide', 'Cementless tray in a picture'),
     ] },
     { id: 'choose', title: 'Which one today?', blocks: [
       table('Words on the consent form', ['Name', 'Cup or tray', 'Stem or femur'], [

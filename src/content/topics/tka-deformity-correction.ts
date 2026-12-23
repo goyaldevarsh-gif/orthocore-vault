@@ -114,7 +114,6 @@ export const tkaDeformityCorrection: Topic = {
         ] },
         { t: 'figure', src: 'figures/scott-3-6-shift-and-resect.webp', caption: 'Varus: shift and resect. A, a smaller tray is moved laterally. B, the uncovered medial tibia is removed, which relaxes the medial side without cutting the MCL.', credit: SCOTT('3.6').replace(/\.$/, '') + ' (from Dixon MC et al., J Arthroplasty 2004;19:19–22).' },
         { t: 'figure', src: 'figures/insall-150-82-varus-release.webp', caption: 'Full varus release. E, deep and superficial MCL and semimembranosus. F, the MCL and pes anserinus lifted as one sleeve.', credit: INSALL('150.82', '1703') },
-        { t: 'figure', src: 'figures/scott-3-10-hyperplastic-medial-condyle.webp', caption: 'Severe varus. A, 3 degrees of rotation (yellow line) is not enough for a rectangle (black line). B, the medial pinhole has been raised.', credit: SCOTT('3.10') },
         { t: 'list', items: [
           'If the superficial MCL must be released, Scott pie-crusts it: back fibres for extension, front fibres for flexion.',
           'With the PCL removed, a varus knee needs less medial release. Do not strip the whole sleeve by habit (Campbell).',

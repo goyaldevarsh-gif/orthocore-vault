@@ -64,10 +64,7 @@ export const tkrCementingClosure = pack({
         ['Use it twice', 'Up to 5 minutes for exposure. About 15 minutes for cementing (Scott).'],
         ['Let it down before you close', 'Find bleeders: lateral genicular, middle genicular, behind the knee.', 'Under the cuff you cannot see what will bleed tonight.']
       ),
-      table('Tranexamic acid', ['Way', 'Dose', 'When'], [
-        ['Vein', '10 to 15 mg/kg, or 1 g', '20 minutes before the cuff. Again 15 minutes before release'],
-        ['Into the joint', '1.5 to 3 g in 100 mL saline', 'Leave for 5 minutes at the end']
-      ], 'Campbell ch. 7, p. 435.'),
+      link('/topic/blood-management-guide', 'Tranexamic acid: ways and doses', 'By vein for a TKR: 20 minutes before the cuff, again 15 minutes before release (Campbell)'),
       fig('insall-85-1', 'A thigh is a cone, not a pipe. A straight cuff (green) presses hard at one edge. A curved cuff (blue) spreads the pressure, so less of it is needed.', INSALL('85.1', '1064')),
       rec('AAOS 2022', 'Tourniquet use shows no difference in short-term outcomes.', 'aaos-knee-surgical-2022', 'Strong')
     ], more: [
@@ -118,15 +115,9 @@ export const tkrCementingClosure = pack({
       ], 'Insall & Scott ch. 143 and 144.'),
       rec('AAOS 2022', 'Cemented and cementless fixation show similar function and complication rates.', 'aaos-knee-surgical-2022', 'Moderate'),
       quickFig('insall-144-8-cementless-tray', 'Cementless tray: porous surface, with pegs that stop it from rocking.', INSALL('144.8', '1583')),
-      ifthen('Who gets what?', [
-        ['Weak or soft bone, inflammatory arthritis', 'Cement', 'The bone cannot hold a press-fit.'],
-        ['Young, heavy, strong bone', 'Both possible', 'The idea is a living bond that does not age.'],
-        ['Cuts not perfect', 'Cement', 'It fills small gaps.']
-      ], 'Insall & Scott ch. 143 and 144; the short wording is ours.')
+      link('/topic/cementing-guide', 'Cement or no cement, for whom', 'Knee and hip in one table'),
+      link('/topic/fixation-principles-guide', 'Films: 22 years with cement, and a tray that never grew in'),
     ], more: [
-      fig('insall-143-1-cemented-22-years', 'Cemented knee, 22 years later.', INSALL('143.1', '1573')),
-      fig('insall-143-2-ingrowth-failure', 'Failure of ingrowth under a cementless tray.', INSALL('143.2', '1575')),
-      fig('insall-144-7-cementless-femur', 'Cementless femoral component.', INSALL('144.7', '1582'))
     ] },
     { id: 'close', title: 'Close dry, test, dress', refs: ['scott-tka-3e-ch2', 'scott-tka-3e-ch13', 'campbell-2021-ch7', 'aaos-knee-surgical-2022'], blocks: [
       how(

@@ -1,5 +1,5 @@
-import { CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { CAMPBELL_HIP_FIG as HIP } from '../courtesy';
+import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const followupSurveillance = pack({
   id: 'followup-surveillance-guide', title: 'Follow-up: Catch It Before It Hurts', place: 'complications', updated: '2026-12-23',
@@ -81,7 +81,6 @@ export const followupSurveillance = pack({
     ] },
     { id: 'film', title: 'Old film, new film', refs: ['campbell-2021-ch3', 'insall-6e-ch169'], blocks: [
       p('Go around each part and say three words: line, move, hole. Then look at the plastic.'),
-      quickFig('camp-hip-3-137', 'The stem has moved down, and there is a dark line all around. This is loose.', HIP('3.137', '279')),
       table('Calm or alarm?', ['See', 'Calm', 'Alarm'], [
         ['Line', 'Thin, one zone, same as before', 'New, wider, all around'],
         ['Stem', 'Small early sinking, then still', 'Still sinking after the first year'],
@@ -89,10 +88,9 @@ export const followupSurveillance = pack({
         ['Bone', 'Dense spots at the coating', 'Holes'],
         ['Knee space', 'Same height', 'One side lower']
       ], 'Summary of our implant failure pages: Campbell ch. 3; Insall & Scott ch. 169.'),
-      fig('camp-hip-3-142-femur-lysis', 'Holes around a stem. The patient may feel nothing.', HIP('3.142', '284')),
-      fig('insall-169-13', 'Tray in slight varus. After 5 years the inner bone has collapsed. Films in between would have shown it.', INSALL('169.13', '1871')),
-      fig('insall-143-1-cemented-22-years', 'What we want: a cemented knee after 22 years.', INSALL('143.1', '1573')),
-      link('/classifications/gruen', 'Gruen zones'), link('/classifications/delee-charnley', 'Cup zones'), link('/topic/hip-implant-failure-guide', 'Hip failure'), link('/topic/knee-implant-failure-guide', 'Knee failure')
+      quickFig('camp-hip-3-142-femur-lysis', 'Holes around a stem. The patient may feel nothing.', HIP('3.142', '284')),
+      link('/classifications/gruen', 'Gruen zones'), link('/classifications/delee-charnley', 'Cup zones'), link('/topic/hip-implant-failure-guide', 'Hip failure'), link('/topic/knee-implant-failure-guide', 'Knee failure'),
+      link('/topic/thr-postop-xray-guide', 'Loose cup and stem on the film', 'Zones and signs'),
     ] },
     { id: 'metal', title: 'Metal-on-metal hips', refs: ['mhra-mom-2017'], blocks: [
       p('Rarely used now, but many patients still have them. A large metal head on a stem is the most worrying type.'),
@@ -107,15 +105,13 @@ export const followupSurveillance = pack({
       link('/topic/thr-bearings-guide', 'Bearings')
     ] },
     { id: 'life', title: 'Questions for life', refs: ['aaos-dental-2024', 'campbell-2021-ch3'], blocks: [
-      rec('AAOS', 'Routine antibiotics before dental work may not lower the risk of joint infection. Decide together with the patient.', 'aaos-dental-2024', 'Limited'),
       table('What patients ask', ['Question', 'Answer'], [
-        ['Dentist?', 'Good teeth protect the joint. Tablet not by routine. Most work can wait up to 3 months after surgery'],
-        ['Tooth to pull before surgery?', 'Finish at least 3 weeks before'],
         ['Boil, infected nail, burning urine?', 'Treat now. Germs travel by blood'],
         ['Fever and a painful joint?', 'Come today. No tablets first'],
         ['Airport?', 'Say it before the gate. The metal may ring'],
         ['How long will it last?', 'See outcomes page. Most outlive 15 years']
-      ], 'Dental lines: AAOS 2024 news summary. Infection advice: Campbell ch. 3. Airport: general advice.'),
+      ], 'Infection advice: Campbell ch. 3. Airport: general advice.'),
+      link('/topic/arthroplasty-antibiotics-guide', 'Dentist and antibiotics'),
       link('/topic/outcomes-registries-guide', 'How long do they last?'), link('/topic/arthroplasty-rehab-guide', 'Activity and sport'), link('/topic/pji-diagnosis-guide', 'Is it infected?'),
       pearl('Give every patient one card: implant names, date, side, and your number. In ten years it saves somebody a whole evening.'),
       remember(['LINE, MOVE, HOLE', 'And always the first film next to the new one.'])

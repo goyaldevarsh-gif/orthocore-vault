@@ -62,9 +62,9 @@ export const thrFixation = pack({
         ['Antibiotic', 'Can be mixed in', 'None'],
         ['Removal', 'Cement must come out', 'Hard if bone has grown in']
       ], 'Campbell ch. 3; Khanuja 2022; Apley ch. 19.'),
-      fig('apley-19-48-cemented-stems', 'Cemented. (a) Composite beam, “sit up and stay”. (b) Taper slip, “slip and slide”.', APLEY('19.48', '564')),
-      quickFig('apley-19-49-uncemented-tha', 'Cementless hip: porous cup, tapered stem with a coat at the top, ceramic head.', APLEY('19.49', '565')),
-      rec('AAOS 2023', 'A cemented femoral stem can be considered in older adults, for a lower risk of fracture around the implant.', 'aaos-hip-oa-2023', 'Moderate')
+      quickFig('apley-19-48-cemented-stems', 'Cemented. (a) Composite beam, “sit up and stay”. (b) Taper slip, “slip and slide”.', APLEY('19.48', '564')),
+      rec('AAOS 2023', 'A cemented femoral stem can be considered in older adults, for a lower risk of fracture around the implant.', 'aaos-hip-oa-2023', 'Moderate'),
+      link('/topic/thr-bearings-guide', 'A cementless hip on a film'),
     ] },
     { id: 'who', title: 'Who gets which?', blocks: [
       ifthen('Choose', [
@@ -75,7 +75,6 @@ export const thrFixation = pack({
         ['Metastasis or irradiated bone', 'Cement', 'Bone may not grow in.'],
         ['Narrow or twisted canal', 'Cementless, small or modular', 'There is no room for a good mantle.']
       ], 'Our summary of Campbell ch. 3, pp. 186–195, AAOS 2023 and Khanuja 2022.'),
-      fig('camp-hip-3-3-dorr', 'Bone first. A strong funnel, B in between, C thin stovepipe.', CAMPBELL('3.3', '181')),
       fig('camp-hip-3-109', 'Measure the cortex 10 cm below the lesser trochanter: outer width (a) minus canal (b), divided by a. The smaller the number, the thinner the bone.', CAMPBELL('3.109', '258')),
       pearl('Put the decision on the plan: “cementless, change to cement if it turns”. Then both sets are in the room.')
     ] },
@@ -87,7 +86,6 @@ export const thrFixation = pack({
         ['Cemented taper slip', 'Years', 'Fracture of the femur around the stem'],
         ['Cemented cup', 'Second decade', 'Line all around, cup turns']
       ], 'Campbell ch. 3; Khanuja 2022. Our summary.'),
-      fig('camp-hip-3-4-stress-shielding', 'Stress shielding: the stem carries the load, and the bone at the top becomes thin.', CAMPBELL('3.4', '182')),
       facts(
         ['Thin upper bone looks bad but usually gives no trouble.', 'It makes a later revision harder.'],
         ['A cementless stem that sinks a little in the first weeks and then stops can still grow in.', 'One that goes on sinking will not. So compare films, do not judge one.']
@@ -96,7 +94,8 @@ export const thrFixation = pack({
       remember(['OLD bone, CEMENT', 'Thin or wide: cement the stem.'], ['STILL and CLOSE', 'Bone grows only into a stem that is still and touches bone.']),
       link('/topic/cementing-guide', 'Cementing: the complete guide'),
       link('/topic/thr-stem-guide', 'Six shapes of cementless stem'),
-      link('/classifications/gruen', 'Gruen zones', 'Where is the line?')
+      link('/classifications/gruen', 'Gruen zones', 'Where is the line?'),
+      link('/topic/implant-materials-guide', 'Stress shielding on a film'),
     ] }
   ]
 });

@@ -92,7 +92,6 @@ export const kneeXray = pack({
       table('Which arthritis is it?', ['', 'Osteoarthritis', 'Rheumatoid arthritis'], [
         ['Joint space', 'Lost on one side', 'Lost everywhere'], ['Osteophytes', 'Many', 'Few or none'], ['Bone', 'White (sclerosis)', 'Thin (osteopenia), erosions'], ['Deformity', 'Usually varus', 'Often valgus']
       ], 'Apley ch. 20, pp. 594–596.'),
-      fig('apley-20-31', 'Osteoarthritis. Varus, a narrow medial space, sclerosis and osteophytes.', APLEY('20.31', '595')),
       fig('apley-20-30', 'Rheumatoid arthritis. Valgus, thin bone, and few osteophytes.', APLEY('20.30', '594')),
       fig('apley-20-33', 'Osteonecrosis of the medial condyle. The joint space is still there, but the bone under it has collapsed.', APLEY('20.33', '597')),
       ifthen('What the film tells the surgeon', [
@@ -102,7 +101,8 @@ export const kneeXray = pack({
         ['Bowed femur or tibia', 'Plan a different entry point, or an extramedullary guide or navigation'],
         ['Low patella (baja)', 'Exposure will be hard']
       ], 'Campbell ch. 7, pp. 434 and 439; Scott ch. 3 and 7.'),
-      link('/tools/classifications', 'Kellgren–Lawrence and Ahlbäck grades', 'In Tools, Classifications')
+      link('/tools/classifications', 'Kellgren–Lawrence and Ahlbäck grades', 'In Tools, Classifications'),
+      link('/topic/knee-osteoarthritis', 'How the deformity grows'),
     ] },
     { id: 'axis', title: 'Measure: alignment', blocks: [
       p('All lines need points. Mark the points first, then draw. The film must be taken standing, with the patella pointing forward.'),

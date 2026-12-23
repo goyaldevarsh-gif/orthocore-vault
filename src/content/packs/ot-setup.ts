@@ -219,7 +219,7 @@ export const otSetup = pack({
         ['Inferior retractor', 'Under the transverse ligament', 'Bleeding from the obturator branch'],
         ['Broad flat femoral elevator', 'Under the proximal femur', 'Guard the gluteus medius']
       ], 'Campbell ch. 3, pp. 208–213. The obturator remark is our addition.'),
-      fig('camp-hip-3-43-posterior-exposure', 'Posterior approach step by step. In E, the front retractor lies between the rim and the psoas, and another one lies under the transverse ligament.', HIP('3.43', '207'))
+      link('/topic/thr-approaches-guide', 'Posterior approach step by step, with the retractors in place'),
     ], more: [
       fig('camp-hip-3-63-daa-retractors', 'Direct anterior approach. B, one retractor below the transverse ligament, and one at the back to push the femur away.', HIP('3.63', '224')),
       table('Direct anterior approach', ['Retractor', 'Where', 'Danger'], [

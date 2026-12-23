@@ -102,8 +102,6 @@ export const tkaGapBalancing: Topic = {
           { hook: 'AF: Anterior fibres, Flexion', text: 'Releasing the front of the superficial MCL opens the flexion gap.' },
           { hook: 'PE: Posterior fibres, Extension', text: 'Releasing the back opens the extension gap. Scott’s hook: atrial fibrillation, pulmonary embolus.' }
         ], credit: 'Scott ch. 3.' },
-        { t: 'figure', src: 'figures/insall-150-82-varus-release.webp', caption: 'Varus release. E, complete release of the deep and superficial MCL and the semimembranosus. F, the MCL and pes anserinus are lifted off the bone as one sleeve.', credit: INSALL('150.82', '1703') },
-        { t: 'figure', src: 'figures/campbell-7-49-pie-crusting.webp', caption: 'Pie-crusting in a valgus knee. A, the extension gap is a trapezoid. B, after the posterolateral capsule is released and the iliotibial band is pie-crusted, it is a rectangle. C, the small stab cuts.', credit: CAMPBELL('7.49', '447') },
         { t: 'warn', text: 'At the posterolateral corner, the peroneal nerve is within 1.5 cm of your blade. Keep the knee bent when you pie-crust there: the nerve moves away.' },
         { t: 'link', to: '/topic/tka-deformity-correction', label: 'Varus, valgus and flexion contracture', sub: 'Each deformity in detail, with Scott’s table for distal femoral depth' }
       ]

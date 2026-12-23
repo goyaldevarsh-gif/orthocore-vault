@@ -1,5 +1,5 @@
 import { CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const hypotensiveAnaesthesia = pack({
   id: 'hypotensive-anaesthesia-guide', title: 'Hypotensive Anaesthesia', place: 'perioperative', updated: '2026-12-23',
@@ -115,7 +115,6 @@ export const hypotensiveAnaesthesia = pack({
       ], 'Our summary. Cement steps: AAGBI, BOA and BGS 2015.'),
       pearl('The cheapest ways to save blood come first: correct anaemia before surgery, tranexamic acid, keep the patient warm, and stop each small vessel as you go.'),
       remember(['ON PURPOSE, SHORT, CONTROLLED', 'If one is missing, treat it as a complication.'], ['65 is the amber light', 'Below it only with a reason, a line and an expert.'], ['UP before you CLOSE', 'Bring the pressure back, then look.']),
-      fig('camp-hip-3-49-cup-pressurizer', 'The tool that presses cement into the socket. It only works on a dry bed.', CAMPBELL('3.49', '213')),
       link('/topic/cementing-guide', 'Cementing', 'Dry bed, pressure and the cement reaction'),
       link('/tools/allowable-blood-loss', 'Allowable blood loss', 'Calculate it for your patient'),
       link('/topic/anaesthesia-eras-guide', 'ERAS and nerve blocks')

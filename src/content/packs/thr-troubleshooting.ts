@@ -110,20 +110,12 @@ export const thrTroubleshooting = pack({
         ['Cup held but turned wrong? Change it now.', 'It takes five minutes today. Later it is a revision.'],
         ['Check the lock of the liner with your finger.', 'Soft tissue in the groove, and the liner comes out in the first weeks.']
       ),
-      fig('camp-hip-3-117', 'Liner not locked. Six weeks later the hip came out on a low chair. The dark ring (arrows) is the plastic.', CAMPBELL('3.117', '263')),
-      link('/topic/thr-cup-guide', 'Cup step by step', 'Quadrants for safe screws')
+      link('/topic/thr-cup-guide', 'Cup step by step', 'Quadrants for safe screws'),
+      link('/topic/instability-dislocation-guide', 'Films of cups and stems at a wrong angle'),
     ] },
     { id: 'unstable', title: 'It pops out in the test', blocks: [
       p('Watch how it comes out. Is something hitting, or is it just loose? These are two different problems.'),
-      ifthen('What do you see?', [
-        ['Comes out behind when bent and turned in', 'Remove bone and capsule in front. Then check cup and stem anteversion', 'Front bones hit and lever the head out.'],
-        ['Comes out in front when straight and turned out', 'Look for bone at the back. Then too much anteversion', 'The neck hits the back rim.'],
-        ['Loose in every direction', 'More offset, then a little length', 'Muscles have no tension.'],
-        ['Parts are fine, still not safe', 'Larger head, lipped liner', 'It must jump further.'],
-        ['No abductors, or still out', 'Dual mobility or constrained liner', 'The last step, because constrained cups loosen more.']
-      ], 'Campbell ch. 3, pp. 226 and 257–263.'),
-      fig('camp-hip-3-115', 'Stem turned 70 degrees too far to the front. No head size will save this hip.', CAMPBELL('3.115', '261')),
-      link('/topic/thr-stability-guide', 'All tests of stability')
+      link('/topic/thr-stability-guide', 'Unstable at the trial: tests and what to change', 'From simple to big')
     ] },
     { id: 'length', title: 'Too long, or it will not go back', blocks: [
       p('The broach stands high, the head is long, or the cup sits low. Look at the film of the plan before you change anything.'),

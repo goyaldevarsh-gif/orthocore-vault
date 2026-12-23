@@ -59,6 +59,8 @@ export function HomePage() {
         <SectionRows />
       </nav>
 
+      <Link to="/videos" className="h4-ai"><Icon name="Video" size={18} /><b>Video library</b><Icon name="ChevronRight" size={20} /></Link>
+
       {recent.length > 0 && (
         <section className="home-reading h4-recent" aria-label="Recent">
           <div className="row" style={{ justifyContent: 'space-between' }}>

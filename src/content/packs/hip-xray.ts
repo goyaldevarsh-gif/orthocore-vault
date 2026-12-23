@@ -111,9 +111,9 @@ export const hipXray = pack({
       ], 'Apley ch. 6 and 19; Campbell ch. 3, pp. 202 and 233.'),
       fig('apley-19-32-hip-oa-xray', 'Osteoarthritis: narrow space, osteophytes, dense bone, and a large cyst in the roof.', APLEY('19.32', '554')),
       fig('apley-19-47-inflammatory', 'Inflammatory arthritis: the space is lost and there are cysts around the joint.', APLEY('19.47', '561')),
-      fig('apley-6-5-avn-xrays', 'Osteonecrosis: crescent line, then a dense band with a round head, then collapse.', APLEY('6.5', '110')),
-      fig('apley-19-39-dysplasia-oa', 'Dysplasia on both sides with arthritis. The roof is short and the head sits high.', APLEY('19.39', '557')),
-      fig('camp-hip-3-81-protrusio', 'Primary protrusio (Otto pelvis) in a woman of 52. The head has moved past the ilioischial line.', CAMPBELL('3.81', '233'))
+      fig('camp-hip-3-81-protrusio', 'Primary protrusio (Otto pelvis) in a woman of 52. The head has moved past the ilioischial line.', CAMPBELL('3.81', '233')),
+      link('/topic/hip-avn', 'Necrosis on the film'),
+      link('/topic/hip-osteoarthritis-tha', 'Dysplasia and old fractures on the film'),
     ] },
     { id: 'plan', title: 'Reading the film for a THR', blocks: [
       p('Now read the film like a surgeon. You are looking for trouble that you can prepare for.'),
@@ -125,13 +125,13 @@ export const hipXray = pack({
         ['Old metal', 'Have the right screwdrivers'],
         ['Leg length and offset', 'Set the target before you cut']
       ], 'Campbell ch. 3, pp. 203 and 230.'),
-      fig('camp-hip-3-80-deepening', 'Learn from this one. A, arthritis with a thick medial osteophyte. B, it was left behind, so the cup sits too far lateral and hangs on an osteophyte.', CAMPBELL('3.80', '233')),
       warn('You cannot judge the thickness of the medial wall from an AP film. If it matters, get a CT.'),
       remember(['TIP to CENTRE', 'The tip of the trochanter is level with the centre of the head.'], ['TEARDROP never lies', 'It survives when the rest of the hip is destroyed. Use it as your base.'], ['SPACE first or BONE first', 'Space lost first: arthritis. Bone lost first: necrosis.']),
       link('/topic/templating-guide', 'Templating', 'Turn this film into a plan'),
       link('/classifications/dorr', 'Dorr types', 'Canal shape'),
       link('/classifications/crowe', 'Crowe classification', 'Dysplasia by height'),
-      link('/classifications/tonnis', 'Tönnis grades', 'Arthritis on the film')
+      link('/classifications/tonnis', 'Tönnis grades', 'Arthritis on the film'),
+      link('/topic/thr-cup-guide', 'How deep to ream'),
     ] }
   ]
 });

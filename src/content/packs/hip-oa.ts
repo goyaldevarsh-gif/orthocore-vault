@@ -1,5 +1,5 @@
 import { APLEY_FIG as APLEY, CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table } from './kit';
 
 export const hipOA = pack({
   id: 'hip-osteoarthritis-tha', title: 'Hip Osteoarthritis', place: 'hipBasics', updated: '2026-12-23',
@@ -69,13 +69,13 @@ export const hipOA = pack({
       link('/topic/hip-xray-guide', 'Hip X-ray', 'Lines and angles that show the cause')
     ] },
     { id: 'diagnose', title: 'Be sure: story, signs, film', blocks: [
+      fig('apley-19-32-hip-oa-xray', 'The four signs: narrow space, osteophytes, dense bone and cysts. The big cyst in the roof is called a geode.', APLEY('19.32', '554')),
       p('The story is usually clear: pain in the groin, stiff in the morning for a short time, worse with walking, and trouble with socks.'),
       facts(
         ['Early on, the pelvis and the spine hide the lost movement.', 'The patient bends the back instead. So the stiff hip is noticed late.'],
         ['In late disease the leg is bent, turned out and pulled in.', 'The capsule and the adductors shorten in the position of least pain.'],
         ['The leg looks shorter than it is.', 'Bone loss makes it a little short. The fixed adduction pulls the pelvis up and makes it look shorter still.']
       ),
-      fig('apley-19-32-hip-oa-xray', 'The four signs: narrow space, osteophytes, dense bone and cysts. The big cyst in the roof is called a geode.', APLEY('19.32', '554')),
       ifthen('When the picture does not fit', [
         ['Rotation is free and painless', 'Look at the spine', 'A worn hip always loses rotation.'],
         ['Normal film, real groin pain', 'MRI', 'Necrosis, stress fracture or a labral tear.'],
@@ -113,8 +113,6 @@ export const hipOA = pack({
         ['Cemented stem in older adults', 'Moderate'],
         ['No single best approach', 'Moderate']
       ], 'Courtesy: AAOS, Management of Osteoarthritis of the Hip, 2023 (infographic).'),
-      rec('NICE NG226', 'Do not exclude people from referral for joint replacement because of age, sex, smoking, comorbidities or weight.', 'nice-ng226', 'Standard'),
-      warn('Do not offer strong opioids, glucosamine, hyaluronan injections, acupuncture or arthroscopic washout for osteoarthritis (NICE).'),
       pearl('Severe hip arthritis can sometimes settle by itself. Nobody can predict it. So review the patient before you book the operation (Apley).'),
       remember(['COVER, SHAPE, SURFACE', 'Ask three questions of each worn hip: is it covered, is it round, is the surface smooth?'], ['SOCKS and NAILS', 'If the patient cannot reach them, the hip has lost flexion and rotation.']),
       link('/pathways/hip-pain-pathway', 'Hip pain: step by step', 'From the first visit to the diagnosis'),

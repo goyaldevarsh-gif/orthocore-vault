@@ -1,5 +1,5 @@
 import { APLEY_FIG as APLEY, INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const kneeOA = pack({
   id: 'knee-osteoarthritis', title: 'Knee Osteoarthritis', place: 'kneeBasics', updated: '2026-12-22',
@@ -94,12 +94,11 @@ export const kneeOA = pack({
       table('Not every old knee is osteoarthritis', ['Think of', 'Because'], [
         ['Osteonecrosis', 'Sudden pain on the medial condyle, over 60'], ['Rheumatoid arthritis', 'Long morning stiffness, several joints, valgus'], ['Gout or pseudogout', 'Sudden attacks, hot knee'], ['Infection', 'Fever, very painful movement'], ['Tuberculosis', 'Slow swelling, severe wasting, thin bone on X-ray'], ['Charcot joint', 'Severe destruction with little pain']
       ], 'Apley ch. 20, pp. 593–598.'),
-      fig('apley-20-33', 'Osteonecrosis. The bone under the medial condyle has collapsed, but the joint space is still there.', APLEY('20.33', '597')),
       warn('Hot, swollen knee with fever: take fluid from the joint before you give antibiotics.')
     ] },
     { id: 'grade', title: 'X-ray and grades', blocks: [
-      rec('NICE NG226', 'Do not image routinely to diagnose osteoarthritis. Image for atypical features or a possible other diagnosis. Do not image routinely to follow non-surgical care.', 'nice-ng226', 'Standard'),
       fig('apley-20-32-knee-oa-standing', 'Stand the patient up. Lying (a, b) hides what standing (c, d) shows.', APLEY('20.32', '596')),
+      rec('NICE NG226', 'Do not image routinely to diagnose osteoarthritis. Image for atypical features or a possible other diagnosis. Do not image routinely to follow non-surgical care.', 'nice-ng226', 'Standard'),
       table('Kellgren–Lawrence', ['Grade', 'X-ray'], [
         ['0', 'Normal'], ['1, doubtful', 'Possible osteophytes'], ['2, mild', 'Definite osteophytes, space perhaps narrow'], ['3, moderate', 'Several osteophytes, definite narrowing, some sclerosis'], ['4, severe', 'Large osteophytes, marked narrowing, severe sclerosis, deformed bone ends']
       ], 'Kellgren & Lawrence, Ann Rheum Dis 1957.'),
@@ -116,7 +115,6 @@ export const kneeOA = pack({
         ['Varus', 'Corrects when you stress it', 'Fixed'], ['Medial side', 'Normal length', 'Short and tight'], ['Lateral side', 'Normal length', 'Stretched, thrust in walking'], ['Extension', 'Full or almost', 'Contracture'], ['Bone', 'Intact', 'Medial tibial defect']
       ], 'Insall & Scott ch. 150, pp. 1698–1703.'),
       fig('apley-20-31', 'Varus from medial wear.', APLEY('20.31', '595')),
-      fig('insall-150-73-fixed-varus', 'A fixed varus knee. The short medial ligament keeps the medial side closed.', INSALL('150.73', '1698')),
       link('/topic/tka-deformity-correction', 'How the surgeon corrects it', 'Varus, valgus and flexion contracture')
     ] },
     { id: 'next', title: 'What comes next', blocks: [
@@ -125,12 +123,6 @@ export const kneeOA = pack({
         ['1. Everyone', 'Exercise, information, weight loss if overweight'], ['2. Add', 'Topical NSAID. A walking aid if needed'], ['3. Add', 'Oral NSAID with a PPI, lowest dose, shortest time'], ['4. Consider', 'Steroid injection: relief for 2 to 10 weeks'], ['5. Refer', 'When quality of life is badly affected and the steps above have failed']
       ], 'NICE NG226, 2022.'),
       rec('NICE NG226', 'Do not offer glucosamine, strong opioids, hyaluronan injections, or arthroscopic lavage or debridement.', 'nice-ng226', 'Standard'),
-      rec('NICE NG226', 'Do not exclude anyone from referral for joint replacement because of age, sex, smoking, comorbidities or weight.', 'nice-ng226', 'Standard'),
-      ifthen('Which operation fits?', [
-        ['Under about 55, varus, medial side only', 'Think of an osteotomy', 'It moves the load to the healthy side and keeps the joint (Apley).'],
-        ['One compartment, ACL intact, deformity corrects', 'Think of a partial replacement', 'Only the worn part is replaced. The revision rate is higher than for a total replacement.'],
-        ['More than one compartment, or a fixed deformity', 'Think of a total replacement', 'All worn surfaces are replaced and the ligaments are balanced.']
-      ], 'Apley ch. 20, pp. 596–606; Insall & Scott ch. 125.'),
       link('/pathways/knee-surgery-pathway', 'Which knee operation: step by step'),
       link('/topic/tkr-indications-guide', 'TKR: when to operate and when to wait')
     ] }

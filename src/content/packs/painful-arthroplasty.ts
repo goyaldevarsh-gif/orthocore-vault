@@ -1,5 +1,5 @@
 import { CAMPBELL_FIG as CAMPBELL, CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, otTips, p, pack, quickFig, remember, sequence, table, warn } from './kit';
 
 export const painfulArthroplasty = pack({
   id: 'painful-arthroplasty-guide', title: 'The Painful Knee or Hip Replacement', place: 'complications', updated: '2026-12-23',
@@ -86,7 +86,6 @@ export const painfulArthroplasty = pack({
         ['Patella', 'Tangent view, standing if you can'],
         ['Too big', 'Edge beyond the bone, on the film']
       ], 'Insall & Scott ch. 171, pp. 1898–1899, and ch. 13.'),
-      quickFig('camp-hip-3-137', 'Hip: line around the whole stem, and it has sunk. Loose.', HIP('3.137', '279')),
       table('Hip: test for each', ['Cause', 'How to find it'], [
         ['Loose cup or stem', 'Gruen and DeLee zones, films over time'],
         ['Head not central', 'Plastic is worn'],
@@ -94,8 +93,8 @@ export const painfulArthroplasty = pack({
         ['Abductor tear', 'Limp, Trendelenburg, MRI'],
         ['Metal reaction', 'Cobalt, chromium, MRI with metal reduction']
       ], 'Campbell ch. 3, pp. 278–287; Rodríguez-Merchán ch. 5.'),
-      fig('camp-hip-3-134', 'Zones: Gruen 1 to 7 for the stem, DeLee and Charnley 1 to 3 for the cup.', HIP('3.134', '278')),
-      fig('campbell-7-85', 'Knee: line under the whole tray, tilted and sunk.', CAMPBELL('7.85', '471'))
+      fig('campbell-7-85', 'Knee: line under the whole tray, tilted and sunk.', CAMPBELL('7.85', '471')),
+      link('/topic/thr-postop-xray-guide', 'Signs of loosening on the film'),
     ], more: [
       table('Which scan?', ['Scan', 'Good for', 'Weak point'], [
         ['CT', 'Rotation, holes, cup position', 'Radiation'],
@@ -113,12 +112,6 @@ export const painfulArthroplasty = pack({
         ['Metal head on plastic', 'Think of the cone (trunnion)', 'Big cobalt heads load the cone more.']
       ], 'Campbell ch. 3, pp. 285–286.'),
       quickFig('camp-hip-3-144', 'A, painful metal-on-metal hip. B, new cup with a plastic liner.', HIP('3.144', '287')),
-      how(
-        ['Rule out infection', 'CRP and ESR can be high from metal alone.'],
-        ['MRI or ultrasound', 'Size of the mass, state of the abductors.'],
-        ['Revise early if tissue is dying', 'Muscle that is lost does not come back.'],
-        ['Ceramic head with a titanium sleeve', 'No new cobalt in the body.']
-      ),
       link('/topic/hip-implant-failure-guide', 'Metal levels and treatment', 'Cobalt and chromium, hip by hip')
     ] },
     { id: 'nothing', title: 'All tests are normal', refs: ['insall-6e-ch169'], blocks: [

@@ -124,24 +124,17 @@ export const tkrComplications = pack({
         ['Loose or worn', 'Pain with the first steps, change on X-ray', 'Wear page'],
         ['Fracture', 'A fall, and cannot stand', 'Fracture page']
       ], 'Insall & Scott ch. 169 and 171; Campbell ch. 7, pp. 465–471.'),
-      fig('insall-172-1', 'A sinus over the knee. This is infection. No other test is needed to say so.', INSALL('172.1', '1918')),
       fig('campbell-7-78', 'Patellar clunk: a lump above the patella catches in the box of a PS femur.', CAMPBELL('7.78', '467')),
       link('/checklists/pji-workup', 'PJI work-up'),
       link('/topic/instability-dislocation-guide', 'Instability and dislocation'),
       link('/topic/stiffness-extensor-guide', 'Stiffness and extensor mechanism'),
       link('/topic/knee-implant-failure-guide', 'Wear, loosening, osteolysis'),
-      link('/topic/arthroplasty-periprosthetic-fractures-guide', 'Fractures around the implant')
+      link('/topic/arthroplasty-periprosthetic-fractures-guide', 'Fractures around the implant'),
+      link('/topic/painful-arthroplasty-guide', 'Infection and loosening on the film'),
     ] },
     { id: 'high-risk', title: 'Patients who need more care', refs: ['campbell-2021-ch7'], blocks: [
-      ifthen('Your patient has…', [
-        ['Diabetes', 'Sugar control before surgery', 'More infection and slower wounds.'],
-        ['Earlier tibial osteotomy', 'Old scar, or leave a skin bridge of 8 cm. PS knee', 'The patella sits low, and the outer tibia is thin.'],
-        ['No patella (removed before)', 'PS knee', 'The PCL alone does not hold the tibia back.'],
-        ['Haemophilia', 'Factor VIII to 100% with a blood specialist', 'They bleed into the knee.'],
-        ['HIV', 'Counsel about infection: 7.7% against 3.3% in one report', 'Risk is less when the disease is controlled.'],
-        ['Psoriasis over the knee', 'Clear the skin first', 'Plaques carry many bacteria.']
-      ], 'Campbell ch. 7, pp. 453–459.'),
-      fig('campbell-7-64', 'After a high tibial osteotomy the outer tibia is often short of bone.', CAMPBELL('7.64', '457')),
+      p('Diabetes, an old tibial osteotomy, no patella, haemophilia, HIV and psoriasis each bring their own trouble. Look them up while you plan, not on the ward.'),
+      link('/topic/complex-primary-guide', 'Difficult patient, difficult tissue', 'Each problem with its danger and its plan'),
       remember(['DRY, WARM, MOVING', 'Dry wound, warm foot, moving toes. Say it at every round.']),
       link('/topic/preop-evaluation-guide', 'All values to reach before surgery')
     ] }

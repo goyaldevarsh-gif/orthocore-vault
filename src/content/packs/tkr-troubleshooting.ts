@@ -1,4 +1,4 @@
-import { CAMPBELL_FIG as CAMPBELL, INSALL_FIG as INSALL, SCOTT_FIG as SCOTT } from '../courtesy';
+import { INSALL_FIG as INSALL, SCOTT_FIG as SCOTT } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, quickFig, remember, sequence, table, warn } from './kit';
 
 export const tkrTroubleshooting = pack({
@@ -50,17 +50,6 @@ export const tkrTroubleshooting = pack({
   ],
   parts: [
     { id: 'gaps', title: 'The trial does not feel right', refs: ['insall-6e-ch150', 'scott-tka-3e-ch2', 'campbell-2021-ch7'], blocks: [
-      ifthen('Find your problem', [
-        ['Tight in flexion only', 'Free the PCL or go PS. Add slope. Then a smaller femur', 'Scott adds slope up to 10 degrees at most. First check that the tibial cut is not sloping forwards.'],
-        ['Loose in flexion only', 'Bigger femur with metal at the back. Or thicker insert and release behind', 'The posterior cut was too deep, or the size is too small.'],
-        ['Tight in extension only', 'Clear the back. Release the capsule. Then 2 mm more distal femur', 'Osteophytes behind are the usual reason.'],
-        ['Loose in extension only', 'Metal on the distal femur, with a stem', 'More cutting cannot help. You must add.'],
-        ['Tight in both', 'Take 2 mm more tibia', 'The tibia sits in both gaps.'],
-        ['Loose in both', 'Thicker insert', 'Same reason.'],
-        ['Inner or outer side only', 'Release the tight side', 'In flexion check the femoral rotation first.']
-      ], 'Insall & Scott ch. 150, pp. 1717–1719; Scott ch. 2; Campbell ch. 7, pp. 448–449.'),
-      quickFig('insall-150-108', 'A, normal gaps. B, extension gap too large. C, the answer: build up the femur.', INSALL('150.108', '1719')),
-      fig('insall-150-107', 'What each cut does to the two gaps. Tibia changes both, the femur changes one.', INSALL('150.107', '1718')),
       table('Other surprises', ['You see', 'Think of', 'Do'], [
         ['Final knee tighter than the trial', 'Femur sits proud or bent, cement under the tray', 'Look at the chamfers. Take it off while it is soft'],
         ['Tray has turned', 'Soft bone, no mark', 'Mark the front with blue dye before cement'],
@@ -68,7 +57,7 @@ export const tkrTroubleshooting = pack({
         ['Patella tilts', 'Femur or tray turned in, thick patella', 'Correct the cause. Lateral release last'],
         ['Knee springs back from full extension', 'Tight back capsule, or a thick insert', 'Clear the back']
       ], 'Insall & Scott ch. 150, pp. 1717–1719; Scott ch. 13.'),
-      link('/topic/tka-gap-balancing', 'The full nine-box gap grid')
+      link('/topic/tka-gap-balancing', 'Tight or loose? The nine-box gap grid', 'Every pattern in flexion and extension, and its fix')
     ] },
     { id: 'bone', title: 'A hole in the bone', refs: ['insall-6e-ch150', 'campbell-2021-ch7'], blocks: [
       p('In a bad bow leg the inner tibia is worn like a step. Make the normal cut first. What is left of the hole is your real problem, and it is often small.'),
@@ -84,7 +73,6 @@ export const tkrTroubleshooting = pack({
     ], more: [
       fig('insall-150-99', 'Step cut: turn a slope into a step, so that cement is pressed and not pushed out.', INSALL('150.99', '1712')),
       fig('insall-150-105', 'A metal wedge on the inner side.', INSALL('150.105', '1717')),
-      fig('insall-150-106', 'Valgus knee: the hole is on the outer femur. Build it up.', INSALL('150.106', '1717')),
       facts(
         ['Move the tray to the good side if the hole is small.', 'A smaller tray, placed outwards, may leave the hole uncovered. Then trim the loose edge.'],
         ['Stay above the level of the tubercle bump on the outer side (Gerdy).', 'Below this level bone is weak, and the ligaments lose their hold.']
@@ -125,8 +113,8 @@ export const tkrTroubleshooting = pack({
         ['Test the bend', 'Where does it get tight? Allow 10 degrees less.'],
         ['Protect for at least 4 weeks', 'No straight leg raise. Bend only to the tested limit.', 'Lifting the leg is the hardest pull on the repair.']
       ),
-      quickFig('campbell-7-79', 'Semitendinosus rebuilds the patellar tendon.', CAMPBELL('7.79', '467')),
-      facts(['Found late? Direct repair fails. Think of a graft with bone (Achilles) and at least 6 weeks straight.', 'The tendon has shortened, and its end is scar.'])
+      facts(['Found late? Direct repair fails. Think of a graft with bone (Achilles) and at least 6 weeks straight.', 'The tendon has shortened, and its end is scar.']),
+      link('/topic/stiffness-extensor-guide', 'Repair of the extensor mechanism in pictures'),
     ] },
     { id: 'crack', title: 'Crack, notch, artery, nerve', refs: ['scott-tka-3e-ch13', 'campbell-2021-ch7', 'insall-6e-ch150'], blocks: [
       ifthen('What now?', [

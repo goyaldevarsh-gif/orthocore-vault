@@ -1,4 +1,4 @@
-import { INSALL_FIG as INSALL, PJI_FIG as PJI } from '../courtesy';
+import { PJI_FIG as PJI } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const arthroplastyAntibiotics = pack({
@@ -91,15 +91,15 @@ export const arthroplastyAntibiotics = pack({
         ['Closing', 'Dry, tight, no dead space.'],
         ['Ward', 'Do not touch the dressing. A wet wound after 5 to 7 days needs a surgeon, not a tablet.']
       ),
-      fig('pji-7-2', 'Where the germs hide. Left: they live deep in clean-looking skin. Middle: metal goes in, a few travel along. Right: they build a film on the metal.', PJI('7.2', '89')),
-      quickFig('insall-172-1', 'What all this work prevents: a sinus over an infected knee.', INSALL('172.1', '1918')),
+      quickFig('pji-7-2', 'Where the germs hide. Left: they live deep in clean-looking skin. Middle: metal goes in, a few travel along. Right: they build a film on the metal.', PJI('7.2', '89')),
       rec('ICM 2025', 'Clean the nose in every patient before big orthopaedic surgery, best with an antiseptic. Clean the skin at home.', 'icm-2025-nordic', 'Moderate'),
       otTips('Our own collection from Parvizi ch. 3, Scott ch. 2, WHO 2018 and ICM 2025.',
         ['Say “antibiotic, dose, time” aloud in the time-out.', 'Three words find most errors.'],
         ['Change the outer gloves before you touch the implant.', 'Small holes are common after sawing.'],
         ['Open the implant last.', 'Every minute on the table it collects dust from the air.'],
         ['No antibiotic in the wash fluid.', 'WHO: no gain. Dilute povidone-iodine is the better studied wash.']),
-      link('/topic/ot-setup-guide', 'Painting, draping, washing'), link('/topic/cementing-guide', 'Antibiotic cement')
+      link('/topic/ot-setup-guide', 'Painting, draping, washing'), link('/topic/cementing-guide', 'Antibiotic cement'),
+      link('/topic/painful-arthroplasty-guide', 'Infected or not, on the film'),
     ] },
     { id: 'later', title: 'Dentist and later life', refs: ['aaos-dental-2024'], blocks: [
       p('The phone rings: “I have a new knee, and tomorrow the dentist pulls a tooth.” What now?'),

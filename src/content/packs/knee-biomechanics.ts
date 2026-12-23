@@ -82,13 +82,6 @@ export const kneeBiomechanics = pack({
     { id: 'axes', title: 'Axes and the joint line', blocks: [
       p('There are only two kinds of lines. The mechanical axis joins the centres of the joints, and shows where the weight goes. The anatomic axis follows the shaft of the bone, and is where your rod goes.'),
       fig('campbell-7-18', 'The axes of the leg. The femoral shaft leans 6 degrees away from the mechanical axis.', CAMPBELL('7.18', '417')),
-      table('The numbers to know', ['Angle', 'Normal'], [
-        ['Femoral shaft to mechanical axis', '6 degrees'],
-        ['Shaft to shaft (tibiofemoral angle)', '6 ± 2 degrees of valgus'],
-        ['Tibial joint line', '3 degrees of varus'],
-        ['Femoral joint line', '3 degrees of valgus to the mechanical axis, 9 to the shaft'],
-        ['Mechanical axis to vertical', '3 degrees']
-      ], 'Campbell ch. 7, p. 417.'),
       facts(
         ['In classic alignment both bones are cut at 90 degrees to the mechanical axis.', 'It shares the load evenly between the two sides of the tray. But it removes the natural 3-degree tilt, so the femur is usually turned 3 degrees outward to keep the flexion gap a rectangle.'],
         ['Many normal knees are slightly varus, by 1 to 2.5 degrees.', 'This is one reason why some surgeons leave a little varus. It is still under study.']

@@ -1,5 +1,5 @@
 import { APLEY_FIG as APLEY } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const thrIndications = pack({
   id: 'thr-indications-guide', title: 'THR: When to Operate and When to Wait', place: 'hipBasics', updated: '2026-12-23',
@@ -54,7 +54,6 @@ export const thrIndications = pack({
   parts: [
     { id: 'who', title: 'Who gains from it', blocks: [
       p('A hip replacement was once called the operation of the century. It earns the name only in the right patient.'),
-      quickFig('apley-19-32-hip-oa-xray', 'This film fits a painful, stiff hip: no space left, osteophytes, a large cyst.', APLEY('19.32', '554')),
       table('Diseases that lead to it', ['Disease', 'Remember'], [
         ['Osteoarthritis', 'By far the most common'],
         ['Osteonecrosis', 'After collapse. Often both sides, often young'],
@@ -64,12 +63,11 @@ export const thrIndications = pack({
         ['Old fracture or failed fixation', 'Metal, scar and risk of hidden infection'],
         ['Fused hip', 'For back or knee pain. Check the abductors']
       ], 'Campbell ch. 3, Box 3.1; Apley ch. 19.'),
-      fig('apley-6-5-avn-xrays', 'Osteonecrosis. In (c) the head has collapsed: this hip is past saving.', APLEY('6.5', '110')),
-      fig('apley-19-44-post-traumatic', 'Arthritis after an old fracture of the socket. Expect scar, defects and perhaps old metal.', APLEY('19.44', '559')),
       facts(
         ['Harris score, HOOS-JR and WOMAC measure the hip in numbers.', 'They help you to follow the patient and to compare. No score alone tells you when to operate.'],
         ['The very old gain too.', 'They have more complications and stay longer, but pain and function improve well (meta-analysis quoted in Campbell).']
-      )
+      ),
+      link('/topic/hip-osteoarthritis-tha', 'What the film of a worn hip shows'),
     ] },
     { id: 'wait', title: 'Who should wait, who should not have it', blocks: [
       ifthen('Before you book', [
@@ -81,27 +79,19 @@ export const thrIndications = pack({
         ['High BMI', 'Do not refuse by the number alone', 'Explain the risk. ACR/AAHKS does not ask for a delay to reach a weight limit.']
       ], 'Campbell ch. 3, pp. 200–202; ACR/AAHKS 2023.'),
       rec('ACR/AAHKS 2023, conditional', 'Do not delay surgery to meet a rigid three-month waiting period once it is indicated and agreed.', 'acr-aahks-2023-timing'),
-      rec('ACR/AAHKS 2023, conditional', 'Delay surgery to improve glycaemic control in people with poorly controlled diabetes.', 'acr-aahks-2023-timing'),
-      rec('ACR/AAHKS 2023, conditional', 'Delay surgery for nicotine cessation or reduction.', 'acr-aahks-2023-timing'),
       link('/topic/preop-evaluation-guide', 'Pre-OT evaluation', 'HbA1c, albumin, Hb and the rest, with cut-offs')
     ] },
     { id: 'young', title: 'Young patient: can the hip be saved?', blocks: [
       p('Before you replace a hip in a patient under 50, ask if there is something between tablets and metal.'),
-      table('Other operations', ['Operation', 'For whom'], [
-        ['Osteotomy of the socket (PAO)', 'Dysplasia, good cartilage, good movement'],
-        ['Reshaping for impingement', 'Good cartilage. Joint space over 2 mm'],
-        ['Core decompression', 'Necrosis before collapse'],
-        ['Resurfacing', 'Selected young, active men with good bone'],
-        ['Fusion', 'Rare. One stiff young hip, healthy back and knees'],
-        ['Removal of the joint (Girdlestone)', 'Salvage, mostly for infection']
-      ], 'Campbell ch. 3, p. 200; Apley ch. 19; Measurements ch. 12, p. 464.'),
-      fig('apley-19-39-dysplasia-oa', 'Dysplasia that already has arthritis. An osteotomy helps only before this stage.', APLEY('19.39', '557')),
+      quickFig('apley-19-39-dysplasia-oa', 'Dysplasia that already has arthritis. An osteotomy helps only before this stage.', APLEY('19.39', '557')),
+      table('Two operations that are not joint saving', ['Operation', 'For whom'], [['Resurfacing', 'Selected young, active men with good bone'], ['Removal of the joint (Girdlestone)', 'Salvage, mostly for infection']], 'Campbell ch. 3, p. 200; Apley ch. 19.'),
       facts(
         ['An osteotomy that lasts ten years is a success.', 'The patient stays active, keeps bone and is older when the replacement comes.'],
         ['With too little space left, joint-saving fails.', 'A space of 2 mm or less predicted a poor result after arthroscopy for impingement.'],
         ['Resurfacing is mostly metal on metal.', 'It was cut back sharply because of reactions to metal debris.']
       ),
-      link('/topic/hip-avn', 'Osteonecrosis', 'Save or replace?')
+      link('/topic/hip-avn', 'Osteonecrosis', 'Save or replace?'),
+      link('/topic/joint-preserving-guide', 'Osteotomy, reshaping, decompression, fusion', 'Which operation saves which joint'),
     ] },
     { id: 'talk', title: 'What to tell the patient', blocks: [
       p('Use plain words, and write down that you said them.'),

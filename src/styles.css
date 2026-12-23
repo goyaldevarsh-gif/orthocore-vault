@@ -1517,6 +1517,15 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 .sr-row.on .sr-kind { background: var(--surface, #fff); }
 .h4-find .search-bar.big { min-height: 58px; border-radius: 18px; box-shadow: 0 2px 10px rgb(16 42 67 / .10); margin: 0; }
 
+/* Video library */
+.vlib .h2 { margin-top: 22px; }
+.vlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.vlist li { display: flex; gap: 12px; margin: 0; padding: 14px; } .vlist li + li { border-top: 1px solid var(--line-2); } .vlist li.on { background: var(--teal-soft); }
+.vlist li > div { display: grid; gap: 3px; min-width: 0; } .vlist a { color: var(--teal); }
+.vplay { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-d); }
+.vread { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: .875rem; font-weight: 600; }
+.videos-all { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; font-weight: 650; color: var(--teal); }
+
 .videos ul { list-style: none; padding: 0 16px 6px; } .videos li { display: grid; gap: 3px; margin: 0; padding: 12px 0; border-top: 1px solid var(--line-2); } .videos li a { min-height: 24px; color: var(--teal); } .videos > p { margin: 0; padding: 0 16px 14px; }
 
 /* Word grades (Confirmed, Definite) need smaller letters than IIIA. */

@@ -109,12 +109,12 @@ export const thrSpinopelvic = pack({
         ['2B, or more than 3 levels fused', 'Dual mobility', 'All 2B hips got it in the 2021 series.'],
         ['Any group, no abductors', 'Dual mobility', 'No muscle to hold the head in.']
       ], 'Vigdorchik 2021; Zagra 2022; Campbell ch. 3, p. 205.'),
-      fig('camp-hip-3-35-dual-mobility', 'Dual mobility: a small head turns in a big plastic ball, and the ball turns in the cup.', CAMPBELL('3.35', '197')),
       otTips('Campbell ch. 3, pp. 205 and 216. The last tip is ours.',
         ['Fix the pelvis, then check it again', 'The numbers mean nothing if the pelvis has rolled on the table.'],
         ['Remove front osteophytes with extra care', 'In a stiff spine this is where the neck hits.'],
         ['Test at 90 degrees and more', 'A stiff patient bends the hip more than others when sitting down.'],
-        ['Write the group on the board', '“1B, stiff” says more than “45/20”.'])
+        ['Write the group on the board', '“1B, stiff” says more than “45/20”.']),
+      link('/topic/constraint-principles-guide', 'Dual mobility: how it works'),
     ] },
     { id: 'who-first', title: 'Hip first or spine first?', blocks: [
       p('Both hurt. Which one do you operate on first? There is no trial. Use the patient, not the film.'),

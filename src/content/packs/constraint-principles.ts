@@ -1,4 +1,4 @@
-import { CAMPBELL_FIG as KNEE, CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
+import { CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
 import { cards, facts, fig, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const constraintPrinciples = pack({
@@ -71,8 +71,6 @@ export const constraintPrinciples = pack({
         ['Dual mobility', 'Acts like a very large head', 'Small head can leave the ball'],
         ['Constrained liner', 'Locks the head in', 'Less movement, ring breaks, cup loosens']
       ], 'Campbell ch. 3, pp. 186 and 194–196.'),
-      fig('camp-hip-3-12-jump', 'Jump distance: how far the head must travel before it is out.', HIP('3.12', '186')),
-      fig('camp-hip-3-33-liners', 'Four liners for one shell: flat, lipped, lateralised, turned by 20 degrees.', HIP('3.33', '196')),
       quickFig('camp-hip-3-35-dual-mobility', 'Dual mobility: a small head in a big plastic ball, and the ball in a polished shell.', HIP('3.35', '197')),
       fig('camp-hip-3-34', 'Two constrained liners. A, a small bipolar locked in an outer liner. B, a ring around the rim.', HIP('3.34', '196')),
       ifthen('Who gets the upper steps?', [
@@ -80,7 +78,9 @@ export const constraintPrinciples = pack({
         ['Abductors gone, brain or nerve disease', 'Constrained liner or dual mobility', 'No muscle can keep the head in.'],
         ['Dislocates again and again, parts well placed', 'Constrained liner', 'Campbell lists it as an indication.'],
         ['Cup badly placed', 'New cup, no constraint']
-      ], 'Campbell ch. 3, p. 195.')
+      ], 'Campbell ch. 3, p. 195.'),
+      link('/topic/hip-biomechanics-guide', 'Jump distance in a picture'),
+      link('/topic/thr-cup-guide', 'Liner shapes in a picture'),
     ] },
     { id: 'knee', title: 'Knee: which ligament is missing?', blocks: [
       table('Read from the ligament', ['Lost', 'Take'], [
@@ -91,9 +91,7 @@ export const constraintPrinciples = pack({
         ['Bends backwards', 'Hinge'],
         ['Very unequal gaps after all efforts', 'Hinge']
       ], 'Campbell ch. 7, pp. 409–414; Insall & Scott ch. 171 and 173.'),
-      quickFig('campbell-7-9', 'A tall and wide post stops the knee from opening sideways.', KNEE('7.9', '410')),
-      fig('campbell-7-11', 'Rotating hinge: an axis joins femur and tibia. Long stems carry the force away from the joint.', KNEE('7.11', '413')),
-      fig('insall-124-48', 'Shape alone gives some hold. Curved on curved: large contact, low stress. Flat on flat: free, but the edge digs in when the knee tilts.', INSALL('124.48', '1397')),
+      quickFig('insall-124-48', 'Shape alone gives some hold. Curved on curved: large contact, low stress. Flat on flat: free, but the edge digs in when the knee tilts.', INSALL('124.48', '1397')),
       facts(
         ['Why may a hinge rotate?', 'The first hinges could only bend. All twisting went into the cement, and they came loose early. The rotating platform lets the twist out.'],
         ['Dished insert: more conformity, a little constraint.', 'Large contact, low pressure. But more force reaches the lock and the back of the insert.']

@@ -1,4 +1,4 @@
-import { CAMPBELL_FIG as CAMPBELL, CAMPBELL_HIP_FIG as HIP, INSALL_FIG as INSALL } from '../courtesy';
+import { CAMPBELL_HIP_FIG as HIP } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const cementing = pack({
@@ -113,14 +113,10 @@ export const cementing = pack({
     { id: 'canal', title: 'THR: prepare the canal', refs: ['campbell-2021-ch3', 'khanuja-2022-stems'], blocks: [
       p('The canal decides everything. If you start in the wrong place, the stem goes into varus, and no cement can save it.'),
       how(
-        ['Bring the femur into view', 'From behind: bend, turn in, adduct, until the shin is vertical. A flat retractor lifts the bone.', 'You need a straight line into the canal. Muscle in the way pushes the broach into varus.'],
-        ['Find the door', 'Piriformis fossa: a little behind and to the outer side of the neck centre.', 'The canal lies further back and out than it looks from the cut neck.'],
-        ['Open it with the box chisel', 'Take the outer remnant of the neck.', 'Leaving this bone is the most common reason for a varus stem.'],
-        ['Canal finder by hand', 'Aim at the medial femoral condyle. Let it find its way.', 'Force makes a hole in the cortex. A hand tool tells you when it touches.'],
-        ['Work into the trochanter side', 'With a rasp or reamer.', 'This gives the straight line.'],
-        ['Broach', '10 to 15 degrees of anteversion. Small to large. Even blows.', 'Follow the turn of the neck. If the broach stops moving, stop hitting.'],
+        ['Open the canal as for every stem', 'Box chisel at the back and outer side, canal finder by hand, then broach.', 'The way in is the same. The full steps are on the stem page, linked below.'],
         ['Keep a few millimetres of dense cancellous bone', 'Do not ream down to smooth cortex.', 'Cement needs a rough wall to lock into. In a cementless stem it is the opposite: the metal needs firm bone.']
       ),
+      link('/topic/thr-stem-guide', 'Prepare the canal, step by step', 'From the exposure to the last broach'),
       quickFig('camp-hip-3-51-box-osteotome', 'Box chisel: take away the outer part of the neck to enter in line with the shaft.', HIP('3.51', '214')),
       fig('camp-hip-3-52-canal-lateralise', 'Work into the trochanter side, so that the stem does not end in varus.', HIP('3.52', '215')),
       table('Cemented or cementless: the canal is different', ['', 'Cemented', 'Cementless'], [
@@ -161,12 +157,7 @@ export const cementing = pack({
       )
     ], more: [
       fig('camp-hip-3-60-manual-cement', 'No gun? Roll the cement into a sausage and push it down, with a thin suction tube in the canal to let air and blood out.', HIP('3.60', '221')),
-      table('Grade the mantle on the first film (Barrack)', ['Grade', 'What you see'], [
-        ['A', 'Canal fully white. No line between cement and bone'],
-        ['B', 'A dark line on less than half of the interface'],
-        ['C', 'A dark line on 50 to 99 percent, or holes in the mantle'],
-        ['D', 'A dark line all round, or no cement below the tip']
-      ], 'Barrack grading, as described in Khanuja HS, et al. 2022. Short wording is ours.'),
+      link('/topic/thr-postop-xray-guide', 'Grade the mantle on the first film (Barrack)', 'A, B, C and D'),
       p('Grades C and D loosen more often. The grade tells you about your technique, not about the implant.')
     ] },
     { id: 'philosophy', title: 'Two kinds of cemented stem', refs: ['campbell-2021-ch3', 'khanuja-2022-stems'], blocks: [
@@ -215,7 +206,6 @@ export const cementing = pack({
         ['Femur', 'Cement on the front, distal and chamfer cuts. Only a thin film behind', 'A thick layer behind: it ends up in the back of the knee'],
         ['Patella', 'Cement in the peg holes, then the clamp', 'Clamping a thin patella too hard']
       ], 'Scott ch. 2; Campbell ch. 7, p. 454; Insall & Scott ch. 150.'),
-      quickFig('insall-150-71-cement-quality', 'B, an even layer under the tray. C, too much cement and a tray in varus.', INSALL('150.71', '1697')),
       link('/topic/tkr-cementing-closure-guide', 'Knee cementing step by step', 'With tourniquet, fixation choice and closure')
     ] },
     { id: 'bcis', title: 'Cement reaction (BCIS)', refs: ['aagbi-2015-cement', 'insall-6e-ch143'], blocks: [
@@ -273,9 +263,7 @@ export const cementing = pack({
         ['THR stem, thin or weak bone', 'Cement', 'Fewer cracks and fewer later fractures'],
         ['THR stem, strong bone', 'Cementless', 'Bone grows onto the metal']
       ], 'Insall & Scott ch. 143 and 144; Campbell ch. 3; AAOS 2022.'),
-      fig('insall-143-1-cemented-22-years', 'A cemented knee 22 years after surgery.', INSALL('143.1', '1573')),
-      fig('insall-143-2-ingrowth-failure', 'A cementless tray that did not grow in.', INSALL('143.2', '1575')),
-      fig('campbell-7-30', 'A cementless tray with a porous surface.', CAMPBELL('7.30', '424'))
+      link('/topic/fixation-principles-guide', 'How each kind holds and fails', 'With films of cemented and cementless knees'),
     ] }
   ]
 });

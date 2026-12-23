@@ -73,4 +73,25 @@ export const VIDEOS: Video[] = [
   { id: 'aaos-rev-tka-case', title: 'Case: revision TKR, discussed from start to end', by: 'Do A (Boston University), 2024', source: OVT, url: aaos(27099), access: 'login', note: '23 min', topics: ['integrated-cases-guide', 'revision-tkr-guide'] }
 ];
 
+export interface VideoGroup { joint: 'knee' | 'hip' | 'both'; title: string; ids: string[] }
+
+/** The video library: every video sits in exactly one group. The order is the order of the page. */
+export const VIDEO_GROUPS: VideoGroup[] = [
+  { joint: 'knee', title: 'Examination', ids: ['aaos-knee-exam'] },
+  { joint: 'knee', title: 'TKR from start to end', ids: ['jbjs-tka-cementless', 'jomi-tka', 'aaos-ps-tka', 'aaos-robot-tka', 'jomi-mako'] },
+  { joint: 'knee', title: 'Balance, rotation and patella', ids: ['aaos-gap', 'aaos-hybrid-gap', 'aaos-pco', 'aaos-lateral-release'] },
+  { joint: 'knee', title: 'Varus and valgus knee', ids: ['aaos-varus', 'aaos-valgus-slide', 'aaos-valgus-epi'] },
+  { joint: 'knee', title: 'Half knee', ids: ['jbjs-uka', 'aaos-uka-gap'] },
+  { joint: 'knee', title: 'Revision and extensor mechanism', ids: ['jbjs-tto', 'aaos-rev-tka-removal', 'jbjs-sleeve', 'aaos-cone', 'aaos-rerev', 'aaos-rev-tka-case', 'jbjs-marlex'] },
+  { joint: 'hip', title: 'Examination', ids: ['vjsm-hip-exam', 'sports-health-hip-exam'] },
+  { joint: 'hip', title: 'Approaches', ids: ['jbjs-direct-superior', 'jbjs-daa', 'jbjs-abms', 'jbjs-robot-tha', 'aaos-posterolateral'] },
+  { joint: 'hip', title: 'Cup, stem, length and stability', ids: ['aaos-cup-version', 'aaos-ar-tha', 'jbjs-cement-stem', 'aaos-cement-daa', 'aaos-daa-instability', 'aaos-dual-mobility'] },
+  { joint: 'hip', title: 'Difficult hips', ids: ['jbjs-hemi', 'aaos-crowe4', 'aaos-perthes', 'aaos-protrusio', 'aaos-pao', 'aaos-3d-pelvis'] },
+  { joint: 'hip', title: 'Revision', ids: ['jbjs-eto', 'aaos-rev-posterior', 'aaos-cement-in-cement', 'jbjs-impaction'] },
+  { joint: 'both', title: 'Infection and fracture', ids: ['jbjs-spacer', 'aaos-spacer-static', 'aaos-hip-one-stage', 'aaos-uka-pji', 'aaos-interprosthetic'] },
+  { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
+  { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
+];
+export const VIDEO_MAP: Record<string, Video> = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
+
 export const videosOf = (page: string) => VIDEOS.filter((v) => v.topics.includes(page)).sort((a, b) => Number(b.access === 'free') - Number(a.access === 'free'));

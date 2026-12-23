@@ -1,4 +1,4 @@
-import { APLEY_FIG as APLEY, CAMPBELL_FIG as KNEE, CAMPBELL_HIP_FIG as HIP } from '../courtesy';
+import { CAMPBELL_FIG as KNEE, CAMPBELL_HIP_FIG as HIP } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const implantMaterials = pack({
@@ -110,13 +110,11 @@ export const implantMaterials = pack({
         ['One firm blow, along the neck.', 'Soft tapping does not seat it.'],
         ['Metal allergy in the history?', 'Ask which metal and what happened. Oxidised or coated implants without measurable nickel exist. Rule out infection and loosening before you blame allergy for pain.']
       ),
-      fig('apley-19-49-uncemented-tha', 'All in one hip: titanium cup and stem, crosslinked liner, ceramic head.', APLEY('19.49', '565')),
       link('/topic/cementing-guide', 'Bone cement: complete guide'),
       ifthen('What would you choose?', [
         ['Stem in soft, wide bone', 'Polished cobalt-chrome or steel with cement'],
         ['Stem in strong bone', 'Titanium with a porous top'],
         ['Hole in the acetabulum or tibia', 'Porous metal augment or cone'],
-        ['Head for most patients', 'Ceramic or cobalt-chrome on crosslinked plastic']
       ]),
       pearl('Ask the company person one question before every new system: what is the thinnest insert, and which heads fit this taper?'),
       remember(['SOFT TO BONE, SMOOTH TO MOVE', 'Titanium and tantalum face the bone. Cobalt-chrome, ceramic and plastic face each other.'])

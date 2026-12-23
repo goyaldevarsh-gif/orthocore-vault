@@ -72,17 +72,12 @@ export const thrBearings = pack({
     ] },
     { id: 'plastic', title: 'Plastic: old and new', blocks: [
       p('Polyethylene is a bowl of long noodles. Radiation ties the noodles to each other. Now they do not pull out so easily.'),
-      table('Three words on the box', ['Word', 'Means', 'Why'], [
-        ['Crosslinked', 'Radiation with 5 to 10 Mrad', 'Less wear'],
-        ['Remelted or annealed', 'Heated above or just below melting', 'Removes free radicals. Remelting costs some strength'],
-        ['Vitamin E', 'Soaked in an antioxidant', 'Protects without melting']
-      ], 'Campbell ch. 3, p. 197.'),
       facts(
         ['Measured wear: from 0.003 to 0.05 mm per year.', 'The limit for bone loss is about 0.1. In patients under 50 one series had no revision for wear at 15 years.'],
         ['The first year looks worse.', 'The plastic is pressed into shape. This is bedding in, not wear. Compare films after the first year.'],
         ['Bigger heads do not wear crosslinked plastic deeper, but they make more dust.', 'The area is larger. So there is no reason to go bigger than you need.']
       ),
-      fig('camp-hip-3-33-liners', 'Liner shapes. The thinnest part is at the rim.', CAMPBELL('3.33', '196'))
+      link('/topic/implant-materials-guide', 'Crosslinked, remelted, vitamin E', 'What was done to the plastic, and its price'),
     ] },
     { id: 'ceramic', title: 'Ceramic: smooth, hard, not elastic', blocks: [
       facts(
@@ -101,15 +96,14 @@ export const thrBearings = pack({
         ['36 mm', 'Very few dislocations', 'Needs a larger cup'],
         ['Over 38 mm', 'No more movement: bone hits bone', 'Thin plastic, more load on the taper']
       ], 'Campbell ch. 3, pp. 185–186.'),
-      fig('camp-hip-3-11-head-rom', 'A bigger head turns further before the neck hits.', CAMPBELL('3.11', '186')),
-      fig('camp-hip-3-8-head-neck', 'A skirt makes the neck thicker and takes away what the big head gave.', CAMPBELL('3.8', '185')),
       fig('camp-hip-3-14', 'Why necks are not round: a neck cut flat on two sides (white) turns further than a round one (grey) before it hits the rim.', CAMPBELL('3.14', '186')),
       p('The taper is the cone on which the head sits. Most are called 12/14. The name is the same, but the angle and the surface are not. So never mix makers.'),
       fig('apley-19-50-hip-resurfacing', 'Hip resurfacing: the last place for metal on metal, in selected young men.', APLEY('19.50', '565')),
       pearl('Good habit: read head size, neck length and taper aloud with the nurse before the box is opened.'),
       remember(['PLASTIC with ties', 'Crosslinked is the standard.'], ['FIVE', 'Not less than 5 mm of plastic.'], ['Broken ceramic, ceramic again', 'Never metal.']),
       link('/topic/thr-cup-guide', 'Cup and liner'),
-      link('/topic/thr-stability-guide', 'Stability and head size')
+      link('/topic/thr-stability-guide', 'Stability and head size'),
+      link('/topic/hip-biomechanics-guide', 'Range and jump distance in pictures'),
     ] }
   ]
 });

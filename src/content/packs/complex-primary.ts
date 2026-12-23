@@ -53,13 +53,7 @@ export const complexPrimary = pack({
     { id: 'bone', title: 'Bone is missing', refs: ['campbell-2021-ch7', 'scott-tka-3e-ch10', 'scott-tka-3e-ch4'], blocks: [
       p('In a severe varus knee the medial tibia is eaten away behind. In a valgus knee the lateral femoral condyle is too small. The answer is the same: normal cut, fill the rest.'),
       quickFig('campbell-7-53', 'A, hole with a rim: pack it with bone. B, edge gone: needs support.', CAMPBELL('7.53', '450')),
-      table('Fill it', ['Depth', 'Way', 'Note'], [
-        ['Under 5 mm', 'Cement', 'Drill the hard bone first'],
-        ['5 to 10 mm', 'Screws in cement, or your own bone', 'Screw head below the tray'],
-        ['Over 10 mm, one side', 'Metal block and stem', 'Make a flat step'],
-        ['Hole in the middle', 'Bone chips around a trial stem', 'Free bone from your own cuts'],
-        ['Very big', 'Cone or sleeve', 'As in revision']
-      ], 'Our summary of Campbell ch. 7, pp. 449–452 and Scott ch. 10.'),
+      link('/topic/tkr-troubleshooting-guide', 'How deep is the hole, and what fills it?', 'Cement, bone or metal, by depth'),
       fig('campbell-7-54', 'Screws hold up the cement like steel in concrete.', CAMPBELL('7.54', '450')),
       fig('campbell-7-55', 'Own bone: make the hole flat, screw a piece from the femoral cut on it, cut again.', CAMPBELL('7.55', '451')),
       fig('scott-10-7', 'Blocks below and behind the femoral condyle.', SCOTT('10.7')),
@@ -102,8 +96,8 @@ export const complexPrimary = pack({
       table('Before you say yes', ['Problem', 'Danger', 'Plan'], [
         ['No patella', 'Weak, unstable front to back', 'PS design. Say that strength stays less'],
         ['Charcot', 'Dislocates, breaks', 'Good line, stems, hinge, brace. Many should not have it'],
-        ['Haemophilia', 'Bleeding, infection, stiff', 'Factor plan, special centre'],
-        ['HIV', 'Infection', 'Low viral load, CD4 checked, specialist letter'],
+        ['Haemophilia', 'Bleeding, infection, stiff', 'Factor VIII to 100% with a blood specialist'],
+        ['HIV', 'Infection: 7.7% against 3.3% in one report', 'Low viral load, CD4 checked, specialist letter'],
         ['Psoriasis near the cut', 'Bacteria in the plaque', 'Treat the skin first'],
         ['Diabetes', 'Wound, infection', 'HbA1c, optimise'],
         ['Rheumatoid', 'Soft bone, weak ligament', 'Graft cysts, PS, gentle hands']

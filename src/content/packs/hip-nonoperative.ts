@@ -1,5 +1,5 @@
-import { APLEY_FIG as APLEY, CAMPBELL_HIP_FIG as CAMPBELL, HOPPENFELD_EXAM_FIG as EXAM } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
+import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const hipNonoperative = pack({
   id: 'hip-nonoperative-guide', title: 'Hip Arthritis and AVN Without Surgery', place: 'hipBasics', updated: '2026-12-23',
@@ -73,9 +73,9 @@ export const hipNonoperative = pack({
         ['Movement', 'Gentle bending and turning', 'Slows stiffness'],
         ['Fitness', 'Walk, cycle, swim', 'Helps pain, weight, sleep and heart']
       ], 'Kinds of exercise: NICE NG226 and Apley ch. 19. The examples are simple everyday ones.'),
-      fig('hoppexam-6-51-abductor-power', 'The most useful exercise is also a test: lie on the side and lift the leg. This trains the abductors.', EXAM('51', '162')),
       rec('NICE NG226', 'Offer tailored therapeutic exercise to all people with osteoarthritis.', 'nice-ng226', 'Standard'),
-      rec('AAOS 2023', 'Physical therapy for mild to moderate symptomatic hip osteoarthritis, to improve function and reduce pain.', 'aaos-hip-oa-2023', 'Moderate')
+      rec('AAOS 2023', 'Physical therapy for mild to moderate symptomatic hip osteoarthritis, to improve function and reduce pain.', 'aaos-hip-oa-2023', 'Moderate'),
+      link('/topic/hip-examination-guide', 'Test the abductors'),
     ] },
     { id: 'drugs', title: 'Drugs and injections: honest table', blocks: [
       table('What to offer', ['Treatment', 'Use it?', 'Note'], [
@@ -97,7 +97,6 @@ export const hipNonoperative = pack({
         ['Painful, head still round', 'Refer now', 'This is the window for joint-saving surgery.'],
         ['Already collapsed', 'Simple treatment only until surgery', 'The shape does not come back.']
       ], 'ARCO/AAOS 2026; Apley ch. 6 and 19.'),
-      fig('apley-6-6-avn-mri', 'Same disease, different future. (a) A small dead area. (b) A large one that is likely to collapse.', APLEY('6.6', '111')),
       facts(
         ['Treat the cause at the same time.', 'Ask the physician about a lower steroid dose. Help with alcohol. The other hip is at risk too.'],
         ['Walking with less load relieves pain, but it has not been shown to stop collapse.', 'Use crutches for comfort. Do not promise a cure.'],

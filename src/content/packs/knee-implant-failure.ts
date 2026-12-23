@@ -59,10 +59,10 @@ export const kneeImplantFailure = pack({
       facts(
         ['Better plastic and a polished tray brought osteolysis down from 24% to 2% in one design.', 'Less oxygen in the plastic, less rubbing below (Collier).'],
         ['Metal-backed patella: avoid.', 'The plastic over the metal is thin, wears through, and metal rubs on metal.']
-      )
+      ),
+      link('/topic/implant-materials-guide', 'Oxidised plastic in a picture'),
     ], more: [
       fig('campbell-7-77', 'Patella. Bad cut or bad tracking gives high load on one edge.', CAMPBELL('7.77', '466')),
-      fig('campbell-7-29', 'White band under the surface: oxidised, brittle plastic.', CAMPBELL('7.29', '423'))
     ] },
     { id: 'osteolysis', title: 'Osteolysis: bone holes', refs: ['insall-6e-ch169', 'insall-6e-ch13'], blocks: [
       p('Dust travels with joint fluid to every place where the implant is not sealed. Cells there swallow it and send a signal: remove bone.'),
@@ -116,11 +116,11 @@ export const kneeImplantFailure = pack({
         ['Big funnel in the bone', 'Porous cone or sleeve, stem', 'Fixes in the deeper, better bone.'],
         ['Ends are missing', 'Hinge or tumour type implant', 'No ligament, no bone.']
       ], 'Insall & Scott ch. 171, pp. 1903–1910, and ch. 174.'),
-      fig('insall-171-20', 'Shapes of tibial bone loss.', INSALL('171.20', '1908')),
-      fig('insall-171-25', 'How much constraint? Go down only as far as you must.', INSALL('171.25', '1912')),
       remember(['CAUSE, CULTURE, CT, KIT', 'Four Cs before a revision: cause, culture, CT, complete kit.']),
       link('/classifications/aori', 'AORI bone loss classification'),
-      link('/topic/tkr-implant-designs-guide', 'Constraint explained')
+      link('/topic/tkr-implant-designs-guide', 'Constraint explained'),
+      link('/topic/revision-classifications-guide', 'Bone loss: AORI'),
+      link('/topic/constraint-principles-guide', 'How much constraint'),
     ] }
   ]
 });
