@@ -15,6 +15,7 @@ import { GuidelinesPage } from './pages/Guidelines';
 import { EvidencePage } from './pages/Evidence';
 import { PathwaysPage, PathwayPage } from './pages/Pathways';
 import { ToolsPage, DrfCheckTool } from './pages/Tools';
+import { XrayTool } from './pages/XrayTool';
 import { AboutPage, NotFound, SavedPage, SettingsPage, SourcesPage, WorkspacePage } from './pages/Misc';
 import { ProfilePage, TeamPage } from './pages/Team';
 import { WelcomePage } from './pages/Welcome';
@@ -47,6 +48,7 @@ export function App() {
           <Route path="finder/:id" element={<FinderResultPage />} />
           <Route path="tools" element={<ToolsPage />} />
           <Route path="tools/drf-check" element={<DrfCheckTool />} />
+          <Route path="tools/xray" element={<XrayTool />} />
           <Route path="tools/:id" element={<CalcPage />} />
           <Route path="videos" element={<VideosPage />} />
           <Route path="checklists" element={<ChecklistsPage />} />

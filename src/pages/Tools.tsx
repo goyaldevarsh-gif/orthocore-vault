@@ -90,6 +90,7 @@ export function ToolsPage() {
   return (
     <div className="page">
       <PageHead title="Clinical Tools" sub={`${TOOL_INDEX.length} tools. Pick an area and a type, or search by name.`} />
+      {!filtering && <Link to="/tools/xray" className="h4-ai" style={{ marginBottom: 12 }}><Icon name="Ruler" size={18} /><b>X-ray measure and templating</b><Icon name="ChevronRight" size={20} /></Link>}
       <input className="search-box" type="search" placeholder="Search tools: Vancouver, Harris, DVT, MRI…" aria-label="Search tools" value={q}
         onChange={(e) => set('q', e.target.value)} />
       <div className="chips" role="group" aria-label="Area">

@@ -57,6 +57,8 @@ function build(): ToolEntry[] {
     const x = c as { area?: string; tag?: string };
     out.push({ id: c.id, type: 'chk', area: asArea(x.area) ?? jointArea(c.joint), tag: x.tag ?? JOINT_TAG[c.joint] ?? 'Other', title: c.title, sub: c.sub, to: `/checklists/${c.id}` });
   }
+  // The X-ray measuring tool is a page of its own (not a calculator registry entry). Filed once, under General.
+  out.push({ id: 'xray', type: 'calc', area: 'general', tag: 'X-ray tools', title: 'X-ray measure and templating', sub: 'Open an X-ray, tap landmarks: HKA, mLDFA, MPTA, slope, patellar height, hip angles, cup and cut templating', to: '/tools/xray' });
   // Videos: one link per area that has them. The library page has its own joint filter.
   out.push({ id: 'videos-arthroplasty', type: 'video', area: 'arthroplasty', tag: 'Knee and hip', title: 'Knee and hip replacement videos', sub: 'Operation and examination videos, linked from journals and academies', to: '/videos' });
   out.push({ id: 'videos-arthroscopy', type: 'video', area: 'arthroscopy', tag: 'Knee and shoulder', title: 'Arthroscopy videos', sub: 'Knee and shoulder scopy technique videos', to: '/videos?j=scopy' });
