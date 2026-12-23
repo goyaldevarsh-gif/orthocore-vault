@@ -629,7 +629,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('navicular', 'Bone tenderness at the navicular?', undefined, (v) => v.midfoot === 1),
       YES('wb', 'Unable to take 4 steps, both straight after the injury and in the ED?')
     ],
-    compute: ottawa, refs: ['stiell-ottawa-1993']
+    compute: ottawa, refs: ['stiell-ottawa-1993'],
+    check: ['Ankle and midfoot rules checked on 2026-12-23 against the NSW ECAT Ottawa appendix: tenderness at the posterior edge (distal 6 cm) or tip of either malleolus, base of the fifth metatarsal or navicular, or unable to take four steps immediately and in the ED. McRae 4e (p. 486) gives the ankle rule in short form.']
   },
   {
     id: 'compartment', title: 'Compartment perfusion pressure (ΔP)', sub: 'Diastolic pressure minus compartment pressure', group: 'trauma',
@@ -707,7 +708,7 @@ const CORE_CALCULATORS: Calculator[] = [
     ],
     compute: asiaAis, refs: ['isncsci-2019'],
     caveat: 'Needs a full ISNCSCI examination: 10 key muscles and 28 dermatomes on each side, plus the anorectal exam.',
-    check: ['Definitions follow the 2019 ISNCSCI revision (Rupp et al.).']
+    check: ['Grades A to E read on 2026-12-23 in the ASIA chart reproduced in McRae 4e, Fig. 14.5 (p. 299; 2013 chart) and in a 2021 table of the scale (PMC8080912), which adds the 2019 rule for B and C: no motor function more than three levels below the motor level for B, some motor sparing more than three levels below for C. D needs at least half of the key muscles below the level at grade 3 or more.']
   },
   {
     id: 'sins', title: 'SINS: spinal metastasis stability', sub: 'Spinal Instability Neoplastic Score', group: 'oncology',
@@ -755,7 +756,8 @@ const CORE_CALCULATORS: Calculator[] = [
   },
   {
     id: 'drf-check', title: 'Distal radius: acceptable reduction?', sub: 'AAOS/ASSH thresholds by age', group: 'fixation',
-    fields: [], compute: () => null, refs: ['aaos-drf-2020'], topic: 'distal-radius-fracture'
+    fields: [], compute: () => null, refs: ['aaos-drf-2020'], topic: 'distal-radius-fracture',
+    check: ['Thresholds checked on 2026-12-23 against the AAOS/ASSH 2020 guideline fact sheet: under 65, operative treatment is better when shortening is over 3 mm, dorsal tilt over 10° or step-off over 2 mm. At 65 and over, surgery does not improve long-term patient-reported outcome.']
   },
   {
     id: 'mirels', title: 'Mirels score', sub: 'Impending pathological fracture in a metastatic long bone', group: 'oncology',

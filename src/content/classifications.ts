@@ -31,7 +31,7 @@ export interface Classification {
   sub: string;
   joint: 'knee' | 'hip' | 'both' | 'trauma';
   group: 'Arthritis grading' | 'Bone loss and deformity' | 'Fractures' | 'Radiographic zones and fixation' | 'Infection and other' | 'Perioperative'
-    | 'Open fractures' | 'Shoulder and arm' | 'Elbow and forearm' | 'Pelvis and hip' | 'Knee and leg' | 'Ankle and foot' | 'Spine' | 'Children';
+    | 'Open fractures' | 'Shoulder and arm' | 'Elbow and forearm' | 'Wrist and hand' | 'Pelvis and hip' | 'Knee and leg' | 'Ankle and foot' | 'Spine' | 'Children';
   /** One line on how to apply it. */
   use: string;
   grades: Grade[];

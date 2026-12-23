@@ -9,7 +9,7 @@ import type { Classification } from './classifications';
  */
 const MCRAE = (ch: string, fig: string, p: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter ${ch}, Fig. ${fig}, p. ${p}.`;
 
-export const TRAUMA_GROUPS: Classification['group'][] = ['Open fractures', 'Shoulder and arm', 'Elbow and forearm', 'Pelvis and hip', 'Knee and leg', 'Ankle and foot', 'Spine', 'Children'];
+export const TRAUMA_GROUPS: Classification['group'][] = ['Open fractures', 'Shoulder and arm', 'Elbow and forearm', 'Wrist and hand', 'Pelvis and hip', 'Knee and leg', 'Ankle and foot', 'Spine', 'Children'];
 
 export const TRAUMA_CLASSIFICATIONS: Classification[] = [
   {
@@ -179,5 +179,135 @@ export const TRAUMA_CLASSIFICATIONS: Classification[] = [
     ],
     refs: ['mcrae4-ch15'],
     check: ['Types read in McRae 4e, chapter 15, pp. 333–334 (Figs 15.7 to 15.11).']
+  },
+  {
+    id: 'sanders', title: 'Sanders: calcaneus fracture (on CT)', sub: 'Number of pieces of the back joint surface, and where the lines run', joint: 'trauma', group: 'Ankle and foot',
+    use: 'Describes the number and position of fracture lines through the posterior facet, seen on CT. It has largely replaced the Essex-Lopresti system for planning surgery. The number says how many fragments. The letter says where the line crosses the posterior facet.',
+    hook: 'Number = pieces (1 none, 2, 3, 4 crushed). Letter = where: A outer, B middle, C inner.',
+    figures: [{ src: 'figures/cls-t-sanders.webp', caption: 'Top: where lines A, B and C cross the posterior facet. Below: types II, III and IV.', credit: MCRAE('22, Foot', '22.24', '543') }],
+    grades: [
+      { grade: 'I', features: 'All undisplaced fractures, whatever the number of lines. No letter.' },
+      { grade: 'II', features: 'Two fragments: one fracture line through the posterior facet. One letter: A (lateral part of the facet), B (middle) or C (medial, at the neck of the sustentaculum), for example IIB.' },
+      { grade: 'III', features: 'Three fragments: two fracture lines, so two letters, for example IIIAB.' },
+      { grade: 'IV', features: 'Any comminuted fracture. No letter.' }
+    ],
+    refs: ['mcrae4-ch22'],
+    check: ['Numbers and letters read in McRae 4e, chapter 22, pp. 541–543 (Fig. 22.24).']
+  },
+  {
+    id: 'judet-letournel', title: 'Judet and Letournel: acetabular fracture', sub: 'Five simple and five combined patterns', joint: 'trauma', group: 'Pelvis and hip',
+    use: 'Groups acetabular fractures into five elementary types, where one element of the acetabulum is involved, and five associated types, which combine elementary ones. Judet views (iliac and obturator oblique) or CT show the pattern. Several injuries involve both columns, but only one is called a both-column fracture.',
+    hook: 'Five single pieces, five combinations. Both-column: no joint surface stays on the ilium.',
+    figures: [{ src: 'figures/cls-t-judet-letournel.webp', caption: 'Top: elementary types. Bottom: associated types.', credit: MCRAE('16, Acetabulum', '16.5', '346') }],
+    grades: [
+      { grade: 'Anterior wall', features: 'Elementary: the front rim of the socket.' },
+      { grade: 'Anterior column', features: 'Elementary: the front column.' },
+      { grade: 'Posterior wall', features: 'Elementary: the back rim of the socket.' },
+      { grade: 'Posterior column', features: 'Elementary: the back column.' },
+      { grade: 'Transverse', features: 'Elementary: a fracture running across the acetabulum.' },
+      { grade: 'T-type', features: 'Associated: transverse with an extra vertical split below.' },
+      { grade: 'Transverse + post. wall', features: 'Associated: transverse plus posterior wall.' },
+      { grade: 'Post. column + post. wall', features: 'Associated: posterior column plus posterior wall.' },
+      { grade: 'Ant. column + post. hemitransverse', features: 'Associated: anterior column with a transverse line through the back half.' },
+      { grade: 'Both columns', features: 'Associated: no part of the joint surface stays attached to the “constant fragment”, the piece of ilium that remains joined to the sacrum. The hip is medialised. The spur sign is the constant fragment seen in profile.' }
+    ],
+    refs: ['mcrae4-ch16'],
+    check: ['Ten patterns and the both-column description read in McRae 4e, chapter 16, pp. 345–346 (Fig. 16.5). The book does not describe each pattern in words, so the short descriptions of the other nine follow the names in the figure.']
+  },
+  {
+    id: 'anderson-dalonzo', title: 'Anderson and D’Alonzo: odontoid (dens) fracture', sub: 'Three types of C2 peg fracture', joint: 'trauma', group: 'Spine',
+    use: 'Classifies fractures of the odontoid peg of C2. Where one atlas or axis injury is found, look for others.',
+    hook: 'Tip, middle (waist), body.',
+    figures: [{ src: 'figures/cls-t-odontoid.webp', caption: 'Odontoid types I, II and III.', credit: MCRAE('14, Spine', '14.17', '308') }],
+    grades: [
+      { grade: 'I', features: 'Fracture of the tip, an avulsion by the alar ligaments (which join the dens to the occiput). Rare, but often stable.' },
+      { grade: 'II', features: 'Fracture through the middle (waist) of the odontoid peg.' },
+      { grade: 'III', features: 'Fracture through the body of C2. Most are stable.' }
+    ],
+    refs: ['mcrae4-ch14'],
+    check: ['Types read in McRae 4e, chapter 14, pp. 308–309 (Fig. 14.17).']
+  },
+  {
+    id: 'effendi-hangman', title: 'Effendi: hangman’s fracture of C2', sub: 'Three types by displacement and angulation', joint: 'trauma', group: 'Spine',
+    use: 'Classifies fractures through the arch (pars) of C2.',
+    hook: 'No angulation, angulated, then facet dislocation.',
+    figures: [{ src: 'figures/cls-t-hangman.webp', caption: 'Hangman’s fracture of C2: posterosuperior view and lateral view.', credit: MCRAE('14, Spine', '14.17', '308') }],
+    grades: [
+      { grade: 'I', features: 'Minimally displaced, with no angulation.' },
+      { grade: 'II', features: 'Angulated and displaced.' },
+      { grade: 'III', features: 'Anterior translation with unilateral or bilateral facet dislocation at C2/3.' }
+    ],
+    refs: ['mcrae4-ch14'],
+    check: ['Types read in McRae 4e, chapter 14, p. 309 (Fig. 14.19). The figure is the one for Fig. 14.17.']
+  },
+  {
+    id: 'levine-c1', title: 'Levine: atlas (C1) fracture', sub: 'Five patterns, and which are stable', joint: 'trauma', group: 'Spine',
+    use: 'Classifies fractures of the atlas. A transverse ligament injury can also occur, and other fractures of C1 or C2 are common with it.',
+    hook: 'Back arch is the common stable one. Burst (Jefferson) is unstable.',
+    figures: [{ src: 'figures/cls-t-levine-c1.webp', caption: 'Atlas: Jefferson (burst) fracture and transverse ligament injury.', credit: MCRAE('14, Spine', '14.17', '308') }],
+    grades: [
+      { grade: '1', features: 'Isolated apophyseal fracture. Usually stable.' },
+      { grade: '2', features: 'Isolated posterior arch fracture. Two-thirds of atlas fractures. Often stable.' },
+      { grade: '3', features: 'Isolated anterior arch fracture. Less common. Unstable.' },
+      { grade: '4', features: 'Lateral mass fracture. Less common. Unstable.' },
+      { grade: '5', features: 'Burst fracture of the anterior and posterior arches, separating the lateral masses (Jefferson fracture). Usually unstable. One-third of atlas fractures.' }
+    ],
+    refs: ['mcrae4-ch14'],
+    check: ['Five types read in McRae 4e, chapter 14, p. 308.']
+  },
+  {
+    id: 'regan-morrey', title: 'Regan and Morrey: coronoid fracture', sub: 'By the size of the coronoid fragment', joint: 'trauma', group: 'Elbow and forearm',
+    use: 'Describes any coronoid process fracture by the size of the detached fragment. Still widely used, though it has largely been replaced by more detailed classifications.',
+    hook: 'Tip, under half, over half.',
+    figures: [{ src: 'figures/cls-t-regan-morrey.webp', caption: 'Coronoid levels I, II and III.', credit: MCRAE('10, Elbow', '10.29', '207') }],
+    grades: [
+      { grade: 'I', features: 'A small avulsion fragment from the tip of the coronoid.' },
+      { grade: 'II', features: 'A fragment of less than 50% of the coronoid.' },
+      { grade: 'III', features: 'A fragment of more than 50% of the coronoid.' }
+    ],
+    refs: ['mcrae4-ch10'],
+    check: ['Types read in McRae 4e, chapter 10, p. 207 (Fig. 10.29).']
+  },
+  {
+    id: 'mayfield', title: 'Mayfield: perilunate instability', sub: 'Four stages from the scapholunate ligament onwards', joint: 'trauma', group: 'Wrist and hand',
+    use: 'A fall on to a hyperextended wrist injures the ligaments around the lunate in a fixed order. Lesser arc injuries are purely ligamentous. Greater arc injuries break the radial styloid, scaphoid, capitate or triquetrum (a common one is the trans-scaphoid perilunate fracture-dislocation).',
+    hook: 'Scapholunate, capitolunate, lunotriquetral, then the lunate pops out.',
+    figures: [{ src: 'figures/cls-t-mayfield.webp', caption: 'Mayfield stages I to IV (left) and the greater and lesser arcs (right).', credit: MCRAE('12, Wrist', '12.36', '259') }],
+    grades: [
+      { grade: 'I', features: 'The scapholunate ligament tears first and the scaphoid and lunate separate. Scapholunate dissociation is the first stage.' },
+      { grade: 'II', features: 'The capitolunate ligament tears at the space of Poirier. The capitate dislocates dorsally and the lunate stays in its fossa: a perilunate dislocation.' },
+      { grade: 'III', features: 'The lunotriquetral ligament tears and the triquetrum follows the capitate dorsally. The lunate stays in its fossa: a perilunate dislocation.' },
+      { grade: 'IV', features: 'The dorsal radiolunate ligament tears and the lunate is pushed out towards the palm into the carpal tunnel. The capitate takes its place. A lunate dislocation, with a “dinner-fork” deformity when displaced dorsally.' }
+    ],
+    refs: ['mcrae4-ch12'],
+    check: ['Stages and arcs read in McRae 4e, chapter 12, p. 259 (Fig. 12.36).']
+  },
+  {
+    id: 'pipkin', title: 'Pipkin: femoral head fracture', sub: 'Position of the fracture line and associated injury', joint: 'trauma', group: 'Pelvis and hip',
+    use: 'Femoral head fractures usually come with a hip dislocation. The type depends on where the line lies and what else is broken.',
+    hook: 'Below the fovea, above it, plus neck, plus socket.',
+    figures: [{ src: 'figures/cls-t-pipkin.webp', caption: 'Pipkin types 1 to 4.', credit: MCRAE('17, Hip', '17.38', '381') }],
+    grades: [
+      { grade: '1', features: 'Infrafoveal fracture (below the fovea).', plan: 'Small or comminuted fragments are generally excised.' },
+      { grade: '2', features: 'Suprafoveal fracture, in the weight-bearing part of the head.', plan: 'Large fragments, particularly in the suprafoveal region, should generally be reduced and fixed.' },
+      { grade: '3', features: 'Associated femoral neck fracture.' },
+      { grade: '4', features: 'Associated acetabular fracture.', plan: 'The approach is dictated by the need to fix the acetabular or neck fracture.' }
+    ],
+    refs: ['mcrae4-ch17'],
+    check: ['Types and the surgical advice read in McRae 4e, chapter 17, p. 381 (Fig. 17.38). Reduction within 6 hours lowers the risk of avascular necrosis (same page).']
+  },
+  {
+    id: 'delbet', title: 'Delbet: hip fracture in a child', sub: 'Four types by level, with different risks of avascular necrosis', joint: 'trauma', group: 'Children',
+    use: 'Has prognostic value in paediatric hip fractures. High-energy injury or sport is usual. If type I, think of slipped capital femoral epiphysis and its risk factors.',
+    hook: 'The lower the break, the lower the AVN risk: I physis, II neck, III base of neck, IV trochanteric.',
+    figures: [{ src: 'figures/cls-t-delbet.webp', caption: 'Delbet types IA, IB, II, III and IV.', credit: MCRAE('25, Hip (children)', '25.1', '597') }],
+    grades: [
+      { grade: 'I', features: 'Transphyseal. May be a severe slipped capital femoral epiphysis. Very high rate of growth arrest and avascular necrosis.' },
+      { grade: 'II', features: 'Transcervical. The most common type. High rate of avascular necrosis.' },
+      { grade: 'III', features: 'Basicervical. Lower rate of avascular necrosis. Prone to varus malunion.' },
+      { grade: 'IV', features: 'Intertrochanteric. Lowest rate of avascular necrosis. Prone to varus malunion.' }
+    ],
+    refs: ['mcrae4-ch25'],
+    check: ['Types and risks read in McRae 4e, chapter 25, p. 597 (Fig. 25.1).']
   }
 ];
