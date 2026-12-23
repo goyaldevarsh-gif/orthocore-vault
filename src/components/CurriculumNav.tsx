@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CURRICULUM, isLive, PLACE_BY_ID, PLACE_OF_PAGE, searchCurriculum, topicLink, topicsOf, type CurriculumSection, type CurriculumTopic, type NavHit } from '../content/curriculum';
+import { CURRICULUM, GROUPS, isLive, PLACE_BY_ID, PLACE_OF_PAGE, searchCurriculum, topicLink, topicsOf, type CurriculumSection, type CurriculumTopic, type NavHit } from '../content/curriculum';
 import { tallyText, useProgress, type Status } from '../lib/progress';
 import { read, useStored, write } from '../lib/storage';
 import { useStore } from '../lib/store';
@@ -88,11 +88,13 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
             <button type="button" onClick={() => setOpen([])}>Collapse all</button>
           </div>
           <ul className="cn-l1">
-            {CURRICULUM.map((s) => {
+            {CURRICULUM.map((s, si) => {
               const so = open.includes(s.id);
               const now = PLACE_BY_ID[active]?.section.id === s.id;
+              const g = GROUPS.find((x) => x.id === s.group)!;
               return (
                 <li key={s.id}>
+                  {CURRICULUM[si - 1]?.group !== s.group && <div className="cn-group" role="presentation"><Icon name={g.icon} size={15} />{g.title}</div>}
                   <button type="button" className={`cn-sec${now ? ' now' : ''}`} aria-expanded={so} aria-controls={`${uid}-${s.id}`} onClick={() => flip(s.id)}>
                     <span className="cn-no">{s.no}</span><span className="cn-t">{s.title}</span><span className="cn-n">{tallyText(tally(topicsOf(s)))}</span>
                     <Icon name="ChevronRight" size={16} className="cn-chev" />

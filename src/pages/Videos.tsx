@@ -6,7 +6,7 @@ import { PageHead } from '../components/ui';
 import { TOPIC_MAP } from '../content';
 import { VIDEO_GROUPS, VIDEO_MAP, VIDEOS } from '../content/videos';
 
-const JOINTS = [['all', 'All'], ['knee', 'Knee'], ['hip', 'Hip'], ['both', 'Both joints']] as const;
+const JOINTS = [['all', 'All'], ['knee', 'Knee'], ['hip', 'Hip'], ['both', 'Both joints'], ['scopy', 'Arthroscopy']] as const;
 
 /** Every operation and examination video in one place. Filters live in the address, so Back keeps them. */
 export function VideosPage() {
@@ -33,7 +33,7 @@ export function VideosPage() {
   const count = groups.reduce((n, g) => n + g.videos.length, 0);
   return (
     <div className="page vlib">
-      <PageHead title="Video library" sub={`${VIDEOS.length} videos of knee and hip replacement, from journals, academies and hospitals.`} />
+      <PageHead title="Video library" sub={`${VIDEOS.length} videos of knee and hip replacement and of arthroscopy, from journals, academies and hospitals.`} />
       <div className="chips" role="group" aria-label="Filter videos">
         {JOINTS.map(([id, label]) => <button key={id} type="button" className={`chip${joint === id ? ' on' : ''}`} aria-pressed={joint === id} onClick={() => set('j', id === 'all' ? '' : id)}>{label}</button>)}
         <button type="button" className={`chip${free ? ' on' : ''}`} aria-pressed={free} onClick={() => set('free', free ? '' : '1')}>Free only</button>

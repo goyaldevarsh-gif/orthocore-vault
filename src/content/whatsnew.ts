@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-scopy-b1', date: '2026-12-23', kind: 'New topic', title: 'New: Arthroscopy, basics (7 pages)', text: 'The menu now has two categories, Arthroplasty and Arthroscopy. First batch of Arthroscopy: the tower, fluid and pump, instruments, sutures and knots, portals and the survey, positioning and anaesthesia, and when a scope helps. With 4 checklists and 2 videos.', topic: 'scopy-tower-guide' },
   { id: 'n-2026-12-23-jump', date: '2026-12-23', kind: 'App', title: 'Jump to any heading', text: 'In Detailed, tap the part name at the top. The list of headings opens. Tap one and you are there. Tap outside and the list is gone.' },
   { id: 'n-2026-12-23-advanced', date: '2026-12-23', kind: 'New topic', title: 'New: Advanced', text: '11 new pages at the end of Knee, Hip and Common: alignment philosophies, mid-flexion instability, half knee in depth, dual mobility, lost abductors, severe cup bone loss, neck of femur, hinge and mega-prosthesis, both joints together or staged, rheumatoid and spondylitis, and replacement after old infection or TB. Every page names its papers and books.', topic: 'adv-alignment-guide' },
   { id: 'n-2026-12-23-video-library', date: '2026-12-23', kind: 'App', title: 'Video library', text: 'All 55 operation and examination videos in one place, sorted by knee, hip and both joints. Each one names its maker and links to the topic to read with it. Open it from Home or the menu.' },

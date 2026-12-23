@@ -4,7 +4,7 @@ import { PageHead, RowLink } from '../components/ui';
 import { NotFound } from './Misc';
 
 /** Older category links. Knee and Hip now open their curriculum section. */
-const MOVED: Record<string, string> = { 'knee-arthroplasty': 'knee', 'hip-arthroplasty': 'hip' };
+const MOVED: Record<string, string> = { 'knee-arthroplasty': 'knee', 'hip-arthroplasty': 'hip', arthroscopy: 'scopy-common' };
 
 export function CategoryPage() {
   const { id = '' } = useParams();

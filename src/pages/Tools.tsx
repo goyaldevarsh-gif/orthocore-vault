@@ -58,7 +58,7 @@ export function ToolsPage() {
         <h2 className="h2"><Icon name="ListTree" size={18} /> Classifications</h2>
         <div className="list-card"><RowLink to="/classifications" title="All classifications" sub={`${CLASSIFICATIONS.length} for the knee and hip: arthritis grades, bone loss, fractures, radiographic zones`} /></div>
         <h2 className="h2" style={{ marginTop: 14 }}><Icon name="CircleCheck" size={18} /> Checklists</h2>
-        <div className="list-card"><RowLink to="/checklists" title="All checklists" sub={`${CHECKLISTS.length}: examination, planning, theatre, follow-up, painful joint, infection`} /></div>
+        <div className="list-card"><RowLink to="/checklists" title="All checklists" sub={`${CHECKLISTS.length}: examination, planning, theatre, follow-up, painful joint, infection, arthroscopy`} /></div>
       </section>
       <section id="t-calculators" className={s === 'calculators' ? 'highlight' : ''}>
         <h2 className="h2"><Icon name="Calculator" size={18} /> Calculators and scores</h2>

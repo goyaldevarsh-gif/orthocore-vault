@@ -121,9 +121,9 @@ describe('live scope', () => {
     for (const id of HIDDEN_TOPIC_IDS) expect(TOPIC_MAP[id]?.status).toBe('full');
     expect(visible.some((t) => HIDDEN_TOPIC_IDS.has(t.id))).toBe(false);
   });
-  it('shows only hip and knee', async () => {
+  it('shows only hip, knee and arthroscopy', async () => {
     const { CATEGORIES } = await import('.');
-    expect(CATEGORIES.map((c) => c.id).sort()).toEqual(['hip-arthroplasty', 'knee-arthroplasty']);
+    expect(CATEGORIES.map((c) => c.id).sort()).toEqual(['arthroscopy', 'hip-arthroplasty', 'knee-arthroplasty']);
   });
   it('live pathways, guidelines and tools exist', async () => {
     const { LIVE_PATHWAYS, LIVE_GUIDELINES } = await import('.');

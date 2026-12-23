@@ -10,3 +10,7 @@ export const HOPPENFELD_EXAM_FIG = (fig: string, page: string) => `Courtesy: Hop
 export const GRAINGER_FIG = (fig: string, page: string) => `Courtesy: Grainger & Allison’s Diagnostic Radiology: A Textbook of Medical Imaging, musculoskeletal section, Figure ${fig}, p. ${page}.`;
 export const PJI_FIG = (fig: string, page: string) => `Courtesy: Springer BD, Parvizi J (eds). Periprosthetic Joint Infection of the Hip and Knee (Springer, 2014), chapter ${fig.split('.')[0]}, Figure ${fig}, p. ${page}.`;
 export const REVISION_FIG = (fig: string, page: string) => `Courtesy: Rodríguez-Merchán EC (ed). Revision Total Joint Arthroplasty (Springer, 2020), chapter ${fig.split('.')[0]}, Figure ${fig}, p. ${page}.`;
+/** Credit lines for figures taken from the arthroscopy source books. */
+export const AANA_KNEE_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Sgaglione NA, Lubowitz JH, Provencher MT (eds). The Knee: AANA Advanced Arthroscopic Surgical Techniques (SLACK, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
+export const AANA_SHOULDER_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Ryu RKN, Angelo RL, Abrams JS (eds). The Shoulder: AANA Advanced Arthroscopic Surgical Techniques (SLACK, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
+export const ATLAS_KNEE_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Prejbeanu R (ed). Atlas of Knee Arthroscopy (Springer, 2015), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;
