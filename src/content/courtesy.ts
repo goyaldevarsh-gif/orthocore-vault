@@ -14,3 +14,5 @@ export const REVISION_FIG = (fig: string, page: string) => `Courtesy: Rodríguez
 export const AANA_KNEE_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Sgaglione NA, Lubowitz JH, Provencher MT (eds). The Knee: AANA Advanced Arthroscopic Surgical Techniques (SLACK, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
 export const AANA_SHOULDER_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Ryu RKN, Angelo RL, Abrams JS (eds). The Shoulder: AANA Advanced Arthroscopic Surgical Techniques (SLACK, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
 export const ATLAS_KNEE_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Prejbeanu R (ed). Atlas of Knee Arthroscopy (Springer, 2015), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;
+
+export const MRIBOOK_FIG = (fig: string, page: string) => `Courtesy: Khanna AJ (ed). MRI for Orthopaedic Surgeons (Thieme, 2010), chapter 8, The Knee (Cascio BM, Khanna AJ, Glait SA, Cosgarea AJ, Johnson TS, Reeder JD), Figure ${fig}, p. ${page}.`;

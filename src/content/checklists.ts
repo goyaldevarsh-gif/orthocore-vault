@@ -178,6 +178,17 @@ export const CHECKLISTS: Checklist[] = [
     refs: ['aana-knee-ch1', 'atlas-knee-ch1'], check: ['The order is the AANA author’s routine (ch. 1), with the Atlas ch. 1 additions. Both say any fixed routine works if you use it every time.']
   },
   {
+    id: 'scopy-knee-mri-read', title: 'Knee MRI: read it in this order', sub: 'Sequences, three planes, then each structure', joint: 'scopy',
+    sections: [
+      { title: 'Before you look', items: ['Which sequences: T1, proton-density, T2, fat-suppressed, gradient echo', 'Right or left knee, and the side markers'] },
+      { title: 'Sagittal, lateral to medial', items: ['Lateral femoral condyle and lateral meniscus: both horns, popliteal tendon', 'ACL: seen, continuous, normal signal and angle', 'PCL: uniform low signal', 'Medial meniscus: both horns and the root', 'Medial femoral condyle', 'Extensor mechanism: quadriceps and patellar tendons, fat pad'] },
+      { title: 'Coronal, front to back', items: ['Collaterals: MCL (superficial and deep), LCL', 'Menisci: body, extrusion, root', 'Cruciates, notch', 'Posterolateral corner on coronal oblique images, and the peroneal nerve'] },
+      { title: 'Axial', items: ['Patellofemoral joint: patella and trochlear cartilage', 'Medial retinaculum and MPFL', 'Popliteal fossa'] },
+      { title: 'Finish', items: ['Match each T2 abnormality on T1', 'Bone: bruises, fractures, osteochondral lesions, marrow oedema', 'Loose bodies and effusion', 'A tear seen on one slice only: look at a second slice and plane'] }
+    ],
+    refs: ['mri-ortho-knee', 'insall-6e-ch1'], check: ['The order follows MRI for Orthopaedic Surgeons ch. 3 and 8. The structure list is from ch. 8 and Insall & Scott ch. 1. A fixed order matters more than which order.']
+  },
+  {
     id: 'scopy-shoulder-survey', title: 'Shoulder arthroscopy: the 14-point survey', sub: 'Glenoid circle, humeral circle, subacromial space', joint: 'scopy',
     sections: [
       { title: 'Glenoid circle (1 to 9)', items: ['1. Rotator interval, superior labrum and biceps anchor', '2. Long head of biceps, pulled into the joint with a probe', '3. Superior glenohumeral ligament', '4. Middle glenohumeral ligament, and variants', '5. Subscapularis tendon, with arm rotation', '6. Anteroinferior labrum', '7. Inferior glenohumeral ligament and axillary recess', '8. Posterior labrum', '9. Posterior superior labrum, and the peel-back test'] },

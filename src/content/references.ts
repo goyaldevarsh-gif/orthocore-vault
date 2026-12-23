@@ -2242,6 +2242,28 @@ export const REFERENCES: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246/'
   },
   {
+    id: 'mri-ortho-knee', short: 'MRI for Orthopaedic Surgeons, ch. 8', kind: 'textbook', year: 2010,
+    citation: 'Cascio BM, Khanna AJ, Glait SA, Cosgarea AJ, Johnson TS, Reeder JD. The knee. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 8, pp. 165 onward.'
+  },
+  {
+    id: 'insall-6e-ch9', short: 'Insall & Scott, ch. 9', kind: 'textbook', year: 2018,
+    citation: 'Imaging of the synovium and cartilage of the knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 9, pp. 189–195 (book pages read).'
+  },
+  {
+    id: 'acl-tests-2022', short: 'Sokal, ACL clinical tests, KSSTA 2022', kind: 'review', year: 2022,
+    citation: 'Sokal PA, Norris R, Maddox TW, Oldershaw RA. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis. Knee Surg Sports Traumatol Arthrosc. 2022;30(10):3287–3303. doi:10.1007/s00167-022-06898-4. Open access (CC BY 4.0): PMC9464183.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9464183/'
+  },
+  {
+    id: 'smoak-2020', short: 'Smoak, meniscus reviews, OJSM 2020', kind: 'review', year: 2020,
+    citation: 'Smoak JB, Matthews JR, Vinod AV, Kluczynski MA, Bisson LJ. An up-to-date review of the meniscus literature: a systematic summary of systematic reviews and meta-analyses. Orthop J Sports Med. 2020;8(9). doi:10.1177/2325967120950306. Open access: PMC7485005. Test accuracy is quoted second-hand from the reviews it summarises.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7485005/'
+  },
+  {
+    id: 'delee-4e-basic', short: 'DeLee & Drez, basic principles', kind: 'textbook', year: 2015,
+    citation: 'DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 1 (physiology and pathophysiology of musculoskeletal tissues, meniscus structure and vascularity).'
+  },
+  {
     id: 'higgins-2017', short: 'Higgins, Arthrosc Tech 2017', kind: 'reference', year: 2017,
     citation: 'Higgins JD, Frank RM, Hamamoto JT, Provencher MT, Romeo AA, Verma NN. Shoulder arthroscopy in the beach chair position. Arthrosc Tech. 2017;6(4):e1153–e1158. doi:10.1016/j.eats.2017.04.002. Full text and video (CC BY-NC-ND): PMC5621929.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5621929/'

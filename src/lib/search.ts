@@ -20,6 +20,7 @@ const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 
 
 /** Short forms and everyday names of the tools. The title already counts. */
 const TOOL_NAMES: Record<string, string[]> = {
+  'scopy-knee-mri-read': ['knee mri checklist', 'knee mri order', 'read knee mri'],
   'kellgren-lawrence': ['kl', 'kl grade', 'kellgren', 'xray grade of oa'], ahlback: ['ahlback'], tonnis: ['tonnis'], 'arco-2019': ['arco', 'arco stage'], 'ficat-arlet': ['ficat'], outerbridge: ['cartilage grade'],
   crowe: ['ddh grade', 'dysplasia grade'], hartofilakidis: ['ddh grade', 'dysplasia grade'], dorr: ['femoral canal type'], aori: ['knee bone loss', 'bone loss', 'bone defect'], 'paprosky-acetabular': ['paprosky', 'cup bone loss', 'bone loss'], 'paprosky-femoral': ['paprosky', 'stem bone loss', 'bone loss'],
   'aaos-acetabular': ['bone loss'], 'aaos-femoral': ['bone loss'], vancouver: ['periprosthetic fracture', 'periprosthetic hip fracture'], rorabeck: ['lewis rorabeck', 'periprosthetic fracture', 'periprosthetic knee fracture'], felix: ['periprosthetic fracture', 'periprosthetic tibia fracture'], su: ['su', 'su classification', 'periprosthetic fracture'], ucs: ['periprosthetic fracture'], 'ortiguera-berry': ['periprosthetic fracture', 'periprosthetic patella fracture'],

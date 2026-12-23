@@ -147,6 +147,26 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-positioning', 'Positioning, tourniquet and anaesthesia', 'Leg holder, beach chair, lateral, and what to pad', 'scopy-positioning-guide'],
       ['scopy-choose', 'When arthroscopy helps and when it does not', 'The knee and shoulder trials, indications and what to tell the patient', 'scopy-choose-guide']
     ])
+  ] },
+  { id: 'scopy-knee', group: 'arthroscopy', no: '02', title: 'Knee Arthroscopy', icon: 'Activity', categories: [
+    cat('scopy-knee-anatomy', 'Anatomy for the arthroscopist', [
+      ['scopy-k-view', 'The knee seen through the scope, compartment by compartment', 'What normal looks like on the monitor, and the pitfalls', 'scopy-knee-view-guide'],
+      ['scopy-k-cruciates', 'Cruciate ligaments: anatomy and function', 'Bundles, footprints, and what each one restrains', 'scopy-cruciates-guide'],
+      ['scopy-k-meniscus', 'Meniscus anatomy: zones, blood supply, roots, load', 'Why some tears heal and some do not', 'scopy-meniscus-anatomy-guide'],
+      ['scopy-k-corners', 'Medial, posteromedial and posterolateral corners', 'Layers, structures and what they hold', 'scopy-corners-guide']
+    ]),
+    cat('scopy-knee-assess', 'Assessment', [
+      ['scopy-k-sports', 'Approach to the sports knee', 'History, locked or giving way, and who needs what', 'scopy-sports-approach-guide'],
+      ['scopy-k-ligament-exam', 'Ligament examination, test by test', 'Lachman, drawer, pivot, posterior and corner tests, with accuracy', 'scopy-ligament-exam-guide'],
+      ['scopy-k-meniscus-exam', 'Meniscus and kneecap examination', 'Palpation, rotation tests, patellar tests', 'scopy-meniscus-pf-exam-guide']
+    ]),
+    cat('scopy-knee-imaging', 'Imaging', [
+      ['scopy-k-mri-read', 'Reading a knee MRI in order', 'A fixed routine, sequences and what to check', 'scopy-mri-read-guide'],
+      ['scopy-k-mri-meniscus', 'Meniscus on MRI', 'Tear patterns, roots, bucket-handle and pitfalls', 'scopy-mri-meniscus-guide'],
+      ['scopy-k-mri-ligament', 'Ligaments on MRI', 'ACL, PCL, collaterals, corners and dislocation', 'scopy-mri-ligament-guide'],
+      ['scopy-k-mri-cartilage', 'Cartilage and OCD on MRI', 'Grading, unstable fragments, and sequences', 'scopy-mri-cartilage-guide'],
+      ['scopy-k-mri-patella', 'The kneecap on imaging', 'Dislocation, MPFL and the measurements', 'scopy-mri-patella-guide']
+    ])
   ] }
 ];
 
