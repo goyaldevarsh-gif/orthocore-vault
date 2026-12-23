@@ -34,7 +34,9 @@ describe('search: arthroplasty scope', () => {
   it('does not surface archived trauma and other content', () => {
     const ids = new Set(['ctev', 'pressure-ulcers', 'scaphoid-fracture', 'neck-of-femur-fracture', 'acl-injury', 'casts-and-slabs', 'ankle-fracture']);
     for (const q of ['ctev', 'bedsore', 'scaphoid', 'nof', 'acl', 'plaster', 'ankle']) expect(search(q).some((h) => ids.has(h.id))).toBe(false);
-    for (const q of ['splint', 'boxer fracture', 'gustilo']) expect(search(q).some((h) => h.to.startsWith('/finder/') || h.to.startsWith('/tools/gustilo'))).toBe(false);
+    for (const q of ['splint', 'boxer fracture']) expect(search(q).some((h) => h.to.startsWith('/finder/'))).toBe(false);
+    expect(search('gustilo').some((h) => h.to === '/tools/gustilo')).toBe(true);
+    expect(search('schatzker').some((h) => h.to === '/classifications/schatzker')).toBe(true);
   });
   it('shows only live pathways, guidelines and tools', () => {
     expect(search('distal radius').some((h) => h.group === 'Pathways' || h.group === 'Guidelines')).toBe(false);

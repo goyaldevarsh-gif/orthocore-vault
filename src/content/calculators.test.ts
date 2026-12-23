@@ -39,9 +39,9 @@ describe('Gustilo–Anderson', () => {
 
 describe('Mirels', () => {
   it('bands', () => {
-    expect(mirels({ site: 3, pain: 3, lesion: 3, size: 1 })?.headline).toMatch(/indicated/);
-    expect(mirels({ site: 2, pain: 2, lesion: 2, size: 2 })?.headline).toMatch(/Borderline/);
-    expect(mirels({ site: 1, pain: 2, lesion: 2, size: 2 })?.headline).toMatch(/Non-operative/);
+    expect(mirels({ site: 3, pain: 3, lesion: 3, size: 1 })?.headline).toMatch(/prophylactic fixation/);
+    expect(mirels({ site: 2, pain: 2, lesion: 2, size: 2 })?.headline).toMatch(/fixation recommended/);
+    expect(mirels({ site: 1, pain: 2, lesion: 2, size: 2 })?.headline).toMatch(/Lower fracture risk/);
   });
 });
 

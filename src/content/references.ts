@@ -116,6 +116,14 @@ export const REFERENCES: Reference[] = [
   },
   // ---------- Practical essentials ----------
   {
+    id: 'mcrae4-ch3', short: 'McRae 4e, ch. 3', kind: 'textbook', year: 2024,
+    citation: 'Limb-threatening injuries: open fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 3, pp. 41–42.'
+  },
+  {
+    id: 'mcrae4-ch21', short: 'McRae 4e, ch. 21', kind: 'textbook', year: 2024,
+    citation: 'Ankle fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 21, pp. 483–485.'
+  },
+  {
     id: 'mcrae4-ch4', short: 'McRae 4e, ch. 4', kind: 'textbook', year: 2024,
     citation: 'Closed management of fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 4, pp. 62–82.'
   },
