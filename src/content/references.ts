@@ -2223,6 +2223,22 @@ export const REFERENCES: Reference[] = [
     citation: 'Burkhart SS, Denard PJ. Arthroscopic linked double-row rotator cuff repair. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 12, pp. 133–145.'
   },
   {
+    id: 'aana-shoulder-ch6', short: 'AANA Shoulder, ch. 6', kind: 'textbook', year: 2016,
+    citation: 'Lo IK. Arthroscopic rotator cuff mobilization techniques. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 6, pp. 61–69.'
+  },
+  {
+    id: 'aana-shoulder-ch9', short: 'AANA Shoulder, ch. 9', kind: 'textbook', year: 2016,
+    citation: 'May NR, Snyder SJ. Arthroscopic extracellular matrix rotator cuff replacement/augmentation. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 9, pp. 95–105.'
+  },
+  {
+    id: 'aana-shoulder-ch18', short: 'AANA Shoulder, ch. 18', kind: 'textbook', year: 2016,
+    citation: 'Plancher KD, Petterson SC. Arthroscopic suprascapular nerve release: the transverse scapular ligament. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 18, pp. 219–231.'
+  },
+  {
+    id: 'aana-shoulder-ch19', short: 'AANA Shoulder, ch. 19', kind: 'textbook', year: 2016,
+    citation: 'Ryu RK, Provencher MT. Arthroscopic subscapularis repair: the extra-articular technique. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 19, pp. 233–244.'
+  },
+  {
     id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
     citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
   },

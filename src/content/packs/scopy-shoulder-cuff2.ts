@@ -1,0 +1,437 @@
+import { cards, dodont, facts, fig, how, ifthen, link, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { AANA_SHOULDER_FIG as AA } from '../courtesy';
+
+const DEL = (ch: number, authors: string, f: string, pg: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${f}, p. ${pg}.`;
+const D53 = (f: string, pg: string) => DEL(53, 'Abrams JS, Song FS', f, pg);
+const A6 = (f: string, pg: string) => AA(6, 'Lo IK', f, pg);
+const A9 = (f: string, pg: string) => AA(9, 'May NR, Snyder SJ', f, pg);
+const A19 = (f: string, pg: string) => AA(19, 'Ryu RK, Provencher MT', f, pg);
+
+/* ------------------------------------------------------------------ S19 */
+export const scopyCuffMobilise = pack({
+  id: 'scopy-cuff-mobilise-guide', title: 'Mobilising a Stiff Cuff: Releases and Interval Slides', place: 'scopyShoulderCuff', updated: '2026-12-23',
+  summary: 'The five releases that free a tight rotator cuff tendon, in order, with the landmark and the danger for each',
+  aliases: ['cuff release', 'interval slide', 'posterior interval slide', 'anterior interval slide', 'bursal leader', 'excavation of the cuff', 'capsular release cuff', 'massive contracted cuff tear', 'traction stitch cuff', 'suprascapular nerve danger', 'scapular spine landmark', 'irreparable tear release'],
+  badges: ['AANA Shoulder ch. 6'],
+  basis: 'AANA The Shoulder ch. 6 (Lo): Arthroscopic Rotator Cuff Mobilization Techniques',
+  tagline: 'Most cuff tears need only a bursal release. Test how far the tendon moves first. Free it only as much as it needs, and stop when you see the fatty tissue that guards the suprascapular nerve.',
+  stats: [
+    ['1–1.5 cm', 'Gain from a release of the joint capsule under the tendon', 'info', 'AANA ch. 6: it rarely turns an irreparable tear into a repairable one.'],
+    ['3–4 cm', 'Gain from the posterior interval slide', 'op', 'AANA ch. 6: the author’s experience. It is the first advanced release to do.'],
+    ['1.5–2 cm', 'The suprascapular nerve lies this far medial to the glenoid rim', 'danger', 'AANA ch. 6: keep the release lateral and away from the glenoid.']
+  ],
+  look: [
+    ['A tear that will not come to the bone under a grasper', 'AANA ch. 6: this is the test of mobility.'],
+    ['Stiff shoulder before surgery', 'AANA ch. 6: stiffness points to adhesive capsulitis and the need for a capsular release.']
+  ],
+  act: [
+    ['Do a bursal release first, and expose the scapular spine', 'AANA ch. 6: the spine is the guide for the next steps.'],
+    ['Place traction stitches, then try to reduce the tendon', 'AANA ch. 6: traction shows what is tight and guides the release.'],
+    ['Go up one step at a time: capsule, then posterior slide, then anterior slide', 'AANA ch. 6: the author does the posterior slide first.']
+  ],
+  flags: [
+    ['Fibrofatty tissue near the scapular spine', 'AANA ch. 6: it warns that the suprascapular nerve is close. Stop the release.'],
+    ['Stage III fat in the muscle, or marked wasting', 'AANA ch. 6: less strength gain from repair with releases. Counsel the patient.'],
+    ['Upward head, acetabularised acromion', 'AANA ch. 6: repair is usually not possible even with releases.']
+  ],
+  numbers: ['Capsular release: 1–1.5 cm gain.', 'Posterior interval slide: 3–4 cm gain.', 'Anterior interval slide: 1–2 cm gain.'],
+  key: [
+    ['Test the tendon before you cut anything.', 'AANA ch. 6: most tears do not need advanced releases once their natural mobility is known.'],
+    ['One landmark for each slide: the scapular spine behind, the coracoid base in front.', 'AANA ch. 6.'],
+    ['Traction stitches make every release easier and safer.', 'AANA ch. 6, pearl 3.']
+  ],
+  glance: [
+    sequence('Releases in order', 'Bursal release and expose the scapular spine', 'Excavate the cuff if scar hides the edges', 'Release the capsule under the tendon', 'Posterior interval slide', 'Anterior interval slide only if still tight'),
+    cards('What each step gains', ['Layers', 'Capsule release', '1–1.5 cm', 'info'], ['Scissors', 'Posterior slide', '3–4 cm', 'op'], ['ArrowUp', 'Anterior slide', '1–2 cm', 'ok'], ['AlertTriangle', 'Nerve', '1.5–2 cm medial to the glenoid rim', 'danger']),
+    dodont(['Use a traction stitch for every release', 'Cut lateral and away from the glenoid', 'Stop at fibrofatty tissue by the scapular spine'], ['Do an interval slide on every tear', 'Push the instrument deeper than 1.5 cm medial to the glenoid', 'Expect a release to save any tear'])
+  ],
+  mistakes: [
+    ['Doing interval slides on every cuff tear', 'Most tears move well enough. Extra cuts add risk and time.', 'Free the tear margins, test mobility with a grasper, and release only what stops the tendon reaching the bone (AANA ch. 6).'],
+    ['Cutting the capsule close to the glenoid', 'The suprascapular nerve lies 1.5–2 cm medial to the glenoid rim.', 'Cut lateral, lift the scissor tips off the glenoid, and stop when fibrofatty tissue shows (AANA ch. 6).'],
+    ['Hoping a release will rescue an irreparable tear', 'A capsular release gives only 1–1.5 cm. Severe upward migration with a worn acromion cannot be repaired.', 'Look at the X-rays first. Plan a partial repair or other options if the tear stays fixed (AANA ch. 6).']
+  ],
+  from: 'Lo IK. Arthroscopic Rotator Cuff Mobilization Techniques. AANA The Shoulder (2016), chapter 6, pp. 61–69.',
+  refs: ['aana-shoulder-ch6'],
+  verify: [
+    'The gains of 1–1.5 cm, 3–4 cm and 1–2 cm are the author’s experience in AANA ch. 6, not trial data.',
+    'AANA ch. 6 uses brand names for instruments and sutures. We removed them.',
+    'DeLee & Drez has no chapter on cuff mobilisation techniques in the pages we opened, so this page rests on one chapter.'
+  ],
+  parts: [
+    { id: 'when', title: 'Do you need a release', blocks: [
+      quickFig('scopy-sh-aa6_1', 'Right shoulder from the lateral subacromial portal: the scapular spine looks like a keel at the back and inner edge of the acromion. It guides every release.', A6('6-1', '64')),
+      table('Which release for which tear (AANA ch. 6)', ['Release', 'When', 'Gain'], [
+        ['Bursal release', 'Every cuff repair. Shows the tear margins', 'Needed to see the tear'],
+        ['Excavation', 'Scar hides the tendon edges, for example in a revision', 'Finds the true edge'],
+        ['Capsular release (intra-articular)', 'Crescent tears with moderate tension. Selected L-shaped tears. Cuff repair with a stiff shoulder', '1–1.5 cm'],
+        ['Posterior interval slide', 'A massive contracted tear that does not move in either direction', '3–4 cm'],
+        ['Anterior interval slide', 'Still tight after the posterior slide', '1–2 cm']
+      ], 'Source: AANA The Shoulder ch. 6 (Lo).'),
+      facts(
+        ['Tears are described as crescent, U, L, reverse L, or massive contracted and immobile. The last kind is about 5% of massive tears.', 'AANA ch. 6.'],
+        ['The decision to slide the intervals depends on age, tendon and muscle quality, and whether the patient has more pain or more weakness.', 'AANA ch. 6.'],
+        ['MRI: look at the sagittal oblique slices medial to the scapular spine for wasting and fat. Stage III fat or more means less benefit, mostly in strength.', 'AANA ch. 6.']
+      ),
+      link('/topic/scopy-cuff-decide-guide', 'Cuff tears: decide', 'Who to repair'),
+      link('/topic/scopy-cuff-mri-guide', 'Rotator cuff on MRI', 'Retraction, fat and wasting')
+    ] },
+    { id: 'basic', title: 'Basic releases', blocks: [
+      how(
+        ['1. Bursal release', 'Clear the bursa and separate the tendon from the acromion and the inner deltoid fascia. Make a clear gap in front, at the side and behind. This is usually done with the acromioplasty.', 'AANA ch. 6: the tendon must be free before you can judge its mobility.'],
+        ['Expose the scapular spine', 'View from the lateral portal. Use the shaver and cautery from behind to clear the spine. It looks like a keel at the back and inner acromion.', 'AANA ch. 6: it marks the gap between the supraspinatus and infraspinatus.'],
+        ['2. Excavate the cuff (when scar hides the edges)', 'Look from the lateral portal. From behind, slide an instrument “blind” along the underside of the acromion, starting at the back and following inward. Work forward and to the side, staying against the bone.', 'AANA ch. 6: staying on the bone protects the little cuff that is left, especially in a revision.']
+      ),
+      fig('scopy-sh-aa6_2', 'Left shoulder from the lateral subacromial portal: an instrument is slid “blind” from behind into the fatty gap between the acromion and the cuff.', A6('6-2', '64')),
+      fig('scopy-sh-aa6_3', 'Left shoulder from the lateral subacromial portal: the bursal “leader” beside the cuff tendon. The leader must be cut away to show the true edge of the cuff.', A6('6-3', '65')),
+      facts(
+        ['A bursal leader is thin, loose tissue. It does not insert into the humerus. It runs on into the inner deltoid fascia.', 'AANA ch. 6: this separates it from true tendon.'],
+        ['Cut the leader away. Then you can see the true tendon margin and test how far it moves.', 'AANA ch. 6.']
+      ),
+      remember(['Keel', 'The scapular spine looks like a keel at the back of the acromion. Find it first.'], ['Leader', 'A leader runs to the deltoid. Tendon runs to the humerus.'])
+    ] },
+    { id: 'capsule', title: 'Capsular release under the tendon', blocks: [
+      fig('scopy-sh-aa6_4', 'Right shoulder from the lateral subacromial portal: traction stitches in the supraspinatus and infraspinatus, brought out through the modified Neviaser portal and the back portal.', A6('6-4', '65')),
+      how(
+        ['Place traction stitches', 'One stitch along the edge of the supraspinatus and one along the infraspinatus. Bring them out through the modified Neviaser and back portals.', 'AANA ch. 6: they pull the tendon up and out for a better view and more excursion.'],
+        ['Make an extra lateral portal', 'About 1–2 cm behind the lateral portal. Use a needle first to check the angle to the capsule above the glenoid rim.', 'AANA ch. 6: this gives a direct line to the capsule under the tendons.'],
+        ['Cut the capsule just above the glenoid rim', 'Go as far lateral and away from the bone as you can. Tension on the stitches helps. Stop when the muscle fibres under the capsule show.', 'AANA ch. 6: the suprascapular nerve is 1.5–2 cm medial to the rim.']
+      ),
+      fig('scopy-sh-aa6_5', 'Right shoulder from the lateral subacromial portal. A Cautery or an elevator through an extra lateral portal cuts the capsule at the glenoid. B The release is finished when the cuff muscle shows under the capsule.', A6('6-5', '66')),
+      facts(
+        ['This release is most useful when the tear has moderate tension and can still be brought to bone.', 'AANA ch. 6.'],
+        ['In a stiff shoulder with adhesive capsulitis, this release is essential when you repair the cuff.', 'AANA ch. 6: the whole capsule is tight.']
+      ),
+      warn('The capsular release gains only 1–1.5 cm. It rarely makes an irreparable tear repairable (AANA ch. 6).')
+    ] },
+    { id: 'slides', title: 'Interval slides', blocks: [
+      how(
+        ['Choose the slide', 'In the author’s experience the posterior slide is done more often and usually gives enough. The anterior slide is done only if needed.', 'AANA ch. 6.'],
+        ['Posterior slide: cut between the supraspinatus and the infraspinatus', 'Traction stitches in both tendons. An extra lateral portal in line with the gap. Cut toward the scapular spine with scissors. Tension on the stitches opens the gap.', 'AANA ch. 6: the spine guides the direction.'],
+        ['Keep the scissor tips off the glenoid', 'Continue until you see fibrofatty tissue next to the spine. That tissue tells you the suprascapular nerve is near. Stop there.', 'AANA ch. 6.'],
+        ['Join the cuts', 'If you have not done it, release the capsule under both tendons so the slide connects to the capsular release.', 'AANA ch. 6.']
+      ),
+      fig('scopy-sh-aa6_6', 'Left shoulder through an extra lateral portal: the spine of the scapula is the landmark that sets the direction of the posterior interval slide.', A6('6-6', '67')),
+      fig('scopy-sh-aa6_7', 'Left shoulder through an extra lateral portal. A Scissors cut the tissue between the supraspinatus and the infraspinatus. B The slide is finished when fibrofatty tissue shows beside the scapular spine. That fat marks the suprascapular nerve.', A6('6-7', '67')),
+      how(
+        ['Anterior slide: cut the front edge of the supraspinatus free', 'It frees the rotator interval, the coracohumeral ligament and the coracoid and subscapularis attachments.', 'AANA ch. 6.'],
+        ['Landmark: the coracoid base', 'It lies in front of and medial to the root of the biceps. Put a traction stitch in the supraspinatus. Make an extra lateral portal in line with the front interval. Cut toward the coracoid base until you meet bone.', 'AANA ch. 6.']
+      ),
+      fig('scopy-sh-aa6_8', 'Left shoulder through the lateral portal: the anterior interval slide runs toward the base of the coracoid. The base can be felt in front of and medial to the root of the biceps.', A6('6-8', '68')),
+      pearl('If you do only one advanced release, do the posterior interval slide (AANA ch. 6, pearl 4).')
+    ] },
+    { id: 'after', title: 'After surgery and risks', blocks: [
+      table('Authors’ general plan after a repair with releases (AANA ch. 6)', ['Time', 'What is allowed'], [
+        ['From the start', 'Sling for 6 weeks. Hand, wrist and elbow movement. Passive turning out with the arm at the side'],
+        ['About 6 weeks', 'Start forward lifting: passive, then helped, then active'],
+        ['12–14 weeks', 'Start strengthening'],
+        ['6–8 months', 'Work and sport specific training']
+      ], 'Source: AANA The Shoulder ch. 6 (Lo). The plan depends on tear size and how secure the repair is. Massive tears are treated more slowly. A stiff shoulder may be treated more actively.'),
+      facts(
+        ['The suprascapular nerve is the special risk of capsular release and the posterior slide.', 'AANA ch. 6: keep instruments no deeper than 1.5 cm medial to the glenoid, and stop at fibrofatty tissue.'],
+        ['Other risks are the same as for any cuff repair.', 'AANA ch. 6.']
+      ),
+      link('/topic/scopy-cuff-repair-guide', 'Full-thickness cuff repair', 'Build the repair after the release'),
+      link('/topic/scopy-cuff-irreparable-guide', 'Massive and irreparable tears', 'What to do if releases are not enough')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ S20 */
+export const scopyCuffIrreparable = pack({
+  id: 'scopy-cuff-irreparable-guide', title: 'Massive, Irreparable and Failed Cuff Repairs: Options', place: 'scopyShoulderCuff', updated: '2026-12-23',
+  summary: 'What to offer when a cuff tear cannot be fully repaired or has failed: partial repair, a graft patch, nerve release, or reverse arthroplasty',
+  aliases: ['irreparable cuff tear', 'massive cuff tear', 'failed cuff repair', 're-tear', 'revision cuff repair', 'cuff augmentation', 'extracellular matrix graft', 'dermal allograft cuff', 'bridging graft cuff', 'partial repair of cuff', 'suprascapular nerve release', 'reverse shoulder for cuff', 'superior capsular reconstruction', 'tendon transfer cuff'],
+  badges: ['AANA Shoulder ch. 6, 9, 18, 19', 'DeLee & Drez ch. 53'],
+  basis: 'AANA The Shoulder ch. 9 (May, Snyder: extracellular matrix augmentation), ch. 6 (Lo), ch. 18 (Plancher, Petterson) and ch. 19 (Ryu, Provencher) · DeLee & Drez ch. 53',
+  tagline: 'A tear that cannot be fully repaired is not always lost. Release it, repair what you can, patch it if it is large and the patient is fit, or choose a reverse replacement for a worn joint. Treat a patient with no symptoms without surgery.',
+  stats: [
+    ['15–60%', 'Re-tear rate after repair of full-thickness tears', 'warn', 'AANA ch. 9: it can reach 94% in large or massive tears.'],
+    ['>2 cm', 'A degenerative tear larger than this is a candidate for a graft patch', 'op', 'AANA ch. 9.'],
+    ['>130°', 'Active forward lift that marks the ideal graft patient', 'info', 'AANA ch. 9: with some outward turning power.']
+  ],
+  look: [
+    ['Upward head, worn acromion, tendon not mobile', 'AANA ch. 6: repair is usually not possible.'],
+    ['Stage III fat, wasting, a failed first repair', 'AANA ch. 9: these raise the risk of re-tear.']
+  ],
+  act: [
+    ['No symptoms or little pain: treat without surgery, or do the minimum', 'AANA ch. 9: loose bodies, biceps, AC joint and impingement can be treated alone.'],
+    ['Try releases and a partial or full repair first in a patient under 65', 'AANA ch. 6: most can be improved this way.'],
+    ['Weigh a patch for a large tear in a younger patient at risk of re-tear', 'AANA ch. 9: it spares them a reverse replacement.']
+  ],
+  flags: [
+    ['Active infection, severe stiffness, a weak deltoid', 'AANA ch. 9: contraindications to a graft.'],
+    ['Severe arthritis or no tendon stump to attach to', 'AANA ch. 9: contraindications to a graft.'],
+    ['A repairable tear or an adequate stump', 'AANA ch. 9: do not choose a reverse replacement in this case.']
+  ],
+  numbers: ['Re-tear 15–60%, up to 94% (AANA ch. 9).', 'Graft patch: tear >2 cm, active lift >130°.', 'Partial repair can give a useful result (AANA ch. 19).'],
+  key: [
+    ['Ask first whether any surgery is needed. Silent tears are treated without surgery.', 'AANA ch. 9.'],
+    ['Reverse replacement suits the older, lower-demand patient with arthritis. It is not the first choice if repair or a graft patch is possible.', 'AANA ch. 9.'],
+    ['Superior capsule reconstruction and tendon transfers are not covered by the books we opened.', 'See the verify notes.']
+  ],
+  glance: [
+    sequence('Choosing for a tear that will not repair', 'Does the patient have symptoms? If not, no surgery', 'Treat biceps, AC joint, loose bodies if they hurt', 'Releases then partial or full repair', 'Large tear, young, high risk: graft patch', 'Old, low demand, arthritis: reverse replacement'),
+    cards('Options', ['Hand', 'Treat without surgery', 'No or little pain', 'ok'], ['Scissors', 'Release and repair', 'Most under 65', 'op'], ['Layers', 'Graft patch', 'Large tear, high risk', 'info'], ['Anchor', 'Reverse replacement', 'Older, arthritis', 'warn']),
+    dodont(['Judge the patient’s symptoms, not only the scan', 'Measure the tear before cutting a graft', 'Tell the patient the re-tear risk'], ['Do a reverse replacement when repair or a patch is possible', 'Operate on a silent tear to “fix the scan”', 'Use a graft with infection, a weak deltoid or no tendon stump'])
+  ],
+  mistakes: [
+    ['Calling every large tear irreparable', 'Many can be repaired after release or in part.', 'Excavate, release and test the tendon first (AANA ch. 6). A partial repair may be enough (AANA ch. 19).'],
+    ['Choosing a reverse replacement before looking for options', 'It limits future options and is meant for older, lower-demand patients with arthritis.', 'AANA ch. 9: not when a repairable tear or a good stump is present.'],
+    ['Using a graft patch in a stiff, infected or weak shoulder', 'These are true contraindications.', 'Check motion, infection, deltoid, stump and arthritis before booking (AANA ch. 9).']
+  ],
+  from: 'May NR, Snyder SJ, AANA The Shoulder ch. 9; Lo IK, ch. 6; Plancher KD, Petterson SC, ch. 18; Ryu RK, Provencher MT, ch. 19; Abrams JS, Song FS, DeLee & Drez ch. 53.',
+  refs: ['aana-shoulder-ch9', 'aana-shoulder-ch6', 'aana-shoulder-ch18', 'aana-shoulder-ch19', 'delee-4e-ch53'],
+  verify: [
+    'Superior capsular reconstruction and tendon transfers (latissimus, lower trapezius) are not described in the books we opened. We give them no steps and no results. Add them when a source is opened.',
+    'We found no results data (scores, healing rates) for graft patches in AANA ch. 9. It says mid-term human studies are “promising”. We copy no numbers.',
+    'AANA ch. 9 gives the graft stitch spacing as 5 to 7 mm in the text and “usually 8 mm” in the caption of Fig. 9-4. Both are shown.',
+    'Suprascapular nerve release for a large irreparable tear is listed as a controversial indication in AANA ch. 18. We state it that way.',
+    'AANA ch. 6 and ch. 9 use brand names for instruments and graft products. We removed them.',
+    'Revision repair has no chapter of its own in what we opened. The page uses ch. 6 (excavation), ch. 9 (failed repairs) and ch. 5 (re-tear).'
+  ],
+  parts: [
+    { id: 'options', title: 'The options', blocks: [
+      quickFig('scopy-sh-aa9_1', 'Right shoulder MRI. A Coronal T2: a large retracted supraspinatus tear. B Sagittal T1: heavy fat in the muscle. These findings raise the risk of re-tear.', A9('9-1', '97')),
+      table('Options for a tear that is hard to repair', ['Option', 'Who', 'Source'], [
+        ['Treat without surgery, or the minimum for loose bodies, biceps, AC joint, impingement', 'Little or no pain, or silent tear', 'AANA ch. 9'],
+        ['Releases, then a partial or full repair', 'Most patients under 65 who want less pain and better function', 'AANA ch. 6'],
+        ['Partial repair that includes the subscapularis and some of the infraspinatus', 'Massive tear that cannot be fully closed', 'AANA ch. 19'],
+        ['Graft patch (augmentation) or bridge', 'Large degenerative tear over 2 cm, or high risk of re-tear, younger or higher demand', 'AANA ch. 9'],
+        ['Suprascapular nerve release', 'Controversial for a large irreparable tear', 'AANA ch. 18'],
+        ['Reverse total shoulder', 'Older, lower demand, arthritis. Not if a repairable tear or a good stump is present', 'AANA ch. 9'],
+        ['Debridement', 'Severe upward migration with a worn acromion, where repair is not possible', 'AANA ch. 6']
+      ], 'Source: AANA The Shoulder ch. 6, 9, 18, 19.'),
+      facts(
+        ['A tear that is not repaired can still be treated well if the patient has no pain. Surgery is aimed at the symptoms.', 'AANA ch. 9.'],
+        ['In patients under 65 who want better pain and function, a partial or even complete repair after releases helps in most.', 'AANA ch. 6.'],
+        ['Re-tear after a repair of a full-thickness tear is 15% to 60%. It is as high as 94% in large or massive tears.', 'AANA ch. 9. Age, size, fat, smoking, wasting and a long-standing tear all play a part.']
+      ),
+      link('/topic/scopy-cuff-mobilise-guide', 'Mobilising a stiff cuff', 'Releases and slides'),
+      link('/topic/scopy-cuff-decide-guide', 'Cuff tears: decide', 'Who to repair')
+    ] },
+    { id: 'graft', title: 'Graft patch (extracellular matrix)', blocks: [
+      table('Who is a candidate (AANA ch. 9)', ['Ideal', 'Possible but a poorer result', 'Not suitable'], [
+        ['Large degenerative tear over 2 cm, or at risk of re-tear', 'Poor motion', 'Active infection'],
+        ['Little cartilage wear in the joint', 'Severe pain', 'Severe stiffness'],
+        ['Mild to moderate pain', 'A failed earlier repair', 'A weak deltoid'],
+        ['Active forward lift over 130°', 'Early cartilage wear', 'Severe arthritis'],
+        ['Some outward turning power', '', 'No cuff stump at the medial edge']
+      ], 'Source: AANA The Shoulder ch. 9 (May, Snyder). Cost, surgeon skill and extra operating time are relative cautions.'),
+      facts(
+        ['High risk of re-tear: a failed earlier repair, marked retraction, fat or wasting on MRI, or a failed repair of the other shoulder.', 'AANA ch. 9.'],
+        ['Check the MRI for tendon retraction and a good stump. Look at the subscapularis, biceps and remaining cuff.', 'AANA ch. 9.'],
+        ['X-rays: four views (AP, Zanca for the AC joint, axillary and outlet). They show arthritis, the acromion shape, cysts and old anchors.', 'AANA ch. 9.']
+      ),
+      fig('scopy-sh-aa9_2', 'Right shoulder: portals for graft passage. The front and back portals, and a larger lateral portal. Two suture stacks from the anchors are clamped to the skin, and the graft sutures are shuttled between the stacks so they do not cross.', A9('9-2', '98')),
+      fig('scopy-sh-aa9_3', 'A The measuring suture is knotted every 1 cm and marked with a pen. B The suture is drawn across the tear with a knot pusher to measure the graft.', A9('9-3', '99')),
+      fig('scopy-sh-aa9_4', 'A A first template of the graft is drawn from the measurements. B The graft is cut, and stitches are passed along the back, medial and front edges. The shiny side faces the acromion.', A9('9-4', '99')),
+      how(
+        ['Set up', 'Lateral position. Joint work with the arm at 70° abduction and 5° flexion and 10–15 lb traction. Bursal work at 15° abduction. 45° for the lateral edge of the tuberosity.', 'AANA ch. 9.'],
+        ['Look in the joint first', 'Do the full joint check. Deal with the labrum, subscapularis and articular side of the tendon. Release the capsule from the glenoid to free the stump.', 'AANA ch. 9.'],
+        ['Measure the tear', 'Make a measuring suture with knots at exactly 1 cm. Draw it across the tear from front to back and from medial to lateral.', 'AANA ch. 9: an exact measure prevents an undersized graft.'],
+        ['Cut and stitch the graft', 'Cut it 3 mm bigger on each side. Place stitches 3 mm from the edge. The text says every 5–7 mm. The caption of Fig. 9-4 says usually 8 mm. 3–5 stitches around the back, medial and front edges.', 'AANA ch. 9: alternate the colours.'],
+        ['Fix the cuff', 'In the augmentation method, repair the cuff in the usual way with 2–3 medial anchors. Keep one suture from each anchor aside for later. Punch 5–7 vents in the tuberosity so marrow blood covers the repair.', 'AANA ch. 9.'],
+        ['Pass the graft', 'Pass the stitches through the cuff with a suture hook and a shuttle. Roll the graft and push it through the cannula while pulling the stitches. Unfold it and tie.', 'AANA ch. 9: always pass new instruments in front of or behind the old stitches, in parallel, to avoid twists.'],
+        ['Fix the lateral edge', 'Anchors just lateral to the graft. Pass and tie. In a bridge, the graft fills the gap, with anchors at the front and back of the footprint and the graft tied to them.', 'AANA ch. 9.']
+      ),
+      fig('scopy-sh-aa9_6', 'Right shoulder: the graft is delivered through the lateral cannula. The stitches are pulled evenly, the graft is rolled on itself, and a push-pull method moves it through the cannula.', A9('9-6', '101')),
+      fig('scopy-sh-aa9_7', 'Right shoulder, lateral subacromial portal: a rotator cuff reconstruction with a dermal allograft after the final tying.', A9('9-7', '101')),
+      table('After surgery (the authors say it is the same for a patch and for a bridge)', ['When', 'Plan'], [
+        ['Day 1', 'Sling with a 15° abduction pillow for 6 weeks. Pendulum, elbow, wrist and hand exercises 3 times a day'],
+        ['About 6 weeks', 'Formal therapy, passive motion first, then active as comfortable'],
+        ['Strengthening', 'Only after full painless active lifting']
+      ], 'Source: AANA The Shoulder ch. 9. The pearl on page 104 says the sling is worn for 5 to 6 weeks.'),
+      warn('Suture tangling and graft twisting are the common problems. Keep stitch paths parallel, use colours and measure exactly (AANA ch. 9).')
+    ] },
+    { id: 'failed', title: 'Failed repair and revision', blocks: [
+      facts(
+        ['A failed earlier repair is a risk factor for a new tear and a reason to think about a graft patch.', 'AANA ch. 9.'],
+        ['Scar can hide the tendon edges in a revision. Excavate between the acromion and the cuff, and cut away the bursal leader.', 'AANA ch. 6: stay against the bone to protect the little cuff that is left.'],
+        ['Look for anchors already in the bone on X-ray. Titanium anchors show up well.', 'AANA ch. 9.'],
+        ['Check the MRI for stump quality, retraction, fat and the state of the subscapularis.', 'AANA ch. 9.']
+      ),
+      link('/topic/scopy-cuff-mobilise-guide', 'Excavation and bursal leader', 'Pictures of how to find the true tendon edge in scar'),
+      ifthen('Choosing after a failed repair', [
+        ['A usable stump and a stiff, tight tendon', 'Excavate, release (capsule, then posterior slide) and re-repair', 'AANA ch. 6.'],
+        ['A usable stump, a large tear in a younger patient', 'Think of a graft patch', 'AANA ch. 9: a failed repair is a high-risk indication.'],
+        ['Worn joint, older and low demand', 'Think of a reverse replacement', 'AANA ch. 9.'],
+        ['Upward head with a worn acromion', 'Debridement as a limited aim', 'AANA ch. 6.']
+      ], 'Source: AANA The Shoulder ch. 6 and 9.')
+    ] },
+    { id: 'nerve', title: 'Nerve release and partial repair', blocks: [
+      facts(
+        ['Suprascapular nerve release for a large or massive irreparable cuff tear is a controversial indication, with or without nerve changes on EMG.', 'AANA ch. 18.'],
+        ['The usual indication is wasting of the supraspinatus and infraspinatus with nerve compression and EMG proof, or a cyst pressing on the nerve.', 'AANA ch. 18.'],
+        ['Partial repair of the subscapularis and some of the infraspinatus may give enough movement, strength and pain relief in a massive irreparable tear.', 'AANA ch. 19.']
+      ),
+      link('/topic/scopy-subscapularis-guide', 'Subscapularis', 'The front part of the cuff'),
+      pearl('Superior capsular reconstruction and tendon transfers are not in the books we opened. This page gives no steps for them.')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ S21 */
+export const scopySubscapularis = pack({
+  id: 'scopy-subscapularis-guide', title: 'Subscapularis Tears: Find, Classify and Repair', place: 'scopyShoulderCuff', updated: '2026-12-23',
+  summary: 'The front part of the cuff. How to suspect a tear, see it on the monitor, and repair it from the lower edge up',
+  aliases: ['subscapularis tear', 'subscapularis repair', 'lesser tuberosity', 'comma sign', 'lift off test', 'belly press test', 'bear hug test', 'anterosuperior cuff tear', 'biceps pulley', 'hidden lesion', 'roller wringer', 'coracoid impingement', 'LaFosse classification', 'Pfirrmann subscapularis', 'extra-articular subscapularis repair'],
+  badges: ['DeLee & Drez ch. 53', 'AANA Shoulder ch. 19'],
+  basis: 'DeLee & Drez ch. 53 (Abrams, Song): Subscapularis Injury · AANA The Shoulder ch. 19 (Ryu, Provencher): Arthroscopic Subscapularis Repair, the Extra-Articular Technique',
+  tagline: 'The subscapularis is the front of the cuff, and it is often missed. Think of it when the biceps is unstable. Look for the comma sign, repair from the lower edge up, and deal with the biceps in the same operation.',
+  stats: [
+    ['27%', 'Of shoulders operated by scope had a subscapularis tear', 'info', 'DeLee ch. 53: 27% of 165 (Bennett) and 27.4% of 435 (Arai).'],
+    ['36%', 'MRI sensitivity for a subscapularis tear in one study (specificity 100%)', 'warn', 'DeLee ch. 53 (Adams): MRI saw 16 of 44 tears at arthroscopy.'],
+    ['~50%', 'Of the cuff force comes from the subscapularis alone', 'op', 'DeLee ch. 53.']
+  ],
+  look: [
+    ['Front shoulder pain, weak internal rotation, positive belly press, lift-off or bear hug', 'DeLee ch. 53 and AANA ch. 19.'],
+    ['Biceps out of the groove or frayed at the monitor', 'DeLee ch. 53: biceps instability went with a subscapularis tear in all the cases of one series.']
+  ],
+  act: [
+    ['Look at the axial MRI slices with care. A tear can be easily missed', 'AANA ch. 19.'],
+    ['Repair a full-thickness tear, inferior to superior, and deal with the biceps', 'AANA ch. 19 and DeLee ch. 53.'],
+    ['Repair the subscapularis first in a multi-tendon tear', 'DeLee ch. 53: it eases the rest of the repair.']
+  ],
+  flags: [
+    ['Comma sign tissue retracted medially', 'DeLee ch. 53 and AANA ch. 19: it marks the top edge of the torn subscapularis.'],
+    ['Axillary nerve at the lower border', 'DeLee ch. 53: use blunt dissection. Motorised instruments and suction can injure it.'],
+    ['Coracohumeral distance under 6–7 mm', 'AANA ch. 19 and DeLee ch. 53: the coracoid pinches the tendon.']
+  ],
+  numbers: ['Subscapularis = about 50% of cuff force.', 'One triple-loaded anchor per cm of tear. Usually two.', 'Axillary nerve 32.8 ± 6.0 mm from the lower border (cadaver study, DeLee).'],
+  key: [
+    ['Test with three tests: lift-off, belly press, bear hug.', 'DeLee ch. 53.'],
+    ['Start at the lower edge of the tear and work up. The top edge is the strong tendon.', 'DeLee ch. 53 and AANA ch. 19.'],
+    ['The comma sign tells you where the top edge is.', 'AANA ch. 19.']
+  ],
+  glance: [
+    sequence('Repairing a subscapularis tear', 'Look at the biceps and the front edge from behind', 'Deal with the biceps: tenodesis or tenotomy', 'Find the edge with the comma sign, release the tendon', 'Prepare the lesser tuberosity', 'Anchors, then stitches from the lower edge up'),
+    cards('Three tests', ['Hand', 'Lift-off', 'Hand behind the back. Cannot lift it away', 'info'], ['Hand', 'Belly press', 'Elbow falls back, wrist bends', 'info'], ['Hand', 'Bear hug', 'Cannot hold the hand on the other shoulder', 'info']),
+    dodont(['Protect the axillary nerve with blunt dissection', 'Treat the biceps at the same time', 'Repair the subscapularis before the supraspinatus'], ['Rely on the MRI report alone to rule out a tear', 'Include the conjoint tendon in the repair', 'Use motorised instruments on the lower border'])
+  ],
+  mistakes: [
+    ['Trusting a normal MRI report to rule out a tear', 'In one study MRI found only 16 of 44 tears seen at arthroscopy. A tear seen on MRI was always real.', 'Look at the axial slices yourself, examine the shoulder, and check the front edge and biceps at the scope (DeLee ch. 53 and AANA ch. 19).'],
+    ['Leaving an unstable biceps behind', 'The biceps can pull on the repair and cause pain or fail it.', 'Do a tenodesis or tenotomy at the first operation (DeLee ch. 53 and AANA ch. 19).'],
+    ['Cutting near the lower border with motorised tools', 'The axillary nerve is there. The musculocutaneous nerve is near the coracoid.', 'Use blunt dissection and go slowly from below upward (DeLee ch. 53).']
+  ],
+  from: 'Abrams JS, Song FS, DeLee & Drez ch. 53; Ryu RK, Provencher MT, AANA The Shoulder ch. 19.',
+  refs: ['delee-4e-ch53', 'aana-shoulder-ch19'],
+  verify: [
+    'The two chapters differ in technique. DeLee ch. 53 uses a joint view and a bursal view, anchors from the lower edge up with simple and mattress stitches. AANA ch. 19 uses an extra-articular view, a 70° scope, retrograde stitches and a double row with knotless lateral anchors. We show both.',
+    'After surgery the books differ. DeLee ch. 53 lets the patient do passive outward turning to 20° from about 1 week. AANA ch. 19 avoids outward turning beyond neutral for 6 weeks. We show both in a table.',
+    'MRI sensitivity of 36% (40% without contrast, 36% with arthrography) comes from small studies quoted in DeLee ch. 53. We did not open the original papers.',
+    'AANA ch. 19 says a coracohumeral distance under 7 mm needs decompression until 11–12 mm. DeLee ch. 53 gives under 6 mm as the roller-wringer risk. Both are shown.',
+    'Both chapters name classifications (Pfirrmann, LaFosse). We copy the definitions from DeLee ch. 53 only.'
+  ],
+  parts: [
+    { id: 'know', title: 'Why it matters', blocks: [
+      quickFig('scopy-sh-dl53_8', 'Medial retraction of a torn subscapularis with detachment of the medial biceps pulley, the comma sign. The arrow points to the comma tissue where it joins the upper border of the subscapularis.', D53('53-8', '608')),
+      facts(
+        ['The subscapularis is the largest and strongest cuff muscle. Alone it gives about half of the cuff force.', 'DeLee ch. 53.'],
+        ['It turns the arm inward and works with the back cuff as a force couple. It also stops the head from slipping forward.', 'DeLee ch. 53.'],
+        ['The top edge of the tendon is the strongest and widest part of the footprint. Tears start there.', 'DeLee ch. 53.'],
+        ['The top edge also holds the biceps pulley. When it tears, the biceps can slip inward.', 'DeLee ch. 53.'],
+        ['About 27% of shoulders operated by scope had a subscapularis tear. It was part of 35% of all cuff pathology in one series.', 'DeLee ch. 53 (Bennett; Arai).']
+      ),
+      table('Who gets which injury (DeLee ch. 53)', ['Age group', 'Typical injury'], [
+        ['Teenage athlete', 'Break of the growth plate of the lesser tuberosity, or the tendon pulled off'],
+        ['Middle-aged athlete', 'A sudden tear alone, or a front and top cuff tear, from a part tear with an unstable biceps to a large tear with stiffness'],
+        ['Older person', 'A massive tear, often a chronic tear that suddenly got bigger. The head can slip forward']
+      ], 'Source: DeLee & Drez ch. 53 (Abrams, Song).'),
+      facts(
+        ['Sudden injuries happen with the arm pushed back and turned outward (hyperextension and external rotation).', 'DeLee ch. 53.'],
+        ['Slow tears have been linked to the coracoid pinching the tendon when the gap is under 6 mm (the roller-wringer effect).', 'DeLee ch. 53 and AANA ch. 19.']
+      ),
+      fig('scopy-sh-dl53_1', 'Bursal view of a retracted subscapularis tear with the lesser tuberosity. A traction stitch has been placed in the subscapularis.', D53('53-1', '603')),
+      fig('scopy-sh-dl53_2', 'An anterosuperior tear that includes the subscapularis and supraspinatus tendons.', D53('53-2', '603')),
+      fig('scopy-sh-dl53_3', 'MRI of an unstable shoulder with the head slipping forward because of a massive cuff tear. The head can press on the front of the coracoid (arrow).', D53('53-3', '603'))
+    ] },
+    { id: 'find', title: 'Examine and image', blocks: [
+      table('Three tests (DeLee ch. 53 and AANA ch. 19)', ['Test', 'How', 'Positive when', 'Notes'], [
+        ['Lift-off', 'Hand behind the back, palm out, resting on the lower back', 'Cannot lift or hold the hand away from the back', 'Needs little pain and enough inward turning. May test the lower part'],
+        ['Belly press', 'Palms on the belly, wrists straight, elbows forward', 'The wrist bends and the elbow falls back', 'Easier when the shoulder is stiff or sore. May test the upper part'],
+        ['Bear hug', 'Palm of the tested side on the other shoulder, fingers straight. The examiner pulls the hand away', 'Cannot hold the hand on the shoulder', 'Tests the upper part']
+      ], 'Source: DeLee & Drez ch. 53 (Abrams, Song); AANA The Shoulder ch. 19 (Ryu, Provencher). The books disagree on which part of the muscle each test checks. Pain and weakness fit a tear.'),
+      facts(
+        ['A person with a long-standing tear uses other inward turners (the latissimus, pectoralis major and teres major), which hides the weakness.', 'DeLee ch. 53.'],
+        ['The arm can turn outward more than the other side with a massive retracted tear.', 'AANA ch. 19.'],
+        ['X-rays: AP in outward turn, outlet and axillary. They may show the head forward or a small gap under the coracoid. Their value is limited.', 'DeLee ch. 53 and AANA ch. 19.'],
+        ['MRI is the main test. Look at the axial slices with care, because the tear is easy to miss.', 'AANA ch. 19.'],
+        ['Ultrasound in expert hands is helpful. In a small study of 17 tears, 14 (82%) were found.', 'DeLee ch. 53 (Farin and Jaroma).']
+      ),
+      table('How well MRI finds the tear (quoted in DeLee ch. 53)', ['Study', 'Result'], [
+        ['Adams: 120 repairs', 'All 16 tears seen on MRI were real (specificity 100%). Only 16 of 44 tears at arthroscopy were seen (sensitivity 36%)'],
+        ['Foad and Wijdicks', 'The scope found 40 tears and MRI 15. Sensitivity 40% without contrast and 36% with arthrography']
+      ], 'Source: DeLee & Drez ch. 53 (quoting Adams et al. and Foad and Wijdicks). We did not open the original papers.'),
+      fig('scopy-sh-dl53_5', 'MRI of a subscapularis insertion tear with the long head of the biceps dislocated medially out of its groove (arrow).', D53('53-5', '605')),
+      link('/topic/scopy-instability-exam-guide', 'Instability examination', 'Front shoulder tests'),
+      link('/topic/scopy-cuff-mri-guide', 'Rotator cuff on MRI', 'Fat, wasting and retraction')
+    ] },
+    { id: 'classify', title: 'Classification and options', blocks: [
+      table('Two classifications named in DeLee ch. 53', ['Name', 'Grades'], [
+        ['Pfirrmann (MR arthrogram)', 'I: under 25% of the top-to-bottom length. II: over 25%. III: full-thickness'],
+        ['LaFosse (surgery and CT)', 'I: part tear of the top third. II: complete tear of the top third. III: complete tear of the top two thirds. IV: complete tear with a centred head and fat stage 3 or less. V: complete tear with an off-centre head, coracoid pinching and fat above stage 3']
+      ], 'Source: DeLee & Drez ch. 53 (Pfirrmann et al.; LaFosse et al.).'),
+      facts(
+        ['A full-thickness tear should be repaired to restore the balance of the cuff.', 'AANA ch. 19: there is little doubt about this.'],
+        ['A part tear is debated.', 'AANA ch. 19.'],
+        ['Heavy fat and wasting are linked with failure. Some authors still repair for the tenodesis effect.', 'AANA ch. 19 (controversial).'],
+        ['Fraying at the top edge may be harmless or may hide a tear and biceps instability.', 'AANA ch. 19 (controversial).'],
+        ['Late tears with retraction and muscle change do poorly. A graft or a pectoralis major transfer may be needed when repair is not possible.', 'DeLee ch. 53.']
+      ),
+      remember(['Comma', 'The comma is the top edge. Find the comma, find the tendon.'], ['Low to high', 'Stitch from the lower edge to the top.'], ['Biceps too', 'Unstable biceps means do a tenodesis or tenotomy now.'])
+    ] },
+    { id: 'repair', title: 'Repair on the monitor', blocks: [
+      fig('scopy-sh-aa19_4', 'Right shoulder from the back portal: the frayed biceps (BT) lies inside the joint behind the torn upper third of the subscapularis (arrows). G: glenoid. HH: humeral head.', A19('19-4', '238')),
+      fig('scopy-sh-aa19_5', 'Right shoulder from the back portal: the upper border of the subscapularis (arrows) is found by the comma sign (C), made of the superior glenohumeral ligament and the coracohumeral ligament. HH: humeral head. SSc: subscapularis.', A19('19-5', '238')),
+      fig('scopy-sh-dl53_7', 'A subluxed biceps tendon with a subscapularis tear.', D53('53-7', '608')),
+      how(
+        ['Position', 'Lateral decubitus, tilted back a little. The authors of AANA ch. 19 use 20–30° abduction, slight inward turn and 10–15° flexion with 10 lb suspension.', 'AANA ch. 19. DeLee ch. 53 uses about 30° abduction and 20° flexion.'],
+        ['Look at the joint', 'See the biceps and its entrance, the pulleys and the top outer part of the subscapularis. Turn the arm inward and push the head back to show a small defect.', 'DeLee ch. 53: the bursal side can be misleading, because those fibres are not torn (a “hidden lesion”).'],
+        ['Deal with the biceps', 'If the biceps is dislocated or badly frayed, do a tenodesis (preferred in most cases in AANA ch. 19) or a tenotomy. Tenodesis low in the groove opens a clear view of the footprint.', 'AANA ch. 19 and DeLee ch. 53.'],
+        ['Find the edge', 'Use a 70° scope. The edge looks rolled up and thick. In a chronic retracted tear use the comma sign. The comma tissue can be used in the repair, or cut if the tendon will not move.', 'AANA ch. 19 and DeLee ch. 53.'],
+        ['Check for coracoid pinch', 'Under 7 mm of room needs a decompression. Cut the back and outer coracoid until there is 11–12 mm.', 'AANA ch. 19. DeLee gives under 6 mm as the roller-wringer risk.'],
+        ['Release the tendon', 'Put a traction stitch in the free edge. Free it with an elevator: joint side first, then the top under the coracoid arch, then the front. Go slowly near the axillary nerve at the lower inner border. DeLee: free it on three sides.', 'AANA ch. 19 and DeLee ch. 53.']
+      ),
+      fig('scopy-sh-dl53_9', 'Articular view of a traction stitch that helps to reduce a retracted subscapularis tear.', D53('53-9', '609')),
+      fig('scopy-sh-aa19_9', 'Right shoulder from the anterolateral portal: a switching stick through the anterosuperior portal retracts the deltoid (D) to make more room. LT: lesser tuberosity. SSc: front border of the subscapularis.', A19('19-9', '241')),
+      how(
+        ['Prepare the footprint', 'Take it to bleeding bone with a shaver and curette. A push backward on the upper arm opens the space. For a massive retracted tear, moving the footprint 5–6 mm inward can prevent too much tension.', 'AANA ch. 19.'],
+        ['Anchors', 'One triple-loaded anchor for each cm of tear. Two are enough in most. Tip the inserter handle down and turn the arm outward so the anchor does not go through the joint surface. DeLee: lower anchor on the inner footprint, upper anchor on the top inner edge of the lesser tuberosity.', 'AANA ch. 19 and DeLee ch. 53.'],
+        ['Stitches from low to high', 'Start at the lower edge. A suture hook through the front inner portal, 5–6 mm from the edge, with a shuttle to bring the stitch out. Then the upper border: a mattress stitch, with the other limb through the tissue inside the pulley (comma).', 'AANA ch. 19 and DeLee ch. 53.'],
+        ['Finish', 'Vertical mattress stitches from each anchor. DeLee: leave the mattress stitches tied and uncut and add a knotless lateral anchor after the supraspinatus is repaired. AANA: knotless lateral anchors for a double row.', 'AANA ch. 19 and DeLee ch. 53.']
+      ),
+      fig('scopy-sh-dl53_10', 'A suture anchor placed in the top edge of the lesser tuberosity.', D53('53-10', '609')),
+      fig('scopy-sh-aa19_11', 'A The suture hook is passed through the front inner portal, medial to the coracoid. B From the anterolateral portal the hook passes through the edge of the torn subscapularis, and a shuttle suture is used to bring a stitch through the tendon.', A19('19-11', '242')),
+      fig('scopy-sh-dl53_11', 'Stitches passed through the upper border of the subscapularis, a mix of mattress and simple stitches.', D53('53-11', '609')),
+      fig('scopy-sh-dl53_12', 'Posterior view through an interval window: the torn subscapularis tendon reduced on the joint and bursal sides.', D53('53-12', '609')),
+      fig('scopy-sh-aa19_12', 'Right shoulder from the anterolateral portal: a transosseous stitch pattern with two knotless lateral anchors gives full cover and compression of the lesser tuberosity footprint. LT: lesser tuberosity. SSc: subscapularis.', A19('19-12', '242')),
+      fig('scopy-sh-dl53_6', 'Drawing of a subscapularis repair from the bursal view. A Portals and preparing the lesser tuberosity. B Anchor placement. C Sutures retrieved through the tendon. D A mattress stitch (yellow) and a simple stitch (blue). E The finished repair with lower and upper anchors.', D53('53-6', '607')),
+      fig('scopy-sh-aa19_10', 'Axial MRI after repair of a chronic retracted subscapularis tear with the footprint moved inward. LT: lesser tuberosity.', A19('19-10', '241')),
+      warn('Keep the conjoint tendon out of the repair, and avoid cutting the deltoid fascia in the front. Swelling will cloud the view (AANA ch. 19).'),
+      pearl('Order of repair when a multi-tendon tear includes the subscapularis and biceps: biceps first, then subscapularis, then supraspinatus and infraspinatus, then acromioplasty, then the clavicle (AANA ch. 19). It helps because fluid swells the space as the case goes on.')
+    ] },
+    { id: 'after', title: 'After surgery, risks and results', blocks: [
+      table('Rehab in the two chapters (they differ)', ['Time', 'DeLee ch. 53', 'AANA ch. 19'], [
+        ['First weeks', 'Sling with a small pillow. Elbow, wrist and hand motion. After 1 week passive outward turning to 20°, 2–3 times a day, for 4 more weeks. Avoid forward lift and inward turn behind the back', 'No outward turning beyond neutral for 6 weeks. Passive forward lifting (dangling) at 1–2 weeks. Passive outward turning at 2–3 weeks'],
+        ['About week 5–6', 'Sling off after week 5. Table slides, passive flexion lying, scapular exercises. Outward turning stretch to 30°', 'Active forward lift and outward turn up 10–15° a week until function returns'],
+        ['Inward turn', 'Stretches usually at 8–9 weeks', 'Delay until 6–8 weeks'],
+        ['Strength', 'Resistance exercises at 10–12 weeks', 'Not before 3 months. Full return no sooner than 6 months']
+      ], 'Source: DeLee & Drez ch. 53 (Abrams, Song); AANA The Shoulder ch. 19 (Ryu, Provencher).'),
+      facts(
+        ['Axillary nerve: along the lower border. Use blunt dissection. Motorised tools and suction can injure it.', 'DeLee ch. 53.'],
+        ['Musculocutaneous nerve: about 2 cm below the coracoid, though it varies. Do not use cautery near it.', 'DeLee ch. 53.'],
+        ['Stiffness is less common after scope repair than after open repair. Medial anchors and using the whole tendon length help.', 'DeLee ch. 53.'],
+        ['Old women with weak bone may have anchors pull out. Keep the arm immobilised in inward turn and delay rehab.', 'DeLee ch. 53.'],
+        ['Risk factors for a re-tear: multiple tendons, fat and wasting, a poor compliance with the sling, and low vitamin D.', 'DeLee ch. 53.'],
+        ['Fluid swelling can limit the view after about 90 minutes. Tell the anaesthetist, because fluid may track to the neck.', 'DeLee ch. 53.']
+      ),
+      table('What results look like (as reported in DeLee ch. 53)', ['Study', 'Result'], [
+        ['Gerber, open repair', 'Good or excellent in 13 of 16. Two thirds lost a positive lift-off sign'],
+        ['Deutsch, younger patients', '10 of 14 had good pain relief and strength. 12 returned to sport and work'],
+        ['Edwards, 84 patients aged 23–77', 'Biceps tenodesis or tenotomy reduced pain. Delay and heavy fat gave worse results']
+      ], 'Source: DeLee & Drez ch. 53. These are open repair series quoted by the chapter.'),
+      pearl('Delay makes it worse. Early diagnosis and repair give better pain, strength and function (DeLee ch. 53).'),
+      link('/topic/scopy-cuff-irreparable-guide', 'Massive and irreparable tears', 'When the subscapularis cannot be fully repaired')
+    ] }
+  ]
+});
