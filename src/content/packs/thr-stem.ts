@@ -85,7 +85,7 @@ export const thrStem = pack({
         ['5 Modular: sleeve and stem', 'Top and bottom, separately', 'Ream both. Twisted femur, dysplasia'],
         ['6 Anatomic: curved, left and right', 'Fills the natural bend', 'Over-ream a little. Less used today']
       ], 'Campbell ch. 3, pp. 189–192.'),
-      fig('camp-hip-3-21-taperloc', 'Type 1, single wedge. Wide from the side, flat from the front. C is a shorter version.', CAMPBELL('3.21', '190')),
+      fig('camp-hip-3-21-taperloc', 'Type 1, single wedge. Wide when you look from the front (A), thin from the side (B). C is a shorter version.', CAMPBELL('3.21', '190')),
       fig('camp-hip-3-22-synergy', 'Type 2, double wedge. It narrows in both planes, with grooves against turning.', CAMPBELL('3.22', '191')),
       fig('camp-hip-3-24-alloclassic', 'Type 3, square. Four corners bite into the shaft.', CAMPBELL('3.24', '191')),
       fig('camp-hip-3-25-aml', 'Type 4, extensively coated. A for first operations, B and C long versions for revision.', CAMPBELL('3.25', '191')),

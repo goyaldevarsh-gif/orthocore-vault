@@ -125,7 +125,7 @@ export const kneeExamination = pack({
     ] },
     { id: 'meniscus-hip', title: 'Meniscus, hip, and the final list', blocks: [
       p('In an arthritic knee, a torn meniscus is common and rarely the main problem. Do not chase it. In a younger patient it matters.'),
-      fig('apley-20-19', 'McMurray test, and Apley’s grinding and distraction tests. Grinding hurts with a meniscal tear. Distraction hurts with a ligament injury.', APLEY('20.19', '582')),
+      fig('apley-20-19-meniscus-tests', 'Top (a, b): McMurray test. Bottom: Apley’s tests, first grind (c, d), then pull (e, f). Grinding hurts with a meniscal tear. Distraction hurts with a ligament injury.', APLEY('20.19', '582')),
       fig('apley-20-9', 'Thessaly test. Stand on one leg, bend slightly, and turn.', APLEY('20.9', '575')),
       warn('Rotate the hip. If this brings back the knee pain, X-ray the pelvis before you do anything else.'),
       table('Knee pain that is not from the knee', ['Source', 'Clue'], [

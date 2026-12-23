@@ -70,7 +70,7 @@ export const comparativeAnatomy = pack({
         ['Straight leg raise', 'About 3', 'Deep bend, 90 degrees', 'About 2.3, after TKR 3'],
         ['Running, jumping', 'Up to 10', 'Golf swing', '4.4']
       ], 'Hip: Campbell ch. 3, pp. 179–180. Knee: Insall & Scott ch. 20, Figure 20.5, and ch. 157, p. 1767.'),
-      fig('insall-20-5', 'Load on the knee rises as it bends. Red: normal knee. Blue: a TKR that bends well. At 90 degrees it carries about three times the body weight.', INSALL('20.5', '333')),
+      fig('insall-20-5', 'Load on the knee rises as it bends. Red: normal knee. Blue: a TKR that bends well. At 90 degrees the TKR carries about three times the body weight.', INSALL('20.5', '333')),
       facts(
         ['Less body weight helps both joints more than you think.', 'Because muscles multiply it: one kilogram off the body is several kilograms off the joint.'],
         ['Bring the hip centre inwards and give offset.', 'Lever arms closer to 1 to 1 can lower the load by 30% (Campbell).'],

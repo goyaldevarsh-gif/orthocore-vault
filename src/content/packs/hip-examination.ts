@@ -61,7 +61,7 @@ export const hipExamination = pack({
         ['Knee only, normal knee', 'Hip'],
         ['Below the knee', 'Nerve root']
       ], 'Campbell ch. 3, p. 202; Apley ch. 19, p. 547.'),
-      quickFig('hoppexam-6-69-referred-pain', 'Pain travels. The spine sends pain to the hip, and the hip sends pain to the knee.', HEXAM('69', '169')),
+      quickFig('hoppexam-6-69-referred-pain', 'Pain travels. The arrows: trouble in the spine or in the knee can be felt at the hip. The other way is just as common: a bad hip that hurts in the knee.', HEXAM('69', '169')),
       facts(
         ['Ask about shoes, socks and toenails.', 'These need flexion and rotation. They are lost early and tell you how the hip limits daily life.'],
         ['Ask how far the patient walks, and with what aid.', 'You need this before surgery, both for the decision and to show the gain later.'],

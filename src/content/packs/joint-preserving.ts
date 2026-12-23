@@ -115,7 +115,7 @@ export const jointPreserving = pack({
         ['Good', 'About 70% still satisfied after 30 years'],
         ['Price', 'Back pain in 75% and knee pain in 54% of those followed, after about 24 years']
       ], 'Campbell ch. 5, pp. 348 and following.'),
-      fig('camp-hip-5-1', 'Hip fusion with a plate in front and one long screw through the head. The abductors stay untouched, so a THR is still possible later.', 'Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 5, Arthrodesis of the Hip, Figure 5.1, p. 349.'),
+      fig('camp-hip-5-1', 'Hip fusion with a plate in front, from the pelvis to the femur, and one long screw through the head into the pelvis.', 'Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 5, Arthrodesis of the Hip, Figure 5.1, p. 349.'),
       fig('camp-hip-3-101-fusion', 'An old fusion that must become a THR: it can be done, but it is a hard operation.', HIP('3.101', '249')),
       facts(
         ['Knee fusion: after a hopeless infection, or without an extensor mechanism.', 'A stiff straight leg is better than a loose, infected one.'],

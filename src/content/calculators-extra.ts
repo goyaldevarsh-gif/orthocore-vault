@@ -3,7 +3,7 @@
  * kidney function, hip and spine measurements, the gap planner, and score-only entry for licensed
  * outcome questionnaires (the app never reproduces their questions: you type the total).
  *
- * None of these was available in a supplied source, so each carries `check` notes for review.
+ * Each carries `check` notes that say where the items were read.
  */
 import type { Calculator, CalcResult, Values, Field } from './calculators';
 import { GAP_GRID } from './gaps';
@@ -22,7 +22,7 @@ const CAPRINI: [string, string, number][] = [
   ['c_bed72', 'Confined to bed over 72 hours', 2], ['c_cast', 'Immobilising plaster cast', 2], ['c_cvc', 'Central venous access', 2],
   ['c_vte', 'Previous DVT or pulmonary embolism', 3], ['c_fhvte', 'Family history of VTE', 3], ['c_fvl', 'Factor V Leiden', 3], ['c_pt', 'Prothrombin 20210A', 3], ['c_la', 'Lupus anticoagulant', 3],
   ['c_acl', 'Anticardiolipin antibodies', 3], ['c_hcy', 'Raised serum homocysteine', 3], ['c_hit', 'Heparin-induced thrombocytopenia', 3], ['c_thromb', 'Other inherited or acquired thrombophilia', 3],
-  ['c_stroke', 'Stroke in the last month', 5], ['c_tja', 'Elective major lower-limb arthroplasty', 5], ['c_fx', 'Hip, pelvis or leg fracture in the last month', 5], ['c_sci', 'Acute spinal cord injury in the last month', 5]
+  ['c_stroke', 'Stroke in the last month', 5], ['c_tja', 'Elective major lower-limb arthroplasty', 5], ['c_fx', 'Hip, pelvis or leg fracture in the last month', 5], ['c_multi', 'Multiple trauma in the last month', 5], ['c_sci', 'Acute spinal cord injury in the last month', 5]
 ];
 export function caprini(v: Values): CalcResult | null {
   if (!allSet(v, ['c_age', ...CAPRINI.map((c) => c[0])])) return null;
@@ -116,7 +116,7 @@ export function rcri(v: Values): CalcResult | null {
 export function canalFlare(v: Values): CalcResult | null {
   if (!allSet(v, ['cfi20', 'cfiIs']) || (v.cfiIs ?? 0) <= 0) return null;
   const r = Math.round(((v.cfi20 ?? 0) / (v.cfiIs ?? 1)) * 100) / 100;
-  const type = r > 4.7 ? 'Champagne-flute canal' : r < 3 ? 'Stovepipe canal' : 'Normal canal';
+  const type = r >= 4.7 ? 'Champagne-flute canal' : r < 3 ? 'Stovepipe canal' : 'Normal canal';
   return {
     value: `CFI ${r.toFixed(2)}`, headline: type, tone: r > 4.7 || r < 3 ? 'warn' : 'ok',
     lines: [
@@ -162,10 +162,10 @@ export function gapPlanner(v: Values): CalcResult | null {
 export function oxfordScore(v: Values): CalcResult | null {
   if (v.oxs === undefined || (v.oxs ?? -1) < 0 || (v.oxs ?? 0) > 48) return null;
   const s = v.oxs ?? 0;
-  const band = s >= 40 ? 'Satisfactory joint function' : s >= 30 ? 'Mild to moderate problems' : s >= 20 ? 'Moderate to severe problems' : 'Severe: may need surgical assessment';
-  const lines = ['Bands from Murray 2007: 0 to 19 may indicate severe arthritis, 20 to 29 moderate to severe, 30 to 39 mild to moderate, 40 to 48 satisfactory joint function.'];
+  const band = s >= 42 ? 'Best band (42 to 48)' : s >= 34 ? 'Second band (34 to 41)' : s >= 27 ? 'Third band (27 to 33)' : 'Lowest band (0 to 26)';
+  const lines = ['Four bands from Kalairajah 2005: 42 to 48 best, 34 to 41, 27 to 33, and 0 to 26 worst. They were made for the hip score.'];
   if (v.oxPre !== undefined && !Number.isNaN(v.oxPre)) lines.push(`Change from before surgery: ${s - (v.oxPre ?? 0) > 0 ? '+' : ''}${s - (v.oxPre ?? 0)} points.`);
-  return { value: `${s} / 48`, headline: band, tone: s >= 30 ? 'ok' : 'warn', lines };
+  return { value: `${s} / 48`, headline: band, tone: s >= 34 ? 'ok' : 'warn', lines };
 }
 export function womacNorm(v: Values): CalcResult | null {
   if (!allSet(v, ['wp', 'ws', 'wf'])) return null;
@@ -198,14 +198,14 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'c_age', kind: 'choice', label: 'Age', options: [{ label: 'Under 41', value: 0 }, { label: '41 to 60', value: 1 }, { label: '61 to 74', value: 2 }, { label: '75 or over', value: 3 }] },
       ...CAPRINI.map(([id, label, w]) => YES(id, `${label} (${w})`))
     ],
-    compute: caprini, refs: ['caprini-2005'],
-    check: ['Items, weights and bands are from memory of the 2005 Caprini model (age points 1, 2, 3 for 41 to 60, 61 to 74, 75 or over; 5 points for elective major lower-limb arthroplasty). Not read in a supplied source.']
+    compute: caprini, refs: ['zhou-2018', 'caprini-2005'],
+    check: ['Items and points read in Zhou 2018 (free full text). Bands differ: the 2005 model calls 2 moderate and 3 to 4 high; the ACCP version calls 1 to 2 low and 3 to 4 moderate. Both call 5 or more the top band.']
   },
   {
     id: 'padua', title: 'Padua prediction score', sub: 'VTE risk in medical inpatients', group: 'periop',
     fields: PADUA.map(([id, label, w]) => YES(id, `${label} (${w})`)),
-    compute: padua, refs: ['padua-2010'],
-    check: ['Items and weights are from memory of Barbar 2010. Not read in a supplied source. Not an arthroplasty tool.']
+    compute: padua, refs: ['zhou-2018', 'padua-2010'],
+    check: ['Items, points and the limit of 4 read in Zhou 2018 (free full text). Not an arthroplasty tool.']
   },
   {
     id: 'stop-bang', title: 'STOP-Bang', sub: 'Obstructive sleep apnoea screen before surgery', group: 'periop',
@@ -214,19 +214,19 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       YES('observed', 'Has anyone seen you stop breathing in your sleep?'), YES('pressure', 'High blood pressure, or on treatment for it?'),
       YES('bmi35', 'BMI over 35?'), YES('age50', 'Age over 50?'), YES('neck', 'Neck circumference over 40 cm?'), YES('male', 'Male sex?')
     ],
-    compute: stopBang, refs: ['chung-2008'],
-    check: ['Items and bands (0 to 2, 3 to 4, 5 to 8) are from memory of Chung 2008. Not read in a supplied source.']
+    compute: stopBang, refs: ['insall-6e-ch185', 'chung-2008'],
+    check: ['The eight questions were read in Insall & Scott 6th ed., ch. 185, Table 185.2. The bands (0 to 2, 3 to 4, 5 to 8) were not in that table: confirm them.']
   },
   {
     id: '4at', title: '4AT delirium screen', sub: 'Quick bedside screen for delirium', group: 'periop',
     fields: [
       { id: 'a1', kind: 'choice', label: 'Alertness', options: [{ label: 'Normal', sub: 'Fully alert, not agitated', value: 0 }, { label: 'Mild sleepiness for under 10 seconds after waking, then normal', value: 0 }, { label: 'Clearly abnormal', value: 4 }] },
       { id: 'a2', kind: 'choice', label: 'AMT4: age, date of birth, place, year', options: [{ label: 'No mistakes', value: 0 }, { label: '1 mistake', value: 1 }, { label: '2 or more mistakes, or untestable', value: 2 }] },
-      { id: 'a3', kind: 'choice', label: 'Attention: say the months backwards from December', options: [{ label: 'Seven months or more correct', value: 0 }, { label: 'Starts but gets fewer than 7 months', value: 1 }, { label: 'Refuses to start, or untestable', value: 2 }] },
+      { id: 'a3', kind: 'choice', label: 'Attention: say the months backwards from December', options: [{ label: 'Seven months or more correct', value: 0 }, { label: 'Fewer than 7 months, or refuses to start', value: 1 }, { label: 'Untestable', sub: 'Too unwell, drowsy or inattentive to start', value: 2 }] },
       { id: 'a4', kind: 'choice', label: 'Acute change or fluctuating course', help: 'In alertness, thinking or behaviour over the last 2 weeks and still present in the last 24 hours.', options: [{ label: 'No', value: 0 }, { label: 'Yes', value: 4 }] }
     ],
     compute: fourAt, refs: ['bellelli-2014'],
-    check: ['Items and cut-offs (4 or more, 1 to 3, 0) are from memory of Bellelli 2014. Not read in a supplied source.']
+    check: ['Items, points and limits read in the official 4AT user guide (the4at.com).']
   },
   {
     id: 'cfs', title: 'Clinical Frailty Scale', sub: 'Frailty before joint replacement, 1 to 9', group: 'periop',
@@ -252,8 +252,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       YES('r_cva', 'History of stroke or TIA?'), YES('r_ins', 'Diabetes treated with insulin?'), YES('r_cr', 'Serum creatinine over 2 mg/dL (177 µmol/L)?'),
       YES('r_surg', 'High-risk surgery (inside the abdomen or chest, or above the groin vessels)?', 'Joint replacement is not one of these.')
     ],
-    compute: rcri, refs: ['lee-1999'],
-    check: ['Six items and the class names are from memory of Lee 1999. Not read in a supplied source. Event percentages were left out on purpose because they differ between the original and later studies.']
+    compute: rcri, refs: ['parvizi-pji-2014', 'lee-1999'],
+    check: ['Five patient factors and the creatinine limit of 2 mg/dL read in Springer & Parvizi, ch. 4, Table 4.2. The surgery item is from the 1999 paper, which was not opened. Event percentages were left out on purpose because they differ between studies.']
   },
   {
     id: 'canal-flare-index', title: 'Canal flare index', sub: 'Shape of the proximal femoral canal', group: 'hip',
@@ -262,8 +262,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'cfi20', kind: 'number', label: 'Canal width 20 mm above the top of the lesser trochanter', unit: 'mm', step: 0.5 },
       { id: 'cfiIs', kind: 'number', label: 'Canal width at the isthmus', unit: 'mm', step: 0.5 }
     ],
-    compute: canalFlare, refs: ['noble-1988', 'campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
-    check: ['Index limits (stovepipe under 3, normal 3 to 4.7, champagne flute over 4.7) and the measuring levels are from memory of Noble 1988. The Dorr links are in Campbell ch. 3.']
+    compute: canalFlare, refs: ['oba-2016', 'noble-1988', 'campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
+    check: ['Limits (under 3, 3 to 4.7, 4.7 or more) read in Oba 2016 (free full text). The measuring level, 20 mm above the lesser trochanter, is from Noble 1988, which was not opened: confirm it. The Dorr links are in Campbell ch. 3.']
   },
   {
     id: 'spinopelvic', title: 'Spinopelvic numbers', sub: 'Pelvic incidence, mismatch and mobility', group: 'hip',
@@ -271,8 +271,9 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'pt', kind: 'number', label: 'Pelvic tilt, standing', unit: '°' }, { id: 'ss', kind: 'number', label: 'Sacral slope, standing', unit: '°' },
       { id: 'll', kind: 'number', label: 'Lumbar lordosis, standing (optional)', unit: '°' }, { id: 'ssSit', kind: 'number', label: 'Sacral slope, sitting (optional)', unit: '°' }
     ],
-    compute: spinopelvic, refs: ['stefl-2017', 'campbell-2021-ch3'],
-    check: ['PI = PT + SS is geometry. The ±10° mismatch limit and the sacral slope change limits (under 10° stiff, 10° to 30° normal, over 30° hypermobile) are from memory of Stefl 2017 and spine literature. Campbell ch. 3 Table 3.1 gives the cup targets for stiff, kyphotic and hypermobile patterns.']
+    figures: [{ src: 'figures/camp-hip-3-42-pelvic-incidence.webp', caption: 'Pelvic incidence: from the middle of the femoral heads to the middle of the S1 plate, against a line at right angles to that plate.', credit: 'Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 3, Arthroplasty of the Hip (Harkess JW, Crockarell JR Jr), Figure 3.42.' }],
+    compute: spinopelvic, refs: ['lum-2020', 'pagan-2024', 'stefl-2017', 'campbell-2021-ch3'],
+    check: ['Sacral slope limits (under 10° stiff, 10° to 30° normal, over 30° hypermobile) read in Lum 2020. PI = PT + SS and the 10° mismatch limit read in Pagan 2024. Both are free full text. Campbell ch. 3 Table 3.1 gives the cup targets.']
   },
   {
     id: 'gap-planner', title: 'Gap planner', sub: 'Extension and flexion gap: what to change', group: 'knee',
@@ -288,8 +289,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'oxs', kind: 'number', label: 'Total score now', unit: '/ 48' },
       { id: 'oxPre', kind: 'number', label: 'Total before surgery (optional)', unit: '/ 48' }
     ],
-    compute: oxfordScore, refs: ['murray-2007'],
-    check: ['The questionnaire is owned by Oxford University Innovation and licensed, so its twelve questions are not reproduced. This tool only reads a total you type. Bands are from memory of Murray 2007.'],
+    compute: oxfordScore, refs: ['oxford-bands-2013', 'collins-2011', 'murray-2007'],
+    check: ['The questionnaire is owned by Oxford University Innovation and licensed, so its twelve questions are not reproduced. This tool only reads a total you type. Range 0 to 48 read in Collins 2011, bands read in PMC3825899, which quotes Kalairajah 2005. Other bands are in use, so compare the number, not only the band.'],
     caveat: 'Higher is better (48 is best) in the current scoring. Older papers used the reverse.'
   },
   {
@@ -299,8 +300,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'ws', kind: 'number', label: 'Stiffness total (2 items)', unit: '/ 8' },
       { id: 'wf', kind: 'number', label: 'Physical function total (17 items)', unit: '/ 68' }
     ],
-    compute: womacNorm, refs: ['bellamy-1988'],
-    check: ['WOMAC is licensed, so the questions are not reproduced. Item counts and ranges (pain 0 to 20, stiffness 0 to 8, function 0 to 68) are from memory of the Likert 3.1 version.']
+    compute: womacNorm, refs: ['collins-2011', 'bellamy-1988'],
+    check: ['WOMAC is licensed, so the questions are not reproduced. Item counts and ranges (pain 0 to 20, stiffness 0 to 8, function 0 to 68) read in Collins 2011 (free full text).']
   },
   {
     id: 'fjs-12', title: 'Forgotten Joint Score (FJS-12)', sub: 'Type in the sum of the 12 answers (12 to 60)', group: 'scores',
