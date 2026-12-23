@@ -80,19 +80,16 @@ export const tkrTroubleshooting = pack({
         ['Over 10 mm', 'Metal wedge or block, with a stem', 'Strong at once.'],
         ['Ring of bone is whole (contained)', 'Pack with bone chips or cement', 'The rim carries the tray.']
       ], 'Insall & Scott ch. 150, pp. 1712–1716; Campbell ch. 7, pp. 450–452.'),
-      fig('campbell-7-53', 'A, contained: the rim is whole. B, not contained: the rim is missing.', CAMPBELL('7.53', '450')),
       fig('insall-150-101', 'Graft: freshen the base, fit the piece, fix it with screws, cut it flat.', INSALL('150.101', '1714'))
     ], more: [
       fig('insall-150-99', 'Step cut: turn a slope into a step, so that cement is pressed and not pushed out.', INSALL('150.99', '1712')),
-      fig('campbell-7-54', 'Screws under the tray carry the cement.', CAMPBELL('7.54', '450')),
       fig('insall-150-105', 'A metal wedge on the inner side.', INSALL('150.105', '1717')),
       fig('insall-150-106', 'Valgus knee: the hole is on the outer femur. Build it up.', INSALL('150.106', '1717')),
-      fig('campbell-7-57', 'Wedges for femur and tibia.', CAMPBELL('7.57', '452')),
-      fig('campbell-7-58', 'Porous metal cones for large holes.', CAMPBELL('7.58', '452')),
       facts(
         ['Move the tray to the good side if the hole is small.', 'A smaller tray, placed outwards, may leave the hole uncovered. Then trim the loose edge.'],
         ['Stay above the level of the tubercle bump on the outer side (Gerdy).', 'Below this level bone is weak, and the ligaments lose their hold.']
-      )
+      ),
+      link('/topic/complex-primary-guide', 'Bone loss in a first knee', 'Screws, blocks and cones, with figures')
     ] },
     { id: 'mcl', title: 'The MCL is cut', refs: ['scott-tka-3e-ch13', 'insall-6e-ch142', 'campbell-2021-ch7'], blocks: [
       p('You hear nothing. The knee just opens. Test it: straight and at 30 degrees. No end point means that it is gone.'),

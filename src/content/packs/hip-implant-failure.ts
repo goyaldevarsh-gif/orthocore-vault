@@ -24,7 +24,7 @@ export const hipImplantFailure = pack({
     ['Cobalt high, chromium nearly normal: think of the taper.', 'In a hip with a plastic liner, this ratio points to corrosion between head and neck.'],
     ['Sudden limp or noise after good years: broken part, worn-through liner or fracture.', 'Do not wait for the next visit.']
   ],
-  numbers: ['First reason for a hip revision: dislocation. Then loosening.', 'Alpha-defensin was falsely positive in 31% of metal reactions.'],
+  numbers: ['First reason for a hip revision: dislocation in US hospital data, loosening in the UK registry.', 'Alpha-defensin was falsely positive in 31% of metal reactions.'],
   key: [
     ['Fluid carries the particles everywhere it can go.', 'Along screws, under the liner, down the stem. That is why holes appear far away from the joint.'],
     ['A cup with a hole behind it can still be firm.', 'So you may keep the cup, change the liner and fill the hole.'],
@@ -42,7 +42,7 @@ export const hipImplantFailure = pack({
     ['Metal head on a corroded taper at revision', 'It corrodes again.', 'Ceramic head with a titanium sleeve.']
   ],
   from: 'Campbell ch. 3, pp. 277–288.',
-  refs: ['campbell-2021-ch3'],
+  refs: ['campbell-2021-ch3', 'njr-2026'],
   verify: [
     'Metal ion limits differ between countries and laboratories. The table is the one in Campbell (Table 3.6). Do not decide with one number alone.',
     'Plastic of today (cross-linked) wears much less. Many facts about bone holes come from older plastic.',
@@ -115,7 +115,7 @@ export const hipImplantFailure = pack({
       )
     ] },
     { id: 'reasons', title: 'Why hips come back to theatre', blocks: [
-      table('Reasons for revision, most common first', ['', 'Reason', 'How to prevent it'], [
+      table('Reasons for revision in US hospitals, most common first', ['', 'Reason', 'How to prevent it'], [
         ['1', 'Dislocation', 'Cup, stem and spine together'],
         ['2', 'Loosening', 'Good fixation on day one'],
         ['3', 'Other mechanical problems', 'Right parts, clean taper'],
@@ -126,6 +126,7 @@ export const hipImplantFailure = pack({
         ['8', 'Broken implant', 'Rare today']
       ], 'US National Inpatient Sample, in Campbell ch. 3, p. 286. The last column is our short summary.'),
       facts(
+        ['The UK registry has another order: loosening first (39.8% over all years, 31% in the last five).', 'The US list counts hospital stays. The UK registry counts all revisions over all its years. So read the source before you quote a “first reason”.'],
         ['Early years: surgeon. Late years: material.', 'Dislocation and infection come early. Wear and holes come late.'],
         ['Not every bad film needs surgery.', 'Pain is the main reason. Without pain: only if the bone is melting.']
       ),

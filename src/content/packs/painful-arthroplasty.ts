@@ -112,18 +112,14 @@ export const painfulArthroplasty = pack({
         ['Stem with a changeable neck', 'Ions if there is pain', 'One more joint that can corrode.'],
         ['Metal head on plastic', 'Think of the cone (trunnion)', 'Big cobalt heads load the cone more.']
       ], 'Campbell ch. 3, pp. 285–286.'),
-      table('Blood levels that raise suspicion', ['Hip', 'Cobalt', 'Cobalt : chromium'], [
-        ['Metal on plastic, cone problem', '1', 'Over 1.4'],
-        ['Metal on metal (ASR)', '3.2', '1.4'],
-        ['Changeable neck', '2.8', '3.8']
-      ], 'Campbell Table 3.6, p. 286. Micrograms per litre.'),
       quickFig('camp-hip-3-144', 'A, painful metal-on-metal hip. B, new cup with a plastic liner.', HIP('3.144', '287')),
       how(
         ['Rule out infection', 'CRP and ESR can be high from metal alone.'],
         ['MRI or ultrasound', 'Size of the mass, state of the abductors.'],
         ['Revise early if tissue is dying', 'Muscle that is lost does not come back.'],
         ['Ceramic head with a titanium sleeve', 'No new cobalt in the body.']
-      )
+      ),
+      link('/topic/hip-implant-failure-guide', 'Metal levels and treatment', 'Cobalt and chromium, hip by hip')
     ] },
     { id: 'nothing', title: 'All tests are normal', refs: ['insall-6e-ch169'], blocks: [
       p('About 1 in 300 knees hurts with no cause that anyone can find. This is where most harm is done, by operations.'),

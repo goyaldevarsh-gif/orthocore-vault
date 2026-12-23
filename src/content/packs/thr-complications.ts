@@ -120,16 +120,14 @@ export const thrComplications = pack({
       fig('camp-hip-3-105-ho-rt', 'Radiation field. The surfaces that must join with bone are covered.', CAMPBELL('3.105', '254')),
       link('/classifications/brooker', 'Brooker classification')
     ] },
-    { id: 'length', title: 'Leg length and limp', blocks: [
-      p('First ask: is it real? In the first months many legs only feel long, because tight muscles tilt the pelvis.'),
+    { id: 'length', title: 'Long leg or limp', blocks: [
       ifthen('The patient says “my leg is long”', [
         ['Pelvis tilts, films show equal legs', 'Stretching and time', 'The muscles need weeks to months.'],
         ['Really longer, less than 1 cm', 'Explain. Shoe insert if wanted', 'Most people do not notice this.'],
         ['Really longer and pain or weak foot', 'Look for the cause', 'Revision is rare. The hip may become unstable when you shorten it.'],
         ['Limp without length difference', 'Test the abductors', 'Tendon, nerve or lost offset.']
       ], 'Campbell ch. 3, pp. 224–226 and 257–259.'),
-      facts(['The order of aims.', 'Campbell: first no pain, then stability, then movement, and then equal length. Tell the patient this order before surgery.']),
-      link('/topic/thr-offset-length-guide', 'How to get it right'), link('/topic/painful-arthroplasty-guide', 'Painful joint after replacement')
+      link('/topic/thr-offset-length-guide', 'Offset and leg length', 'Is it real, or does it only feel long?'), link('/topic/painful-arthroplasty-guide', 'Painful joint after replacement')
     ] },
     { id: 'trochanter', title: 'Trochanter does not heal', blocks: [
       p('Only after a trochanteric cut or fracture. If the piece stays close, there is little pain. If it moves up more than 2 cm, the abductors have no strength.'),

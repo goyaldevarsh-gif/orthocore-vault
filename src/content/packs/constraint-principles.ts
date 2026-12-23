@@ -93,6 +93,7 @@ export const constraintPrinciples = pack({
       ], 'Campbell ch. 7, pp. 409–414; Insall & Scott ch. 171 and 173.'),
       quickFig('campbell-7-9', 'A tall and wide post stops the knee from opening sideways.', KNEE('7.9', '410')),
       fig('campbell-7-11', 'Rotating hinge: an axis joins femur and tibia. Long stems carry the force away from the joint.', KNEE('7.11', '413')),
+      fig('insall-124-48', 'Shape alone gives some hold. Curved on curved: large contact, low stress. Flat on flat: free, but the edge digs in when the knee tilts.', INSALL('124.48', '1397')),
       facts(
         ['Why may a hinge rotate?', 'The first hinges could only bend. All twisting went into the cement, and they came loose early. The rotating platform lets the twist out.'],
         ['Dished insert: more conformity, a little constraint.', 'Large contact, low pressure. But more force reaches the lock and the back of the insert.']

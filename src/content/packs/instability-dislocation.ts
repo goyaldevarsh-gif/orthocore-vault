@@ -77,16 +77,11 @@ export const instabilityDislocation = pack({
       fig('camp-hip-3-116', 'A bony spur in front (arrow) pushes the hip out backwards.', HIP('3.116', '262')),
       fig('camp-hip-3-115', 'Stem turned 70 degrees forward. The hip came out in front.', HIP('3.115', '261'))
     ], more: [
-      table('Cup for each spine (Ike, Dorr)', ['Spine', 'Cup open', 'Cup forward'], [
-        ['Normal', '35 to 45', '15 to 25'],
-        ['Stiff', '45 to 50', '20 to 25'],
-        ['Bent forward (kyphotic)', '35 to 40', '15 to 20'],
-        ['Very mobile', '35 to 40', '12 to 20']
-      ], 'Campbell Table 3.1, p. 260, from Ike et al., JBJS Am 2018. All in degrees.'),
       facts(
         ['When you sit, the pelvis rolls back and opens the cup.', 'A stiff spine cannot roll. The neck then hits the front of the cup, and the head goes out behind.'],
         ['The trochanter that does not heal and moves up: 17.6% dislocate. If it stays in place: 2.8%.', 'The abductors have lost their lever.']
-      )
+      ),
+      link('/topic/thr-spinopelvic-guide', 'Hip and spine', 'Which cup angle for which spine')
     ] },
     { id: 'hip-fix', title: 'Hip: what to do about it', refs: ['campbell-2021-ch3'], blocks: [
       ifthen('Treat the cause (Wera types)', [

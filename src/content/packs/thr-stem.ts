@@ -124,10 +124,8 @@ export const thrStem = pack({
     { id: 'crack', title: 'If the femur cracks', blocks: [
       p('It happens to good surgeons. The mistake is not the crack. The mistake is not looking.'),
       how(
-        ['Stop at once', 'Leave the broach or stem in.', 'It holds the crack open, so you can see all of it.'],
-        ['Expose to the end', 'Follow the line down until you see healthy bone.', 'The crack is nearly always longer than you think.'],
-        ['Take the stem out and wire', 'One wire above the lesser trochanter. One below the end of the crack.', 'The lower wire stops it from running on.'],
-        ['Put in again', 'A size smaller broach inside while you tighten, then the final stem.', 'The wires should get tighter as the stem goes down.'],
+        ['Stop, and leave the broach in', 'Look at the whole neck and follow the line down to healthy bone.', 'The broach holds the crack open. Without it the crack closes and looks shorter.'],
+        ['Wire, then stem', 'One wire above the lesser trochanter, one below the end of the crack.', 'The wires should get tighter as the stem goes down.'],
         ['Test', 'Does it sink? Does it turn?', 'If yes, take a longer stem that holds below.']
       ),
       ifthen('Where does the crack end?', [
@@ -135,10 +133,10 @@ export const thrStem = pack({
         ['Below the lesser trochanter', 'Longer stem with hold in the shaft, plus wires', 'The top can no longer hold a stem alone.'],
         ['Greater trochanter broken and loose', 'Fix it like a trochanteric osteotomy', 'The abductors pull on it.']
       ], 'Campbell ch. 3, pp. 217 and 264.'),
-      fig('camp-hip-3-118', 'Cracks and holes during surgery, sorted by level.', CAMPBELL('3.118', '265')),
       warn('Write it in the notes and tell the patient. It changes how he or she may walk in the first weeks.'),
       remember(['BACK and OUT', 'The canal begins behind and outside the middle of the neck.'], ['STOPS means STOP', 'A broach that does not move is not asking for a harder blow.'], ['LOOK for the crack', 'Before the head goes on, look once around the neck.']),
       pearl('Listen with the whole team. The pitch rises as the stem gets tight. If it falls suddenly, everybody should say stop.'),
+      link('/topic/thr-troubleshooting-guide', 'Crack or hole, step by step', 'With the figure and the flow chart'),
       link('/topic/arthroplasty-periprosthetic-fractures-guide', 'Fractures around implants', 'Later fractures')
     ] }
   ]

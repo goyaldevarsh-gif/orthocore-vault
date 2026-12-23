@@ -81,6 +81,7 @@ export const bloodManagement = pack({
         ['Plug the hole of the femoral rod with bone.', 'The marrow is an open tap.'],
         ['Hold pressure for 5 minutes when the wound oozes.', 'Scott does this before every dressing. It costs 5 minutes and saves a wet dressing.'],
         ['Bend the knee for the first hours.', 'The guideline for physiotherapists: 30 to 90 degrees at rest in the first week may lower blood loss and swelling.']),
+      fig('insall-87-5', '14 studies in knee replacement. Each square is one study. Left of the middle line means: tranexamic acid was better. Almost all are on the left.', INSALL('87.5', '1076', 'From Gandhi et al., BMC Res Notes 2013.')),
       fig('insall-85-2', 'A tourniquet squeezes everything below it: skin, muscle, nerve. Shortest time, lowest pressure that works.', INSALL('85.2', '1064')),
       facts(
         ['Tourniquet: a dry field now, the same loss later.', 'Blood that did not flow during surgery flows into the knee after the cuff is open.'],

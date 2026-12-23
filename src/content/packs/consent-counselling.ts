@@ -79,6 +79,7 @@ export const consentCounselling = pack({
       ], 'Insall & Scott ch. 169; Campbell ch. 3, pp. 253–285; Scott ch. 14. THR infection: usual textbook range.'),
       quickFig('camp-hip-3-44-leg-length', 'Show this in the clinic: how we measure length and offset during a THR. Stable comes first, equal comes second.', HIP('3.44', '208')),
       fig('insall-172-1', 'This is what “infection” means. One honest picture explains more than ten sentences.', INSALL('172.1', '1918')),
+      fig('insall-106-2', 'A separate form for smokers. It names the extra risks, and it asks for at least three weeks without nicotine before and after. Use the idea in your own language.', INSALL('106.2', '1153')),
       link('/topic/tkr-complications-guide', 'TKR complications'), link('/topic/thr-complications-guide', 'THR complications')
     ] },
     { id: 'expect', title: 'Honest expectations', refs: ['scott-tka-3e-ch14', 'campbell-2021-ch3'], blocks: [
@@ -92,6 +93,7 @@ export const consentCounselling = pack({
         ['Sports?', 'Walk, swim, cycle, golf', 'Same. No running'],
         ['Full recovery?', 'About 3 months, sometimes longer', 'Strength needs up to a year']
       ], 'Scott ch. 14; Campbell ch. 3, pp. 322–323.'),
+      fig('insall-130-23', 'What patients said on the phone. Overall 8 to 9 of 10 are satisfied. But only about 2 of 3 with a TKR (blue) call it a normal knee. Tell them before.', INSALL('130.23', '1462')),
       facts(
         ['Normal after a TKR: click, warm knee, numb skin on the outer side, swelling in the evening.', 'If you say it before, it is expected. If not, it is a phone call at night.'],
         ['Call at once: more redness, more pain, fever above 38.3 °C, any fluid from the wound, swollen calf.', 'Give this list on paper.'],

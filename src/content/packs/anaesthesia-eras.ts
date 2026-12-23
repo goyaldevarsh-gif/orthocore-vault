@@ -75,6 +75,8 @@ export const anaesthesiaEras = pack({
       quickFig('insall-92-1', 'Adductor canal: the artery, the saphenous nerve and the branch to the vastus medialis run together below the sartorius.', INSALL('92.1', '1092')),
       fig('insall-92-2', 'The same on ultrasound. Find the artery (red). The nerve (yellow) lies next to it, below the sartorius.', INSALL('92.2', '1092')),
       fig('insall-91-3', 'For comparison the groin: the femoral nerve (green) lies lateral to the artery. A block here weakens the quadriceps.', INSALL('91.3', '1087')),
+      fig('insall-98-9', 'Injection around the joint. Red dots: capsule, retinaculum, fat pad, periosteum. Many small spots, not one big pool.', INSALL('98.9', '1121')),
+      fig('insall-98-7', 'The back capsule, seen from the front with the knee open. The artery and the nerve run just behind the dots. Go shallow and draw back first.', INSALL('98.7', '1120')),
       table('What PROSPECT says for TKR', ['Yes', 'No'], [
         ['Paracetamol + NSAID or COX-2', 'Gabapentin'],
         ['Single adductor canal block', 'Femoral or sciatic block'],

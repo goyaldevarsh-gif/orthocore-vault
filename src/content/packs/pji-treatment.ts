@@ -113,6 +113,7 @@ export const pjiTreatment = pack({
       ),
       fig('insall-172-3', 'Fixed spacer: a block of cement. Knee stays straight. For big bone loss or no ligaments.', INSALL('172.3', '1922')),
       quickFig('insall-172-7', 'Moving spacer: the knee can bend, and the second operation is easier.', INSALL('172.7', '1925')),
+      fig('pji-16-10', 'How the spacer is made: antibiotic cement sets in a soft mould, then the mould is peeled off.', PJI('16.10', '203')),
       fig('pji-16-15', 'Moving spacer in the wound, made of cement with moulds.', PJI('16.15', '205')),
       fig('camp-hip-3-132', 'Hip spacer: cement on a simple stem, with a plastic cup. The patient can walk with crutches.', HIP('3.132', '277')),
       fig('insall-172-8', 'After stage 2: new knee with stems and more constraint.', INSALL('172.8', '1926')),

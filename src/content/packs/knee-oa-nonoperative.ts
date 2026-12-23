@@ -1,5 +1,5 @@
 import { INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 const AAOS = 'Courtesy: AAOS. Management of Osteoarthritis of the Knee (Non-Arthroplasty), 3rd ed., published 31 Aug 2021, summary of recommendations, pp. 7–13. Shortened by us.';
 
@@ -64,6 +64,7 @@ export const kneeOaNonoperative = pack({
         ['Review', 'After 6 to 12 weeks. Better, same or worse?', 'If it is worse in spite of good care, talk about surgery.']
       ),
       quickFig('insall-1-58-quadriceps', 'The muscle to train. The quadriceps takes the shock at every step, before the joint does.', INSALL('1.58', '29')),
+      fig('insall-103-1', 'The same plan as a pyramid. Start at the wide base, climb only if you must. The two sides, gel and injection, can be added at any floor. (NICE no longer puts paracetamol on it as a routine.)', INSALL('103.1', '1135')),
       table('Easy exercises to teach today', ['Exercise', 'How', 'Aim'], [
         ['Quadriceps press', 'Leg straight, push the knee down, hold 5 seconds', 'Wake up the muscle'],
         ['Straight leg raise', 'Lift to the height of the other knee', 'Strength without bending'],
@@ -77,7 +78,8 @@ export const kneeOaNonoperative = pack({
         ['Water at 34 to 37 °C is a good start for a very painful knee.', 'It carries the weight and relaxes the muscle.'],
         ['Yoga had good results in the trials quoted.', 'It adds balance and strength. Avoid deep kneeling poses.'],
         ['An unloader brace helps some patients, but only about one in four keeps using it.', 'It is bulky, warm and slips. Try before you buy.']
-      )
+      ),
+      fig('insall-58-4', 'Three unloader braces. Each one pushes the knee a little to the other side and takes load off the worn side.', INSALL('58.4', '736'))
     ] },
     { id: 'evidence', title: 'What the guidelines say', refs: ['aaos-knee-oa-2021', 'nice-ng226'], blocks: [
       table('AAOS 2021: what helps', ['Strength', 'Recommended'], [

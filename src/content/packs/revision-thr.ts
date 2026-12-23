@@ -86,6 +86,7 @@ export const revisionThr = pack({
         ['Firm porous cup', 'Liner out, screws out, curved blades around it']
       ], 'Rodríguez-Merchán ch. 5, pp. 68–71; Campbell ch. 3, pp. 289–301.'),
       quickFig('camp-hip-3-151', 'Fully coated stem: cut it, take out the top, then go over the rest with a hollow drill.', HIP('3.151', '292')),
+      fig('camp-hip-3-161', 'Cemented cup: a curved osteotome breaks the plastic from the cement, then the cup is levered out gently.', HIP('3.161', '300')),
       fig('camp-hip-3-165', 'Curved blades turn around the centre of the cup. Short blade first, then long. Very little bone is lost.', HIP('3.165', '301')),
       fig('rev-5-9', 'Old-school tools: straight and curved osteotomes, hooks for the plug, stem extractor.', REV('5.9', '71')),
       fig('camp-hip-3-156-cement-splits', 'Split the cement lengthwise first. Then pull the pieces inwards, away from the bone.', HIP('3.156', '297')),

@@ -1,5 +1,5 @@
 import { CAMPBELL_FIG as CAMPBELL, CAMPBELL_HIP_FIG as HIP } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, remember, sequence, table, warn } from './kit';
 
 export const periprostheticFractures = pack({
   id: 'arthroplasty-periprosthetic-fractures-guide', title: 'Fractures Around Hip and Knee Implants', place: 'complications', updated: '2026-12-23',
@@ -65,22 +65,11 @@ export const periprostheticFractures = pack({
     ] },
     { id: 'hip-theatre', title: 'Hip: it cracks in theatre', refs: ['campbell-2021-ch3'], blocks: [
       p('It happens when you dislocate the hip, when you broach, or when you hit in the final stem. The sound changes, or the stem suddenly goes in easily.'),
-      how(
-        ['Stop hitting', 'Leave the broach in.', 'If you take it out the crack closes, and you think that it is shorter.'],
-        ['See the end of the crack', 'Open more. Do not guess.'],
-        ['Take the stem out, put a cable around', 'One cable below the end of the crack.', 'It stops the crack from running down.'],
-        ['One size smaller broach inside while you tighten', 'So that the bone does not collapse.'],
-        ['Put the final stem in', 'The cable gets tight.'],
-        ['Past the tip? Longer stem', 'And a plate or strut if it is not stable.']
-      ),
       quickFig('camp-hip-3-118', 'In theatre: A upper end, B around the stem, C below. 1 hole, 2 crack, 3 moved.', HIP('3.118', '265')),
-      otTips('Campbell ch. 3, pp. 263–264.',
-        ['Hip does not dislocate? Release more', 'Remove the rim spur, or cut the neck first. Never twist the leg by force.'],
-        ['Narrow canal: ream, then broach', 'A broach crushes soft bone. It cannot remove hard bone.'],
-        ['Thin bone or old screw holes: cable first', 'Before the first hit.']),
+      link('/topic/thr-troubleshooting-guide', 'What to do, step by step', 'Crack, hole and loose cup in theatre'),
       facts(['Cup side: 0.4% in cementless cups.', 'Stable: add screws. Not stable: change to a cup with many screws, or plate the back column.']),
       fig('camp-hip-3-125', 'Plan for fractures around the cup.', HIP('3.125', '270'))
-    ], more: [fig('camp-hip-3-118b', 'What to do for each type in theatre.', HIP('3.118', '266'))] },
+    ] },
     { id: 'knee-femur', title: 'Knee: above the femur', refs: ['campbell-2021-ch7'], blocks: [
       p('This is the most common one around a knee. An old person, soft bone, a simple fall.'),
       quickFig('campbell-7-80', 'Fracture just above the femoral component.', CAMPBELL('7.80', '468')),

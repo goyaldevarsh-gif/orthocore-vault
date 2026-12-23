@@ -37,7 +37,7 @@ export const tkrCommandments = pack({
   verify: [
     'The list of twelve, its order and the short wording are ours. No book prints such a list. The source of each rule is named behind its “i” button.',
     'The intra-op page (order of steps, tests, tray and closure lists) is our summary of the steps in Campbell, Insall & Scott and Scott. The words “sit, stand, bend” for the three tests are ours.',
-    'How much side opening is normal differs between books. We give Ranawat’s 2 to 3 mm of springy give, because it is a printed number.',
+    'How much side opening is normal differs between books. Ranawat prints 2 to 3 mm of springy give, Campbell 1 to 2 mm. The test table shows both. Ask your senior which one your unit uses.',
     'The inside-out technique was read in the open paper by Ranawat, Meftah and Ranawat (2012). Other schools release the medial sleeve from the tibia instead. Both work.',
     'Rule 2 (long film for every deformed knee) is our wording of the planning advice in Campbell.',
     'Rule 7 (4 mm limit): Campbell’s limit. Scott accepts more in severe contractures.',
@@ -73,13 +73,13 @@ export const tkrCommandments = pack({
         ['Inside = outside', 'Each gap is a rectangle, not a wedge', 'Wedge in extension: release the tight side. Wedge in flexion: look at femoral rotation first'],
         ['Fill last', 'Choose the insert after the gaps match', 'A thick insert never repairs unequal gaps']
       ], 'Campbell ch. 7, pp. 440–449; Scott ch. 2.'),
-      table('Three tests with the trials in', ['Test', 'Good', 'Bad, and what it says'], [
+      table('Five tests with the trials in', ['Test', 'Good', 'Bad, and what it says'], [
         ['Stand: full extension. Lift the heel', 'Straight, no spring back', 'Stays bent: extension tight. Sinks backwards: extension loose'],
-        ['Stand: push in and out, straight and just unlocked', 'Small, equal, springy opening (2 to 3 mm)', 'Opens on one side only: the other side is tight, or this ligament is hurt'],
+        ['Stand: push in and out, straight and just unlocked', 'Small, equal, springy opening: 1 to 3 mm', 'Opens on one side only: the other side is tight, or this ligament is hurt'],
         ['Sit: 90 degrees. Pull and push the tibia', 'Firm end point', 'Tray lifts in front: flexion tight or PCL tight. Drops back: flexion loose'],
         ['Bend: slow, full range, no thumb', 'Patella stays in the middle', 'Tilts: check rotation of the femur and the tray, and patellar thickness'],
         ['Turn: look at the tray', 'Femur and tray face each other in extension', 'Tray turns by itself: mark the new place']
-      ], 'Campbell ch. 7, pp. 448–453; Scott ch. 2; Ranawat 2012 for the 2 to 3 mm.'),
+      ], 'Campbell ch. 7, pp. 448–453; Scott ch. 2; side opening: 2 to 3 mm in Ranawat 2012, 1 to 2 mm in Campbell.'),
       quickFig('campbell-7-52-tight-flexion-liftoff', 'The tray lifts at the front in flexion: the flexion gap is too tight.', CAMPBELL('7.52', '449')),
       ifthen('What do I pick up from the tray?', [
         ['Before the cuts', 'Two retractors that protect: MCL and patellar tendon', 'If they are not in place, the saw does not start.'],
@@ -124,7 +124,7 @@ export const tkrCommandments = pack({
         ['Leave with a straight knee, a sound wound and a moving foot', 'Check the pulse and foot. Check the foot again on day 1 and day 2.', 'Lost extension is hard to win back, and a nerve palsy can appear late after a valgus correction. Source: Insall & Scott ch. 150, pp. 1717–1719; Scott ch. 2 and 4.']
       ),
       warn('New foot drop after a valgus correction: bend the knee and loosen the dressing at once.'),
-      link('/topic/tka-patella-final-checks', 'Final checks and the first weeks', 'Patella, closure, rehabilitation'),
+      link('/topic/tka-patella-final-checks', 'Patella and final checks', 'Tracking, thickness, last look'),
       link('/topic/tka-gap-balancing', 'Rule 7 in detail', 'The nine gap combinations and what to do')
     ] }
   ]

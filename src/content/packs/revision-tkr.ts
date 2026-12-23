@@ -92,13 +92,13 @@ export const revisionTkr = pack({
     ] },
     { id: 'out', title: 'Take it out', refs: ['rodriguez-merchan-revision-2015', 'insall-6e-ch171'], blocks: [
       how(
-        ['1. Insert', 'Out with its own tool or a Hohmann.', 'Room and bend.'],
-        ['2. Femur', 'Cut between metal and cement, not between cement and bone. Front, chamfers, end, back.', 'Cement can be picked out. Bone cannot be put back.'],
-        ['3. Tap', 'Straight along the axis with the extractor.', 'Side blows break a condyle.'],
-        ['4. Tibia', 'Sublux forward, see all around. Saw medially, then behind the keel, lateral side last.', 'The posterolateral corner is the dangerous and stubborn one.'],
-        ['5. Lift', 'Stack osteotomes one on another, or use the extractor.', 'They lift slowly and spread the force.'],
-        ['6. Cement', 'In small pieces under vision.', 'Big pieces pull bone.'],
-        ['7. Patella', 'Firm and fine: stays. Otherwise saw below the button, burr the pegs.', 'Levering breaks it.']
+        ['Insert', 'Out with its own tool or a Hohmann.', 'Room and bend.'],
+        ['Femur', 'Cut between metal and cement, not between cement and bone. Front, chamfers, end, back.', 'Cement can be picked out. Bone cannot be put back.'],
+        ['Tap', 'Straight along the axis with the extractor.', 'Side blows break a condyle.'],
+        ['Tibia', 'Sublux forward, see all around. Saw medially, then behind the keel, lateral side last.', 'The posterolateral corner is the dangerous and stubborn one.'],
+        ['Lift', 'Stack osteotomes one on another, or use the extractor.', 'They lift slowly and spread the force.'],
+        ['Cement', 'In small pieces under vision.', 'Big pieces pull bone.'],
+        ['Patella', 'Firm and fine: stays. Otherwise saw below the button, burr the pegs.', 'Levering breaks it.']
       ),
       fig('insall-171-5', 'Thin osteotomes go between metal and cement, along the femur.', INSALL('171.5', '1901')),
       fig('insall-171-7', 'Small saw, flat below the tray. Watch the tip: it must not dive into bone.', INSALL('171.7', '1902')),
