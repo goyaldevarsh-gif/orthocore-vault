@@ -1,8 +1,24 @@
 /// <reference types="vitest" />
-import { defineConfig } from 'vite';
+import { readdirSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json';
+
+const BUILD_ID = (process.env.GITHUB_SHA ?? 'local').slice(0, 7);
+
+/** version.json: which build is live. figures.json: every figure, saved for offline use after the app has opened. */
+const offlineLists = (): Plugin => ({
+  name: 'offline-lists',
+  apply: 'build',
+  generateBundle() {
+    const figures = readdirSync('public/figures', { recursive: true, withFileTypes: true })
+      .filter((f) => f.isFile() && /\.(webp|png|svg)$/.test(f.name))
+      .map((f) => `${f.parentPath.replace(/\\/g, '/').replace(/^public\//, '')}/${f.name}`);
+    this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: BUILD_ID }) });
+    this.emitFile({ type: 'asset', fileName: 'figures.json', source: JSON.stringify(figures) });
+  }
+});
 
 // Relative base + HashRouter: the build works from any sub-path (GitHub Pages,
 // Netlify, Vercel) and a refresh never 404s.
@@ -11,10 +27,11 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
-    __BUILD_ID__: JSON.stringify((process.env.GITHUB_SHA ?? 'local').slice(0, 7))
+    __BUILD_ID__: JSON.stringify(BUILD_ID)
   },
   plugins: [
     react(),
+    offlineLists(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -41,8 +58,16 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        // All app code and content is precached, so every topic works offline.
+        // App code and all text is precached, so every topic works offline. Figures are NOT part of an
+        // update: with hundreds of them, one failed download on a phone blocked the whole new version.
+        // They are cached when seen, and lib/offline.ts saves the rest quietly in the background.
         globPatterns: ['**/*.{js,css,html,png,webp,svg,webmanifest}'],
+        globIgnores: ['figures/**'],
+        runtimeCaching: [{
+          urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/figures/'),
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'figures', cacheableResponse: { statuses: [200] } }
+        }],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true
       }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Icon } from './Icon';
 import { toast } from './ui';
-import { APP_VERSION, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
+import { APP_VERSION, UPDATE_TEXT, checkForUpdate, updateNow, useUpdateReady } from '../lib/update';
 
 /** "Check for updates" row: shows the running version and applies a waiting update. */
 export function UpdateCheck() {
@@ -11,7 +11,7 @@ export function UpdateCheck() {
     setBusy(true);
     const r = await checkForUpdate();
     setBusy(false);
-    toast(r === 'update' ? 'New version ready: tap Update now' : r === 'latest' ? 'You have the latest version' : r === 'offline' ? 'Offline: try again when connected' : 'Updates work in the installed or online app');
+    toast(UPDATE_TEXT[r]);
   };
   return (
     <div className="card pad row" style={{ justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
