@@ -1618,6 +1618,16 @@ export const REFERENCES: Reference[] = [
   {
     id: 'scott-tka-3e-ch10', short: 'Scott TKA manual, ch. 10', kind: 'textbook', year: 2020,
     citation: 'Scott RD. Bone Stock Deficiency in Total Knee Arthroplasty. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 10.'
+  },
+  {
+    id: 'safe-2023', short: 'UK SAFE follow-up recommendations 2023', kind: 'consensus', year: 2023,
+    citation: 'Kingsbury SR, Smith LKK, Pinedo-Villanueva R, et al. Mid- to late-term follow-up of primary hip and knee arthroplasty: the UK SAFE evidence-based recommendations. Bone Jt Open. 2023;4(2):72–78. doi:10.1302/2633-1462.42.BJO-2022-0149.R1.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9999142/'
+  },
+  {
+    id: 'mhra-mom-2017', short: 'MHRA metal-on-metal alert 2017', kind: 'guideline', year: 2017,
+    citation: 'Medicines and Healthcare products Regulatory Agency. All metal-on-metal (MoM) hip replacements: updated advice for follow-up of patients. MDA/2017/018. 29 June 2017.',
+    url: 'https://www.gov.uk/drug-device-alerts/all-metal-on-metal-mom-hip-replacements-updated-advice-for-follow-up-of-patients'
   }
 ];
 

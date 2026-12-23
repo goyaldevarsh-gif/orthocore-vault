@@ -19,6 +19,8 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'new-integrated-cases', date: '2026-12-23', kind: 'New topic', title: 'Ten cases: think like the surgeon', text: 'Pictures from the books, each from first look to plan A and plan B.', topic: 'integrated-cases-guide' },
+  { id: 'new-followup-surveillance', date: '2026-12-23', kind: 'New topic', title: 'Follow-up: catch it before it hurts', text: 'Who to see and when, old film against new film, metal-on-metal hips, and the dentist question.', topic: 'followup-surveillance-guide' },
   { id: 'new-pji-diagnosis', date: '2026-12-23', kind: 'New topic', title: 'PJI diagnosis: is it infected?', text: 'When to suspect, what to send from the joint, and how EBJIS and ICM rules decide.', topic: 'pji-diagnosis-guide' },
   { id: 'new-pji-treatment', date: '2026-12-23', kind: 'New topic', title: 'PJI treatment: DAIR, one stage, two stage', text: 'Who fits which road, step by step in theatre, and what INFORM, DATIPO and OVIVA found.', topic: 'pji-treatment-guide' },
   { id: 'new-revision-classifications', date: '2026-12-23', kind: 'New topic', title: 'Revision classifications that change the plan', text: 'AORI, Paprosky and Vancouver, each turned into a shopping list for theatre.', topic: 'revision-classifications-guide' },
