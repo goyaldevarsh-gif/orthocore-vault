@@ -1415,6 +1415,166 @@ export const REFERENCES: Reference[] = [
   {
     id: 'campbell-2021-ch5', short: 'Campbell ch. 5 (hip arthrodesis)', kind: 'textbook', year: 2021,
     citation: 'Dabov GD. Arthrodesis of the hip. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 5.'
+  },
+  {
+    id: 'wainwright-2020-eras', short: 'ERAS Society hip and knee 2020', kind: 'consensus', year: 2020,
+    citation: 'Wainwright TW, Gill M, McDonald DA, et al. Consensus statement for perioperative care in total hip replacement and total knee replacement surgery: Enhanced Recovery After Surgery (ERAS®) Society recommendations. Acta Orthop. 2020;91(1):3–19. doi:10.1080/17453674.2019.1683790.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7006728/'
+  },
+  {
+    id: 'prospect-tka-2022', short: 'PROSPECT knee 2022', kind: 'guideline', year: 2022,
+    citation: 'Lavand’homme PM, Kehlet H, Rawal N, Joshi GP; PROSPECT Working Group. Pain management after total knee arthroplasty: PROcedure SPEcific Postoperative Pain ManagemenT recommendations. Eur J Anaesthesiol. 2022;39(9):743–757. doi:10.1097/EJA.0000000000001691.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9891300/'
+  },
+  {
+    id: 'prospect-tha-2026', short: 'PROSPECT hip 2026', kind: 'guideline', year: 2026,
+    citation: 'Carella M, Bugada D, Van de Velde M, et al. PROSPECT guideline for total hip arthroplasty: updated systematic review and procedure-specific postoperative pain management recommendations. Anaesthesia. 2026. doi:10.1111/anae.70299.',
+    url: 'https://orbi.uliege.be/handle/2268/347371'
+  },
+  {
+    id: 'esaic-esra-2022', short: 'ESAIC/ESRA antithrombotic guideline 2022', kind: 'guideline', year: 2022,
+    citation: 'Kietaibl S, Ferrandis R, Godier A, et al. Regional anaesthesia in patients on antithrombotic drugs: joint ESAIC/ESRA guidelines. Eur J Anaesthesiol. 2022;39(2):100–132. doi:10.1097/EJA.0000000000001600.',
+    url: 'https://doi.org/10.1097/EJA.0000000000001600'
+  },
+  {
+    id: 'cui-2024-peng', short: 'Cui, BMC Anesthesiol 2024', kind: 'trial', year: 2024,
+    citation: 'Cui X, Cheng Z, Zhang T, et al. Effect of pericapsular nerve group block and suprainguinal fascia iliaca block on postoperative analgesia and stress response in elderly patients undergoing hip arthroplasty. BMC Anesthesiol. 2024;24:220. doi:10.1186/s12871-024-02604-8.',
+    url: 'https://doi.org/10.1186/s12871-024-02604-8'
+  },
+  {
+    id: 'subramani-2017-consent', short: 'Subramani, Indian J Med Ethics 2017', kind: 'review', year: 2017,
+    citation: 'Subramani S. Patient autonomy within real or valid consent: Samira Kohli’s case. Indian J Med Ethics. 2017. doi:10.20529/IJME.2017.038.',
+    url: 'https://ijme.in/articles/patient-autonomy-within-real-or-valid-consent-samira-kohlis-case/'
+  },
+  {
+    id: 'consent-india-2009', short: 'Pandit, Indian J Urol 2009', kind: 'review', year: 2009,
+    citation: 'Pandit MS, Pandit S. Medical negligence: coverage of the profession, duties, ethics, case law, and enlightened defense – a legal perspective. Indian J Urol. 2009;25(3):372–378. doi:10.4103/0970-1591.56206.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2779963/'
+  },
+  {
+    id: 'mcgrory-2009-malpractice', short: 'McGrory, Clin Orthop 2009', kind: 'review', year: 2009,
+    citation: 'McGrory BJ, Bal BS, York S, Macaulay W, McConnell DB. Surgeon demographics and medical malpractice in adult reconstruction. Clin Orthop Relat Res. 2009;467(2):358–366. doi:10.1007/s11999-008-0581-0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2628505/'
+  },
+  {
+    id: 'aabb-2023', short: 'AABB transfusion guideline 2023', kind: 'guideline', year: 2023,
+    citation: 'Carson JL, Stanworth SJ, Guyatt G, et al. Red blood cell transfusion: 2023 AABB international guidelines. JAMA. 2023;330(19):1892–1902. doi:10.1001/jama.2023.12914.',
+    url: 'https://doi.org/10.1001/jama.2023.12914'
+  },
+  {
+    id: 'pepper-2026', short: 'PEPPER trial, NEJM 2026', kind: 'trial', year: 2026,
+    citation: 'Pellegrini VD Jr, Lambourne CA, Magder LS, et al; PEPPER Trial Investigators. Prevention of venous thromboembolism after total hip or knee replacement. N Engl J Med. 2026;395(19):1896–1910. doi:10.1056/NEJMoa2602435.',
+    url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2602435'
+  },
+  {
+    id: 'cristal-2022', short: 'CRISTAL trial, JAMA 2022', kind: 'trial', year: 2022,
+    citation: 'Sidhu VS, Kelly TL, Pratt N, et al. Effect of aspirin vs enoxaparin on symptomatic venous thromboembolism in patients undergoing hip or knee arthroplasty: the CRISTAL randomized trial. JAMA. 2022;328(8):719–727. doi:10.1001/jama.2022.13416.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9399863/'
+  },
+  {
+    id: 'icm-vte-2022', short: 'ICM-VTE 2022 (lecture)', kind: 'consensus', year: 2022,
+    citation: 'International Consensus Meeting on Venous Thromboembolism (ICM-VTE) 2022, hip and knee recommendations, as presented by Parvizi J, UCSF lecture handout, 2023.',
+    url: 'https://orthosurgery.ucsf.edu/sites/default/files/2023-09/1030%20Parvizi.pdf'
+  },
+  {
+    id: 'icm-2025-nordic', short: 'ICM 2025, Nordic review', kind: 'consensus', year: 2026,
+    citation: 'Nordic perspective on the International Consensus Meeting, Istanbul, May 8–10, 2025. Acta Orthop. 2026;97:491–502. doi:10.2340/17453674.2026.46432.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13378068/'
+  },
+  {
+    id: 'asavi-2023', short: 'ASAVI trial, NEJM 2023', kind: 'trial', year: 2023,
+    citation: 'Peel T, Astbury S, et al. Trial of vancomycin and cefazolin as surgical prophylaxis in arthroplasty. N Engl J Med. 2023;389(16):1488–1498. doi:10.1056/NEJMoa2301401.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37851875/'
+  },
+  {
+    id: 'aaos-dental-2024', short: 'AAOS dental guideline 2024', kind: 'guideline', year: 2024,
+    citation: 'American Academy of Orthopaedic Surgeons. Prevention of total hip and knee arthroplasty periprosthetic joint infection in patients undergoing dental procedures. Clinical practice guideline, 2024 (infographic).',
+    url: 'https://www.aaos.org/dentalppxcpg'
+  },
+  {
+    id: 'badge-2022', short: 'Badge, Bone Jt Open 2022', kind: 'review', year: 2022,
+    citation: 'Badge H, Churches T, Xuan W, Naylor JM, Harris IA. Timing and duration of antibiotic prophylaxis is associated with the risk of infection after hip and knee arthroplasty. Bone Jt Open. 2022;3(3):252–260.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8965789/'
+  },
+  {
+    id: 'aahks-postop-abx-2018', short: 'AAHKS statement 2018', kind: 'consensus', year: 2018,
+    citation: 'American Association of Hip and Knee Surgeons. CDC guideline: post-operative prophylactic antibiotics. Position statement, August 2018.',
+    url: 'https://www.aahks.org/position-statements/use-of-antibiotics/'
+  },
+  {
+    id: 'apta-tka-2020', short: 'APTA TKR guideline 2020', kind: 'guideline', year: 2020,
+    citation: 'Jette DU, Hunter SJ, Burkett L, et al. Physical therapist management of total knee arthroplasty. Phys Ther. 2020;100(9):1603–1631. doi:10.1093/ptj/pzaa099.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7462050/'
+  },
+  {
+    id: 'crompton-2020-precautions', short: 'Crompton, Acta Orthop 2020', kind: 'review', year: 2020,
+    citation: 'Crompton J, Osagie-Clouard L, Patel A. Do hip precautions after posterior-approach total hip arthroplasty affect dislocation rates? A systematic review of 7 studies with 6,900 patients. Acta Orthop. 2020;91(6):687–692. doi:10.1080/17453674.2020.1795598.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8023879/'
+  },
+  {
+    id: 'mackenzie-2019-driving', short: 'MacKenzie, Joints 2019', kind: 'review', year: 2019,
+    citation: 'MacKenzie JS, Bitzer AM, Familiari F, Papalia R, McFarland EG. Driving after upper or lower extremity orthopaedic surgery. Joints. 2019;6(4):232–240. doi:10.1055/s-0039-1678562.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6930129/'
+  },
+  {
+    id: 'bull-2024-hypertrophy', short: 'Bull, IJSPT 2024', kind: 'review', year: 2024,
+    citation: 'Bull T, Erzen A, O’Donnell J, et al. Hypertrophy training following a total hip replacement: a literature review. Int J Sports Phys Ther. 2024;19(3):337–350. doi:10.26603/001c.93075.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10909313/'
+  },
+  {
+    id: 'njr-2026', short: 'NJR 23rd Annual Report 2026', kind: 'reference', year: 2026,
+    citation: 'National Joint Registry. 23rd Annual Report 2026. Executive summary.',
+    url: 'https://reports.njrcentre.org.uk/AR-Executive-Summary'
+  },
+  {
+    id: 'vaidya-2020-ijr', short: 'Vaidya, Indian J Orthop 2020', kind: 'review', year: 2020,
+    citation: 'Vaidya SV, Jogani AD, Pachore JA, Armstrong R, Vaidya CS. India joining the world of hip and knee registries: present status, a leap forward. Indian J Orthop. 2020;55(Suppl 1):46–55. doi:10.1007/s43465-020-00251-y.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8149501/'
+  },
+  {
+    id: 'harris-2013-mic', short: 'Harris, Trials 2013', kind: 'review', year: 2013,
+    citation: 'Harris K, Price A, Dawson J, et al. Minimal important change or difference for the Oxford hip and knee scores following joint replacement surgery. Trials. 2013;14(Suppl 1):O51. doi:10.1186/1745-6215-14-S1-O51.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3980752/'
+  },
+  {
+    id: 'scott-tka-3e-ch14', short: 'Scott TKA manual, ch. 14', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 14 (questions from patients).'
+  },
+  {
+    id: 'insall-6e-ch85', short: 'Insall & Scott, ch. 85', kind: 'textbook', year: 2018,
+    citation: 'The Pneumatic Tourniquet. Estèbe JP. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 85.'
+  },
+  {
+    id: 'insall-6e-ch87', short: 'Insall & Scott, ch. 87', kind: 'textbook', year: 2018,
+    citation: 'Tranexamic Acid. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 87.'
+  },
+  {
+    id: 'insall-6e-ch91', short: 'Insall & Scott, ch. 91', kind: 'textbook', year: 2018,
+    citation: 'Femoral Nerve Block. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 91.'
+  },
+  {
+    id: 'insall-6e-ch92', short: 'Insall & Scott, ch. 92', kind: 'textbook', year: 2018,
+    citation: 'Adductor Canal Block. Dorman S, Jæger P, Grevstad U. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 92.'
+  },
+  {
+    id: 'insall-6e-ch93', short: 'Insall & Scott, ch. 93', kind: 'textbook', year: 2018,
+    citation: 'Fascia Iliaca Compartment Block. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 93.'
+  },
+  {
+    id: 'insall-6e-ch186', short: 'Insall & Scott, ch. 186', kind: 'textbook', year: 2018,
+    citation: 'Continuous Passive Motion: Pros and Cons. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 186.'
+  },
+  {
+    id: 'insall-6e-ch187', short: 'Insall & Scott, ch. 187', kind: 'textbook', year: 2018,
+    citation: 'Cryotherapy After Total Knee Arthroplasty. DelSole EM, Aggarwal VK, Rathod PA, Deshmukh AJ. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 187.'
+  },
+  {
+    id: 'insall-6e-ch190', short: 'Insall & Scott, ch. 190', kind: 'textbook', year: 2018,
+    citation: 'Venous Thromboembolic Disease: Etiology and Risk Factors After Total Knee Arthroplasty. Pellegrini VD Jr. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 190.'
+  },
+  {
+    id: 'insall-6e-ch193', short: 'Insall & Scott, ch. 193', kind: 'textbook', year: 2018,
+    citation: 'Venous Thromboembolic Disease: Stratification of Risk: Who Needs Aggressive Anticoagulation. Messerschmidt C, Bowman S, Katz J, Friedman RJ. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 193.'
   }
 ];
 

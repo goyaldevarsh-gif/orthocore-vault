@@ -51,7 +51,7 @@ export const hypotensiveAnaesthesia = pack({
     'No drug dose is given on purpose. The technique belongs to the anaesthetist.',
     '“65 as a floor for the non-expert team” is our reading of the 2017 cohort. It is not a guideline.',
     'Recent stroke or heart attack as a reason not to do it is general teaching. The 1996 review names valve disease, tight neck arteries, kidney failure, heart block and low blood volume.',
-    'ERAS and nerve blocks are a separate part of this topic and will be written later.'
+    'ERAS and nerve blocks have their own page.'
   ],
   parts: [
     { id: 'what', title: 'What it is and why it helps', blocks: [
@@ -117,7 +117,8 @@ export const hypotensiveAnaesthesia = pack({
       remember(['ON PURPOSE, SHORT, CONTROLLED', 'If one is missing, treat it as a complication.'], ['65 is the amber light', 'Below it only with a reason, a line and an expert.'], ['UP before you CLOSE', 'Bring the pressure back, then look.']),
       fig('camp-hip-3-49-cup-pressurizer', 'The tool that presses cement into the socket. It only works on a dry bed.', CAMPBELL('3.49', '213')),
       link('/topic/cementing-guide', 'Cementing', 'Dry bed, pressure and the cement reaction'),
-      link('/tools/allowable-blood-loss', 'Allowable blood loss', 'Calculate it for your patient')
+      link('/tools/allowable-blood-loss', 'Allowable blood loss', 'Calculate it for your patient'),
+      link('/topic/anaesthesia-eras-guide', 'ERAS and nerve blocks')
     ] }
   ]
 });
