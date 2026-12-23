@@ -200,6 +200,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-patella-surgery', 'Patellar instability surgery', 'Lateral release limits, MPFL reefing and reconstruction, tubercle transfer, rehab', 'scopy-patella-surgery-guide'],
       ['scopy-k-synovium', 'Synovium, plica, fat pad, loose bodies', 'Plica, synovectomy and PVNS, Hoffa fat pad, loose body removal', 'scopy-synovium-guide']
     ])
+    ,cat('scopy-knee-after', 'Complications and rehab', [
+      ['scopy-k-comp-ligament', 'ACL and ligament surgery complications', 'Stiff knee and cyclops lesion, graft failure, infection, nerve, prevention', 'scopy-complications-ligament-guide'],
+      ['scopy-k-comp-nerve', 'Meniscus, nerve and vessel complications', 'Saphenous and peroneal nerves, popliteal artery, cartilage damage, fluid, clots', 'scopy-complications-nerve-vessel-guide'],
+      ['scopy-k-rehab-meniscus', 'Rehab after meniscus surgery', 'Three phases, repair, root, transplant, trimming, what to check before play', 'scopy-rehab-meniscus-guide'],
+      ['scopy-k-rehab-acl', 'Rehab after ACL reconstruction', 'Weight, brace, extension, open and closed chain, balance, results', 'scopy-rehab-acl-guide'],
+      ['scopy-k-rehab-other', 'Rehab after PCL, multiligament and cartilage surgery', 'One table by operation, corner four phases, cartilage three phases', 'scopy-rehab-other-guide'],
+      ['scopy-k-return-sport', 'Return to running and sport, preventing reinjury', 'Tests, times by operation, step-by-step return, prevention', 'scopy-return-sport-guide']
+    ])
   ] }
 ];
 

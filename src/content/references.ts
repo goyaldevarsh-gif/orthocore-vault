@@ -2470,6 +2470,34 @@ export const REFERENCES: Reference[] = [
     citation: 'McCoy BW, Hussain WM, Griesser MJ, Parker RD. Patellofemoral pain. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 105.'
   },
   {
+    id: 'aana-knee-ch3', short: 'AANA Knee, ch. 3 (popliteal cysts)', kind: 'textbook', year: 2016,
+    citation: 'Dodds JA. Arthroscopic treatment of popliteal cysts. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 3, from p. 37.'
+  },
+  {
+    id: 'aana-knee-ch4', short: 'AANA Knee, ch. 4 (tibial plateau fractures)', kind: 'textbook', year: 2016,
+    citation: 'Gilmer BB, Lubowitz JH. Arthroscopic management of tibial plateau fractures. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 4, from p. 53.'
+  },
+  {
+    id: 'aana-knee-ch5', short: 'AANA Knee, ch. 5 (arthrofibrosis)', kind: 'textbook', year: 2016,
+    citation: 'Menon S, Paulos L. Arthroscopic treatment of arthrofibrosis. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 5, from p. 63.'
+  },
+  {
+    id: 'delee-4e-ch94', short: 'DeLee & Drez, ch. 94 (basics of knee arthroscopy)', kind: 'textbook', year: 2015,
+    citation: 'Griffin JW, Hart JA, Thompson SR, Miller MD. Basics of knee arthroscopy. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 94.'
+  },
+  {
+    id: 'delee-4e-ch101', short: 'DeLee & Drez, ch. 101 (lateral and posterolateral corner injuries)', kind: 'textbook', year: 2015,
+    citation: 'Lateral and posterolateral corner injuries of the knee. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 101 (rehabilitation protocol, Table 101-2).'
+  },
+  {
+    id: 'delee-4e-ch107', short: 'DeLee & Drez, ch. 107 (loss of knee motion)', kind: 'textbook', year: 2015,
+    citation: 'Shelbourne KD, Freeman H. Loss of knee motion. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 107, from p. 1289.'
+  },
+  {
+    id: 'delee-4e-ch108', short: 'DeLee & Drez, ch. 108 (vascular problems of the knee)', kind: 'textbook', year: 2015,
+    citation: 'Nassiri N, Lawrence P. Vascular problems of the knee. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 108, from p. 1297.'
+  },
+  {
     id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
     citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
   },
