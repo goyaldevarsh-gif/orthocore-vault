@@ -17,8 +17,6 @@ const SAME = 'Channel read on another video of the same series.';
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
-  v('eats-oats', 'Osteochondral autograft transfer (OATS), arthroscopic', 'Rowland R et al., 2019', '6713909', 'Defect on the medial femoral condyle, harvest from the sulcus terminalis', 'knee-cartilage'),
-  v('eats-microfracture', 'Microfracture of a tibial plateau defect', 'Wang KC et al., 2017', '5793087', 'With a lateral meniscal tear and a cartilage adjunct', 'knee-cartilage'),
   v('eats-mpfl-allograft', 'MPFL reconstruction with allograft, double bundle', 'Rosinski A et al., 2019', '6552203', 'Scans, then the operation, right knee', 'knee-patella'),
   v('eats-mpfl-anchors', 'MPFL reconstruction with all-suture anchors', 'Su F et al., 2024', '10995641', 'Time-stamped captions; starts with the diagnostic scope', 'knee-patella'),
   /* Shoulder */

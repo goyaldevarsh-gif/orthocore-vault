@@ -2398,6 +2398,42 @@ export const REFERENCES: Reference[] = [
     citation: 'Stannard JP, Nuelle CW. Chapter 34. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 471.'
   },
   {
+    id: 'aana-knee-ch14', short: 'AANA Knee, ch. 14', kind: 'textbook', year: 2016,
+    citation: 'Bert TM, Bert JM. Arthroscopic approach to knee osteoarthritis. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 14, from p. 188.'
+  },
+  {
+    id: 'aana-knee-ch15', short: 'AANA Knee, ch. 15', kind: 'textbook', year: 2016,
+    citation: 'Shea KG, Grimm NL, Polousky JD, Ganley TJ, Styhl A. Arthroscopic approaches to osteochondritis dissecans. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 15, from p. 197.'
+  },
+  {
+    id: 'aana-knee-ch16', short: 'AANA Knee, ch. 16', kind: 'textbook', year: 2016,
+    citation: 'Kellum E, Lin D, Mithoefer K. Arthroscopic marrow stimulation including microfracture, nanofracture, and marrow augmentation scaffold stimulation techniques. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 16, from p. 217.'
+  },
+  {
+    id: 'aana-knee-ch17', short: 'AANA Knee, ch. 17', kind: 'textbook', year: 2016,
+    citation: 'Michels R, Sgaglione NA. Autogenous osteochondral transplantation. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 17, from p. 231.'
+  },
+  {
+    id: 'aana-knee-ch18', short: 'AANA Knee, ch. 18', kind: 'textbook', year: 2016,
+    citation: 'Sechriest VF II, Merkow DB, Cole BJ, Bugbee W. Osteochondral allograft transplantation. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 18, from p. 243.'
+  },
+  {
+    id: 'aana-knee-ch19', short: 'AANA Knee, ch. 19', kind: 'textbook', year: 2016,
+    citation: 'Mascarenhas R, Nho SJ, Farr J. Approach to chondral damage in the patellofemoral joint. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 19, from p. 257.'
+  },
+  {
+    id: 'aana-knee-ch20', short: 'AANA Knee, ch. 20', kind: 'textbook', year: 2016,
+    citation: 'Zaslav KR. Articular cartilage transplantation. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 20, from p. 269.'
+  },
+  {
+    id: 'delee-4e-ch97', short: 'DeLee & Drez, ch. 97 (articular cartilage lesion)', kind: 'textbook', year: 2015,
+    citation: 'Gomoll AH, Cole BJ. Articular cartilage lesion. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 97, from p. 1133.'
+  },
+  {
+    id: 'atlas-knee-ch7', short: 'Atlas of Knee Arthroscopy, ch. 7 (chondral pathology)', kind: 'textbook', year: 2015,
+    citation: 'Prejbeanu R, Vermesan D. Chondral pathology. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. Springer; 2015: chapter 7, pp. 149–160.'
+  },
+  {
     id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
     citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
   },

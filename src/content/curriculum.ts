@@ -191,6 +191,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-corners-surgery', 'Corner surgery: outer and inner', 'Posterolateral corner, MCL and posteromedial corner reconstruction', 'scopy-corners-surgery-guide'],
       ['scopy-k-multiligament', 'The multiligament knee', 'Vessels and nerves, timing, order of surgery, staging', 'scopy-multiligament-guide']
     ])
+    ,cat('scopy-knee-cartilage', 'Cartilage and OCD', [
+      ['scopy-k-cartilage-choose', 'Cartilage: choosing the procedure', 'What to fix first, chondroplasty, microfracture and marrow stimulation', 'scopy-cartilage-choose-guide'],
+      ['scopy-k-cartilage-restore', 'Cartilage restoration', 'Plug transfer, fresh allograft, cell implant, selection and rehab', 'scopy-cartilage-restore-guide'],
+      ['scopy-k-ocd', 'Osteochondritis dissecans', 'Stable or unstable, drilling, fixation, lost fragment', 'scopy-ocd-guide']
+    ])
   ] }
 ];
 
