@@ -39,10 +39,14 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
   ] },
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
-    { to: '/tools?s=calculators', label: 'Calculators & scores', icon: 'Calculator' },
-    { to: '/classifications', label: 'Classifications', icon: 'ListTree' },
-    { to: '/checklists', label: 'Checklists', icon: 'CircleCheck' },
-    { to: '/tools?s=trauma', label: 'Trauma tools', icon: 'Bone' }
+    { to: '/tools', label: 'All tools (search)', icon: 'Search' },
+    { to: '/tools?a=arthroplasty', label: 'Arthroplasty tools', icon: 'Bone' },
+    { to: '/tools?a=arthroscopy', label: 'Arthroscopy tools', icon: 'ScanLine' },
+    { to: '/tools?a=trauma', label: 'Trauma tools', icon: 'Siren' },
+    { to: '/tools?a=general', label: 'General risk scores', icon: 'Calculator' },
+    { to: '/tools?t=calc', label: 'Calculators & scores', icon: 'Calculator' },
+    { to: '/tools?t=cls', label: 'Classifications', icon: 'ListTree' },
+    { to: '/tools?t=chk', label: 'Checklists', icon: 'CircleCheck' }
   ] },
   { id: 'me', title: 'My Library', icon: 'Bookmark', items: [
     { to: '/saved', label: 'Bookmarks & offline', icon: 'Bookmark' },

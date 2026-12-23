@@ -2,6 +2,7 @@ import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
 import { CHECKLISTS } from '../content/checklists';
+import { toolAreaLabel } from '../content/toolIndex';
 import { VIDEOS } from '../content/videos';
 import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP } from '../content';
 import { CURRICULUM } from '../content/curriculum';
@@ -19,7 +20,7 @@ const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 
   .replace(/\bx ray(s?)\b/g, 'xray$1').replace(/\b(pre|post|intra) op(?=[a-z]*\b)/g, '$1op').replace(/\bstop bang\b/g, 'stopbang');
 
 /** Short forms and everyday names of the tools. The title already counts. */
-const TOOL_NAMES: Record<string, string[]> = {
+export const TOOL_NAMES: Record<string, string[]> = {
   'scopy-knee-mri-read': ['knee mri checklist', 'knee mri order', 'read knee mri'],
   'kellgren-lawrence': ['kl', 'kl grade', 'kellgren', 'xray grade of oa'], ahlback: ['ahlback'], tonnis: ['tonnis'], 'arco-2019': ['arco', 'arco stage'], 'ficat-arlet': ['ficat'], outerbridge: ['cartilage grade'],
   crowe: ['ddh grade', 'dysplasia grade'], hartofilakidis: ['ddh grade', 'dysplasia grade'], dorr: ['femoral canal type'], aori: ['knee bone loss', 'bone loss', 'bone defect'], 'paprosky-acetabular': ['paprosky', 'cup bone loss', 'bone loss'], 'paprosky-femoral': ['paprosky', 'stem bone loss', 'bone loss'],
@@ -119,9 +120,9 @@ function build(): Doc[] {
       }
     }
   }
-  for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', kind: 'Calculator', aka: toolNames(c.id), id: c.id, title: c.title, sub: c.sub, to: `/tools/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} calculator score`) }));
-  for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', kind: 'Classification', aka: toolNames(c.id), id: `cls-${c.id}`, title: c.title, sub: c.sub, to: `/classifications/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
-  for (const c of CHECKLISTS) out.push(mk({ group: 'Tools', kind: 'Checklist', aka: toolNames(c.id), id: `chk-${c.id}`, title: c.title, sub: c.sub, to: `/checklists/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
+  for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', kind: 'Calculator', aka: toolNames(c.id), id: c.id, title: c.title, sub: `${toolAreaLabel('calc', c.id)} · ${c.sub}`, to: `/tools/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} calculator score`) }));
+  for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', kind: 'Classification', aka: toolNames(c.id), id: `cls-${c.id}`, title: c.title, sub: `${toolAreaLabel('cls', c.id)} · ${c.sub}`, to: `/classifications/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
+  for (const c of CHECKLISTS) out.push(mk({ group: 'Tools', kind: 'Checklist', aka: toolNames(c.id), id: `chk-${c.id}`, title: c.title, sub: `${toolAreaLabel('chk', c.id)} · ${c.sub}`, to: `/checklists/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
   for (const v of VIDEOS) out.push(mk({ group: 'Videos', kind: 'Video', id: `vid-${v.id}`, title: v.title, sub: v.by, to: `/videos?v=${v.id}`, primary: norm(v.title), secondary: norm(`${v.note} ${v.by} ${v.source} video`) }));
   for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', kind: 'Pathway', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', kind: 'Guideline', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));

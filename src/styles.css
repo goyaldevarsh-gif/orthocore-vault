@@ -1536,3 +1536,7 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 .cn-group, .cu-group { display: flex; align-items: center; gap: 7px; margin: 14px 0 4px; padding: 0 10px; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-d, var(--muted)); }
 .cu-group { padding: 0 2px; margin: 18px 0 8px; }
 .cn-l1 > li:first-child .cn-group { margin-top: 4px; }
+
+/* Tools home: search box and area sections */
+.search-box { width: 100%; box-sizing: border-box; padding: 11px 14px; margin: 4px 0 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; }
+.tools-area { margin-top: 18px; }
