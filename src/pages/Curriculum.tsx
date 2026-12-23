@@ -17,7 +17,7 @@ export function SectionRows({ bars }: { bars?: boolean }) {
   const { tally } = useProgress();
   return (
     <>
-      {GROUPS.map((g) => (
+      {GROUPS.filter((g) => CURRICULUM.some((s) => s.group === g.id)).map((g) => (
         <section key={g.id} aria-label={g.title}>
           <h3 className="cu-group"><Icon name={g.icon} size={15} />{g.title}</h3>
           <div className="list-card">
@@ -42,7 +42,7 @@ export function OverviewPage() {
   const live = PLACES.filter((p) => isLive(p.topic)).length;
   return (
     <div className="page">
-      <PageHead title="Master Curriculum" sub={`Two categories, Arthroplasty and Arthroscopy, with ${PLACES.length} topics. ${live} are ready to read, and more are added in batches.`} />
+      <PageHead title="Master Curriculum" sub={`${GROUPS.filter((g) => CURRICULUM.some((s) => s.group === g.id)).map((g) => g.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}, with ${PLACES.length} topics. ${live} are ready to read, and more are added in batches.`} />
       <SectionRows bars />
     </div>
   );

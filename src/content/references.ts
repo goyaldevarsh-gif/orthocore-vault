@@ -1,3 +1,4 @@
+import { TRAUMA_REFS } from './references-trauma';
 import type { Reference } from './types';
 
 /**
@@ -2662,5 +2663,7 @@ export const REFERENCES: Reference[] = [
     url: 'https://freitasrad.net/pages/Knee/Knee_check.php'
   }
 ];
+
+REFERENCES.push(...TRAUMA_REFS);
 
 export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

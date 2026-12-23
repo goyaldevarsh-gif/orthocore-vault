@@ -39,6 +39,7 @@ const PLACE = {
   scopyShoulderAnat: ['Shoulder Arthroscopy / Anatomy for the arthroscopist', 'Arthroscopy'],
   scopyShoulderAssess: ['Shoulder Arthroscopy / Assessment', 'Arthroscopy'],
   scopyShoulderImaging: ['Shoulder Arthroscopy / Imaging', 'Arthroscopy'],
+  traumaCasualty: ['Casualty and Emergency / Initial assessment', 'Trauma'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
@@ -87,7 +88,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

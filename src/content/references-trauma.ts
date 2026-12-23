@@ -1,0 +1,40 @@
+import type { Reference } from './types';
+
+/** References for the trauma track. Page numbers are left out where our copy of the book has none we could check. */
+const RG = (n: number, title: string, authors: string): Reference => ({
+  id: `rg10-ch${n}`, short: `Rockwood & Green 10e, ch. ${n}`, kind: 'textbook', year: 2025,
+  citation: `${authors}. ${title}. In: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA, eds. Rockwood and Green’s Fractures in Adults. 10th ed. Wolters Kluwer; 2025: chapter ${n}.`
+});
+const MC = (n: number, title: string): Reference => ({
+  id: `mcrae4-c${n}`, short: `McRae 4e, ch. ${n}`, kind: 'textbook', year: 2024,
+  citation: `${title}. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter ${n}.`
+});
+const AO = (id: string, short: string, title: string): Reference => ({
+  id, short, kind: 'textbook', year: 2017,
+  citation: `${title}. In: Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017.`
+});
+
+export const TRAUMA_REFS: Reference[] = [
+  RG(7, 'Imaging considerations in orthopaedic trauma', 'Dynako J, Joseph NM, Rickets C, Mamczak CN'),
+  RG(10, 'Principles of nonoperative management of fractures', 'Ollivere BJ, Duckworth AD'),
+  RG(11, 'Principles of external fixation', 'Watson JT'),
+  RG(12, 'Principles and biomechanics of internal fixation', 'Bishop JA, Goodnough LH, Gardner MJ'),
+  RG(14, 'Management of the multiply injured patient', 'Brahmbhatt TS, Vallier HA'),
+  RG(16, 'Classification and initial management of open fractures', 'Ferguson J, Govaert G, McNally M'),
+  RG(17, 'Acute compartment syndrome', 'Harvey EJ, Bernstein M, Duckworth AD'),
+  RG(18, 'Principles of mangled extremity management', 'Johnson JL, Gaski GE'),
+  RG(19, 'Soft tissue coverage for injuries and fractures', 'Khan U, Kelly MB, O’Grady E, Al-Hourani K'),
+  RG(20, 'Principles of nerve injuries and their management', 'Hems TEJ'),
+  RG(21, 'Limb amputation after trauma', 'Penn-Barwell JG, Kendrew JM, McVie JL, Sargeant ID, Rowlands TK'),
+  RG(26, 'Venous thromboembolism in patients with skeletal trauma', 'Schneider PS'),
+  RG(28, 'Perioperative pain management of fractures', 'Miller A, Flanagan CD, Mir H'),
+  RG(29, 'Osteomyelitis and other orthopaedic infections', 'Panteli M, Giannoudis PV'),
+  RG(30, 'Principles of nonunion and bone defect treatment', 'Ricci WM, Ollivere BJ'),
+  RG(31, 'Principles of malunion treatment', 'Brinker MR, O’Connor DP, Warner SJ'),
+  MC(2, 'Management of the injured patient'),
+  MC(3, 'Limb-threatening injuries'),
+  MC(4, 'Closed management of fractures'),
+  MC(15, 'Pelvis'),
+  MC(14, 'Spine'),
+  AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
+];
