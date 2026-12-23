@@ -22,7 +22,6 @@ export const SCOPY_VIDEOS_NEXT: Video[] = [
   v('eats-slap-anchor', 'Type II SLAP repair with suture anchors', 'Hamula M et al., 2017', '5766350', 'Lateral position; landmarks drawn first', 'shoulder-slap'),
   v('eats-biceps-supra', 'Suprapectoral biceps tenodesis, arthroscopic', 'Pratte T et al., 2022', '9520008', 'Narrated, four portals, right shoulder', 'shoulder-biceps'),
   v('eats-biceps-length', 'Biceps tenodesis at the right length and tension', 'Rao AJ et al., 2017', '5709792', 'Left shoulder, lateral position', 'shoulder-biceps'),
-  v('est-sad', 'Subacromial decompression and acromioplasty', 'Chalmers PN, Romeo AA (Rush University), 2016', '6145625', 'One video with the article. Checked by the article title and the attached file name only', 'shoulder-subacromial', JBJS),
   v('eats-capsule-360', 'Frozen shoulder: 360° capsular release', 'Cutbush K et al., 2021', '8084753', 'Right shoulder, lateral position; posterior then anterior view', 'shoulder-capsular-release'),
   v('est-capsule-kim', 'Capsular release for a stiff shoulder, in three parts', 'Kim YS et al., 2015', '6221416', 'Rotator interval, anterior capsule, inferior capsule', 'shoulder-capsular-release', JBJS),
   v('eats-chl', 'Coracohumeral ligament release for frozen shoulder', 'Hagiwara Y et al., 2018', '5785948', 'Beach chair, viewed only from behind', 'shoulder-capsular-release'),

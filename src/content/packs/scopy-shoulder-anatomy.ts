@@ -118,7 +118,8 @@ export const scopyShoulderAnatomy = pack({
         ['The quadrilateral space is bounded by teres minor above, teres major below, long head of triceps inside and humeral shaft outside. The posterior circumflex artery passes through it with the axillary nerve.', 'DeLee ch. 42.']
       ),
       warn('Know where the nerve lies before you pick up a drill or a retractor. Nerve injury is not seen on the monitor.'),
-      link('/topic/scopy-shoulder-stability-guide', 'How the shoulder stays stable and moves')
+      link('/topic/scopy-shoulder-stability-guide', 'How the shoulder stays stable and moves'),
+      link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The bursa and arch as seen at arthroscopy')
     ] }
   ]
 });
@@ -402,7 +403,8 @@ export const scopyShoulderPain = pack({
       ),
       link('/topic/scopy-instability-exam-guide', 'Instability examination'),
       link('/topic/scopy-cuff-exam-guide', 'Cuff and impingement examination'),
-      link('/topic/scopy-biceps-slap-exam-guide', 'Biceps, SLAP and AC examination')
+      link('/topic/scopy-biceps-slap-exam-guide', 'Biceps, SLAP and AC examination'),
+      link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The arthroscopic view of the space under the acromion')
     ] },
     { id: 'examine', title: 'Look, feel, move', blocks: [
       facts(

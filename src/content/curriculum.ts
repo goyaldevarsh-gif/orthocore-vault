@@ -228,6 +228,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-cuff-mri', 'Rotator cuff on MRI', 'Tendinosis, partial and full tears, retraction, fat, tangent sign, subscapularis', 'scopy-cuff-mri-guide'],
       ['scopy-s-labrum-mri', 'Labrum, SLAP, HAGL and pulley on MRI', 'Normal variants, SLAP types, Bankart family, HAGL, interval, biceps', 'scopy-labrum-mri-guide'],
       ['scopy-s-bone-loss', 'Glenoid bone loss and Hill-Sachs', 'CT methods, percent of glenoid, inverted pear, on-track and off-track', 'scopy-bone-loss-guide']
+    ]),
+    cat('scopy-shoulder-setup', 'Set-up and survey', [
+      ['scopy-s-position', 'Shoulder set-up: positions, traction, pressure', 'Lateral or beach chair, arm position, nerve and brain risks, pump pressure', 'scopy-shoulder-positioning-guide'],
+      ['scopy-s-diagnostic', 'Diagnostic glenohumeral arthroscopy', 'Portals, survey order, normal variants, SLAP and Bankart on the monitor', 'scopy-shoulder-diagnostic-guide'],
+      ['scopy-s-subacromial', 'Subacromial space: entry, bursa, decompression', 'Entry, bursa, cuff from above, arm position, decompression steps', 'scopy-subacromial-guide']
     ])
   ] }
 ];
