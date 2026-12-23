@@ -41,7 +41,8 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
     { to: '/tools?s=calculators', label: 'Calculators & scores', icon: 'Calculator' },
     { to: '/classifications', label: 'Classifications', icon: 'ListTree' },
-    { to: '/checklists', label: 'Checklists', icon: 'CircleCheck' }
+    { to: '/checklists', label: 'Checklists', icon: 'CircleCheck' },
+    { to: '/tools?s=trauma', label: 'Trauma tools', icon: 'Bone' }
   ] },
   { id: 'me', title: 'My Library', icon: 'Bookmark', items: [
     { to: '/saved', label: 'Bookmarks & offline', icon: 'Bookmark' },

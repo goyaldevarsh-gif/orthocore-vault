@@ -51,13 +51,15 @@ export interface Calculator {
   figures?: { src: string; caption: string; credit: string }[];
 }
 
+/** Groups on the Trauma tools side of the Tools page; the others belong to arthroplasty. */
+export const TRAUMA_CALC_GROUPS: CalcGroup[] = ['trauma', 'imaging', 'fixation', 'spine', 'oncology', 'clinic'];
 export const CALC_GROUPS: { id: CalcGroup; title: string }[] = [
   { id: 'knee', title: 'Knee replacement' },
   { id: 'hip', title: 'Hip replacement' },
   { id: 'infection', title: 'Infection' },
   { id: 'periop', title: 'Perioperative and risk' },
   { id: 'scores', title: 'Outcome scores (type in the total)' },
-  { id: 'trauma', title: 'Trauma and emergency' },
+  { id: 'trauma', title: 'Trauma, infection and emergency' },
   { id: 'spine', title: 'Spine' },
   { id: 'fixation', title: 'Fixation and reduction' },
   { id: 'oncology', title: 'Oncology' },
@@ -108,9 +110,9 @@ export function mirels(v: Values): CalcResult | null {
   const ids = ['site', 'pain', 'lesion', 'size'];
   if (!allSet(v, ids)) return null;
   const t = sum(v, ids);
-  if (t >= 9) return { value: `Mirels ${t}`, headline: 'Prophylactic fixation is indicated', tone: 'warn', lines: ['Score 9 or more: high fracture risk. Plan fixation, then radiotherapy.'] };
-  if (t === 8) return { value: `Mirels ${t}`, headline: 'Borderline: clinical judgement', tone: 'op', lines: ['Score 8: consider fixation, especially for the peritrochanteric femur or with functional pain.'] };
-  return { value: `Mirels ${t}`, headline: 'Non-operative care with radiotherapy', tone: 'ok', lines: ['Score 7 or less: low fracture risk. Radiotherapy and observation.'] };
+  if (t >= 9) return { value: `Mirels ${t}`, headline: 'High fracture risk: prophylactic fixation', tone: 'warn', lines: ['Score 9 or more. Plan fixation before radiotherapy.'] };
+  if (t === 8) return { value: `Mirels ${t}`, headline: 'High fracture risk in the textbooks: fixation recommended', tone: 'warn', lines: ['Apley and Essential Orthopedics both advise prophylactic fixation from a score of 8. In Mirels’ original paper 8 is borderline, so use judgement, especially for the peritrochanteric femur or functional pain.'] };
+  return { value: `Mirels ${t}`, headline: 'Lower fracture risk: radiotherapy and observation', tone: 'ok', lines: ['Score 7 or less. Reassess if pain or the lesion changes.'] };
 }
 
 // ---------------------------------------------------------------- Ottawa knee rule
@@ -601,7 +603,8 @@ const CORE_CALCULATORS: Calculator[] = [
       ] }
     ],
     compute: mess, refs: ['johansen-mess-1990', 'boast-open-2017'],
-    caveat: 'Later studies found that injury severity scores like MESS predict amputation poorly. They support a decision, they do not make it.'
+    caveat: 'Later studies found that injury severity scores like MESS predict amputation poorly. They support a decision, they do not make it.',
+    check: ['Points, categories and the doubling rule for ischaemia over 6 hours checked against the MESS table in a free-text reproduction of Johansen 1990 (PMC3415969, Table 1) on 2026-12-23. The score of 7 or more is the original paper’s cut-off.']
   },
   {
     id: 'gustilo', title: 'Gustilo–Anderson open fracture grade', sub: 'Answer three questions to grade the injury', group: 'trauma',
@@ -612,7 +615,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('cover', 'Periosteal stripping, with exposed bone that will need a flap?', undefined, (v) => v.highEnergy === 1 && v.vascular === 0)
     ],
     compute: gustilo, refs: ['gustilo-1976', 'gustilo-1984', 'boast-open-2017'],
-    caveat: 'Interobserver agreement is only moderate. Grade at the first debridement, not from the ED photo.'
+    caveat: 'Interobserver agreement is only moderate. Grade at the first debridement, not from the ED photo.',
+    check: ['Grades read in McRae 4e, chapter 3, Table 3.1 (p. 42): I under 1 cm, II 1 to 10 cm, III over 10 cm or any size with high energy, crush or gross contamination; A, B and C as in the table.']
   },
   {
     id: 'ottawa-ankle', title: 'Ottawa ankle and foot rules', sub: 'Does this ankle injury need an X-ray?', group: 'imaging',
@@ -634,10 +638,11 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'icp', kind: 'number', label: 'Compartment pressure', unit: 'mmHg' }
     ],
     compute: deltaP, refs: ['mcqueen-1996'],
-    caveat: 'Under anaesthesia the diastolic pressure falls, so use the pre-operative value when you can.'
+    caveat: 'Under anaesthesia the diastolic pressure falls, so use the pre-operative value when you can.',
+    check: ['ΔP above 30 mmHg read in McRae 4e (p. 45 and chapter 3). ΔP is diastolic pressure minus compartment pressure.']
   },
   {
-    id: 'lrinec', title: 'LRINEC score', sub: 'Laboratory risk of necrotising fasciitis', group: 'infection',
+    id: 'lrinec', title: 'LRINEC score', sub: 'Laboratory risk of necrotising fasciitis', group: 'trauma',
     fields: [
       { id: 'crp', kind: 'number', label: 'CRP', unit: 'mg/L' },
       { id: 'wbc', kind: 'number', label: 'White cell count', unit: '×10⁹/L', step: 0.1 },
@@ -647,10 +652,11 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'glu', kind: 'number', label: 'Glucose', unit: 'mmol/L', step: 0.1, help: '10 mmol/L is 180 mg/dL' }
     ],
     compute: lrinec, refs: ['wong-lrinec-2004'],
-    caveat: 'Validation studies show poor sensitivity. Necrotising fasciitis is a clinical diagnosis confirmed at surgery.'
+    caveat: 'Validation studies show poor sensitivity. Necrotising fasciitis is a clinical diagnosis confirmed at surgery.',
+    check: ['Thresholds and points checked on 2026-12-23 against Wong 2004 Table 2 as reproduced in PMC2704167: CRP 150 or more = 4; WBC 15 to 25 = 1, over 25 = 2; Hb 11 to 13.5 = 1, under 11 = 2; sodium under 135 = 2; creatinine over 141 µmol/L = 2; glucose over 10 mmol/L = 1.']
   },
   {
-    id: 'kocher', title: 'Kocher criteria: septic hip in a child', sub: 'Septic arthritis versus transient synovitis', group: 'infection',
+    id: 'kocher', title: 'Kocher criteria: septic hip in a child', sub: 'Septic arthritis versus transient synovitis', group: 'trauma',
     fields: [
       YES('nwb', 'Unable to bear weight?'),
       YES('fever', 'History of fever (over 38.5 °C)?'),
@@ -658,7 +664,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('wbc', 'White cell count over 12 ×10⁹/L?')
     ],
     compute: kocher, refs: ['kocher-1999'],
-    caveat: 'Many units add CRP over 20 mg/L as a fifth predictor (Caird 2006).'
+    caveat: 'Many units add CRP over 20 mg/L as a fifth predictor (Caird 2006).',
+    check: ['Two criteria = 40% and all four = 99.6%, read in Apley 10e (paediatric hip chapter). The other probabilities (0.2, 3.0, 93.1%) are from Kocher 1999 and are not in the books.']
   },
   {
     id: 'cts6', title: 'CTS-6: carpal tunnel syndrome', sub: 'Six clinical findings, no nerve studies needed', group: 'clinic',
@@ -671,7 +678,7 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('tinel', 'Positive Tinel sign over the carpal tunnel, tingling into median digits?')
     ],
     compute: cts6, refs: ['graham-cts6-2006', 'aaos-cts-2024'], topic: 'carpal-tunnel',
-    check: ['Point weights and the cut-off of 12 from Graham 2006; AAOS 2024 endorses CTS-6 for diagnosis.'],
+    check: ['Six point weights (3.5, 4, 5, 4, 5, 4.5) and the cut-off of 12 or more checked on 2026-12-23 in an open-access paper that reproduces Graham 2006 (PMC11770202). AAOS 2024 endorses CTS-6 for diagnosis.'],
     caveat: 'Scores of 12 or more were associated with a high probability of CTS in the derivation study. A clinical aid, not a substitute for examination.'
   },
   {
@@ -687,7 +694,7 @@ const CORE_CALCULATORS: Calculator[] = [
         { label: 'Intact', value: 0 }, { label: 'Suspected or indeterminate', value: 2 }, { label: 'Injured', value: 3 }] }
     ],
     compute: tlics, refs: ['vaccaro-tlics-2005'],
-    check: ['Thresholds 3 / 4 / 5 match Vaccaro 2005 Table 5; many units now use the AO Spine thoracolumbar system alongside it.']
+    check: ['Points for every row read in McRae 4e, chapter 14, Box 14.4 (p. 317): burst 2, translation or rotation 3, distraction 4; nerve root 2, complete cord 2, incomplete cord 3, cauda equina 3; PLC indeterminate 2, injured 3. 3 or less usually non-operative, 5 or more usually operative.']
   },
   {
     id: 'asia', title: 'ASIA Impairment Scale (AIS)', sub: 'Grade a spinal cord injury A to E (ISNCSCI)', group: 'spine',
@@ -720,17 +727,19 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'post', kind: 'choice', label: 'Posterolateral involvement', help: 'Facet, pedicle or costovertebral joint fracture or tumour replacement.', options: [
         { label: 'Bilateral', value: 3 }, { label: 'Unilateral', value: 1 }, { label: 'None', value: 0 }] }
     ],
-    compute: sins, refs: ['fisher-sins-2010']
+    compute: sins, refs: ['fisher-sins-2010'],
+    check: ['Six components and their points checked on 2026-12-23 against the Fisher 2010 table as reproduced in PMC6761912: location 3/2/1/0, mechanical pain 3, lytic 2, subluxation 4, collapse over 50% = 3, posterolateral bilateral = 3 and unilateral = 1; bands 0 to 6, 7 to 12, 13 to 18.']
   },
   {
     id: 'c-spine', title: 'Canadian C-spine rule', sub: 'Who needs neck imaging after trauma', group: 'imaging',
     fields: [
-      YES('high', 'Any high-risk factor?', 'Age 65 or over; dangerous mechanism (fall from 1 m or 5 stairs, axial load to head, high-speed or rollover crash, ejection, motorised recreational vehicle, bicycle collision); or paraesthesia in the limbs.'),
+      YES('high', 'Any high-risk factor?', 'Age 65 or over; dangerous mechanism (fall from 3 feet (about 1 m) or 5 stairs, axial load to head, high-speed or rollover crash, ejection, motorised recreational vehicle, bicycle collision); or paraesthesia in the limbs.'),
       YES('low', 'Any low-risk factor that allows safe range-of-motion testing?', 'Simple rear-end car crash, sitting up in the emergency department, walked at any time, delayed onset of neck pain, or no midline cervical tenderness.', (v) => v.high === 0),
       YES('rot', 'Can the patient actively rotate the neck 45° to the left and to the right?', undefined, (v) => v.high === 0 && v.low === 1)
     ],
     compute: ccr, refs: ['stiell-ccr-2001'],
-    caveat: 'Only for alert (GCS 15), stable adults with neck trauma. Not for under 16s, penetrating trauma, known spine disease or new paralysis.'
+    caveat: 'Only for alert (GCS 15), stable adults with neck trauma. Not for under 16s, penetrating trauma, known spine disease or new paralysis.',
+    check: ['High-risk factors, low-risk factors and the 45° rotation test checked on 2026-12-23 against a Radiopaedia summary of Stiell 2001. Dangerous mechanism uses 3 feet (about 1 m) or 5 stairs.']
   },
   {
     id: 'tad', title: 'Tip–apex distance (TAD)', sub: 'Lag screw position in trochanteric fractures', group: 'fixation',
@@ -741,7 +750,8 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'dlat', kind: 'number', label: 'Dlat: screw shaft diameter on lateral view', unit: 'mm', step: 0.1 },
       { id: 'dtrue', kind: 'number', label: 'Dtrue: true screw diameter', unit: 'mm', step: 0.1 }
     ],
-    compute: tad, refs: ['baumgaertner-1995']
+    compute: tad, refs: ['baumgaertner-1995'],
+    check: ['TAD under 25 mm read in McRae 4e, chapter 17 (Fig. 17.22). The formula is Baumgaertner 1995.']
   },
   {
     id: 'drf-check', title: 'Distal radius: acceptable reduction?', sub: 'AAOS/ASSH thresholds by age', group: 'fixation',
@@ -756,7 +766,8 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'size', kind: 'choice', label: 'Size (fraction of cortical width)', options: [{ label: 'Under 1/3', value: 1 }, { label: '1/3 to 2/3', value: 2 }, { label: 'Over 2/3', value: 3 }] }
     ],
     compute: mirels, refs: ['mirels-1989'],
-    caveat: 'Specificity is low, so some fixed lesions would not have fractured. Discuss in the oncology MDT.'
+    caveat: 'Specificity is low, so some fixed lesions would not have fractured. Discuss in the oncology MDT.',
+    check: ['Scores read in Apley 10e (Table 9.6, p. 222) and Essential Orthopedics (Table 16, p. 245). Both books say fixation is advised from 8; the original paper’s 9 is shown as well.']
   },
   {
     id: 'ottawa-knee', title: 'Ottawa knee rule', sub: 'Does this acute knee injury need an X-ray?', group: 'imaging',
@@ -768,7 +779,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('weight', 'Unable to bear weight both immediately and in the emergency department?', 'Four steps, whether or not limping.')
     ],
     compute: ottawaKnee, refs: ['stiell-ottawa-knee-1997'],
-    caveat: 'Derived and validated for acute knee injuries in adults. Check the paper for the exclusion criteria before relying on it in other settings.'
+    caveat: 'Derived and validated for acute knee injuries in adults. Check the paper for the exclusion criteria before relying on it in other settings.',
+    check: ['Five criteria checked on 2026-12-23 against the RACGP summary of Stiell 1996: age 55 or over, isolated patellar tenderness, fibular head tenderness, cannot flex to 90°, cannot take four steps.']
   },
   {
     id: 'wells-dvt', title: 'Wells score for DVT', sub: 'Pre-test probability of deep vein thrombosis', group: 'periop',
@@ -800,7 +812,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('rknee', 'Right knee extends more than 10° past straight?'),
       YES('palms', 'Palms flat on the floor with knees straight?')
     ],
-    compute: beighton, refs: ['beighton-1973', 'malfait-eds-2017']
+    compute: beighton, refs: ['beighton-1973', 'malfait-eds-2017'],
+    check: ['Five items per side and the 2017 age cut-offs (6, 5, 4) checked on 2026-12-23 against a table of the 2017 hEDS criteria (PMC6134354).']
   },
   {
     id: 'nhfs', title: 'Nottingham Hip Fracture Score', sub: '30-day mortality risk after hip fracture surgery', group: 'trauma',
@@ -814,7 +827,7 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('malig', 'Malignancy (active or within the past 20 years)?')
     ],
     compute: nhfs, refs: ['maxwell-nhfs-2008'], topic: 'neck-of-femur-fracture',
-    check: ['Confirm Hb and comorbidity thresholds against Maxwell 2008 full text (three secondary reproductions agree on the points but word two thresholds differently).']
+    check: ['Points read on 2026-12-23 in an open-access NHFS validation paper (PMC7497295): age 66 to 85 = 3, 86 or over = 4; male, Hb 100 g/L or less, AMTS 6 or less, institution, two or more comorbidities, malignancy in the past 20 years = 1 each; maximum 10. Mortality there: 2.0% (0 to 4), 5.6% (5 to 6), 7.1% (7 to 10) in hospital.']
   },
   {
     id: 'cpak', title: 'CPAK: coronal plane alignment of the knee', sub: 'Pre-operative phenotype from two long-leg angles', group: 'knee',
