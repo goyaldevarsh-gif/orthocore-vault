@@ -17,8 +17,6 @@ const SAME = 'Channel read on another video of the same series.';
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
-  v('eats-pcl-double', 'Double-bundle PCL reconstruction with autograft', 'Ponzo N et al., 2018', '6153390', 'Femoral tunnels first, left knee', 'knee-pcl'),
-  v('eats-pcl-quad', 'Quadriceps tendon autograft for PCL reconstruction', 'Germon V et al., 2023', '10265690', 'Transseptal and posteromedial portals, right knee. Open-access licence CC BY', 'knee-pcl'),
   v('eats-oats', 'Osteochondral autograft transfer (OATS), arthroscopic', 'Rowland R et al., 2019', '6713909', 'Defect on the medial femoral condyle, harvest from the sulcus terminalis', 'knee-cartilage'),
   v('eats-microfracture', 'Microfracture of a tibial plateau defect', 'Wang KC et al., 2017', '5793087', 'With a lateral meniscal tear and a cartilage adjunct', 'knee-cartilage'),
   v('eats-mpfl-allograft', 'MPFL reconstruction with allograft, double bundle', 'Rosinski A et al., 2019', '6552203', 'Scans, then the operation, right knee', 'knee-patella'),

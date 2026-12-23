@@ -185,6 +185,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-acl-allinside', 'All-inside ACL and ACL repair', 'Sockets, closed loops, length rule; repair of proximal tears', 'scopy-acl-allinside-guide'],
       ['scopy-k-acl-revision', 'Revision ACL', 'Why it failed, work-up, staging, results', 'scopy-acl-revision-guide'],
       ['scopy-k-acl-child', 'ACL tear in a growing child', 'Technique by skeletal age, growth risk', 'scopy-acl-child-guide']
+    ]),
+    cat('scopy-knee-pcl', 'PCL and multiligament', [
+      ['scopy-k-pcl', 'PCL: treat or reconstruct, and how', 'Grading, who needs surgery, transtibial, inlay, all-inside, rehab', 'scopy-pcl-guide'],
+      ['scopy-k-corners-surgery', 'Corner surgery: outer and inner', 'Posterolateral corner, MCL and posteromedial corner reconstruction', 'scopy-corners-surgery-guide'],
+      ['scopy-k-multiligament', 'The multiligament knee', 'Vessels and nerves, timing, order of surgery, staging', 'scopy-multiligament-guide']
     ])
   ] }
 ];
