@@ -15,8 +15,6 @@ const w = (id: string, title: string, by: string, source: string, url: string, a
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
   /* Shoulder */
-  v('eats-rc-doublerow', 'Double-row repair of a partial rotator cuff tear', 'Salem H et al., 2018', '5989650', 'Beach chair, microfracture of the tuberosity, left shoulder', 'shoulder-rotator-cuff'),
-  v('eats-rc-pasta', 'Repair of a partial articular tear (PASTA) through a bursal split', 'Manoharan A et al., 2021', '8185807', 'Lateral position with traction', 'shoulder-rotator-cuff'),
   v('eats-bankart', 'Knotless Bankart repair with all-suture anchors', 'Lacheta L et al., 2019', '6624186', 'Left shoulder, beach chair, three anchors, step by step', 'shoulder-instability'),
   v('eats-slap2', 'Repair of a type II SLAP lesion in an overhead athlete', 'Stetson WB et al., 2019', '6714522', 'Right shoulder viewed from behind', 'shoulder-slap'),
   v('eats-slap-anchor', 'Type II SLAP repair with suture anchors', 'Hamula M et al., 2017', '5766350', 'Lateral position; landmarks drawn first', 'shoulder-slap'),

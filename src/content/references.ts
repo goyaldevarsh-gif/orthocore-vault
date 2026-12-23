@@ -2215,6 +2215,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Pedowitz RA. Arthroscopic knot tying. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 1, pp. 1–11.'
   },
   {
+    id: 'aana-shoulder-ch5', short: 'AANA Shoulder, ch. 5', kind: 'textbook', year: 2016,
+    citation: 'Burks RT, Robins RJ. Arthroscopic single-row rotator cuff repair. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 5, pp. 49–60.'
+  },
+  {
+    id: 'aana-shoulder-ch12', short: 'AANA Shoulder, ch. 12', kind: 'textbook', year: 2016,
+    citation: 'Burkhart SS, Denard PJ. Arthroscopic linked double-row rotator cuff repair. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 12, pp. 133–145.'
+  },
+  {
     id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
     citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
   },
