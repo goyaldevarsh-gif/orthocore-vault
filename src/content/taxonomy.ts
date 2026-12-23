@@ -17,6 +17,7 @@ export const CATEGORIES: Category[] = [
   // Cold: subspecialties
   { id: 'sports', area: 'cold', title: 'Arthroscopy & Sports Medicine', subtitle: 'ACL · PCL · Meniscus · Shoulder · Cartilage', icon: 'Activity', regions: ['Knee', 'Shoulder', 'Cartilage'] },
   { id: 'hip-arthroplasty', area: 'cold', title: 'Hip Arthroplasty', subtitle: 'Osteoarthritis and replacement · Avascular necrosis', icon: 'CircleDot', regions: ['Hip'] },
+  { id: 'trauma-track', area: 'cold', title: 'Trauma', subtitle: 'Casualty · Splints · Fractures · Children · Spine', icon: 'Siren', regions: ['Trauma'] },
   { id: 'arthroscopy', area: 'cold', title: 'Arthroscopy', subtitle: 'Knee and shoulder scopy · Equipment · Techniques', icon: 'Microscope', regions: ['Arthroscopy', 'Knee', 'Shoulder'] },
   { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee'] },
   { id: 'shoulder-elbow', area: 'cold', title: 'Shoulder & Elbow', subtitle: 'Rotator cuff · Instability · Arthroplasty', icon: 'PersonStanding', regions: ['Shoulder', 'Elbow'] },

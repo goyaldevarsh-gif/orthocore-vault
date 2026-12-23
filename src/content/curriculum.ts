@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -228,6 +228,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-cuff-mri', 'Rotator cuff on MRI', 'Tendinosis, partial and full tears, retraction, fat, tangent sign, subscapularis', 'scopy-cuff-mri-guide'],
       ['scopy-s-labrum-mri', 'Labrum, SLAP, HAGL and pulley on MRI', 'Normal variants, SLAP types, Bankart family, HAGL, interval, biceps', 'scopy-labrum-mri-guide'],
       ['scopy-s-bone-loss', 'Glenoid bone loss and Hill-Sachs', 'CT methods, percent of glenoid, inverted pear, on-track and off-track', 'scopy-bone-loss-guide']
+    ])
+  ] }
+  ,/* ---------- Trauma ---------- */
+  { id: 'trauma-casualty', group: 'trauma', no: '01', title: 'Casualty and Emergency', icon: 'Siren', categories: [
+    cat('trauma-initial', 'Initial assessment', [
+      ['trauma-t-primary', 'Primary survey: xABCDE', 'The first minutes of major trauma, in order', 'trauma-primary-survey-guide'],
+      ['trauma-t-shock', 'Shock, blood and the lethal triad', 'Types of shock, fluids and blood, what keeps bleeding going', 'trauma-shock-resuscitation-guide'],
+      ['trauma-t-secondary', 'Secondary and tertiary survey', 'AMPLE, head to toe, log roll, clearing the neck', 'trauma-secondary-survey-guide'],
+      ['trauma-t-pelvis', 'Pelvic binder and pelvic bleeding', 'Binder at the trochanters, then packing or embolisation', 'trauma-pelvic-binder-guide']
     ])
   ] }
 ];
