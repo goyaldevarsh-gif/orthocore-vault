@@ -7,11 +7,16 @@ import { MISTAKES } from './mistakes';
 import { PLACE_OF_PAGE, RULES_OF_PAGE } from './curriculum';
 import { VISIBLE_TOPIC_IDS } from './scope';
 import { PACKS } from './packs';
+import { VIDEOS } from './videos';
 import type { Block } from './types';
 
 const blocksOf = (t: (typeof TOPICS)[number]): Block[] => (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])]);
 
 describe('content integrity', () => {
+  it('videos are plain https links with a maker, each used once', () => {
+    for (const k of ['id', 'url'] as const) expect(new Set(VIDEOS.map((v) => v[k])).size).toBe(VIDEOS.length);
+    for (const v of VIDEOS) { expect(v.url, v.id).toMatch(/^https:\/\//); expect(v.by && v.source, v.id).toBeTruthy(); expect(v.topics.length, v.id).toBeGreaterThan(0); }
+  });
   it('topic ids are unique', () => {
     expect(new Set(TOPICS.map((t) => t.id)).size).toBe(TOPICS.length);
   });

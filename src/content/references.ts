@@ -1318,6 +1318,31 @@ export const REFERENCES: Reference[] = [
   {
     id: 'insall-6e-ch83', short: 'Insall & Scott, ch. 83', kind: 'textbook', year: 2018,
     citation: 'Maung CN, Nazemzadeh M. Spinal or general anesthesia? In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 83.'
+  },
+  {
+    id: 'zagra-2022-hipspine', short: 'Zagra, EFORT Open Rev 2022', kind: 'review', year: 2022,
+    citation: 'Zagra L, Benazzo F, Dallari D, Falez F, Solarino G, D’Apolito R, Castelli CC. Current concepts in hip-spine relationships: making them practical for total hip arthroplasty. EFORT Open Rev. 2022;7(1):59-69. doi:10.1530/EOR-21-0082.',
+    url: 'https://doi.org/10.1530/EOR-21-0082'
+  },
+  {
+    id: 'vigdorchik-2021-hipspine', short: 'Vigdorchik, Bone Joint J 2021', kind: 'review', year: 2021,
+    citation: 'Vigdorchik JM, Sharma AK, Buckland AJ, Elbuluk AM, Eftekhary N, Mayman DJ, Carroll KM, Jerabek SA. The Hip-Spine Classification in total hip arthroplasty. Bone Joint J. 2021;103-B(7 Supple B):17-24. doi:10.1302/0301-620X.103B7.BJJ-2020-2448.R2.',
+    url: 'https://doi.org/10.1302/0301-620X.103B7.BJJ-2020-2448.R2'
+  },
+  {
+    id: 'eor-2023-spinopelvic', short: 'EFORT Open Rev 2023, spinopelvic', kind: 'review', year: 2023,
+    citation: 'Spinopelvic challenges in primary total hip arthroplasty. EFORT Open Rev. 2023;8(5):298-312. doi:10.1530/EOR-23-0049.',
+    url: 'https://doi.org/10.1530/EOR-23-0049'
+  },
+  {
+    id: 'ambrus-2023-spinopelvic', short: 'Ambrus, Medicina 2023', kind: 'review', year: 2023,
+    citation: 'Ambrus R, Douša P, Almási J, Šteňo B. Current concepts in diagnosis and management of patients undergoing total hip replacement with concurrent disorders of spinopelvic anatomy: a narrative review. Medicina (Kaunas). 2023;59(9):1591. doi:10.3390/medicina59091591. Open access, CC BY 4.0.',
+    url: 'https://doi.org/10.3390/medicina59091591'
+  },
+  {
+    id: 'gordon-2024-calcar', short: 'Gordon, J Orthop 2024', kind: 'review', year: 2024,
+    citation: 'Gordon D, Cardenas JM, Fawley D, Kitziger KJ, Gladnick BP. Mitigating calcar fracture risk with automated impaction during total hip arthroplasty. J Orthop. 2024;59:64-67. doi:10.1016/j.jor.2024.08.002.',
+    url: 'https://doi.org/10.1016/j.jor.2024.08.002'
   }
 ];
 

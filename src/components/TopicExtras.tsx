@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { TOPIC_MAP, type Topic } from '../content';
 import { MISTAKES } from '../content/mistakes';
+import { videosOf } from '../content/videos';
 import { pagesOf, PLACE_OF_PAGE } from '../content/curriculum';
 import { toggleDone, usePageDone } from '../lib/progress';
 import { BlockView } from './Blocks';
@@ -26,6 +27,27 @@ export function Mistakes({ topic }: { topic: Topic }) {
       {fig && <details><summary>See it in a picture<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary><BlockView b={fig} /></details>}
       <small className="credit">{m.from}</small>
     </section>
+  );
+}
+
+/** Videos by others: plain links with their maker. They open on the publisher's page. */
+export function Videos({ id, open }: { id: string; open?: boolean }) {
+  const list = videosOf(id);
+  if (!list.length) return null;
+  return (
+    <details className="kp-fold videos" open={open}>
+      <summary><Icon name="Video" size={18} />Videos ({list.length})<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary>
+      <ul>
+        {list.map((v) => (
+          <li key={v.id}>
+            <a href={v.url} target="_blank" rel="noopener noreferrer"><b>{v.title} <Icon name="ExternalLink" size={13} /></b></a>
+            <span>{v.note}. {v.access === 'free' ? 'Free to watch.' : 'May need an account or a membership.'}</span>
+            <small className="credit">Courtesy: {v.by}. {v.source}.</small>
+          </li>
+        ))}
+      </ul>
+      <p className="credit">We opened every page and checked its title and maker. The videos stay with their publishers and open there.</p>
+    </details>
   );
 }
 
