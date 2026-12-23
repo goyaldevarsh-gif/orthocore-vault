@@ -136,6 +136,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Upper limb paediatric trauma: supracondylar fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 24, pp. 578–581.'
   },
   {
+    id: 'mcrae4-ch17', short: 'McRae 4e, ch. 17', kind: 'textbook', year: 2024,
+    citation: 'Hip: femoral head (Pipkin) fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 17, p. 381.'
+  },
+  {
+    id: 'mcrae4-ch25', short: 'McRae 4e, ch. 25', kind: 'textbook', year: 2024,
+    citation: 'Paediatric hip fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 25, p. 597.'
+  },
+  {
     id: 'mcrae4-ch4', short: 'McRae 4e, ch. 4', kind: 'textbook', year: 2024,
     citation: 'Closed management of fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 4, pp. 62–82.'
   },
