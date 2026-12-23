@@ -31,6 +31,7 @@ const PLACE = {
   scopyKneeAssess: ['Knee Arthroscopy / Assessment', 'Arthroscopy'],
   scopyKneeImaging: ['Knee Arthroscopy / Imaging', 'Arthroscopy'],
   scopyKneeMeniscus: ['Knee Arthroscopy / Meniscus surgery', 'Arthroscopy'],
+  scopyKneeAcl: ['Knee Arthroscopy / ACL surgery', 'Arthroscopy'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],

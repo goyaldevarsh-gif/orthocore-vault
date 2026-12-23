@@ -17,9 +17,6 @@ const SAME = 'Channel read on another video of the same series.';
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
-  v('eats-acl-btb', 'ACL reconstruction with patellar tendon, anatomic single bundle', 'Chahla J et al., 2017', '5621867', 'Graft harvest, tunnels, fixation', 'knee-acl'),
-  v('eats-acl-transtibial', 'Transtibial ACL reconstruction: tips for an anatomic result', 'Manderle BJ et al., 2021', '8719302', 'Where the tunnels go and how to get them there', 'knee-acl'),
-  v('eats-acl-braid', 'Hamstring braid graft for ACL reconstruction', 'Samitier G et al., 2019', '6823734', 'Preparing semitendinosus and gracilis step by step', 'knee-acl'),
   v('eats-pcl-double', 'Double-bundle PCL reconstruction with autograft', 'Ponzo N et al., 2018', '6153390', 'Femoral tunnels first, left knee', 'knee-pcl'),
   v('eats-pcl-quad', 'Quadriceps tendon autograft for PCL reconstruction', 'Germon V et al., 2023', '10265690', 'Transseptal and posteromedial portals, right knee. Open-access licence CC BY', 'knee-pcl'),
   v('eats-oats', 'Osteochondral autograft transfer (OATS), arthroscopic', 'Rowland R et al., 2019', '6713909', 'Defect on the medial femoral condyle, harvest from the sulcus terminalis', 'knee-cartilage'),
