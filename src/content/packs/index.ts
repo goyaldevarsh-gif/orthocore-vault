@@ -40,6 +40,12 @@ import { thrCommandments } from './thr-commandments';
 import { templating } from './templating';
 import { hypotensiveAnaesthesia } from './hypotensive-anaesthesia';
 import { tkrTroubleshooting } from './tkr-troubleshooting';
+import { thrSpinopelvic } from './thr-spinopelvic';
+import { thrSpecial } from './thr-special';
+import { thrTroubleshooting } from './thr-troubleshooting';
+import { thrComplications } from './thr-complications';
+import { thrPostopXray } from './thr-postop-xray';
+import { hipImplantFailure } from './hip-implant-failure';
 
 /** Every page written as a pack. Add a page here and in curriculum.ts. Nothing else needs wiring. */
-export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia];
+export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure];

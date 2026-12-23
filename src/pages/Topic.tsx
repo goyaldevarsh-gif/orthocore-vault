@@ -16,7 +16,7 @@ import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
 import { GapGrid } from '../components/Learn';
 import { Fact } from '../components/Why';
-import { MarkDone, Mistakes, PageSwitch, TopicNav } from '../components/TopicExtras';
+import { MarkDone, Mistakes, PageSwitch, TopicNav, Videos } from '../components/TopicExtras';
 import { GLANCE } from '../content/visuals';
 import { PLACE_BY_ID, PLACE_OF_PAGE, RULES_OF_PAGE, topicLink } from '../content/curriculum';
 import { trackNav } from '../components/CurriculumNav';
@@ -123,6 +123,7 @@ function RulesView({ topic }: { topic: Topic }) {
         </section>
       ))}
       <Mistakes topic={topic} />
+      <Videos id={topic.id} />
       <details className="kp-fold"><summary><Icon name="Library" size={18} />References<Icon name="ChevronDown" size={18} className="tsec-chev" /></summary><References topic={topic} /></details>
       <VerifyCard topic={topic} />
     </div>
@@ -236,12 +237,14 @@ export function TopicPage() {
                   <GlanceView g={{ ...glance, blocks: glance.blocks.filter((b) => b.k !== 'stats') }} />
                 </details>
               )}
+              {at === 0 && <Videos id={topic.id} open />}
               {!last && <button type="button" className="part-next" onClick={() => go(at + 1)}><span><small>Next part</small><b>{sectionTitle(parts[at + 1])}</b></span><Icon name="ArrowRight" size={20} /></button>}
             </div>
           )}
 
           {quick && <button className="more-link block" onClick={() => { pick('detailed'); window.scrollTo(0, 0); }}>Read the full topic: {parts.length} parts{figures > 0 ? `, ${figures} figures` : ''} <Icon name="ArrowRight" size={14} /></button>}
 
+          {quick && <Videos id={topic.id} />}
           {quick && <MarkDone id={topic.id} />}
           {/* Everything that is not the reading itself waits for the end of the topic. */}
           {!quick && last && (

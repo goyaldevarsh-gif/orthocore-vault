@@ -19,6 +19,8 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-videos', date: '2026-12-23', kind: 'App', title: 'Operation videos', text: 'Links to real operation and examination videos from JBJS, AAOS and others, inside the topics where they help. Each one names its maker.', topic: 'thr-approaches-guide' },
+  { id: 'n-2026-12-23-batch7', date: '2026-12-23', kind: 'New topic', title: 'The hard part of THR: six topics', text: 'Hip and spine, special hips, trouble in the OT, complications by calendar, reading the X-ray in ten steps, and why implants fail. The THR section is now complete.', topic: 'thr-special-hips-guide' },
   { id: 'n-2026-12-23-templating', date: '2026-12-23', kind: 'New topic', title: 'Templating, and hypotensive anaesthesia', text: 'Do the operation on the film first: hip and knee step by step, with a worked example and Plan B. And what low pressure anaesthesia is, how low, and who must not have it.', topic: 'templating-guide' },
   { id: 'n-2026-12-23-thr-rules', date: '2026-12-23', kind: 'New topic', title: 'The 12 Commandments of THR', text: 'Twelve rules for every hip, with a page to read in the changing room: order, tests with the trials in, what to pick up from the tray, and six checks before you close.', topic: 'thr-commandments' },
   { id: 'n-2026-12-23-batch6', date: '2026-12-23', kind: 'New topic', title: 'THR surgery: seven topics', text: 'Approaches, reaming and cup position, canal and stem types, offset and leg length, stability, cemented or cementless, and bearings. DePuy, Zimmer and Stryker at a glance.', topic: 'thr-cup-guide' },

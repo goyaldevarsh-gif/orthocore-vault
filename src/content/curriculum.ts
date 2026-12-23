@@ -65,14 +65,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['thr-stability', 'Stability, impingement and dislocation prevention', '', 'thr-stability-guide'],
       ['thr-fixation', 'Cemented versus cementless fixation', '', 'thr-fixation-guide'],
       ['thr-bearings', 'Bearing surfaces and implant selection', '', 'thr-bearings-guide'],
-      ['thr-spinopelvic', 'Spinopelvic relationship and functional cup positioning'],
-      ['thr-special-hips', 'Special hips', 'DDH, post-traumatic arthritis, AVN and neck of femur'],
-      ['thr-troubleshooting', 'THR intraoperative troubleshooting', 'Perforation, fractures, inadequate fixation and instability']
+      ['thr-spinopelvic', 'Spinopelvic relationship and functional cup positioning', '', 'thr-spinopelvic-guide'],
+      ['thr-special-hips', 'Special hips', 'DDH, post-traumatic arthritis, AVN and neck of femur', 'thr-special-hips-guide'],
+      ['thr-troubleshooting', 'THR intraoperative troubleshooting', 'Perforation, fractures, inadequate fixation and instability', 'thr-troubleshooting-guide']
     ]),
     cat('advanced-thr', 'THR complications and advanced assessment', [
-      ['thr-complications', 'THR complications', 'Early and late'],
-      ['thr-postop-xray', 'Postoperative X-ray assessment of THR'],
-      ['hip-implant-failure', 'Hip implant wear, loosening, osteolysis and failure']
+      ['thr-complications', 'THR complications', 'Early and late', 'thr-complications-guide'],
+      ['thr-postop-xray', 'Postoperative X-ray assessment of THR', '', 'thr-postop-xray-guide'],
+      ['hip-implant-failure', 'Hip implant wear, loosening, osteolysis and failure', '', 'hip-implant-failure-guide']
     ])
   ] },
   { id: 'common', no: '03', title: 'Common to Hip and Knee', icon: 'Layers', categories: [
