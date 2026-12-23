@@ -1,4 +1,4 @@
-import { APLEY_FIG as APLEY, SCOTT_FIG as SCOTT } from '../courtesy';
+import { APLEY_FIG as APLEY, HKB_FIG as HKB, SCOTT_FIG as SCOTT } from '../courtesy';
 import { dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const templating = pack({
@@ -49,6 +49,7 @@ export const templating = pack({
     'The worked examples use invented numbers to show the arithmetic. They are not from a patient.',
     'Knee size accuracy: 52% femur and 43% tibia exact, 92% and 88% within one size (El Kayali 2026). Another study found 35 to 37% exact and 85 to 86% within one size (Wallace 2020).',
     'Campbell places the marker at the upper inner thigh for the AP view. What matters is that it lies at the level of the bone.',
+    'Distal femoral cut angle: Scott and Campbell say 5 to 7 degrees; the Hip & Knee Book figure says typically 3 to 6. Both are shown. The rule is the same: measure the angle on the long film.',
     'Your software may use other steps and names.'
   ],
   parts: [
@@ -112,6 +113,8 @@ export const templating = pack({
       ),
       fig('scott-2-13-mechanical-anatomic-axis', 'The angle between the shaft and the mechanical axis. Usually 5 to 7 degrees.', SCOTT('2.13')),
       fig('scott-2-14-neutral-axis-varus-knee', 'The planned line in a varus knee touches bone medially and cartilage laterally.', SCOTT('2.14')),
+      fig('hkb-tka-plan-femoral-cut', 'Femoral cut on the long film: the angle between the shaft line and the mechanical axis is what you set on the rod. This author shows 3 to 6 degrees; the books above say 5 to 7. Measure your own patient.', HKB('https://hipandkneebook.com/tka-xrays/2017/3/14/templating-tka')),
+      fig('hkb-tka-plan-tibial-cut', 'Tibial cut: shaft and mechanical axis are the same line, so draw the cut square to it, and use an outside (extramedullary) guide.', HKB('https://hipandkneebook.com/tka-xrays/2017/3/14/templating-tka')),
       table('How good is it?', ['Study', 'Exact size', 'Within one size'], [
         ['El Kayali 2026 (424 knees)', 'Femur 52%, tibia 43%', '92% and 88%'],
         ['Wallace 2020 (181 knees)', 'Femur 35%, tibia 37%', '86% and 85%']
