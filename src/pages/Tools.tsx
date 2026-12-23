@@ -38,7 +38,7 @@ export function DrfCheckTool() {
         <Num label="Articular step-off" unit="mm" value={stepOff} onChange={setStep} />
       </div>
       <div className={`flow-result tone-${r.verdict === 'operative' ? 'op' : r.verdict === 'discuss' ? 'warn' : 'ok'}`} aria-live="polite">
-        <div className="flow-step">{r.verdict === 'operative' ? 'Consider operative fixation' : r.verdict === 'discuss' ? 'Individual decision with a senior' : 'Acceptable for non-operative care'}</div>
+        <div className="flow-step">{r.verdict === 'operative' ? 'Consider operative fixation' : r.verdict === 'discuss' ? 'Individual decision' : 'Acceptable for non-operative care'}</div>
         <ul className="blist">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
         <RefLink id={r.ref} />
       </div>

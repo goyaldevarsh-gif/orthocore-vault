@@ -2,7 +2,7 @@ import { TOPIC_MAP } from './index';
 import { sectionAnchor, sectionTitle, type Topic } from './types';
 
 /**
- * The master curriculum: 3 sections, their categories, and 73 topics numbered 1 to 73. The menu, Home, section pages, menu search,
+ * The master curriculum: 3 sections, their categories, and 84 topics numbered 1 to 84. The menu, Home, section pages, menu search,
  * progress and Next / Previous all read this list, so nothing is written twice.
  *
  * - `id` is permanent. It names the topic in links and saved progress, so never rename or reuse one.
@@ -45,6 +45,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['tkr-complications', 'TKR complications', 'Early and late', 'tkr-complications-guide'],
       ['tkr-postop-xray', 'Postoperative X-ray assessment of TKR', '', 'tkr-postop-xray-guide'],
       ['knee-implant-failure', 'Knee implant wear, loosening, osteolysis and failure', '', 'knee-implant-failure-guide']
+    ]),
+    cat('knee-advanced', 'Advanced', [
+      ['adv-alignment', 'Alignment philosophies', 'Mechanical, kinematic, restricted and functional', 'adv-alignment-guide'],
+      ['adv-midflexion', 'Mid-flexion instability', 'And flexion-extension mismatch', 'adv-midflexion-guide'],
+      ['adv-uka', 'Half knee (UKA) in depth', 'Selection, technique, failure and conversion', 'adv-uka-guide']
     ])
   ] },
   { id: 'hip', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', rules: { page: 'thr-commandments', title: 'Commandments of THR' }, categories: [
@@ -73,6 +78,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['thr-complications', 'THR complications', 'Early and late', 'thr-complications-guide'],
       ['thr-postop-xray', 'Postoperative X-ray assessment of THR', '', 'thr-postop-xray-guide'],
       ['hip-implant-failure', 'Hip implant wear, loosening, osteolysis and failure', '', 'hip-implant-failure-guide']
+    ]),
+    cat('hip-advanced', 'Advanced', [
+      ['adv-dual-mobility', 'Dual mobility cup', 'Who, how and what goes wrong', 'adv-dual-mobility-guide'],
+      ['adv-abductor', 'Abductor deficiency', 'Repair, gluteus maximus transfer and salvage', 'adv-abductor-guide'],
+      ['adv-cup-bone-loss', 'Severe acetabular bone loss', 'Augment, cage, cup-cage, triflange and discontinuity', 'adv-cup-bone-loss-guide'],
+      ['adv-neck-femur', 'Neck of femur fracture', 'Fix, hemiarthroplasty or THR', 'adv-neck-femur-guide']
     ])
   ] },
   { id: 'common', no: '03', title: 'Common to Hip and Knee', icon: 'Layers', categories: [
@@ -115,12 +126,18 @@ export const CURRICULUM: CurriculumSection[] = [
       ['revision-thr', 'Revision THR', 'Acetabular and femoral reconstruction', 'revision-thr-guide'],
       ['followup-surveillance', 'Arthroplasty follow-up and surveillance', '', 'followup-surveillance-guide'],
       ['integrated-cases', 'Integrated case discussions', 'Clinical and surgical cases', 'integrated-cases-guide']
+    ]),
+    cat('common-advanced', 'Advanced', [
+      ['adv-hinge-mega', 'Hinge and mega-prosthesis', 'Rotating hinge, distal and proximal femoral replacement', 'adv-hinge-mega-guide'],
+      ['adv-bilateral', 'Both joints: together or staged', 'And hip or knee first', 'adv-bilateral-guide'],
+      ['adv-ra-as', 'Rheumatoid arthritis and ankylosing spondylitis', 'Medicines, soft bone, fused hip and stiff spine', 'adv-ra-as-guide'],
+      ['adv-old-infection', 'Arthroplasty after old infection or TB', 'One stage or two, and how long the drugs', 'adv-old-infection-guide']
     ])
   ] }
 ];
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
-/** All 73 topics in order. `n` is the topic's number, 1 to 73. */
+/** All 84 topics in order. `n` is the topic's number, 1 to 84. */
 export const PLACES: Place[] = CURRICULUM.flatMap((section) => section.categories.flatMap((category) => category.topics.map((topic) => ({ section, category, topic }))))
   .map((p, i) => ({ ...p, n: i + 1 }));
 export const SECTION_BY_ID: Record<string, CurriculumSection> = Object.fromEntries(CURRICULUM.map((s) => [s.id, s]));

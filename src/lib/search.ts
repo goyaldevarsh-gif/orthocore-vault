@@ -73,7 +73,7 @@ const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.qui
 const mk = ({ aka = [], ...d }: Omit<Doc, 'pw' | 'sw' | 'tn' | 'names'> & { aka?: string[] }): Doc => ({ ...d, tn: norm(d.title), names: [d.title, ...aka].map(norm), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
-  ['curriculum', 'Master Curriculum', '73 topics on hip and knee', '/curriculum', 'curriculum topics joints knee hip arthroplasty replacement tka tha tkr thr'],
+  ['curriculum', 'Master Curriculum', '84 topics on hip and knee', '/curriculum', 'curriculum topics joints knee hip arthroplasty replacement tka tha tkr thr'],
   ['tools', 'Tools & calculators', 'Scores and calculators', '/tools', 'tools calculators scores classification calculator'],
   ['guidelines', 'Guidelines library', 'AAOS, NICE, BOAST, AO', '/guidelines', 'guidelines library aaos nice boast ao esska'],
   ['pathways', 'Pathways', 'Step-by-step decisions', '/pathways', 'pathways flowchart algorithm decision'],

@@ -44,7 +44,7 @@ export const integratedCases = pack({
   refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch150', 'insall-6e-ch169', 'insall-6e-ch172', 'insall-6e-ch174'],
   verify: [
     'The pictures are from the books and credited (cases 1 and 2 are drawings, the others are films). The short history around them is a teaching example written by us, and not the record of that patient. Where the book tells what was done, we say so.',
-    'The plan is one good plan. Others may be right too. A senior should read these cases.'
+    'The plan is one good plan. Others may be right too. Each step names the page it comes from.'
   ],
   parts: [
     { id: 'knee', title: 'First knee: two cases', refs: ['insall-6e-ch150', 'campbell-2021-ch7'], blocks: [

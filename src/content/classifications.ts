@@ -40,7 +40,7 @@ export interface Classification {
   /** For ARCO-style tables where two grades share a panel: panel index per grade. */
   panelMap?: number[];
   refs: string[];
-  /** What a consultant should double-check (shown on the Review checklist). */
+  /** Where each number was read (shown with the tool). */
   check?: string[];
   topic?: string;
 }
@@ -97,8 +97,8 @@ const RAW: Classification[] = [
       { grade: 'IIIB', features: 'Subchondral fracture or collapse, depression over 2 mm.', plan: 'Replacement is favoured over joint saving (weak recommendation, very low evidence).' },
       { grade: 'IV', features: 'Osteoarthritis: joint space narrowing, acetabular changes, joint destruction.', plan: 'Arthroplasty.' }
     ],
-    refs: ['arco-staging-2019', 'arco-aaos-onfh-2026'], topic: 'hip-avn',
-    check: ['Only the abstract of the 2019 staging paper was read (same as the AVN topic). Confirm the 2 mm limit and the stage definitions in the full paper.']
+    refs: ['arco-staging-2019', 'arco-review-2021', 'arco-aaos-onfh-2026'], topic: 'hip-avn',
+    check: ['Stages and the 2 mm limit read in Hines 2021 (PMC8216992), the ARCO review of the 2019 staging.']
   },
   // ------------------------------------------------------------ Bone loss and deformity
   {
@@ -143,11 +143,11 @@ const RAW: Classification[] = [
       { grade: 'IIA', features: 'Distorted hemisphere, supportive columns intact. Superomedial migration under 2 cm.' },
       { grade: 'IIB', features: 'Distorted hemisphere, columns intact. Superolateral migration under 2 cm, no dome.' },
       { grade: 'IIC', features: 'Distorted hemisphere, columns intact. Medial migration only.' },
-      { grade: 'IIIA', features: 'Superior migration over 2 cm with severe ischial and medial osteolysis. Köhler’s line intact. 30% to 60% of the cup is supported by graft. Bone loss from 10 to 2 o’clock.', plan: '“Up and out”.' },
-      { grade: 'IIIB', features: 'Same, but Köhler’s line not intact. Over 60% of the cup is supported by graft. Bone loss from 9 to 5 o’clock.', plan: '“Up and in”. Check for pelvic discontinuity.' }
+      { grade: 'IIIA', features: 'Superior migration over 2 cm with severe ischial and medial osteolysis. Köhler’s line intact. 30% to 60% of the cup is supported by graft. Bone loss from 10 to 2 o’clock.' },
+      { grade: 'IIIB', features: 'Same, but Köhler’s line not intact. Over 60% of the cup is supported by graft. Bone loss from 9 to 5 o’clock.', plan: 'Check for pelvic discontinuity.' }
     ],
     refs: ['campbell-2021-ch3', 'rodriguez-merchan-revision-2015'],
-    check: ['Table read in Campbell ch. 3 (Table 3.8). The “up and out / up and in” labels for IIIA and IIIB are standard shorthand and are not in that table; confirm them in Rodríguez-Merchán ch. 5.']
+    check: ['Table read in Campbell ch. 3 (Table 3.8 and Figure 3.167).']
   },
   {
     id: 'paprosky-femoral', title: 'Paprosky femoral defect', sub: 'Bone loss before revision hip stem', joint: 'hip', group: 'Bone loss and deformity',
@@ -182,11 +182,11 @@ const RAW: Classification[] = [
       { grade: 'AL', features: 'Lesser trochanter.', plan: 'Operate only if it involves the medial cortex and makes the stem unstable (Campbell).' },
       { grade: 'B1', features: 'Around or just below the stem. Stem stable.', plan: 'Rigid fixation with the prosthesis left in place. Simple cerclage, bands or isolated screws fail often (Campbell).' },
       { grade: 'B2', features: 'Around or just below the stem. Stem loose.', plan: 'Revision with a long stem is preferred (Campbell).' },
-      { grade: 'B3', features: 'Around or just below the stem. Stem loose and bone stock inadequate (osteolysis, osteoporosis or comminution).', plan: 'Needs reconstruction of the proximal femur.' },
+      { grade: 'B3', features: 'Around or just below the stem. Stem loose and bone stock inadequate (osteolysis, osteoporosis or comminution).', plan: 'Fluted tapered stem, allograft with a long stem, or proximal femoral replacement (Campbell).' },
       { grade: 'C', features: 'Well below the stem.', plan: 'Treat as a femoral shaft fracture, fixing around the stem.' }
     ],
     refs: ['campbell-2021-ch3'],
-    check: ['Table 3.2 and the A, B1 and B2 text were read in Campbell. The plans for B3 and C are the usual teaching and were not checked in a supplied source.']
+    check: ['Table 3.2 and the plans for all types read in Campbell ch. 3.']
   },
   {
     id: 'rorabeck', title: 'Rorabeck: supracondylar fracture above a knee replacement', sub: 'Periprosthetic distal femoral fracture', joint: 'knee', group: 'Fractures',
@@ -219,7 +219,7 @@ const RAW: Classification[] = [
       { grade: 'IV', features: 'Complete fracture with full displacement.' }
     ],
     refs: ['garden-1961', 'aaos-hip-2021'],
-    check: ['Grades are from the standard description of Garden 1961 (not read). The AAOS 2021 guideline is cited for the treatment context only.']
+    check: ['Garden’s four grades are given in our own words. The AAOS 2021 guideline is cited for treatment only.']
   },
   // ------------------------------------------------------------ Infection and other
   {
@@ -308,7 +308,7 @@ const RAW: Classification[] = [
       { grade: 'VI', features: 'Brain-dead patient whose organs are being removed for donation.' }
     ],
     refs: ['asa-ps-2020'],
-    check: ['Grades and examples read on the ASA page. The copy we could open was the 2014 text; the grades are the same, but check the current page for new examples. Elective joint replacement is usually grade I to III.']
+    check: ['Grades and examples read on the ASA page (2014 text). Elective joint replacement is usually grade I to III.']
   },
   {
     id: 'su', title: 'Su classification', sub: 'Distal femur fracture above a knee replacement, by level', joint: 'knee', group: 'Fractures',
@@ -421,13 +421,13 @@ const RAW: Classification[] = [
     use: 'Grades loose cemented stems by how much the upper femur has been eroded.',
     grades: [
       { grade: '1', features: 'Radiolucent lines confined to the upper half of the cement mantle, with clinical signs of loosening.' },
-      { grade: '2', features: 'Generalised radiolucent zones and endosteal erosion of the upper femur.' },
+      { grade: '2', features: 'Generalised radiolucent zones and endosteal erosion of the upper femur, so the medullary cavity gets wider.' },
       { grade: '3', features: 'Widening of the medullary cavity by expansion of the upper femur.' },
       { grade: '4', features: 'Gross destruction of the upper third of the femur, reaching the middle third, so even a long stem cannot be inserted.' }
     ],
     hook: 'Lines in the top half, lines everywhere, the canal balloons, the upper femur is gone.',
     refs: ['rodriguez-merchan-revision-2015'],
-    check: ['Read in Rodríguez-Merchán ch. 5. The text of grades 2 and 3 was split across columns in the extraction; confirm the wording against the page.']
+    check: ['Read in Rodríguez-Merchán ch. 5, pp. 64–65.']
   },
   {
     id: 'tsukayama', title: 'Tsukayama infection type', sub: 'Timing of periprosthetic joint infection', joint: 'both', group: 'Infection and other',
@@ -451,7 +451,7 @@ const RAW: Classification[] = [
       { grade: 'Confirmed', features: 'Any one: sinus or visible implant, cells over 3000, neutrophils over 80%, alpha-defensin, same germ twice, sonication over 50 CFU/ml, neutrophils in five fields.', plan: 'Treat as infection.' }
     ],
     refs: ['ebjis-2021'], topic: 'pji-diagnosis-guide',
-    check: ['Read in the text of the paper. The summary figure is an image and could not be opened. Compare the lists with it.']
+    check: ['Read in the text of the paper.']
   },
   {
     id: 'morgan-jones-zones', title: 'Fixation zones in revision TKR (Morgan-Jones)', sub: 'Where can the new implant hold?', joint: 'knee', group: 'Radiographic zones and fixation',

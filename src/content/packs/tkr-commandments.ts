@@ -37,7 +37,7 @@ export const tkrCommandments = pack({
   verify: [
     'The list of twelve, its order and the short wording are ours. No book prints such a list. The source of each rule is named behind its “i” button.',
     'The intra-op page (order of steps, tests, tray and closure lists) is our summary of the steps in Campbell, Insall & Scott and Scott. The words “sit, stand, bend” for the three tests are ours.',
-    'How much side opening is normal differs between books. Ranawat prints 2 to 3 mm of springy give, Campbell 1 to 2 mm. The test table shows both. Ask your senior which one your unit uses.',
+    'How much side opening is normal differs between books. Ranawat prints 2 to 3 mm of springy give, Campbell 1 to 2 mm. The test table shows both.',
     'The inside-out technique was read in the open paper by Ranawat, Meftah and Ranawat (2012). Other schools release the medial sleeve from the tibia instead. Both work.',
     'Rule 2 (long film for every deformed knee) is our wording of the planning advice in Campbell.',
     'Rule 7 (4 mm limit): Campbell’s limit. Scott accepts more in severe contractures.',
@@ -85,7 +85,7 @@ export const tkrCommandments = pack({
         ['Before the cuts', 'Two retractors that protect: MCL and patellar tendon', 'If they are not in place, the saw does not start.'],
         ['After the cuts', 'Curved osteotome and spreader: clear the back', 'Osteophytes and loose pieces behind the femur block both bend and stretch.'],
         ['To test the gaps', 'Spacer blocks or a tensioner. Not the final insert', 'Trials are free. Opened implants are not.'],
-        ['Between two femoral sizes', 'The smaller one', 'A big femur fills the flexion gap and hurts at the sides (Scott).'],
+        ['Between two femoral sizes', 'The nearer one. Smaller if it overhangs or the knee was stiff', 'Scott goes up only at half a size or more. A big femur fills the flexion gap and hurts at the sides.'],
         ['Between two tray sizes', 'The smaller one', 'Overhang hurts (Scott). But do not leave the edge of hard bone without cover.'],
         ['Knee still loose at the thickest insert', 'Ask for more constraint, stems and wedges', 'So these must be in the building before you start.']
       ], 'Scott ch. 2; Campbell ch. 7; the first two lines are our summary.'),

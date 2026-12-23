@@ -41,7 +41,7 @@ export const complexPrimary = pack({
     ['Stiff knee opened like a normal one', 'Tendon torn in the first ten minutes.', 'Snip early, pin in the tubercle.']
   ],
   from: 'Campbell ch. 7, pp. 449–458; Scott ch. 6, 8 and 10.',
-  refs: ['campbell-2021-ch7', 'scott-tka-3e-ch6', 'scott-tka-3e-ch8', 'scott-tka-3e-ch10', 'scott-tka-3e-ch4'],
+  refs: ['campbell-2021-ch7', 'scott-tka-3e-ch6', 'scott-tka-3e-ch8', 'scott-tka-3e-ch10', 'scott-tka-3e-ch4', 'acl-tka-2023', 'hardware-tka-2025', 'polio-tka-2018', 'pd-tja-2025'],
   verify: [
     'Defect limits (5, 10 mm) differ between books and implants. Campbell says under 5 mm for cement alone.',
     'Screws in cement: good at about 7 years in 145 knees, but these are old series.',
@@ -67,7 +67,7 @@ export const complexPrimary = pack({
         ['PCL', 'As usual', 'Take it out, PS'],
         ['Key', 'Thin the front: trochlea and patella. No big femur', 'Take spurs behind, strip the capsule'],
         ['Still not enough', 'V-Y lengthening', 'A little more distal femur']
-      ], 'Scott ch. 6. More distal femur for a contracture is standard teaching.'),
+      ], 'Scott ch. 6. More distal femur for a contracture: Campbell ch. 7, Scott ch. 6.'),
       quickFig('scott-6-1', 'Inverted V in the quadriceps tendon. It takes the pull off the patellar tendon and closes well.', SCOTT('6.1')),
       fig('scott-6-2', 'A smooth pin in the tubercle: cheap insurance for the tendon.', SCOTT('6.2')),
       facts(['The bend you see at closure, with gravity only, is the bend the patient will get.', 'So measure it and write it down.']),
@@ -92,7 +92,22 @@ export const complexPrimary = pack({
         ['Check tray rotation twice.', 'The upper piece may have turned on the shaft. The tubercle then lies to you.']),
       link('/topic/tkr-alternatives-guide', 'Osteotomy itself')
     ] },
-    { id: 'tissue', title: 'Difficult patient, difficult tissue', refs: ['campbell-2021-ch7'], blocks: [
+    { id: 'acl', title: 'After ACL reconstruction', refs: ['acl-tka-2023', 'hardware-tka-2025'], blocks: [
+      p('The film shows a normal arthritic knee with two screws. The operation is often harder than the film.'),
+      table('What changes', ['', 'Compared with a normal TKR'], [
+        ['Complications', 'About twice the odds (OR 2.15)'],
+        ['Time', 'About 11 minutes longer'],
+        ['Stems and revision parts', 'About twice as often (OR 2.16)'],
+        ['Infection and revision', 'No difference found']
+      ], 'Alessio-Mazzola 2023: 7 studies, 1,645 patients.'),
+      ifthen('The old screw or staple', [
+        ['Not in the way of cuts, keel or stem', 'Leave it', 'Infection was more common when metal was taken out than when it was left.'],
+        ['Small and in the way', 'Take it out in the same operation'],
+        ['Large plate or nail in the way', 'Take it out first, replace the knee later', 'Two stages had fewer infections than one.']
+      ], 'De Mauro 2025 (meta-analysis).'),
+      pearl('Order the screwdriver for the old screw, a short stem and a more constrained insert before the day.')
+    ] },
+    { id: 'tissue', title: 'Difficult patient, difficult tissue', refs: ['campbell-2021-ch7', 'polio-tka-2018', 'pd-tja-2025'], blocks: [
       table('Before you say yes', ['Problem', 'Danger', 'Plan'], [
         ['No patella', 'Weak, unstable front to back', 'PS design. Say that strength stays less'],
         ['Charcot', 'Dislocates, breaks', 'Good line, stems, hinge, brace. Many should not have it'],
@@ -100,8 +115,14 @@ export const complexPrimary = pack({
         ['HIV', 'Infection: 7.7% against 3.3% in one report', 'Low viral load, CD4 checked, specialist letter'],
         ['Psoriasis near the cut', 'Bacteria in the plaque', 'Treat the skin first'],
         ['Diabetes', 'Wound, infection', 'HbA1c, optimise'],
-        ['Rheumatoid', 'Soft bone, weak ligament', 'Graft cysts, PS, gentle hands']
-      ], 'Campbell ch. 7, pp. 457–458; Scott ch. 10 (cysts).'),
+        ['Rheumatoid', 'Soft bone, weak ligament', 'Graft cysts, PS, gentle hands'],
+        ['Polio', 'Weak quadriceps, knee bends backwards', 'Test the muscle first. Constrained or hinge if it hyperextends'],
+        ['Parkinson', 'Falls, stiff muscles, confusion', 'Tablets on time, fall plan, honest talk']
+      ], 'Campbell ch. 7, pp. 457–458; Scott ch. 10 (cysts); Prasad 2018 (polio); Holzapfel 2025 (Parkinson).'),
+      facts(
+        ['Polio: the backward bend can return.', '82 knees in 6 studies: 7% revised. Of the knees that bent backwards before surgery, 28% did it again (Prasad 2018).'],
+        ['Parkinson: surgery helps, but the risk is higher.', '96 pairs of patients: a second operation within 90 days in 13.5% against 5.2% without Parkinson (Holzapfel 2025).']
+      ),
       fig('campbell-7-67', 'Haemophilia: medial tibia rebuilt with own bone and screws, stems on both sides.', CAMPBELL('7.67', '458')),
       warn('In Charcot the absence of pain is the problem. The patient walks on a broken knee and says it is fine.'),
       link('/topic/preop-evaluation-guide', 'Pre-OT evaluation')

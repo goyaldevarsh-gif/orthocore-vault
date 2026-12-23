@@ -33,7 +33,7 @@ export const thrPostopXray = pack({
   ],
   glance: [
     sequence('Film good?', 'Cup angle', 'Cup version', 'Length', 'Offset', 'Stem in line', 'Tip and cracks', 'Cement', 'Zones', 'Compare'),
-    cards('Four signs of a happy stem', ['CircleCheck', 'No sinking', 'Same height as before', 'ok'], ['Layers', 'Spot welds', 'Bone bridges', 'ok'], ['ArrowDown', 'Softer calcar', 'Load goes lower', 'info'], ['Minus', 'No dark line', 'At the coating', 'ok']),
+    cards('Four signs of a happy stem', ['CircleCheck', 'No sinking', 'Same height as before', 'ok'], ['Layers', 'Spot welds', 'Bone bridges', 'ok'], ['ArrowDown', 'Softer calcar', 'Load goes lower', 'info'], ['CircleDot', 'No dark line', 'At the coating', 'ok']),
     dodont(['Same leg position each time', 'Use the teardrop as landmark', 'Look at the old films'], ['Judge version on one film', 'Read without the stem tip', 'Call every line loosening'])
   ],
   mistakes: [

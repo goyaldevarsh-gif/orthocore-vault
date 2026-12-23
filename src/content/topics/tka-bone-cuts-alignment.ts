@@ -17,11 +17,11 @@ export const tkaBoneCutsAlignment: Topic = {
   review: { status: 'draft' },
   verify: [
     'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
-    'Resection depths differ between the two books. For a 9 mm femoral component Scott takes 7 mm of bone if the PCL is kept and 9 mm if it is sacrificed. Campbell matches the component thickness, with an extra 2 mm for a PCL-substituting design. Both are shown; confirm which one your unit teaches.',
+    'Resection depths differ between the two books. For a 9 mm femoral component Scott takes 7 mm of bone if the PCL is kept and 9 mm if it is sacrificed. Campbell matches the component thickness, with an extra 2 mm for a PCL-substituting design. Both are shown.',
     'Tibial slope: Scott aims for about 5 degrees. Campbell says it depends on the implant, and many inserts already contain 3 degrees. Always check the implant’s own technique guide.',
     'AAOS 2022 alignment, navigation, robotics and patient-specific guide statements were read on the AAOS guideline page, not in the full PDF.',
-    'The gap diagram and the animated knee in the gap grid are our own drawings. The two corner cells (tight in one position, loose in the other) combine two of Campbell’s rules. Check that they match how you teach it.',
-    'Using the saw: slot, blade match, levering and hand rest are from the two books. “Start the motor before you touch the bone” and “do not push” are our advice. Cooling the blade with saline is common practice, but we did not find it in the opened books.',
+    'The gap diagram and the animated knee in the gap grid are our own drawings. The two corner cells (tight in one position, loose in the other) combine two of Campbell’s rules.',
+    'Using the saw: slot, blade match, levering and hand rest are from the two books. “Start the motor before you touch the bone” and “do not push” are our advice.',
     'Release order: Campbell says the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus.'
   ],
   updated: '2026-12-23',

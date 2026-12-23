@@ -41,7 +41,7 @@ export const tkrRobotics = pack({
     ['Following the screen against your hands', 'A tight knee with perfect numbers.', 'Numbers and feel must agree. If not, find out why.']
   ],
   from: 'Insall & Scott ch. 161 and 162; Campbell ch. 7, pp. 442–443; AAOS 2022; RACER-Knee 2026.',
-  refs: ['aaos-knee-surgical-2022', 'racer-knee-2026', 'insall-6e-ch159', 'insall-6e-ch161', 'insall-6e-ch162', 'campbell-2021-ch7'],
+  refs: ['aaos-knee-surgical-2022', 'racer-knee-2026', 'insall-6e-ch159', 'insall-6e-ch161', 'insall-6e-ch162', 'campbell-2021-ch7', 'insall-6e-ch158'],
   verify: [
     'RACER-Knee was read on the trial’s results page (University of Warwick) and in the press release, not in the full Lancet paper. Please read the paper before you quote numbers.',
     'Names of current robots (MAKO, ROSA, VELYS, CORI) are for search only. The books that we opened are older, and we did not compare brands.',
@@ -102,6 +102,14 @@ export const tkrRobotics = pack({
       rec('AAOS 2022', 'No significant short-term difference in function or complications between robotic and conventional TKR.', 'aaos-knee-surgical-2022', 'Limited'),
       rec('AAOS 2022', 'No difference in outcomes, function or pain between navigation and conventional TKR.', 'aaos-knee-surgical-2022', 'Moderate'),
       rec('AAOS 2022', 'Do not use patient-specific guides.', 'aaos-knee-surgical-2022', 'Strong'),
+      table('Guides printed for one patient (PSI)', ['Question', 'Answer'], [
+        ['What is it?', 'A CT or MRI makes a plastic guide that fits only this knee'],
+        ['Femur in the front view', 'Fewer outliers in several pooled studies'],
+        ['Tibia from the side', 'More outliers in four of them'],
+        ['Rotation of the femur', 'No difference'],
+        ['Scores, bend, pain, blood', 'No difference'],
+        ['Time', 'About 2 minutes shorter, not significant']
+      ], 'Insall & Scott ch. 158, pp. 1770–1773 (nine meta-analyses).'),
       table('Gain and price', ['Gain', 'Price'], [
         ['Fewer knees far off the plan', 'Machine, service and disposables'],
         ['No rod in the canal: less fat in the blood', 'Pins in the bone'],

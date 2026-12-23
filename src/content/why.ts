@@ -19,6 +19,7 @@ const SHARED: Record<string, string> = {
   'Over-release: the knee may need a constrained implant. Have one available.': 'If the ligament can no longer hold the knee, the implant has to do that work.',
   'Extra distal femur for a flexion contracture: 2 mm, then 2 mm more. Stop at 4 mm (Campbell).': 'Cutting more distal femur raises the joint line. Above 4 mm, the knee can be stable when straight but wobble in mid-flexion.',
   'PCL: 1 to 2 mm of give at 90 degrees. More than 75% released: use a more constrained insert.': 'A thin remnant can fail later. The tibia then slides back when the knee bends.',
+  'Read the size': 'Front to back size decides the flexion gap. Too big: tight when bent, and it rubs at the sides. Too small: loose when bent, or a notch in front if the guide measures from the back. Campbell: choose equal to the measured size or slightly less. Source: Scott ch. 2; Campbell ch. 7, p. 441.',
   'Aim for 1 to 2 mm of opening on each side.': 'With no opening, the knee is stiff and the insert is overloaded. With too much, the knee feels unstable.',
   'Opening on each side': 'With no opening, the knee is stiff and the insert is overloaded. With too much, the knee feels unstable.',
   'Most extra distal femur for a contracture': 'It raises the joint line. Above 4 mm, the knee can wobble in mid-flexion.',

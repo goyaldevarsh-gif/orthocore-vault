@@ -44,9 +44,9 @@ export const thrOffset = pack({
     ['Equalising a leg that only looks short', 'It is too long as soon as the contracture is gone.', 'Measure the true length before surgery. Look at the pelvis and the spine.']
   ],
   from: 'Campbell ch. 3, pp. 179–186, 208, 213–217 and 254–259.',
-  refs: ['campbell-2021-ch3', 'apley10-ch19'],
+  refs: ['campbell-2021-ch3', 'apley10-ch19', 'lld-survey-2025'],
   verify: [
-    'Ranawat’s pin method and its 1.9 mm result are quoted from Campbell. The original paper was not opened.',
+    'Ranawat’s pin method and its 1.9 mm result were read in Campbell. The time to wait before a shoe raise is not fixed anywhere: the 2024 survey says there is no agreed rule.',
     'How much lengthening a nerve bears is debated. Campbell lists peroneal palsy after 1.9 to 3.7 cm and complete sciatic palsy after 4 to 5.1 cm. There is no safe number.',
     'The change table (what each move does) is our summary of Campbell pp. 184–186.'
   ],
@@ -104,11 +104,11 @@ export const thrOffset = pack({
         ['Tape from the front hip spine', 'Different', 'Equal'],
         ['Pelvis', 'Level on a block', 'Tilted, tight muscles or a stiff spine'],
         ['What to do', 'Shoe raise. Revision only for severe trouble', 'Stretching, time. Most settle']
-      ], 'Campbell ch. 3, pp. 257–259. The last row is common practice.'),
-      warn('Do not give a shoe raise in the first weeks to a patient whose leg only feels long. It keeps the pelvis tilted. This is common teaching. Ask your senior.'),
+      ], 'Campbell ch. 3, pp. 257–259. Stimolo 2024 for the last row.'),
+      warn('Leg only feels long? Stretch first. Campbell: a tilt from tight soft tissue usually answers to physiotherapy with stretching. In a survey of surgeons, 73% also chose exercises, not a shoe raise, for a 10 mm difference at one month (Stimolo 2024).'),
       facts(
         ['A short stiff spine shows up as a long leg.', 'If the pelvis cannot come level, a correct leg feels wrong.'],
-        ['Too long with nerve signs is urgent.', 'Bend the knee, take the tension off, and call the senior.']
+        ['Too long with nerve signs is urgent.', 'Bend the knee, take the tension off, and plan the next step the same day.']
       ),
       remember(['OFFSET for tension, NECK for length', 'Do not mix them up at the trial.'], ['PIN before POP', 'Mark before you dislocate.'], ['SAME POSITION', 'Same bend, same abduction, same rotation.']),
       link('/tools/hip-offset-lld', 'Offset and leg length calculator'),

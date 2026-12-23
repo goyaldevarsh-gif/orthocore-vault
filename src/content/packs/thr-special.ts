@@ -42,11 +42,11 @@ export const thrSpecial = pack({
     ['Standard stem past an old plate', 'It ends at the last screw hole and the femur breaks there.', 'Longer stem: two shaft widths past the hole.']
   ],
   from: 'Campbell ch. 3, pp. 230–252.',
-  refs: ['campbell-2021-ch3', 'aaos-hip-2021'],
+  refs: ['campbell-2021-ch3', 'aaos-hip-2021', 'shapira-2021', 'pao-tha-2025'],
   verify: [
     'Percentages are from single studies quoted in Campbell. They show the size of the risk, not your result.',
     'THR or hemiarthroplasty: AAOS 2021 supports THR in selected patients, with more complications. Later trials were not opened for this page.',
-    'Tuberculosis: 2 weeks of drugs before surgery comes from a review of 226 patients (Tiwari) quoted in Campbell. Many Indian centres wait longer. Follow your infectious disease team.',
+    'Tuberculosis: 2 weeks of drugs before surgery comes from a review of 226 patients (Tiwari) quoted in Campbell. The page on old infection and TB compares all sources.',
     'Medicine for sickle cell disease and Paget disease must be planned with the physician. No doses are given here.'
   ],
   parts: [
@@ -67,6 +67,12 @@ export const thrSpecial = pack({
         ['Small cup, screws, small head', '40 mm or less may be needed. 22 mm head.', 'So that enough plastic is left.'],
         ['Femur: correct the twist', 'Turn a modular stem inside its sleeve.', 'Following the natural neck gives too much anteversion, and the hip goes out in front.'])
       ,
+      table('After an old pelvic osteotomy', ['Expect', 'So'], [
+        ['Socket may face backwards more than it looks', 'Read the true walls and the ligament. Do not copy the old rim'],
+        ['Scar, old screws, more bleeding', 'Longer operation, blood ready, screwdriver ready'],
+        ['Dislocation and loosening lead the revisions', 'Check the cup angle twice'],
+        ['More bone in the soft tissue afterwards', '13 of 29 hips in one series']
+      ], 'Shapira 2021: 783 hips, complications 8.8% after osteotomy and 4.5% without; Czwojdziński 2025 for the last row.'),
       ifthen('Bone missing above the cup', [
         ['Up to about 1 cm higher, but still deep', 'Accept it', 'No loosening in one series with 1 cm. Lateral position is what wears out.'],
         ['More of the cup is open', 'Graft from the femoral head, fixed with screws', 'Put it in line with the load.'],
@@ -97,20 +103,13 @@ export const thrSpecial = pack({
       facts(['The leg becomes longer.', 'The centre moves down, and the neck is no longer in varus. A lower neck cut and a high-offset stem balance this.'])
     ] },
     { id: 'fracture', title: 'Neck of femur fracture', blocks: [
-      p('Three choices: fix, half hip, or total hip. In an old person with a displaced fracture, fixing fails too often. The real question is half or total.'),
-      table('Half or total?', ['Total hip (THR)', 'Half hip (hemiarthroplasty)'], [
-        ['Walks alone, lives at home', 'Needs help to walk or lives in care'],
-        ['Clear mind', 'Dementia'],
-        ['Active, expects years of use', 'Very ill, short life expectancy'],
-        ['Hip already worn or rheumatoid', 'Cartilage is good'],
-        ['Less pain, better function', 'Shorter surgery, less dislocation']
-      ], 'Campbell ch. 3, pp. 242–244.'),
+      p('Three choices: fix, half hip, or total hip. In an old person with a displaced fracture, fixing fails too often. The real question is half or total. A person who walks alone, thinks clearly and expects years of use does better with a THR.'),
       rec('AAOS 2021', 'In selected patients with an unstable neck fracture, THR may give better function than hemiarthroplasty, but with more complications.', 'aaos-hip-2021', 'Moderate'),
       facts(
         ['Cemented stem in this group.', 'Bone is weak. Registries and AAOS support cement here because fewer femurs break.'],
-        ['Dislocation is the price of the THR.', 'These hips moved normally last week. There is no thick capsule to hold them.'],
-        ['From 8% to 2%.', 'One unit did this by changing from the posterior to the anterolateral approach (372 fractures). With a posterior approach: large head and full repair.']
+        ['Dislocation is the price of the THR.', 'These hips moved normally last week. There is no thick capsule to hold them.']
       ),
+      link('/topic/adv-neck-femur-guide', 'Neck of femur fracture: the full page', 'Fix, half hip or THR, with the steps'),
       link('/topic/thr-fixation-guide', 'Cemented or cementless')
     ] },
     { id: 'failed', title: 'Failed fixation and old acetabular fracture', blocks: [
@@ -164,6 +163,7 @@ export const thrSpecial = pack({
     ], more: [
       fig('camp-hip-3-103-paget', 'Paget disease with protrusio. After THR with graft on the floor.', CAMPBELL('3.103', '250')),
       fig('camp-hip-3-94-dwarf', 'Very small patient: the canal was 7 mm. Miniature parts were ordered.', CAMPBELL('3.94', '243')),
+      link('/topic/adv-old-infection-guide', 'After old infection or TB', 'In full'),
       warn('Sickle cell: the ESR is of no use to find infection. Use CRP and aspiration.'),
       pearl('Hip and knee both bad? Usually do the hip first. A stiff hip makes the knee operation difficult. But a knee that is very bent can push the new hip out.'),
       remember(['SMALL, SHORT, SHUT', 'Three questions for every special hip. Small bone? Short nerve? Canal shut?']),

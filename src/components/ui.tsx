@@ -69,7 +69,7 @@ export function CopyrightFooter({ className = '' }: { className?: string }) {
   return (
     <footer className={`copyright ${className}`.trim()}>
       <p>© OrthoCore Vault. Dr. Devarsh Goyal. All rights reserved.</p>
-      <p>Educational reference. Not a substitute for clinical judgement, senior advice or local protocols.</p>
+      <p>Educational reference. Not a substitute for clinical judgement or local protocols.</p>
     </footer>
   );
 }

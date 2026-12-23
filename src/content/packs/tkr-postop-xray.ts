@@ -26,7 +26,7 @@ export const tkrPostopXray = pack({
   ],
   glance: [
     sequence('Seven steps', '1 Film', '2 Axis', '3 Femur', '4 Tibia', '5 Patella', '6 Lines', '7 Bone'),
-    cards('Four signs that need a senior', ['Move', 'It moved', 'Tilt or sinking since the last film', 'danger'], ['Circle', 'Full line', 'All around, or over 2 mm', 'danger'], ['Bone', 'Hole', 'Osteolysis, often bigger than it looks', 'warn'], ['Scissors', 'Break', 'Bone, cement or metal', 'danger']),
+    cards('Four signs that need action', ['Move', 'It moved', 'Tilt or sinking since the last film', 'danger'], ['Circle', 'Full line', 'All around, or over 2 mm', 'danger'], ['Bone', 'Hole', 'Osteolysis, often bigger than it looks', 'warn'], ['Scissors', 'Break', 'Bone, cement or metal', 'danger']),
     dodont(['Standing film at the first visit', 'Same position every time', 'Write numbers in the notes'], ['Judge alignment on a bed film', 'Call every thin line “loose”', 'Forget the patella view'])
   ],
   mistakes: [
@@ -37,7 +37,7 @@ export const tkrPostopXray = pack({
   from: 'Insall & Scott ch. 13, pp. 243–253, and ch. 169; Campbell ch. 7, pp. 470–471.',
   refs: ['insall-6e-ch13', 'insall-6e-ch169', 'campbell-2021-ch7'],
   verify: [
-    'Films at 6 weeks, 1 year and then every few years is common practice. The opened chapters give no fixed calendar.',
+    'The books opened here give no fixed calendar for films. So we name none: compare each film with the first standing film.',
     'Normal ranges depend on the implant. A CR knee may have more slope than a PS knee. Read the technique guide.',
     'Limits for joint line (4 or 8 mm) come from two different ways of measuring. Both are shown.',
     'Whether a small deviation from the straight axis shortens implant life is debated. The book says so itself.'

@@ -42,7 +42,7 @@ export interface Calculator {
   /** Returns null until every needed answer is given. */
   compute: (v: Values) => CalcResult | null;
   refs: string[];
-  /** What a consultant should double-check (shown on the Review checklist). */
+  /** Where each number was read (shown with the tool). */
   check?: string[];
   /** Short caveat shown under the result. */
   caveat?: string;
@@ -871,8 +871,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('pmn', 'Synovial PMN over 80%?', 'Worth 2 points.'),
       YES('scrp', 'Synovial CRP over 6.9 mg/L?', 'Worth 1 point.')
     ],
-    compute: icm2018, refs: ['parvizi-icm-2018'],
-    check: ['Checked against the ICM 2018 table printed in Campbell (2021) ch. 3, p. 274: serum CRP or D-dimer 2, ESR 1, synovial cells 3, alpha-defensin 3, neutrophils 2, infected at 6 or more. Two points differ there: the neutrophil limit is 70% (here 80%, as in the 2018 paper), and the middle band is 3 to 5 (here 2 to 5). Synovial CRP (1 point) is not in that table and is from memory of the paper.'],
+    compute: icm2018, refs: ['parvizi-icm-2018', 'pji-defs-2022'],
+    check: ['Read in the ICM 2018 table in Campbell (2021) ch. 3, p. 274, and in Sigmund 2022 (PMC9533249), which gives synovial CRP over 6.9 mg/L = 1 point, neutrophils over 80% = 2 points and 2 to 5 = possibly infected. Campbell prints 70% and 3 to 5 instead; we follow the 2018 paper.'],
     caveat: 'Serum markers stay raised for weeks after surgery, so read early postoperative values with care.'
   },
   {
@@ -923,8 +923,8 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'er', kind: 'number', label: 'External rotation in extension', unit: '°' },
       { id: 'add', kind: 'number', label: 'Adduction', unit: '°' }
     ],
-    compute: harrisHip, refs: ['harris-1969'],
-    check: ['Point values, the deformity rule and the range-of-motion weights (flexion 1.0, 0.6, 0.3 by 45°, 90°, 110°; abduction 0.8 and 0.3; external rotation 0.4; adduction 0.2; total × 0.05) are from memory of Harris 1969, which was not read. The totals per part (pain 44, function 47, deformity 4, movement 5) were read in Pulik 2020 (PMC7249528).']
+    compute: harrisHip, refs: ['harris-1969', 'onfh-china-2020'],
+    check: ['Movement weights, their limits and the deformity rule read in Zhao 2020 (PMC7152793, Table 7). The totals per part (pain 44, function 47, deformity 4, movement 5) read in Pulik 2020 (PMC7249528).']
   },
   {
     id: 'bmi', title: 'BMI', sub: 'WHO and Asian cut-offs, with the arthroplasty link', group: 'periop',
@@ -932,8 +932,8 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'bmiWt', kind: 'number', label: 'Weight', unit: 'kg', step: 0.5 },
       { id: 'bmiHt', kind: 'number', label: 'Height', unit: 'cm' }
     ],
-    compute: bmiCalc, refs: ['who-expert-2004', 'parvizi-pji-2014'],
-    check: ['Cut-offs are the WHO 1995 and WHO 2004 Asian ones, from memory. Obesity as a PJI risk factor was read in Springer & Parvizi, Table 5.2. Whether your unit uses a BMI limit (often 40) is local policy.']
+    compute: bmiCalc, refs: ['who-expert-2004', 'parvizi-pji-2014', 'bmi-asian-2017'],
+    check: ['WHO cut-offs (18.5, 25, 30) and the Asian ones (18.5, 23, 27.5) read in Murphy 2017 (PMC5579065), which cites WHO 2004. Obesity as a PJI risk factor read in Springer & Parvizi, Table 5.2.']
   },
   {
     id: 'hip-offset-lld', title: 'Hip offset and leg length', sub: 'Compare the operated hip with the other side on a pelvis X-ray', group: 'hip',
@@ -946,7 +946,7 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'llCo', kind: 'number', label: 'Interteardrop line to lesser trochanter, other side (optional)', unit: 'mm', step: 0.5 }
     ],
     compute: offsetLength, refs: ['campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
-    check: ['The 5 mm target and the measuring points (stem axis to head centre, teardrop to head centre, interteardrop line to lesser trochanter) are standard teaching, not read in a supplied source. Campbell ch. 3 only reports a navigation study that restored leg length and offset within 6 mm in over 95% of hips.']
+    check: ['The 5 mm line is our working target, not a printed limit. Campbell ch. 3 reports a navigation study that restored length and offset within 6 mm in over 95% of hips, and that under 1 cm is usually tolerated.']
   },
   {
     id: 'charlson', title: 'Charlson Comorbidity Index', sub: 'Comorbidity burden, with age points', group: 'periop',
@@ -959,8 +959,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('tumour', 'Any tumour without metastases (2)'), YES('leuk', 'Leukaemia (2)'), YES('lymph', 'Lymphoma (2)'),
       YES('sliver', 'Moderate or severe liver disease (3)'), YES('mets', 'Metastatic solid tumour (6)'), YES('aids', 'AIDS (6)')
     ],
-    compute: charlson, refs: ['parvizi-pji-2014', 'charlson-1987'],
-    check: ['Items and weights (1, 2, 3, 6) read in Springer & Parvizi, ch. 2, Table 2.1. The age points belong to the later age-adjusted version, which was not opened: confirm them.']
+    compute: charlson, refs: ['parvizi-pji-2014', 'charlson-1987', 'charlson-age-2013'],
+    check: ['Items and weights (1, 2, 3, 6) read in Springer & Parvizi, ch. 2, Table 2.1. One extra point for each decade over 50 read in PMC3623106, Table 1.']
   }
 
 ];

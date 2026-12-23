@@ -32,7 +32,7 @@ export const thrTroubleshooting = pack({
     ['Have the bail-out kit in the room.', 'Cables, screws, a longer stem, a cemented stem, constrained or dual mobility parts.']
   ],
   glance: [
-    cards('Six bad moments', ['Lock', 'Will not dislocate', 'Clear the rim, cut the neck', 'warn'], ['Zap', 'Crack', 'Expose, cable, retest', 'danger'], ['Crosshair', 'Perforation', 'See the hole, bypass it', 'danger'], ['RotateCw', 'Cup spins', 'Depth, size, screws', 'warn'], ['TriangleAlert', 'Hip pops out', 'What hits? Then parts', 'danger'], ['Droplet', 'Bleeding', 'Pack, call, control', 'danger']),
+    cards('Six bad moments', ['Lock', 'Will not dislocate', 'Clear the rim, cut the neck', 'warn'], ['Zap', 'Crack', 'Expose, cable, retest', 'danger'], ['CircleDot', 'Perforation', 'See the hole, bypass it', 'danger'], ['RotateCw', 'Cup spins', 'Depth, size, screws', 'warn'], ['TriangleAlert', 'Hip pops out', 'What hits? Then parts', 'danger'], ['Droplet', 'Bleeding', 'Pack, call, control', 'danger']),
     sequence('Stop', 'See it all', 'Find the cause', 'Fix', 'Test again', 'Film', 'Write it down'),
     dodont(['Leave the broach in while you look', 'Film when you are not sure', 'Say it aloud to the team'], ['One more blow', 'Longer neck for every problem', 'Pull hard on a stiff hip'])
   ],

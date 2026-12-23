@@ -16,7 +16,7 @@ export const tkaComponentRotation: Topic = {
   verify: [
     'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'WEPT is our own memory aid. The four methods behind it are the ones Scott lists.',
-    'Insall’s rule is never to rotate the femur internally from the posterior condyles. Scott describes rare exceptions. Both are shown; confirm what your unit teaches.',
+    'Insall’s rule is never to rotate the femur internally from the posterior condyles. Scott describes rare exceptions. Both are shown.',
     'Tibial rotation: Campbell and Insall use the medial third of the tubercle. Scott prefers to match the femur in extension for fixed bearings.',
     'The malrotation figures (Berger, Barrack) are quoted from Insall & Scott, chapter 145. The original papers were not opened.'
   ],
@@ -115,6 +115,7 @@ export const tkaComponentRotation: Topic = {
           { title: 'Draw the AP line', text: 'From the bottom of the trochlea to the top of the notch.' },
           { title: 'Mark both epicondyles', text: 'Lateral: the most prominent point. Medial: the sulcus between the deep and superficial MCL.' },
           { title: 'Pin the sizing guide', text: 'Most guides sit on the posterior condyles and build in 3 degrees of external rotation.' },
+          { title: 'Read the size', text: 'From the back: keeps the joint line in flexion (Scott’s way). At half a size or more he goes up, below that he goes down. Too wide at the sides, or a stiff knee: the smaller one.' },
           { title: 'Tension the flexion gap', text: 'Knee at 90 degrees, a spreader on each side. A little more tension laterally makes up for the pull of a laterally displaced patella.' },
           { title: 'Compare', text: 'The block should be parallel to the tibial cut, parallel to the epicondylar axis and at 90 degrees to the AP line.' },
           { title: 'Adjust', text: 'For more external rotation, raise the medial pinhole and keep the lateral one (Scott).' },

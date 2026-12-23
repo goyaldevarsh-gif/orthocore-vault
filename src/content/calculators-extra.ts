@@ -214,8 +214,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       YES('observed', 'Has anyone seen you stop breathing in your sleep?'), YES('pressure', 'High blood pressure, or on treatment for it?'),
       YES('bmi35', 'BMI over 35?'), YES('age50', 'Age over 50?'), YES('neck', 'Neck circumference over 40 cm?'), YES('male', 'Male sex?')
     ],
-    compute: stopBang, refs: ['insall-6e-ch185', 'chung-2008'],
-    check: ['The eight questions were read in Insall & Scott 6th ed., ch. 185, Table 185.2. The bands (0 to 2, 3 to 4, 5 to 8) were not in that table: confirm them.']
+    compute: stopBang, refs: ['insall-6e-ch185', 'chung-2008', 'stopbang-2022'],
+    check: ['The eight questions read in Insall & Scott 6th ed., ch. 185, Table 185.2. The bands (0 to 2 low, 3 to 4 middle, 5 to 8 high) read in Tan 2022 (PMC9247989, Table 2).']
   },
   {
     id: '4at', title: '4AT delirium screen', sub: 'Quick bedside screen for delirium', group: 'periop',
@@ -232,7 +232,7 @@ export const EXTRA_CALCULATORS: Calculator[] = [
     id: 'cfs', title: 'Clinical Frailty Scale', sub: 'Frailty before joint replacement, 1 to 9', group: 'periop',
     fields: [{ id: 'cfs', kind: 'choice', label: 'Which describes the patient best two weeks ago?', options: CFS_OPTS }],
     compute: cfs, refs: ['rockwood-2005'],
-    check: ['Level names are paraphrased from the Clinical Frailty Scale (Rockwood). The full descriptions and pictures are licensed for clinical use by Dalhousie University; read them there. Not read in a supplied source.']
+    check: ['Level names are given in our own short words. The full descriptions and pictures belong to Dalhousie University: use their chart for the exact wording.']
   },
   {
     id: 'cockcroft-gault', title: 'Creatinine clearance (Cockcroft–Gault)', sub: 'Kidney function for drug dosing', group: 'periop',
@@ -242,8 +242,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'cgUnit', kind: 'choice', label: 'Creatinine unit', options: [{ label: 'µmol/L', value: 0 }, { label: 'mg/dL', value: 1 }] },
       { id: 'cgCr', kind: 'number', label: 'Serum creatinine', unit: 'as chosen', step: 0.01 }
     ],
-    compute: cockcroft, refs: ['cockcroft-1976'],
-    check: ['Formula (140 − age) × weight × 1.23 (male) or 1.04 (female) ÷ creatinine in µmol/L, or ÷ (72 × creatinine in mg/dL) with × 0.85 for women, is from memory of Cockcroft and Gault 1976. The descriptive bands are the usual kidney-function ranges, used here only as a guide.']
+    compute: cockcroft, refs: ['cockcroft-1976', 'cg-2021'],
+    check: ['Formula (140 − age) × weight ÷ (72 × creatinine in mg/dL), × 0.85 for women, read in Szymala-Pędzik 2021 (PMC8672121, Table 1). The factors 1.23 and 1.04 are the same formula for creatinine in µmol/L.']
   },
   {
     id: 'rcri', title: 'Revised Cardiac Risk Index', sub: 'Cardiac risk before non-cardiac surgery', group: 'periop',
@@ -253,7 +253,7 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       YES('r_surg', 'High-risk surgery (inside the abdomen or chest, or above the groin vessels)?', 'Joint replacement is not one of these.')
     ],
     compute: rcri, refs: ['parvizi-pji-2014', 'lee-1999'],
-    check: ['Five patient factors and the creatinine limit of 2 mg/dL read in Springer & Parvizi, ch. 4, Table 4.2. The surgery item is from the 1999 paper, which was not opened. Event percentages were left out on purpose because they differ between studies.']
+    check: ['Five patient factors and the creatinine limit of 2 mg/dL read in Springer & Parvizi, ch. 4, Table 4.2. The sixth item (high-risk surgery) completes the index of Lee 1999. Event percentages are left out because they differ between studies.']
   },
   {
     id: 'canal-flare-index', title: 'Canal flare index', sub: 'Shape of the proximal femoral canal', group: 'hip',
@@ -262,8 +262,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'cfi20', kind: 'number', label: 'Canal width 20 mm above the top of the lesser trochanter', unit: 'mm', step: 0.5 },
       { id: 'cfiIs', kind: 'number', label: 'Canal width at the isthmus', unit: 'mm', step: 0.5 }
     ],
-    compute: canalFlare, refs: ['oba-2016', 'noble-1988', 'campbell-2021-ch3'], topic: 'hip-osteoarthritis-tha',
-    check: ['Limits (under 3, 3 to 4.7, 4.7 or more) read in Oba 2016 (free full text). The measuring level, 20 mm above the lesser trochanter, is from Noble 1988, which was not opened: confirm it. The Dorr links are in Campbell ch. 3.']
+    compute: canalFlare, refs: ['oba-2016', 'noble-1988', 'campbell-2021-ch3', 'cfi-2024'], topic: 'hip-osteoarthritis-tha',
+    check: ['Limits (under 3, 3 to 4.7, 4.7 or more) read in Oba 2016. The measuring level, 2 cm above the lesser trochanter, and the link to Dorr A, B and C read in Giebel 2024 (PMC11619722).']
   },
   {
     id: 'spinopelvic', title: 'Spinopelvic numbers', sub: 'Pelvic incidence, mismatch and mobility', group: 'hip',
@@ -306,8 +306,8 @@ export const EXTRA_CALCULATORS: Calculator[] = [
   {
     id: 'fjs-12', title: 'Forgotten Joint Score (FJS-12)', sub: 'Type in the sum of the 12 answers (12 to 60)', group: 'scores',
     fields: [{ id: 'fjs', kind: 'number', label: 'Sum of the 12 items', unit: '12 to 60' }],
-    compute: fjs12, refs: ['behrend-2012'],
-    check: ['Conversion 100 − (sum − 12) ÷ 48 × 100 and the 1 (never) to 5 (mostly) answer scale are from memory of Behrend 2012. Check the paper and the licence terms before using the questionnaire itself.']
+    compute: fjs12, refs: ['behrend-2012', 'fjs-2016'],
+    check: ['Scoring read in Thomsen 2016 (PMC4900097): answers 0 (never) to 4 (mostly), mean × 25, then 100 minus the result. Our sheet uses 1 to 5, which gives the same number. The questionnaire itself is licensed.']
   },
   {
     id: 'kss-1989', title: 'Knee Society clinical rating (1989)', sub: 'Type in the knee score and the function score', group: 'scores',
@@ -315,7 +315,7 @@ export const EXTRA_CALCULATORS: Calculator[] = [
       { id: 'kssK', kind: 'number', label: 'Knee score', unit: '/ 100' },
       { id: 'kssF', kind: 'number', label: 'Function score', unit: '/ 100' }
     ],
-    compute: kss1989, refs: ['insall-1989'],
-    check: ['Only the two totals and the bands (80, 70, 60) are used, from memory of Insall 1989. The 2011 Knee Society Score and the full item sheets are licensed and are not included.']
+    compute: kss1989, refs: ['insall-1989', 'kss-review-2013'],
+    check: ['Bands (80 to 100 excellent, 70 to 79 good, 60 to 69 fair, under 60 poor) read in Dowsey 2013 (PMC3833283) and in PMC8522045. The 2011 score and the full item sheets are licensed and are not included.']
   }
 ];

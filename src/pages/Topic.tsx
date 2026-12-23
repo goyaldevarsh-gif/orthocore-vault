@@ -277,7 +277,7 @@ export function TopicPage() {
           </>}
 
           {(rules || quick || last) && <p className="disclaimer">
-            Educational reference for clinicians. Recommendations are summarised in our own words from the cited sources; read the source before acting and follow local protocols and senior advice. <Link to="/sources">Sources &amp; methodology</Link>.
+            Educational reference for clinicians. Recommendations are summarised in our own words from the cited sources; read the source before acting and follow local protocols. <Link to="/sources">Sources &amp; methodology</Link>.
           </p>}
         </article>
       </div>

@@ -18,7 +18,7 @@ export const tkaGapBalancing: Topic = {
     'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'PCL and flexion contracture: Campbell says that the PCL does not contribute to the contracture. Insall & Scott says that it can be part of the deformity in severe cases, and Scott removes it there to reach the posterior capsule. Both views are shown.',
     'The gap grid and its animated knee are our own drawing. The two corner cells combine two of Campbell’s single rules.',
-    'Release order: Campbell says that the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus. Confirm the order your unit teaches.',
+    'Release order: Campbell says that the lateral order varies with the knee. Scott releases the lateral retinaculum and iliotibial band, and rarely touches the LCL or popliteus.',
     'Scott rarely releases the MCL formally and prefers shift and resect. Campbell describes stepwise medial release. Both are shown.',
     'Extra distal femur for a contracture: 4 mm is Campbell’s limit. Scott goes up to 6 mm extra in contractures over 45 degrees and accepts more constraint. His table is in the topic on varus, valgus and flexion contracture.',
     'The lift-off and gap-shape studies are quoted from Insall & Scott, chapter 151, written by surgeons who prefer gap balancing. The original papers were not opened.'

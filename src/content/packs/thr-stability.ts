@@ -44,7 +44,7 @@ export const thrStability = pack({
     ['Not testing extension after a posterior approach', 'It goes out in front at the first long step.', 'Test the front as well.']
   ],
   from: 'Campbell ch. 3, pp. 185–186, 204–206, 216–217, 259–263; Blumenfeld 2017; Lewinnek 1978; Stefl 2017.',
-  refs: ['campbell-2021-ch3', 'blumenfeld-2017-ranawat', 'lewinnek-1978', 'stefl-2017'],
+  refs: ['campbell-2021-ch3', 'blumenfeld-2017-ranawat', 'lewinnek-1978', 'stefl-2017', 'neuro-tha-2023', 'pd-tha-2020'],
   verify: [
     'Ranawat’s sign is described from Blumenfeld 2017, read through a web tool. It gives only the sum of cup and stem. Accuracy against CT is not given in that paper.',
     'Three trial tests and their angles: Campbell, p. 216. Other schools use other angles.',
@@ -106,6 +106,7 @@ export const thrStability = pack({
         ['Stiff or fused lower spine', 'Earlier hip surgery, revision', 'No capsule repair'],
         ['Woman, high age', 'Weak abductors, loose trochanter', 'Small head, low offset']
       ], 'Campbell ch. 3, p. 259.'),
+      facts(['Parkinson, polio, cerebral palsy, multiple sclerosis: up to 10.6% dislocated.', 'A review of 36,251 hips. Pain and function still improved, so the diagnosis alone is not a no. No single cup type was proven best (O’Driscoll 2023; Fontalis 2020).']),
       warn('Fused spine: twice as many early dislocations and more than three times as many revisions (Campbell). Ask about spine surgery in every THR clinic.'),
       facts(
         ['Dual mobility is a good plan for high risk.', 'Dislocation was about 0.9% in first hips. The inner head can come out of the plastic ball, which is rare but always needs surgery.'],

@@ -15,7 +15,7 @@ export const stiffnessExtensor = pack({
     ['0.1 to 0.5%', 'lose the extensor tendon', 'danger', 'Rare, but the worst problem to repair.']
   ],
   look: [['How far did it bend before surgery?', 'This is the best guide to the bend after it.'], 'Can the patient lift the straight leg?', 'Warm, red, painful at rest: infection?'],
-  act: [['Under 90 degrees at 6 weeks: manipulate, if there is no infection and position is good.', 'After about 3 months scar is hard and gains are smaller.'], ['Cannot lift the leg: splint straight, X-ray, look at the tendons.', 'Bending tears the last fibres.']],
+  act: [['The books name the 6-week time for a stiff knee, not one fixed angle. The 90 degrees here is a working line.', 'After about 3 months scar is hard and gains are smaller.'], ['Cannot lift the leg: splint straight, X-ray, look at the tendons.', 'Bending tears the last fibres.']],
   flags: [['Stiff and painful at rest.', 'Infection until shown otherwise.'], ['Sudden pop during physiotherapy.', 'Tendon or patella has torn.']],
   numbers: ['Patellar fracture: under 1%.', 'Clunk happens at 30 to 45 degrees when the knee straightens.'],
   key: [

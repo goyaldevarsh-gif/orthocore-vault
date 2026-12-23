@@ -17,7 +17,7 @@ export const tkrTroubleshooting = pack({
   look: ['Trial in: which gap, which side, which angle?', ['Tubercle: is the tendon still on?', 'Look each time you bend the knee past 90 degrees in a stiff leg.']],
   act: [
     ['Keep the trials in while you think.', 'They hold the knee and show the problem. Cutting more bone is the last answer, not the first.'],
-    ['Call early: senior, vascular surgeon, implant store.', 'Ten minutes of waiting is better than a wrong step.']
+    ['Call for help early: vascular surgeon, second surgeon, implant store.', 'Ten minutes of waiting is better than a wrong step.']
   ],
   flags: [
     ['Bright blood from the back of the knee: pack it, cuff up, call the vascular surgeon.', 'Blind clamping hurts the nerve beside the artery.'],
@@ -41,10 +41,10 @@ export const tkrTroubleshooting = pack({
     ['Lateral release for a patella that tilts', 'It tilts again later, and the patella loses blood supply.', 'Look at femoral and tray rotation and at patellar thickness first.']
   ],
   from: 'Scott ch. 2 and 13; Insall & Scott ch. 150, pp. 1712–1719; Campbell ch. 7, pp. 448–453.',
-  refs: ['scott-tka-3e-ch2', 'scott-tka-3e-ch13', 'insall-6e-ch150', 'campbell-2021-ch7', 'insall-6e-ch142', 'aaos-knee-surgical-2022'],
+  refs: ['scott-tka-3e-ch2', 'scott-tka-3e-ch13', 'insall-6e-ch150', 'campbell-2021-ch7', 'insall-6e-ch142', 'aaos-knee-surgical-2022', 'notch-tka-2010'],
   verify: [
     'MCL cut in theatre: Scott repairs and braces. Others go straight to a constrained knee. A small series (15 knees) did well with neither. We show the choices, and the evidence is weak.',
-    'Notch over 3 mm as a reason for a stem is common teaching. We did not find a fixed number in the opened chapters.',
+    'Notch over 3 mm: a computer model found the highest stress with sharp notches deeper than 3 mm. In 200 real knees followed for 9 years, notching was not clearly linked to fracture (Gujarathi 2009). So it is a reason to think, not a rule.',
     'Fracture steps are short here. The page on fractures around the knee gives the details.',
     'Depth steps (5 and 10 mm) are Insall & Scott. Rand and AORI are named for the grade only.'
   ],

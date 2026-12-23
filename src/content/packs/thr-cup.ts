@@ -44,7 +44,7 @@ export const thrCup = pack({
     ['Setting the cup by the guide when the patient has rolled forward', 'Too little anteversion, posterior dislocation.', 'Use the ligament and the walls, and check the supports.']
   ],
   from: 'Campbell ch. 3, pp. 193–197, 208–212, 233–235 and 259–260; Apley pp. 562–565; Lewinnek 1978.',
-  refs: ['campbell-2021-ch3', 'apley10-ch19', 'lewinnek-1978', 'stefl-2017', 'pennington-2013', 'maker-trident'],
+  refs: ['campbell-2021-ch3', 'apley10-ch19', 'lewinnek-1978', 'stefl-2017', 'pennington-2013', 'maker-trident', 'fluoro-daa-2024', 'fluoro-cup-2024', 'pelvis-daa-2023', 'fluoro-tha-2026'],
   verify: [
     'Anteversion target: Campbell writes 20 degrees in one place and 10 to 20 degrees in Figure 3.47. We show the range.',
     'Sound and feel of a seated cup are described by Campbell. The numbers for turning force are not given in any opened source.',
@@ -103,6 +103,13 @@ export const thrCup = pack({
         ['Look at the guide', '40 to 45 degrees to the floor, 10 to 20 degrees forward.', 'The guide is the last check, not the first.'],
         ['Think of the stem', 'Cup and stem together: about 35 degrees. 25 to 50 is accepted.', 'If the stem has little anteversion, the cup needs more.']
       ),
+      how(
+        ['With the C-arm: make the pelvis straight first', 'Both obturator holes the same width.', 'A turned pelvis shows a wrong anteversion.'],
+        ['Then set the tilt', 'The holes should look as tall as on the film before surgery (Ishii 2024).', 'Then the angle you see now is the angle you will see on the film.'],
+        ['Ream and seat the cup under the picture', 'Check again when the cup is in.', 'Retractor and impactor move the pelvis by about 4 to 5 degrees (Mouri 2023).'],
+        ['Read the anteversion with doubt', 'It looks about 5 degrees smaller than on CT.', '16.8 on the C-arm, 22.0 on CT in 62 hips (Li 2024).']
+      ),
+      facts(['C-arm in the posterolateral approach: a little more exact for inclination, nothing else.', 'Anteversion, length, dislocation and scores were the same (Choudhary 2026).']),
       table('What happens if it is wrong', ['Error', 'Result'], [
         ['Too steep', 'Edge wear, slips out at the top when the leg is adducted'],
         ['Too flat', 'Neck hits the rim in flexion'],

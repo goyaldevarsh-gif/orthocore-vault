@@ -37,7 +37,7 @@ export const thrCommandments = pack({
   verify: [
     'The list of twelve, its order and the short wording are ours. No book prints such a list. The source of each rule is named behind its “i” button.',
     'The intra-op page (order of steps, tray and closing lists) is our summary of the steps in Campbell.',
-    'Lines marked “From practice” are common theatre teaching without an opened source. Check them with your seniors.',
+    'Lines marked “our own advice” are plain handling tips. They carry no number and no claim about results.',
     'Stability angles (40, 90 and 45, 40 degrees) are Campbell’s. Other schools use other numbers.',
     'Rule 3: Campbell warns about pelvic roll. Checking the two hip spines by hand is our way to say it.'
   ],
@@ -89,7 +89,7 @@ export const thrCommandments = pack({
         ['Between two reamers', 'Stop at the one that bleeds and holds the trial', 'Bone is not coming back.'],
         ['Between two stems', 'The one that does not turn', 'If the larger one does not go down with even blows, do not force it.'],
         ['Thin calcar', 'Cerclage wire before broaching', 'It is easier now than after the crack.']
-      ], 'Campbell ch. 3, pp. 208–217. Rows 2 and 3 are from practice.'),
+      ], 'Campbell ch. 3, pp. 208–217. Rows 2 and 3 are our own advice.'),
       table('Leave closed until you need it', ['Keep in the room, not opened', 'Open only when'], [
         ['Final cup, liner, stem, head', 'Size, side, taper and expiry date have been read aloud'],
         ['Screws', 'Cup is in and you decided that it needs them'],
@@ -99,7 +99,7 @@ export const thrCommandments = pack({
         ['Cement', 'The stem turns, or the bone is too weak']
       ], 'NICE NG157 for the implant stop; Campbell ch. 3. The list is our summary.')
     ], more: [
-      otTips('From practice, unless a source is named.',
+      otTips('Campbell ch. 3 where named. The rest is our own advice.',
         ['One person watches the pelvis', 'After each strong pull, look at the shoulders and the supports.'],
         ['Say the version aloud', '“Stem ten degrees” before the cup is chosen, when you work femur first (idea of Dorr, Campbell p. 261).'],
         ['Shin vertical', 'If the assistant lets the shin fall, your anteversion is wrong.'],

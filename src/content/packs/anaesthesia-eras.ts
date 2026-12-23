@@ -44,9 +44,9 @@ export const anaesthesiaEras = pack({
     ['Not telling the anaesthetist about the blood thinner', 'Surgery cancelled, or worse, a spinal haematoma.', 'Write drug, dose, last tablet and kidney function on the front page.']
   ],
   from: 'Wainwright 2020 (ERAS Society); Lavand’homme 2022 and Carella 2026 (PROSPECT); Kietaibl 2022 (ESAIC/ESRA); Insall & Scott ch. 91–93 (pp. 1087–1096); Cui 2024.',
-  refs: ['wainwright-2020-eras', 'prospect-tka-2022', 'prospect-tha-2026', 'esaic-esra-2022', 'insall-6e-ch91', 'insall-6e-ch92', 'insall-6e-ch93', 'cui-2024-peng'],
+  refs: ['wainwright-2020-eras', 'prospect-tka-2022', 'prospect-tha-2026', 'esaic-esra-2022', 'insall-6e-ch91', 'insall-6e-ch92', 'insall-6e-ch93', 'cui-2024-peng', 'insall-6e-ch184', 'campbell-2021-ch7'],
   verify: [
-    'Times for blood thinners before a spinal come from a table of the ESAIC/ESRA guideline (2022) read by machine. Check each number against the original, and against the 2025 ASRA guideline, before you use it. We could not open the ASRA numbers. For rivaroxaban at treatment dose we saw 48 hours in the table, while 72 hours is often taught.',
+    'Times for blood thinners are the grade 1C statements of the ESAIC/ESRA guideline (2022). For high-dose rivaroxaban, apixaban, edoxaban and dabigatran it says 72 hours. The American guideline (ASRA, 5th edition, 2025) could not be opened, so its numbers are not shown.',
     'PROSPECT 2026 for the hip was read as an abstract only.',
     'Sources disagree on the hip: ERAS (2020) does not recommend injection around the hip joint. PROSPECT (2026) accepts it when a block is not possible.',
     'Adductor canal and fall risk: less weakness is proven, fewer falls are likely but not proven (Insall & Scott).',
@@ -69,6 +69,20 @@ export const anaesthesiaEras = pack({
         ['Anaemia found six weeks before can be treated.', 'Found the evening before, it can only be transfused.']
       ),
       link('/topic/preop-evaluation-guide', 'Pre-op evaluation'), link('/topic/hypotensive-anaesthesia-guide', 'Hypotensive anaesthesia')
+    ] },
+    { id: 'sameday', title: 'Home on the same day?', refs: ['insall-6e-ch184', 'campbell-2021-ch7'], blocks: [
+      p('Same-day joint replacement is not a special operation. It is ERAS that works on every step.'),
+      table('Who was chosen in the first series', ['Yes', 'No'], [
+        ['Age 50 to 80', 'Heart attack or lung clot in the last year'],
+        ['First case of the day', 'On blood thinners'],
+        ['Someone at home who was taught too', 'BMI over 40'],
+        ['Lives within about 1 hour', 'More than 3 other illnesses']
+      ], 'Berger and Kolisek series, as told in Insall & Scott ch. 184; Campbell ch. 7, p. 431 for the family coach.'),
+      facts(
+        ['Chosen patients: 98 of the first 100 went home the same day.', 'In a later group of 111 with almost no selection it was 94%, but 7.2% came back to hospital within 3 months.'],
+        ['Start inside a hospital.', 'Move to a day centre only when the whole team does it easily.']
+      ),
+      link('/tools/stop-bang', 'Sleep apnoea check', 'Before you plan a night at home')
     ] },
     { id: 'knee', title: 'Block for the knee', refs: ['prospect-tka-2022', 'insall-6e-ch91', 'insall-6e-ch92'], blocks: [
       p('High in the thigh the femoral nerve carries power and feeling. Lower down, in the adductor canal, mostly feeling is left. Block low, and the patient walks.'),
@@ -96,7 +110,7 @@ export const anaesthesiaEras = pack({
         ['Strength', 'May weaken the quadriceps', 'Mostly kept'],
         ['Outer thigh skin', 'Often covered', 'Not covered'],
         ['PROSPECT 2026', 'Preferred', 'Preferred']
-      ], 'PROSPECT 2026 for the last line. The other lines: general teaching.'),
+      ], 'PROSPECT 2026 for the last line. The other lines: Insall & Scott ch. 93 and Cui 2024.'),
       facts(['One trial with 72 patients: fascia iliaca gave slightly less pain and a calmer pressure.', 'Small study, one hospital, patients of 60 to 75 years.']),
       warn('Lumbar plexus, quadratus lumborum and erector spinae blocks are not advised as routine for the hip: unsure effect, and weak legs.')
     ] },
@@ -105,13 +119,15 @@ export const anaesthesiaEras = pack({
       table('Last dose before the needle', ['Drug', 'Prevention dose', 'Treatment dose'], [
         ['Aspirin up to 200 mg', 'Go on', 'n/a'],
         ['LMWH', '12 h (24 h with bad kidneys)', '24 h (48 h with bad kidneys)'],
-        ['Fondaparinux', '36 h (72 h with bad kidneys)', 'Until levels are normal'],
-        ['Rivaroxaban', '24 h (30 h with bad kidneys)', '48 to 72 h, or measure the level'],
-        ['Dabigatran', 'Ask', '72 h, or measure the level'],
-        ['Clopidogrel, ticagrelor', '5 days', 'n/a'],
+        ['Fondaparinux', '36 h (72 h with bad kidneys)', 'No spinal. If it cannot be avoided: 4 days'],
+        ['Rivaroxaban, edoxaban', '24 h (30 h with bad kidneys)', '72 h'],
+        ['Apixaban', '36 h', '72 h'],
+        ['Dabigatran', '48 h', '72 h'],
+        ['Ticagrelor', '5 days', 'n/a'],
+        ['Clopidogrel', '5 to 7 days', 'n/a'],
         ['Prasugrel', '7 days', 'n/a'],
         ['Warfarin', 'n/a', 'Until the INR is normal']
-      ], 'ESAIC/ESRA 2022 (Kietaibl et al.), read by machine. “Bad kidneys”: clearance below 30, for fondaparinux below 50.'),
+      ], 'ESAIC/ESRA guideline 2022 (Kietaibl et al.). Treatment dose with bad kidneys: a drug level can be measured. “Bad kidneys”: clearance below 30, for fondaparinux below 50.'),
       ifthen('After the spinal', [
         ['Next dose is due', 'Follow the anaesthetist’s time, not the ward routine'],
         ['Epidural catheter still in', 'No treatment dose. Pulling it out is as risky as putting it in'],

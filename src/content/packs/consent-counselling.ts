@@ -43,7 +43,7 @@ export const consentCounselling = pack({
   from: 'Samira Kohli v. Dr Prabha Manchanda, Supreme Court of India, 2008, through Subramani (IJME 2017) and a 2009 Indian review; Scott ch. 14; Campbell ch. 3, pp. 253–259; Insall & Scott ch. 169; McGrory 2009.',
   refs: ['subramani-2017-consent', 'consent-india-2009', 'mcgrory-2009-malpractice', 'scott-tka-3e-ch14', 'campbell-2021-ch3', 'insall-6e-ch169', 'icm-2018-contraindications'],
   verify: [
-    'We read the Samira Kohli case through two Indian journal articles, not the full judgment. The full judgment also speaks on extra procedures and emergencies. Ask your hospital’s legal cell for the wording to use.',
+    'We read the Samira Kohli case through two Indian journal articles, not the full judgment. The full judgment also speaks on extra procedures and emergencies. Use your hospital’s own form for the wording.',
     'This page is education, not legal advice. State rules, NMC rules and hospital policy may ask for more, for example a witness or an audio-visual record in some procedures.',
     'The claims ranking comes from a survey of American surgeons (490 claims). A Turkish study of 74 hip cases found death, nerve injury, fracture and leg length at the top. No Indian series was found.',
     'Risk numbers come from books and large series. Use your own unit’s numbers when you have them.',

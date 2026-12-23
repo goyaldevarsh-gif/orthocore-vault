@@ -32,13 +32,13 @@ export const thrComplications = pack({
     ['Leg length: the patient sees it every day.', 'It is a common reason for complaints. Talk about it before surgery.']
   ],
   glance: [
-    cards('The calendar', ['Droplet', 'Hours', 'Bleeding, nerve, vessel', 'danger'], ['Siren', 'Days', 'Clot, heart, wound', 'danger'], ['TriangleAlert', 'Weeks', 'Dislocation, infection', 'warn'], ['CalendarDays', 'Months', 'Extra bone, fracture, trochanter', 'info'], ['Layers', 'Years', 'Wear, loosening, late infection', 'warn']),
+    cards('The calendar', ['Droplet', 'Hours', 'Bleeding, nerve, vessel', 'danger'], ['Siren', 'Days', 'Clot, heart, wound', 'danger'], ['TriangleAlert', 'Weeks', 'Dislocation, infection', 'warn'], ['Clock', 'Months', 'Extra bone, fracture, trochanter', 'info'], ['Layers', 'Years', 'Wear, loosening, late infection', 'warn']),
     sequence('Look at the leg', 'Test foot and knee', 'Feel the pulse', 'Look at the wound', 'Film', 'Compare'),
     dodont(['Write nerve and pulse before and after', 'Tell the honest numbers', 'Film every new pain'], ['Blame the block for a foot drop', 'Wait with a tense haematoma', 'Promise equal legs'])
   ],
   mistakes: [
     ['“The foot drop is from the spinal”', 'A haematoma presses the nerve for a day.', 'Block should be gone and is not? Examine, film, scan.'],
-    ['Antibiotics for a wound that leaks after a week', 'A deep infection is hidden and comes back.', 'Leak for more than a few days needs a senior and often a washout.'],
+    ['Antibiotics for a wound that leaks after a week', 'A deep infection is hidden and comes back.', 'A leak for more than a few days needs a plan the same day, and often a washout.'],
     ['Cutting out extra bone in the first months', 'It comes back larger.', 'Wait until it is mature.']
   ],
   from: 'Campbell ch. 3, pp. 253–272.',
