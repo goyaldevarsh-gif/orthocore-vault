@@ -208,6 +208,16 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-rehab-other', 'Rehab after PCL, multiligament and cartilage surgery', 'One table by operation, corner four phases, cartilage three phases', 'scopy-rehab-other-guide'],
       ['scopy-k-return-sport', 'Return to running and sport, preventing reinjury', 'Tests, times by operation, step-by-step return, prevention', 'scopy-return-sport-guide']
     ])
+  ] },
+  { id: 'scopy-shoulder', group: 'arthroscopy', no: '03', title: 'Shoulder Arthroscopy', icon: 'Activity', categories: [
+    cat('scopy-shoulder-anatomy', 'Anatomy for the arthroscopist', [
+      ['scopy-s-anatomy', 'Shoulder anatomy for the arthroscopist', 'Joints, glenoid, acromion, bursa, coracoid and the nerves at risk', 'scopy-shoulder-anatomy-guide'],
+      ['scopy-s-cuff-biceps', 'Rotator cuff and biceps anatomy', 'Four cuff muscles, footprint, rotator interval, biceps pulley and anchor', 'scopy-cuff-biceps-anatomy-guide'],
+      ['scopy-s-stability', 'How the shoulder stays stable and moves', 'Labrum, ligaments, capsule, cuff, scapula and rhythm', 'scopy-shoulder-stability-guide']
+    ]),
+    cat('scopy-shoulder-assess', 'Assessment', [
+      ['scopy-s-pain', 'Approach to shoulder pain', 'History by age, five common diagnoses, inspection, motion, neck versus shoulder', 'scopy-shoulder-pain-guide']
+    ])
   ] }
 ];
 

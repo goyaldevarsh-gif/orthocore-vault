@@ -2498,6 +2498,54 @@ export const REFERENCES: Reference[] = [
     citation: 'Nassiri N, Lawrence P. Vascular problems of the knee. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 108, from p. 1297.'
   },
   {
+    id: 'delee-4e-ch42', short: 'DeLee & Drez, ch. 42 (shoulder anatomy and biomechanics)', kind: 'textbook', year: 2015,
+    citation: 'Mologne TS. Shoulder anatomy and biomechanics. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 42, from p. 438.'
+  },
+  {
+    id: 'delee-4e-ch43', short: 'DeLee & Drez, ch. 43 (shoulder diagnosis and decision making)', kind: 'textbook', year: 2015,
+    citation: 'Matzkin EG, Hampton DM, Gill TA. Shoulder diagnosis and decision making. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 43, from p. 445.'
+  },
+  {
+    id: 'delee-4e-ch44', short: 'DeLee & Drez, ch. 44 (glenohumeral joint imaging)', kind: 'textbook', year: 2015,
+    citation: 'Lindell K, Sanders TG. Glenohumeral joint imaging. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 44, from p. 452.'
+  },
+  {
+    id: 'delee-4e-ch45', short: 'DeLee & Drez, ch. 45 (shoulder arthroscopy)', kind: 'textbook', year: 2015,
+    citation: 'DeBerardino TM, Scordino L. Shoulder arthroscopy. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 45, from p. 488.'
+  },
+  {
+    id: 'delee-4e-ch46', short: 'DeLee & Drez, ch. 46 (anterior shoulder instability)', kind: 'textbook', year: 2015,
+    citation: 'Thompson M, Al-Saati M, Litchfield R. Anterior shoulder instability. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 46, from p. 495.'
+  },
+  {
+    id: 'delee-4e-ch47', short: 'DeLee & Drez, ch. 47 (posterior shoulder instability)', kind: 'textbook', year: 2015,
+    citation: 'Bradley JP, Tejwani SG. Posterior shoulder instability. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 47, from p. 517.'
+  },
+  {
+    id: 'delee-4e-ch50', short: 'DeLee & Drez, ch. 50 (the thrower’s shoulder)', kind: 'textbook', year: 2015,
+    citation: 'Economopoulos K, Brockmeier SF. The thrower’s shoulder. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 50, from p. 550.'
+  },
+  {
+    id: 'delee-4e-ch51', short: 'DeLee & Drez, ch. 51 (proximal biceps tendon pathology)', kind: 'textbook', year: 2015,
+    citation: 'Hanypsiak B, DeLong J, Guerra J. Proximal biceps tendon pathology. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 51, from p. 569.'
+  },
+  {
+    id: 'delee-4e-ch52', short: 'DeLee & Drez, ch. 52 (rotator cuff and impingement lesions)', kind: 'textbook', year: 2015,
+    citation: 'Rudolph GH, Moen TC, Garofalo R, et al.. Rotator cuff and impingement lesions. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 52.'
+  },
+  {
+    id: 'delee-4e-ch53', short: 'DeLee & Drez, ch. 53 (subscapularis injury)', kind: 'textbook', year: 2015,
+    citation: 'Abrams GD, Song HS. Subscapularis injury. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 53, from p. 602.'
+  },
+  {
+    id: 'delee-4e-ch55', short: 'DeLee & Drez, ch. 55 (stiff shoulder)', kind: 'textbook', year: 2015,
+    citation: 'Harris JD, Griesser MJ, Jones GL. Stiff shoulder. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 55, from p. 617.'
+  },
+  {
+    id: 'itoi-shoulderology-2023', short: 'Itoi, Shoulderology (Springer, 2023)', kind: 'textbook', year: 2023,
+    citation: 'Itoi E. Shoulderology: Searching for Whys Related to the Shoulder. Singapore: Springer; 2023.'
+  },
+  {
     id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
     citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
   },
