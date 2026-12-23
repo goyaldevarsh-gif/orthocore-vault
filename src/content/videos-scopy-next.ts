@@ -17,8 +17,6 @@ const SAME = 'Channel read on another video of the same series.';
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
-  v('eats-mpfl-allograft', 'MPFL reconstruction with allograft, double bundle', 'Rosinski A et al., 2019', '6552203', 'Scans, then the operation, right knee', 'knee-patella'),
-  v('eats-mpfl-anchors', 'MPFL reconstruction with all-suture anchors', 'Su F et al., 2024', '10995641', 'Time-stamped captions; starts with the diagnostic scope', 'knee-patella'),
   /* Shoulder */
   v('eats-rc-doublerow', 'Double-row repair of a partial rotator cuff tear', 'Salem H et al., 2018', '5989650', 'Beach chair, microfracture of the tuberosity, left shoulder', 'shoulder-rotator-cuff'),
   v('eats-rc-pasta', 'Repair of a partial articular tear (PASTA) through a bursal split', 'Manoharan A et al., 2021', '8185807', 'Lateral position with traction', 'shoulder-rotator-cuff'),
