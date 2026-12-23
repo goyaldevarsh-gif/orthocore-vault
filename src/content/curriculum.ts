@@ -233,6 +233,10 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-position', 'Shoulder set-up: positions, traction, pressure', 'Lateral or beach chair, arm position, nerve and brain risks, pump pressure', 'scopy-shoulder-positioning-guide'],
       ['scopy-s-diagnostic', 'Diagnostic glenohumeral arthroscopy', 'Portals, survey order, normal variants, SLAP and Bankart on the monitor', 'scopy-shoulder-diagnostic-guide'],
       ['scopy-s-subacromial', 'Subacromial space: entry, bursa, decompression', 'Entry, bursa, cuff from above, arm position, decompression steps', 'scopy-subacromial-guide']
+    ]),
+    cat('scopy-shoulder-cuff', 'Rotator cuff surgery', [
+      ['scopy-s-cuff-decide', 'Cuff tears: decide, and partial tears', 'Who to repair, tear patterns, partial tears and transtendon repair', 'scopy-cuff-decide-guide'],
+      ['scopy-s-cuff-repair', 'Full-thickness repair: building the construct', 'Single row, double row, anchors, stitches, knots, rehab, risks', 'scopy-cuff-repair-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */
