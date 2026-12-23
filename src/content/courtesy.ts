@@ -21,7 +21,6 @@ export const HKB_FIG = (page: string, where = 'Knee X-rays, Templating TKA') => 
 
 export const FREITAS_FIG = (atlas: string, file: string) => `Courtesy: Freitas A. ${atlas} (freitasrad.net); structure labels are the author’s. Source: https://freitasrad.net/pages/atlas/${file}`;
 
-export const HKB_FIG = (page: string) => `Courtesy: Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), Knee X-rays, Templating TKA. Source: ${page}`;
 
 /** Credit lines for figures taken from the trauma source books (page = pdf page of our copy minus the front matter: McRae pdf - 14). */
 export const MCRAE_FIG = (ch: number, title: string, fig: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter ${ch} (${title}), Fig. ${fig}, p. ${page}.`;
