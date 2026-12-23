@@ -1343,6 +1343,78 @@ export const REFERENCES: Reference[] = [
     id: 'gordon-2024-calcar', short: 'Gordon, J Orthop 2024', kind: 'review', year: 2024,
     citation: 'Gordon D, Cardenas JM, Fawley D, Kitziger KJ, Gladnick BP. Mitigating calcar fracture risk with automated impaction during total hip arthroplasty. J Orthop. 2024;59:64-67. doi:10.1016/j.jor.2024.08.002.',
     url: 'https://doi.org/10.1016/j.jor.2024.08.002'
+  },
+  {
+    id: 'insall-6e-ch20', short: 'Insall & Scott, ch. 20', kind: 'textbook', year: 2018,
+    citation: 'Contact Mechanics of the Human Knee. Sharma A, Komistek RD. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 20.'
+  },
+  {
+    id: 'insall-6e-ch24', short: 'Insall & Scott, ch. 24', kind: 'textbook', year: 2018,
+    citation: 'Knee Wear. Currier JH, Van Citters DW. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 24.'
+  },
+  {
+    id: 'insall-6e-ch27', short: 'Insall & Scott, ch. 27', kind: 'textbook', year: 2018,
+    citation: 'Articular Cartilage: Biology, Biomechanics, and Healing Response. Chu CR, Xiong G, Andriacchi TP. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 27.'
+  },
+  {
+    id: 'insall-6e-ch148', short: 'Insall & Scott, ch. 148', kind: 'textbook', year: 2018,
+    citation: 'Alignment in Total Knee Arthroplasty. Bellemans J. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 148.'
+  },
+  {
+    id: 'insall-6e-ch164', short: 'Insall & Scott, ch. 164', kind: 'textbook', year: 2018,
+    citation: 'Management of Extra-Articular Deformity in Total Knee Arthroplasty With Navigation. Wooten C, Mason JB. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 164.'
+  },
+  {
+    id: 'kohli-2021-micromotion', short: 'Kohli, Sci Rep 2021 (micromotion)', kind: 'review', year: 2021,
+    citation: 'Kohli N, Stoddart JC, van Arkel RJ. The limit of tolerable micromotion for implant osseointegration: a systematic review. Sci Rep. 2021;11:10797. doi:10.1038/s41598-021-90142-5.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8144379/'
+  },
+  {
+    id: 'berstock-2018-trunnion', short: 'Berstock, Bone Joint J 2018', kind: 'review', year: 2018,
+    citation: 'Berstock JR, Whitehouse MR, Duncan CP. Trunnion corrosion: what surgeons need to know in 2018. Bone Joint J. 2018;100-B(1 Supple A):44–49. doi:10.1302/0301-620X.100B1.BJJ-2017-0569.R1.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6424439/'
+  },
+  {
+    id: 'mistry-2016-trunnionosis', short: 'Mistry 2016 (trunnionosis)', kind: 'review', year: 2016,
+    citation: 'Mistry JB, Chughtai M, Elmallah RK, et al. Trunnionosis in total hip arthroplasty: a review. 2016. doi:10.1007/s10195-016-0391-1.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4805640/'
+  },
+  {
+    id: 'larsen-2020-pao', short: 'Larsen, Acta Orthop 2020 (PAO)', kind: 'review', year: 2020,
+    citation: 'Larsen JB, Mechlenburg I, Jakobsen SS, Thilleman TM, Søballe K. 14-year hip survivorship after periacetabular osteotomy: a follow-up study on 1,385 hips. Acta Orthop. 2020;91(3):299–305. doi:10.1080/17453674.2020.1731159.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8023930/'
+  },
+  {
+    id: 'griffin-2018-fashion', short: 'FASHIoN trial, Lancet 2018', kind: 'trial', year: 2018,
+    citation: 'Griffin DR, Dickenson EJ, Wall PDH, et al; FASHIoN Study Group. Hip arthroscopy versus best conservative care for the treatment of femoroacetabular impingement syndrome (UK FASHIoN): a multicentre randomised controlled trial. Lancet. 2018;391(10136):2225–2235. doi:10.1016/S0140-6736(18)31202-9.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5988794/'
+  },
+  {
+    id: 'acr-tka-2023', short: 'ACR: imaging after TKA 2023', kind: 'guideline', year: 2023,
+    citation: 'Walker EA, Fox MG, Blankenbaker DG, et al. ACR Appropriateness Criteria: Imaging After Total Knee Arthroplasty: 2023 Update. J Am Coll Radiol. 2023;20(11S). doi:10.1016/j.jacr.2023.08.014.',
+    url: 'https://acsearch.acr.org/docs/69430/Narrative/'
+  },
+  {
+    id: 'acr-tha-2023', short: 'ACR: imaging after THA 2023', kind: 'guideline', year: 2023,
+    citation: 'Weissman BN, Palestro CJ, Fox MG, et al. ACR Appropriateness Criteria: Imaging After Total Hip Arthroplasty. J Am Coll Radiol. 2023;20(11S):S413–S432. doi:10.1016/j.jacr.2023.08.015.',
+    url: 'https://acsearch.acr.org/docs/3094200/Narrative/'
+  },
+  {
+    id: 'acr-knee-pain-2026', short: 'ACR: chronic knee pain 2026', kind: 'guideline', year: 2026,
+    citation: 'American College of Radiology. ACR Appropriateness Criteria: Chronic Knee Pain. Revised 2026.',
+    url: 'https://acsearch.acr.org/docs/69432/Narrative/'
+  },
+  {
+    id: 'acr-hip-pain-2022', short: 'ACR: chronic hip pain 2022', kind: 'guideline', year: 2023,
+    citation: 'Jawetz ST, Fox MG, Blankenbaker DG, et al. ACR Appropriateness Criteria: Chronic Hip Pain: 2022 Update. J Am Coll Radiol. 2023;20(5S). doi:10.1016/j.jacr.2023.02.019.'
+  },
+  {
+    id: 'acr-osteonecrosis-2022', short: 'ACR: osteonecrosis 2022', kind: 'guideline', year: 2022,
+    citation: 'Ha AS, Chang EY, Bartolotta RJ, et al. ACR Appropriateness Criteria Osteonecrosis: 2022 Update. J Am Coll Radiol. 2022;19(11S):S409–S416.'
+  },
+  {
+    id: 'campbell-2021-ch5', short: 'Campbell ch. 5 (hip arthrodesis)', kind: 'textbook', year: 2021,
+    citation: 'Dabov GD. Arthrodesis of the hip. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 5.'
   }
 ];
 

@@ -46,6 +46,15 @@ import { thrTroubleshooting } from './thr-troubleshooting';
 import { thrComplications } from './thr-complications';
 import { thrPostopXray } from './thr-postop-xray';
 import { hipImplantFailure } from './hip-implant-failure';
+import { comparativeAnatomy } from './comparative-anatomy';
+import { alignmentDeformity } from './alignment-deformity';
+import { jointDegeneration } from './joint-degeneration';
+import { implantMaterials } from './implant-materials';
+import { fixationPrinciples } from './fixation-principles';
+import { constraintPrinciples } from './constraint-principles';
+import { implantTribology } from './implant-tribology';
+import { mriCt } from './mri-ct';
+import { jointPreserving } from './joint-preserving';
 
 /** Every page written as a pack. Add a page here and in curriculum.ts. Nothing else needs wiring. */
-export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure];
+export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure, comparativeAnatomy, alignmentDeformity, jointDegeneration, implantMaterials, fixationPrinciples, constraintPrinciples, implantTribology, mriCt, jointPreserving];

@@ -7,3 +7,4 @@ export const MEASURE_FIG = (fig: string, page: string) => `Courtesy: Cassar-Pull
 export const CAMPBELL_HIP_FIG = (fig: string, page: string) => `Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 3, Arthroplasty of the Hip (JW Harkess, JR Crockarell Jr), Figure ${fig}, p. ${page}.`;
 export const HOPPENFELD_FIG = (fig: string, page: string) => `Courtesy: Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach, 4th ed. (Lippincott Williams & Wilkins, 2009), Figure ${fig}, p. ${page}. Illustration: Hugh A. Thomas.`;
 export const HOPPENFELD_EXAM_FIG = (fig: string, page: string) => `Courtesy: Hoppenfeld S. Physical Examination of the Spine and Extremities (1976), chapter 6, Figure ${fig}, p. ${page}.`;
+export const GRAINGER_FIG = (fig: string, page: string) => `Courtesy: Grainger & Allison’s Diagnostic Radiology: A Textbook of Medical Imaging, musculoskeletal section, Figure ${fig}, p. ${page}.`;
