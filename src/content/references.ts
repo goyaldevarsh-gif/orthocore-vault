@@ -2366,6 +2366,38 @@ export const REFERENCES: Reference[] = [
     citation: 'Metzler AV, Brunkhorst J, Johnson DL. Chapter 28. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 389.'
   },
   {
+    id: 'delee-4e-ch99', short: 'DeLee & Drez, ch. 99 (PCL injuries)', kind: 'textbook', year: 2015,
+    citation: 'Petrigliano FA, Montgomery SR, Johnson JS, McAllister DR. Posterior cruciate ligament injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 99, from p. 1163.'
+  },
+  {
+    id: 'atlas-knee-ch5', short: 'Atlas of Knee Arthroscopy, ch. 5 (multiligament)', kind: 'textbook', year: 2015,
+    citation: 'Vermesan D, Ramadani F. Multiligamentary knee injury. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. Springer; 2015: chapter 5, pp. 131–139.'
+  },
+  {
+    id: 'aana-knee-ch29', short: 'AANA Knee, ch. 29', kind: 'textbook', year: 2016,
+    citation: 'Fanelli GC. Chapter 29. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 405.'
+  },
+  {
+    id: 'aana-knee-ch30', short: 'AANA Knee, ch. 30', kind: 'textbook', year: 2016,
+    citation: 'Jacobson N, Sikka R, Dunlay R, Boyd J. Chapter 30. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 415.'
+  },
+  {
+    id: 'aana-knee-ch31', short: 'AANA Knee, ch. 31', kind: 'textbook', year: 2016,
+    citation: 'Crow A, Starman J, Wilson A, Miller M. Chapter 31. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 435.'
+  },
+  {
+    id: 'aana-knee-ch32', short: 'AANA Knee, ch. 32', kind: 'textbook', year: 2016,
+    citation: 'Johannsen AM, James EW, LaPrade RF. Chapter 32. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 449.'
+  },
+  {
+    id: 'aana-knee-ch33', short: 'AANA Knee, ch. 33', kind: 'textbook', year: 2016,
+    citation: 'Blackman AJ, Sousa PL, Levy BA. Chapter 33. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 461.'
+  },
+  {
+    id: 'aana-knee-ch34', short: 'AANA Knee, ch. 34', kind: 'textbook', year: 2016,
+    citation: 'Stannard JP, Nuelle CW. Chapter 34. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: from p. 471.'
+  },
+  {
     id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
     citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
   },
