@@ -221,6 +221,13 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-biceps-exam', 'Biceps, SLAP and AC examination', 'Speed, Yergason, Popeye, O’Brien, crank, cross-body adduction', 'scopy-biceps-slap-exam-guide'],
       ['scopy-s-instab-exam', 'Instability examination', 'Apprehension, relocation, jerk, load and shift, sulcus, laxity versus instability', 'scopy-instability-exam-guide'],
       ['scopy-s-dyskinesis', 'Scapular dyskinesis and the overhead athlete', 'Throwing phases, GIRD, SICK scapula, internal impingement, rehab', 'scopy-dyskinesis-guide']
+    ]),
+    cat('scopy-shoulder-imaging', 'Imaging', [
+      ['scopy-s-xray', 'Shoulder X-ray views', 'True AP, Grashey, axillary, scapular Y, Stryker notch, West Point, outlet, Zanca', 'scopy-shoulder-xray-guide'],
+      ['scopy-s-mri-read', 'Shoulder MRI: how to read it', 'Planes, sequences, arm position, arthrogram, ultrasound, order, traps', 'scopy-shoulder-mri-read-guide'],
+      ['scopy-s-cuff-mri', 'Rotator cuff on MRI', 'Tendinosis, partial and full tears, retraction, fat, tangent sign, subscapularis', 'scopy-cuff-mri-guide'],
+      ['scopy-s-labrum-mri', 'Labrum, SLAP, HAGL and pulley on MRI', 'Normal variants, SLAP types, Bankart family, HAGL, interval, biceps', 'scopy-labrum-mri-guide'],
+      ['scopy-s-bone-loss', 'Glenoid bone loss and Hill-Sachs', 'CT methods, percent of glenoid, inverted pear, on-track and off-track', 'scopy-bone-loss-guide']
     ])
   ] }
 ];

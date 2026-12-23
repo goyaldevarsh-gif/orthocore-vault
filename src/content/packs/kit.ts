@@ -38,6 +38,7 @@ const PLACE = {
   scopyKneeAfter: ['Knee Arthroscopy / Complications and rehab', 'Arthroscopy'],
   scopyShoulderAnat: ['Shoulder Arthroscopy / Anatomy for the arthroscopist', 'Arthroscopy'],
   scopyShoulderAssess: ['Shoulder Arthroscopy / Assessment', 'Arthroscopy'],
+  scopyShoulderImaging: ['Shoulder Arthroscopy / Imaging', 'Arthroscopy'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],

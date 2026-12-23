@@ -2546,6 +2546,49 @@ export const REFERENCES: Reference[] = [
     citation: 'Itoi E. Shoulderology: Searching for Whys Related to the Shoulder. Singapore: Springer; 2023.'
   },
   {
+    id: 'mri-ortho-shoulder', short: 'MRI for Orthopaedic Surgeons, ch. 4', kind: 'textbook', year: 2010,
+    citation: 'Farber AJ, Khanna AJ, Fayad LM, Johnson TS, McFarland EG. The shoulder. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 4, pp. 97–115.'
+  },
+  {
+    id: 'measure-msk-ch8', short: 'Measurements in MSK Radiology, ch. 8', kind: 'textbook', year: 2020,
+    citation: 'Martino F, Solarino M, Barile A, Di Fabio MV, Martino G. Shoulder. In: Cassar-Pullicino VN, Davies AM, eds. Measurements in Musculoskeletal Radiology. Springer; 2020: chapter 8.'
+  },
+  {
+    id: 'freitas-shoulder-mri', short: 'freitasrad.net: basic shoulder MRI', kind: 'reference', year: 2021,
+    citation: 'Freitas A. Basic MSK MRI: shoulder. freitasrad.net teaching site. Further reading only. Pictures and text are all rights reserved and are not copied here; seen as a summary, not used as a source of facts. Accessed 23 December 2026.',
+    url: 'https://freitasrad.net/pages/Basic_MSK_MRI/basic-shoulder-mri.php'
+  },
+  {
+    id: 'freitas-shoulder-atlas', short: 'freitasrad.net: shoulder MRI atlas', kind: 'reference', year: 2021,
+    citation: 'Freitas A. Shoulder MRI atlas (unlabelled slices). freitasrad.net teaching site. Further reading only; not copied here. Accessed 23 December 2026.',
+    url: 'https://freitasrad.net/pages/atlas/Shoulder/Shoulder.php'
+  },
+  {
+    id: 'freitas-shoulder-arthro', short: 'freitasrad.net: shoulder MR arthrogram atlas', kind: 'reference', year: 2021,
+    citation: 'Freitas A. Shoulder MR arthrogram atlas. freitasrad.net teaching site. Further reading only; not copied here. Accessed 23 December 2026.',
+    url: 'https://freitasrad.net/pages/atlas/Shoulder_Arthro/Shoulder_Arthrogram.php'
+  },
+  {
+    id: 'ra-shoulder-mri-anatomy', short: 'Radiology Assistant: shoulder MRI anatomy', kind: 'reference', year: 2021,
+    citation: 'Radiology Assistant (Radiological Society of the Netherlands). Shoulder: MRI anatomy. Teaching site, no licence statement seen; link only, not copied. Accessed 23 December 2026.',
+    url: 'https://radiologyassistant.nl/musculoskeletal/shoulder/mri-anatomy'
+  },
+  {
+    id: 'ra-shoulder-instability', short: 'Radiology Assistant: shoulder instability', kind: 'reference', year: 2021,
+    citation: 'Radiology Assistant (Radiological Society of the Netherlands). Shoulder: instability. Teaching site; link only, not copied. Accessed 23 December 2026.',
+    url: 'https://radiologyassistant.nl/musculoskeletal/shoulder/instability'
+  },
+  {
+    id: 'ra-rotator-cuff', short: 'Radiology Assistant: rotator cuff injury', kind: 'reference', year: 2021,
+    citation: 'Radiology Assistant (Radiological Society of the Netherlands). Shoulder: rotator cuff injury. Teaching site; link only, not copied. Accessed 23 December 2026.',
+    url: 'https://radiologyassistant.nl/musculoskeletal/shoulder/rotator-cuff-injury'
+  },
+  {
+    id: 'ra-shoulder-us', short: 'Radiology Assistant: shoulder ultrasound', kind: 'reference', year: 2021,
+    citation: 'Radiology Assistant (Radiological Society of the Netherlands). Shoulder: ultrasound. Teaching site; link only, not copied. Accessed 23 December 2026.',
+    url: 'https://radiologyassistant.nl/musculoskeletal/shoulder/shoulder-ultrasound'
+  },
+  {
     id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
     citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
   },
