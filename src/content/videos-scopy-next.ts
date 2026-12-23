@@ -11,9 +11,6 @@ const pmc = (id: string) => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${id}/`;
 const v = (id: string, title: string, by: string, pmcId: string, note: string, slot: string, source = ARTH): Video => ({ id, title, by, source, url: pmc(pmcId), access: 'free', note, topics: [slot] });
 
 const w = (id: string, title: string, by: string, source: string, url: string, access: 'free' | 'login', note: string, slot: string): Video => ({ id, title, by, source, url, access, note, topics: [slot] });
-const YT = 'Found by search, not played: YouTube cannot be opened from our build environment.';
-const yt = (id: string, title: string, by: string, key: string, note: string, slot: string): Video => w(id, title, by, 'YouTube', `https://www.youtube.com/watch?v=${key}`, 'free', `${note} ${YT}`, slot);
-const SAME = 'Channel read on another video of the same series.';
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
@@ -29,14 +26,6 @@ export const SCOPY_VIDEOS_NEXT: Video[] = [
   v('eats-capsule-360', 'Frozen shoulder: 360° capsular release', 'Cutbush K et al., 2021', '8084753', 'Right shoulder, lateral position; posterior then anterior view', 'shoulder-capsular-release'),
   v('est-capsule-kim', 'Capsular release for a stiff shoulder, in three parts', 'Kim YS et al., 2015', '6221416', 'Rotator interval, anterior capsule, inferior capsule', 'shoulder-capsular-release', JBJS),
   v('eats-chl', 'Coracohumeral ligament release for frozen shoulder', 'Hagiwara Y et al., 2018', '5785948', 'Beach chair, viewed only from behind', 'shoulder-capsular-release'),
-  /* Shoulder examination (YouTube, found by search) */
-  yt('yt-ipass-cuff-biceps', 'IPASS shoulder exam 4: special tests for the rotator cuff and biceps', 'American Family Physician', 'YjbFvlvkvWg', 'Channel read directly.', 'shoulder-exam'),
-  yt('yt-ipass-stability', 'IPASS shoulder exam 6: special tests, stability and the labrum', 'American Family Physician', 'F_ILOPzDJ3E', SAME, 'shoulder-exam'),
-  yt('yt-ipass-full', 'IPASS shoulder exam, full video', 'American Family Physician', 'ZpynPil6mdg', SAME, 'shoulder-exam'),
-  yt('yt-bjsm-impingement', 'Shoulder exam 8 of 9: impingement (rotator cuff)', 'British Journal of Sports Medicine', 'r8Rl0_KE3OA', 'Channel read directly.', 'shoulder-exam'),
-  yt('yt-bjsm-slap', 'Shoulder exam 7 of 9: exam to detect a SLAP tear', 'British Journal of Sports Medicine', 'beVd-cX_TX8', SAME, 'shoulder-exam'),
-  yt('yt-bjsm-instability', 'Shoulder exam 9 of 9: testing for instability', 'British Journal of Sports Medicine', 'Fz2g5gI3RGg', SAME, 'shoulder-exam'),
-  yt('yt-ebraheim-shoulder', 'Shoulder examination: subacromial and cuff', 'Nabil Ebraheim, MD (University of Toledo)', 'xn-c2goYzLE', 'Name read in the listing title.', 'shoulder-exam'),
   /* Operative technique: JOMI, AAOS, Vumedi */
   w('jomi-acl-btb', 'ACL reconstruction with patellar tendon, anteromedial technique', 'Li X, Orvets ND (Boston University), 2016', 'Journal of Medical Insight', 'https://jomi.com/article/45/arthroscopic-acl-reconstruction-btb-autograft-using-anteromedial-technique', 'login', 'Seven chapters: exam, harvest, tunnels, passage, fixation. The page may ask for an account', 'knee-acl'),
   w('aaos-acl-remnant', 'ACL reconstruction that keeps the remnant, outside-in through the transseptal portal', 'AAOS, 2024 (authors not named on the open page)', 'AAOS Orthopaedic Video Theater', 'https://www.aaos.org/videos/video-detail-page/?id=26937__Videos', 'login', '12 min', 'knee-acl'),

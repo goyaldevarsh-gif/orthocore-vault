@@ -189,6 +189,18 @@ export const CHECKLISTS: Checklist[] = [
     refs: ['mri-ortho-knee', 'insall-6e-ch1'], check: ['The order follows MRI for Orthopaedic Surgeons ch. 3 and 8. The structure list is from ch. 8 and Insall & Scott ch. 1. A fixed order matters more than which order.']
   },
   {
+    id: 'scopy-shoulder-mri-read', title: 'Shoulder MRI: read it in this order', sub: 'Bone and outlet, cuff, biceps and interval, labrum and capsule', joint: 'scopy',
+    sections: [
+      { title: 'Before you look', items: ['Which planes and sequences: T1, fat-suppressed T2 or PD, gradient echo, arthrogram', 'Arm position: neutral, turned out, or ABER', 'Right or left, and the side marker'] },
+      { title: '1. Bone and outlet', items: ['Acromion shape on the oblique sagittal slice just lateral to the AC joint', 'Spur: marrow fat inside it (a ligament or deltoid slip is dark on every sequence)', 'Os acromiale on axial: fluid or oedema either side means it moves', 'AC joint: capsule thickness, osteophyte pressing on the cuff', 'Coracoacromial ligament under 2 mm; coracohumeral interval'] },
+      { title: '2. Rotator cuff', items: ['Supraspinatus and infraspinatus on oblique coronal and sagittal', 'Subscapularis and teres minor on axial and sagittal', 'Signal: dark, grey (tendinosis) or fluid-bright (tear)', 'Partial tear: which surface; full tear: gap and retraction', 'Magic angle excluded on T2', 'Muscle: bulk and fat on a T1 sagittal image (Goutallier); tangent sign'] },
+      { title: '3. Biceps and rotator interval', items: ['Long head in the groove on axial: present, thick, torn, subluxed', 'Fluid in the sheath more than the joint effusion', 'Biceps lying medially: look inside the subscapularis (hidden lesion)', 'Interval and pulley on oblique sagittal'] },
+      { title: '4. Labrum, capsule, cartilage', items: ['Anterior and posterior labrum on axial; superior labrum on coronal', 'Variants named: foramen, recess, Buford complex, cartilage undermining', 'Middle glenohumeral ligament traced over several slices', 'Bankart family, HAGL, SLAP type', 'Axillary pouch capsule under 4 mm', 'Humeral head: Hill-Sachs on the top two axial slices; glenoid rim loss'] },
+      { title: 'Finish', items: ['Paralabral cyst: which notch, which nerve, which muscle', 'Bone oedema, effusion, loose bodies', 'Match each finding on a second plane or sequence', 'Write what you expect to see in the scope'] }
+    ],
+    refs: ['delee-4e-ch44', 'mri-ortho-shoulder'], check: ['The order follows DeLee & Drez ch. 44 (osseous outlet, cuff, biceps and interval, labrum). The items are from DeLee ch. 44 and MRI for Orthopaedic Surgeons ch. 4. Other teaching sites use a different order; a fixed order matters more than which one.']
+  },
+  {
     id: 'scopy-shoulder-survey', title: 'Shoulder arthroscopy: the 14-point survey', sub: 'Glenoid circle, humeral circle, subacromial space', joint: 'scopy',
     sections: [
       { title: 'Glenoid circle (1 to 9)', items: ['1. Rotator interval, superior labrum and biceps anchor', '2. Long head of biceps, pulled into the joint with a probe', '3. Superior glenohumeral ligament', '4. Middle glenohumeral ligament, and variants', '5. Subscapularis tendon, with arm rotation', '6. Anteroinferior labrum', '7. Inferior glenohumeral ligament and axillary recess', '8. Posterior labrum', '9. Posterior superior labrum, and the peel-back test'] },
