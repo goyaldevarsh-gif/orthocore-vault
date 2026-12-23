@@ -200,19 +200,19 @@ export const TRAUMA_CLASSIFICATIONS: Classification[] = [
     hook: 'Five single pieces, five combinations. Both-column: no joint surface stays on the ilium.',
     figures: [{ src: 'figures/cls-t-judet-letournel.webp', caption: 'Top: elementary types. Bottom: associated types.', credit: MCRAE('16, Acetabulum', '16.5', '346') }],
     grades: [
-      { grade: 'Anterior wall', features: 'Elementary: the front rim of the socket.' },
-      { grade: 'Anterior column', features: 'Elementary: the front column.' },
-      { grade: 'Posterior wall', features: 'Elementary: the back rim of the socket.' },
-      { grade: 'Posterior column', features: 'Elementary: the back column.' },
-      { grade: 'Transverse', features: 'Elementary: a fracture running across the acetabulum.' },
-      { grade: 'T-type', features: 'Associated: transverse with an extra vertical split below.' },
-      { grade: 'Transverse + post. wall', features: 'Associated: transverse plus posterior wall.' },
-      { grade: 'Post. column + post. wall', features: 'Associated: posterior column plus posterior wall.' },
-      { grade: 'Ant. column + post. hemitransverse', features: 'Associated: anterior column with a transverse line through the back half.' },
+      { grade: 'Anterior wall', features: 'Elementary pattern. See the fracture line in the figure.' },
+      { grade: 'Anterior column', features: 'Elementary pattern. See the fracture line in the figure.' },
+      { grade: 'Posterior wall', features: 'Elementary pattern. See the fracture line in the figure.' },
+      { grade: 'Posterior column', features: 'Elementary pattern. See the fracture line in the figure.' },
+      { grade: 'Transverse', features: 'Elementary pattern. See the fracture line in the figure.' },
+      { grade: 'T-type', features: 'Associated pattern. See the fracture lines in the figure.' },
+      { grade: 'Transverse + post. wall', features: 'Associated pattern. See the fracture lines in the figure.' },
+      { grade: 'Post. column + post. wall', features: 'Associated pattern. See the fracture lines in the figure.' },
+      { grade: 'Ant. column + post. hemitransverse', features: 'Associated pattern. See the fracture lines in the figure.' },
       { grade: 'Both columns', features: 'Associated: no part of the joint surface stays attached to the “constant fragment”, the piece of ilium that remains joined to the sacrum. The hip is medialised. The spur sign is the constant fragment seen in profile.' }
     ],
     refs: ['mcrae4-ch16'],
-    check: ['Ten patterns and the both-column description read in McRae 4e, chapter 16, pp. 345–346 (Fig. 16.5). The book does not describe each pattern in words, so the short descriptions of the other nine follow the names in the figure.']
+    check: ['Ten patterns and the both-column description read in McRae 4e, chapter 16, pp. 345–346 (Fig. 16.5). The book describes only the both-column pattern in words. For the other nine, only the name and the figure are shown, because no opened source gave a description.']
   },
   {
     id: 'anderson-dalonzo', title: 'Anderson and D’Alonzo: odontoid (dens) fracture', sub: 'Three types of C2 peg fracture', joint: 'trauma', group: 'Spine',
