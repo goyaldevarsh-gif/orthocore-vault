@@ -15,7 +15,7 @@ import { DailyFinish } from '../components/Daily';
 import { ScrollProgress } from '../components/Interactive';
 import { GlanceView } from '../components/Glance';
 import { GapGrid } from '../components/Learn';
-import { Fact } from '../components/Why';
+import { Fact, PageId, StepText } from '../components/Why';
 import { MarkDone, Mistakes, PageSwitch, TopicNav, Videos } from '../components/TopicExtras';
 import { GLANCE } from '../content/visuals';
 import { PLACE_BY_ID, PLACE_OF_PAGE, RULES_OF_PAGE, topicLink } from '../content/curriculum';
@@ -116,7 +116,7 @@ function RulesView({ topic }: { topic: Topic }) {
           <h2>{sectionTitle(s)}</h2>
           {s.quick.map((b, i) => (b.t !== 'steps' ? null : (
             <ol key={i} className="rules">
-              {b.items.map((r) => <li key={r.title}><span className="rules-n" aria-hidden>{++n}</span><div><b>{r.title}</b>{r.text && <p><Fact text={r.text} id={r.title} /></p>}</div></li>)}
+              {b.items.map((r) => <li key={r.title}><span className="rules-n" aria-hidden>{++n}</span><div><b>{r.title}</b>{r.text && <p><StepText title={r.title} text={r.text} /></p>}</div></li>)}
             </ol>
           )))}
           <PartView blocks={s.quick.filter((b) => b.t !== 'steps')} />
@@ -203,6 +203,7 @@ export function TopicPage() {
   const rules = !!RULES_OF_PAGE[topic.id];
 
   return (
+    <PageId.Provider value={topic.id}>
     <div className="page topic">
       <ScrollProgress />
       <div className="topic-layout">
@@ -281,5 +282,6 @@ export function TopicPage() {
         </article>
       </div>
     </div>
+    </PageId.Provider>
   );
 }

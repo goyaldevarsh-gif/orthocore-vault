@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
-import { Fact } from './Why';
+import { Fact, StepText } from './Why';
 import { haptic } from '../lib/storage';
 import { HOTSPOTS } from '../content/hotspots';
 
@@ -32,7 +32,7 @@ export function TickSteps({ items }: { items: { title: string; text?: string }[]
               </button>
               {isOpen && (
                 <div className="tick-detail">
-                  {s.text && <p><Fact text={s.text} id={s.title} /></p>}
+                  {s.text && <p><StepText title={s.title} text={s.text} /></p>}
                   <div className="tick-actions">
                     {done[i]
                       ? <button type="button" className="tick-reset" onClick={() => untick(i)}>Mark not done</button>

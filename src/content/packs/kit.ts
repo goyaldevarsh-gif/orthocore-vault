@@ -13,6 +13,9 @@ export interface Part { id: string; title: string; blocks: PBlock[]; more?: PBlo
 /** Blocks as written in a pack. Lists and steps may carry their reasons. */
 export type PBlock = Block | { t: 'facts'; items: Fact[] } | { t: 'how'; items: [title: string, text?: string, why?: string][] };
 
+/** A step is known by its title and text together: titles such as "Plan A" repeat on one page. */
+export const stepKey = (title: string, text = '') => `${title} > ${text}`;
+
 /** Where a page sits. Must match curriculum.ts (tested). */
 const PLACE = {
   kneeBasics: ['Knee Arthroplasty / Fundamentals and clinical assessment', 'Knee'],
@@ -48,14 +51,18 @@ const OWN_REASONS = 'The reasons behind the “i” buttons are partly our own e
 
 export function pack(d: PackInput): Pack {
   const why: Record<string, string> = {};
+  const note = (text: string, reason: string) => {
+    if (why[text] && why[text] !== reason) throw new Error(`${d.id}: two different reasons for "${text}"`);
+    why[text] = reason;
+  };
   const fact = (f: Fact): string => {
     if (typeof f === 'string') return f;
-    why[f[0]] = f[1];
+    note(f[0], f[1]);
     return f[0];
   };
   const block = (b: PBlock): Block => {
     if (b.t === 'facts') return { t: 'list', items: b.items.map(fact) };
-    if (b.t === 'how') return { t: 'steps', items: b.items.map(([title, text, w]) => { if (w) why[title] = w; return { title, ...(text ? { text } : {}) }; }) };
+    if (b.t === 'how') return { t: 'steps', items: b.items.map(([title, text, w]) => { if (w) note(stepKey(title, text), w); return { title, ...(text ? { text } : {}) }; }) };
     return b;
   };
   const [crumb, region] = PLACE[d.place];
@@ -69,7 +76,7 @@ export function pack(d: PackInput): Pack {
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections
   };
-  const items = d.stats.map(([v, l, tone, w]) => { if (w) why[l] = w; return { v, l, tone }; });
+  const items = d.stats.map(([v, l, tone, w]) => { if (w) note(l, w); return { v, l, tone }; });
   return { topic, why, glance: { tagline: d.tagline, from: d.from, blocks: [{ k: 'stats', items }, ...d.glance] }, mistakes: { items: d.mistakes.map(([wrong, leads, instead]) => ({ wrong, leads, instead })), from: d.from } };
 }
 

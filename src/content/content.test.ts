@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { TOPICS, ALL_FULL_TOPICS as FULL_TOPICS, REF_MAP, CATEGORY_MAP, GUIDELINES, EVIDENCE, PATHWAYS, TOPIC_MAP, PATHWAY_MAP, SECTION_ORDER } from '.';
-import { WHY } from './why';
+import { SHARED_WHY, whyOf } from './why';
 import { GLANCE } from './visuals';
 import { MISTAKES } from './mistakes';
 import { PLACE_OF_PAGE, RULES_OF_PAGE } from './curriculum';
@@ -140,7 +140,7 @@ describe('gap grid', () => {
     const shown = TOPICS.filter((t) => t.status === 'full');
     const inUse = new Set<string>();
     for (const t of shown) {
-      for (const k of t.keyPoints ?? []) { inUse.add(k); expect(WHY[k], `${t.id}: no reason for "${k}"`).toBeTruthy(); }
+      for (const k of t.keyPoints ?? []) { inUse.add(k); expect(whyOf(t.id, k), `${t.id}: no reason for "${k}"`).toBeTruthy(); }
       if (t.quickCard) for (const k of ['look', 'act', 'flags', 'numbers'] as const) t.quickCard[k].forEach((x) => inUse.add(x));
       for (const b of (t.sections ?? []).flatMap((s) => [...s.quick, ...(s.detailed ?? [])])) {
         if (b.t === 'list') b.items.forEach((x) => inUse.add(x));
@@ -152,7 +152,13 @@ describe('gap grid', () => {
         if (g.k === 'stats') g.items.forEach((x) => inUse.add(x.l));
       }
     }
-    for (const k of Object.keys(WHY)) expect(inUse.has(k), `not shown anywhere: "${k}"`).toBe(true);
+    for (const k of Object.keys(SHARED_WHY)) expect(inUse.has(k), `not shown anywhere: "${k}"`).toBe(true);
+  });
+  it('an "i" button never shows the reason of another page', () => {
+    const own = new Map(PACKS.map((x) => [x.topic.id, x.why]));
+    for (const p of PACKS) for (const k of Object.keys(p.why)) for (const q of PACKS) {
+      if (q !== p && !(k in own.get(q.topic.id)!) && !(k in SHARED_WHY)) expect(whyOf(q.topic.id, k)).toBeUndefined();
+    }
   });
   it('every visible topic has three common mistakes, a figure from its own page, and a place in the curriculum', () => {
     expect([...Object.keys(PLACE_OF_PAGE), ...Object.keys(RULES_OF_PAGE)].sort()).toEqual([...VISIBLE_TOPIC_IDS].sort());
