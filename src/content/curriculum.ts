@@ -176,6 +176,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-men-ramp', 'Ramp lesions', 'The posteromedial corner of the medial meniscus: finding and repairing', 'scopy-meniscus-ramp-guide'],
       ['scopy-k-men-discoid', 'Discoid meniscus', 'Watanabe types, saucerisation and repair of the rim', 'scopy-meniscus-discoid-guide'],
       ['scopy-k-men-transplant', 'Meniscal transplant, and when a repair fails', 'Indications, sizing, bone fixation, results', 'scopy-meniscus-transplant-guide']
+    ]),
+    cat('scopy-knee-acl', 'ACL surgery', [
+      ['scopy-k-acl-decide', 'ACL: operate or not, and when', 'Who needs surgery, timing, what to look for on the scope', 'scopy-acl-decide-guide'],
+      ['scopy-k-acl-graft', 'ACL grafts and harvest', 'Patellar tendon, hamstring, quadriceps: how to take and prepare', 'scopy-acl-graft-guide'],
+      ['scopy-k-acl-single', 'Single-bundle reconstruction', 'Footprints, tunnels, fixation', 'scopy-acl-single-bundle-guide'],
+      ['scopy-k-acl-double', 'Double-bundle reconstruction', 'Two bundles: when, how, and what the evidence says', 'scopy-acl-double-bundle-guide'],
+      ['scopy-k-acl-allinside', 'All-inside ACL and ACL repair', 'Sockets, closed loops, length rule; repair of proximal tears', 'scopy-acl-allinside-guide'],
+      ['scopy-k-acl-revision', 'Revision ACL', 'Why it failed, work-up, staging, results', 'scopy-acl-revision-guide'],
+      ['scopy-k-acl-child', 'ACL tear in a growing child', 'Technique by skeletal age, growth risk', 'scopy-acl-child-guide']
     ])
   ] }
 ];

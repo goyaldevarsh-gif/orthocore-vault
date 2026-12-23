@@ -86,6 +86,9 @@ export const VIDEOS: Video[] = [
   { id: 'eats-root-lateral', title: 'Lateral meniscus root repair with an all-suture anchor', by: 'Familiari F et al., 2022', source: ARTH, url: pmc('9134100'), access: 'free', note: 'Open-access licence CC BY', topics: ['scopy-meniscus-root-guide'] },
   { id: 'eats-ramp-2portal', title: 'Ramp lesion repair through two posteromedial portals', by: 'Siboni R et al., 2022', source: ARTH, url: pmc('9353068'), access: 'free', note: 'Transnotch view, needle palpation, repair', topics: ['scopy-meniscus-ramp-guide'] },
   { id: 'eats-ramp-insideout', title: 'Inside-out repair of ramp lesions', by: 'DePhillipo NN et al., 2017', source: ARTH, url: pmc('5622282'), access: 'free', note: 'From the ACL reconstruction set-up', topics: ['scopy-meniscus-ramp-guide'] },
+  { id: 'eats-acl-btb', title: 'ACL reconstruction with patellar tendon, anatomic single bundle', by: 'Chahla J et al., 2017', source: ARTH, url: pmc('5621867'), access: 'free', note: 'Graft harvest, tunnels, fixation', topics: ['scopy-acl-single-bundle-guide', 'scopy-acl-graft-guide'] },
+  { id: 'eats-acl-transtibial', title: 'Transtibial ACL reconstruction: tips for an anatomic result', by: 'Manderle BJ et al., 2021', source: ARTH, url: pmc('8719302'), access: 'free', note: 'Where the tunnels go and how to get them there', topics: ['scopy-acl-single-bundle-guide'] },
+  { id: 'eats-acl-braid', title: 'Hamstring braid graft for ACL reconstruction', by: 'Samitier G et al., 2019', source: ARTH, url: pmc('6823734'), access: 'free', note: 'Preparing semitendinosus and gracilis step by step', topics: ['scopy-acl-graft-guide'] },
 ];
 
 export interface VideoGroup { joint: 'knee' | 'hip' | 'both' | 'scopy'; title: string; ids: string[] }
@@ -108,6 +111,7 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'scopy', title: 'Knee arthroscopy: looking and portals', ids: ['yt-beginner-knee-scope', 'eats-knee-survey', 'eats-posteromedial-portals'] },
   { joint: 'scopy', title: 'Knots', ids: ['eats-sliding-knots'] },
   { joint: 'scopy', title: 'Knee arthroscopy: meniscus', ids: ['eats-pme-needle', 'eats-meniscus-allinside', 'eats-meniscus-outsidein', 'eats-root-medial', 'eats-root-lateral', 'eats-ramp-2portal', 'eats-ramp-insideout'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: ACL', ids: ['eats-acl-btb', 'eats-acl-transtibial', 'eats-acl-braid'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
   { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
 ];

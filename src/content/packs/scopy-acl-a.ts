@@ -1,0 +1,413 @@
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
+
+const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
+const A24 = (f: string, pg: string) => AANA_KNEE_FIG(24, 'Abrutyn DA, Kurzweil PR', f, pg);
+const A25 = (f: string, pg: string) => AANA_KNEE_FIG(25, 'Richmond JC, Maher JR, Dasti UR', f, pg);
+const A26 = (f: string, pg: string) => AANA_KNEE_FIG(26, 'Walker GN, Bullock JM, Fu FH', f, pg);
+
+/* ------------------------------------------------------------------ K21 */
+export const scopyAclDecide = pack({
+  id: 'scopy-acl-decide-guide', title: 'ACL Tear: Operate or Not, and When', place: 'scopyKneeAcl', updated: '2026-12-23',
+  summary: 'Who needs an ACL reconstruction, who can manage without, the best time to operate, partial tears, what else is torn with the ACL, and what the stump looks like on the monitor',
+  aliases: ['ACL tear treatment', 'ACL surgery timing', 'early or delayed ACL reconstruction', 'ACL nonoperative', 'ACL partial tear', 'ACL remnant', 'ACL stump', 'ACL stump preservation', 'ACL indications', 'unhappy triad', 'ACL arthrofibrosis', 'ACL osteoarthritis', 'ACL in over 40', 'ACL female athletes', 'giving way', 'ACL bone bruise', 'ACL MRI'],
+  badges: ['DeLee & Drez ch. 98', 'Atlas ch. 3', 'AANA Knee ch. 25'],
+  basis: 'DeLee & Drez ch. 98 (Niska, Petrigliano, McAllister) · Atlas of Knee Arthroscopy ch. 3 · AANA Knee ch. 25 and 26',
+  tagline: 'Operate for the knee that gives way in a person who pivots. Wait for a calm knee with full movement, but do not wait for months.',
+  stats: [
+    ['< 20%', 'of ACL-deficient patients return to their old activity level', 'warn', 'DeLee & Drez ch. 98. Their main complaint is giving way.'],
+    ['60–70%', 'of acute ACL tears have a meniscal tear (lateral 57%, medial 36% in one young group)', 'warn', 'DeLee & Drez ch. 98.'],
+    ['2–6 weeks', 'Usual wait for movement to come back before surgery', 'op', 'DeLee & Drez ch. 98 (one study).']
+  ],
+  look: [
+    ['Pivot, pop and swelling, then giving way. Check the other ligaments and the corners as well.', 'Atlas ch. 3: unaddressed MCL or posterolateral corner laxity leads to failure of the reconstruction.'],
+    ['Look at the stump on the scope. It may be absent, shrunk or stuck to the PCL.', 'Atlas ch. 3: the longer since injury, the more faded the tibial stump.']
+  ],
+  act: [
+    ['Active, cutting or pivoting: reconstruct. Low demand: a rehabilitation programme can be enough.', 'DeLee & Drez ch. 98.'],
+    ['Do not decide by age alone.', 'DeLee & Drez ch. 98: 91% of patients over 40 had good or excellent results at 2 years, against 89% under 40.'],
+    ['Fix quickly only for a repairable meniscus or a posterolateral corner injury. Otherwise wait for a quiet knee.', 'DeLee & Drez ch. 98: the only strong reasons for immediate surgery.']
+  ],
+  flags: [
+    ['A stiff, swollen knee at surgery raises the risk of stiffness.', 'DeLee & Drez ch. 98: effusion, stiffness and inflammation at the time of surgery matter more than the date.'],
+    ['Delay costs menisci and cartilage.', 'DeLee & Drez ch. 98 and Atlas ch. 3: reparability of the meniscus falls with time from injury.'],
+    ['A partial tear can look like a stable knee.', 'DeLee & Drez ch. 98: 42% of partial tears become complete.']
+  ],
+  numbers: ['Partial tears are 10–28% of ACL tears (DeLee & Drez ch. 98).', 'Side-to-side difference of 3–4 mm, or over 10 mm in total, confirms laxity on KT arthrometer (Atlas ch. 3).', 'Bone bruise on MRI in 84%: lateral tibial plateau 73%, lateral femoral condyle 68% (DeLee & Drez ch. 98).'],
+  key: [
+    ['Reconstruction restores stability and protects the menisci. It does not clearly protect against arthritis.', 'Atlas ch. 3: the evidence for protection against osteoarthritis is inconclusive, but secondary meniscal tears are fewer after reconstruction.'],
+    ['Many ACL knees are not just an ACL.', 'DeLee & Drez ch. 98: medial meniscus 51%, lateral 54%, both 33%, MCL 23%.'],
+    ['Treat the meniscus at the same time. Repair stable peripheral medial tears.', 'DeLee & Drez ch. 98: repair of stable peripheral tears reduces pain and later partial meniscectomy.']
+  ],
+  glance: [
+    cards('Who gets surgery', ['Zap', 'Young, pivoting, giving way', 'Reconstruct', 'op'], ['Activity', 'Low demand, no giving way', 'Rehabilitation first', 'info'], ['AlertTriangle', 'Repairable meniscus, PLC injury', 'Operate early', 'warn']),
+    sequence('Pathway', 'Examine and image the knee', 'Settle the swelling, regain full movement', 'Decide by demand, not age', 'Reconstruct and treat the meniscus', 'Rehab'),
+    dodont(['Start with movement back', 'Check the menisci and corners'], ['Wait for months with a giving-way knee', 'Operate on a stiff, hot knee'])
+  ],
+  mistakes: [
+    ['Refusing surgery because of age', 'Results were the same over and under 40 (91% vs 89% good or excellent at 2 years).', 'Decide on demand and instability.'],
+    ['Operating on a stiff, swollen knee', 'It is the swelling and stiffness at the time of surgery, more than the date, that go with arthrofibrosis.', 'Wait for movement to return, unless a repairable meniscus or corner injury needs prompt surgery.'],
+    ['Waiting too long with a giving-way knee', 'Repairable meniscal tears are lost with time and cartilage is hurt.', 'Plan surgery once the knee is calm and movement is back.']
+  ],
+  from: 'Niska JA, Petrigliano FA, McAllister DR, DeLee & Drez ch. 98; Prejbeanu R, Vermesan D, Atlas of Knee Arthroscopy ch. 3; AANA Knee ch. 25 and 26.',
+  refs: ['delee-4e-ch98', 'atlas-knee-ch3', 'aana-knee-ch25', 'aana-knee-ch26'],
+  verify: [
+    'Timing: DeLee ch. 98 quotes most studies as favouring delay, and one meta-analysis found no difference between surgery before 3 weeks and after 6 weeks. Atlas ch. 3 reports a higher stiffness rate with surgery in the first 3 weeks in some studies and faster recovery with surgery in the first 2 weeks in another. The authors of Atlas ch. 3 operate at 4–8 weeks. We show all, and do not choose one date.',
+    'The Lachman angle differs: Atlas ch. 3 says 20°, AANA ch. 25 says 30°. See the ligament examination page.',
+    'The nonoperative figures (14% back to unlimited sport at 4 years, 44% moderate or severe arthritis at 11 years) are from older series quoted in DeLee ch. 98, not traced to the originals.',
+    'The randomised trial in DeLee ch. 98 (early reconstruction versus rehabilitation with the option of later surgery) is quoted without its name in the text we read. Most patients in the rehabilitation group chose to stay non-operative.'
+  ],
+  parts: [
+    { id: 'who', title: 'Who should have surgery', blocks: [
+      quickFig('scopy-atlas-a3_2a', 'The ACL stump on the scope: from absent, to a small ganglion-like stump stuck to the PCL.', A3('3.2', '50')),
+      facts(
+        ['The most common complaint is giving way, and fewer than 20% of ACL-deficient patients return to their old level.', 'DeLee & Drez ch. 98.'],
+        ['After non-operative care, 14% had unlimited sport at 4 years, and 44% had moderate or severe arthritis at 11 years.', 'DeLee & Drez ch. 98 (older series).'],
+        ['Non-operative care gives good or excellent results in 57% of patients over 40 who accept less sport.', 'DeLee & Drez ch. 98.'],
+        ['Female athletes have a 2–8 times higher risk of ACL injury.', 'DeLee & Drez ch. 98.'],
+        ['The usual injury is a plant-and-cut with an extended knee, valgus and tibial rotation, or a landing with valgus and external rotation.', 'Atlas ch. 3 (video analysis).']
+      ),
+      link('/topic/scopy-ligament-exam-guide', 'Examining the ligaments'),
+      link('/topic/scopy-mri-ligament-guide', 'The ACL on MRI')
+    ] },
+    { id: 'when', title: 'When to operate', blocks: [
+      facts(
+        ['Most studies favour delay. Some found more stiffness with surgery in the first month.', 'DeLee & Drez ch. 98.'],
+        ['Rehabilitating first and operating at 2–6 weeks, when movement returns, lowered the stiffness risk in one study.', 'DeLee & Drez ch. 98.'],
+        ['A meta-analysis found no difference in results between surgery before 3 weeks and after 6 weeks.', 'DeLee & Drez ch. 98.'],
+        ['Surgery in the first 3 weeks had more stiffness in some studies. Surgery in the first 2 weeks gave faster return to sport in another. The Atlas authors operate at 4–8 weeks.', 'Atlas ch. 3.'],
+        ['Lack of full extension before surgery goes with lack of full extension after it.', 'DeLee & Drez ch. 98.'],
+        ['Surgery without delay: a posterolateral corner injury or a repairable meniscal tear.', 'DeLee & Drez ch. 98.']
+      ),
+      link('/topic/scopy-meniscus-decide-guide', 'The meniscus decision: ESSKA suggests the meniscus is torn again 1% more for each month of delay')
+    ], more: [
+      table('Timing in the sources', ['Source', 'Message'], [
+        ['DeLee & Drez ch. 98', 'Wait for a quiet knee with movement, about 2–6 weeks. Quick surgery for a repairable meniscus or a corner injury.'],
+        ['Atlas ch. 3', 'Authors operate at 4–8 weeks. Earlier and later dates both have supporters.'],
+        ['Children (DeLee & Drez ch. 135; Atlas ch. 3)', 'Delay raises the risk of medial meniscal and cartilage damage. See the growing-child page.']
+      ], 'Source: as shown.')
+    ] },
+    { id: 'partial', title: 'Partial tears and the other injuries', blocks: [
+      facts(
+        ['Partial tears are 10–28% of ACL tears. 42% become complete. Arthroscopy is the gold standard for diagnosis.', 'DeLee & Drez ch. 98.'],
+        ['KT arthrometer: a difference of 3–4 mm from the other side, especially if the total is over 10 mm, confirms an ACL deficiency.', 'Atlas ch. 3.'],
+        ['MCL injury occurs in about 23% of ACL tears. Bracing a grade III MCL gave results equal to repair in trials quoted by DeLee & Drez ch. 98.', 'DeLee & Drez ch. 98.'],
+        ['In the acute ACL tear, lateral meniscal tears are more common (56%). In the chronic ACL-deficient knee, medial tears are more common (70%).', 'DeLee & Drez ch. 98.'],
+        ['Stable partial-thickness vertical tears behind the popliteus tendon may do well without surgery.', 'DeLee & Drez ch. 98.']
+      ),
+      fig('scopy-atlas-a3_2b', 'Different ACL stumps on the monitor: absent, ganglion-like, stuck to the PCL, covered in synovium, and with scar continuity.', A3('3.2', '50–51')),
+      fig('scopy-atlas-a3_3', 'A narrow notch can predispose to ACL tears. It is not clear whether this is from impingement or from a smaller ACL.', A3('3.3', '52'))
+    ], more: [
+      pearl('Check what else is torn before you plan. A missed MCL or corner injury is a common reason the new ACL fails.'),
+      ifthen('If the knee is…', [
+        ['Stiff, hot and swollen', 'Calm it and regain movement first', 'DeLee & Drez ch. 98.'],
+        ['Locked from a displaced meniscus', 'Repair the meniscus promptly. See the meniscus pages.', 'DeLee & Drez ch. 98 and ESSKA 2019.']
+      ])
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ K22 */
+export const scopyAclGraft = pack({
+  id: 'scopy-acl-graft-guide', title: 'ACL Graft Choice and Harvest', place: 'scopyKneeAcl', updated: '2026-12-23',
+  summary: 'Hamstring, patellar tendon, quadriceps and allograft: how to choose, how to harvest each with clinical photos, and when a graft is too small',
+  aliases: ['ACL graft choice', 'hamstring graft', 'patellar tendon graft', 'BPTB', 'quadriceps tendon graft', 'ACL allograft', 'graft harvest', 'hamstring harvest', 'pes anserinus', 'graft size', 'graft diameter 8 mm', 'Krackow stitch', 'graft preparation', 'tendon stripper', 'saphenous nerve', 'anterior knee pain', 'kneeling pain'],
+  badges: ['AANA Knee ch. 24', 'DeLee & Drez ch. 98'],
+  basis: 'AANA Knee ch. 24 (Abrutyn, Kurzweil) · DeLee & Drez ch. 98',
+  tagline: 'No graft is best for everyone. Match it to the person, check the size on the back table, and harvest with care for the nerve and the MCL.',
+  stats: [
+    ['8 mm', 'Hamstring graft under this size had more re-ruptures: 7.0% against 0.0% at 2 years', 'warn', 'AANA Knee ch. 24 (Mariscalco). The Norwegian registry found no link, so the finding is debated.'],
+    ['29.2% vs 11.8%', 'Failure of allograft vs patellar tendon autograft in patients aged 25 or under', 'danger', 'DeLee & Drez ch. 98.'],
+    ['60%', 'Hamstring graft under 60% of the tibial footprint: think of augmenting', 'info', 'AANA Knee ch. 24.']
+  ],
+  look: [
+    ['Match the graft to the patient: age, sport, work (kneeling), growth plates, previous surgery.', 'AANA Knee ch. 24 lists these as the factors that decide.'],
+    ['Size the graft early on the back table.', 'AANA Knee ch. 24 and ch. 25: under 8 mm, the authors add allograft.']
+  ],
+  act: [
+    ['Hamstring is the most used graft worldwide (Denmark 85%, Sweden 96.1%, Norway 76.7%).', 'AANA Knee ch. 24, from registries.'],
+    ['Prefer a patellar tendon for contact sport, a hamstring for people who kneel. Use fresh-frozen allograft for multi-ligament knees, revisions and over 40.', 'AANA Knee ch. 24, as the authors’ choice.'],
+    ['If you do fewer than 20 ACLs a year, use one autograft only.', 'AANA Knee ch. 24, authors’ advice.']
+  ],
+  flags: [
+    ['Hamstring harvest: find the tendons one thumb below the tubercle and free every calf adhesion first.', 'AANA Knee ch. 24: pull on each tendon. Calf dimpling means a band remains.'],
+    ['Do not strike the patella with a mallet when you take the bone plug.', 'AANA Knee ch. 24: it can damage the patellar cartilage.'],
+    ['Irradiated or chemically processed allografts do worse.', 'AANA Knee ch. 24 (Krych); DeLee & Drez ch. 98.']
+  ],
+  numbers: ['Allograft transmission of disease: under 1 patient a year. HIV 1 in 173,000–1,000,000. Hepatitis C about 1 in 421,000 (DeLee & Drez ch. 98).', 'Patellar tendon: take the central third. Femoral bone plug 20 mm, bullet-shaped (AANA Knee ch. 24).', 'Quadriceps tendon: 9–10 mm wide, at least 80 mm long (AANA Knee ch. 24).'],
+  key: [
+    ['Results of hamstring and patellar tendon grafts are similar when fixation and technique are the same.', 'AANA Knee ch. 24: the 2011 Cochrane review found no long-term functional difference. The patellar tendon graft gave more stable knees and more anterior knee pain.'],
+    ['Hamstring grafts may fail more in the first year. Delay return to sport.', 'AANA Knee ch. 24: Danish registry 3.8 times higher revision risk at 1 year, and 75% of hamstring re-ruptures in one study were in the first year. The authors wait at least 9 months.'],
+    ['Non-irradiated allograft was equal to autograft in the reviews quoted.', 'AANA Knee ch. 24 (Krych). But young, active patients fail more with allograft (DeLee & Drez ch. 98).']
+  ],
+  glance: [
+    cards('Which graft', ['Hand', 'Patellar tendon', 'Contact sport. More kneeling pain.', 'op'], ['Link', 'Hamstring', 'Kneelers. Check the size.', 'op'], ['Layers', 'Quadriceps', 'Growing trend, less donor pain', 'info'], ['Droplet', 'Allograft', 'Revision, multiligament, older', 'warn']),
+    sequence('Hamstring harvest', 'Mark one thumb below the tubercle', '3-cm incision, find the fascia', 'Lift the tendons off the MCL', 'Free the calf adhesions', 'Harvest, knee at 90°', 'Clean and size on the back table'),
+    dodont(['Free every adhesion first', 'Size and tension the graft on the back table'], ['Cut the tendon before testing for adhesions', 'Use a mallet on the patella'])
+  ],
+  mistakes: [
+    ['Harvesting the hamstring before the adhesions are free', 'The tendon can be cut short, and calf dimpling shows a band left behind.', 'Pull on each tendon, free the bands, then harvest.'],
+    ['Using a graft that is too small', 'A hamstring graft under 8 mm had more re-ruptures in one study.', 'Size early and add non-irradiated allograft if needed. Tell the patient beforehand.'],
+    ['Letting a patient with a hamstring graft return to sport early', 'Most hamstring re-ruptures in one study were in the first year, and patients feel well early.', 'Delay return. The authors wait at least 9 months with anatomic reconstruction.']
+  ],
+  from: 'Abrutyn DA, Kurzweil PR, AANA Knee ch. 24; Niska JA et al, DeLee & Drez ch. 98.',
+  refs: ['aana-knee-ch24', 'delee-4e-ch98'],
+  verify: [
+    'The 8-mm rule is debated: the Mariscalco paper in ch. 24 found 0.0% against 7.0% revision, while the Norwegian registry found no link between size and failure. We show both.',
+    'Graft choice here is the authors’ choice in AANA ch. 24, not a guideline.',
+    'We have not repeated the graft fixation devices. See the fixation page.',
+    'The tendon-stripper and harvest details are from AANA ch. 24. We have no source for the donor-site complication rates, so none are given.'
+  ],
+  parts: [
+    { id: 'choose', title: 'Choosing the graft', blocks: [
+      quickFig('scopy-k-24_7', 'A prepared hamstring graft with Krackow stitches at both ends, passed through a closed-loop suspensory device.', A24('24-7', '330')),
+      table('Four graft choices', ['Graft', 'Strong points', 'Weak points'], [
+        ['Hamstring', 'Least donor pain. Most used worldwide.', 'Small grafts do worse. Slower to recover. Hamstring weakness.'],
+        ['Patellar tendon', 'Bone-to-bone healing. Stable knees. Good for contact sport.', 'Anterior knee pain, kneeling pain, extension loss.'],
+        ['Quadriceps tendon', 'Adjustable length and width. Less donor pain than patellar in one trial.', 'Authors have little experience. Care with the suprapatellar pouch.'],
+        ['Allograft', 'No harvest. Shorter surgery.', 'Slower to incorporate. Higher failure in the young. Disease risk is small.']
+      ], 'Source: AANA Knee ch. 24; DeLee & Drez ch. 98.'),
+      facts(
+        ['Graft choice depends on surgeon preference, the patient’s anatomy and age, previous surgery, donor-site problems, incorporation and patient choice.', 'AANA Knee ch. 24.'],
+        ['Allografts sterilised by radiation or ethylene oxide are weaker. Cryopreserved grafts keep their strength.', 'DeLee & Drez ch. 98.']
+      )
+    ] },
+    { id: 'hamstring', title: 'Hamstring harvest', blocks: [
+      fig('scopy-k-24_1', 'The pes anserinus lies one thumb’s breadth below and medial to the tibial tubercle (A and B).', A24('24-1', '326')),
+      fig('scopy-k-24_3', 'Forceps lift the fascia and the tendons off the superficial MCL, which lies directly under them.', A24('24-3', '327')),
+      fig('scopy-k-24_5', 'A push-pull technique harvests the tendons one after the other (A, B).', A24('24-5', '328')),
+      facts(
+        ['3-cm incision, about 1 cm medial to the tibial tubercle, down to the sartorial fascia.', 'AANA Knee ch. 24.'],
+        ['Lift the tendons with the fascia off the MCL. Split the fascia along its length.', 'AANA Knee ch. 24.'],
+        ['Pull on each tendon. Calf dimpling means a band is left. Free it by finger or scissors.', 'AANA Knee ch. 24.'],
+        ['Harvest each tendon with the knee at 90° in a figure-4 position and a push-pull closed stripper.', 'AANA Knee ch. 24.'],
+        ['On the table: remove muscle, fold each tendon over a suture, size it, then whip-stitch 30 mm at each end.', 'AANA Knee ch. 24.']
+      )
+    ] },
+    { id: 'patellar', title: 'Patellar tendon and quadriceps harvest', blocks: [
+      fig('scopy-k-24_8', 'The incision marked for the patellar tendon graft, from the lower patella to the tibial tubercle.', A24('24-8', '331')),
+      fig('scopy-k-24_9', 'The prepared patellar graft, with bevelled edges on the bone plug.', A24('24-9', '332')),
+      fig('scopy-k-24_10', 'Three drill holes at different angles in the tibial bone plug, with sutures passed.', A24('24-10', '332')),
+      fig('scopy-k-24_11', 'Quadriceps tendon: the first cut is on the medial side, to avoid the suprapatellar pouch.', A24('24-11', '333')),
+      facts(
+        ['Patellar tendon: take the central third. Cut the tibial plug first, then pull the graft into the wound with a towel clamp.', 'AANA Knee ch. 24.'],
+        ['Cut the tendon with the knee flexed over a bump, and do not go deep, to avoid bleeding from the fat pad.', 'AANA Knee ch. 24.'],
+        ['Use the bone from the tibial core drill to fill the patellar and tibial defects.', 'AANA Knee ch. 24.'],
+        ['Quadriceps tendon: a 4–5 cm incision above the patella, cut the medial side first. If you open the pouch, close it to stop fluid leaking.', 'AANA Knee ch. 24.']
+      )
+    ], more: [
+      warn('With a low-medial-portal femoral tunnel the total graft path is shorter. Be ready to fix a patellar bone plug outside the tibial tunnel with a staple.')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ K23 */
+export const scopyAclSingle = pack({
+  id: 'scopy-acl-single-bundle-guide', title: 'ACL Reconstruction: Tunnels, Passage and Fixation', place: 'scopyKneeAcl', updated: '2026-12-23',
+  summary: 'The standard anatomic single-bundle operation: scope first, find the footprint, tibial and femoral tunnels, pass the graft, tension and fix it, with monitor images and the rehabilitation in the sources',
+  aliases: ['ACL reconstruction', 'single bundle ACL', 'anatomic ACL', 'femoral tunnel', 'tibial tunnel', 'medial portal technique', 'anteromedial portal drilling', 'transtibial technique', 'graft passage', 'graft tensioning', 'interference screw', 'suspensory fixation', 'notchplasty', 'ACL footprint', 'lateral intercondylar ridge', 'resident ridge', 'bifurcate ridge', 'graft tunnel mismatch', 'ACL rehab'],
+  badges: ['AANA Knee ch. 25', 'Atlas ch. 3', 'DeLee & Drez ch. 98'],
+  basis: 'AANA Knee ch. 25 (Richmond, Maher, Dasti) · Atlas of Knee Arthroscopy ch. 3 · DeLee & Drez ch. 98',
+  tagline: 'Put the tunnels where the native ACL was. Find the footprint first, drill the femur only when you are sure, and fix the graft with the knee in the position your plan says.',
+  stats: [
+    ['110–120°', 'Knee flexion for the femoral tunnel by the medial portal', 'op', 'AANA Knee ch. 25 (110° in Atlas ch. 3).'],
+    ['7.5–8 mm', 'Offset of the over-the-back femoral aimer. Less gives a short, posterior tunnel', 'warn', 'AANA Knee ch. 25.'],
+    ['27–30 mm', 'Minimum femoral socket length for an intratunnel device', 'info', 'AANA Knee ch. 25.']
+  ],
+  look: [
+    ['See the footprint first. Shave the soft tissue and find the ridge and the stump.', 'Atlas ch. 3: the femoral tunnel is drilled only after the landmarks are seen.'],
+    ['Probe the menisci before you put the graft in.', 'AANA Knee ch. 25: meniscal surgery is harder once the knee is tight.']
+  ],
+  act: [
+    ['Tibial guide tip: midway across the footprint, at the back edge of the anterior horn of the lateral meniscus.', 'AANA Knee ch. 25.'],
+    ['Femoral pin through the low medial portal, flexion 110–120°. Check with a flexible wire.', 'AANA Knee ch. 25.'],
+    ['Tension and fix. The sources differ on the position (see the table).', 'AANA Knee ch. 25 and Atlas ch. 3.']
+  ],
+  flags: [
+    ['A guide pin more than a few millimetres off centre should be replaced.', 'AANA Knee ch. 25: within 2 mm it can be corrected by overdrilling with a smaller drill.'],
+    ['Overdrilling with the hemostat unsupported can move the tibial pin forwards.', 'AANA Knee ch. 25.'],
+    ['Too much tension may cause stiffness, too little leaves it lax.', 'Atlas ch. 3.']
+  ],
+  numbers: ['Femoral footprint: centred 1.7 mm above the bifurcate ridge and 6.1 mm behind the lateral intercondylar ridge (Atlas ch. 3).', 'Tibial guide 50–55° (Atlas ch. 3). Tunnel in bone at least 15 mm (Atlas ch. 3).', 'Tibial fixation: knee about 30°, 8 kg pull (Atlas ch. 3).'],
+  key: [
+    ['Do not use the old clock-face rule for the femoral tunnel.', 'Atlas ch. 3: the clock theory should be disregarded.'],
+    ['Notchplasty is rarely needed.', 'AANA Knee ch. 25: only for a narrow notch. Atlas ch. 3: only for large osteophytes.'],
+    ['Keep the tibial stump if you can.', 'AANA Knee ch. 25 (preserved stump about 8 mm) and Atlas ch. 3. Atlas ch. 3 also says there is no hard proof yet that this improves results.']
+  ],
+  glance: [
+    sequence('Operation', 'Scope: menisci, cartilage, footprint', 'Tibial pin, then the femoral pin', 'Ream the sockets, clear the debris', 'Pass the graft', 'Fix the femur, then tension and fix the tibia', 'Check range of motion and stability'),
+    cards('Two ways to the femoral tunnel', ['Anchor', 'Medial portal', 'Low portal, 110–120°, flexible wire', 'op'], ['ArrowDown', 'Transtibial', 'Through the tibial tunnel. Often too vertical.', 'warn']),
+    dodont(['See the footprint before you drill', 'Evacuate bone debris through the tibial tunnel'], ['Use clock numbers', 'Drill the femur before the pin is checked'])
+  ],
+  mistakes: [
+    ['Drilling the femur before the footprint is seen', 'Wrong placement of the femoral tunnel is the leading cause of failure in revised knees (Atlas ch. 3).', 'Shave to the landmarks, mark the spot, and check from both portals.'],
+    ['Using the transtibial route without checking the result', 'Atlas ch. 3: the tibial tunnel alone cannot place the femoral tunnel on the native footprint, and the graft ends up too vertical.', 'Use the medial portal or an outside-in route, and check the pin first.'],
+    ['Fixing the graft without thinking about tension', 'Atlas ch. 3: too little tension leaves it slack, and too much brings stiffness and poor healing.', 'Pretension on the table, cycle the knee, and fix in the planned position.']
+  ],
+  from: 'Richmond JC, Maher JR, Dasti UR, AANA Knee ch. 25; Prejbeanu R, Vermesan D, Atlas ch. 3; Niska JA et al, DeLee & Drez ch. 98.',
+  refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98'],
+  verify: [
+    'The position for graft fixation differs: AANA ch. 25 (pearl 5) says fix in full extension with high tension. Atlas ch. 3 says about 30° with an 8 kg pull. AANA ch. 26 fixes the two bundles at 0° and 20–30°. AANA ch. 27 fixes the tibial side in full extension. We show all.',
+    'AANA ch. 25 and ch. 27 describe the authors’ preferred devices. We use neutral wording. Look at the device manual for the exact steps.',
+    'The brace and rehabilitation advice differs between the sources. See the table. DeLee ch. 98 covers rehabilitation in more detail. That will be used on the rehabilitation page.',
+    'Atlas ch. 3: the Lachman angle there is 20°, against 30° elsewhere. Not repeated here.'
+  ],
+  parts: [
+    { id: 'prepare', title: 'Scope, footprint and stump', blocks: [
+      quickFig('scopy-k-25_4', 'Medial portal view of the femoral footprint of the ACL in a right knee flexed to 90°.', A25('25-4', '345')),
+      facts(
+        ['Harvest the graft before the scope if MRI and the pivot shift under anaesthesia confirm a complete tear. If not, scope first.', 'AANA Knee ch. 25.'],
+        ['Start the scope at the popliteus in the lateral gutter. Check the gutters and the collaterals. Probe the menisci.', 'AANA Knee ch. 25.'],
+        ['Preserve the ACL stump. The femoral stump is a guide for the pin. The tibial stump may act as a sleeve.', 'AANA Knee ch. 25.'],
+        ['Clear the fat pad enough to see the intermeniscal ligament.', 'AANA Knee ch. 25.'],
+        ['Clean the footprint gently. Stable meniscal tears may be left, large recent bucket handles are sutured, complex degenerative tears are trimmed.', 'Atlas ch. 3.']
+      ),
+      fig('scopy-atlas-a3_16', 'The femoral footprint gently debrided, seen from the anterolateral portal with a left knee in high flexion. The only reason for notchplasty is a large osteophyte.', A3('3.16', '67')),
+      fig('scopy-atlas-a3_10', 'The exit point of the tibial tunnel with the stump preserved (probe), and the new graft passing through the remaining tibial insertion, surrounded by the stump.', A3('3.10', '60')),
+      link('/topic/scopy-acl-decide-guide', 'The stump and what else is torn')
+    ] },
+    { id: 'tunnels', title: 'The tunnels', blocks: [
+      facts(
+        ['Tibia: choose a commercial guide. Entry on the front of the tibia at the top of the sartorius fascia, near the tibial tubercle for the medial portal technique.', 'AANA Knee ch. 25.'],
+        ['The centre of the footprint is midway between its medial and lateral edges, at the back edge of the anterior horn of the lateral meniscus.', 'AANA Knee ch. 25.'],
+        ['If the stump is gone: 7.5 mm medial to the anterior horn of the lateral meniscus, 13 mm in front of the retro-eminence, 10.5 mm behind the ACL ridge.', 'Atlas ch. 3.'],
+        ['Drill the tibial tunnel first and use it to clear the bone debris from the femoral socket.', 'AANA Knee ch. 25.'],
+        ['Femur: view from the medial portal. The footprint is oval, long axis along the femur.', 'AANA Knee ch. 25.'],
+        ['Use a low, oblique primary medial portal. Place it with a spinal needle that reaches the femoral attachment at 90° and stays just off the femoral condyle cartilage.', 'AANA Knee ch. 25.'],
+        ['Pass the pin at 110–120° with a 7.5–8 mm offset aimer, then swap it for a flexible wire. To drill the socket, bend the wire away at 60–70° to protect the cartilage.', 'AANA Knee ch. 25.'],
+        ['Entry: between the two bundle footprints, not above the intercondylar ridge. Ream in 0.5-mm steps if you use a cortical button.', 'Atlas ch. 3.']
+      ),
+      fig('scopy-k-25_5', 'Medial portal view along a flexible wire, central in the femoral footprint of a right knee flexed to 90°.', A25('25-5', '347')),
+      fig('scopy-atlas-a3_17', 'The posterior cortex is referenced against the centre of the femoral tunnel (left knee, anterolateral portal).', A3('3.17', '67')),
+      fig('scopy-atlas-a3_18', 'A graded 4-mm pin measures the distance to the lateral cortex (34 mm), which sets the tunnel length (25 mm) and the loop size (20 mm). Reaming up to the graft size, usually 8 mm.', A3('3.18', '67')),
+      fig('scopy-atlas-a3_19', 'Extra-articular view: the left knee flexed to 110°, the scope in the anterolateral portal and the femoral guide pin entering through the medial portal.', A3('3.19', '68')),
+      fig('scopy-atlas-a3_20', 'Anterolateral and anteromedial portal views of the femoral aperture in the correct place, with the leading sutures in the trough.', A3('3.20', '68')),
+      fig('scopy-atlas-a3_21', 'The tibial guide pin in the middle of the stump (anterolateral portal, left knee).', A3('3.21', '68'))
+    ], more: [
+      table('Two routes to the femur', ['Route', 'What the sources say'], [
+        ['Medial portal', 'Better footprint and graft angle (Atlas ch. 3). Needs 110–120° and a low portal (AANA Knee ch. 25). Cartilage and nerve are at risk in a cadaver study with high and low flexion (Atlas ch. 3).'],
+        ['Transtibial', 'Cannot reach the native footprint without a more posterior tibial tunnel. Grafts end up more vertical and rotational control is poorer (Atlas ch. 3).']
+      ], 'Source: Atlas ch. 3; AANA Knee ch. 25.')
+    ] },
+    { id: 'pass', title: 'Graft passage, tension and fixation', blocks: [
+      fig('scopy-atlas-a3_22', 'The tibial tunnel being drilled in steps. Hooking the passing suture with a probe.', A3('3.22', '69')),
+      fig('scopy-atlas-a3_23', 'The graft is pulled through the tunnels and held by pulling on the leading sutures (left knee, patient supine with the leg segments removed).', A3('3.23', '69')),
+      facts(
+        ['Keep the prepared graft under tension on the board until it goes in. This lowers creep.', 'AANA Knee ch. 25.'],
+        ['After fixing the femoral side, cycle the knee and look at the tension again.', 'AANA Knee ch. 25 and ch. 27.'],
+        ['Fix tibial side with the knee at about 30° and an 8 kg pull, and push the tibia back during tensioning.', 'Atlas ch. 3.'],
+        ['Fix grafts in full extension with high tension, to keep movement.', 'AANA Knee ch. 25 (pearl 5).'],
+        ['The minimum graft length in a bone tunnel is 15 mm.', 'Atlas ch. 3.'],
+        ['After fixation, check for laxity and the range of motion.', 'AANA Knee ch. 25.']
+      ),
+      fig('scopy-k-25_3', 'A prepared soft tissue allograft under tension on the back table, with the central weave stitch.', A25('25-3', '344'))
+    ], more: [
+      table('Fixation position in the sources', ['Source', 'Position'], [
+        ['AANA Knee ch. 25', 'Full extension, high tension'],
+        ['Atlas ch. 3', 'About 30° flexion, 8 kg pull'],
+        ['AANA Knee ch. 26 (two bundles)', 'Posterolateral at 0°, anteromedial at 20–30°'],
+        ['AANA Knee ch. 27 (tibial side)', 'Full extension']
+      ], 'Source: as shown. They differ, so follow your plan.')
+    ] },
+    { id: 'after', title: 'After surgery', blocks: [
+      facts(
+        ['AANA ch. 25: brace locked in extension for 18 hours a day for the first weeks, motion in the other 6 hours, brace off at 4 weeks.', 'AANA Knee ch. 25.'],
+        ['AANA ch. 25: high-risk activity not before 4.5 months after a patellar tendon graft, and preferably 6–9 months after a soft tissue graft or allograft.', 'AANA Knee ch. 25.'],
+        ['Atlas ch. 3: no drains, 2 crutches with partial weight bearing for 3 weeks, no routine immobilisation, a hinged brace only if the meniscus is sutured.', 'Atlas ch. 3.'],
+        ['Heparin for up to 1 week and a compression stocking.', 'Atlas ch. 3.']
+      )
+    ], more: [
+      table('Rehabilitation in the sources', ['Source', 'Plan'], [
+        ['AANA Knee ch. 25', 'Locked brace, CPM, brace off at 4 weeks, sport at 4.5 months (patellar) or 6–9 months (soft tissue)'],
+        ['AANA Knee ch. 26 (double bundle)', 'Locked 7 days, off crutches and brace at about 6 weeks, return at about 9 ± 2 months'],
+        ['AANA Knee ch. 27 (all-inside)', 'CPM from recovery, off crutches at about 2 weeks, running at 3 months, sport not before 6 months'],
+        ['Atlas ch. 3', 'No routine brace, partial weight bearing 3 weeks']
+      ], 'Source: as shown. A fuller rehabilitation page follows in a later batch.')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ K24 */
+export const scopyAclDouble = pack({
+  id: 'scopy-acl-double-bundle-guide', title: 'Double-Bundle ACL Reconstruction', place: 'scopyKneeAcl', updated: '2026-12-23',
+  summary: 'Two bundles, two tunnels: who is a candidate by footprint size, the numbers, portals, graft preparation and fixation angles, with monitor images of rupture patterns',
+  aliases: ['double bundle ACL', 'anteromedial bundle', 'posterolateral bundle', 'AM bundle', 'PL bundle', 'ACL footprint size', 'anatomic double bundle', 'bifurcate ridge', 'lateral intercondylar ridge', 'two tunnels ACL', 'bundle fixation angle', 'partial ACL tear bundle'],
+  badges: ['AANA Knee ch. 26', 'Atlas ch. 3', 'DeLee & Drez ch. 98'],
+  basis: 'AANA Knee ch. 26 (Walker, Bullock, Fu) · Atlas ch. 3 · DeLee & Drez ch. 98',
+  tagline: 'Double bundle is for a big footprint and a roomy notch. Measure first. Pass the back bundle first and fix the two at different angles.',
+  stats: [
+    ['> 18 mm', 'Tibial insertion: double bundle indicated. 14–18 mm: judgment. Under 14 mm: single bundle', 'op', 'AANA Knee ch. 26.'],
+    ['17.7 × 9.9 mm', 'Femoral footprint size (length × width)', 'info', 'AANA Knee ch. 26.'],
+    ['9 ± 2 months', 'Return to sport in the authors’ programme', 'ok', 'AANA Knee ch. 26. Sometimes up to 1 year.']
+  ],
+  look: [
+    ['Measure the tibial insertion and the notch before you decide.', 'AANA Knee ch. 26: the decision depends on footprint size and notch shape.'],
+    ['Look at the stump for single-bundle tears.', 'Atlas ch. 3 and AANA Knee ch. 26: about one quarter of tears affect one bundle.']
+  ],
+  act: [
+    ['Use three portals: high lateral to view, accessory medial under vision above the meniscus.', 'AANA Knee ch. 26.'],
+    ['Keep a bone bridge between the tunnels.', 'AANA Knee ch. 26.'],
+    ['Pass the ink-marked posterolateral bundle first, then the anteromedial bundle.', 'AANA Knee ch. 26.']
+  ],
+  flags: [
+    ['Do not use it with open growth plates, a narrow or shallow notch under 14 mm, grade 3 arthritis or a multiligament knee.', 'AANA Knee ch. 26 (relative contraindications).'],
+    ['A severe bone bruise of the lateral femoral condyle raises the risk of a fracture.', 'AANA Knee ch. 26.'],
+    ['Evidence is still limited.', 'AANA Knee ch. 26: the technique is not widely adopted. Atlas ch. 3: results of single and double bundle are similar.']
+  ],
+  numbers: ['AM–PL angle at the femur 27.6 ± 8.8°. Tibial insertion size 9–25 mm, mostly 14–18 mm (AANA Knee ch. 26).', 'Fix the PL bundle at 0° and the AM bundle at 20–30° (AANA Knee ch. 26).', 'Quadriceps strength at least 85% of the other side before return (AANA Knee ch. 26).'],
+  key: [
+    ['The AM bundle is tight in flexion and the PL bundle in extension.', 'DeLee & Drez ch. 98 and AANA Knee ch. 26.'],
+    ['AM bundle controls forward translation, the PL bundle controls the last degrees and rotation.', 'Atlas ch. 3: sectioning the AM bundle raised forward translation at 60° and 90°, and sectioning the PL bundle at 30°.'],
+    ['The rehabilitation is the same as for an anatomic single bundle.', 'AANA Knee ch. 26.']
+  ],
+  glance: [
+    cards('By footprint', ['Ruler', 'Over 18 mm', 'Double bundle', 'ok'], ['Ruler', '14–18 mm', 'Decide by notch and tear', 'info'], ['Ruler', 'Under 14 mm', 'Single bundle', 'warn']),
+    sequence('Sequence', 'Measure footprint and notch', 'Three portals', 'Two femoral and two tibial tunnels with a bone bridge', 'Pass the PL bundle, then the AM bundle', 'Fix PL at 0° and AM at 20–30°'),
+    dodont(['Measure before you decide', 'Mark the PL bundle with ink'], ['Use it in a multiligament knee', 'Cross the tunnels'])
+  ],
+  mistakes: [
+    ['Offering double bundle to every patient', 'A small footprint or narrow notch cannot hold two tunnels.', 'Measure the footprint (over 18 mm) and the notch (over 14 mm).'],
+    ['Fixing both bundles in the same position', 'The two bundles are tight in different positions, so one will be too tight or too loose.', 'Fix the PL at 0° and the AM at 20–30°.'],
+    ['Letting tunnels touch', 'Overlap raises the risk of fracture and weak fixation.', 'Plan the bone bridge and the tunnel size beforehand.']
+  ],
+  from: 'Walker GN, Bullock JM, Fu FH, AANA Knee ch. 26; Prejbeanu R, Vermesan D, Atlas ch. 3; Niska JA et al, DeLee & Drez ch. 98.',
+  refs: ['aana-knee-ch26', 'atlas-knee-ch3', 'delee-4e-ch98'],
+  verify: [
+    'AANA ch. 26 says that no absolute indications exist and that the technique has not been widely adopted. Atlas ch. 3 says that single and double bundle results are similar. We do not recommend either.',
+    'Fixation angles are from AANA ch. 26 only. The other chapters we read fix a single graft in a different position. See the tunnels and fixation page.',
+    'The graft-preparation steps use the authors’ devices. We give no brand names.'
+  ],
+  parts: [
+    { id: 'who', title: 'Who and why', blocks: [
+      quickFig('scopy-k-26_3', 'Rupture patterns at arthroscopy. (A) A stretched posterolateral bundle. (B) The anteromedial bundle torn from the femur.', A26('26-3', '360')),
+      facts(
+        ['Double bundle fits: a two-bundle complete tear, partial tears of both bundles with poor tissue, or one bundle torn and the other partly torn and weak.', 'AANA Knee ch. 26.'],
+        ['A tibial insertion over 18 mm points to double bundle. 14–18 mm is a judgement based on the notch.', 'AANA Knee ch. 26.'],
+        ['Relative contraindications: tibial insertion under 14 mm, open growth plates, a severe bone bruise of the lateral femoral condyle, a narrow or shallow notch (under 14 mm), grade 3 arthritis, a multiligament injury.', 'AANA Knee ch. 26.']
+      ),
+      fig('scopy-k-26_2', 'Cadaver knees showing the two ACL bundles. AM: anteromedial. PL: posterolateral. (A) Knee in extension. (B) Knee in flexion.', A26('26-2', '358')),
+      fig('scopy-k-26_1', 'The anteromedial (AM) and posterolateral (PL) bundles at 90° of flexion. The lateral intercondylar ridge and the bifurcate ridge are marked.', A26('26-1', '356'))
+    ] },
+    { id: 'technique', title: 'Technique in brief', blocks: [
+      facts(
+        ['Use three portals. A high lateral portal for viewing, a lower central medial portal, and an accessory medial portal under vision above the meniscus.', 'AANA Knee ch. 26.'],
+        ['Use bony and soft-tissue landmarks, and the notch width, to plan the tunnels.', 'AANA Knee ch. 26.'],
+        ['Keep a bone bridge between the tunnels.', 'AANA Knee ch. 26.'],
+        ['If soft tissue autograft is too small, add allograft, and tell the patient before surgery.', 'AANA Knee ch. 26.'],
+        ['Mark the PL bundle with ink. Pass it first.', 'AANA Knee ch. 26.']
+      ),
+      fig('scopy-k-26_5', 'The graft: (A) anteromedial and posterolateral bundles of a hamstring graft. (B) Prepared quadriceps tendon graft with a bone block.', A26('26-5', '363'))
+    ], more: [
+      pearl('Double bundle is a way to put grafts where the native bundles were. Single-bundle anatomic reconstruction is also anatomic. The central message is the footprint, not the number of tunnels.')
+    ] },
+    { id: 'after', title: 'After surgery', blocks: [
+      facts(
+        ['Brace locked in extension for 7 days with crutches. Weight bearing as soon as the nerve block wears off if no meniscal repair.', 'AANA Knee ch. 26.'],
+        ['Heel slides and quadriceps work from day 1. CPM from 0–45°, adding 5–10° a day.', 'AANA Knee ch. 26.'],
+        ['Off crutches and brace at about 6 weeks. Jogging and cycling after 3 months. Cutting later, after functional tests.', 'AANA Knee ch. 26.'],
+        ['Return to sport after painless activity, no effusion, a stable knee, at least 85% quadriceps strength and passing the functional tests.', 'AANA Knee ch. 26.']
+      ),
+      link('/topic/scopy-acl-single-bundle-guide', 'Tunnels, passage and fixation for single bundle')
+    ] }
+  ]
+});
