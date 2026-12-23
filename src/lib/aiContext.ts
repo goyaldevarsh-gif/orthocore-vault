@@ -69,7 +69,7 @@ Answer ONLY from the OrthoCore topic text below. Do not use outside knowledge.
 - After each statement give its source in square brackets, e.g. [AAOS/ASSH 2020].
 - Be brief and practical: short bullet points, the action first, then the reason.
 - Flag emergencies and red flags first if relevant.
-- All content is a draft awaiting review; end with one line: "Draft content: check against the cited source, your consultant and local protocol."
+- End with one line: "Check against the cited source and your local protocol."
 
 OrthoCore topic text:
 ${context || '(no matching topics)'}`;

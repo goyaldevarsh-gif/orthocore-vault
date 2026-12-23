@@ -44,10 +44,10 @@ export const thrBearings = pack({
     ['Hitting the head on a wet taper', 'It is not locked. It moves and corrodes.', 'Wipe, dry, twist on, one blow with the plastic impactor.']
   ],
   from: 'Campbell ch. 3, pp. 185–186 and 194–200; Apley pp. 564–566.',
-  refs: ['campbell-2021-ch3', 'apley10-ch19'],
+  refs: ['campbell-2021-ch3', 'apley10-ch19', 'ceramic-frag-2024'],
   verify: [
     'Revision at 16 years (6.2% against 11.7%) is Australian registry data quoted in Campbell.',
-    'Ceramic again after a broken ceramic is common teaching. We did not open a study for it.',
+    'After a broken ceramic: Wu 2024 (cases and review) advises a head of the same or a harder material and says that metal heads should be avoided. Metal has been scratched by the splinters, with cobalt poisoning in some patients.',
     'Head size 32 to 36 mm for most hips is our reading of Campbell, not a printed rule.',
     'The first mistake uses an example size. The exact table differs between systems.',
     'Follow-up of metal-on-metal hips differs between countries. No national schedule was opened.',
@@ -67,7 +67,7 @@ export const thrBearings = pack({
         ['Very young, perfect cup, informed patient', 'Ceramic on ceramic is an option', 'Least wear for the longest life.'],
         ['After a broken ceramic', 'Ceramic again, never metal', 'Splinters scratch metal.'],
         ['High risk of dislocation', 'Dual mobility', 'The biggest head that fits.']
-      ], 'Our summary of Campbell ch. 3 and Apley ch. 19. The broken ceramic line is common teaching.'),
+      ], 'Our summary of Campbell ch. 3 and Apley ch. 19. Broken ceramic: Wu 2024.'),
       quickFig('apley-19-49-uncemented-tha', 'Today’s usual hip: ceramic head on a plastic liner in a cementless cup.', APLEY('19.49', '565'))
     ] },
     { id: 'plastic', title: 'Plastic: old and new', blocks: [

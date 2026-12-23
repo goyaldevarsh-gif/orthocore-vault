@@ -3,7 +3,7 @@ import { SectionRows } from './Curriculum';
 import { Icon } from '../components/Icon';
 import { PageHead, RowLink, SearchLink, SectionTitle } from '../components/ui';
 const EXPLORE_CARDS = [
-  { to: '/curriculum', title: 'Master Curriculum', sub: '73 topics on hip and knee', icon: 'Bone' },
+  { to: '/curriculum', title: 'Master Curriculum', sub: '84 topics on hip and knee', icon: 'Bone' },
   { to: '/guidelines', title: 'Guidelines', sub: 'NICE, AAOS and more', icon: 'Library' },
   { to: '/evidence', title: 'Evidence Hub', sub: 'Trials, reviews, consensus', icon: 'FlaskConical' }
 ];

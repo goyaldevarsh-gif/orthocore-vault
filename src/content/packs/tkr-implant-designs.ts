@@ -42,7 +42,7 @@ export const tkrImplantDesigns = pack({
     ['Cutting the PCL island by accident and going on as CR', 'Late instability in flexion.', 'Look at it, pull on it. If it is gone, open PS or UC.']
   ],
   from: 'Campbell ch. 7, pp. 406–414 and 449; Insall & Scott ch. 124, 136, 141 and 142; AAOS 2022.',
-  refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'insall-6e-ch124', 'insall-6e-ch136', 'insall-6e-ch141', 'insall-6e-ch142', 'kim-2020-radius', 'maker-triathlon', 'maker-attune', 'maker-persona'],
+  refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'insall-6e-ch124', 'insall-6e-ch136', 'insall-6e-ch141', 'insall-6e-ch142', 'kim-2020-radius', 'maker-triathlon', 'maker-attune', 'maker-persona', 'bcr-2021', 'bcr-2026'],
   verify: [
     'The systems table uses the makers’ own public pages and brochures. These are claims of design, not proof of better results. Ask the company for the current technique guide before you use a system.',
     'Zimmer Biomet’s page did not name every insert (UC, PS). NexGen, Sigma and LCS facts come from the books and are older.',
@@ -95,6 +95,17 @@ export const tkrImplantDesigns = pack({
       quickFig('insall-142-5', 'Spin-out: the insert has turned sideways, because the flexion gap was loose.', INSALL('142.5', '1569')),
       facts(['A mobile insert does not forgive loose gaps.', 'The insert is held only by pressure from both ligaments.'])
     ], more: [fig('insall-142-1', 'Contact areas of six mobile designs. Blue is low pressure, red is high.', INSALL('142.1', '1567'))] },
+    { id: 'bcr', title: 'Both cruciates kept', refs: ['bcr-2021', 'bcr-2026'], blocks: [
+      p('Every common knee replacement removes the ACL. A bicruciate-retaining knee (BCR) keeps both cruciates, so that the knee moves more like your own.'),
+      table('BCR in five lines', ['Question', 'Answer'], [
+        ['Who?', 'Healthy ACL, small deformity, good movement before surgery'],
+        ['How is the tray different?', 'Open in the middle, for the bone island that holds the ACL'],
+        ['What is hard?', 'Exact cuts and balance. The first generation failed often'],
+        ['Results today', '62 of 1,087 knees revised (5.7%) after a mean of only 2.6 years'],
+        ['Place today', 'An option for a few, in trained hands. Not a routine knee']
+      ], 'Sabatini 2021 (review); Kompala 2026 (13 studies). The last line is our reading.'),
+      link('/topic/adv-uka-guide', 'Half knee', 'The more common way to keep both cruciates')
+    ] },
     { id: 'constrained', title: 'Constrained and hinged', refs: ['campbell-2021-ch7', 'insall-6e-ch124'], blocks: [
       quickFig('campbell-7-9', 'CCK: the tall, wide post fills the box and stops the knee from opening sideways.', CAMPBELL('7.9', '410')),
       table('Two strong knees', ['', 'CCK (wide post)', 'Rotating hinge'], [
@@ -123,7 +134,7 @@ export const tkrImplantDesigns = pack({
       facts(
         ['Single radius or many? No difference in trials.', 'Nine randomised trials with 938 patients: same scores, same bend, same complications (Kim 2020).'],
         ['Learn the four numbers of your own system.', 'Built-in rotation of the cutting block, slope built into the insert, thickness of the distal femur, thinnest insert. These change your cuts.'],
-        ['Front or back referencing?', 'Ask the company person before the case. It decides what happens when you are between two sizes.']
+        ['Front or back referencing?', 'Front: no notch, but the flexion gap changes with the size. Back: the flexion gap stays, but a smaller size can notch in front (Campbell p. 441). Find out which one your set uses.']
       ),
       table('Same thing, other name', ['You want', 'Names in the sources'], [
         ['Dished insert without a box', 'Stryker: CS. Zimmer Biomet: Medial Congruent'],
@@ -136,7 +147,7 @@ export const tkrImplantDesigns = pack({
         ['Rotation', 'About 3 degrees out from the back of the condyles. Check the AP line and the epicondyles', 'Centre on the inner third of the tubercle'],
         ['Side to side', 'Towards the outer side, no overhang', 'Best cover, no overhang. The front inner edge is the painful one'],
         ['Angle', '5 to 7 degrees of valgus to the shaft', 'Square to the shaft. Slope as the system asks'],
-        ['Size', 'Between sizes: smaller. Do not notch', 'Between sizes: smaller'],
+        ['Size', 'Between sizes: the nearer one, smaller if it overhangs. Do not notch', 'Between sizes: smaller'],
         ['Seated?', 'No gap at the chamfers. Look from the side', 'Flat all round. No rocking']
       ], 'Campbell ch. 7, pp. 417–418 and 439–442; Scott ch. 2; Insall & Scott ch. 150.'),
       how(

@@ -48,7 +48,7 @@ export const templating = pack({
   verify: [
     'The worked examples use invented numbers to show the arithmetic. They are not from a patient.',
     'Knee size accuracy: 52% femur and 43% tibia exact, 92% and 88% within one size (El Kayali 2026). Another study found 35 to 37% exact and 85 to 86% within one size (Wallace 2020).',
-    'Campbell places the marker at the upper inner thigh for the AP view. A ball at the outer side is also common practice.',
+    'Campbell places the marker at the upper inner thigh for the AP view. What matters is that it lies at the level of the bone.',
     'Your software may use other steps and names.'
   ],
   parts: [

@@ -42,7 +42,7 @@ export const cementing = pack({
     ['Stem in varus', 'The mantle is thin at the tip and at the calcar. It cracks there.', 'Clear bone from the trochanter side first. Aim at the medial femoral condyle.']
   ],
   from: 'Campbell ch. 3, pp. 211–221 and 295–297; ch. 7, p. 454; Insall & Scott ch. 143, 144 and 150; AAGBI 2015; Khanuja 2022.',
-  refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch143', 'insall-6e-ch144', 'insall-6e-ch150', 'scott-tka-3e-ch2', 'vaishya-2013-cement', 'khanuja-2022-stems', 'aagbi-2015-cement', 'refsum-2019-cement', 'dimaria-2024-lavage', 'bistolfi-2019-cement', 'parvizi-pji-2014', 'rodriguez-merchan-revision-2015'],
+  refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch143', 'insall-6e-ch144', 'insall-6e-ch150', 'scott-tka-3e-ch2', 'vaishya-2013-cement', 'khanuja-2022-stems', 'aagbi-2015-cement', 'refsum-2019-cement', 'dimaria-2024-lavage', 'bistolfi-2019-cement', 'parvizi-pji-2014', 'rodriguez-merchan-revision-2015', 'cement-in-cement-2021'],
   verify: [
     'Times in minutes (4 minutes to inject, 6 minutes to insert) are Campbell’s for one brand in his theatre. Always follow the leaflet of your cement and the room temperature.',
     'Penetration depth in the knee: Campbell 2–5 mm, Insall & Scott 3–4 mm, Refsum 3–5 mm. All three are shown.',
@@ -50,7 +50,7 @@ export const cementing = pack({
     'The generations table follows Khanuja 2022. Other authors divide the generations slightly differently.',
     'The cement reaction grades and rates are from the AAGBI/BOA/BGS 2015 guideline and are for hip fracture surgery. They are not rates for planned hip replacement.',
     'Setting temperature (82–86 °C) is a laboratory value for a lump of cement (Vaishya 2013). In the body it is lower.',
-    'Cementing a new stem into a sound old mantle is common teaching. We did not read a primary source for it. That polished taper stems fail more often by fracture, and composite beams by loosening, is from Khanuja 2022.',
+    'New stem into a sound old mantle: a review of 620 hips (Malahias 2021) found a loose stem in 0.3% after a mean of 5.4 years. The studies are small series without a control group. That polished taper stems fail more often by fracture, and composite beams by loosening, is from Khanuja 2022.',
     'Bubble or blood test and the 6 mm cup holes are from Campbell only.',
     'Brand names are given only to explain a stem philosophy. This is not a recommendation.'
   ],
@@ -178,7 +178,7 @@ export const cementing = pack({
         ['Your unit does one of them well', 'Stay with it', 'The results are nearly the same. Technique matters more.'],
         ['Hip fracture or very wide canal', 'Either, well cemented', 'Polished taper stems fail more often by fracture, composite beams by loosening (Khanuja 2022). Tell the patient about falls.'],
         ['Later revision likely', 'Taper slip is easier', 'The smooth stem can be tapped out, and a new one can be cemented into the old mantle.']
-      ], 'Khanuja HS, et al. 2022. The third row is common teaching. Check it with your own seniors.')
+      ], 'Khanuja HS, et al. 2022. Third row: Malahias 2021, 620 hips.')
     ], more: [
       facts(
         ['Why did the matt version of a polished stem fail more?', 'It could neither slide smoothly nor hold for ever. It moved, and its rough face made cement dust (Campbell, p. 187).'],

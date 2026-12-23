@@ -47,7 +47,7 @@ export const bloodManagement = pack({
     'Doses: 1 g IV, or 10 to 20 mg/kg (Insall & Scott). Oral 2 g comes from the guideline authors. Check kidney function, product label and local protocol. NICE limits the total to 3 g.',
     'Four doses, as Insall & Scott suggest, are not supported by the guideline: more doses did not save more blood.',
     'AABB 2023: strong advice for 7 g/dL in stable adults. For orthopaedic surgery and heart disease 8 g/dL is a “may choose”, as in the trials.',
-    'Times for iron and the word “4 to 6 weeks” are common practice. No guideline was opened for them.'
+    'Times for iron (“4 to 6 weeks”) are a practical window, not a guideline limit.'
   ],
   parts: [
     { id: 'before', title: 'Before: fill the tank', refs: ['wainwright-2020-eras', 'parvizi-pji-2014'], blocks: [

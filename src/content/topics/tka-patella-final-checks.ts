@@ -18,7 +18,7 @@ export const tkaPatellaFinalChecks: Topic = {
     'Average patellar thickness: Scott gives 22 to 24 mm in women and 24 to 26 mm in men. Insall & Scott chapter 145 gives 22 to 24 mm for both. We show Scott’s figures.',
     'Bone to leave on the patella: Insall & Scott chapter 145 says at least 12 mm, and chapter 150 says 10 to 15 mm. We use 12 mm as the safe minimum.',
     'Resurfacing: AAOS 2022 finds no difference (strong). Scott resurfaces almost every patella. Both are shown.',
-    'The rehabilitation timeline is mostly one surgeon’s routine (Scott). AAOS 2022 rehabilitation statements were not found on the part of the page we could read. Confirm with your unit’s protocol.',
+    'The rehabilitation timeline is mostly one surgeon’s routine (Scott). AAOS 2022 rehabilitation statements were not found on the part of the page we could read.',
     'Scott’s use of drains and a tourniquet differs from the AAOS 2022 statements. The guideline is shown first.'
   ],
   updated: '2026-12-22',

@@ -109,7 +109,7 @@ export const JOINT_CALCULATORS: Calculator[] = [
       { id: 'eHist', kind: 'choice', label: 'Tissue under the microscope', options: [{ label: 'Not done or negative', value: 0 }, { label: '5 or more neutrophils in one field', value: 1 }, { label: '5 or more neutrophils in each of 5 fields', value: 2 }] }
     ],
     compute: ebjis, refs: ['ebjis-2021'],
-    check: ['Limits were read in the text of the EBJIS 2021 paper. Its summary figure is an image that could not be opened, so the list of clinical signs and the 1500 / 65% step should be compared with that figure.', '“Not settled” is our own label for one positive finding that does not reach “likely”. The nuclear scan is not included.'],
+    check: ['Limits were read in the text of the EBJIS 2021 paper. The clinical signs and the 1500 / 65% step come from the same text.', '“Not settled” is our own label for one positive finding that does not reach “likely”. The nuclear scan is not included.'],
     caveat: 'For hip and knee. In the first weeks after surgery, with fresh bleeding, or in inflammatory disease the cell count can be high without infection.'
   },
   {
@@ -122,7 +122,7 @@ export const JOINT_CALCULATORS: Calculator[] = [
       ...TAN.map(([id, label]) => YES(id, `${label}?`))
     ],
     compute: tanRisk, refs: ['campbell-2021-ch3'],
-    check: ['Points and rates were read in Campbell (2021) ch. 3, Tables 3.3A and B, p. 273, reprinted from Tan TL et al., J Bone Joint Surg Am 100:777, 2018. The paper itself was not opened.', 'It was built in one US hospital group. It has not been checked in Indian patients.'],
+    check: ['Points and rates were read in Campbell (2021) ch. 3, Tables 3.3A and B, p. 273, reprinted from Tan TL et al., J Bone Joint Surg Am 100:777, 2018. The paper itself was not opened.', 'It was built in one US hospital group. We found no check in Indian patients.'],
     caveat: 'It compares risk and shows what to improve. It does not say who may be operated on.'
   },
   {

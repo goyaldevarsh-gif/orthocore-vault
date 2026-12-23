@@ -28,7 +28,7 @@ export const fixationPrinciples = pack({
     ['Cement is strong in pressure, weak in pull.', 'So the shape of the stem should press the cement, not tear it.'],
     ['First hold is made by you, second hold by the bone.', 'Primary stability comes from shape, friction and screws. Secondary stability from ingrowth.'],
     ['Cement can only get weaker with the years. Ingrowth can last.', 'This is why young patients get cementless hips.'],
-    ['Gaps above 1 mm hardly fill.', 'So a cementless bone cut must be more exact than a cemented one. Cement hides small faults, press fit does not.']
+    ['Even a thin gap can stay soft.', 'A gap of more than 50 to 150 µm can fill with scar and not with bone (Vajapey 2024). So a cementless bone cut must be more exact than a cemented one. Cement hides small faults, press fit does not.']
   ],
   glance: [
     cards('Three ways to hold', ['Droplet', 'Cement', 'Holds in 12 minutes', 'ok'], ['Anchor', 'Press fit', 'Holds now, bone later', 'info'], ['Bolt', 'Screws, stems, cones', 'Extra help', 'op']),
@@ -41,11 +41,11 @@ export const fixationPrinciples = pack({
     ['Smooth, hard, sclerotic bone under cement', 'Cement lies on it like paint and peels off.', 'Drill small holes, wash with pulse, dry, press.']
   ],
   from: 'Campbell ch. 3, pp. 183–195 and 210; ch. 7; Insall & Scott ch. 143 and 144; Kohli 2021.',
-  refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch143', 'insall-6e-ch144', 'kohli-2021-micromotion'],
+  refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch143', 'insall-6e-ch144', 'kohli-2021-micromotion', 'vajapey-2024', 'antiresorptive-tka-2026', 'bone-health-2025', 'denosumab-revision-2026'],
   verify: [
     'Micromotion: Kohli and colleagues reviewed the animal and human studies in 2021. The averages were 112 µm for implants that grew in and 349 µm for those that did not, with a wide overlap. The human figure comes from one study after death.',
     'Cementless knees: old series with bad designs pull the numbers down. Newer porous trays do better, but follow-up is shorter.',
-    'The gap of 1 mm in “gaps hardly fill” is a common teaching figure. No primary source was opened for it.',
+    'Gap size: Vajapey 2024 (review) gives 50 to 150 µm as the limit for bare metal, and says that a hydroxyapatite coat can bridge gaps up to 400 µm. Your trial must sit flat, with no gap you can see.',
     '“12 minutes” is an average setting time. It depends on the cement and the room. See the cementing guide.'
   ],
   parts: [
@@ -111,6 +111,13 @@ export const fixationPrinciples = pack({
         ['Big bone loss near the joint', 'Cone or sleeve deeper in the bone, plus stem', 'Go where the bone is good.'],
         ['Tumour or radiation', 'Cement']
       ], 'Campbell ch. 3 and 7; Insall & Scott ch. 143.'),
+      table('Weak bone: does a bone drug help the implant?', ['Question', 'What the studies show'], [
+        ['How common?', 'About 1 in 4 joint patients has osteoporosis, 4 in 10 have osteopenia'],
+        ['Bisphosphonate after TKR', 'Fewer revisions (1.4% against 2.7%), but low certainty'],
+        ['Bisphosphonate and fractures', 'Not fewer. Slightly more around the implant in one review'],
+        ['Denosumab around TKR', 'More revisions than alendronate in one registry (6.8% against 1.9%). Cause not proven']
+      ], 'Wong 2025; Huffman 2026; Ciaffi 2026. All mostly registry data.'),
+      pearl('Treat osteoporosis because the patient has osteoporosis. Do not promise that the drug saves the implant.'),
       fig('campbell-7-58', 'Bone lost near the joint? Hold further down. A porous cone fills the hole, the cement holds the tray to the cone.', KNEE('7.58', '452')),
       otTips('Campbell ch. 3, pp. 183 and 210; Insall & Scott ch. 144; our own wording.',
         ['One finger on the edge', 'Press the front, the back and the sides of the trial tray. Any lift on the other side means no press fit.'],

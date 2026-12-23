@@ -40,7 +40,7 @@ export const painfulArthroplasty = pack({
     'Metal ion limits differ between countries and implants. Campbell Table 3.6 is shown. Check your national advice.',
     'Two weeks without antibiotics before aspiration is the usual advice in PJI guidance. It is not from the chapters opened here.',
     'Allergy to metal as a cause of pain: suspected, never proven in the book.',
-    'Local anaesthetic test: common practice. Send fluid for culture first.'
+    'Local anaesthetic test: send the fluid for culture first, because the drug can disturb the culture.'
   ],
   parts: [
     { id: 'story', title: 'Story: when, where, how', refs: ['insall-6e-ch171', 'rodriguez-merchan-revision-2015', 'campbell-2021-ch3'], blocks: [

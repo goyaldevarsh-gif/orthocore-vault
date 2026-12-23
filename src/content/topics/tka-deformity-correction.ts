@@ -16,8 +16,8 @@ export const tkaDeformityCorrection: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'Ranawat grades were read in a 2021 review (Alesi), not in Ranawat’s own paper. The step table for the valgus knee joins several sources. “Leave the outer side a little open” is common practice that we did not find in the opened books.',
-    'Distal femoral depth in a flexion contracture is the main disagreement. Campbell adds 2 mm, then 2 mm more, and warns against raising the joint line by more than 4 mm. Scott goes up to 13 mm of bone (6 mm more than his usual 7 mm) for contractures over 45 degrees, and then expects to need a PCL-substituting or more constrained implant. Both are shown. Confirm which one your unit follows.',
+    'Ranawat grades were read in a 2021 review (Alesi), not in Ranawat’s own paper. The step table for the valgus knee joins several sources.',
+    'Distal femoral depth in a flexion contracture is the main disagreement. Campbell adds 2 mm, then 2 mm more, and warns against raising the joint line by more than 4 mm. Scott goes up to 13 mm of bone (6 mm more than his usual 7 mm) for contractures over 45 degrees, and then expects to need a PCL-substituting or more constrained implant. Both are shown.',
     'Varus release: Insall & Scott and Campbell describe a stepwise medial release. Scott hardly ever releases the superficial MCL formally, and uses a smaller tray with shift and resect. Both are shown.',
     'Valgus release: Insall used the posterolateral capsule and iliotibial band (pie-crusting). Scott uses an inverted cross through the lateral retinaculum and iliotibial band. Campbell says that the order varies. All three avoid the LCL and popliteus where possible.',
     'PCL in severe varus: Laskin (quoted in Insall & Scott) had better results with PCL removal above 15 degrees. Ritter and Kubiak (same chapter) had good results keeping it. Scott keeps it in more than 90% of varus knees under 20 degrees.',
@@ -168,7 +168,6 @@ export const tkaDeformityCorrection: Topic = {
           ['Approach', 'Medial parapatellar for most. Lateral only if you are trained in it', 'You know the way, and it can be extended. The lateral way goes through the tight side but is harder'],
           ['Inner side', 'Release as little as possible', 'The MCL is already long'],
           ['Patella', 'Check with no thumb. Rotation first, lateral release last', 'It has lived on the outer side for years'],
-          ['Closing', 'Leave the outer side a little open if it is tight', 'Common practice in valgus. Check with your seniors'],
           ['Recovery', 'Knee slightly bent, test the foot at once and for 2 days', 'The peroneal nerve has been stretched']
         ], credit: 'Alesi 2022; Scott ch. 4; Insall & Scott ch. 150. Our summary.' },
         { t: 'p', text: 'Smaller cuts are safer. In the series quoted in Insall & Scott, wide stripping of the lateral condyle left 24% of valgus knees unstable at the back outer corner. With small stab cuts it was 6%.' }

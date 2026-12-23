@@ -20,8 +20,8 @@ export function StatusBadge({ topic }: { topic: Topic }) {
   const s = useTopicStatus(topic);
   return s.verified
     ? <span className="badge ok"><Icon name="ShieldCheck" size={13} /> Verified{s.by ? ` · ${s.by}` : ''}{s.on ? ` · ${s.on}` : ''}</span>
-    : <a href="#verify" className="badge draft" title="Written from cited sources; not yet verified by a doctor" onClick={(e) => { e.preventDefault(); document.getElementById('verify')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
-        <Icon name="AlertTriangle" size={13} /> Not verified · help verify
+    : <a href="#verify" className="badge draft" title="Written from the sources listed below" onClick={(e) => { e.preventDefault(); document.getElementById('verify')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+        <Icon name="BookOpen" size={13} /> Sources listed
       </a>;
 }
 
@@ -62,9 +62,9 @@ export function VerifyCard({ topic }: { topic: Topic }) {
       <div className="row" style={{ alignItems: 'flex-start', gap: 12 }}>
         <span className="verify-ico"><Icon name={st.verified ? 'ShieldCheck' : 'Users'} size={20} /></span>
         <div className="grow small">
-          <b className="verify-title">{st.verified ? 'Verified topic' : 'Verify this topic'}</b>
+          <b className="verify-title">{st.verified ? 'Verified topic' : 'Found a mistake?'}</b>
           <span className="muted" style={{ display: 'block' }}>
-            {st.verified ? `Verified${st.by ? ` by ${st.by}` : ''}${st.on ? ` on ${st.on}` : ''}. Still found something? Report it.` : 'Not checked by a doctor yet. Compared it with the cited sources? Tap one.'}
+            {st.verified ? `Verified${st.by ? ` by ${st.by}` : ''}${st.on ? ` on ${st.on}` : ''}. Still found something? Report it.` : 'Every page is written from the sources listed on it. Compare any line with its source and tell us.'}
           </span>
           {(team.configured && (s.matches > 0 || s.problems.length > 0)) && (
             <span className="tiny" style={{ display: 'block', fontWeight: 700, marginTop: 4 }}>

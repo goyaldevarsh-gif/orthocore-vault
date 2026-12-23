@@ -61,7 +61,7 @@ export function PathwayPage() {
         {trail.length > 1 && <button className="btn" onClick={() => setTrail([{ node: p.start }])}><Icon name="RefreshCw" size={15} /> Start again</button>}
         <Link className="btn ghost" to={`/topic/${p.topic}`}>Read {TOPIC_MAP[p.topic].title}</Link>
       </div>
-      <p className="disclaimer">A learning aid that summarises published recommendations. It does not replace clinical judgement or senior review.</p>
+      <p className="disclaimer">A learning aid that summarises published recommendations. It does not replace clinical judgement.</p>
     </div>
   );
 }

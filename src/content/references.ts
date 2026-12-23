@@ -1616,6 +1616,31 @@ export const REFERENCES: Reference[] = [
     citation: 'Scott RD. Total Knee Arthroplasty After Osteotomy. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 8.'
   },
   {
+    id: 'scott-tka-3e-ch9', short: 'Scott TKA manual, ch. 9', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Total Knee Arthroplasty in Rheumatoid Arthritis. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 9.'
+  },
+  {
+    id: 'scott-tka-3e-ch11', short: 'Scott TKA manual, ch. 11', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Bilateral Simultaneous Total Knee Arthroplasty. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 11.'
+  },
+  {
+    id: 'insall-6e-ch81', short: 'Insall & Scott, ch. 81', kind: 'textbook', year: 2018,
+    citation: 'Smith DC, Dorman S, Vigdorchik JM, Iorio R. Bilateral total knee replacement: indications for sequential and simultaneous surgery. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 81, pp. 1051–1054.'
+  },
+  {
+    id: 'insall-6e-ch111', short: 'Insall & Scott, ch. 111', kind: 'textbook', year: 2018,
+    citation: 'Haidukewych GJ, Lyons S, Bernasek T. Treatment of periprosthetic fractures around a total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 111, pp. 1208–1215.'
+  },
+  {
+    id: 'tb-tha-2025', short: 'Zheng, BMC Musculoskelet Disord 2025', kind: 'review', year: 2025,
+    citation: 'Zheng S, Li M, Chen H, Qin Y. Total hip arthroplasty in hip tuberculosis: a systematic review. BMC Musculoskelet Disord. 2025;26(1):1–17. doi:10.1186/s12891-024-08053-1',
+    url: 'https://doi.org/10.1186/s12891-024-08053-1'
+  },
+  {
+    id: 'insall-6e-ch204', short: 'Insall & Scott, ch. 204', kind: 'textbook', year: 2018,
+    citation: 'Lindskog D, O’Connor MI. Megaprostheses for reconstruction following tumor resection about the knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 204, pp. 2110–2114.'
+  },
+  {
     id: 'scott-tka-3e-ch10', short: 'Scott TKA manual, ch. 10', kind: 'textbook', year: 2020,
     citation: 'Scott RD. Bone Stock Deficiency in Total Knee Arthroplasty. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 10.'
   },
@@ -1710,6 +1735,442 @@ export const REFERENCES: Reference[] = [
   {
     id: 'insall-6e-ch185', short: 'Insall & Scott, ch. 185', kind: 'textbook', year: 2018,
     citation: 'Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Elsevier; 2018: chapter 185, Table 185.2.'
+  },
+  {
+    id: 'insall-6e-ch158', short: 'Insall & Scott 6th ed., ch. 158', kind: 'textbook', year: 2018,
+    citation: 'Insall & Scott Surgery of the Knee, 6th ed. Chapter 158: The Clinical Effectiveness of Custom-Made Guides, pp. 1770–1774. Elsevier; 2018.'
+  },
+  {
+    id: 'insall-6e-ch184', short: 'Insall & Scott 6th ed., ch. 184', kind: 'textbook', year: 2018,
+    citation: 'Crawford DA, Berend KR, Lombardi AV. Techniques and Eligibility for Same Day/Next Day Discharge of Total Knee Arthroplasty. Insall & Scott Surgery of the Knee, 6th ed. Chapter 184. Elsevier; 2018.'
+  },
+  {
+    id: 'pas-2025-alignment', short: 'The, EFORT Open Rev 2025', kind: 'review', year: 2025,
+    citation: 'The Scientific Committee from the Personalized Arthroplasty Society (PAS). Standardizing definitions of the total knee alignment techniques: recommendations by the Personalized Arthroplasty Society. EFORT Open Rev. 2025 Aug 4;10(8):623–35. doi:10.1530/EOR-2024-0120. Open access (CC BY). Full text: PMC12326975.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12326975/'
+  },
+  {
+    id: 'karasavvidis-2023-alignment', short: 'Karasavvidis, J Exp Orthop 2023', kind: 'review', year: 2023,
+    citation: 'Karasavvidis T, Pagan Moldenhauer CA, Lustig S, Vigdorchik JM, Hirschmann MT. Definitions and consequences of current alignment techniques and phenotypes in total knee arthroplasty (TKA) – there is no winner yet. J Exp Orthop. 2023 Nov 22;10:120. doi:10.1186/s40634-023-00697-7. Open access (CC BY). Full text: PMC10665290.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10665290/'
+  },
+  {
+    id: 'lustig-2021-alignment', short: 'Lustig, SICOT J 2021', kind: 'review', year: 2021,
+    citation: 'Lustig S, Sappey-Marinier E, Fary C, Servien E, Parratte S, Batailler C. Personalized alignment in total knee arthroplasty: current concepts. SICOT J. 2021 Mar 26;7:19. doi:10.1051/sicotj/2021021. Open access (CC BY). Full text: PMC8019550.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8019550/'
+  },
+  {
+    id: 'jeffrey-2024-functional', short: 'Jeffrey, SICOT J 2024', kind: 'trial', year: 2024,
+    citation: 'Jeffrey M, Marchand P, Kouyoumdjian P, Coulomb R. Short-term functional outcomes of robotic-assisted TKA are better with functional alignment compared to adjusted mechanical alignment. SICOT J. 2024 Jan 18;10:2. doi:10.1051/sicotj/2024002. Open access (CC BY). Full text: PMC10798231.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10798231/'
+  },
+  {
+    id: 'mittal-2020-uka', short: 'Mittal, J Orthop Traumatol 2020', kind: 'review', year: 2020,
+    citation: 'Mittal A, Meshram P, Kim WH, Kim TK. Unicompartmental knee arthroplasty, an enigma, and the ten enigmas of medial UKA. J Orthop Traumatol. 2020 Sep 2;21:15. doi:10.1186/s10195-020-00551-x. Open access (CC BY). Full text: PMC7468046.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7468046/'
+  },
+  {
+    id: 'topkat-2019', short: 'Beard, Lancet 2019', kind: 'trial', year: 2019,
+    citation: 'Beard DJ, Davies LJ, Cook JA, MacLennan G, Price A, Kent S, et al. The clinical and cost-effectiveness of total versus partial knee replacement in patients with medial compartment osteoarthritis (TOPKAT): 5-year outcomes of a randomised controlled trial. Lancet. 2019 Aug 31;394(10200):746–56. doi:10.1016/S0140-6736(19)31281-4. Open access (CC BY-NC-ND). Full text: PMC6727069.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6727069/'
+  },
+  {
+    id: 'mohammad-2020-uka', short: 'Mohammad, Acta Orthop 2019', kind: 'trial', year: 2019,
+    citation: 'Mohammad HR, Matharu GS, Judge A, Murray DW. Comparison of the 10-year outcomes of cemented and cementless unicompartmental knee replacements: data from the National Joint Registry for England, Wales, Northern Ireland and the Isle of Man. Acta Orthop. 2019 Oct 22;91(1):76–81. doi:10.1080/17453674.2019.1680924. Open access (CC BY). Full text: PMC7006803.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7006803/'
+  },
+  {
+    id: 'rodriguez-merchan-2018-uka', short: 'Rodríguez-Merchán, EFORT Open Rev 2018', kind: 'review', year: 2018,
+    citation: 'Rodríguez-Merchán EC, Gómez-Cardero P. Unicompartmental knee arthroplasty: Current indications, technical issues and results. EFORT Open Rev. 2018 Jun 6;3(6):363–73. doi:10.1302/2058-5241.3.170048. Open access (CC BY-NC). Full text: PMC6026888.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6026888/'
+  },
+  {
+    id: 'mohammad-2021-uka-bmi', short: 'Mohammad, Knee Surg Sports Traumatol Arthrosc 2021', kind: 'trial', year: 2021,
+    citation: 'Mohammad HR, Mellon S, Judge A, Dodd C, Murray D. The effect of body mass index on the outcomes of cementless medial mobile-bearing unicompartmental knee replacements. Knee Surg Sports Traumatol Arthrosc. 2021 Apr 17;31(2):608–18. doi:10.1007/s00167-021-06549-0. Open access (CC BY). Full text: PMC9898366.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9898366/'
+  },
+  {
+    id: 'epinette-2019-dm', short: 'Blakeney, EFORT Open Rev 2019', kind: 'review', year: 2019,
+    citation: 'Blakeney WG, Epinette JA, Vendittoli PA. Dual mobility total hip arthroplasty: should everyone get one?. EFORT Open Rev. 2019 Sep 3;4(9):541–7. doi:10.1302/2058-5241.4.180045. Open access (CC BY-NC). Full text: PMC6771074.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6771074/'
+  },
+  {
+    id: 'dm-tips-2020', short: 'Neri, SICOT J 2020', kind: 'review', year: 2020,
+    citation: 'Neri T, Boyer B, Batailler C, Klasan A, Lustig S, Philippot R, et al. Dual mobility cups for total hip arthroplasty: tips and tricks. SICOT J. 2020 Jun 17;6:17. doi:10.1051/sicotj/2020018. Open access (CC BY). Full text: PMC7301635.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7301635/'
+  },
+  {
+    id: 'dm-modular-armd-2021', short: 'French, EFORT Open Rev 2021', kind: 'review', year: 2021,
+    citation: 'French JMR, Bramley P, Scattergood S, Sandiford NA. Adverse reaction to metal debris due to fretting corrosion between the acetabular components of modular dual-mobility constructs in total hip replacement: a systematic review and meta-analysis. EFORT Open Rev. 2021 May 4;6(5):343–53. doi:10.1302/2058-5241.6.200146. Open access (CC BY-NC). Full text: PMC8183148.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8183148/'
+  },
+  {
+    id: 'dm-ipd-2021', short: 'Hermena, Cureus 2021', kind: 'review', year: 2021,
+    citation: 'Hermena S, Tawfeek W, Latimer P. Intraprosthetic Dislocation of Dual-Mobility Total Hip Arthroplasty: The Unforeseen Complication. Cureus. 2021 Nov 24;13(11):e19858. doi:10.7759/cureus.19858. Open access (CC BY). Full text: PMC8705880.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8705880/'
+  },
+  {
+    id: 'dm-modular-2023', short: 'Moghnie, J Orthop Surg Res 2023', kind: 'review', year: 2023,
+    citation: 'Moghnie A, Tigani D, Consoli A, Castiello E, Ganci M, Amendola L. Modular dual mobility articulation in primary and revision hip arthroplasty: lights and shadows. J Orthop Surg Res. 2023 Apr 5;18:278. doi:10.1186/s13018-023-03730-8. Open access (CC BY). Full text: PMC10074885.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10074885/'
+  },
+  {
+    id: 'dm-meta-2024', short: 'Saroha, J Clin Orthop Trauma 2024', kind: 'review', year: 2024,
+    citation: 'Saroha S, Raheman FJ, Jaiswal PK, Patel A. Dual-mobility implants in primary and revision total hip arthroplasty: A systematic review and meta-analysis. J Clin Orthop Trauma. 2024 Jul 18;54:102495. doi:10.1016/j.jcot.2024.102495. Open access (CC BY). Full text: PMC11324850.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11324850/'
+  },
+  {
+    id: 'kaiser-2023-gmax', short: 'Kaiser, Hip Int 2023', kind: 'review', year: 2023,
+    citation: 'Kaiser D, Hoch A, Sutter R, Zingg PO. Gluteus maximus tendon transfer as a salvage option for painful chronic hip abductor insufficiency: clinical and MRI results with a minimum follow-up of 24 months. Hip Int. 2023 Sep 5;34(2):240–7. doi:10.1177/11207000231197760. Open access (CC BY). Full text: PMC10935620.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10935620/'
+  },
+  {
+    id: 'maslaris-2021-gluteal', short: 'Maslaris, Arch Orthop Trauma Surg 2021', kind: 'review', year: 2021,
+    citation: 'Maslaris A, Vail TP, Zhang AL, Patel R, Bini SA. Impact of fatty degeneration on the functional outcomes of 38 patients undergoing surgical repair of gluteal tendon tears. Arch Orthop Trauma Surg. 2021 Mar 2;142(9):2173–83. doi:10.1007/s00402-021-03787-2. Open access (CC BY). Full text: PMC9381454.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9381454/'
+  },
+  {
+    id: 'gmax-technique-2023', short: 'Inclan, Arthrosc Tech 2023', kind: 'review', year: 2023,
+    citation: 'Inclan PM, Schwabe MT, Song BM, Kuhn AW, Layon DR, Clohisy JC, et al. Gluteus Maximus Transfer for Hip Abductor Deficiency. Arthrosc Tech. 2023 Apr 16;12(5):e671–6. doi:10.1016/j.eats.2023.01.002. Open access (CC BY-NC-ND). Full text: PMC10265475.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10265475/'
+  },
+  {
+    id: 'pd-2021', short: 'Babis, EFORT Open Rev 2021', kind: 'review', year: 2021,
+    citation: 'Babis GC, Nikolaou VS. Pelvic discontinuity: a challenge to overcome. EFORT Open Rev. 2021 Jun 28;6(6):459–71. doi:10.1302/2058-5241.6.210022. Open access (CC BY-NC). Full text: PMC8246102.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8246102/'
+  },
+  {
+    id: 'ctac-2023', short: 'Broekhuis, EFORT Open Rev 2023', kind: 'review', year: 2023,
+    citation: 'Broekhuis D, Tordoir R, Vallinga Z, Schoones J, Pijls B, Nelissen R. Custom triflange acetabular components for large acetabular defect reconstruction in revision total hip arthroplasty: a systematic review and meta-analysis on 1218 patients. EFORT Open Rev. 2023 Jul 3;8(7):522–31. doi:10.1530/EOR-22-0081. Open access (CC BY-NC). Full text: PMC10321047.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10321047/'
+  },
+  {
+    id: 'berend-2018-triflange', short: 'Berend, Bone Joint J 2018', kind: 'review', year: 2018,
+    citation: 'Berend ME, Berend KR, Lombardi AV, Cates H., Faris P.. The patient-specific Triflange acetabular implant for revision total hip arthroplasty in patients with severe acetabular defects: planning, implantation, and results. Bone Joint J. 2018 Jan 1;100-B(1 Supple A):50–4. doi:10.1302/0301-620X.100B1.BJJ-2017-0362.R1. Open access (None). Full text: PMC6424441.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6424441/'
+  },
+  {
+    id: 'cup-loss-2020', short: 'Mancino, Orthop Rev (Pavia) 2020', kind: 'review', year: 2020,
+    citation: 'Mancino F, Cacciola G, Di Matteo V, De Marco D, Greenberg A, Perisano C, et al. Reconstruction options and outcomes for acetabular bone loss in revision hip arthroplasty. Orthop Rev (Pavia). 2020 Jun 25;12(Suppl 1):8655. doi:10.4081/or.2020.8655. Open access (CC BY-NC). Full text: PMC7459368.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7459368/'
+  },
+  {
+    id: 'dementia-dm-2019', short: 'Iorio, SICOT J 2019', kind: 'trial', year: 2019,
+    citation: 'Iorio R, Iannotti F, Mazza D, Speranza A, Massafra C, Guzzini M, et al. Is dual cup mobility better than hemiarthroplasty in patients with dementia and femoral neck fracture? A randomized controlled trial. SICOT J. 2019 Nov 1;5:38. doi:10.1051/sicotj/2019035. Open access (CC BY). Full text: PMC6824440.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6824440/'
+  },
+  {
+    id: 'hemi-review-2018', short: 'Robertson, World J Orthop 2018', kind: 'review', year: 2018,
+    citation: 'Robertson GA, Wood AM. Hip hemi-arthroplasty for neck of femur fracture: What is the current evidence?. World J Orthop. 2018 Nov 18;9(11):235–44. doi:10.5312/wjo.v9.i11.235. Open access (CC BY-NC). Full text: PMC6242732.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6242732/'
+  },
+  {
+    id: 'dm-fnf-2025', short: 'Nugur, Cureus 2025', kind: 'review', year: 2025,
+    citation: 'Nugur A, Goel A. Dual Mobility Versus Conventional Total Hip Arthroplasty for Femoral Neck Fractures: A Systematic Review and Meta-Analysis Comparing Dislocation and Re-operation Rates. Cureus. 2025 Jun 7;17(6):e85504. doi:10.7759/cureus.85504. Open access (CC BY). Full text: PMC12237213.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12237213/'
+  },
+  {
+    id: 'cemented-hemi-2024', short: 'Samaheen, Orthop Surg 2024', kind: 'review', year: 2024,
+    citation: 'Samaheen M, Mohammad M, Salzmann M, Ramadanov N. The Health‐Related Quality of Life for Cemented Versus Uncemented Hemiarthroplasty in Elderly Patients With Femoral Neck Fractures: A Systematic Review and Meta‐Analysis of Randomized Controlled Trials. Orthop Surg. 2024 Dec 26;17(2):361–72. doi:10.1111/os.14339. Open access (CC BY). Full text: PMC11787973.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11787973/'
+  },
+  {
+    id: 'morgan-2024-gluteal', short: 'Morgan, Curr Rev Musculoskelet Med 2024', kind: 'review', year: 2024,
+    citation: 'Morgan A, Moore M, Derry K, Bi A, Brown J, Youm T, Kaplan D. Surgical Treatment and Outcomes for Gluteal Tendon Tears. Curr Rev Musculoskelet Med. 2024;17(6):157–170. doi:10.1007/s12178-024-09896-w. Full text: PMC11091023.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11091023/'
+  },
+  {
+    id: 'white5-2022', short: 'WHiTE 5, NEJM 2022', kind: 'trial', year: 2022,
+    citation: 'Fernandez MA, Achten J, Parsons N, et al. Cemented or Uncemented Hemiarthroplasty for Intracapsular Hip Fracture. N Engl J Med. 2022;386(6):521–530. doi:10.1056/NEJMoa2108337.',
+    url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2108337'
+  },
+  {
+    id: 'scott-tka-3e-ch16', short: 'Scott TKA manual, ch. 16', kind: 'textbook', year: 2020,
+    citation: 'Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 16 (unicompartmental knee arthroplasty).'
+  },
+  {
+    id: 'scott-tka-3e-ch17', short: 'Scott TKA manual, ch. 17', kind: 'textbook', year: 2020,
+    citation: 'Scott RD, ed. Total Knee Arthroplasty: A Technique Manual. 3rd ed. Philadelphia: Elsevier; 2020: chapter 17 (unicompartmental knee arthroplasty technique).'
+  },
+  {
+    id: 'ao-hemi', short: 'AO Surgery Reference: hemiarthroplasty', kind: 'reference', year: 2020,
+    citation: 'Apivatthakakul T, Oh JK; executive editor Baumgaertner M. Hemiarthroplasty for femoral neck fracture. AO Surgery Reference, AO Foundation. Read December 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-transcervical-shear-fracture/hemiarthroplasty'
+  },
+  {
+    id: 'merchan-2019-hinge', short: 'Rodríguez-Merchán, EFORT Open Rev 2019', kind: 'review', year: 2019,
+    citation: 'Rodríguez-Merchán EC. Total knee arthroplasty using hinge joints: Indications and results. EFORT Open Rev. 2019 Apr 25;4(4):121–32. doi:10.1302/2058-5241.4.180056. Open access (CC BY-NC). Full text: PMC6492056.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6492056/'
+  },
+  {
+    id: 'hinge-revision-2019', short: 'Pasquier, EFORT Open Rev 2019', kind: 'review', year: 2019,
+    citation: 'Pasquier G, Ehlinger M, Mainard D. The role of rotating hinge implants in revision total knee arthroplasty. EFORT Open Rev. 2019 Jun 3;4(6):269–78. doi:10.1302/2058-5241.4.180070. Open access (CC BY-NC). Full text: PMC6549216.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6549216/'
+  },
+  {
+    id: 'dfa-2022', short: 'Sobol, Bone Jt Open 2022', kind: 'review', year: 2022,
+    citation: 'Sobol KR, Fram BR, Strony JT, Brown SA. Survivorship, complications, and outcomes following distal femoral arthroplasty for non-neoplastic indications. Bone Jt Open. 2022 Mar 1;3(3):173–81. doi:10.1302/2633-1462.33.BJO-2021-0202.R1. Open access (CC BY-NC-ND). Full text: PMC8965790.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8965790/'
+  },
+  {
+    id: 'srom-2022', short: 'Matar, Bone Jt Open 2022', kind: 'review', year: 2022,
+    citation: 'Matar HE, Bloch BV, James PJ. High ten-year implant survivorship and low patellofemoral complication rate for S-ROM rotating-hinge implants in revision total knee arthroplasty: a single-centre study. Bone Jt Open. 2022 Mar 11;3(3):205–10. doi:10.1302/2633-1462.33.BJO-2021-0151.R1. Open access (CC BY-NC-ND). Full text: PMC8965783.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8965783/'
+  },
+  {
+    id: 'pfr-2022', short: 'Di Martino, J Orthop Traumatol 2022', kind: 'review', year: 2022,
+    citation: 'Di Martino A, Pederiva D, Bordini B, Di Carlo G, Panciera A, Geraci G, et al. Proximal femoral replacement for non-neoplastic conditions: a systematic review on current outcomes. J Orthop Traumatol. 2022 Mar 29;23:18. doi:10.1186/s10195-022-00632-z. Open access (CC BY). Full text: PMC8964877.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8964877/'
+  },
+  {
+    id: 'pfr-2021', short: 'Mancino, BMC Musculoskelet Disord 2021', kind: 'review', year: 2021,
+    citation: 'Mancino F, Di Matteo V, Mocini F, Cacciola G, Malerba G, Perisano C, et al. Survivorship and clinical outcomes of proximal femoral replacement in non-neoplastic primary and revision total hip arthroplasty: a systematic review. BMC Musculoskelet Disord. 2021 Nov 8;22(Suppl 2):933. doi:10.1186/s12891-021-04711-w. Open access (CC BY). Full text: PMC8576938.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8576938/'
+  },
+  {
+    id: 'bilat-tka-2025', short: 'Boutros, Knee Surg Relat Res 2025', kind: 'review', year: 2025,
+    citation: 'Boutros M, Awad G, Mjahed GA, Mansour E. Simultaneous bilateral total knee arthroplasty lowers reoperation and cost at the expense of higher complications and mortality: a meta-analysis and systematic review. Knee Surg Relat Res. 2025 Oct 22;37:45. doi:10.1186/s43019-025-00297-y. Open access (CC BY). Full text: PMC12548196.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12548196/'
+  },
+  {
+    id: 'bilat-tka-2023', short: 'Alshaikh, Cureus 2023', kind: 'review', year: 2023,
+    citation: 'Alshaikh AM, Alshaeri NM, Jamal R, Almaghthawi OF, Al Eid MM, Alfageeh ZS, et al. Mortality Following Simultaneous Versus Staged Bilateral Total Knee Arthroplasty: A Systematic Review and Meta-Analysis. Cureus. 2023 Dec 20;15(12):e50823. doi:10.7759/cureus.50823. Open access (CC BY). Full text: PMC10732000.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10732000/'
+  },
+  {
+    id: 'bilat-tha-2022', short: 'Ramezani, J Orthop Surg Res 2022', kind: 'review', year: 2022,
+    citation: 'Ramezani A, Ghaseminejad Raeini A, Sharafi A, Sheikhvatan M, Mortazavi SMJ, Shafiei SH. Simultaneous versus staged bilateral total hip arthroplasty: a systematic review and meta-analysis. J Orthop Surg Res. 2022 Aug 13;17:392. doi:10.1186/s13018-022-03281-4. Open access (CC BY). Full text: PMC9375332.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9375332/'
+  },
+  {
+    id: 'bilat-tha-2020', short: 'Guo, Orthop Surg 2020', kind: 'review', year: 2020,
+    citation: 'Guo S, Shao H, Huang Y, Yang D, Zheng H, Zhou Y. Retrospective Cohort Study Comparing Complications, Readmission, Transfusion, and Length of Stay of Patients Undergoing Simultaneous and Staged Bilateral Total Hip Arthroplasty. Orthop Surg. 2020 Jan 20;12(1):233–40. doi:10.1111/os.12617. Open access (CC BY). Full text: PMC7031578.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7031578/'
+  },
+  {
+    id: 'bilat-tha-2018', short: 'Muskus, Biomed Res Int 2018', kind: 'review', year: 2018,
+    citation: 'Muskus M, Rojas J, Gutiérrez C, Guio J, Bonilla G, Llinás A. Bilateral Hip Arthroplasty: When Is It Safe to Operate the Second Hip? A Systematic Review. Biomed Res Int. 2018 Feb 28;2018:3150349. doi:10.1155/2018/3150349. Open access (CC BY). Full text: PMC5851297.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5851297/'
+  },
+  {
+    id: 'as-tha-2021', short: 'Oommen, World J Orthop 2021', kind: 'review', year: 2021,
+    citation: 'Oommen AT, Hariharan TD, Chandy VJ, Poonnoose PM, A AS, Kuruvilla RS, et al. Total hip arthroplasty in fused hips with spine stiffness in ankylosing spondylitis. World J Orthop. 2021 Dec 18;12(12):970–82. doi:10.5312/wjo.v12.i12.970. Open access (CC BY-NC). Full text: PMC8696600.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8696600/'
+  },
+  {
+    id: 'as-pso-2021', short: 'Zhao, Global Spine J 2021', kind: 'review', year: 2021,
+    citation: 'Zhao Sz, Qian Bp, Huang Jc, Qiao M, Wang B, Qiu Y. Does the Change of Acetabular Anteversion Result From Lumbar Pedicle Subtraction Osteotomy in Ankylosing Spondylitis-Related Kyphosis After Primary Total Hip Arthroplasty?. Global Spine J. 2021 Apr 20;13(3):696–704. doi:10.1177/21925682211004920. Open access (CC BY-NC-ND). Full text: PMC10240590.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10240590/'
+  },
+  {
+    id: 'tb-tka-2024', short: 'Nizar, Cureus 2024', kind: 'review', year: 2024,
+    citation: 'Nizar A, Misbah I, Purushothaman R, Rajabalaji V, Ashraf M, Balasubramanian N. A Systematic Review and Qualitative Analysis of Studies Performing Total Knee Arthroplasty (TKA) in Tuberculosis (TB) of the Knee. Cureus. 2024 Apr 10;16(4):e57964. doi:10.7759/cureus.57964. Open access (CC BY). Full text: PMC11086042.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11086042/'
+  },
+  {
+    id: 'sa-tja-2022', short: 'Portier, J Bone Jt Infect 2022', kind: 'review', year: 2022,
+    citation: 'Portier E, Zeller V, Kerroumi Y, Heym B, Marmor S, Chazerain P. Arthroplasty after septic arthritis of the native hip and knee: retrospective analysis of 49 joints. J Bone Jt Infect. 2022 Apr 14;7(2):81–90. doi:10.5194/jbji-7-81-2022. Open access (CC BY). Full text: PMC9022469.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9022469/'
+  },
+  {
+    id: 'sa-two-stage-2021', short: 'Russo, Int Orthop 2021', kind: 'review', year: 2021,
+    citation: 'Russo A, Cavagnaro L, Chiarlone F, Clemente A, Romagnoli S, Burastero G. Clinical outcomes and survivorship of two-stage total hip or knee arthroplasty in septic arthritis: a retrospective analysis with a minimum five-year follow-up. Int Orthop. 2021 Mar 27;45(7):1683–91. doi:10.1007/s00264-021-05013-5. Open access (CC BY). Full text: PMC8266791.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8266791/'
+  },
+  {
+    id: 'sa-two-stage-2019', short: 'Xu, BMC Musculoskelet Disord 2019', kind: 'review', year: 2019,
+    citation: 'Xu C, Kuo FC, Kheir M, Li X, Chai W, Chen JY. Outcomes and predictors of treatment failure following two-stage total joint arthroplasty with articulating spacers for evolutive septic arthritis. BMC Musculoskelet Disord. 2019 Jun 3;20:272. doi:10.1186/s12891-019-2652-7. Open access (CC BY). Full text: PMC6547501.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6547501/'
+  },
+  {
+    id: 'bilat-tka-2019', short: 'Liu, Medicine (Baltimore) 2019', kind: 'review', year: 2019,
+    citation: 'Liu L, Liu H, Zhang H, Song J, Zhang L. Bilateral total knee arthroplasty: Simultaneous or staged? A systematic review and meta-analysis. Medicine (Baltimore). 2019 May 31;98(22):e15931. doi:10.1097/MD.0000000000015931. Open access (CC BY). Full text: PMC6708906.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6708906/'
+  },
+  {
+    id: 'tb-tha-2016', short: 'Li, J Orthop Surg Res 2016', kind: 'review', year: 2016,
+    citation: 'Li L, Chou K, Deng J, Shen F, He Z, Gao S, et al. Two-stage total hip arthroplasty for patients with advanced active tuberculosis of the hip. J Orthop Surg Res. 2016 Mar 30;11:38. doi:10.1186/s13018-016-0364-3. Open access (CC BY). Full text: PMC4812611.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4812611/'
+  },
+  {
+    id: 'bilat-tha-2019', short: 'Huang, Medicine (Baltimore) 2019', kind: 'review', year: 2019,
+    citation: 'Huang L, Xu T, Li P, Xu Y, Xia L, Zhao Z. Comparison of mortality and complications between bilateral simultaneous and staged total hip arthroplasty: A systematic review and meta-analysis. Medicine (Baltimore). 2019 Sep 27;98(39):e16774. doi:10.1097/MD.0000000000016774. Open access (CC BY-NC). Full text: PMC6775426.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6775426/'
+  },
+  {
+    id: 'stopbang-2022', short: 'Tan, Eur Cardiol 2022', kind: 'review', year: 2022,
+    citation: 'Tan JWC, Leow LC, Wong S, Khoo SM, Kasai T, Kojodjojo P, et al. Asian Pacific Society of Cardiology Consensus Statements on the Diagnosis and Management of Obstructive Sleep Apnoea in Patients with Cardiovascular Disease. Eur Cardiol. 2022 Jun 20;17:e16. doi:10.15420/ecr.2021.59. Open access (CC BY-NC). Full text: PMC9247989.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9247989/'
+  },
+  {
+    id: 'cfi-2024', short: 'Giebel, EFORT Open Rev 2024', kind: 'review', year: 2024,
+    citation: 'Giebel G, Hardt S, Perka C, Ascherl R. The cemented stem in hip arthroplasty – state of the art technique and recommendations. EFORT Open Rev. 2024 Nov 8;9(11):1047–59. doi:10.1530/EOR-23-0202. Open access (CC BY-NC). Full text: PMC11619722.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11619722/'
+  },
+  {
+    id: 'arco-review-2021', short: 'Hines, J Korean Med Sci 2021', kind: 'review', year: 2021,
+    citation: 'Hines JT, Jo WL, Cui Q, Mont MA, Koo KH, Cheng EY, et al. Osteonecrosis of the Femoral Head: an Updated Review of ARCO on Pathogenesis, Staging and Treatment. J Korean Med Sci. 2021 May 28;36(24):e177. doi:10.3346/jkms.2021.36.e177. Open access (CC BY-NC). Full text: PMC8216992.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/'
+  },
+  {
+    id: 'charlson-age-2013', short: 'Ibrahim, Evid Based Spine Care J 2010', kind: 'review', year: 2010,
+    citation: 'Ibrahim GM, Kamali-Nejad T, Fehlings MG. Arachnoiditis ossificans associated with syringomyelia: An unusual cause of myelopathy. Evid Based Spine Care J. 2010 Aug;1(2):46–51. doi:10.1055/s-0028-1100914. Open access (None). Full text: PMC3623106.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3623106/'
+  },
+  {
+    id: 'bmi-asian-2017', short: 'Murphy, Curr Obes Rep 2017', kind: 'review', year: 2017,
+    citation: 'Murphy M, Robertson W, Oyebode O. Obesity in International Migrant Populations. Curr Obes Rep. 2017 Jul 28;6(3):314–23. doi:10.1007/s13679-017-0274-7. Open access (CC BY). Full text: PMC5579065.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5579065/'
+  },
+  {
+    id: 'onfh-china-2020', short: 'Zhao, J Orthop Translat 2020', kind: 'review', year: 2020,
+    citation: 'Zhao D, Zhang F, Wang B, Liu B, Li L, Kim SY, et al. Guidelines for clinical diagnosis and treatment of osteonecrosis of the femoral head in adults (2019 version). J Orthop Translat. 2020 Jan 6;21:100–10. doi:10.1016/j.jot.2019.12.004. Open access (CC BY-NC-ND). Full text: PMC7152793.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7152793/'
+  },
+  {
+    id: 'fjs-2016', short: 'Thomsen, Acta Orthop 2016', kind: 'review', year: 2016,
+    citation: 'Thomsen MG, Latifi R, Kallemose T, Barfod KW, Husted H, Troelsen A. Good validity and reliability of the forgotten joint score in evaluating the outcome of total knee arthroplasty: A retrospective cross-sectional survey-based study. Acta Orthop. 2016 Feb 29;87(3):280–5. doi:10.3109/17453674.2016.1156934. Open access (CC BY-NC). Full text: PMC4900097.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4900097/'
+  },
+  {
+    id: 'cg-2021', short: 'Szymala-Pędzik, Clin Interv Aging 2021', kind: 'review', year: 2021,
+    citation: 'Szymala-Pędzik M, Żórawska J, Ciach J. Drugs Dosing in Geriatric Patients Depending on Kidney Function Estimated by MDRD and Cockroft-Gault Formulas. Clin Interv Aging. 2021 Dec 10;16:2057–67. doi:10.2147/CIA.S313196. Open access (CC BY-NC). Full text: PMC8672121.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8672121/'
+  },
+  {
+    id: 'kss-review-2013', short: 'Dowsey, Int J Rheumatol 2013', kind: 'review', year: 2013,
+    citation: 'Dowsey MM, Choong PFM. The Utility of Outcome Measures in Total Knee Replacement Surgery. Int J Rheumatol. 2013 Oct 31;2013:506518. doi:10.1155/2013/506518. Open access (CC BY). Full text: PMC3833283.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3833283/'
+  },
+  {
+    id: 'pji-defs-2022', short: 'Sigmund, Bone Joint Res 2022', kind: 'review', year: 2022,
+    citation: 'Sigmund IK, Luger M, Windhager R, McNally MA. Diagnosing periprosthetic joint infections: a comparison of infection definitions: EBJIS 2021, ICM 2018, and IDSA 2013. Bone Joint Res. 2022 Sep 7;11(9):608–18. doi:10.1302/2046-3758.119.BJR-2022-0078.R1. Open access (CC BY-NC-ND). Full text: PMC9533249.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9533249/'
+  },
+  {
+    id: 'acl-tka-2023', short: 'Alessio-Mazzola, EFORT Open Rev 2023', kind: 'review', year: 2023,
+    citation: 'Alessio-Mazzola M, Placella G, Zagra L, Leone O, Di Fabio N, Moharamzadeh D, et al. Previous anterior cruciate ligament reconstruction influences the complication rate of total knee arthroplasty: a systematic review and meta-analysis. EFORT Open Rev. 2023 Nov 1;8(11):854–64. doi:10.1530/EOR-23-0069. Open access (CC BY-NC). Full text: PMC10646514.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10646514/'
+  },
+  {
+    id: 'hardware-tka-2025', short: 'De Mauro, EFORT Open Rev 2025', kind: 'review', year: 2025,
+    citation: 'De Mauro D, Comisi C, Festa E, Ascione T, Mariconda M, Balato G. Total knee arthroplasty following previous hardware implantation: do hardware removal strategies influence periprosthetic joint infections? A systematic review and meta-analysis. EFORT Open Rev. 2025 Feb 3;10(2):95–103. doi:10.1530/EOR-24-0100. Open access (CC BY). Full text: PMC11825155.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11825155/'
+  },
+  {
+    id: 'pao-tha-2025', short: 'Czwojdziński, J Clin Med 2025', kind: 'review', year: 2025,
+    citation: 'Czwojdziński A, Leśniak J, Sionek A, Grzelecki D, Czubak J. Impact of Prior Periacetabular Osteotomy on Total Hip Arthroplasty Outcomes in Patients with Developmental Dysplasia of the Hip. J Clin Med. 2025 May 23;14(11):3661. doi:10.3390/jcm14113661. Open access (CC BY). Full text: PMC12155467.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12155467/'
+  },
+  {
+    id: 'pd-tha-2020', short: 'Fontalis, EFORT Open Rev 2020', kind: 'review', year: 2020,
+    citation: 'Fontalis A, Kenanidis E, Bennett-Brown K, Tsiridis E. Clinical outcomes in elective total hip arthroplasty in Parkinson’s disease: a systematic review of the literature. EFORT Open Rev. 2020 Dec 4;5(12):856–65. doi:10.1302/2058-5241.5.200034. Open access (CC BY-NC). Full text: PMC7784138.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7784138/'
+  },
+  {
+    id: 'pd-tja-2025', short: 'Holzapfel, Int Orthop 2025', kind: 'review', year: 2025,
+    citation: 'Holzapfel DE, Kappenschneider T, Schuster MF, Pagano S, Azar F, Holzapfel S, et al. Influence of parkinson’s disease on complications and revisions in total hip and knee arthroplasty: insights from a matched pair analysis. Int Orthop. 2025 Jan 24;49(3):559–72. doi:10.1007/s00264-024-06398-9. Open access (CC BY). Full text: PMC11889065.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11889065/'
+  },
+  {
+    id: 'neuro-tha-2023', short: 'O’Driscoll, Arthroplast Today 2022', kind: 'review', year: 2022,
+    citation: 'O’Driscoll CS, Hughes AJ, Davey MS, Queally JM, O’Daly BJ. Total Hip Arthroplasty in Patients With Neurological Conditions: A Systematic Review. Arthroplast Today. 2022 Dec 12;19:101068. doi:10.1016/j.artd.2022.11.001. Open access (CC BY-NC-ND). Full text: PMC9768244.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9768244/'
+  },
+  {
+    id: 'antiresorptive-tka-2026', short: 'Huffman, Arthroplast Today 2026', kind: 'review', year: 2026,
+    citation: 'Huffman AB, Burbelo A, Stone W, Darbandi A, Cleary L, Vadapalli RC, et al. Antiresorptive Therapy and Revision Risk After Primary Total Knee Arthroplasty: A Systematic Review and Meta-Analysis. Arthroplast Today. 2026 Mar 17;38:101991. doi:10.1016/j.artd.2026.101991. Open access (CC BY-NC-ND). Full text: PMC13010523.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13010523/'
+  },
+  {
+    id: 'denosumab-revision-2026', short: 'Ciaffi, Osteoporos Int 2026', kind: 'review', year: 2026,
+    citation: 'Ciaffi J, Bordini B, Cosentino M, Mazziotti G, Caporali R, Di Martino A, et al. Perioperative denosumab exposure and risk of revision after total hip and knee arthroplasty in osteoarthritis: a registry-based data linkage study. Osteoporos Int. 2026 Apr 30;37(8):2005–16. doi:10.1007/s00198-026-08040-3. Open access (CC BY-NC). Full text: PMC13676492.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13676492/'
+  },
+  {
+    id: 'bone-health-2025', short: 'Wong, J Clin Med 2025', kind: 'review', year: 2025,
+    citation: 'Wong RMY, Wong PY, Lee JK, Unnanuntana A, Amphansap T, Ebeling PR, et al. High Prevalence of Osteopenia and Osteoporosis in Total Hip and Total Knee Arthroplasty Patients and Effects of Anti-Resorptive Agents on Bone Health Optimization: A Systematic Review and Meta-Analysis. J Clin Med. 2025 Dec 11;14(24):8769. doi:10.3390/jcm14248769. Open access (CC BY). Full text: PMC12733446.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12733446/'
+  },
+  {
+    id: 'bcr-2026', short: 'Kompala, Eur J Orthop Surg Traumatol 2026', kind: 'review', year: 2026,
+    citation: 'Kompala V, Elmenawi KA, Wedgwood M, Sherif IA, Hackett L, Ramos MS, et al. Contemporary bicruciate-retaining total knee arthroplasty implants demonstrate favorable survivorship: a systematic review and meta-analysis of 1576 knees. Eur J Orthop Surg Traumatol. 2026 Jul 1;36(1):268. doi:10.1007/s00590-026-04811-0. Open access (CC BY). Full text: PMC13323789.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13323789/'
+  },
+  {
+    id: 'bcr-2021', short: 'Sabatini, World J Orthop 2021', kind: 'review', year: 2021,
+    citation: 'Sabatini L, Barberis L, Camazzola D, Centola M, Capella M, Bistolfi A, et al. Bicruciate-retaining total knee arthroplasty: What’s new?. World J Orthop. 2021 Oct 18;12(10):732–42. doi:10.5312/wjo.v12.i10.732. Open access (CC BY-NC). Full text: PMC8554348.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8554348/'
+  },
+  {
+    id: 'pass-ohs-2021', short: 'Galea, Acta Orthop 2020', kind: 'review', year: 2020,
+    citation: 'Galea VP, Ingelsrud LH, Florissi I, Shin D, Bragdon CR, Malchau H, et al. Patient-acceptable symptom state for the Oxford Hip Score and Forgotten Joint Score at 3 months, 1 year, and 2 years following total hip arthroplasty: a registry-based study of 597 cases. Acta Orthop. 2020 Apr 22;91(4):372–7. doi:10.1080/17453674.2020.1750877. Open access (CC BY). Full text: PMC8023959.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8023959/'
+  },
+  {
+    id: 'pass-oks-2021', short: 'Ingelsrud, Acta Orthop 2020', kind: 'review', year: 2020,
+    citation: 'Ingelsrud LH, Terluin B, Gromov K, Price A, Beard D, Troelsen A. Which Oxford Knee Score level represents a satisfactory symptom state after undergoing a total knee replacement?. Acta Orthop. 2020 Oct 13;92(1):85–90. doi:10.1080/17453674.2020.1832304. Open access (CC BY). Full text: PMC7919874.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7919874/'
+  },
+  {
+    id: 'polio-tka-2018', short: 'Prasad, EFORT Open Rev 2018', kind: 'review', year: 2018,
+    citation: 'Prasad A, Donovan R, Ramachandran M, Dawson-Bowling S, Millington S, Bhumbra R, et al. Outcome of total knee arthroplasty in patients with poliomyelitis: A systematic review. EFORT Open Rev. 2018 Jun 6;3(6):358–62. doi:10.1302/2058-5241.3.170028. Open access (CC BY-NC). Full text: PMC6026880.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6026880/'
+  },
+  {
+    id: 'fluoro-cup-2024', short: 'Li, Sci Rep 2024', kind: 'review', year: 2024,
+    citation: 'Li W, Huang Y, Zou Z, Liu X, Li X. Reliability and accuracy of intraoperative fluoroscopy assessment of acetabular cup anteversion in supine direct anterior approach total hip arthroplasty. Sci Rep. 2024 May 30;14:12469. doi:10.1038/s41598-024-62964-6. Open access (CC BY). Full text: PMC11139957.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11139957/'
+  },
+  {
+    id: 'fluoro-daa-2024', short: 'Ishii, SICOT J 2024', kind: 'review', year: 2024,
+    citation: 'Ishii S, Baba T, Hayashi K, Homma Y, Mutou O, Ishijima M. Total hip arthroplasty via the direct anterior approach using a conventional traction table and fluoroscopy: a safe and cost-effective technique. SICOT J. 2024 Nov 19;10:48. doi:10.1051/sicotj/2024045. Open access (CC BY). Full text: PMC11575894.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11575894/'
+  },
+  {
+    id: 'pelvis-daa-2023', short: 'Mouri, Arthroplast Today 2023', kind: 'review', year: 2023,
+    citation: 'Mouri K, Madachi A, Karita T. Intraoperative Pelvic Tilt and Axial Rotation During Total Hip Arthroplasty Through the Direct Anterior Approach is Affected by the Acetabular Retractor and Cup Impactor. Arthroplast Today. 2023 Nov 6;24:101251. doi:10.1016/j.artd.2023.101251. Open access (CC BY-NC-ND). Full text: PMC10665692.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10665692/'
+  },
+  {
+    id: 'fluoro-tha-2026', short: 'Choudhary, J Orthop Case Rep 2026', kind: 'review', year: 2026,
+    citation: 'Choudhary R, Negi R, Kasotya D, Chauhan NS, Dwajan A, Agarwal A. Short-Term Clinicoradiological Outcomes of Primary Total Hip Arthroplasty With and Without Intraoperative Fluoroscopic Guidance: A Comparative Prospective Non-randomised Controlled (Quasi-experimental) Study. J Orthop Case Rep. 2026 Oct;16(10):563–70. doi:10.13107/jocr.2026.v16.i10.8342. Open access (CC BY-NC). Full text: PMC13646812.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13646812/'
+  },
+  {
+    id: 'lhf-2023', short: 'Franulic, EFORT Open Rev 2023', kind: 'review', year: 2023,
+    citation: 'Franulic N, Muñoz JT, Figueroa F, Innocenti P, Gaggero N. Lateral hinge fracture in medial opening wedge high tibial osteotomy: a narrative review. EFORT Open Rev. 2023 Jul 3;8(7):572–80. doi:10.1530/EOR-22-0103. Open access (CC BY-NC). Full text: PMC10321048.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10321048/'
+  },
+  {
+    id: 'ceramic-frag-2024', short: 'Wu, Front Surg 2024', kind: 'review', year: 2024,
+    citation: 'Wu T, Guo S, Jiang Y, Shi W, Wang Y, Li T. Ceramic fragmentation after total hip arthroplasty: two case reports and literature review. Front Surg. 2024 Feb 20;11:1357301. doi:10.3389/fsurg.2024.1357301. Open access (CC BY). Full text: PMC10912464.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10912464/'
+  },
+  {
+    id: 'lld-survey-2025', short: 'Stimolo, Musculoskelet Surg 2024', kind: 'review', year: 2024,
+    citation: 'Stimolo D., Lo Giudice S., Matassi F., Innocenti M., Civinini R., Boniforti F.. Multicenter survey about leg length discrepancy and total hip arthroplasty: postoperative management. Musculoskelet Surg. 2024 Aug 7;109(1):89–96. doi:10.1007/s12306-024-00855-9. Open access (CC BY). Full text: PMC11876231.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11876231/'
+  },
+  {
+    id: 'notch-tka-2010', short: 'Gujarathi, Acta Orthop 2009', kind: 'review', year: 2009,
+    citation: 'Gujarathi N, Putti AB, Abboud RJ, MacLean JGB, Espley AJ, Kellett CF. Risk of periprosthetic fracture after anterior femoral notching: A 9-year follow-up of 200 total knee arthroplasties. Acta Orthop. 2009 Oct 1;80(5):553–6. doi:10.3109/17453670903350099. Open access (CC BY). Full text: PMC2823341.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2823341/'
+  },
+  {
+    id: 'cement-in-cement-2021', short: 'Malahias, J Orthop 2021', kind: 'review', year: 2021,
+    citation: 'Malahias MA, Mancino F, Agarwal A, et al. Cement-in-cement technique of the femoral component in aseptic total hip arthroplasty revision: A systematic review of the contemporary literature. J Orthop. 2021 Jun 30;26:14–22. Full text: PMC8261467.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8261467/'
+  },
+  {
+    id: 'vajapey-2024', short: 'Vajapey, J Clin Orthop Trauma 2024', kind: 'review', year: 2024,
+    citation: 'Vajapey SP, Shah VM, Li M, Estok DM II. Cementless fixation in total joint arthroplasty: Factors impacting osseointegration. J Clin Orthop Trauma. 2024 Dec 13;61:102871. Full text: PMC11732076.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11732076/'
+  },
+  {
+    id: 'shapira-2021', short: 'Shapira, J Orthop 2021', kind: 'review', year: 2021,
+    citation: 'Shapira J, Annin S, Rosinsky PJ, Maldonado DR, Lall AC, Domb BG. Total hip arthroplasty after pelvic osteotomy for acetabular dysplasia: A systematic review. J Orthop. 2021;25:112–119. Full text: PMC8113803.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8113803/'
   }
 ];
 

@@ -131,7 +131,7 @@ export interface Topic {
   quickCard?: QuickCard;
   sections?: Section[];
   refs?: string[];
-  /** Points the reviewing consultant should check first (shown on the Review checklist). */
+  /** Where facts come from, and where the sources differ. */
   verify?: string[];
   /** Built-in review flag; a team editor's "Verified" (Verify card) overrides it. */
   review?: { status: 'draft' | 'consultant-reviewed'; reviewer?: string; reviewedOn?: string };

@@ -47,7 +47,7 @@ export const thrSpinopelvic = pack({
     'Cup targets differ by a few degrees between Campbell (Table 3.1) and the EFORT review. Both are shown.',
     'The title of the 2021 paper by Vigdorchik is given in short form in the references. The Hip-Spine Classification (1A to 2B) was read in the abstract of the 2021 paper and in the EFORT review. The number for each cup target by group was not in the abstract.',
     'The 0.8% result comes from three expert surgeons and has no control group.',
-    'How to pose the patient for the sitting film (thighs level, not leaning) is common practice. The reviews describe it only briefly.',
+    'How to pose the patient for the sitting film is described only briefly in the reviews. Keep it the same each time.',
     'Hip first or spine first: one study favours the hip first. The cases were not randomised.'
   ],
   parts: [

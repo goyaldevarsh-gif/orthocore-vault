@@ -43,7 +43,7 @@ export const comparativeAnatomy = pack({
   refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch1', 'insall-6e-ch20', 'apley10-ch5', 'apley10-ch20'],
   verify: [
     'The share of load on the inner side (60 to 70%) is the same figure as on our knee biomechanics page. It changes with the bow of the leg and with each step.',
-    '“Hip first, then knee” is a common teaching rule. No trial was opened for it.',
+    '“Hip first, then knee” was read in Scott, ch. 9. It is one surgeon’s reasoned advice, not a trial.',
     'Unhappy patients: 5 to 15% is from Apley (2018). Other sources give up to 20% for the knee.'
   ],
   parts: [

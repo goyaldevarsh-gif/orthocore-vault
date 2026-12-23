@@ -41,7 +41,7 @@ export const tkrAlternatives = pack({
     ['Osteotomy with too little correction', 'The bow comes back, and so does the pain.', 'Plan the line on a long film. Check it in theatre.']
   ],
   from: 'Insall & Scott ch. 121, 126, 127, 129 and 130; Campbell ch. 7, pp. 411 and 426–427; AAOS 2022.',
-  refs: ['aaos-knee-surgical-2022', 'aaos-knee-oa-2021', 'insall-6e-ch121', 'insall-6e-ch126', 'insall-6e-ch127', 'insall-6e-ch129', 'insall-6e-ch130', 'campbell-2021-ch7', 'apley10-knee-oa'],
+  refs: ['aaos-knee-surgical-2022', 'aaos-knee-oa-2021', 'insall-6e-ch121', 'insall-6e-ch126', 'insall-6e-ch127', 'insall-6e-ch129', 'insall-6e-ch130', 'campbell-2021-ch7', 'apley10-knee-oa', 'lhf-2023'],
   verify: [
     'Age limits differ: Insall & Scott about 60 years for osteotomy, Apley about 55. Both are guides.',
     'Limits for a half knee differ: Campbell lists a bend of 90 degrees or more, the Oxford group 100 degrees under anaesthesia.',
@@ -94,7 +94,7 @@ export const tkrAlternatives = pack({
       facts(
         ['Half the knees hold for 15 years or less.', 'Closing wedge: 95% at 5 years and 60% at 15 in one series. Tell the patient that a knee replacement will probably follow.'],
         ['Numb skin on the foot after a closing wedge: about 4%.', 'The peroneal nerve runs around the neck of the fibula.'],
-        ['The hinge on the other side must not break.', 'It keeps the correction stable. Stop the saw about 1 cm before the far cortex (common teaching).']
+        ['The hinge on the other side must not break.', 'It keeps the correction stable. Keep 5 to 10 mm of bone between the cut and the far cortex (Franulic 2023).']
       )
     ] },
     { id: 'uka', title: 'Half knee (UKA)', refs: ['insall-6e-ch127', 'insall-6e-ch129', 'insall-6e-ch130', 'campbell-2021-ch7'], blocks: [

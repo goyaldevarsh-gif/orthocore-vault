@@ -70,6 +70,17 @@ import { revisionTkr } from './revision-tkr';
 import { revisionThr } from './revision-thr';
 import { followupSurveillance } from './followup-surveillance';
 import { integratedCases } from './integrated-cases';
+import { advAlignment } from './adv-alignment';
+import { advMidflexion } from './adv-midflexion';
+import { advUka } from './adv-uka';
+import { advDualMobility } from './adv-dual-mobility';
+import { advAbductor } from './adv-abductor';
+import { advCupBoneLoss } from './adv-cup-bone-loss';
+import { advNeckFemur } from './adv-neck-femur';
+import { advHingeMega } from './adv-hinge-mega';
+import { advBilateral } from './adv-bilateral';
+import { advRaAs } from './adv-ra-as';
+import { advOldInfection } from './adv-old-infection';
 
 /** Every page written as a pack. Add a page here and in curriculum.ts. Nothing else needs wiring. */
-export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure, comparativeAnatomy, alignmentDeformity, jointDegeneration, implantMaterials, fixationPrinciples, constraintPrinciples, implantTribology, mriCt, jointPreserving, consentCounselling, anaesthesiaEras, bloodManagement, arthroplastyVte, arthroplastyAntibiotics, arthroplastyRehab, outcomesRegistries, pjiDiagnosis, pjiTreatment, revisionClassifications, complexPrimary, revisionTkr, revisionThr, followupSurveillance, integratedCases];
+export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure, comparativeAnatomy, alignmentDeformity, jointDegeneration, implantMaterials, fixationPrinciples, constraintPrinciples, implantTribology, mriCt, jointPreserving, consentCounselling, anaesthesiaEras, bloodManagement, arthroplastyVte, arthroplastyAntibiotics, arthroplastyRehab, outcomesRegistries, pjiDiagnosis, pjiTreatment, revisionClassifications, complexPrimary, revisionTkr, revisionThr, followupSurveillance, integratedCases, advAlignment, advMidflexion, advUka, advDualMobility, advAbductor, advCupBoneLoss, advNeckFemur, advHingeMega, advBilateral, advRaAs, advOldInfection];

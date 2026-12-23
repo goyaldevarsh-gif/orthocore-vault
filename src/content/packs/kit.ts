@@ -29,7 +29,10 @@ const PLACE = {
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
-  complications: ['Common to Hip and Knee / Complications, revision and follow-up', 'Knee']
+  complications: ['Common to Hip and Knee / Complications, revision and follow-up', 'Knee'],
+  kneeAdvanced: ['Knee Arthroplasty / Advanced', 'Knee'],
+  hipAdvanced: ['Hip Arthroplasty / Advanced', 'Hip'],
+  commonAdvanced: ['Common to Hip and Knee / Advanced', 'Knee']
 } as const;
 
 export interface PackInput {

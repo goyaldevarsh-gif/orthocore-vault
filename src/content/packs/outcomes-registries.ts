@@ -41,7 +41,7 @@ export const outcomesRegistries = pack({
     ['Changing the implant because of one good paper', 'New learning curve, new tray, new problems.', 'Look at registry data of at least 10 years.']
   ],
   from: 'NJR 23rd Annual Report 2026, executive summary; Vaidya 2020; Harris 2013; Jette 2020; Scott ch. 14.',
-  refs: ['njr-2026', 'vaidya-2020-ijr', 'harris-2013-mic', 'apta-tka-2020', 'scott-tka-3e-ch14', 'insall-6e-ch193'],
+  refs: ['njr-2026', 'vaidya-2020-ijr', 'harris-2013-mic', 'apta-tka-2020', 'scott-tka-3e-ch14', 'insall-6e-ch193', 'pass-ohs-2021', 'pass-oks-2021'],
   verify: [
     'NJR numbers come from the executive summary of the 2026 report, not from its tables. The first gain in 10-year hip revision (3.4 to 2.5%) leaves out metal-on-metal hips.',
     'Oxford change values are from a conference abstract (Harris 2013, English national data). Other papers give other values.',
@@ -64,6 +64,11 @@ export const outcomesRegistries = pack({
         ['Two groups in a trial', 'About 5', 'About 5'],
         ['One group, before and after', 'About 9', 'About 11']
       ], 'Harris et al., Trials 2013 (abstract).'),
+      table('Good enough? The score at which most patients say “I am fine”', ['After', 'Oxford hip', 'Oxford knee'], [
+        ['3 months', '34', '27'],
+        ['1 year', '40', '30'],
+        ['2 years', '39', '30']
+      ], 'Galea 2021 (597 hips); Ingelsrud 2021 (knees). Out of 48. This is called PASS. It helps to read a group, it is not a pass mark for one patient.'),
       link('/tools/oxford-score', 'Oxford score'), link('/tools/kss-1989', 'Knee Society Score'), link('/tools/harris-hip', 'Harris hip score'), link('/tools/fjs-12', 'Forgotten joint score'),
       fig('insall-130-21', 'Same registry, two truths. Half knees (blue) are revised more often, yet more of them reach an excellent Oxford score (over 41). Always read revision and score together.', INSALL('130.21', '1460')),
       pearl('Scott’s three questions are the shortest score in the world: Are you glad? Did it do what you hoped? Would you do it again?')

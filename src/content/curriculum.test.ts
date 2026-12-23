@@ -4,11 +4,11 @@ import { CURRICULUM, isLive, pagesOf, PLACE_OF_PAGE, PLACES, searchCurriculum, t
 import { statusOf } from '../lib/progress';
 
 describe('master curriculum', () => {
-  it('has three sections and 73 topics in the agreed counts', () => {
-    expect(CURRICULUM.map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 21], ['hip', 20], ['common', 32]]);
-    expect(PLACES.length).toBe(73);
+  it('has three sections and 84 topics in the agreed counts', () => {
+    expect(CURRICULUM.map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 24], ['hip', 24], ['common', 36]]);
+    expect(PLACES.length).toBe(84);
     const at = (n: number) => PLACES[n - 1].topic.id;
-    expect([at(12), at(22), at(42), at(58), at(73)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'integrated-cases']);
+    expect([at(12), at(25), at(49), at(65), at(84)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'adv-old-infection']);
   });
   it('uses every id once, and no topic id clashes with a page', () => {
     const ids = [...CURRICULUM.flatMap((s) => [s.id, ...s.categories.map((c) => c.id)]), ...PLACES.map((p) => p.topic.id)];
