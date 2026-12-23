@@ -35,6 +35,7 @@ const PLACE = {
   scopyKneeLigament: ['Knee Arthroscopy / PCL and multiligament', 'Arthroscopy'],
   scopyKneeCartilage: ['Knee Arthroscopy / Cartilage and OCD', 'Arthroscopy'],
   scopyKneePatella: ['Knee Arthroscopy / Patella and synovium', 'Arthroscopy'],
+  scopyKneeAfter: ['Knee Arthroscopy / Complications and rehab', 'Arthroscopy'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
