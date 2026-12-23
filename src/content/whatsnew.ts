@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-batch9', date: '2026-12-23', kind: 'New topic', title: 'Around the operation: seven topics', text: 'Consent, ERAS and nerve blocks, blood and tranexamic acid, clots with the new PEPPER trial, antibiotics by ICM 2025, rehab week by week, and what the registries say.', topic: 'arthroplasty-vte-guide' },
   { id: 'n-2026-12-23-batch8', date: '2026-12-23', kind: 'New topic', title: 'The why behind every implant: nine topics', text: 'Hip and knee side by side, alignment, how a joint dies, metals and plastics, how implants stick to bone, constraint, wear and corrosion, when to order MRI or CT, and how to save a joint.', topic: 'implant-materials-guide' },
   { id: 'n-2026-12-23-videos', date: '2026-12-23', kind: 'App', title: 'Operation videos', text: 'Links to real operation and examination videos from JBJS, AAOS and others, inside the topics where they help. Each one names its maker.', topic: 'thr-approaches-guide' },
   { id: 'n-2026-12-23-batch7', date: '2026-12-23', kind: 'New topic', title: 'The hard part of THR: six topics', text: 'Hip and spine, special hips, trouble in the OT, complications by calendar, reading the X-ray in ten steps, and why implants fail. The THR section is now complete.', topic: 'thr-special-hips-guide' },

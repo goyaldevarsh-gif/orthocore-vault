@@ -55,6 +55,13 @@ import { constraintPrinciples } from './constraint-principles';
 import { implantTribology } from './implant-tribology';
 import { mriCt } from './mri-ct';
 import { jointPreserving } from './joint-preserving';
+import { consentCounselling } from './consent-counselling';
+import { anaesthesiaEras } from './anaesthesia-eras';
+import { bloodManagement } from './blood-management';
+import { arthroplastyVte } from './arthroplasty-vte';
+import { arthroplastyAntibiotics } from './arthroplasty-antibiotics';
+import { arthroplastyRehab } from './arthroplasty-rehab';
+import { outcomesRegistries } from './outcomes-registries';
 
 /** Every page written as a pack. Add a page here and in curriculum.ts. Nothing else needs wiring. */
-export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure, comparativeAnatomy, alignmentDeformity, jointDegeneration, implantMaterials, fixationPrinciples, constraintPrinciples, implantTribology, mriCt, jointPreserving];
+export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kneeXray, kneeOA, tkrIndications, tkrCommandments, preopEvaluation, tkrCementingClosure, otSetup, cementing, kneeOaNonoperative, tkrAlternatives, tkrImplantDesigns, tkrRobotics, tkrTroubleshooting, tkrComplications, tkrPostopXray, kneeImplantFailure, instabilityDislocation, stiffnessExtensor, painfulArthroplasty, periprostheticFractures, hipAnatomy, hipBiomechanics, hipExamination, hipXray, hipOA, hipAVN, thrIndications, hipNonoperative, thrApproaches, thrCup, thrStem, thrOffset, thrStability, thrFixation, thrBearings, thrCommandments, templating, hypotensiveAnaesthesia, thrSpinopelvic, thrSpecial, thrTroubleshooting, thrComplications, thrPostopXray, hipImplantFailure, comparativeAnatomy, alignmentDeformity, jointDegeneration, implantMaterials, fixationPrinciples, constraintPrinciples, implantTribology, mriCt, jointPreserving, consentCounselling, anaesthesiaEras, bloodManagement, arthroplastyVte, arthroplastyAntibiotics, arthroplastyRehab, outcomesRegistries];

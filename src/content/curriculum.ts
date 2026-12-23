@@ -91,16 +91,16 @@ export const CURRICULUM: CurriculumSection[] = [
       ['joint-preserving', 'Alternatives to arthroplasty', 'Joint-preserving procedures', 'joint-preserving-guide'],
       ['preop-optimisation', 'Preoperative optimisation', 'Medical, metabolic, nutritional and infection risk', 'preop-evaluation-guide'],
       ['templating', 'Templating', 'Implant sizing and reconstruction planning', 'templating-guide'],
-      ['consent-medicolegal', 'Consent, counselling and medicolegal considerations']
+      ['consent-medicolegal', 'Consent, counselling and medicolegal considerations', '', 'consent-counselling-guide']
     ]),
     cat('perioperative-rehab', 'Perioperative management and rehabilitation', [
       ['ot-setup', 'OT setup: marking, positioning, painting and draping', 'With retractors, limb position at each step, and washes', 'ot-setup-guide'],
-      ['anaesthesia-eras', 'Anaesthesia, ERAS and regional nerve blocks', '', 'hypotensive-anaesthesia-guide'],
-      ['blood-management-txa', 'Blood management and tranexamic acid'],
-      ['arthroplasty-vte', 'VTE prophylaxis', 'DVT and pulmonary embolism prevention'],
-      ['arthroplasty-antibiotics', 'Antibiotics and infection prevention'],
-      ['arthroplasty-rehab', 'TKR and THR rehabilitation', 'Early, intermediate and advanced phases'],
-      ['outcomes-registries', 'Outcomes and joint registries', 'Patient-reported outcome measures and registries']
+      ['anaesthesia-eras', 'Anaesthesia, ERAS and regional nerve blocks', '', 'anaesthesia-eras-guide', 'hypotensive-anaesthesia-guide'],
+      ['blood-management-txa', 'Blood management and tranexamic acid', '', 'blood-management-guide'],
+      ['arthroplasty-vte', 'VTE prophylaxis', 'DVT and pulmonary embolism prevention', 'arthroplasty-vte-guide'],
+      ['arthroplasty-antibiotics', 'Antibiotics and infection prevention', '', 'arthroplasty-antibiotics-guide'],
+      ['arthroplasty-rehab', 'TKR and THR rehabilitation', 'Early, intermediate and advanced phases', 'arthroplasty-rehab-guide'],
+      ['outcomes-registries', 'Outcomes and joint registries', 'Patient-reported outcome measures and registries', 'outcomes-registries-guide']
     ]),
     cat('complications-revision', 'Complications, revision and follow-up', [
       ['pji-diagnosis', 'Periprosthetic joint infection (PJI)', 'Diagnosis and management'],
