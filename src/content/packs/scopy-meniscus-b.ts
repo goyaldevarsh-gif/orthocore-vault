@@ -1,0 +1,399 @@
+import { AANA_KNEE_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
+
+const A8 = (f: string, pg: string) => AANA_KNEE_FIG(8, 'Weller AL, Harner CD', f, pg);
+const A9 = (f: string, pg: string) => AANA_KNEE_FIG(9, 'Carter T', f, pg);
+const FAM = (n: string) => `Courtesy: Familiari FM, Palco M, Russo R, Moatshe G, Simonetta R. Arthroscopic repair of posterior root tears of the lateral meniscus with all-suture anchor. Arthrosc Tech 2022;11(5):e781–e787, Fig. ${n} (CC BY 4.0).`;
+const RAMP_TAN = (n: string) => `Courtesy: Taneja AK, Miranda FC, Rosemberg LA, Santos DCB. Meniscal ramp lesions: an illustrated review. Insights Imaging 2021;12, Fig. ${n} (CC BY 4.0).`;
+
+/* ------------------------------------------------------------------ K17 */
+export const scopyMeniscusRoot = pack({
+  id: 'scopy-meniscus-root-guide', title: 'Meniscal Root Tears', place: 'scopyKneeMeniscus', updated: '2026-12-23',
+  summary: 'Medial and lateral posterior root tears: how to suspect them, the LaPrade and Forkel types, transtibial pull-out and anchor repair step by step, with images, and the different rehabilitation plans',
+  aliases: ['meniscal root tear', 'medial meniscus posterior root', 'lateral meniscus posterior root', 'root avulsion', 'transtibial pull-out', 'ghost sign', 'meniscal extrusion', 'LaPrade classification', 'Forkel Petersen', 'Krych', 'centralization stitch', 'root repair', 'reverse notchplasty', 'Gillquist view', 'all-suture anchor root'],
+  badges: ['AANA Knee ch. 8', 'Familiari 2022', 'Mameri 2023', 'ESSKA 2019'],
+  basis: 'AANA Knee ch. 8 (Weller, Harner) · Familiari et al, Arthrosc Tech 2022 (CC BY) · Mameri et al, Arthrosc Tech 2023 (text only) · ESSKA 2019 meniscus consensus',
+  tagline: 'A root tear removes the hoop. The meniscus then pushes out like a torn tyre. Think of it when pain is deep behind the knee, and repair the root back to bone.',
+  stats: [
+    ['87%', 'Clinical failure of unrepaired medial root tears, and about 1 in 3 need a knee replacement within 5 years', 'danger', 'Mameri 2023 (text only).'],
+    ['> 3 mm', 'Extrusion that suggests a root tear on MRI', 'warn', 'AANA Knee ch. 8 and Mameri 2023 (extrusion 3 mm or more).'],
+    ['120 N / 50 N / 360 N', 'Anchor repair / transtibial repair / native root, load to failure', 'info', 'Familiari 2022.'],
+    ['4 months', 'Return to full activity after medial root repair', 'ok', 'AANA Knee ch. 8.']
+  ],
+  look: [
+    ['Deep posteromedial pain in deep flexion, often with no clear injury.', 'AANA Knee ch. 8. Mameri 2023: over 70% cannot recall an injury and under 15% have mechanical symptoms.'],
+    ['MRI: ghost sign, a vertical or radial linear defect, extrusion of more than 3 mm.', 'AANA Knee ch. 8.']
+  ],
+  act: [
+    ['Check the root on every scope. Use the Gillquist view and a probe through a posteromedial portal.', 'AANA Knee ch. 8.'],
+    ['Repair if the cartilage is good and the tissue is repairable. Avoid it at Kellgren-Lawrence grade 3 or more.', 'AANA Knee ch. 8 lists grade 3 or more, poor tissue and irreducible tears as contraindications.'],
+    ['Needle the MCL, make a bleeding bone bed, and fix the root back to its footprint.', 'AANA Knee ch. 8; Mameri 2023.']
+  ],
+  flags: [
+    ['A root tear is a silent injury and is missed on routine scopes.', 'Mameri 2023: “silent epidemic”. ESSKA 2019 also advises repair.'],
+    ['Do not repair a knee with advanced arthritis.', 'AANA Knee ch. 8; ESSKA 2019: results are worse with more osteoarthritis.'],
+    ['Rehab differs between sources, so follow your surgeon’s plan.', 'AANA Knee ch. 8, Mameri 2023 and Familiari 2022 give different weight-bearing times.']
+  ],
+  numbers: ['Medial root footprint: about 9.6 mm behind and 0.8 mm outside the medial tibial eminence apex (Mameri 2023).', 'Tunnel angle: 55°, or 65° with other cruciate surgery (Mameri 2023).', 'Root tears are 10–21% of meniscal tears (Familiari 2022).'],
+  key: [
+    ['Repair medial root tears (grade C) and posterolateral root tears.', 'ESSKA 2019: lateral root repair is advised especially when the meniscofemoral ligament is absent or injured. The Lysholm and IKDC scores did not differ.'],
+    ['Two simple stitches hold better than one.', 'AANA Knee ch. 8: two loop stitches were better. Mameri 2023 also uses two simple stitches.'],
+    ['In an ACL knee, repair the lateral root before you tension the graft.', 'AANA Knee ch. 8 and Familiari 2022.']
+  ],
+  glance: [
+    cards('Medial or lateral', ['Anchor', 'Medial root', 'Transtibial pull-out, tied over a button or screw', 'op'], ['Anchor', 'Lateral root', 'Anchor or transtibial; do it before the ACL graft is tensioned', 'op'], ['Ban', 'Avoid', 'Advanced arthritis, poor tissue', 'danger']),
+    sequence('Medial root repair', 'Find it: Gillquist view and probe', 'Needle the MCL', 'Make a bleeding bone bed', 'Pass two stitches', 'Drill tunnel to the footprint', 'Tie at 30° flexion'),
+    dodont(['Check the root every time', 'Make a bleeding footprint'], ['Repair a knee with grade 3 arthritis', 'Forget the MCL needling'])
+  ],
+  mistakes: [
+    ['Missing the root on the scope', 'It is a silent injury, and a standard anterior view hides it.', 'View the back of the knee and probe the root on every case.'],
+    ['Operating on a knee that is already arthritic', 'Results are worse with more osteoarthritis, and grade 3 or more is a contraindication.', 'Check the cartilage on the scope and the X-ray first.'],
+    ['Copying one rehab plan for every root', 'Our sources give different weight-bearing times for medial and lateral repairs.', 'Follow the surgeon’s plan for the technique used. The rehab table shows the differences.']
+  ],
+  from: 'AANA Knee ch. 8 (Weller, Harner); Familiari F et al, Arthrosc Tech 2022 (CC BY); Mameri ES et al, Arthrosc Tech 2023 (text only); Kopf S et al, ESSKA 2019.',
+  refs: ['aana-knee-ch8', 'familiari-root-2022', 'mameri-root-2023', 'esska-meniscus-2019', 'delee-4e-ch96'],
+  verify: [
+    'Rehabilitation differs: AANA ch. 8 (medial): brace locked at 20°, non-weight-bearing, full weight over 8 weeks, motion 0–90°. Mameri 2023: non-weight-bearing 6 weeks, motion up to 90° for 2 weeks, running at 12 weeks. Familiari 2022 (lateral): non-weight-bearing 4 weeks, motion 0–90° for 2 weeks, no deep squats beyond 70° for 4 months. We show all three and do not choose.',
+    'The Mameri paper is NC-ND, so we use its text and link to its video. We reproduce no figure from it.',
+    'About 32% of medial root repairs showed lax healing in the Mameri text. We did not trace the primary study.',
+    'ESSKA 2019 gives medial root repair grade C. This is a weak recommendation.'
+  ],
+  parts: [
+    { id: 'suspect', title: 'Suspect it, and classify it', blocks: [
+      quickFig('scopy-k-8_2', 'The Gillquist view of a medial root tear, with a probe through the posteromedial portal.', A8('8-2', '106')),
+      facts(
+        ['Pain deep behind the knee in deep flexion points to the posteromedial root.', 'AANA Knee ch. 8.'],
+        ['MRI signs: ghost sign, vertical linear defect, radial linear defect and extrusion over 3 mm.', 'AANA Knee ch. 8.'],
+        ['MRI sensitivity and specificity are over 80%, and the negative predictive value is 98%.', 'Mameri 2023 (text only).'],
+        ['Root tears are 10–21% of meniscal tears. The posterolateral root is torn in 8–10% of ACL tears.', 'Familiari 2022.']
+      ),
+      table('LaPrade types, medial root', ['Type', 'What it is'], [
+        ['I', 'Partial and stable'],
+        ['II', 'Complete radial tear near the root attachment. This is the most common. Subtypes: under 3 mm, 3 to under 6 mm, 6–9 mm from the attachment centre.'],
+        ['III', 'Complete tear with a bucket handle'],
+        ['IV', 'Oblique tear running into the attachment'],
+        ['V', 'Bony avulsion']
+      ], 'Source: Mameri 2023 (text only), after LaPrade.'),
+      table('Forkel and Petersen, lateral root', ['Type', 'What it is'], [
+        ['1', 'Root avulsion, meniscofemoral ligament intact'],
+        ['2', 'Radial tear of the posterior horn, meniscofemoral ligament intact'],
+        ['3', 'Complete posterior horn injury, meniscofemoral ligament torn']
+      ], 'Source: Familiari 2022.'),
+      link('/topic/scopy-mri-meniscus-guide', 'Root tears on MRI')
+    ] },
+    { id: 'medial', title: 'Medial root: transtibial pull-out', blocks: [
+      fig('scopy-k-8_1', 'Incisions marked for medial root repair.', A8('8-1', '105')),
+      fig('scopy-k-8_3', 'A suture shuttle pierces the medial root.', A8('8-3', '107')),
+      fig('scopy-k-8_4', 'A loop stitch through the medial root.', A8('8-4', '108')),
+      fig('scopy-k-8_5', 'A suture passer brings the suture ends through the tibial tunnel.', A8('8-5', '108')),
+      fig('scopy-k-8_6', 'The sutures are tensioned and the meniscus is reduced.', A8('8-6', '109')),
+      facts(
+        ['Make the posteromedial portal about 1 cm above the joint line and 5 mm behind the medial femoral condyle.', 'AANA Knee ch. 8.'],
+        ['A reverse notchplasty of 3–5 mm makes room if the notch is tight.', 'AANA Knee ch. 8.'],
+        ['Freshen the footprint with a rasp or shaver until it bleeds.', 'AANA Knee ch. 8.'],
+        ['Pass two loop stitches with a shuttle device. Two stitches are better than one.', 'AANA Knee ch. 8.'],
+        ['Drill through an anterolateral-flare tibial incision. Tie over a 4.5-mm screw and washer with the knee at 30° flexion.', 'AANA Knee ch. 8.'],
+        ['The footprint lies about 9.6 mm behind and 0.8 mm outside the medial eminence apex. Drill at 55° (65° with cruciate surgery), and a second tunnel 5 mm in front.', 'Mameri 2023.'],
+        ['Always needle the MCL. Add a centralization stitch if extrusion is more than 3 mm.', 'Mameri 2023.']
+      ),
+      link('/videos', 'Video: medial root repair, ten pearls', 'Mameri 2023, free to watch')
+    ] },
+    { id: 'lateral', title: 'Lateral root: anchor or tunnel', blocks: [
+      fig('scopy-k-8_7', 'The lateral root insertion rasped to a bleeding bone bed.', A8('8-7', '110')),
+      fig('scopy-k-8_8', 'An ACL tip drill guide at the lateral root insertion.', A8('8-8', '110')),
+      fig('scopy-k-8_9', 'A lateral root avulsion repaired with two loop stitches, ends through the tibial tunnel.', A8('8-9', '111')),
+      fig('scopy-lroot-1', 'Room set-up with the monitor and the knee position for the anchor technique.', FAM('1')),
+      fig('scopy-lroot-2', 'The torn lateral root (red arrow) and its attachment (white arrow) after burr debridement.', FAM('2')),
+      fig('scopy-lroot-3', 'A high accessory anteromedial portal found with a needle, knee hyperflexed. (A) outside the joint, (B) inside.', FAM('3')),
+      fig('scopy-lroot-4', 'A curved guide placed at the footprint.', FAM('4')),
+      fig('scopy-lroot-5', 'An all-suture anchor placed through its guide.', FAM('5')),
+      fig('scopy-lroot-6', 'The suture caught in the passer in the figure-4 position with varus.', FAM('6')),
+      fig('scopy-lroot-7', 'The suture tightened (A) and cut (B).', FAM('7')),
+      facts(
+        ['Repair the lateral root after you harvest the ACL graft and before you tension it.', 'AANA Knee ch. 8.'],
+        ['The anchor repair uses a high accessory anteromedial portal and a hyperflexed knee. Repair the root before the ACL graft is fixed.', 'Familiari 2022.'],
+        ['Do not use the anchor repair when cartilage is Outerbridge grade 3–4.', 'Familiari 2022.']
+      ),
+      link('/videos', 'Video: lateral root repair with an all-suture anchor', 'Familiari 2022, free to watch')
+    ], more: [
+      table('Rehabilitation in the sources', ['Source', 'Weight-bearing and motion'], [
+        ['AANA Knee ch. 8 (medial)', 'Brace locked at 20°, non-weight-bearing, full weight over 8 weeks, motion 0–90°, full activity at about 4 months'],
+        ['Mameri 2023 (medial)', 'Non-weight-bearing 6 weeks, motion up to 90° for 2 weeks, running at 12 weeks'],
+        ['Familiari 2022 (lateral)', 'Non-weight-bearing 4 weeks, motion 0–90° for 2 weeks, no deep squats over 70° for 4 months']
+      ], 'Source: as shown. The three differ, so we list them all.')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ K18 */
+export const scopyMeniscusRamp = pack({
+  id: 'scopy-meniscus-ramp-guide', title: 'Ramp Lesions', place: 'scopyKneeMeniscus', updated: '2026-12-23',
+  summary: 'The tear at the back of the medial meniscus that hides in ACL knees: what it is, how to find it, the Thaunat types, and the two ways to repair it, with images and videos',
+  aliases: ['ramp lesion', 'ramp tear', 'meniscocapsular', 'meniscotibial', 'posteromedial portal', 'Thaunat classification', 'Greif classification', 'hidden lesion ACL', 'Gillquist', 'trans-notch view', 'posterior horn medial meniscus peripheral tear', 'ramp repair', 'all-inside ramp'],
+  badges: ['Taneja 2021', 'Bumberger 2020', 'DePhillipo 2017', 'Siboni 2022'],
+  basis: 'Taneja et al, Insights Imaging 2021 (CC BY) · Bumberger et al, KSSTA 2020 (CC BY, systematic review) · DePhillipo et al, Arthrosc Tech 2017 and Siboni et al, Arthrosc Tech 2022 (text only)',
+  tagline: 'A ramp lesion is a tear of the rim at the back of the medial meniscus, found with an ACL tear. It hides from the front view, so look from behind.',
+  stats: [
+    ['9–42%', 'of ACL-deficient knees have one, depending on the paper', 'warn', 'Papers disagree. Bumberger 2020: 9–24%. Taneja 2021: 15% and 20–42% in reconstructions. DePhillipo 2017: 9–17% (abstract) or 9–19%. Siboni 2022: 16–40%.'],
+    ['0–38%', 'Sensitivity of a standard anterior arthroscopy view', 'danger', 'Bumberger 2020.'],
+    ['48–86%', 'MRI sensitivity (specificity 79–99%)', 'warn', 'Taneja 2021 and Bumberger 2020.']
+  ],
+  look: [
+    ['ACL tear, young, male, chronic, steep medial slope, varus over 3°, a bone bruise on the back of the medial tibia.', 'Taneja 2021 lists these risk factors.'],
+    ['Look from behind: the trans-notch (Gillquist) view or a posteromedial portal.', 'Bumberger 2020: the posteromedial portal is the gold standard for diagnosis.']
+  ],
+  act: [
+    ['Open the posteromedial portal and probe the back of the medial meniscus.', 'Bumberger 2020; DePhillipo 2017: probe over and under the posterior horn.'],
+    ['Repair unstable lesions. Types 1–2 are stable, 3–5 are unstable.', 'Taneja 2021 (Thaunat and Greif types).'],
+    ['Do not rely on a normal MRI.', 'Taneja 2021: exploration is advised even when MRI is unclear.']
+  ],
+  flags: [
+    ['A ramp lesion is frequently missed.', 'Bumberger 2020 (title and review).'],
+    ['The definition is not agreed.', 'Bumberger 2020, Table 1. They suggest counting only meniscocapsular and meniscotibial lesions.'],
+    ['An anterior subluxation of the meniscus in the notch suggests a lesion.', 'DePhillipo 2017.']
+  ],
+  numbers: ['Mediolateral size under 2.0 cm (Taneja 2021 definition).', 'Posteromedial incision about 4 cm behind the MCL, knee 70–90° (DePhillipo 2017).', 'ACLR plus ALL reconstruction: secondary meniscectomy 6.7% vs 14.8% (Bumberger 2020, quoting Sonnery-Cottet).'],
+  key: [
+    ['Ramp repair improves scores, whichever technique is used.', 'Bumberger 2020 (level IV systematic review).'],
+    ['Stable lesions may be treated by trephination or abrasion, which did as well as repair in the studies quoted.', 'Bumberger 2020 (one RCT, 73 patients, and another study).'],
+    ['The ramp was not counted as a true meniscus tear in the ESSKA consensus.', 'ESSKA 2019. This is why the ramp has its own page here.']
+  ],
+  glance: [
+    cards('Types (Thaunat)', ['Activity', 'Types 1–2', 'Stable', 'ok'], ['AlertTriangle', 'Types 3–5', 'Unstable. Repair.', 'warn']),
+    sequence('Find and fix', 'ACL tear in the knee', 'Look from behind, probe the back of the meniscus', 'Classify: stable or unstable', 'Repair the unstable ones', 'Reconstruct the ACL'),
+    dodont(['Open the posteromedial portal if MRI is unsure', 'Probe over and under the horn'], ['Trust the front view alone', 'Quote one prevalence as the truth'])
+  ],
+  mistakes: [
+    ['Looking only from the front', 'Standard anterior arthroscopy finds 0–38% of ramp lesions.', 'Look through the notch and the posteromedial portal.'],
+    ['Quoting one prevalence', 'The papers range from 9% to 42%, with different definitions.', 'Say “about one in five, depending on definition” and show the range.'],
+    ['Trusting a clear MRI', 'MRI sensitivity is 48–86%, so it misses lesions.', 'Explore from behind when the ACL is torn, especially in the risk groups.']
+  ],
+  from: 'Taneja AK et al, Insights Imaging 2021; Bumberger A et al, KSSTA 2020; DePhillipo NN et al, Arthrosc Tech 2017; Siboni R et al, Arthrosc Tech 2022; ESSKA 2019.',
+  refs: ['taneja-ramp-2021', 'bumberger-ramp-2020', 'depillipo-ramp-2017', 'siboni-ramp-2022', 'esska-meniscus-2019'],
+  verify: [
+    'Prevalence is not agreed: 9–24% (Bumberger), 15% and 20–42% (Taneja), 9–17% or 9–19% (DePhillipo), and 16–40% (Siboni). We show all of them.',
+    'The definition is not agreed (Bumberger 2020, Table 1).',
+    'Bumberger 2020 is a systematic review of level IV studies. Its conclusions are weak.',
+    'DePhillipo 2017 and Siboni 2022 are NC-ND. We use their text and the video link only, with no figures.',
+    'The first time the term appeared was in Strobel 1988, as quoted in Bumberger 2020.'
+  ],
+  parts: [
+    { id: 'what', title: 'What it is, and where it hides', blocks: [
+      quickFig('scopy-ramp-anatomy', 'Anatomy of the back of the medial meniscus: the meniscocapsular and meniscotibial ligaments, and the MRI appearance.', RAMP_TAN('1')),
+      p('A ramp lesion is a vertical or oblique tear at the rim of the back of the medial meniscus, under 2.0 cm long. The meniscus has lost its link to the capsule (meniscocapsular) or the tibia (meniscotibial). It is seen with ACL tears (Taneja 2021).'),
+      fig('scopy-ramp-thaunat', 'Zones and the five ramp types after Thaunat.', 'Courtesy: Bumberger A, Koller U, Hofbauer M, Tiefenboeck TM, Hajdu S, Windhager R, Waldstein W. Ramp lesions are frequently missed in ACL-deficient knees and should be repaired in case of instability. Knee Surg Sports Traumatol Arthrosc 2020;28(3):840–854, Fig. 1 (CC BY 4.0).'),
+      facts(
+        ['Risk factors: bone bruise of the posteromedial tibia, chronic ACL tear, steep medial slope, varus over 3°, male, under 30 years.', 'Taneja 2021.'],
+        ['A lateral twin, the “zip lesion”, is described.', 'Taneja 2021.'],
+        ['Thaunat types 1–5 and Greif 3A/3B/4A/4B are used. Types 1–2 are stable, 3–5 unstable.', 'Taneja 2021.']
+      ),
+      link('/topic/scopy-mri-meniscus-guide', 'The ramp on MRI')
+    ] },
+    { id: 'find', title: 'Finding it at arthroscopy', blocks: [
+      facts(
+        ['The standard anterior view finds only 0–38%. The posteromedial portal is the gold standard.', 'Bumberger 2020.'],
+        ['Inside-out set-up: a 4 cm incision behind the MCL, two-thirds below the joint line, knee at 70–90°. Probe over and under the posterior horn.', 'DePhillipo 2017.'],
+        ['Two-portal technique: the viewing portal above the medial femoral condyle behind the posterior femoral cortex and above the posteromedial synovial fold. The working portal is 3–4 cm lower at joint-line height.', 'Siboni 2022.']
+      ),
+      fig('scopy-ramp-arthro', 'A type 4 ramp lesion seen through the posteromedial portal, an all-inside repair, and the final suture.', 'Courtesy: Taneja AK, Miranda FC, Rosemberg LA, Santos DCB. Meniscal ramp lesions: an illustrated review. Insights Imaging 2021;12, Fig. 16 (CC BY 4.0). Arthroscopic cases courtesy of Dr Luis E P Tirico.'),
+      link('/topic/scopy-portals-guide', 'Posteromedial portals')
+    ] },
+    { id: 'fix', title: 'Repair', blocks: [
+      facts(
+        ['Two-portal repair used 2–4 sutures of 0 PDS.', 'Siboni 2022.'],
+        ['Repair improves outcome whatever the technique, in level IV studies.', 'Bumberger 2020.'],
+        ['Adding an ALL reconstruction to the ACL reconstruction halved the failure of the repair in a series of 769 patients (secondary meniscectomy 6.7% vs 14.8%).', 'Bumberger 2020, quoting Sonnery-Cottet.']
+      ),
+      link('/videos', 'Videos: two-portal ramp repair; inside-out ramp repair', 'Siboni 2022; DePhillipo 2017')
+    ], more: [
+      table('Prevalence in the papers', ['Paper', 'Reported'], [
+        ['Bumberger 2020', '9–24% of ACL-deficient knees'],
+        ['Taneja 2021', '15%; 20–42% in ACL reconstruction'],
+        ['DePhillipo 2017', '9–17% (abstract) or 9–19% (text)'],
+        ['Siboni 2022', '16–40% in an ACL-deficient knee']
+      ], 'Source: as shown.')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ K19 */
+export const scopyMeniscusDiscoid = pack({
+  id: 'scopy-meniscus-discoid-guide', title: 'Discoid Meniscus', place: 'scopyKneeMeniscus', updated: '2026-12-23',
+  summary: 'The thick, disc-shaped lateral meniscus: Watanabe types, the snapping knee, MRI signs, and saucerisation with a stable rim',
+  aliases: ['discoid meniscus', 'discoid lateral meniscus', 'saucerization', 'saucerisation', 'Watanabe', 'Wrisberg variant', 'snapping knee', 'bow-tie sign', 'child meniscus', 'pediatric meniscus'],
+  badges: ['DeLee & Drez ch. 135', 'DeLee & Drez ch. 96', 'AANA Knee ch. 6'],
+  basis: 'DeLee & Drez, ch. 135 (knee injuries in skeletally immature athletes) and ch. 96 · AANA Knee ch. 6',
+  tagline: 'Most discoid menisci cause no trouble and are left alone. If they hurt, snap or tear, shape them back to a normal meniscus and keep a stable rim.',
+  stats: [
+    ['about 15%', 'of Asians have a discoid meniscus (3–5% in the US)', 'info', 'DeLee & Drez ch. 135. Ch. 96 gives about 5%, higher in Asians.'],
+    ['6–8 mm', 'Rim to keep when you saucerise', 'op', 'DeLee & Drez ch. 135.'],
+    ['28.1%', 'of discoid menisci had an unstable rim', 'warn', 'Klingele series in DeLee & Drez ch. 135: 128 menisci.']
+  ],
+  look: [
+    ['Snapping or clicking, a lateral joint-line bulge, or lack of the last degrees of extension, often in a child.', 'DeLee & Drez ch. 135.'],
+    ['Almost always lateral. About 20% are on both sides.', 'DeLee & Drez ch. 135.']
+  ],
+  act: [
+    ['No symptoms: observe.', 'DeLee & Drez ch. 135.'],
+    ['Symptoms: saucerise to a normal shape and leave a rim of 6–8 mm. Repair the rim if it is unstable.', 'DeLee & Drez ch. 135. AANA Knee ch. 6 says not to resect an uncomplicated discoid, and to contour to near normal when you do.'],
+    ['Avoid total meniscectomy.', 'DeLee & Drez ch. 135 and ch. 96: early arthritis follows.']
+  ],
+  flags: [
+    ['Type III (Wrisberg) is unstable and snaps.', 'DeLee & Drez ch. 135.'],
+    ['MRI misses many in children.', 'DeLee & Drez ch. 135: MRI sensitivity 38.9% against 88.9% for examination.'],
+    ['The joint is tight, so cartilage injury is easy.', 'DeLee & Drez ch. 96.']
+  ],
+  numbers: ['MRI: width over 15 mm, or over 20% of the tibial width, or no bow-tie on 3 or more 5-mm slices.', 'Complete 62.1%, incomplete 37.9% (Klingele).', 'Rim instability: anterior horn 47.2%, posterior 38.9%, middle 11.1%.'],
+  key: [
+    ['Three types: I complete and stable, II incomplete and stable, III Wrisberg and unstable.', 'DeLee & Drez ch. 135 and ch. 96 (Watanabe).'],
+    ['A repaired rim: brace 0–90° for 6 weeks, sport at 3–4 months.', 'DeLee & Drez ch. 135.'],
+    ['Inside-out repair suits the unstable type III.', 'DeLee & Drez ch. 96.']
+  ],
+  glance: [
+    cards('Watanabe types', ['Disc', 'I complete', 'Covers the plateau, stable', 'info'], ['Disc', 'II incomplete', 'Covers up to 80%, stable', 'info'], ['AlertTriangle', 'III Wrisberg', 'No back attachment, unstable', 'danger']),
+    sequence('Symptomatic discoid', 'Probe: stable or not?', 'Saucerise to a normal shape', 'Keep a rim of 6–8 mm', 'Repair the rim if loose', 'Brace and rehab'),
+    dodont(['Leave a stable, painless one', 'Save the rim'], ['Take the whole meniscus', 'Cut a stable meniscus without symptoms'])
+  ],
+  mistakes: [
+    ['Removing all of it', 'Total meniscectomy leads to early arthritis. In one series 10 of 17 knees had it at about 20 years.', 'Saucerise and repair the rim.'],
+    ['Taking too much rim', 'A thin rim tears again.', 'Keep 6–8 mm and contour it.'],
+    ['Trusting MRI in a child', 'MRI found only 38.9% against 88.9% for the examination.', 'Examine carefully and confirm at arthroscopy.']
+  ],
+  from: 'DeLee & Drez ch. 135 (knee injuries in skeletally immature athletes, pp. 1644–1646) and ch. 96; AANA Knee ch. 6.',
+  refs: ['delee-4e-peds', 'delee-4e-ch96', 'aana-knee-ch6'],
+  verify: [
+    'The text of ch. 96 prints the rim as “6- to 8-cm”. Ch. 135 gives 6–8 mm. We use 6–8 mm, which is the only size that makes sense for a rim.',
+    'Prevalence: ch. 135 about 15% in Asians and 3–5% in the US. Ch. 96 about 5%. We show both.',
+    'The Wyatt-type long-term arthritis data and the transplant series after total meniscectomy (14 patients, Lysholm 71.4 to 91.4) are from ch. 135 and not traced to the original papers.'
+  ],
+  parts: [
+    { id: 'types', title: 'Types and symptoms', blocks: [
+      quickFig('scopy-delee-watanabe', 'Watanabe classification of the discoid lateral meniscus: types I to III.', 'Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter 135, Fig. 135-7, p. 1644. Original: Scott WN (ed), Insall and Scott Surgery of the Knee, 5th ed (Elsevier, 2012).'),
+      facts(
+        ['It was first described by Young in 1887. It is almost always lateral.', 'DeLee & Drez ch. 135.'],
+        ['In 128 discoid menisci: 62.1% were complete and 37.9% incomplete. The rim was unstable in 28.1%, mostly at the anterior horn (47.2%). Instability is commoner in younger children (mean age 8.2) and in complete types.', 'DeLee & Drez ch. 135 (Klingele).'],
+        ['Check for a snapping knee, lack of final extension and a lateral bulge.', 'DeLee & Drez ch. 135.']
+      ),
+      table('Watanabe', ['Type', 'Shape', 'Stability'], [
+        ['I', 'Complete, covers the lateral plateau', 'Stable. Most common.'],
+        ['II', 'Incomplete (covers up to 80%)', 'Stable'],
+        ['III', 'Wrisberg: no normal back attachment, held by the ligament of Wrisberg', 'Unstable, snapping knee']
+      ], 'Source: DeLee & Drez ch. 96 and ch. 135.')
+    ] },
+    { id: 'imaging', title: 'Imaging', blocks: [
+      facts(
+        ['X-ray may show a wide lateral joint space, a flat lateral femoral condyle, a hypoplastic tibial spine, or an osteochondritis dissecans.', 'DeLee & Drez ch. 96.'],
+        ['MRI diagnosis: transverse width over 15 mm, or over 20% of the tibial width, or continuity of the horns on 3 or more consecutive 5-mm slices. The “bow-tie” is missing.', 'DeLee & Drez ch. 135 and ch. 96.'],
+        ['Type III may only be seen as missing small peripheral attachments.', 'DeLee & Drez ch. 96.']
+      )
+    ] },
+    { id: 'treat', title: 'Treatment', blocks: [
+      facts(
+        ['Symptomatic type I or II: saucerisation, then contour to a normal shape. Leave a rim of 6–8 mm.', 'DeLee & Drez ch. 135.'],
+        ['Unstable or large peripheral tear: repair. The DeLee authors choose inside-out for type III in young patients.', 'DeLee & Drez ch. 96.'],
+        ['After saucerisation: walk at once and work on extension. After a repair: brace 0–90° for 6 weeks and sport at 3–4 months.', 'DeLee & Drez ch. 135.'],
+        ['Be careful with the cartilage because the space is tight.', 'DeLee & Drez ch. 96.'],
+        ['After a total meniscectomy, watch for early arthritis and think of a transplant.', 'DeLee & Drez ch. 96.']
+      ),
+      link('/topic/scopy-meniscus-decide-guide', 'The trimming technique'),
+      link('/topic/scopy-meniscus-transplant-guide', 'Meniscal transplant')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ K20 */
+export const scopyMeniscusTransplant = pack({
+  id: 'scopy-meniscus-transplant-guide', title: 'Meniscal Transplant, and When a Repair Fails', place: 'scopyKneeMeniscus', updated: '2026-12-23',
+  summary: 'Who gets a meniscal allograft, sizing, bone plug and dovetail techniques with images, rehabilitation and results, and what our sources say about a failed repair',
+  aliases: ['meniscal allograft', 'meniscus transplant', 'meniscal transplantation', 'allograft sizing', 'Pollard sizing', 'bone plug', 'dovetail', 'bone bridge', 'meniscal substitution', 'failed meniscus repair', 'revision meniscus', 'post-meniscectomy syndrome'],
+  badges: ['AANA Knee ch. 9', 'Atlas ch. 2', 'ESSKA 2019', 'DeLee & Drez ch. 96'],
+  basis: 'AANA Knee ch. 9 (Carter) · Atlas of Knee Arthroscopy ch. 2 · ESSKA 2019 · DeLee & Drez ch. 96',
+  tagline: 'A transplant is for a knee that has lost most of its meniscus, still hurts in that side, and has little arthritis. It is not a first choice.',
+  stats: [
+    ['74.2% / 69.8%', '10-year survival, medial / lateral graft', 'info', 'AANA Knee ch. 9.'],
+    ['21.3%', 'Overall complications in a meta-analysis (graft tear 8.2%)', 'warn', 'AANA Knee ch. 9.'],
+    ['80% / 70%', 'Graft length for the medial / lateral plateau', 'op', 'AANA Knee ch. 9, from the plateau length.']
+  ],
+  look: [
+    ['Most of the meniscus removed, pain in that compartment, cartilage no worse than grade III, stable and well aligned, usually under 55.', 'AANA Knee ch. 9.'],
+    'Controversial: laxity, malalignment, a full-thickness cartilage defect, age over 55'
+  ],
+  act: [
+    ['Stop if there is advanced arthritis, past infection, inflammatory arthritis, synovial disease or morbid obesity.', 'AANA Knee ch. 9 contraindications.'],
+    ['Size by X-ray (Pollard method) and go a little bigger, because grafts shrink by about 7%.', 'AANA Knee ch. 9.'],
+    ['Do not transplant at the first partial meniscectomy. Consider it after failed meniscus surgery.', 'ESSKA 2019: partial substitution, grade A, for failed surgery.']
+  ],
+  flags: [
+    ['Fresh-frozen grafts from a certified tissue bank, donor under 45. Lyophilisation is not advised.', 'AANA Knee ch. 9.'],
+    ['Immune reaction about 1%. Arthrofibrosis can occur.', 'AANA Knee ch. 9.'],
+    ['Other procedures often go with it: ACL, osteotomy or cartilage repair.', 'AANA Knee ch. 9.']
+  ],
+  numbers: ['Rehab: non-weight-bearing 4 weeks, motion up to 90° in a brace, full weight at 4 weeks, jogging about 4 months, release at 6 months (AANA Knee ch. 9).', 'Sutures: 8–10 (AANA Knee ch. 9).', 'Early series up to 50% complications (AANA Knee ch. 9).'],
+  key: [
+    ['Bone fixation is advised by AANA ch. 9. Atlas ch. 2 found no difference between soft-tissue and bone fixation.', 'The two sources disagree, and both are shown.'],
+    ['Lateral: dovetail or bone bridge. Medial: two bone plugs.', 'AANA Knee ch. 9.'],
+    ['Sutures: inside-out at the back and middle, outside-in at the front.', 'AANA Knee ch. 9.']
+  ],
+  glance: [
+    cards('Who', ['Activity', 'Yes', 'Pain, little meniscus, stable, grade III or less', 'ok'], ['Ban', 'No', 'Advanced arthritis, infection, synovial disease', 'danger']),
+    sequence('Operation', 'Size the graft', 'Prepare the bone bed', 'Pass the graft', 'Fix bone, then suture the rim', 'Brace and rehab'),
+    dodont(['Choose a slightly larger graft', 'Treat laxity or malalignment at the same time'], ['Transplant at the first meniscectomy', 'Use a lyophilised graft'])
+  ],
+  mistakes: [
+    ['Offering a transplant too early', 'ESSKA 2019 says not at the first partial meniscectomy.', 'Consider it for a painful, meniscus-deficient knee after failed surgery.'],
+    ['Ignoring laxity or alignment', 'Both are controversial or need correction.', 'Address them at the same time, as AANA ch. 9 describes.'],
+    ['A graft that is too small', 'About 7% shrinkage is expected.', 'Size by the plateau length and go slightly larger.']
+  ],
+  from: 'AANA Knee ch. 9 (Carter); Atlas ch. 2; ESSKA 2019; DeLee & Drez ch. 96.',
+  refs: ['aana-knee-ch9', 'atlas-knee-ch2', 'esska-meniscus-2019', 'delee-4e-ch96'],
+  verify: [
+    'AANA ch. 9 advises bone fixation. Atlas ch. 2 found no difference between soft-tissue and bone fixation. Both are shown.',
+    'Failed repair: no source we opened describes a revision repair technique. AANA ch. 7 says an infected repair can be washed out with implants left in place (higher failure). AANA ch. 6 lists a previously failed repair as an indication for partial meniscectomy. ESSKA 2019 says partial meniscectomy if a radial repair retears. This is a gap.',
+    'The Atlas text mentions cryopreserved and fresh-frozen options. We show the AANA preference for fresh-frozen.'
+  ],
+  parts: [
+    { id: 'who', title: 'Who, and what graft', blocks: [
+      quickFig('scopy-k-9_1', 'A fresh-frozen lateral meniscal allograft from a tissue bank.', A9('9-1', '116')),
+      fig('scopy-k-9_2', 'A meniscus-deficient lateral compartment.', A9('9-2', '120')),
+      facts(
+        ['Indications: most of the meniscus excised, pain in that compartment, cartilage no worse than grade III, no laxity, usually under 55.', 'AANA Knee ch. 9.'],
+        ['Fresh-frozen is the commonest. Lyophilisation is not advised. Use AATB-certified banks and a donor under 45.', 'AANA Knee ch. 9.'],
+        ['Sizing: Pollard X-ray method. A 5% difference is acceptable.', 'AANA Knee ch. 9.']
+      ),
+      link('/topic/scopy-meniscus-decide-guide', 'Repair, trim or leave')
+    ] },
+    { id: 'technique', title: 'Technique', blocks: [
+      fig('scopy-k-9_3', '(A) A dovetail drill guide on an osteotome. (B) The arthroscopic view of the first channel being drilled.', A9('9-3', '121')),
+      fig('scopy-k-9_4', 'A rasp completes the tibial preparation.', A9('9-4', '122')),
+      fig('scopy-k-9_5', 'The channel is finished and ready for the graft.', A9('9-5', '122')),
+      fig('scopy-k-9_8', 'The graft in a sizing block, with a press-fit check.', A9('9-8', '125')),
+      fig('scopy-k-9_9', 'The reduced graft with a reduction suture.', A9('9-9', '125')),
+      fig('scopy-k-9_10', 'A completed double bone plug for a medial allograft.', A9('9-10', '127')),
+      fig('scopy-k-9_11', 'The tibial plateau with bone plugs and the first fixation of a medial graft.', A9('9-11', '128')),
+      facts(
+        ['Lateral: a dovetail bone-bridge technique.', 'AANA Knee ch. 9.'],
+        ['Medial: a double bone plug. 60° pin, 7-mm tunnel, plug trimmed to 6×8 mm (back) and 8×10 mm (front).', 'AANA Knee ch. 9.'],
+        ['Suture the back and middle inside-out and the front outside-in, with 8–10 sutures.', 'AANA Knee ch. 9.'],
+        ['With an ACL reconstruction, prepare the bone first and graft the meniscus first if they overlap.', 'AANA Knee ch. 9.']
+      )
+    ] },
+    { id: 'after', title: 'After, and results', blocks: [
+      facts(
+        ['Non-weight-bearing for 4 weeks, a brace with motion up to 90°, full weight at 4 weeks, jogging at about 4 months, release at 6 months.', 'AANA Knee ch. 9.'],
+        ['Meta-analysis: complications 21.3%, graft tear 8.2%. Early series reached 50%. Immune reaction about 1%.', 'AANA Knee ch. 9.'],
+        ['10-year survival: medial 74.2%, lateral 69.8%.', 'AANA Knee ch. 9.']
+      )
+    ], more: [
+      pearl('Transplant is a salvage operation. The better answer is to save the meniscus in the first place.')
+    ] },
+    { id: 'failed', title: 'When a repair fails', blocks: [
+      warn('This is a gap. None of our sources describes how to revise a failed repair.'),
+      facts(
+        ['After a failed radial repair with a retear, partial meniscectomy is advised.', 'ESSKA 2019.'],
+        ['Consider partial meniscus substitution after failed meniscus surgery (grade A).', 'ESSKA 2019.'],
+        ['A previous failed repair is an indication for partial meniscectomy.', 'AANA Knee ch. 6.'],
+        ['After an infected repair, wash out urgently and leave the implants. The failure rate is higher.', 'AANA Knee ch. 7.']
+      )
+    ] }
+  ]
+});

@@ -12,13 +12,6 @@ const v = (id: string, title: string, by: string, pmcId: string, note: string, s
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
-  v('eats-pme-needle', 'Partial medial meniscectomy through two stab incisions', 'Lavender C et al., 2020', '7093705', 'Needle scope, leg holder, tourniquet; the cut itself is the same', 'knee-meniscus-partial'),
-  v('eats-meniscus-allinside', 'All-inside repair of a horizontal medial meniscus tear', 'Thaunat M et al., 2018', '6153368', 'Extra posteromedial portal, probing first, then repair', 'knee-meniscus-repair'),
-  v('eats-meniscus-outsidein', 'Outside-in meniscus repair, knot on the meniscus side', 'Abdelkafy AM, 2024', '10907913', 'Two needles, mattress stitch, sliding knot', 'knee-meniscus-repair'),
-  v('eats-root-medial', 'Medial meniscus root repair: ten pearls', 'Mameri ES et al., 2023', '10390883', 'Transtibial pull-out, from recognition to rehab', 'knee-meniscus-root'),
-  v('eats-root-lateral', 'Lateral meniscus root repair with an all-suture anchor', 'Familiari F et al., 2022', '9134100', 'Open-access licence CC BY', 'knee-meniscus-root'),
-  v('eats-ramp-2portal', 'Ramp lesion repair through two posteromedial portals', 'Siboni R et al., 2022', '9353068', 'Transnotch view, needle palpation, repair', 'knee-meniscus-ramp'),
-  v('eats-ramp-insideout', 'Inside-out repair of ramp lesions', 'DePhillipo NN et al., 2017', '5622282', 'From the ACL reconstruction set-up', 'knee-meniscus-ramp'),
   v('eats-acl-btb', 'ACL reconstruction with patellar tendon, anatomic single bundle', 'Chahla J et al., 2017', '5621867', 'Graft harvest, tunnels, fixation', 'knee-acl'),
   v('eats-acl-transtibial', 'Transtibial ACL reconstruction: tips for an anatomic result', 'Manderle BJ et al., 2021', '8719302', 'Where the tunnels go and how to get them there', 'knee-acl'),
   v('eats-acl-braid', 'Hamstring braid graft for ACL reconstruction', 'Samitier G et al., 2019', '6823734', 'Preparing semitendinosus and gracilis step by step', 'knee-acl'),

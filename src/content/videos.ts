@@ -78,6 +78,14 @@ export const VIDEOS: Video[] = [
   { id: 'eats-knee-survey', title: 'Diagnostic knee arthroscopy, standard order of looking', by: 'McMillan S, Saini S, Alyea E, Ford E (Rowan University), 2017', source: ARTH, url: pmc('5621831'), access: 'free', note: 'Done with a needle scope in the clinic, but the order is the same: suprapatellar pouch, patellofemoral, gutters, notch, both compartments', topics: ['scopy-portals-guide'] },
   { id: 'eats-posteromedial-portals', title: 'Two posteromedial portals for the back of the knee', by: 'Christopher ZK, Dulle DL, Makovicka JL, Chhabra A (Mayo Clinic Arizona), 2021', source: ARTH, url: pmc('7917007'), access: 'free', note: 'How the portals are placed. The case shown is removal of a posterior knee mass', topics: ['scopy-portals-guide'] },
   { id: 'eats-sliding-knots', title: 'Sliding knots: which limb to hold and why the knot slides', by: 'Kanchanatawan W et al., 2016', source: ARTH, url: pmc('5039732'), access: 'free', note: 'Colour-coded suture limbs, shown in a Bankart repair', topics: ['scopy-sutures-anchors-guide'] },
+  { id: 'yt-beginner-knee-scope', title: 'Beginner’s guide to knee arthroscopy', by: 'Dr Vinay Kumar Singh (YouTube; creator named from third-party listings)', source: 'YouTube', url: 'https://youtu.be/QVMzk03Wdr4', access: 'free', note: 'Video chosen by the app owner. Not checked by playing it here, because YouTube cannot be opened from our build environment. Fills the gap for a beginner knee set-up video.', topics: ['scopy-positioning-guide', 'scopy-meniscus-access-guide'] },
+  { id: 'eats-pme-needle', title: 'Partial medial meniscectomy through two stab incisions', by: 'Lavender C et al., 2020', source: ARTH, url: pmc('7093705'), access: 'free', note: 'Needle scope, leg holder, tourniquet; the cut itself is the same', topics: ['scopy-meniscus-decide-guide'] },
+  { id: 'eats-meniscus-allinside', title: 'All-inside repair of a horizontal medial meniscus tear', by: 'Thaunat M et al., 2018', source: ARTH, url: pmc('6153368'), access: 'free', note: 'Extra posteromedial portal, probing first, then repair', topics: ['scopy-meniscus-repair-guide'] },
+  { id: 'eats-meniscus-outsidein', title: 'Outside-in meniscus repair, knot on the meniscus side', by: 'Abdelkafy AM, 2024', source: ARTH, url: pmc('10907913'), access: 'free', note: 'Two needles, mattress stitch, sliding knot', topics: ['scopy-meniscus-repair-guide'] },
+  { id: 'eats-root-medial', title: 'Medial meniscus root repair: ten pearls', by: 'Mameri ES et al., 2023', source: ARTH, url: pmc('10390883'), access: 'free', note: 'Transtibial pull-out, from recognition to rehab', topics: ['scopy-meniscus-root-guide'] },
+  { id: 'eats-root-lateral', title: 'Lateral meniscus root repair with an all-suture anchor', by: 'Familiari F et al., 2022', source: ARTH, url: pmc('9134100'), access: 'free', note: 'Open-access licence CC BY', topics: ['scopy-meniscus-root-guide'] },
+  { id: 'eats-ramp-2portal', title: 'Ramp lesion repair through two posteromedial portals', by: 'Siboni R et al., 2022', source: ARTH, url: pmc('9353068'), access: 'free', note: 'Transnotch view, needle palpation, repair', topics: ['scopy-meniscus-ramp-guide'] },
+  { id: 'eats-ramp-insideout', title: 'Inside-out repair of ramp lesions', by: 'DePhillipo NN et al., 2017', source: ARTH, url: pmc('5622282'), access: 'free', note: 'From the ACL reconstruction set-up', topics: ['scopy-meniscus-ramp-guide'] },
 ];
 
 export interface VideoGroup { joint: 'knee' | 'hip' | 'both' | 'scopy'; title: string; ids: string[] }
@@ -97,8 +105,9 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'hip', title: 'Revision', ids: ['jbjs-eto', 'aaos-rev-posterior', 'aaos-cement-in-cement', 'jbjs-impaction'] },
   { joint: 'both', title: 'Infection and fracture', ids: ['jbjs-spacer', 'aaos-spacer-static', 'aaos-hip-one-stage', 'aaos-uka-pji', 'aaos-interprosthetic'] },
   { joint: 'scopy', title: 'Shoulder arthroscopy: set-up and survey', ids: ['eats-beach-chair', 'eats-diagnostic-shoulder'] },
-  { joint: 'scopy', title: 'Knee arthroscopy: looking and portals', ids: ['eats-knee-survey', 'eats-posteromedial-portals'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: looking and portals', ids: ['yt-beginner-knee-scope', 'eats-knee-survey', 'eats-posteromedial-portals'] },
   { joint: 'scopy', title: 'Knots', ids: ['eats-sliding-knots'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: meniscus', ids: ['eats-pme-needle', 'eats-meniscus-allinside', 'eats-meniscus-outsidein', 'eats-root-medial', 'eats-root-lateral', 'eats-ramp-2portal', 'eats-ramp-insideout'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
   { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
 ];
