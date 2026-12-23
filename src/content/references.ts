@@ -124,6 +124,18 @@ export const REFERENCES: Reference[] = [
     citation: 'Ankle fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 21, pp. 483–485.'
   },
   {
+    id: 'mcrae4-ch15', short: 'McRae 4e, ch. 15', kind: 'textbook', year: 2024,
+    citation: 'Pelvis: pelvic ring injuries. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 15, pp. 333–334.'
+  },
+  {
+    id: 'mcrae4-ch23', short: 'McRae 4e, ch. 23', kind: 'textbook', year: 2024,
+    citation: 'Principles of paediatric trauma: physeal injuries. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 23, pp. 563–564.'
+  },
+  {
+    id: 'mcrae4-ch24', short: 'McRae 4e, ch. 24', kind: 'textbook', year: 2024,
+    citation: 'Upper limb paediatric trauma: supracondylar fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 24, pp. 578–581.'
+  },
+  {
     id: 'mcrae4-ch4', short: 'McRae 4e, ch. 4', kind: 'textbook', year: 2024,
     citation: 'Closed management of fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 4, pp. 62–82.'
   },

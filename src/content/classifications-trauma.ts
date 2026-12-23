@@ -129,5 +129,55 @@ export const TRAUMA_CLASSIFICATIONS: Classification[] = [
     ],
     refs: ['mcrae4-ch22'],
     check: ['Types, AVN risks and the urgent-reduction advice read in McRae 4e, chapter 22, pp. 534–535 (Fig. 22.14).']
+  },
+  {
+    id: 'salter-harris', title: 'Salter–Harris: growth plate fracture', sub: 'Six types of physeal injury in a child', joint: 'trauma', group: 'Children',
+    use: 'Plans treatment and predicts later growth disturbance. The letters of SALTER give the fracture line: Straight across, Above, Lower, Through, Eradication, Ranvier.',
+    hook: 'SALTER: Straight across, Above, Lower, Through, Eradication (crush), Ranvier (rim).',
+    figures: [{ src: 'figures/cls-t-salter-harris.webp', caption: 'Salter–Harris types I to VI.', credit: MCRAE('23, Principles of paediatric trauma', '23.3', '563') }],
+    grades: [
+      { grade: 'I', features: 'Straight across: the line runs along the physis and does not involve the bone of the epiphysis or metaphysis.', plan: 'Undisplaced: cast. Displaced: gentle manipulation within 5 days. A smooth transphyseal k-wire, one pass, can hold an unstable I or II.' },
+      { grade: 'II', features: 'Above: a metaphyseal fragment (the Thurston Holland fragment) stays with the epiphysis. The most common type.', plan: 'As type I. Manipulating after 5 days greatly raises the risk of physeal damage: accept the position and let it remodel.' },
+      { grade: 'III', features: 'Lower: the line passes into the joint, leaving an epiphyseal fragment below the physis.', plan: 'Intra-articular. If displaced, prompt anatomical reduction and fixation that does not cross the physis.' },
+      { grade: 'IV', features: 'Through: the line crosses the metaphysis, physis and epiphysis.', plan: 'Intra-articular. If displaced, prompt anatomical reduction and fixation that does not cross the physis.' },
+      { grade: 'V', features: 'Eradication: a compression injury with little displacement but great damage to the physis.', plan: 'Cannot be improved by surgery. Follow for partial or complete growth arrest.' },
+      { grade: 'VI', features: 'Ring of Ranvier injury (Peterson): an abrasion, the “lawnmower injury”, losing peripheral bone and physis.', plan: 'Treat by the rules for open fractures. The physeal damage is often severe.' }
+    ],
+    refs: ['mcrae4-ch23'],
+    check: ['Types, treatment and the 5-day rule read in McRae 4e, chapter 23, pp. 563–564. Follow-up of 18 to 24 months for high-risk fractures (high energy, distal femur, proximal tibia) from p. 564.']
+  },
+  {
+    id: 'gartland', title: 'Gartland (modified): supracondylar fracture of the humerus', sub: 'Child’s elbow: undisplaced, angulated, complete', joint: 'trauma', group: 'Children',
+    use: 'More than 90% of supracondylar fractures are extension type and are graded this way. A cool, pale hand is an emergency.',
+    hook: '1 holds, 2 hinges on the back cortex, 3 has no cortex touching.',
+    figures: [{ src: 'figures/cls-t-gartland.webp', caption: 'Gartland types 1, 2 and 3 with the anterior humeral line (dashed).', credit: MCRAE('24, Upper limb paediatric trauma', '24.4', '579') }],
+    grades: [
+      { grade: '1', features: 'Fracture of the anterior cortex with no displacement.', plan: 'Cast at 90 to 100° of elbow flexion.' },
+      { grade: '2', features: 'Angulated, but the posterior cortex of the distal humerus is intact. The distal humerus is extended behind the anterior humeral line.', plan: 'Manipulation under anaesthesia, pinning and casting for 3 weeks. Refer to orthopaedics.' },
+      { grade: '3', features: 'Displaced, often rotated, with no cortical contact.', plan: 'Manipulation under anaesthesia, pinning and casting for 3 weeks. About 90% can be reduced closed. A cool, pale hand needs urgent reduction (theatre within an hour, or reduce under sedation).' }
+    ],
+    refs: ['mcrae4-ch24'],
+    check: ['Types, treatment and the perfusion advice read in McRae 4e, chapter 24, pp. 578–581. Flexion-type fractures are less common and are reduced and pinned in near-full extension.']
+  },
+  {
+    id: 'young-burgess', title: 'Young and Burgess: pelvic ring injury', sub: 'The direction of force: APC, LC, vertical shear', joint: 'trauma', group: 'Pelvis and hip',
+    use: 'Describes the force that broke the ring and how far the pieces have moved. With greater violence the injury progresses step by step. The Tile classification is sometimes preferred because it groups by horizontal and vertical stability.',
+    hook: 'APC opens the book, LC squeezes from the side, VS drives the hemipelvis up.',
+    figures: [
+      { src: 'figures/cls-t-young-burgess-apc.webp', caption: 'APC 1, 2 and 3. Numbers mark the symphysis (1), sacrotuberous (2), sacrospinous (3), anterior sacroiliac (4) and posterior sacroiliac (5) ligaments.', credit: MCRAE('15, Pelvis', '15.7', '333') },
+      { src: 'figures/cls-t-young-burgess-lc-vs.webp', caption: 'Lateral compression LC 1 to 3 (left) and vertical shear VS 1 and 2 (right).', credit: MCRAE('15, Pelvis', '15.8 and 15.10', '334') }
+    ],
+    grades: [
+      { grade: 'APC 1', features: 'The pubic symphysis is disrupted (open book) by less than 2.5 cm. The posterior ligaments are intact.' },
+      { grade: 'APC 2', features: 'Symphysis opened more than 2.5 cm. The sacrotuberous, sacrospinous and anterior sacroiliac ligaments are torn: more rotational instability, but the posterior sacroiliac ligaments hold, so no vertical instability.' },
+      { grade: 'APC 3', features: 'The posterior sacroiliac joint is torn through: vertical instability. Looks like a vertical shear pattern, which more often has a sacral fracture.' },
+      { grade: 'LC 1', features: 'The pubic rami fail first with a transverse fracture, often with a crush fracture of the front of the sacrum.' },
+      { grade: 'LC 2', features: 'The iliac blade breaks, often leaving a “crescent fragment” at the sacroiliac joint.' },
+      { grade: 'LC 3', features: 'The opposite sacroiliac joint opens like a book, giving a “windswept” pelvis.' },
+      { grade: 'VS', features: 'Vertical shear: complete loss of attachment between the sacrum and the lower limb, after a fall from height onto a leg or buttock. VS 1 is one side, VS 2 both sides. The back of the ring fails through the sacroiliac joint, sacrum or ilium.' },
+      { grade: 'CM', features: 'Combined mechanism: a mix of the above.' }
+    ],
+    refs: ['mcrae4-ch15'],
+    check: ['Types read in McRae 4e, chapter 15, pp. 333–334 (Figs 15.7 to 15.11).']
   }
 ];
