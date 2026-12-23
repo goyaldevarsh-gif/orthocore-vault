@@ -42,7 +42,7 @@ export const thrComplications = pack({
     ['Cutting out extra bone in the first months', 'It comes back larger.', 'Wait until it is mature.']
   ],
   from: 'Campbell ch. 3, pp. 253–272.',
-  refs: ['campbell-2021-ch3'],
+  refs: ['campbell-2021-ch3', 'hkb-tha-complications'],
   verify: [
     'All rates come from studies quoted in Campbell 2021. Your own unit may differ.',
     'NSAID for extra bone: Campbell gives 7 days to 6 weeks as the range in studies. No drug dose is given here. Check kidney, stomach and the drug that prevents clots.',

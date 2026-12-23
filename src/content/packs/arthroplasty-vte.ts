@@ -42,7 +42,7 @@ export const arthroplastyVte = pack({
     ['Calling every swollen leg a clot', 'Full dose anticoagulant in a fresh knee: a big haematoma.', 'Examine, ultrasound, then treat.']
   ],
   from: 'Pellegrini 2026 (PEPPER); Sidhu 2022 (CRISTAL); NICE NG89; ICM-VTE 2022 through a lecture; Insall & Scott ch. 190 and 193 (pp. 2025–2043); Apley p. 324.',
-  refs: ['pepper-2026', 'cristal-2022', 'nice-ng89', 'icm-vte-2022', 'insall-6e-ch190', 'insall-6e-ch193', 'apley10-ch12'],
+  refs: ['pepper-2026', 'cristal-2022', 'nice-ng89', 'icm-vte-2022', 'insall-6e-ch190', 'insall-6e-ch193', 'apley10-ch12', 'hkb-anticoag'],
   verify: [
     'PEPPER was read as an abstract. “Not non-inferior” means: the trial could not show that aspirin is as good. It does not say how much worse it is.',
     'CRISTAL: aspirin 3.45% against enoxaparin 1.82% symptomatic clots in 90 days. Most of the difference came from clots below the knee.',

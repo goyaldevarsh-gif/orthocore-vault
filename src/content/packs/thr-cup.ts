@@ -44,7 +44,7 @@ export const thrCup = pack({
     ['Setting the cup by the guide when the patient has rolled forward', 'Too little anteversion, posterior dislocation.', 'Use the ligament and the walls, and check the supports.']
   ],
   from: 'Campbell ch. 3, pp. 193–197, 208–212, 233–235 and 259–260; Apley pp. 562–565; Lewinnek 1978.',
-  refs: ['campbell-2021-ch3', 'apley10-ch19', 'lewinnek-1978', 'stefl-2017', 'pennington-2013', 'maker-trident', 'fluoro-daa-2024', 'fluoro-cup-2024', 'pelvis-daa-2023', 'fluoro-tha-2026'],
+  refs: ['campbell-2021-ch3', 'apley10-ch19', 'lewinnek-1978', 'stefl-2017', 'pennington-2013', 'maker-trident', 'fluoro-daa-2024', 'fluoro-cup-2024', 'pelvis-daa-2023', 'fluoro-tha-2026', 'hkb-hip-atlas'],
   verify: [
     'Anteversion target: Campbell writes 20 degrees in one place and 10 to 20 degrees in Figure 3.47. We show the range.',
     'Sound and feel of a seated cup are described by Campbell. The numbers for turning force are not given in any opened source.',

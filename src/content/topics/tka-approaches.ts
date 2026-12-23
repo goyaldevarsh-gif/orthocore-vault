@@ -49,7 +49,7 @@ export const tkaApproaches: Topic = {
     'External rotation of the tibia relaxes the extensor mechanism and protects the patellar tendon.',
     'A quadriceps snip is quick and needs no change in rehabilitation.'
   ],
-  refs: ['campbell-2021-ch7', 'insall-6e-ch149', 'scott-tka-3e-ch2', 'insall-6e-ch170', 'insall-6e-ch171'],
+  refs: ['campbell-2021-ch7', 'insall-6e-ch149', 'scott-tka-3e-ch2', 'insall-6e-ch170', 'insall-6e-ch171', 'hkb-tka-techniques'],
   sections: [
     {
       kind: 'guide', id: 'three-ways', title: 'Three ways past the quadriceps',

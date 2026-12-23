@@ -44,7 +44,7 @@ export const hipXray = pack({
     ['Judging a socket from a single-hip view', 'The socket looks deeper and more anteverted than it is.', 'Order an AP pelvis, centred in the midline.']
   ],
   from: 'Measurements ch. 11 and 12, pp. 424 and 461–503; Campbell ch. 3, pp. 202–204; Apley ch. 6 and 19.',
-  refs: ['measure-msk-ch12', 'campbell-2021-ch3', 'apley10-ch19', 'apley10-ch6'],
+  refs: ['measure-msk-ch12', 'campbell-2021-ch3', 'apley10-ch19', 'apley10-ch6', 'hkb-hip-xray'],
   verify: [
     'For the coccyx to pubis distance, the measurement textbook gives 1 to 3 cm and Apley gives 1 to 2 cm.',
     'Acetabular roof (Tönnis) angle: the book calls more than 10 degrees dysplasia in the table and more than 12 degrees in the text.',
