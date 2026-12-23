@@ -64,12 +64,13 @@ export const comparativeAnatomy = pack({
     ] },
     { id: 'load', title: 'Who carries how much?', blocks: [
       p('Both joints feel much more than the weight of the body, because muscles press the bones together.'),
-      table('Load in body weights', ['Situation', 'Hip'], [
-        ['One leg, measured by implant', '2.6 to 3.0'],
-        ['One leg, calculated peak', '3.5 to 5.0'],
-        ['Straight leg raise', 'About 3'],
-        ['Running, jumping', 'Up to 10']
-      ], 'Campbell ch. 3, pp. 179–180.'),
+      table('Load in body weights', ['Hip', '', 'Knee', ''], [
+        ['One leg, measured', '2.6 to 3.0', 'Standing straight', 'About 0.8'],
+        ['One leg, calculated peak', '3.5 to 5.0', 'Exercise bicycle', '0.9'],
+        ['Straight leg raise', 'About 3', 'Deep bend, 90 degrees', 'About 2.3, after TKR 3'],
+        ['Running, jumping', 'Up to 10', 'Golf swing', '4.4']
+      ], 'Hip: Campbell ch. 3, pp. 179–180. Knee: Insall & Scott ch. 20, Figure 20.5, and ch. 157, p. 1767.'),
+      fig('insall-20-5', 'Load on the knee rises as it bends. Red: normal knee. Blue: a TKR that bends well. At 90 degrees the TKR carries about three times the body weight.', INSALL('20.5', '333')),
       facts(
         ['Less body weight helps both joints more than you think.', 'Because muscles multiply it: one kilogram off the body is several kilograms off the joint.'],
         ['Bring the hip centre inwards and give offset.', 'Lever arms closer to 1 to 1 can lower the load by 30% (Campbell).'],

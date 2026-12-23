@@ -1,5 +1,5 @@
-import { INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, how, ifthen, link, otTips, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { INSALL_FIG as INSALL, PJI_FIG as PJI } from '../courtesy';
+import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const arthroplastyAntibiotics = pack({
   id: 'arthroplasty-antibiotics-guide', title: 'Antibiotics and Infection Prevention', place: 'perioperative', updated: '2026-12-23',
@@ -60,6 +60,7 @@ export const arthroplastyAntibiotics = pack({
         ['Clindamycin', '600 mg', 'After 3 to 6 hours']
       ], 'Cefazolin by ICM 2025. The other lines: Parvizi, PJI, p. 47.'),
       rec('ICM 2025', 'A cephalosporin, above all cefazolin, is the drug of choice before a first joint replacement. Dose by weight.', 'icm-2025-nordic', 'Strong'),
+      fig('pji-9-2', 'Why the time of the dose matters. The drug kills only while the level is above the dashed line (MIC). For cefazolin the green time counts. So: early enough, and again in a long operation.', PJI('9.2', '109')),
       facts(
         ['WHO: in the last 120 minutes before the cut. In most theatres: last 60.', 'Vancomycin needs more time, because it must run in slowly or the patient turns red.'],
         ['Also again when more than about 70% of the blood volume is lost.', 'You lose the drug together with the blood.'],
@@ -90,6 +91,7 @@ export const arthroplastyAntibiotics = pack({
         ['Closing', 'Dry, tight, no dead space.'],
         ['Ward', 'Do not touch the dressing. A wet wound after 5 to 7 days needs a surgeon, not a tablet.']
       ),
+      fig('pji-7-2', 'Where the germs hide. Left: they live deep in clean-looking skin. Middle: metal goes in, a few travel along. Right: they build a film on the metal.', PJI('7.2', '89')),
       quickFig('insall-172-1', 'What all this work prevents: a sinus over an infected knee.', INSALL('172.1', '1918')),
       rec('ICM 2025', 'Clean the nose in every patient before big orthopaedic surgery, best with an antiseptic. Clean the skin at home.', 'icm-2025-nordic', 'Moderate'),
       otTips('Our own collection from Parvizi ch. 3, Scott ch. 2, WHO 2018 and ICM 2025.',

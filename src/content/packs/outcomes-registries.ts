@@ -1,4 +1,4 @@
-import { cards, dodont, facts, ifthen, link, p, pack, pearl, remember, sequence, table, warn, quickFig } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, remember, sequence, table, warn, quickFig } from './kit';
 import { INSALL_FIG as INSALL } from '../courtesy';
 
 export const outcomesRegistries = pack({
@@ -65,11 +65,13 @@ export const outcomesRegistries = pack({
         ['One group, before and after', 'About 9', 'About 11']
       ], 'Harris et al., Trials 2013 (abstract).'),
       link('/tools/oxford-score', 'Oxford score'), link('/tools/kss-1989', 'Knee Society Score'), link('/tools/harris-hip', 'Harris hip score'), link('/tools/fjs-12', 'Forgotten joint score'),
+      fig('insall-130-21', 'Same registry, two truths. Half knees (blue) are revised more often, yet more of them reach an excellent Oxford score (over 41). Always read revision and score together.', INSALL('130.21', '1460')),
       pearl('Scott’s three questions are the shortest score in the world: Are you glad? Did it do what you hoped? Would you do it again?')
     ] },
     { id: 'curve', title: 'Read a survival curve', blocks: [
       p('A curve starts at 100%. Each revision is a small step down. Patients who die or are lost leave the count, without a step.'),
       quickFig('insall-193-1', 'A curve from a registry: clots after TKR and THR. Read three things: axis, steepest part, and where it becomes flat.', INSALL('193.1', '2039')),
+      fig('insall-130-22', 'Half knees: the more a surgeon does, the fewer are revised. Steep up to about 10 cases, flat after 30.', INSALL('130.22', '1461')),
       ifthen('Ask the curve', [
         ['Steep in the first year', 'Infection, dislocation, fracture: the operation'],
         ['Flat for ten years, then steep', 'Wear and loosening: the implant'],

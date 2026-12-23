@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'app-deep-audit', date: '2026-12-23', kind: 'App', title: 'Deep check of the whole app', text: 'All 73 topics, every figure and every tool compared with the books. Repeats cut, thin pages filled, 24 new figures, and five tools corrected: 4AT, Caprini, Oxford bands, patellar height and Outerbridge.', topic: 'outcomes-registries-guide' },
   { id: 'new-tools-40-30-15', date: '2026-12-23', kind: 'App', title: '18 new tools: now 40 classifications, 30 calculators, 15 checklists', text: 'EBJIS, KLIC, CRIME80, infection risk, plastic wear, Wera, Khanuja, Berry, Rand and more. Checklists for DAIR, both revisions and discharge.', topic: 'pji-diagnosis-guide' },
   { id: 'new-integrated-cases', date: '2026-12-23', kind: 'New topic', title: 'Ten cases: think like the surgeon', text: 'Pictures from the books, each from first look to plan A and plan B.', topic: 'integrated-cases-guide' },
   { id: 'new-followup-surveillance', date: '2026-12-23', kind: 'New topic', title: 'Follow-up: catch it before it hurts', text: 'Who to see and when, old film against new film, metal-on-metal hips, and the dentist question.', topic: 'followup-surveillance-guide' },

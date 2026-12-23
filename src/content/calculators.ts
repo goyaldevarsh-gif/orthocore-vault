@@ -7,6 +7,7 @@
  * numbers have not been checked against a named source.
  */
 import { LIVE_CALC_IDS } from './scope';
+import { MEASURE_FIG } from './courtesy';
 
 export interface ChoiceOption { label: string; sub?: string; value: number }
 
@@ -366,11 +367,11 @@ export function insallSalvati(v: Values): CalcResult | null {
   }
   if (ok('at', 'ap')) {
     const r = r2((v.at ?? 0) / (v.ap ?? 1));
-    out.push({ short: 'Caton–Deschamps', ratio: r, flag: r > 1.2 || r < 0.8, verdict: r > 1.2 ? 'patella alta (over 1.2)' : r < 0.8 ? 'patella baja (under 0.8)' : 'normal (0.8 to 1.2)', line: 'Caton–Deschamps = AT ÷ AP. AT is the distance from the inferior edge of the patellar articular surface to the anterosuperior corner of the tibia, AP the length of the patellar articular surface. It does not depend on the tubercle, so it suits a knee after a replacement.' });
+    out.push({ short: 'Caton–Deschamps', ratio: r, flag: r > 1.2 || r < 0.6, verdict: r > 1.2 ? 'patella alta (over 1.2)' : r < 0.6 ? 'patella baja (under 0.6)' : 'normal (0.6 to 1.2)', line: 'Caton–Deschamps = AT ÷ AP. AT is the distance from the inferior edge of the patellar articular surface to the anterosuperior corner of the tibia, AP the length of the patellar articular surface. It does not depend on the tubercle, so it suits a knee after a replacement.' });
   }
   if (ok('ba', 'bb')) {
     const r = r2((v.ba ?? 0) / (v.bb ?? 1));
-    out.push({ short: 'Blackburne–Peel', ratio: r, flag: r > 1.0 || r < 0.5, verdict: r > 1.0 ? 'patella alta (over 1.0)' : r < 0.5 ? 'patella baja (under 0.5)' : 'normal (0.5 to 1.0)', line: 'Blackburne–Peel = A ÷ B. A is the perpendicular distance from the tibial plateau line to the inferior edge of the patellar articular surface, B the length of that articular surface.' });
+    out.push({ short: 'Blackburne–Peel', ratio: r, flag: r > 1.0 || r < 0.8, verdict: r > 1.0 ? 'patella alta (over 1.0)' : r < 0.8 ? 'patella baja (under 0.8)' : 'normal (0.8 to 1.0)', line: 'Blackburne–Peel = A ÷ B. A is the perpendicular distance from the tibial plateau line to the inferior edge of the patellar articular surface, B the length of that articular surface.' });
   }
   if (!out.length) return null;
   const warn = out.some((o) => o.flag);
@@ -817,16 +818,20 @@ const CORE_CALCULATORS: Calculator[] = [
   },
   {
     id: 'cpak', title: 'CPAK: coronal plane alignment of the knee', sub: 'Pre-operative phenotype from two long-leg angles', group: 'knee',
-    figures: [{ src: 'figures/cpak-grid.svg', caption: 'The nine CPAK phenotypes: aHKA across, joint line obliquity down.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' }],
+    figures: [{ src: 'figures/cpak-grid.svg', caption: 'The nine CPAK phenotypes: aHKA across, joint line obliquity down.', credit: 'Drawn for OrthoCore Vault as a schematic. Not to scale.' },
+      { src: 'figures/measure-17-16-ldfa-mpta.webp', caption: 'Where to measure on a long leg film. LDFA: outer side of the femur. MPTA: inner side of the tibia. JLCA: between the two joint lines.', credit: MEASURE_FIG('17.16', '698') }],
     fields: [
       { id: 'mldfa', kind: 'number', label: 'mLDFA: mechanical lateral distal femoral angle', unit: '°', step: 0.5, help: 'Normal about 87°.' },
       { id: 'mpta', kind: 'number', label: 'MPTA: medial proximal tibial angle', unit: '°', step: 0.5, help: 'Normal about 87°.' }
     ],
-    compute: cpak, refs: ['macdessi-cpak-2021'],
-    check: ['Definitions (arithmetic HKA = MPTA − mLDFA, ±2° neutral; joint line obliquity = mLDFA + MPTA, 177° and 183° limits; nine types) are from memory of MacDessi 2021 and were not read in a supplied source. Check the paper. The 85° to 90° normal ranges for mLDFA and MPTA (Paley) are also from memory.']
+    compute: cpak, refs: ['macdessi-cpak-2021', 'wynell-mayow-2025'],
+    check: ['Definitions (arithmetic HKA = MPTA − mLDFA, ±2° neutral; joint line obliquity = mLDFA + MPTA, 177° and 183° limits; nine types) read in Wynell-Mayow 2025 (free full text), which tests the MacDessi 2021 system. The 85° to 90° normal ranges read in Measurements in Musculoskeletal Radiology, ch. 17, p. 699.']
   },
   {
     id: 'insall-salvati', title: 'Patellar height', sub: 'Insall–Salvati, Caton–Deschamps and Blackburne–Peel on a lateral X-ray', group: 'knee',
+    figures: [
+      { src: 'figures/measure-14-patellar-height.webp', caption: 'Tap to enlarge. Insall–Salvati: tendon (B) ÷ patella (A). Caton–Deschamps: joint surface to front corner of tibia (B) ÷ joint surface (A). Blackburne–Peel: height above the plateau line (A) ÷ joint surface (B).', credit: MEASURE_FIG('14.23', '579 (with Figures 14.24 and 14.26, pp. 580–581, placed side by side)') }
+    ],
     fields: [
       { id: 'lt', kind: 'number', label: 'Insall–Salvati: LT, patellar tendon length', unit: 'mm', step: 0.5 },
       { id: 'lp', kind: 'number', label: 'Insall–Salvati: LP, patellar length', unit: 'mm', step: 0.5 },
@@ -836,7 +841,7 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'bb', kind: 'number', label: 'Blackburne–Peel: B, patellar articular length', unit: 'mm', step: 0.5 }
     ],
     compute: insallSalvati, refs: ['insall-salvati-1971'],
-    check: ['Normal limits (Insall–Salvati 0.8 to 1.2, Caton–Deschamps 0.8 to 1.2, Blackburne–Peel 0.5 to 1.0) and the measuring points are from memory. Some authors use 0.6 to 1.3 for Caton–Deschamps. Not read in a supplied source: confirm before use.'],
+    check: ['Limits read in Measurements in Musculoskeletal Radiology ch. 14 and Insall & Scott 6th ed. ch. 65. They agree on Insall–Salvati (0.8 to 1.2) and Caton–Deschamps (0.6 or under is low, over 1.2 is high). For Blackburne–Peel the first calls under 0.8 low, the second under 0.5.'],
     caveat: 'Fill in one pair or all three. Use the same index each time when you compare films.'
   },
   {
@@ -919,7 +924,7 @@ const CORE_CALCULATORS: Calculator[] = [
       { id: 'add', kind: 'number', label: 'Adduction', unit: '°' }
     ],
     compute: harrisHip, refs: ['harris-1969'],
-    check: ['Point values, the deformity rule and the range-of-motion weights (flexion 1.0, 0.6, 0.3 by 45°, 90°, 110°; abduction 0.8 and 0.3; external rotation 0.4; adduction 0.2; total × 0.05) are from memory of Harris 1969, which was not read. They add to exactly 100. Check the paper.']
+    check: ['Point values, the deformity rule and the range-of-motion weights (flexion 1.0, 0.6, 0.3 by 45°, 90°, 110°; abduction 0.8 and 0.3; external rotation 0.4; adduction 0.2; total × 0.05) are from memory of Harris 1969, which was not read. The totals per part (pain 44, function 47, deformity 4, movement 5) were read in Pulik 2020 (PMC7249528).']
   },
   {
     id: 'bmi', title: 'BMI', sub: 'WHO and Asian cut-offs, with the arthroplasty link', group: 'periop',
@@ -954,8 +959,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('tumour', 'Any tumour without metastases (2)'), YES('leuk', 'Leukaemia (2)'), YES('lymph', 'Lymphoma (2)'),
       YES('sliver', 'Moderate or severe liver disease (3)'), YES('mets', 'Metastatic solid tumour (6)'), YES('aids', 'AIDS (6)')
     ],
-    compute: charlson, refs: ['charlson-1987'],
-    check: ['Item weights (1, 2, 3, 6) and the age points are from memory of Charlson 1987 and the age-adjusted version. Not read in a supplied source.']
+    compute: charlson, refs: ['parvizi-pji-2014', 'charlson-1987'],
+    check: ['Items and weights (1, 2, 3, 6) read in Springer & Parvizi, ch. 2, Table 2.1. The age points belong to the later age-adjusted version, which was not opened: confirm them.']
   }
 
 ];

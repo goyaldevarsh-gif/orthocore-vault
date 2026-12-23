@@ -142,8 +142,8 @@ export const kneeXray = pack({
         ['Blackburne–Peel', 'Height above the plateau line ÷ joint surface', 'Under 0.8 / over 1.0']
       ], 'Measurements in MSK Radiology ch. 14, pp. 579–581.'),
       fig('measure-14-23-insall-salvati', 'Insall–Salvati: B (tendon) divided by A (patella). Normal is about 1.', MEASURE('14.23', '578')),
-      fig('measure-14-24-caton-deschamps', 'Caton–Deschamps: from the lower edge of the joint surface to the front corner of the tibia (B), divided by the joint surface (A).', MEASURE('14.24', '579')),
-      fig('measure-14-26-blackburne-peel', 'Blackburne–Peel: height above the plateau line (A), divided by the joint surface (B).', MEASURE('14.26', '580')),
+      fig('measure-14-24-caton-deschamps', 'Caton–Deschamps: from the lower edge of the joint surface to the front corner of the tibia (B), divided by the joint surface (A).', MEASURE('14.24', '580')),
+      fig('measure-14-26-blackburne-peel', 'Blackburne–Peel: height above the plateau line (A), divided by the joint surface (B).', MEASURE('14.26', '581')),
       facts(['After a TKR, Insall–Salvati can stay normal while the patella sits too low.', 'It does not look at the joint line. If the joint line has been raised, the tendon is unchanged, but the patella is nearer to the plastic. Use Caton–Deschamps or Blackburne–Peel.']),
       link('/tools/insall-salvati', 'Patellar height calculator'),
       table('Position, on the skyline film', ['Angle', 'Normal', 'Abnormal'], [

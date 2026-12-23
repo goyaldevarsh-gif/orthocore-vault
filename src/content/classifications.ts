@@ -59,8 +59,8 @@ const RAW: Classification[] = [
       { grade: '3', features: 'Multiple osteophytes, definite joint space narrowing, some sclerosis and possible bone-end deformity.' },
       { grade: '4', features: 'Large osteophytes, marked joint space narrowing, severe sclerosis and definite bone-end deformity.' }
     ],
-    refs: ['kellgren-lawrence-1957', 'nice-ng226'], topic: 'knee-osteoarthritis',
-    check: ['Wording of grades 1 to 3 is the commonly used summary of the 1957 atlas, not the original text. Confirm against the paper.']
+    refs: ['varshney-2016', 'kellgren-lawrence-1957', 'nice-ng226'], topic: 'knee-osteoarthritis',
+    check: ['Grades read in Varshney, Essential Orthopedics, ch. 11, Table 4. The 1957 paper was not opened. Apley words grade 2 more strictly: definite osteophyte with no loss of joint space.']
   },
   {
     id: 'ahlback', title: 'Ahlbäck grade', sub: 'Knee osteoarthritis by joint space and bone loss', joint: 'knee', group: 'Arthritis grading',
@@ -72,8 +72,8 @@ const RAW: Classification[] = [
       { grade: 'IV', features: 'Bone defect of 5 to 10 mm.' },
       { grade: 'V', features: 'Bone defect over 10 mm, often with subluxation and arthritis of the other compartment.' }
     ],
-    refs: ['ahlback-1968'], topic: 'knee-osteoarthritis',
-    check: ['Grade wording is from the commonly quoted summary of the 1968 monograph, which was not read directly. Confirm the 3 mm, 5 mm and 10 mm limits.']
+    refs: ['varshney-2016', 'ahlback-1968'], topic: 'knee-osteoarthritis',
+    check: ['The 3 mm, 5 mm and 10 mm limits were read in Varshney, Essential Orthopedics, ch. 11, Table 4. The 1968 monograph was not opened.']
   },
   {
     id: 'tonnis', title: 'Tönnis grade', sub: 'Hip osteoarthritis on an AP pelvis', joint: 'hip', group: 'Arthritis grading',
@@ -84,8 +84,8 @@ const RAW: Classification[] = [
       { grade: '2', features: 'Small cysts in the head or acetabulum, moderate joint space narrowing, moderate loss of head sphericity.' },
       { grade: '3', features: 'Large cysts, severe narrowing or obliteration of the joint space, severe head deformity or necrosis.' }
     ],
-    refs: ['apley10-ch19'], topic: 'hip-osteoarthritis-tha',
-    check: ['Grade wording is from the standard description of Tönnis (1987 monograph, not read). Confirm before use as a research grade.']
+    refs: ['clohisy-2008'], topic: 'hip-osteoarthritis-tha',
+    check: ['Grades read in Clohisy 2008 (free full text), which quotes the 1987 Tönnis book. The book itself was not opened.']
   },
   {
     id: 'arco-2019', title: 'ARCO stage (2019 revision)', sub: 'Osteonecrosis of the femoral head', joint: 'hip', group: 'Arthritis grading',
@@ -117,12 +117,12 @@ const RAW: Classification[] = [
     id: 'hartofilakidis', title: 'Hartofilakidis type', sub: 'Dysplastic hip: dysplasia, low or high dislocation', joint: 'hip', group: 'Bone loss and deformity',
     use: 'An alternative to Crowe, based on where the head sits relative to the true acetabulum.',
     grades: [
-      { grade: 'A', features: 'Dysplasia: the head stays within the true acetabulum, which is deficient.' },
-      { grade: 'B', features: 'Low dislocation: the head articulates with a false acetabulum that overlaps part of the true one.' },
+      { grade: 'A', features: 'Dysplasia: the head stays inside the true acetabulum, which lacks part of its upper wall.' },
+      { grade: 'B', features: 'Low dislocation: the head sits in a false acetabulum that partly covers the true one. The upper wall is missing.' },
       { grade: 'C', features: 'High dislocation: the head has migrated superoposteriorly and has no contact with the true acetabulum.' }
     ],
-    refs: ['hartofilakidis-1996'],
-    check: ['Wording is from the standard description of the 1996 paper (not read). Check the paper before quoting.']
+    refs: ['hartofilakidis-2010', 'hartofilakidis-1996'],
+    check: ['The three types were read in the free reliability paper on this system (PMC2899050). The 1996 paper was not opened.']
   },
   {
     id: 'dorr', title: 'Dorr type', sub: 'Shape and bone quality of the proximal femur', joint: 'hip', group: 'Bone loss and deformity',
@@ -207,7 +207,7 @@ const RAW: Classification[] = [
       { grade: 'Stability A, B, C', features: 'A: implant well fixed. B: implant loose. C: fracture found during surgery.', plan: 'Loose implant: revision with grafting and a stemmed component as needed. Undisplaced, well-fixed: non-operative. Displaced, well-fixed: internal fixation (Campbell).' }
     ],
     refs: ['felix-1997', 'campbell-2021-ch7'],
-    check: ['Campbell ch. 7 says the types depend on location, implant stability and timing, and gives the treatment. The exact I–IV and A–C labels above are from the 1997 paper and were not checked in a supplied source.']
+    check: ['Labels I to IV and A to C read in Insall & Scott 6th ed. (chapter on fractures about the knee). Treatment read in Campbell ch. 7.']
   },
   {
     id: 'garden', title: 'Garden classification', sub: 'Displacement of an intracapsular femoral neck fracture', joint: 'hip', group: 'Fractures',
@@ -239,12 +239,12 @@ const RAW: Classification[] = [
     use: 'Grades the worst area of articular cartilage. Useful for the patella and trochlea when you decide about resurfacing.',
     grades: [
       { grade: 'I', features: 'Softening and swelling of the cartilage.' },
-      { grade: 'II', features: 'Fragmentation and fissuring in an area 1.5 cm across or less.' },
-      { grade: 'III', features: 'Fragmentation and fissuring in an area more than 1.5 cm across.' },
+      { grade: 'II', features: 'Cracks and fraying over a small area, under half an inch (about 1.3 cm).' },
+      { grade: 'III', features: 'The same change over a larger area, more than half an inch (about 1.3 cm).' },
       { grade: 'IV', features: 'Erosion of cartilage down to subchondral bone.' }
     ],
-    refs: ['outerbridge-1961'],
-    check: ['Grades and the 1.5 cm limit are from memory of the 1961 paper, which was not read.']
+    refs: ['insall-6e-ch1', 'outerbridge-1961'],
+    check: ['Read in Insall & Scott 6th ed., ch. 1, pp. 9–10. The 1961 paper was not opened. Many notes round half an inch up to 1.5 cm.']
   },
   {
     id: 'ficat-arlet', title: 'Ficat–Arlet stage', sub: 'Osteonecrosis of the femoral head, older system', joint: 'hip', group: 'Arthritis grading',
@@ -252,12 +252,12 @@ const RAW: Classification[] = [
     grades: [
       { grade: '0', features: 'No symptoms and a normal X-ray. The lesion is found only on MRI or biopsy.' },
       { grade: 'I', features: 'Pain, normal X-ray. MRI or bone scan is abnormal.' },
-      { grade: 'II', features: 'Sclerosis, cysts or osteopenia on X-ray. The head keeps its round contour.' },
-      { grade: 'III', features: 'Subchondral collapse: crescent sign and flattening of the head.' },
+      { grade: 'II', features: 'X-ray changes. IIA: sclerosis or cysts, head still round. IIB: crescent sign, early flattening.' },
+      { grade: 'III', features: 'Collapse: the head is no longer round.' },
       { grade: 'IV', features: 'Secondary osteoarthritis: joint space narrowing and acetabular changes.' }
     ],
-    refs: ['ficat-1985', 'arco-staging-2019'], topic: 'hip-avn',
-    check: ['Stage wording is from memory of Ficat 1985, which was not read. The AVN topic notes that Apley describes an older Ficat/ARCO table with stages 0 to 6.']
+    refs: ['varshney-2016', 'ficat-1985', 'arco-staging-2019'], topic: 'hip-avn',
+    check: ['Read in Varshney, Essential Orthopedics, ch. 6, Table 2 (modified Ficat and Arlet). Books differ on the crescent sign: this table puts it in stage IIB, others put it in stage III. Say which version you use.']
   },
   {
     id: 'pauwels', title: 'Pauwels angle', sub: 'Orientation of a femoral neck fracture', joint: 'hip', group: 'Fractures',
@@ -267,8 +267,8 @@ const RAW: Classification[] = [
       { grade: 'II', features: 'Fracture line 30° to 50°.' },
       { grade: 'III', features: 'Fracture line over 50°: vertical, high shear, least stable.' }
     ],
-    refs: ['pauwels-1935'],
-    check: ['The 30° and 50° limits are from memory of the 1935 monograph, which was not read.']
+    refs: ['nandi-2021', 'pauwels-1935'],
+    check: ['Limits read in Nandi 2021 (free full text), which explains that the 1935 German book was often misquoted.']
   },
   {
     id: 'gruen', title: 'Gruen zones', sub: 'Seven zones around a femoral stem', joint: 'hip', group: 'Radiographic zones and fixation',
@@ -283,7 +283,7 @@ const RAW: Classification[] = [
       { grade: '7', features: 'Medial, proximal (calcar).' }
     ],
     refs: ['gruen-1979'],
-    check: ['Zone layout is from memory of the 1979 paper, which was not read. The zones describe where a finding lies. They do not grade bone loss.']
+    check: ['Zone layout read from Campbell (2021) ch. 3, Figure 3.134, p. 278. The zones say where a finding lies. They do not grade bone loss.']
   },
   {
     id: 'delee-charnley', title: 'DeLee–Charnley zones', sub: 'Three zones around the acetabular cup', joint: 'hip', group: 'Radiographic zones and fixation',
@@ -294,7 +294,7 @@ const RAW: Classification[] = [
       { grade: 'III', features: 'Medial (near the teardrop).' }
     ],
     refs: ['delee-charnley-1976'],
-    check: ['Zone layout is from memory of the 1976 paper, which was not read. Zones describe where a line lies, not bone loss.']
+    check: ['Zone layout read from Campbell (2021) ch. 3, Figure 3.134, p. 278. Zones say where a line lies, not how much bone is lost.']
   },
   {
     id: 'asa-ps', title: 'ASA physical status', sub: 'Anaesthetic risk grade, I to VI', joint: 'both', group: 'Perioperative',
@@ -308,7 +308,7 @@ const RAW: Classification[] = [
       { grade: 'VI', features: 'Brain-dead patient whose organs are being removed for donation.' }
     ],
     refs: ['asa-ps-2020'],
-    check: ['Grades and examples are from memory of the ASA 2020 statement. Not read in a supplied source. Elective joint replacement is usually grade I to III.']
+    check: ['Grades and examples read on the ASA page. The copy we could open was the 2014 text; the grades are the same, but check the current page for new examples. Elective joint replacement is usually grade I to III.']
   },
   {
     id: 'su', title: 'Su classification', sub: 'Distal femur fracture above a knee replacement, by level', joint: 'knee', group: 'Fractures',
@@ -316,24 +316,24 @@ const RAW: Classification[] = [
     grades: [
       { grade: 'I', features: 'Fracture proximal to the femoral component.' },
       { grade: 'II', features: 'Fracture starts at the proximal end of the femoral component and extends proximally.' },
-      { grade: 'III', features: 'Fracture distal to the upper edge of the anterior flange of the component, so it passes through the box region.' }
+      { grade: 'III', features: 'Some part of the fracture line is below the upper edge of the anterior flange.' }
     ],
-    hook: 'Count from the top: I is above the implant, II is at its upper edge, III is down at the box.',
+    hook: 'Count from the top: I is above the implant, II starts at its upper edge, III goes below that edge.',
     refs: ['su-2004', 'campbell-2021-ch7'],
-    check: ['Types from memory of Su 2004 (not read in a supplied source). Campbell ch. 7 gives Rorabeck only.']
+    check: ['Types read in two free reviews (PMC12367591 and PMC13674607). The 2004 paper was not opened.']
   },
   {
     id: 'ortiguera-berry', title: 'Ortiguera–Berry', sub: 'Patellar fracture after knee replacement', joint: 'knee', group: 'Fractures',
     use: 'Two questions decide it: is the extensor mechanism working and is the patellar implant fixed.',
     grades: [
-      { grade: 'I', features: 'Extensor mechanism intact, implant stable.' },
-      { grade: 'II', features: 'Extensor mechanism disrupted.' },
-      { grade: 'IIIA', features: 'Extensor mechanism intact, implant loose, reasonable bone stock.' },
-      { grade: 'IIIB', features: 'Extensor mechanism intact, implant loose, poor bone stock.' }
+      { grade: 'I', features: 'Extensor mechanism intact, implant stable.', plan: 'No operation. 37 of 38 did well without surgery.' },
+      { grade: 'II', features: 'Extensor mechanism disrupted.', plan: 'Repair it, with partial or complete patellectomy, or fix the fracture. Results are the poorest of all types.' },
+      { grade: 'IIIA', features: 'Extensor mechanism intact, implant loose, reasonable bone stock.', plan: 'If symptoms are enough: revise the button, or take it out and shape the patella.' },
+      { grade: 'IIIB', features: 'Extensor mechanism intact, implant loose, poor bone stock.', plan: 'If symptoms are enough: take the button out and shape the patella, or complete patellectomy.' }
     ],
     hook: 'Does the quadriceps still pull (I, III) or not (II)? If it pulls, is the button loose (III) and is there bone left (A or B)?',
-    refs: ['ortiguera-2002'],
-    check: ['Types from memory of Ortiguera and Berry 2002 (not read in a supplied source).']
+    refs: ['insall-6e-ch176', 'ortiguera-2002'],
+    check: ['Read in Insall & Scott 6th ed., ch. 176, Table 176.1 and Figure 176.1, pp. 1954–1956.']
   },
   {
     id: 'ucs', title: 'Unified Classification System (UCS)', sub: 'Periprosthetic fractures of any joint', joint: 'both', group: 'Fractures',
@@ -348,19 +348,19 @@ const RAW: Classification[] = [
     ],
     hook: 'A for apophysis, B for bed, C for clear, D for dividing, E for each, F for facing.',
     refs: ['ucs-2014', 'campbell-2021-ch3'],
-    check: ['Letters from memory of Duncan and Haddad 2014. Campbell ch. 3 confirms only that type D involves the femur with ipsilateral hip and knee arthroplasties.']
+    check: ['Letters read in a free review (PMC13674607). The 2014 paper was not opened.']
   },
   {
     id: 'ranawat-valgus', title: 'Ranawat valgus knee types', sub: 'Valgus deformity before knee replacement', joint: 'knee', group: 'Bone loss and deformity',
     use: 'Decide how much medial soft tissue is stretched and how much bone is deformed, so you can plan releases and constraint.',
     grades: [
-      { grade: 'I', features: 'Valgus under about 10° and correctable, medial soft tissues intact.' },
-      { grade: 'II', features: 'Fixed valgus over about 10°, medial soft tissues stretched.' },
-      { grade: 'III', features: 'Severe bony deformity with an incompetent medial collateral ligament.' }
+      { grade: 'I', features: 'Valgus under 10°, correctable, MCL works. About 80% of valgus knees.' },
+      { grade: 'II', features: 'Valgus 10° to 20°, MCL stretched. About 15%.' },
+      { grade: 'III', features: 'Valgus over 20°, medial side badly damaged. About 5%.', plan: 'Needs a constrained implant.' }
     ],
     hook: 'I small and correctable, II big with a stretched medial side, III big and the MCL has given up.',
-    refs: ['ranawat-2005'],
-    check: ['Types from memory of Ranawat 2005 (not read). Scott ch. 4 covers severe valgus technique but the classification was not checked there.']
+    refs: ['alesi-2021', 'ranawat-2005'],
+    check: ['Read in Alesi 2021 (free full text), which quotes Ranawat 2005. The 2005 paper was not opened.']
   },
   {
     id: 'aaos-acetabular', title: 'AAOS acetabular defect', sub: 'Bone loss before revision cup', joint: 'hip', group: 'Bone loss and deformity',
@@ -408,13 +408,13 @@ const RAW: Classification[] = [
     id: 'engh', title: 'Engh fixation of a cementless stem', sub: 'Is the uncemented femoral stem fixed?', joint: 'hip', group: 'Radiographic zones and fixation',
     use: 'Judge on serial films, not one film. Look for subsidence, a pedestal at the tip, and spot welds.',
     grades: [
-      { grade: 'Bone ingrowth', features: 'Stable fixation: no subsidence and no progressive radiolucent lines, often with spot welds where bone meets the porous coating.' },
-      { grade: 'Stable fibrous', features: 'The stem is not moving, but a radiolucent line separates it from bone.' },
-      { grade: 'Unstable', features: 'The stem migrates or subsides, often with a pedestal at the tip and radiolucent lines around the coating.' }
+      { grade: 'Bone ingrowth', features: 'No sinking, little or no line around the stem, spot welds between stem and bone.' },
+      { grade: 'Stable fibrous', features: 'No progressive sinking. A thin line runs parallel to the stem, under 1 mm, and does not grow.' },
+      { grade: 'Unstable', features: 'Keeps sinking or moving. Line over 1 mm, bone pedestal at the tip.' }
     ],
     hook: 'Welded, glued by scar, or moving.',
-    refs: ['campbell-2021-ch3'],
-    check: ['Campbell ch. 3 gives the three groups (bone ingrowth, stable fibrous, unstable). The radiographic descriptions here are standard teaching and were not read in a supplied source.']
+    refs: ['campbell-2021-ch3', 'rodriguez-merchan-revision-2015'],
+    check: ['Signs read in Campbell ch. 3, p. 279 and Rodríguez-Merchán ch. 5, Table 5.2, p. 62.']
   },
   {
     id: 'endo-klinik', title: 'Endo-Klinik grades', sub: 'Loosening of a cemented femoral stem', joint: 'hip', group: 'Radiographic zones and fixation',

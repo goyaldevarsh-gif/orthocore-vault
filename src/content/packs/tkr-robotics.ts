@@ -87,6 +87,7 @@ export const tkrRobotics = pack({
         ['Keep your guides ready', 'If the system fails twice, finish by hand.'],
         ['The saw still bends', 'In hard bone the blade can miss the plan by about 1 degree.']
       ),
+      fig('insall-157-1', 'A trial insert with sensors shows the load on each side, here 19 and 16. The working rule: a difference of 15 pounds or less counts as balanced.', INSALL('157.1', '1767')),
       warn('Pin holes: no running or heavy loading for the first weeks, and look at them on the film if there is new pain.')
     ] },
     { id: 'evidence', title: 'Does it help the patient?', refs: ['aaos-knee-surgical-2022', 'racer-knee-2026', 'insall-6e-ch161', 'campbell-2021-ch7'], blocks: [

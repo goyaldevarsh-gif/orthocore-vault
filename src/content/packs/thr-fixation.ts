@@ -76,6 +76,7 @@ export const thrFixation = pack({
         ['Narrow or twisted canal', 'Cementless, small or modular', 'There is no room for a good mantle.']
       ], 'Our summary of Campbell ch. 3, pp. 186–195, AAOS 2023 and Khanuja 2022.'),
       fig('camp-hip-3-3-dorr', 'Bone first. A strong funnel, B in between, C thin stovepipe.', CAMPBELL('3.3', '181')),
+      fig('camp-hip-3-109', 'Measure the cortex 10 cm below the lesser trochanter: outer width (a) minus canal (b), divided by a. The smaller the number, the thinner the bone.', CAMPBELL('3.109', '258')),
       pearl('Put the decision on the plan: “cementless, change to cement if it turns”. Then both sets are in the room.')
     ] },
     { id: 'fail', title: 'How each one fails', blocks: [

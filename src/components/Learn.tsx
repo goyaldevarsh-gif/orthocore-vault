@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Block } from '../content';
 import { GAP_CREDIT, GAP_GRID, GAP_WORD, type GapCell, type GapState } from '../content/gaps';
-import { WHY } from '../content/why';
+import { useWhy } from './Why';
 import { Icon } from './Icon';
 
 /** Study aids: gap grid, release ladder, memory lines and "if, then" rows. */
@@ -145,6 +145,7 @@ export function Remember({ b }: { b: Extract<Block, { t: 'remember' }> }) {
 }
 
 export function IfThen({ b }: { b: Extract<Block, { t: 'ifthen' }> }) {
+  const why = useWhy();
   return (
     <figure className="ifthen">
       <figcaption className="tbl-cap">{b.title}</figcaption>
@@ -154,8 +155,7 @@ export function IfThen({ b }: { b: Extract<Block, { t: 'ifthen' }> }) {
             <span className="it-if"><small>If</small>{x.if}</span>
             <Icon name="ChevronRight" size={18} />
             <span className="it-then"><small>Then</small><b>{x.then}</b></span>
-            {x.why && <em>{x.why}</em>}
-            {!x.why && WHY[`${x.if} > ${x.then}`] && <em>{WHY[`${x.if} > ${x.then}`]}</em>}
+            {(x.why || why(`${x.if} > ${x.then}`)) && <em>{x.why || why(`${x.if} > ${x.then}`)}</em>}
           </li>
         ))}
       </ul>

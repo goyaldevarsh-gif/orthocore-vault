@@ -68,6 +68,7 @@ export const tkrCementingClosure = pack({
         ['Vein', '10 to 15 mg/kg, or 1 g', '20 minutes before the cuff. Again 15 minutes before release'],
         ['Into the joint', '1.5 to 3 g in 100 mL saline', 'Leave for 5 minutes at the end']
       ], 'Campbell ch. 7, p. 435.'),
+      fig('insall-85-1', 'A thigh is a cone, not a pipe. A straight cuff (green) presses hard at one edge. A curved cuff (blue) spreads the pressure, so less of it is needed.', INSALL('85.1', '1064')),
       rec('AAOS 2022', 'Tourniquet use shows no difference in short-term outcomes.', 'aaos-knee-surgical-2022', 'Strong')
     ], more: [
       facts(

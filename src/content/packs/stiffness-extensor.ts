@@ -122,7 +122,7 @@ export const stiffnessExtensor = pack({
         ['CPM machine: no lasting gain.', 'It can be used, but it does not replace exercise.']
       ),
       remember(['90 BY 6', '90 degrees by 6 weeks. If not, call the surgeon.']),
-      link('/topic/tka-patella-final-checks', 'Patella, final checks and rehabilitation'),
+      link('/topic/tka-patella-final-checks', 'Patella and final checks'),
       link('/topic/tkr-troubleshooting-guide', 'Tendon comes off in theatre')
     ] }
   ]

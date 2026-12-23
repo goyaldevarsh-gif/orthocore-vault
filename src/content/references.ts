@@ -1643,6 +1643,73 @@ export const REFERENCES: Reference[] = [
     id: 'contente-2025', short: 'KLIC and CRIME80 tested, 2025', kind: 'trial', year: 2025,
     citation: 'Contente J, Ferreira C, Silva M, Madeira G, Ribau A, Sousa R. Are KLIC and CRIME-80 scores useful to assist decision-making initially or at the moment of repeat DAIR? A retrospective study. J Bone Jt Infect. 2025;10(5):403–410. doi:10.5194/jbji-10-403-2025.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12604571/'
+  },
+  {
+    id: 'varshney-2016', short: 'Varshney, Essential Orthopedics', kind: 'textbook', year: 2016,
+    citation: 'Varshney MK, ed. Essential Orthopedics: Principles and Practice. Jaypee Brothers; 2016.'
+  },
+  {
+    id: 'clohisy-2008', short: 'Clohisy, JBJS Am 2008', kind: 'review', year: 2008,
+    citation: 'Clohisy JC, Carlisle JC, Beaulé PE, et al. A systematic approach to the plain radiographic evaluation of the young adult hip. J Bone Joint Surg Am. 2008;90(Suppl 4):47–66.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2682767/'
+  },
+  {
+    id: 'hartofilakidis-2010', short: 'Reliability of the Hartofilakidis system', kind: 'review', year: 2010,
+    citation: 'Reliability and validity of the Hartofilakidis classification system of congenital hip disease in adults. PubMed Central PMC2899050.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2899050/'
+  },
+  {
+    id: 'nandi-2021', short: 'Nandi, World J Orthop 2021', kind: 'review', year: 2021,
+    citation: 'Nandi S. Revisiting Pauwels’ classification of femoral neck fractures. World J Orthop. 2021;12(11):811–815.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682/'
+  },
+  {
+    id: 'alesi-2021', short: 'Alesi, Musculoskelet Surg 2021', kind: 'review', year: 2021,
+    citation: 'Alesi D, et al. Total knee arthroplasty in valgus knee deformity: is it still a challenge in 2021? Musculoskelet Surg. 2022;106(1):1–8.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8881420/'
+  },
+  {
+    id: 'zhou-2018', short: 'Zhou, J Atheroscler Thromb 2018', kind: 'review', year: 2018,
+    citation: 'Zhou H, Hu Y, Li X, et al. Assessment of the risk of venous thromboembolism in medical inpatients using the Padua Prediction Score and Caprini Risk Assessment Model. J Atheroscler Thromb. 2018;25(11):1091–1104.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6224205/'
+  },
+  {
+    id: 'oba-2016', short: 'Oba, Bone Joint Res 2016', kind: 'review', year: 2016,
+    citation: 'Oba M, Inaba Y, Kobayashi N, Ike H, Tezuka T, Saito T. Effect of femoral canal shape on mechanical stress distribution and adaptive bone remodelling around a cementless tapered-wedge stem. Bone Joint Res. 2016;5:362–369.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5017138/'
+  },
+  {
+    id: 'lum-2020', short: 'Lum, Curr Rev Musculoskelet Med 2020', kind: 'review', year: 2020,
+    citation: 'Lum ZC, Giordani M, Meehan JP. Total hip instability and the spinopelvic link. Curr Rev Musculoskelet Med. 2020;13(4):425–434.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7340719/'
+  },
+  {
+    id: 'pagan-2024', short: 'Pagan, Hip Pelvis 2024', kind: 'review', year: 2024,
+    citation: 'Pagan CA, Karasavvidis T, Vigdorchik JM, DeCook CA. Spinopelvic motion: a simplified approach to a complex subject. Hip Pelvis. 2024;36(2):77–86. doi:10.5371/hp.2024.36.2.77.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11162876/'
+  },
+  {
+    id: 'collins-2011', short: 'Collins, Arthritis Care Res 2011', kind: 'review', year: 2011,
+    citation: 'Collins NJ, Misra D, Felson DT, Crossley KM, Roos EM. Measures of knee function. Arthritis Care Res (Hoboken). 2011;63(Suppl 11):S208–S228.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4336550/'
+  },
+  {
+    id: 'oxford-bands-2013', short: 'Oxford Hip Score and later revision', kind: 'review', year: 2013,
+    citation: 'Oxford hip scores at 6 months and 5 years are associated with total hip revision within the subsequent 2 years. PubMed Central PMC3825899. Bands from Kalairajah Y et al., J Arthroplasty. 2005;20:1037–1041.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3825899/'
+  },
+  {
+    id: 'wynell-mayow-2025', short: 'CPAK reliability, Bone Jt Open 2025', kind: 'review', year: 2025,
+    citation: 'Wynell-Mayow W, Hall TAG, Singh A, van Arkel RJ, Jones GG. Interobserver reliability of Coronal Plane Alignment of the Knee (CPAK) phenotype classification. Bone Jt Open. 2025;6(11):1425–1435.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12602010/'
+  },
+  {
+    id: 'insall-6e-ch176', short: 'Insall & Scott, ch. 176', kind: 'textbook', year: 2018,
+    citation: 'Patellar fractures in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Elsevier; 2018: chapter 176.'
+  },
+  {
+    id: 'insall-6e-ch185', short: 'Insall & Scott, ch. 185', kind: 'textbook', year: 2018,
+    citation: 'Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Elsevier; 2018: chapter 185, Table 185.2.'
   }
 ];
 

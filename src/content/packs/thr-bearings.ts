@@ -103,6 +103,7 @@ export const thrBearings = pack({
       ], 'Campbell ch. 3, pp. 185–186.'),
       fig('camp-hip-3-11-head-rom', 'A bigger head turns further before the neck hits.', CAMPBELL('3.11', '186')),
       fig('camp-hip-3-8-head-neck', 'A skirt makes the neck thicker and takes away what the big head gave.', CAMPBELL('3.8', '185')),
+      fig('camp-hip-3-14', 'Why necks are not round: a neck cut flat on two sides (white) turns further than a round one (grey) before it hits the rim.', CAMPBELL('3.14', '186')),
       p('The taper is the cone on which the head sits. Most are called 12/14. The name is the same, but the angle and the surface are not. So never mix makers.'),
       fig('apley-19-50-hip-resurfacing', 'Hip resurfacing: the last place for metal on metal, in selected young men.', APLEY('19.50', '565')),
       pearl('Good habit: read head size, neck length and taper aloud with the nurse before the box is opened.'),

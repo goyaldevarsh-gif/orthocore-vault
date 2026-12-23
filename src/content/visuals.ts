@@ -22,7 +22,7 @@ export const GLANCE: Record<string, Glance> = {
   ...Object.fromEntries(PACKS.map((x) => [x.topic.id, x.glance])),
   'tka-approaches': {
     tagline: 'Through, split or under the quadriceps. See everything, protect the patellar tendon.',
-    from: 'Quick card, Classification, Treatment Decision (Campbell ch. 7, Insall & Scott ch. 149, Scott ch. 2).',
+    from: 'Campbell ch. 7, Insall & Scott ch. 149, Scott ch. 2.',
     blocks: [
       { k: 'stats', items: [
         { v: '13–15 cm', l: 'Standard skin incision', tone: 'op' },
@@ -40,7 +40,7 @@ export const GLANCE: Record<string, Glance> = {
   },
   'tka-component-rotation': {
     tagline: 'Rotation shapes the flexion gap and steers the patella.',
-    from: 'Quick card, Classification, Complications (Insall & Scott ch. 145, 150, 151; Campbell ch. 7; Scott ch. 2).',
+    from: 'Insall & Scott ch. 145, 150, 151; Campbell ch. 7; Scott ch. 2.',
     blocks: [
       { k: 'stats', items: [
         { v: '3°', l: 'External to the posterior condyles, on average', tone: 'op' },
@@ -58,7 +58,7 @@ export const GLANCE: Record<string, Glance> = {
   },
   'tka-gap-balancing': {
     tagline: 'Rectangle first, then equal. Ligaments make the rectangle, bone makes it equal.',
-    from: 'Quick card, Clinical Evaluation, Treatment Decision (Campbell ch. 7, Insall & Scott ch. 150, Scott ch. 2–4).',
+    from: 'Campbell ch. 7, Insall & Scott ch. 150, Scott ch. 2–4.',
     blocks: [
       { k: 'stats', items: [
         { v: '1–2 mm', l: 'Opening on each side', tone: 'ok' },
@@ -82,7 +82,7 @@ export const GLANCE: Record<string, Glance> = {
   },
   'tka-deformity-correction': {
     tagline: 'Varus is a tibial problem, valgus is a femoral problem, and a contracture is at the back.',
-    from: 'Quick card, Fundamentals, Treatment Decision (Scott ch. 3, 4, 7; Campbell ch. 7; Insall & Scott ch. 150).',
+    from: 'Scott ch. 3, 4, 7; Campbell ch. 7; Insall & Scott ch. 150.',
     blocks: [
       { k: 'stats', items: [
         { v: '10 mm', l: 'Medial tibial defect: no augment', tone: 'ok' },
@@ -100,7 +100,7 @@ export const GLANCE: Record<string, Glance> = {
   },
   'tka-patella-final-checks': {
     tagline: 'Put back what you took out, then prove it tracks with no thumb.',
-    from: 'Quick card, Surgical Management, Rehabilitation (AAOS 2022; Insall & Scott ch. 145; Scott ch. 2 and 5).',
+    from: 'AAOS 2022; Insall & Scott ch. 145; Scott ch. 2 and 5.',
     blocks: [
       { k: 'stats', items: [
         { v: '22–26 mm', l: 'Normal thickness (men thicker than women)', tone: 'info' },
@@ -113,18 +113,12 @@ export const GLANCE: Record<string, Glance> = {
         { icon: 'Layers', title: 'Thickness', text: 'Patella too thick or cut unevenly.', tone: 'warn' },
         { icon: 'Hand', title: 'Button position', text: 'Too lateral. Move it medially.', tone: 'warn' }
       ] },
-      { k: 'timeline', title: 'Recovery at a glance', items: [
-        { when: 'Day 0', what: 'Walk with a frame, full weight as comfortable', tone: 'ok' },
-        { when: '12–14 days', what: 'Stitches out', tone: 'info' },
-        { when: 'Week 4', what: 'Off walking aids. Clinic and X-rays', tone: 'ok' },
-        { when: '6–8 weeks', what: 'Still stiff? Discuss manipulation', tone: 'warn' },
-        { when: '1 year', what: 'Clinic and X-ray', tone: 'info' }
-      ] }
+      { k: 'sequence', title: 'The whole job in five moves', items: ['Measure', 'Cut evenly', 'Button medially', 'Measure again', 'Test with no thumb'] }
     ]
   },
   'tka-bone-cuts-alignment': {
     tagline: 'Make the limb straight, then make the gaps equal.',
-    from: 'Key points, Treatment Decision, Surgical Management (Campbell ch. 7, Scott ch. 2).',
+    from: 'Campbell ch. 7, Scott ch. 2.',
     blocks: [
       { k: 'stats', items: [
         { v: '5–7°', l: 'Valgus of the distal femoral cut', tone: 'op' },

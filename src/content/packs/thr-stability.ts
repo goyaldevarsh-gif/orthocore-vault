@@ -108,12 +108,6 @@ export const thrStability = pack({
         ['Stiff or fused lower spine', 'Earlier hip surgery, revision', 'No capsule repair'],
         ['Woman, high age', 'Weak abductors, loose trochanter', 'Small head, low offset']
       ], 'Campbell ch. 3, p. 259.'),
-      table('Cup target by spine', ['Spine', 'Inclination', 'Cup / combined anteversion'], [
-        ['Normal', '35–45°', '15–25° / 25–45°'],
-        ['Stiff', '45–50°', '20–25° / 35–45°'],
-        ['Bent forward (kyphotic)', '35–40°', '15–20° / 25–35°'],
-        ['Very mobile', '35–40°', '12–20° / 25–35°']
-      ], 'Ike H, Dorr LD, et al. J Bone Joint Surg Am 2018;100:1606, as printed in Campbell Table 3.1. 50 degrees only for the elderly.'),
       fig('camp-hip-3-39-spinopelvic', 'The pelvis turns between lying, standing and sitting. The cup turns with it.', CAMPBELL('3.39', '205')),
       warn('Fused spine: twice as many early dislocations and more than three times as many revisions (Campbell). Ask about spine surgery in every THR clinic.'),
       facts(
@@ -121,8 +115,8 @@ export const thrStability = pack({
         ['Precautions after surgery: the evidence is poor.', 'Teach the risky movement for your approach. Posterior: bent, across and turned in. Anterior: straight and turned out.']
       ),
       remember(['SIT, STEP, SLEEP', 'Three positions, three tests.'], ['SUM, not single', 'Cup plus stem.'], ['SPUR first', 'Remove bone before you change metal.']),
+      link('/topic/thr-spinopelvic-guide', 'Hip and spine', 'Which cup angle for which spine'),
       link('/topic/instability-dislocation-guide', 'It has dislocated', 'Reduction and treatment'),
-      link('/tools/spinopelvic', 'Hip and spine calculator'),
       link('/topic/thr-cup-guide', 'Cup position')
     ] }
   ]

@@ -6,8 +6,7 @@ import { PACKS } from './packs';
  * key number label). A test checks that every key is still in use, and that every key point has a reason.
  * One to three short sentences: the mechanism first. Say "we think" or name a source where it is not settled.
  */
-export const WHY: Record<string, string> = {
-  ...Object.assign({}, ...PACKS.map((x) => x.why)),
+const SHARED: Record<string, string> = {
   /* ---------- Gap balancing ---------- */
   'A balanced knee has two gaps that are rectangular and equal.': 'The insert has one thickness. It can be firm on both sides, straight and bent, only if all the spaces match it.',
   'The distal femur changes only extension. The posterior femur changes only flexion. The tibia changes both.': 'With the knee straight, the tibia faces the end of the femur. With the knee bent, it faces the back of the femur. The tibia is there in both positions.',
@@ -31,8 +30,6 @@ export const WHY: Record<string, string> = {
   'Release before removing osteophytes': 'Removing osteophytes later adds more slack, and the side becomes too loose.',
   'Divide the iliotibial band completely': 'Small stab cuts let it stretch but leave a tether, so the lateral side cannot open too far (Campbell).',
   'Rely on PCL release to treat a flexion contracture': 'It mostly loosens flexion. The tight structures in extension are at the back: capsule and osteophytes.',
-  'Record the peroneal nerve before surgery, especially in severe valgus.': 'If the foot is weak after surgery, you need to know whether it was weak before.',
-  'Standing films: look for a wide joint space on the stretched side.': 'Body weight opens the side whose ligament is stretched. That side will need support or a match from the other side.',
   'Pull out (is flexion loose?)': 'At 90 degrees, the curved back edge of the insert sits behind the femur. It can slide out only if there is spare room.',
   'Lift off (is flexion tight?)': 'A tight PCL pulls the femur backwards. The femur then presses on the back of the tray, and the front tips up.',
   'With the PCL removed, a varus knee needs less medial release. Do not strip the whole sleeve by habit (Campbell).': 'The PCL is itself a medial structure. Once it is gone, part of the medial tightness has already been released.',
@@ -181,7 +178,6 @@ export const WHY: Record<string, string> = {
   'Hold the knee straight': 'Straightening presses both components home while the cement sets, so the layer stays thin and even.',
   'Search for loose cement and bone': 'Loose fragments get between the metal and the plastic and grind the insert.',
   'Lateral view: a high patella may miss the groove at the start of bending.': 'It enters the groove late, so for the first part of the bend nothing guides it.',
-  'Femoral nerve block: the quadriceps is weak while it works. Protect the patient from falls.': 'The femoral nerve carries the pain fibres and also drives the quadriceps, so blocking one blocks the other.',
 
   /* ---------- Knee osteoarthritis ---------- */
 
@@ -189,3 +185,12 @@ export const WHY: Record<string, string> = {
 
   /* ---------- Hip AVN ---------- */
 };
+
+/** Reasons written inside a page. They belong to that page only: short titles such as "Tibia" or "Test" repeat across pages. */
+const OF_PAGE = new Map(PACKS.map((x) => [x.topic.id, x.why]));
+
+/** Every reason written in this file. Tests check that each one is in use. */
+export const SHARED_WHY = SHARED;
+
+/** The reason behind a statement on a page: the page's own first, then the shared list. */
+export const whyOf = (page: string | undefined, text: string): string | undefined => (page && OF_PAGE.get(page)?.[text]) || SHARED[text];
