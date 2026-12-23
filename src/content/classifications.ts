@@ -440,6 +440,118 @@ const RAW: Classification[] = [
     ],
     refs: ['parvizi-pji-2014'],
     check: ['Types as described in the retention chapter of Springer & Parvizi. Note: the hip chapter of the same book numbers the types differently (I early, II chronic, III haematogenous, IV positive intra-operative cultures). Say which scheme you use.']
+  },
+  // ------------------------------------------------------------ Added December 2026
+  {
+    id: 'ebjis-levels', title: 'EBJIS 2021 levels of infection', sub: 'Unlikely, likely, confirmed', joint: 'both', group: 'Infection and other',
+    use: 'Put every test in one of three columns. One proof test confirms. A sign or raised CRP together with one more positive test makes it likely.',
+    grades: [
+      { grade: 'Unlikely', features: 'No test suggests or proves infection.', plan: 'Look for another cause of the pain.' },
+      { grade: 'Likely', features: 'Clinical sign or CRP over 10 mg/L, plus another positive test: cells over 1500, neutrophils over 65%, one positive culture, or neutrophils in one field.', plan: 'More tests: needle again, tissue, sonication.' },
+      { grade: 'Confirmed', features: 'Any one: sinus or visible implant, cells over 3000, neutrophils over 80%, alpha-defensin, same germ twice, sonication over 50 CFU/ml, neutrophils in five fields.', plan: 'Treat as infection.' }
+    ],
+    refs: ['ebjis-2021'], topic: 'pji-diagnosis-guide',
+    check: ['Read in the text of the paper. The summary figure is an image and could not be opened. Compare the lists with it.']
+  },
+  {
+    id: 'morgan-jones-zones', title: 'Fixation zones in revision TKR (Morgan-Jones)', sub: 'Where can the new implant hold?', joint: 'knee', group: 'Radiographic zones and fixation',
+    use: 'Look at the three zones in the femur and in the tibia. The new implant should hold in at least two of them.',
+    grades: [
+      { grade: 'Zone 1', features: 'Joint surface (epiphysis). Often lost or soft in revision.', plan: 'Cement, with blocks or graft for holes.' },
+      { grade: 'Zone 2', features: 'Metaphysis. Often damaged or sclerotic, poor for cement.', plan: 'Cone or sleeve.' },
+      { grade: 'Zone 3', features: 'Shaft (diaphysis).', plan: 'Stem, cemented or press-fit.' }
+    ],
+    refs: ['rodriguez-merchan-revision-2015'], topic: 'revision-tkr-guide',
+    check: ['Read in Rodríguez-Merchán ch. 2, pp. 23–24, which cites Morgan-Jones R et al., Bone Joint J 97-B:147, 2015. An expert rule, not proven by a trial.']
+  },
+  {
+    id: 'rand-tibia', title: 'Rand tibial defect', sub: 'Bone loss of the tibia in a first TKR', joint: 'knee', group: 'Bone loss and deformity',
+    use: 'Decide after the tibial cut. The question is whether the rim is intact.',
+    grades: [
+      { grade: 'I', features: 'Focal hole in the metaphysis, rim intact.', plan: 'Small holes under 5 mm are usually filled with cement.' },
+      { grade: 'II', features: 'Large hole in the metaphysis, rim intact.', plan: 'Impacted bone chips.' },
+      { grade: 'III', features: 'Metaphysis and rim both lost.', plan: 'Structural graft, metal wedge, or screws in cement.' }
+    ],
+    refs: ['campbell-2021-ch7'], topic: 'complex-primary-guide',
+    check: ['Types read in Campbell (2021) ch. 7, p. 449. Campbell gives the treatment by size and rim, not by Rand type; we matched the two.']
+  },
+  {
+    id: 'tibial-loss-patterns', title: 'Tibial bone loss patterns', sub: 'Six shapes after taking the tray out', joint: 'knee', group: 'Bone loss and deformity',
+    use: 'Name the shape after removal and cleaning. The shape tells you what fills it.',
+    grades: [
+      { grade: 'A', features: 'Proximal loss: the whole top is lower, but flat.' },
+      { grade: 'B', features: 'Asymmetrical loss: a step on one side.' },
+      { grade: 'C', features: 'Full slope: the top slopes to one side.' },
+      { grade: 'D', features: 'Ice cream cone: hollow funnel in the middle.' },
+      { grade: 'E', features: 'Asymmetrical ice cream cone: funnel, with one side lower.' },
+      { grade: 'F', features: 'Contained defect: a hole with walls.' }
+    ],
+    refs: ['insall-6e-ch171'], topic: 'revision-tkr-guide',
+    check: ['Names are from Insall & Scott 6th ed., Figure 171.20, p. 1908. The short descriptions are ours, from the drawing.']
+  },
+  {
+    id: 'berry-discontinuity', title: 'Berry types of pelvic discontinuity', sub: 'AAOS type IV, split by the bone that is left', joint: 'hip', group: 'Bone loss and deformity',
+    use: 'First prove discontinuity: transverse fracture line, broken Köhler line, uneven obturator rings. Then ask how much bone is left and whether it was irradiated.',
+    grades: [
+      { grade: 'IVa', features: 'Discontinuity with cavitary or moderate segmental loss.' },
+      { grade: 'IVb', features: 'Severe segmental loss, or segmental plus massive cavitary loss.' },
+      { grade: 'IVc', features: 'Irradiated bone, with or without bone loss.', plan: 'Healing is poor, so plan a build that holds without bone growth.' }
+    ],
+    refs: ['rodriguez-merchan-revision-2015', 'campbell-2021-ch3'], topic: 'revision-thr-guide',
+    check: ['Types read in Rodríguez-Merchán ch. 5, p. 63. The plan for IVc follows Campbell (2021) ch. 3 on discontinuity without healing potential.']
+  },
+  {
+    id: 'cemented-stem-loosening', title: 'Cemented stem: how loose?', sub: 'Definite, probable, possible', joint: 'hip', group: 'Radiographic zones and fixation',
+    use: 'Compare films over time. Look at the line between cement and bone, and look for movement.',
+    grades: [
+      { grade: 'Definite', features: 'The stem or the cement has moved.' },
+      { grade: 'Probable', features: 'A complete dark line around the cement mantle.' },
+      { grade: 'Possible', features: 'An incomplete dark line around more than half of the cement.' }
+    ],
+    refs: ['campbell-2021-ch3'], topic: 'hip-implant-failure-guide',
+    check: ['Read in Campbell (2021) ch. 3, p. 278.']
+  },
+  {
+    id: 'vancouver-intraop', title: 'Vancouver, during surgery', sub: 'Femur cracked while you work', joint: 'hip', group: 'Fractures',
+    use: 'Letter for the place, number for how bad. See the whole crack before you remove the broach, because the gap closes when it is out.',
+    grades: [
+      { grade: 'A', features: 'Proximal metaphysis only.' },
+      { grade: 'B', features: 'Proximal shaft, can be passed by a long stem.' },
+      { grade: 'C', features: 'Beyond the longest revision stem, may reach the distal metaphysis.' },
+      { grade: '1', features: 'Simple perforation.' },
+      { grade: '2', features: 'Crack, not displaced.' },
+      { grade: '3', features: 'Displaced fracture.' }
+    ],
+    refs: ['campbell-2021-ch3'], topic: 'thr-troubleshooting-guide',
+    check: ['Read in Campbell (2021) ch. 3, p. 264. Treatment there depends on level and displacement: graft, cables, long stem, or plate.']
+  },
+  {
+    id: 'wera-instability', title: 'Why does the hip dislocate? (Wera)', sub: 'Six causes, each with its own answer', joint: 'hip', group: 'Infection and other',
+    use: 'Before you revise an unstable hip, name the cause. Treat that cause.',
+    grades: [
+      { grade: 'I', features: 'Cup in wrong position.', plan: 'Revise the cup.' },
+      { grade: 'II', features: 'Stem in wrong position.', plan: 'Revise the stem.' },
+      { grade: 'III', features: 'Weak or absent abductors.', plan: 'Constrained liner or dual mobility. Highest risk of a new dislocation.' },
+      { grade: 'IV', features: 'Impingement.', plan: 'Remove the cause, restore offset, bigger head.' },
+      { grade: 'V', features: 'Late wear.', plan: 'New liner and a bigger head.' },
+      { grade: 'VI', features: 'No cause found.', plan: 'Constrained liner or dual mobility.' }
+    ],
+    refs: ['campbell-2021-ch3'], topic: 'instability-dislocation-guide',
+    check: ['Read in Campbell (2021) ch. 3, p. 263 (Wera et al., 75 revisions, 14.6% dislocated again). The paper itself was not opened.']
+  },
+  {
+    id: 'khanuja-stems', title: 'Cementless stem types (Khanuja)', sub: 'Six shapes: where does each one hold?', joint: 'hip', group: 'Radiographic zones and fixation',
+    use: 'Look at the shape. From type 1 to 5 the stem holds over a longer part of the bone. Type 6 follows the curve of the femur.',
+    grades: [
+      { grade: '1', features: 'Single wedge, flat. Holds side to side only. Broach only.', plan: 'Works well in Dorr B and C.' },
+      { grade: '2', features: 'Double wedge. Fills the metaphysis in both planes. Ream, then broach.', plan: 'Safe in Dorr A.' },
+      { grade: '3', features: 'Tapered, holds where metaphysis meets shaft. 3A round cone, 3B with flutes, 3C square.', plan: '3B is popular in difficult revisions.' },
+      { grade: '4', features: 'Coated all the way, holds along the whole stem.', plan: 'Problem in Dorr C: a very thick stem is needed.' },
+      { grade: '5', features: 'Modular: sleeve and stem chosen separately.', plan: 'Twisted femur, dysplasia, osteotomy.' },
+      { grade: '6', features: 'Anatomic: curved, left and right.', plan: 'Tip can press on the front cortex: thigh pain.' }
+    ],
+    refs: ['campbell-2021-ch3'], topic: 'thr-stem-guide',
+    check: ['Read in Campbell (2021) ch. 3, pp. 189–192. The figures there show commercial stems as examples. This is not a recommendation of a brand.']
   }
 ];
 

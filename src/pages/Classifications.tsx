@@ -78,7 +78,7 @@ export function ClassificationPage() {
         {c.grades.map((g, i) => (
           <li key={g.grade}>
             <button type="button" className={`cls-grade${sel === i ? ' on' : ''}`} aria-pressed={sel === i} onClick={() => setSel(sel === i ? null : i)}>
-              <span className="cls-badge" style={{ background: badgeColour(i, n) }}>{g.grade}</span>
+              <span className={`cls-badge${g.grade.length > 6 ? ' word' : ''}`} style={{ background: badgeColour(i, n) }}>{g.grade}</span>
               <span className="cls-text">
                 <span>{g.features}</span>
                 {g.plan && <span className="cls-plan"><b>Surgery:</b> {g.plan}</span>}
