@@ -41,7 +41,7 @@ export const tkrComplications = pack({
     ['New cut beside an old scar', 'The strip of skin between them dies.', 'Use the old scar. If there are two, take the outer one.']
   ],
   from: 'Insall & Scott ch. 169, pp. 1858–1883; Campbell ch. 7, pp. 458–470.',
-  refs: ['insall-6e-ch169', 'campbell-2021-ch7'],
+  refs: ['insall-6e-ch169', 'campbell-2021-ch7', 'hkb-tka-complications'],
   verify: [
     'Percentages come from the studies quoted in the two books. Your hospital may differ.',
     'When to wash out a leaking wound: 5 days (authors) or one week in the same chapter. We show 5 to 7 days.',

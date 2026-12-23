@@ -44,7 +44,7 @@ export const kneeXray = pack({
     ['Calling a bipartite patella a fracture', 'Unnecessary treatment.', 'It lies at the upper outer corner and has smooth, dense edges. Look at the other knee.']
   ],
   from: 'Insall & Scott ch. 5, pp. 86–93; Measurements in Musculoskeletal Radiology ch. 13 and 14; Apley ch. 20.',
-  refs: ['insall-6e-ch5', 'measure-msk-ch13', 'measure-msk-ch14', 'apley10-knee-oa', 'campbell-2021-ch7'],
+  refs: ['insall-6e-ch5', 'measure-msk-ch13', 'measure-msk-ch14', 'apley10-knee-oa', 'campbell-2021-ch7', 'hkb-knee-xrays'],
   verify: [
     'Tibial slope: 5 to 6 degrees in the measurement textbook (range 0 to 18), about 10 degrees in Insall & Scott chapter 1.',
     'Congruence angle: normal is −6 ± 11 degrees (Merchant, quoted in the measurement textbook). Insall & Scott prints “6 degrees (±11)” without the minus sign. We use −6.',

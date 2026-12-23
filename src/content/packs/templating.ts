@@ -44,7 +44,7 @@ export const templating = pack({
     ['Fixed 6 degrees of valgus for every knee', 'Bowed femur ends in varus.', 'Measure the angle on the long film.']
   ],
   from: 'Campbell ch. 3, pp. 202–204 and 257–258; Campbell ch. 7, p. 434; Scott ch. 2 and 4; Apley p. 559; El Kayali 2026; Wallace 2020.',
-  refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'scott-tka-3e-ch2', 'scott-tka-3e-ch4', 'apley10-ch19', 'elkayali-2026', 'wallace-2020'],
+  refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'scott-tka-3e-ch2', 'scott-tka-3e-ch4', 'apley10-ch19', 'elkayali-2026', 'wallace-2020', 'hkb-knee-xrays', 'hkb-hip-xray'],
   verify: [
     'The worked examples use invented numbers to show the arithmetic. They are not from a patient.',
     'Knee size accuracy: 52% femur and 43% tibia exact, 92% and 88% within one size (El Kayali 2026). Another study found 35 to 37% exact and 85 to 86% within one size (Wallace 2020).',

@@ -42,7 +42,7 @@ export const thrPostopXray = pack({
     ['Calling a softer calcar loosening', 'Unneeded worry and tests.', 'It shows that load goes in lower down. The stem is joined with bone.']
   ],
   from: 'Campbell ch. 3, pp. 257–261 and 277–282.',
-  refs: ['campbell-2021-ch3', 'lewinnek-1978'],
+  refs: ['campbell-2021-ch3', 'lewinnek-1978', 'hkb-hip-xray'],
   verify: [
     'The 10-step order is ours, made from the signs in Campbell.',
     'Follow-up dates differ between units. The follow-up topic shows the recommendations.',

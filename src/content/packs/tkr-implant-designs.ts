@@ -42,7 +42,7 @@ export const tkrImplantDesigns = pack({
     ['Cutting the PCL island by accident and going on as CR', 'Late instability in flexion.', 'Look at it, pull on it. If it is gone, open PS or UC.']
   ],
   from: 'Campbell ch. 7, pp. 406–414 and 449; Insall & Scott ch. 124, 136, 141 and 142; AAOS 2022.',
-  refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'insall-6e-ch124', 'insall-6e-ch136', 'insall-6e-ch141', 'insall-6e-ch142', 'kim-2020-radius', 'maker-triathlon', 'maker-attune', 'maker-persona', 'bcr-2021', 'bcr-2026'],
+  refs: ['aaos-knee-surgical-2022', 'campbell-2021-ch7', 'insall-6e-ch124', 'insall-6e-ch136', 'insall-6e-ch141', 'insall-6e-ch142', 'kim-2020-radius', 'maker-triathlon', 'maker-attune', 'maker-persona', 'bcr-2021', 'bcr-2026', 'hkb-knee-atlas'],
   verify: [
     'The systems table uses the makers’ own public pages and brochures. These are claims of design, not proof of better results. Ask the company for the current technique guide before you use a system.',
     'Zimmer Biomet’s page did not name every insert (UC, PS). NexGen, Sigma and LCS facts come from the books and are older.',

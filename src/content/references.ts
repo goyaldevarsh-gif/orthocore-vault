@@ -2562,6 +2562,46 @@ export const REFERENCES: Reference[] = [
   {
     id: 'delee-4e-peds', short: 'DeLee & Drez, ch. 135 (knee, skeletally immature)', kind: 'textbook', year: 2015,
     citation: 'DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 135, Knee injuries in skeletally immature athletes, pp. 1637–1650 (discoid meniscus pp. 1644–1646).'
+  },
+  {
+    id: 'hkb-knee-xrays', short: 'Hip & Knee Book: knee X-rays', kind: 'reference', year: 2017,
+    citation: 'Knee X-rays chapter (pre-op evaluation, templating TKA, post-op evaluation), picture-based. Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/knee-xrays'
+  },
+  {
+    id: 'hkb-hip-xray', short: 'Hip & Knee Book: hip X-ray', kind: 'reference', year: 2017,
+    citation: 'Hip X-ray chapter (pre-op evaluation, templating THA, post-op evaluation), picture-based. Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/hip-xray-1'
+  },
+  {
+    id: 'hkb-knee-atlas', short: 'Hip & Knee Book: knee systems atlas', kind: 'reference', year: 2017,
+    citation: 'Knee Systems Atlas: photographs of knee implants by maker. Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/kneesystemsatlas'
+  },
+  {
+    id: 'hkb-hip-atlas', short: 'Hip & Knee Book: hip systems atlas', kind: 'reference', year: 2017,
+    citation: 'Hip Systems Atlas: photographs of hip stems and cups by maker. Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/hipsystems'
+  },
+  {
+    id: 'hkb-anticoag', short: 'Hip & Knee Book: anticoagulation', kind: 'reference', year: 2017,
+    citation: 'Anticoagulation chapter (VTE prophylaxis after hip and knee replacement). Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/dvt-prophylaxis'
+  },
+  {
+    id: 'hkb-tka-complications', short: 'Hip & Knee Book: TKA complications', kind: 'reference', year: 2017,
+    citation: 'TKA complications chapter (pain, infection, extensor mechanism, instability, stiffness, loosening, fracture). Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/tka-complications-1'
+  },
+  {
+    id: 'hkb-tha-complications', short: 'Hip & Knee Book: THA complications', kind: 'reference', year: 2017,
+    citation: 'THA complications chapter (instability, loosening, metal-on-metal, DVT, periprosthetic fracture, infection, trunnionosis). Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/tha-complications-1'
+  },
+  {
+    id: 'hkb-tka-techniques', short: 'Hip & Knee Book: TKA techniques', kind: 'reference', year: 2017,
+    citation: 'TKA techniques chapter (approaches, balancing, patellar resurfacing, valgus knee). Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
+    url: 'https://hipandkneebook.com/tka-techniques'
   }
 ];
 

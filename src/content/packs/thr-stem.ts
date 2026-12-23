@@ -44,7 +44,7 @@ export const thrStem = pack({
     ['Seeing a small crack and leaving it', 'The stem sinks and the hip gets short or dislocates.', 'Expose it to its end, wire, test again.']
   ],
   from: 'Campbell ch. 3, pp. 184–192, 212–217, 263–265; Khanuja 2022; Apley pp. 563–565.',
-  refs: ['campbell-2021-ch3', 'khanuja-2022-stems', 'apley10-ch19', 'noble-1988', 'pennington-2013'],
+  refs: ['campbell-2021-ch3', 'khanuja-2022-stems', 'apley10-ch19', 'noble-1988', 'pennington-2013', 'hkb-hip-atlas'],
   verify: [
     'The six types are those of Khanuja, Vakil, Goddard and Mont, as printed in Campbell. The original paper was not opened.',
     'Systems table: from Campbell’s figures and a national comparison of brands in England (Pennington 2013). Examples only. No brand is recommended. Check the technique guide of your own system.',
