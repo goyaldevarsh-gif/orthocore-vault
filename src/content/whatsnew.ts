@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-23-jump', date: '2026-12-23', kind: 'App', title: 'Jump to any heading', text: 'In Detailed, tap the part name at the top. The list of headings opens. Tap one and you are there. Tap outside and the list is gone.' },
   { id: 'n-2026-12-23-advanced', date: '2026-12-23', kind: 'New topic', title: 'New: Advanced', text: '11 new pages at the end of Knee, Hip and Common: alignment philosophies, mid-flexion instability, half knee in depth, dual mobility, lost abductors, severe cup bone loss, neck of femur, hinge and mega-prosthesis, both joints together or staged, rheumatoid and spondylitis, and replacement after old infection or TB. Every page names its papers and books.', topic: 'adv-alignment-guide' },
   { id: 'n-2026-12-23-video-library', date: '2026-12-23', kind: 'App', title: 'Video library', text: 'All 55 operation and examination videos in one place, sorted by knee, hip and both joints. Each one names its maker and links to the topic to read with it. Open it from Home or the menu.' },
   { id: 'n-2026-12-23-no-repeats', date: '2026-12-23', kind: 'App', title: 'Fewer repeats', text: 'Pictures, tables and rules that stood on several pages now live on one main page. The other pages carry a short link to it.' },

@@ -133,11 +133,21 @@ function RulesView({ topic }: { topic: Topic }) {
 /** Which part is on screen, and the list of parts behind it. */
 function PartBar({ parts, at, go }: { parts: Section[]; at: number; go: (i: number) => void }) {
   const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLElement>(null);
+  // The list goes away after a choice, a tap anywhere else, or Escape.
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => { if (!bar.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [open]);
   return (
-    <nav className="pbar" aria-label="Parts of this topic">
+    <nav className="pbar" aria-label="Parts of this topic" ref={bar}>
       <div className="pbar-row">
         <button type="button" className="pbar-step" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous part"><Icon name="ChevronLeft" size={20} /></button>
-        <button type="button" className="pbar-now" aria-expanded={open} onClick={() => setOpen(!open)}><small>Part {at + 1} of {parts.length}</small><b>{sectionTitle(parts[at])}<Icon name="ChevronDown" size={16} /></b></button>
+        <button type="button" className="pbar-now" aria-expanded={open} title="Jump to a heading" onClick={() => setOpen(!open)}><small><Icon name="ListTree" size={13} />Part {at + 1} of {parts.length}</small><b>{sectionTitle(parts[at])}<Icon name="ChevronDown" size={16} /></b></button>
         <button type="button" className="pbar-step" disabled={at === parts.length - 1} onClick={() => go(at + 1)} aria-label="Next part"><Icon name="ChevronRight" size={20} /></button>
       </div>
       <span className="pbar-line" aria-hidden><i style={{ width: `${(100 * (at + 1)) / parts.length}%` }} /></span>
@@ -196,7 +206,12 @@ export function TopicPage() {
   if (slot) return slot.topic.pages ? <Navigate to={topicLink(slot.topic)} replace /> : <NotWritten title={slot.topic.title} section={slot.section} />;
   if (!topic) return <NotFound />;
   if (topic.status === 'stub') return <StubTopic topic={topic} />;
-  const go = (i: number) => { moved.current = true; setMode('detailed'); setParams({ s: sectionAnchor(parts[i]) }); };
+  const go = (i: number) => {
+    if (i === at) { top.current?.scrollIntoView({ behavior: 'instant', block: 'start' }); return; }
+    moved.current = true;
+    setMode('detailed');
+    setParams({ s: sectionAnchor(parts[i]) });
+  };
   const related = relatedLinks(topic.id);
   const { figures } = detailedSize(topic);
   const glance = GLANCE[topic.id];
