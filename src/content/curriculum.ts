@@ -166,6 +166,16 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-mri-ligament', 'Ligaments on MRI', 'ACL, PCL, collaterals, corners and dislocation', 'scopy-mri-ligament-guide'],
       ['scopy-k-mri-cartilage', 'Cartilage and OCD on MRI', 'Grading, unstable fragments, and sequences', 'scopy-mri-cartilage-guide'],
       ['scopy-k-mri-patella', 'The kneecap on imaging', 'Dislocation, MPFL and the measurements', 'scopy-mri-patella-guide']
+    ]),
+    cat('scopy-knee-meniscus', 'Meniscus surgery', [
+      ['scopy-k-men-access', 'Opening the knee for meniscus work', 'Tight compartments, accessory portals and the probe check', 'scopy-meniscus-access-guide'],
+      ['scopy-k-men-tears', 'Meniscus tears on the monitor', 'Patterns, zones, stable or unstable, with arthroscopic images', 'scopy-meniscus-tears-guide'],
+      ['scopy-k-men-decide', 'Meniscus: repair, trim or leave', 'The decision, and partial meniscectomy step by step', 'scopy-meniscus-decide-guide'],
+      ['scopy-k-men-repair', 'Meniscal repair techniques', 'Inside-out, outside-in, all-inside, mattress sutures, healing aids', 'scopy-meniscus-repair-guide'],
+      ['scopy-k-men-root', 'Meniscal root tears', 'Medial and lateral posterior roots, classification, transtibial and anchor repair', 'scopy-meniscus-root-guide'],
+      ['scopy-k-men-ramp', 'Ramp lesions', 'The posteromedial corner of the medial meniscus: finding and repairing', 'scopy-meniscus-ramp-guide'],
+      ['scopy-k-men-discoid', 'Discoid meniscus', 'Watanabe types, saucerisation and repair of the rim', 'scopy-meniscus-discoid-guide'],
+      ['scopy-k-men-transplant', 'Meniscal transplant, and when a repair fails', 'Indications, sizing, bone fixation, results', 'scopy-meniscus-transplant-guide']
     ])
   ] }
 ];

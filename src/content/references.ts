@@ -2272,6 +2272,84 @@ export const REFERENCES: Reference[] = [
     id: 'crimmins-2019', short: 'Crimmins, Arthrosc Tech 2019', kind: 'reference', year: 2019,
     citation: 'Crimmins IM, Mulcahey MK, O’Brien MJ. Diagnostic shoulder arthroscopy: surgical technique. Arthrosc Tech. 2019;8(5):e443–e449. doi:10.1016/j.eats.2018.12.003. Full text and video (CC BY-NC-ND): PMC6551420.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6551420/'
+  },
+  {
+    id: 'esska-meniscus-2019', short: 'ESSKA traumatic meniscus consensus 2019', kind: 'consensus', year: 2020,
+    citation: 'Kopf S, Beaufils P, Hirschmann MT, et al. Management of traumatic meniscus tears: the 2019 ESSKA meniscus consensus. Knee Surg Sports Traumatol Arthrosc. 2020;28(4):1177–1194. doi:10.1007/s00167-020-05847-3. Open access (CC BY): PMC7148286. Level of evidence II; of 27 answers one was grade A, one grade B, the rest C or D.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7148286/'
+  },
+  {
+    id: 'aana-knee-ch6', short: 'AANA Knee, ch. 6 (meniscal resection)', kind: 'textbook', year: 2016,
+    citation: 'Richmond JC, McGonigle OP. Arthroscopic meniscal resection. In: Sgaglione NA, Lubowitz JH, Provencher MT, eds. The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 6, pp. 77–88.'
+  },
+  {
+    id: 'aana-knee-ch7', short: 'AANA Knee, ch. 7 (meniscal repair)', kind: 'textbook', year: 2016,
+    citation: 'Goodwillie AD, Myers KR, Sgaglione NA. Arthroscopic meniscal repair. In: Sgaglione NA, Lubowitz JH, Provencher MT, eds. The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 7, pp. 89–102.'
+  },
+  {
+    id: 'aana-knee-ch8', short: 'AANA Knee, ch. 8 (meniscal root avulsions)', kind: 'textbook', year: 2016,
+    citation: 'Weller AL, Harner CD. Arthroscopic repair of meniscal root avulsions. In: Sgaglione NA, Lubowitz JH, Provencher MT, eds. The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 8, pp. 103–113.'
+  },
+  {
+    id: 'aana-knee-ch9', short: 'AANA Knee, ch. 9 (meniscal transplantation)', kind: 'textbook', year: 2016,
+    citation: 'Carter T. Arthroscopically assisted meniscal transplantation. In: Sgaglione NA, Lubowitz JH, Provencher MT, eds. The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 9, pp. 115–131.'
+  },
+  {
+    id: 'atlas-knee-ch2', short: 'Atlas of Knee Arthroscopy, ch. 2 (menisci)', kind: 'textbook', year: 2015,
+    citation: 'Prejbeanu R, Vermesan D. The menisci. In: Prejbeanu R, ed. Atlas of Knee Arthroscopy. London: Springer; 2015: chapter 2, pp. 19–43. doi:10.1007/978-1-4471-6593-4_2.'
+  },
+  {
+    id: 'taneja-ramp-2021', short: 'Taneja, ramp lesions, Insights Imaging 2021', kind: 'review', year: 2021,
+    citation: 'Taneja AK, Miranda FC, Rosemberg LA, Santos DCB. Meniscal ramp lesions: an illustrated review. Insights Imaging. 2021;12. doi:10.1186/s13244-021-01080-9. Open access (CC BY): PMC8464645.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8464645/'
+  },
+  {
+    id: 'bumberger-ramp-2020', short: 'Bumberger, ramp lesions, KSSTA 2020', kind: 'review', year: 2020,
+    citation: 'Bumberger A, Koller U, Hofbauer M, Tiefenboeck TM, Hajdu S, Windhager R, Waldstein W. Ramp lesions are frequently missed in ACL-deficient knees and should be repaired in case of instability. Knee Surg Sports Traumatol Arthrosc. 2020;28(3):840–854. doi:10.1007/s00167-019-05521-3. Systematic review of 27 studies, level of evidence IV. Open access (CC BY): PMC7035224.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7035224/'
+  },
+  {
+    id: 'depillipo-ramp-2017', short: 'DePhillipo, inside-out ramp repair, Arthrosc Tech 2017', kind: 'reference', year: 2017,
+    citation: 'DePhillipo NN, Cinque ME, Kennedy NI, Chahla J, Geeslin AG, Moatshe G, Engebretsen L, LaPrade RF. Inside-out repair of meniscal ramp lesions. Arthrosc Tech. 2017;6(4):e1315–e1320. Full text and video (CC BY-NC-ND): PMC5622282.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5622282/'
+  },
+  {
+    id: 'siboni-ramp-2022', short: 'Siboni, 2-portal ramp repair, Arthrosc Tech 2022', kind: 'reference', year: 2022,
+    citation: 'Siboni R, Pioger C, Jacquet C, Mouton C, Seil J, Toanen C, Seil R. Meniscal ramp repair: a 2-portal posteromedial approach. Arthrosc Tech. 2022;11(7):e1163–e1169. Full text and video (CC BY-NC-ND): PMC9353068.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9353068/'
+  },
+  {
+    id: 'familiari-root-2022', short: 'Familiari, lateral root repair, Arthrosc Tech 2022', kind: 'reference', year: 2022,
+    citation: 'Familiari F, Palco M, Russo R, Moatshe G, Simonetta R. Arthroscopic repair of posterior root tears of the lateral meniscus with all-suture anchor. Arthrosc Tech. 2022;11(5):e781–e787. Full text and video (CC BY): PMC9134100.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9134100/'
+  },
+  {
+    id: 'mameri-root-2023', short: 'Mameri, medial root pearls, Arthrosc Tech 2023', kind: 'reference', year: 2023,
+    citation: 'Mameri ES, Kerzner B, Jackson GR, Jawanda H, Khan ZA, Kaplan DJ, Chahla J. Top ten pearls for a successful transtibial pull-out repair of medial meniscal posterior root tears with a concomitant centralization stitch. Arthrosc Tech. 2023;12(7):e1039–e1049. Full text and video (CC BY-NC-ND): PMC10390883. Text only is used here.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10390883/'
+  },
+  {
+    id: 'thaunat-allinside-2018', short: 'Thaunat, all-inside horizontal tear repair, Arthrosc Tech 2018', kind: 'reference', year: 2018,
+    citation: 'Thaunat M, Vrgoc G, O’Loughlin PF, Jan N, Clowez G, Fayard JM, Sonnery-Cottet B. Arthroscopic all-inside repair of medial meniscus grade 2 horizontal cleavage tear using additional posteromedial portal. Arthrosc Tech. 2018;7(9):e939–e943. Full text and video (CC BY-NC-ND): PMC6153368.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6153368/'
+  },
+  {
+    id: 'delee-4e-ch96', short: 'DeLee & Drez, ch. 96 (meniscal injuries)', kind: 'textbook', year: 2015,
+    citation: 'Maak TG, Rodeo SA. Meniscal injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 96, from p. 1112.'
+  },
+  {
+    id: 'lavender-2020', short: 'Lavender, partial medial meniscectomy, Arthrosc Tech 2020', kind: 'reference', year: 2020,
+    citation: 'Lavender C, et al. Partial medial meniscectomy through two stab incisions (needle arthroscope). Arthrosc Tech. 2020;9(3):e375–e378. Full text and video (CC BY-NC-ND): PMC7093705.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7093705/'
+  },
+  {
+    id: 'abdelkafy-2024', short: 'Abdelkafy, outside-in repair, Arthrosc Tech 2024', kind: 'reference', year: 2024,
+    citation: 'Abdelkafy AM. Arthroscopic outside-in meniscal repair with meniscus-side knot tying. Arthrosc Tech. 2024;13(2). Full text and video: PMC10907913.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10907913/'
+  },
+  {
+    id: 'delee-4e-peds', short: 'DeLee & Drez, ch. 135 (knee, skeletally immature)', kind: 'textbook', year: 2015,
+    citation: 'DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 135, Knee injuries in skeletally immature athletes, pp. 1637–1650 (discoid meniscus pp. 1644–1646).'
   }
 ];
 
