@@ -71,7 +71,7 @@ export const arthroplastyVte = pack({
         ['Against', 'Warfarin, rivaroxaban 10 mg', 'Enoxaparin 40 mg'],
         ['For how long', '30 days', 'Hip 35, knee 14 days'],
         ['Clots', '1.26 / 1.23 / 0.94% (with death)', '3.45% against 1.82%'],
-        ['Bleeding side', '2.91 / 3.36 / 3.48%', 'No real difference']
+        ['Bleeding, wound surgery or heart attack', '2.91 / 3.36 / 3.48%', 'Major bleeding: no real difference']
       ], 'Pellegrini et al., NEJM 2026; Sidhu et al., JAMA 2022.'),
       table('What NICE allows', ['Hip', 'Knee'], [
         ['LMWH 10 days, then aspirin 28 days', 'Aspirin 14 days'],
