@@ -8,3 +8,5 @@ export const CAMPBELL_HIP_FIG = (fig: string, page: string) => `Courtesy: Campbe
 export const HOPPENFELD_FIG = (fig: string, page: string) => `Courtesy: Hoppenfeld S, deBoer P, Buckley R. Surgical Exposures in Orthopaedics: The Anatomic Approach, 4th ed. (Lippincott Williams & Wilkins, 2009), Figure ${fig}, p. ${page}. Illustration: Hugh A. Thomas.`;
 export const HOPPENFELD_EXAM_FIG = (fig: string, page: string) => `Courtesy: Hoppenfeld S. Physical Examination of the Spine and Extremities (1976), chapter 6, Figure ${fig}, p. ${page}.`;
 export const GRAINGER_FIG = (fig: string, page: string) => `Courtesy: Grainger & Allison’s Diagnostic Radiology: A Textbook of Medical Imaging, musculoskeletal section, Figure ${fig}, p. ${page}.`;
+export const PJI_FIG = (fig: string, page: string) => `Courtesy: Springer BD, Parvizi J (eds). Periprosthetic Joint Infection of the Hip and Knee (Springer, 2014), chapter ${fig.split('.')[0]}, Figure ${fig}, p. ${page}.`;
+export const REVISION_FIG = (fig: string, page: string) => `Courtesy: Rodríguez-Merchán EC (ed). Revision Total Joint Arthroplasty (Springer, 2020), chapter ${fig.split('.')[0]}, Figure ${fig}, p. ${page}.`;

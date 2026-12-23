@@ -1575,6 +1575,49 @@ export const REFERENCES: Reference[] = [
   {
     id: 'insall-6e-ch193', short: 'Insall & Scott, ch. 193', kind: 'textbook', year: 2018,
     citation: 'Venous Thromboembolic Disease: Stratification of Risk: Who Needs Aggressive Anticoagulation. Messerschmidt C, Bowman S, Katz J, Friedman RJ. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 193.'
+  },
+  {
+    id: 'ebjis-2021', short: 'EBJIS definition 2021', kind: 'consensus', year: 2021,
+    citation: 'McNally M, Sousa R, Wouthuyzen-Bakker M, et al. The EBJIS definition of periprosthetic joint infection: a practical guide for clinicians. Bone Joint J. 2021;103-B(1):18–25. doi:10.1302/0301-620X.103B1.BJJ-2020-1381.R1.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7954183/'
+  },
+  {
+    id: 'aaos-pji-2019', short: 'AAOS PJI guideline 2019', kind: 'guideline', year: 2019,
+    citation: 'American Academy of Orthopaedic Surgeons. Diagnosis and prevention of periprosthetic joint infections. Clinical practice guideline, 11 March 2019 (summary sheet).',
+    url: 'https://aaos.org/globalassets/quality-and-practice-resources/pji/orthoguidelines_infographic_pji.pdf'
+  },
+  {
+    id: 'boast-pji-2023', short: 'BOAST acute PJI 2023', kind: 'guideline', year: 2023,
+    citation: 'British Orthopaedic Association. BOASt: Acute management of peri-prosthetic joint infection. October 2023, updated April 2024.',
+    url: 'https://www.boa.ac.uk/resource/boast-acute-management-of-peri-prosthetic-joint-infection.html'
+  },
+  {
+    id: 'boa-specs-pji-2024', short: 'BOA SpecS PJI 2024', kind: 'guideline', year: 2024,
+    citation: 'British Orthopaedic Association. Speciality Standards (SpecS): Peri-prosthetic joint infection. April 2024.',
+    url: 'https://www.boa.ac.uk/resource/speciality-standards-specs-peri-prosthetic-joint-infection.html'
+  },
+  {
+    id: 'datipo-2021', short: 'DATIPO trial, NEJM 2021', kind: 'trial', year: 2021,
+    citation: 'Bernard L, Arvieux C, Brunschweiler B, et al. Antibiotic therapy for 6 or 12 weeks for prosthetic joint infection. N Engl J Med. 2021;384:1991–2001. doi:10.1056/NEJMoa2020198.',
+    url: 'https://doi.org/10.1056/NEJMoa2020198'
+  },
+  {
+    id: 'oviva-2019', short: 'OVIVA trial, NEJM 2019', kind: 'trial', year: 2019,
+    citation: 'Li HK, Rombach I, Zambellas R, et al. Oral versus intravenous antibiotics for bone and joint infection. N Engl J Med. 2019;380(5):425–436. doi:10.1056/NEJMoa1710926.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6522347/'
+  },
+  {
+    id: 'inform-2022', short: 'INFORM trial, BMJ 2022', kind: 'trial', year: 2022,
+    citation: 'Blom AW, Lenguerrand E, Strange S, et al. Clinical and cost effectiveness of single stage compared with two stage revision for hip prosthetic joint infection (INFORM): pragmatic, parallel group, open label, randomised controlled trial. BMJ. 2022;379:e071281. doi:10.1136/bmj-2022-071281.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9645409/'
+  },
+  {
+    id: 'scott-tka-3e-ch8', short: 'Scott TKA manual, ch. 8', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Total Knee Arthroplasty After Osteotomy. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 8.'
+  },
+  {
+    id: 'scott-tka-3e-ch10', short: 'Scott TKA manual, ch. 10', kind: 'textbook', year: 2020,
+    citation: 'Scott RD. Bone Stock Deficiency in Total Knee Arthroplasty. In: Total Knee Arthroplasty: A Technique Manual. 3rd ed. Elsevier; 2020: chapter 10.'
   }
 ];
 

@@ -103,16 +103,16 @@ export const CURRICULUM: CurriculumSection[] = [
       ['outcomes-registries', 'Outcomes and joint registries', 'Patient-reported outcome measures and registries', 'outcomes-registries-guide']
     ]),
     cat('complications-revision', 'Complications, revision and follow-up', [
-      ['pji-diagnosis', 'Periprosthetic joint infection (PJI)', 'Diagnosis and management'],
-      ['pji-treatment', 'PJI treatment algorithms', 'DAIR, one-stage and two-stage revision'],
+      ['pji-diagnosis', 'Periprosthetic joint infection (PJI)', 'Diagnosis and management', 'pji-diagnosis-guide'],
+      ['pji-treatment', 'PJI treatment algorithms', 'DAIR, one-stage and two-stage revision', 'pji-treatment-guide'],
       ['instability-dislocation', 'Instability and dislocation', 'Evaluation and management', 'instability-dislocation-guide'],
       ['stiffness-extensor', 'Stiffness and extensor mechanism complications', '', 'stiffness-extensor-guide'],
       ['painful-arthroplasty', 'Painful arthroplasty', 'Systematic evaluation', 'painful-arthroplasty-guide'],
       ['arthroplasty-periprosthetic-fractures', 'Periprosthetic fractures', 'Classification and treatment', 'arthroplasty-periprosthetic-fractures-guide'],
-      ['revision-classifications', 'Revision classifications', 'AORI, Paprosky and Vancouver'],
-      ['complex-primary', 'Complex primary arthroplasty', 'Deformity and bone loss'],
-      ['revision-tkr', 'Revision TKR', 'Stems, augments, cones, sleeves and constraint'],
-      ['revision-thr', 'Revision THR', 'Acetabular and femoral reconstruction'],
+      ['revision-classifications', 'Revision classifications', 'AORI, Paprosky and Vancouver', 'revision-classifications-guide'],
+      ['complex-primary', 'Complex primary arthroplasty', 'Deformity and bone loss', 'complex-primary-guide'],
+      ['revision-tkr', 'Revision TKR', 'Stems, augments, cones, sleeves and constraint', 'revision-tkr-guide'],
+      ['revision-thr', 'Revision THR', 'Acetabular and femoral reconstruction', 'revision-thr-guide'],
       ['followup-surveillance', 'Arthroplasty follow-up and surveillance'],
       ['integrated-cases', 'Integrated case discussions', 'Clinical and surgical cases']
     ])
