@@ -7,6 +7,7 @@
 export interface Video { id: string; title: string; by: string; source: string; url: string; access: 'free' | 'login'; note: string; topics: string[] }
 
 const JBJS = 'JBJS Essential Surgical Techniques, on PubMed Central';
+const ARTH = 'Arthroscopy Techniques, on PubMed Central';
 const OVT = 'AAOS Orthopaedic Video Theater';
 const pmc = (id: string) => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${id}/`;
 const aaos = (n: number) => `https://www.aaos.org/videos/video-detail-page/?id=${n}__Videos`;
@@ -74,6 +75,9 @@ export const VIDEOS: Video[] = [
   /* Arthroscopy */
   { id: 'eats-beach-chair', title: 'Shoulder arthroscopy in the beach chair position', by: 'Higgins JD, Frank RM, Hamamoto JT, Provencher MT, Romeo AA, Verma NN (Rush University), 2017', source: 'Arthroscopy Techniques, on PubMed Central', url: pmc('5621929'), access: 'free', note: '3 min. Narrated set-up: table, head, arm holder, portal marking', topics: ['scopy-positioning-guide'] },
   { id: 'eats-diagnostic-shoulder', title: 'Diagnostic shoulder arthroscopy, step by step', by: 'Crimmins IM, Mulcahey MK, O’Brien MJ (Tulane), 2019', source: 'Arthroscopy Techniques, on PubMed Central', url: pmc('6551420'), access: 'free', note: 'About 4 min. The glenoid circle, the humeral circle and the subacromial space', topics: ['scopy-portals-guide'] },
+  { id: 'eats-knee-survey', title: 'Diagnostic knee arthroscopy, standard order of looking', by: 'McMillan S, Saini S, Alyea E, Ford E (Rowan University), 2017', source: ARTH, url: pmc('5621831'), access: 'free', note: 'Done with a needle scope in the clinic, but the order is the same: suprapatellar pouch, patellofemoral, gutters, notch, both compartments', topics: ['scopy-portals-guide'] },
+  { id: 'eats-posteromedial-portals', title: 'Two posteromedial portals for the back of the knee', by: 'Christopher ZK, Dulle DL, Makovicka JL, Chhabra A (Mayo Clinic Arizona), 2021', source: ARTH, url: pmc('7917007'), access: 'free', note: 'How the portals are placed. The case shown is removal of a posterior knee mass', topics: ['scopy-portals-guide'] },
+  { id: 'eats-sliding-knots', title: 'Sliding knots: which limb to hold and why the knot slides', by: 'Kanchanatawan W et al., 2016', source: ARTH, url: pmc('5039732'), access: 'free', note: 'Colour-coded suture limbs, shown in a Bankart repair', topics: ['scopy-sutures-anchors-guide'] },
 ];
 
 export interface VideoGroup { joint: 'knee' | 'hip' | 'both' | 'scopy'; title: string; ids: string[] }
@@ -93,6 +97,8 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'hip', title: 'Revision', ids: ['jbjs-eto', 'aaos-rev-posterior', 'aaos-cement-in-cement', 'jbjs-impaction'] },
   { joint: 'both', title: 'Infection and fracture', ids: ['jbjs-spacer', 'aaos-spacer-static', 'aaos-hip-one-stage', 'aaos-uka-pji', 'aaos-interprosthetic'] },
   { joint: 'scopy', title: 'Shoulder arthroscopy: set-up and survey', ids: ['eats-beach-chair', 'eats-diagnostic-shoulder'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: looking and portals', ids: ['eats-knee-survey', 'eats-posteromedial-portals'] },
+  { joint: 'scopy', title: 'Knots', ids: ['eats-sliding-knots'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
   { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
 ];
