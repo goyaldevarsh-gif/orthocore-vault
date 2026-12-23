@@ -1,4 +1,5 @@
 import type { Topic } from '../types';
+import { HKB_FIG as HKB } from '../courtesy';
 
 const SCOTT = (fig: string) => `Courtesy: Scott RD. Total Knee Arthroplasty: A Technique Manual, 3rd ed. (Elsevier), chapter 2, Figure ${fig}.`;
 const CAMPBELL = (fig: string, page: string) => `Courtesy: Campbell’s Operative Orthopaedics (Elsevier, 2021), chapter 7, Arthroplasty of the Knee (WM Mihalko), Figure ${fig}, p. ${page}.`;
@@ -16,6 +17,7 @@ export const tkaBoneCutsAlignment: Topic = {
   status: 'full',
   review: { status: 'draft' },
   verify: [
+    'The four Hip & Knee Book figures (cuts, joint line, front and back referencing) are one surgeon’s teaching drawings. The 9 mm bone thickness is that author’s example. Check the thickness of your own implant, as the two books above do.',
     'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'Resection depths differ between the two books. For a 9 mm femoral component Scott takes 7 mm of bone if the PCL is kept and 9 mm if it is sacrificed. Campbell matches the component thickness, with an extra 2 mm for a PCL-substituting design. Both are shown.',
     'Tibial slope: Scott aims for about 5 degrees. Campbell says it depends on the implant, and many inserts already contain 3 degrees. Always check the implant’s own technique guide.',
@@ -119,6 +121,7 @@ export const tkaBoneCutsAlignment: Topic = {
           { title: 'Set tibial rotation', text: 'Line the tray up with the junction of the medial third and lateral two thirds of the tubercle, or let it settle under the femoral trial as the knee moves.' },
           { title: 'Trial and balance', text: 'Check flexion first, then extension. Match the gaps before you cement.' }
         ] },
+        { t: 'figure', src: 'figures/hkb-tka-cuts-overview.webp', caption: 'All the cuts, seen with the knee bent: the front and back of the femur, the two angled (chamfer) cuts, the distal femoral cut, the tibial cut and the patellar cut.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
         { t: 'figure', src: 'figures/campbell-7-44-chamfer-and-box-cuts.webp', caption: 'Finishing the femur. A, chamfer cuts for a cruciate-retaining knee. B, the notch (box) cut for a cruciate-substituting knee.', credit: CAMPBELL('7.44', '441') },
         { t: 'table', caption: 'Why each cut?', head: ['Cut', 'What it sets', 'If it is wrong'], rows: [
           ['Distal femur', 'Extension gap, joint line, varus or valgus of the femur', 'Too much: joint line goes up, loose when straight. Too little: the knee stays bent'],
@@ -128,7 +131,10 @@ export const tkaBoneCutsAlignment: Topic = {
           ['Box (PS only)', 'Room for the cam and post', 'Too narrow or off centre: a condyle can crack'],
           ['Tibia', 'Both gaps together, slope, varus or valgus of the tray', 'Varus: the tray sinks on the inner side. Too deep: weak bone, thick insert'],
           ['Patella', 'Total thickness and tracking', 'Too thick: tight bend. Too thin: fracture']
-        ], credit: 'Campbell ch. 7, pp. 417–418 and 438–453; Scott ch. 2 and 5. Short wording is ours.' }
+        ], credit: 'Campbell ch. 7, pp. 417–418 and 438–453; Scott ch. 2 and 5. Short wording is ours.' },
+        { t: 'figure', src: 'figures/hkb-tka-joint-line-9-vs-11.webp', caption: 'The distal femoral cut and the joint line. Remove the same thickness of bone as the implant puts back (9 mm in this author’s example) and the joint line stays where it was. Remove 2 mm more and the joint line rises 2 mm, so the patella sits relatively low (baja).', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
+        { t: 'figure', src: 'figures/hkb-tka-posterior-reference.webp', caption: 'Back referencing: the guide rests under the back of the condyles and takes a fixed 9 mm there. The front cut then depends on the size you pick. A femur bigger than the guide notches the front cortex. A femur smaller than the guide leaves too much bone in front and overstuffs the patellofemoral joint.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
+        { t: 'figure', src: 'figures/hkb-tka-anterior-reference.webp', caption: 'Front referencing: a boom rests on the front cortex, so the front cut is always right and cannot notch. The back cut now depends on the size you pick. A femur bigger than the guide loses too much bone behind, which reduces the posterior offset. Consider going up a size.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') }
       ]
     },
     {

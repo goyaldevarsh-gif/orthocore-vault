@@ -44,7 +44,7 @@ export const revisionTkr = pack({
   from: 'Rodríguez-Merchán ch. 2, pp. 13–29; Insall & Scott ch. 170, 171 and 174; Campbell ch. 7, pp. 473–476; Scott ch. 10; NJR 2026 executive summary.',
   refs: ['rodriguez-merchan-revision-2015', 'insall-6e-ch170', 'insall-6e-ch171', 'insall-6e-ch174', 'campbell-2021-ch7', 'scott-tka-3e-ch10', 'njr-2026'],
   verify: [
-    'Joint line distances are averages from one book. They change with the size of the patient. Compare with the other knee.',
+    'Joint line distances are averages from one book. They change with the size of the patient. Compare with the other knee. The Hip & Knee Book figure on the postoperative X-ray page of TKR shows 25, 35 and 10 mm instead.',
     'The 60-60-30 minutes are the target of one Madrid team.',
     'Skin bridge: that chapter warns about parallel cuts less than about 7 cm apart. Campbell asks for 8 cm next to an old lateral scar.',
     'Cone and sleeve results are mostly 2 to 5 years. For one tibial cone over 95% were not revised at 5 years or more.',

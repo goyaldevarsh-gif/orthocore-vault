@@ -1,4 +1,4 @@
-import { SCOTT_FIG as SCOTT } from '../courtesy';
+import { HKB_FIG as HKB, SCOTT_FIG as SCOTT } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const advUka = pack({
@@ -62,6 +62,7 @@ export const advUka = pack({
         ['Fixed bow', 'No', 'No']
       ], 'Scott ch. 16; Mittal 2020; Rodríguez-Merchán 2018; Mohammad 2021.'),
       quickFig('scott-17-9-wear', 'The cut inner plateau of a good candidate. The worn bowl is in front and on the inner side. The back still has cartilage.', SCOTT('17.9')),
+      fig('hkb-uka-fixed-vs-mobile', 'Two bearing types. Fixed: the insert is locked to the tray and all movement is between the femur and the plastic, on a small area. Mobile: the insert also slides on the tray, so the femoral contact is larger and the plastic wears less, but the insert can spin out.', HKB('https://hipandkneebook.com/tka-implants/2017/3/15/uka-unicondylar-implant', 'TKA implants, Unicondylar implant')),
       facts(['Wear in the back of the plateau: do not go on.', 'The femur slides back because the ACL is gone. The implant would be loaded on its edge.']),
       link('/topic/tkr-alternatives-guide', 'Osteotomy, half knee or full knee?', 'With the simple yes and no table')
     ] },

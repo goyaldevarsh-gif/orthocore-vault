@@ -1,4 +1,4 @@
-import { INSALL_FIG as INSALL } from '../courtesy';
+import { HKB_FIG as HKB, INSALL_FIG as INSALL } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, remember, sequence, table, warn } from './kit';
 
 export const tkrPostopXray = pack({
@@ -40,6 +40,7 @@ export const tkrPostopXray = pack({
     'The books opened here give no fixed calendar for films. So we name none: compare each film with the first standing film.',
     'Normal ranges depend on the implant. A CR knee may have more slope than a PS knee. Read the technique guide.',
     'Limits for joint line (4 or 8 mm) come from two different ways of measuring. Both are shown.',
+    'Hip & Knee Book figure: joint line 25 mm below the lateral epicondyle, 35 mm below the medial one and 10 mm above the fibular head. The Revision TKR page gives 25, 30 and 15 mm from another book. Both are averages; compare with the other knee.',
     'Whether a small deviation from the straight axis shortens implant life is debated. The book says so itself.'
   ],
   parts: [
@@ -67,6 +68,7 @@ export const tkrPostopXray = pack({
         ['Thickness', 'Not more than the old patella', 'Over 26 to 28 mm: too thick']
       ], 'Insall & Scott ch. 13, pp. 243–246.'),
       fig('insall-13-6', 'A, how to measure tilt and shift. B, a tilted patella that touches on its inner side.', INSALL('13.6', '246')),
+      fig('hkb-tka-joint-line-references', 'Joint line landmarks on a normal knee: about 25 mm below the lateral epicondyle, about 35 mm below the medial epicondyle and just above the fibular head. This author’s numbers differ a little from other books, so use them as a rough guide and compare with the other knee. Right: raise the joint line and the patella sits low (baja); lower it and the patella sits high (alta).', HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/1/knee-basics-tka-kinematics', 'Knee basics, TKA kinematics')),
       fig('insall-13-4', 'Joint line: distance from the adductor tubercle, compared with the other knee. Here 40.1 and 38.3 mm.', INSALL('13.4', '245'))
     ], more: [
       facts(
@@ -74,6 +76,7 @@ export const tkrPostopXray = pack({
         ['Rotation is not seen on an X-ray.', 'Front pain or a sliding patella: ask for a CT to measure femur and tray rotation.'],
         ['Too much back slope: loose in flexion in a CR knee.', 'The tibia slides forward on its own ramp.']
       ),
+      fig('hkb-tka-cr-vs-ps-lateral', 'Which knee is it, on the side view? Cruciate-retaining: no box in the femur, only pegs. Posterior-stabilised: a box in the femur makes room for the post.', HKB('https://hipandkneebook.com/tka-implants/2017/3/15/tka-primary-design', 'TKA implants, Primary designs')),
       fig('insall-169-27', 'CT: the femoral component is turned 3 degrees inwards compared with the epicondyles.', INSALL('169.27', '1881')),
       fig('insall-173-8', 'Slope of 16 degrees. The knee was unstable when bent.', INSALL('173.8', '1932'))
     ] },
