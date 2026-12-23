@@ -236,7 +236,10 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('scopy-shoulder-cuff', 'Rotator cuff surgery', [
       ['scopy-s-cuff-decide', 'Cuff tears: decide, and partial tears', 'Who to repair, tear patterns, partial tears and transtendon repair', 'scopy-cuff-decide-guide'],
-      ['scopy-s-cuff-repair', 'Full-thickness repair: building the construct', 'Single row, double row, anchors, stitches, knots, rehab, risks', 'scopy-cuff-repair-guide']
+      ['scopy-s-cuff-repair', 'Full-thickness repair: building the construct', 'Single row, double row, anchors, stitches, knots, rehab, risks', 'scopy-cuff-repair-guide'],
+      ['scopy-s-cuff-mobilise', 'Mobilising a stiff cuff: releases and interval slides', 'Bursal release, excavation, capsular release, posterior and anterior slide, nerve danger', 'scopy-cuff-mobilise-guide'],
+      ['scopy-s-cuff-irreparable', 'Massive, irreparable and failed repairs: options', 'Partial repair, graft patch, nerve release, reverse replacement, revision', 'scopy-cuff-irreparable-guide'],
+      ['scopy-s-subscap', 'Subscapularis tears: find, classify, repair', 'Tests, MRI, comma sign, biceps, repair from low to high, rehab, risks', 'scopy-subscapularis-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */

@@ -119,7 +119,8 @@ export const scopyShoulderAnatomy = pack({
       ),
       warn('Know where the nerve lies before you pick up a drill or a retractor. Nerve injury is not seen on the monitor.'),
       link('/topic/scopy-shoulder-stability-guide', 'How the shoulder stays stable and moves'),
-      link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The bursa and arch as seen at arthroscopy')
+      link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The bursa and arch as seen at arthroscopy'),
+      link('/topic/scopy-subscapularis-guide', 'Subscapularis tears: find, classify, repair', 'The front of the cuff on the monitor')
     ] }
   ]
 });
@@ -404,7 +405,8 @@ export const scopyShoulderPain = pack({
       link('/topic/scopy-instability-exam-guide', 'Instability examination'),
       link('/topic/scopy-cuff-exam-guide', 'Cuff and impingement examination'),
       link('/topic/scopy-biceps-slap-exam-guide', 'Biceps, SLAP and AC examination'),
-      link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The arthroscopic view of the space under the acromion')
+      link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The arthroscopic view of the space under the acromion'),
+      link('/topic/scopy-subscapularis-guide', 'Subscapularis tears: find, classify, repair', 'The front of the cuff on the monitor')
     ] },
     { id: 'examine', title: 'Look, feel, move', blocks: [
       facts(
