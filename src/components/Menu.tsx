@@ -39,6 +39,7 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/sources', label: 'Sources & methodology', icon: 'BookOpen' }
   ] },
   { id: 'tools', title: 'Tools', icon: 'Calculator', items: [
+    { to: '/tools/xray', label: 'X-ray measure and templating', icon: 'Ruler' },
     { to: '/tools', label: 'All tools (search)', icon: 'Search' },
     { to: '/tools?a=arthroplasty', label: 'Arthroplasty tools', icon: 'Bone' },
     { to: '/tools?a=arthroscopy', label: 'Arthroscopy tools', icon: 'ScanLine' },

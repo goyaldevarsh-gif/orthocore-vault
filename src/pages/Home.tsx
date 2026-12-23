@@ -45,6 +45,7 @@ export function HomePage() {
 
       {!typing && (<>
       <Link to="/ai" data-tour="ai" className="h4-ai"><Icon name="Sparkles" size={18} /><b>Ask OrthoCore AI</b><Icon name="ChevronRight" size={20} /></Link>
+      <Link to="/tools/xray" className="h4-ai"><Icon name="Ruler" size={18} /><b>X-ray measure and templating</b><Icon name="ChevronRight" size={20} /></Link>
 
       {cont && (
         <Link to={`/topic/${cont.id}?s=${sectionAnchor(cont.parts[cont.at])}`} className="h4-cont">

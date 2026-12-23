@@ -11,3 +11,8 @@
 - Search names for a tool go in `TOOL_NAMES` in `src/lib/search.ts`. Search results show type and area.
 - Tool ids and URLs (`/tools/:id`, `/classifications/:id`, `/checklists/:id`, `/videos`) never change.
 - Tools home `/tools?a=<area>&t=<calc|cls|chk|video>&q=<text>`; old `?s=calculators` and `?s=trauma` still work.
+
+## X-ray measure and templating (`/tools/xray`)
+A page of its own, not a calculator registry entry. Filed once under General (`toolIndex.ts`), linked from Home, the menu and the top of the Tools page.
+- Measurement sets live in `src/lib/xray/protocols.ts`; the maths in `src/lib/xray/geometry.ts`; tests in `xray.test.ts`. Never add a row without a normal range printed in a book and a `src` line. A value with no printed range is `info`.
+- Manual tapping only. No AI landmark detection. The picture is drawn into a canvas (EXIF dropped), never uploaded or stored.
