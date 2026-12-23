@@ -17,4 +17,6 @@ export const ATLAS_KNEE_FIG = (ch: number, authors: string, fig: string, page: s
 
 export const MRIBOOK_FIG = (fig: string, page: string) => `Courtesy: Khanna AJ (ed). MRI for Orthopaedic Surgeons (Thieme, 2010), chapter 8, The Knee (Cascio BM, Khanna AJ, Glait SA, Cosgarea AJ, Johnson TS, Reeder JD), Figure ${fig}, p. ${page}.`;
 
-export const HKB_FIG = (page: string) => `Courtesy: Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), Knee X-rays, Templating TKA. Source: ${page}`;
+export const HKB_FIG = (page: string, where = 'Knee X-rays, Templating TKA') => `Courtesy: Parcells B. Hip & Knee Book (Arthroplasty Education Foundation, hipandkneebook.com), ${where}. Source: ${page}`;
+
+export const FREITAS_FIG = (atlas: string, file: string) => `Courtesy: Freitas A. ${atlas} (freitasrad.net); structure labels are the author’s. Source: https://freitasrad.net/pages/atlas/${file}`;

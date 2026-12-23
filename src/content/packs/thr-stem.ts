@@ -1,4 +1,4 @@
-import { CAMPBELL_HIP_FIG as CAMPBELL } from '../courtesy';
+import { CAMPBELL_HIP_FIG as CAMPBELL, HKB_FIG as HKB } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 
 export const thrStem = pack({
@@ -100,6 +100,7 @@ export const thrStem = pack({
         ['Surface: bone grows into pores or onto a rough skin.', 'Pores are made with beads, mesh or foam metal. Rough skin comes from grit or plasma spray. The coat must go all around the top, or joint fluid carries wear dust down.'],
         ['Hydroxyapatite helps bone to come near.', 'Results are mixed, but it does no harm (Campbell).']
       ),
+      fig('hkb-tha-stem-ingrowth-ongrowth', 'Three surfaces on one stem. Large pores at the top: bone grows into them. A rough surface without pores: bone grows onto it. Smooth below: no bone growth is expected.', HKB('https://hipandkneebook.com/new-blog/2017/3/13/stem-press-fit', 'THA implants, Press-fit stems')),
     ] },
     { id: 'choose', title: 'Which stem for this femur?', blocks: [
       fig('camp-hip-3-3-dorr', 'Read the canal first. A funnel, B in between, C stovepipe.', CAMPBELL('3.3', '181')),

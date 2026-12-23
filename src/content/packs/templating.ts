@@ -82,6 +82,8 @@ export const templating = pack({
         ['Neck cut', 'Draw the cut. Measure from the top of the lesser trochanter.', 'You can feel this point in theatre.'],
         ['Cemented: measure the canal below the tip', 'This is your plug size.', 'So the plug holds.']
       ),
+      fig('hkb-tha-template-centres', 'Line up the two centres on the plan. The ring on the stem should land on the ring of the cup. On the left of this film they do not: moving the stem to meet the cup centre shows how much length and offset the operation will change.', HKB('https://hipandkneebook.com/hip-xrays/2017/3/13/templating-tha', 'Hip X-rays, Templating THA')),
+      fig('hkb-tha-template-neck-cut', 'Neck cut on the plan: measure from the lesser trochanter up to the point on the stem where the cut will lie, and write the number down. In theatre you measure the same distance from the lesser trochanter with a ruler.', HKB('https://hipandkneebook.com/hip-xrays/2017/3/13/templating-tha', 'Hip X-rays, Templating THA')),
       table('Worked example', ['Step', 'Number', 'So'], [
         ['Marker', '25 mm looks 30 mm', 'Magnification 1.2'],
         ['Teardrop line to lesser trochanter', 'Good side 48, bad side 36 on film', '12 on film = leg is 10 mm short'],

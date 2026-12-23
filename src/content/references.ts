@@ -2602,6 +2602,21 @@ export const REFERENCES: Reference[] = [
     id: 'hkb-tka-techniques', short: 'Hip & Knee Book: TKA techniques', kind: 'reference', year: 2017,
     citation: 'TKA techniques chapter (approaches, balancing, patellar resurfacing, valgus knee). Parcells B. Hip & Knee Book (Arthroplasty Education Foundation), online teaching site; read for further reading only, not used as a source of facts here. Accessed 23 December 2026. All rights reserved by the site owner.',
     url: 'https://hipandkneebook.com/tka-techniques'
+  },
+  {
+    id: 'freitas-knee-atlas', short: 'Freitas: knee MRI anatomy atlas', kind: 'reference', year: 2021,
+    citation: 'Freitas A. MRI Knee Anatomy atlas: labelled normal sagittal, coronal and axial slices (freitasrad.net). Some slices are shown on the knee MRI pages with credit; the rest can be scrolled on the site. All rights reserved by the site owner. Accessed 23 December 2026.',
+    url: 'https://freitasrad.net/pages/atlas/Knee/knee.php'
+  },
+  {
+    id: 'freitas-knee-basic', short: 'Freitas: basic knee MRI', kind: 'reference', year: 2021,
+    citation: 'Freitas A. Basic Knee MRI: the four routine sequences and what each is for (freitasrad.net). Read for further reading only. All rights reserved by the site owner. Accessed 23 December 2026.',
+    url: 'https://freitasrad.net/pages/Basic_MSK_MRI/basic-knee-mri.php'
+  },
+  {
+    id: 'freitas-knee-checklist', short: 'Freitas: knee MRI checklist', kind: 'reference', year: 2021,
+    citation: 'Freitas A. Knee MRI Checklist, sequence based: pitfalls and associated findings for each structure (freitasrad.net). Read for further reading only; none of its list is copied here. All rights reserved by the site owner. Accessed 23 December 2026.',
+    url: 'https://freitasrad.net/pages/Knee/Knee_check.php'
   }
 ];
 
