@@ -258,7 +258,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-ac', 'AC joint: repair and reconstruction', 'Rockwood types, who needs surgery, acute repair in 2 weeks, graft reconstruction, rehab', 'scopy-ac-joint-guide']
     ]),
     cat('scopy-shoulder-after', 'Complications and rehab', [
-      ['scopy-s-complications', 'Shoulder arthroscopy: what can go wrong', 'Overall risks, position, heat and chondrolysis, nerve danger map, problems by operation', 'scopy-shoulder-complications-guide']
+      ['scopy-s-complications', 'Shoulder arthroscopy: what can go wrong', 'Overall risks, position, heat and chondrolysis, nerve danger map, problems by operation', 'scopy-shoulder-complications-guide'],
+      ['scopy-s-rehab', 'Shoulder rehab by operation', 'Cuff, subscapularis, patch, Bankart, Latarjet, posterior, biceps, SLAP, release and more in tables', 'scopy-rehab-shoulder-guide'],
+      ['scopy-s-throwing', 'The thrower: conditioning and return to throwing', 'Four phases, motion, shoulder blade, cuff, position sense, stepped throwing programme', 'scopy-throwing-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */

@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b22', date: '2026-12-24', kind: 'New topic', title: 'Shoulder arthroscopy: rehab by operation, and the thrower', text: 'One set of tables for the sling, motion, strength and sport after cuff, subscapularis, Bankart, Latarjet, posterior, biceps, SLAP and release operations, plus conditioning and the stepped throwing programme with the book tables.' },
   { id: 'n-2026-12-24-scopy-b21', date: '2026-12-24', kind: 'New topic', title: 'Shoulder arthroscopy: what can go wrong', text: 'Overall risks, positioning, heat and chondrolysis, a nerve danger map and the main problems after each shoulder operation, gathered from DeLee and AANA.' },
   { id: 'n-2026-12-24-trauma-koval', date: '2026-12-24', kind: 'New topic', title: 'Trauma: Handbook of Fractures cross-check', text: 'Proximal humerus, humeral shaft, clavicle and AC joint pages now list where the Handbook of Fractures 6e differs from McRae.', topic: 'trauma-prox-humerus-guide' },
   { id: 'n-2026-12-24-scopy-b20', date: '2026-12-24', kind: 'New topic', title: 'Shoulder arthroscopy: AC joint repair and reconstruction', text: 'Rockwood types, who needs surgery, acute arthroscopic repair within 2 weeks, graft reconstruction, rehab and complications, with 17 figures including arthroscopic views.' },
