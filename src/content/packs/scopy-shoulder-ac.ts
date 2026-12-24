@@ -54,7 +54,7 @@ export const scopyAcJoint = pack({
     'The coracoclavicular gap is 1.1 to 1.3 cm in ch. 7 and 13 to 15 mm on the Zanca view in ch. 8. We show both.',
     'Side-to-side gap increase that means a full tear: 40 to 50% (Bearden) or 25% (Rockwood and Young), both quoted in ch. 8.',
     'Ch. 8 puts the conoid ligament about 47 mm from the lateral end of the clavicle in the anatomy text and the conoid tunnel at 45 mm in the steps. We show the steps.',
-    'Calcific tendinitis is not in any of the books we opened, apart from a mention in the imaging chapters. It is not covered. The subacromial space is on its own page.',
+    'Calcific tendinitis now has its own page, from Randelli et al ch. 42. AANA Shoulder has no chapter on it.',
     'The rehab times are the chapter authors’ own plans, not a standard. Loss of reduction rates (30 to 89%) come from studies quoted in ch. 8 that we did not open.',
     'Implant names are left out on purpose. The book uses brand names for the buttons, tapes, cannula and screws.'
   ],

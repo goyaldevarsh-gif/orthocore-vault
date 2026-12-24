@@ -34,6 +34,7 @@ const PLACE = {
   scopyKneeAcl: ['Knee Arthroscopy / ACL surgery', 'Arthroscopy'],
   scopyKneeLigament: ['Knee Arthroscopy / PCL and multiligament', 'Arthroscopy'],
   scopyKneeCartilage: ['Knee Arthroscopy / Cartilage and OCD', 'Arthroscopy'],
+  scopyKneeFracture: ['Knee Arthroscopy / Fractures around the knee', 'Arthroscopy'],
   scopyKneePatella: ['Knee Arthroscopy / Patella and synovium', 'Arthroscopy'],
   scopyKneeAfter: ['Knee Arthroscopy / Complications and rehab', 'Arthroscopy'],
   scopyShoulderAnat: ['Shoulder Arthroscopy / Anatomy for the arthroscopist', 'Arthroscopy'],
