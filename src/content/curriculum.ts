@@ -301,6 +301,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-sh-dislo', 'Anterior shoulder dislocation: reduce gently, then check', 'Methods, nerves, surgery', 'trauma-shoulder-dislocation-guide'],
       ['trauma-t-sh-post', 'Posterior and inferior shoulder dislocation: do not miss', 'Light-bulb sign, axial view, luxatio erecta, scapula', 'trauma-shoulder-posterior-guide']
     ]),
+    cat('trauma-elbow', 'Elbow', [
+      ['trauma-t-dist-hum', 'Distal humerus fracture: two plates and early motion', 'Exam, X-ray lines, AO, plating', 'trauma-distal-humerus-guide'],
+      ['trauma-t-rad-head', 'Radial head and neck fracture', 'Mason, Essex-Lopresti, fix or replace', 'trauma-radial-head-guide'],
+      ['trauma-t-olecranon', 'Olecranon fracture', 'Mayo, tension band, plate', 'trauma-olecranon-guide'],
+      ['trauma-t-elbow-disl', 'Elbow dislocation and terrible triad', 'Reduction, coronoid, ligaments', 'trauma-elbow-dislocation-guide']
+    ]),
     cat('trauma-wrist', 'Wrist and carpus', [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
       ['trauma-t-dr-frac', 'Distal radius fracture: patterns and decisions', 'Colles, Smith, Barton, stability', 'trauma-dr-fracture-guide'],
