@@ -3,6 +3,7 @@ import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, tabl
 
 const U = (fig: string, page: string) => MCRAE_FIG(24, 'Upper limb paediatric trauma', fig, page);
 const L = (fig: string, page: string) => MCRAE_FIG(25, 'Lower limb paediatric trauma', fig, page);
+const T = (ch: number, title: string, what: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter ${ch} (${title}), ${what}, p. ${page}.`;
 
 export const traumaPaedsForearm = pack({
   id: 'trauma-paeds-forearm-guide', title: 'Child Forearm and Wrist: Both Bones, Monteggia, Distal Radius', place: 'traumaPaedsForearm', updated: '2026-12-24',
@@ -57,7 +58,7 @@ export const traumaPaedsForearm = pack({
         ['Under 5 years', '1 week', '3 weeks'],
         ['5 to 10 years', '1 week', '4 weeks'],
         ['Over 10 years', '1 week and 2 weeks', '6 weeks']
-      ], U('Table 24.1', '589')),
+      ], T(24, 'Upper limb paediatric trauma', 'Table 24.1', '589')),
       ifthen('Which one, and when', [
         ['Under 15 degrees, no malrotation, radial bow kept, over 2 years of growth left', 'Cast; accept off-ended if alignment and rotation are fine; greenstick: mould and cast', 'McRae ch. 24, non-operative.'],
         ['Displaced, closed injury', 'Closed reduction under general anaesthesia and moulded cast, films at 1 week', 'McRae ch. 24, closed reduction.'],
@@ -106,7 +107,7 @@ export const traumaPaedsForearm = pack({
         ['Under 5 years', '3 to 5 days', '3 weeks'],
         ['5 to 10 years', '3 to 5 days', '4 weeks'],
         ['Over 10 years', '3 to 5 days', '5 weeks']
-      ], U('Table 24.2', '594')),
+      ], T(24, 'Upper limb paediatric trauma', 'Table 24.2', '594')),
       ifthen('Which one, and when', [
         ['Minor buckle, no angulation', 'Removable splint 2 to 3 weeks; no formal follow-up', 'McRae ch. 24.'],
         ['Dorsal angulation up to 30 degrees (younger child), or SH II translation up to 50%', 'Colles-type cast; it will remodel', 'McRae ch. 24.'],
@@ -287,7 +288,7 @@ export const traumaPaedsFemur = pack({
         ['6 months to 4 years', 'Traction, early or delayed spica, (rarely external fixation)', '1 week per year of age'],
         ['4 to 11 years', 'Flexible nails; plating; (rarely external fixation)', 'Devices out after 9 months'],
         ['Over 11 years', 'Flexible nails; plate; lateral entry antegrade nail; external fixation', 'Devices out after 9 months']
-      ], L('Table 25.1', '603')),
+      ], T(25, 'Lower limb paediatric trauma', 'Table 25.1', '603')),
       ifthen('Which one, and when', [
         ['Under 6 months', 'Pavlik harness (2 to 3 weeks) or spica', 'McRae ch. 25.'],
         ['6 to 18 months and under 12 kg', 'Gallows traction 2 to 3 weeks; not for older or heavier children', 'McRae ch. 25.'],

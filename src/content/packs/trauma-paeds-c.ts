@@ -2,6 +2,7 @@ import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
 
 const L = (fig: string, page: string) => MCRAE_FIG(25, 'Lower limb paediatric trauma', fig, page);
+const T = (ch: number, title: string, what: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter ${ch} (${title}), ${what}, p. ${page}.`;
 
 export const traumaPaedsKnee = pack({
   id: 'trauma-paeds-knee-guide', title: 'Child Knee: Distal Femur, Patella, Tibial Tuberosity, Proximal Tibia', place: 'traumaPaedsKneeLeg', updated: '2026-12-24',
@@ -161,7 +162,7 @@ export const traumaPaedsTibiaAnkle = pack({
         ['Valgus', '10 degrees', '5 degrees'],
         ['Front or back angulation', '10 degrees', '5 degrees'],
         ['Rotation', '10 degrees', '5 degrees']
-      ], L('Table 25.3', '613')),
+      ], T(25, 'Lower limb paediatric trauma', 'Table 25.3', '613')),
       ifthen('Which one, and when', [
         ['Within the limits above', 'Long-leg cast 15 degrees knee flexion 2 to 4 weeks, then short-leg for a similar time; check rotation', 'McRae ch. 25.'],
         ['Angulation at the first review', 'Wedge the cast in the first 2 to 3 weeks, before callus forms', 'McRae ch. 25.'],

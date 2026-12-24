@@ -394,6 +394,17 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-paeds-tibia-ankle', 'Child tibia, ankle and foot: shaft, triplane, Tillaux', 'Cast limits, flexible nails, Dias-Tachdjian, CT', 'trauma-paeds-tibia-ankle-guide']
     ])
   ] },
+  { id: 'trauma-spine', group: 'trauma', no: '06', title: 'Spine', icon: 'Bone', categories: [
+    cat('trauma-spine-first', 'First Care and Cord Injury', [
+      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide']
+    ]),
+    cat('trauma-spine-cervical', 'Cervical Spine', [
+      ['trauma-t-spine-cervical', 'Cervical spine: atlas, axis, facet dislocation', 'Reading the film, Levine, Anderson-D Alonzo, hangman, Allen-Ferguson', 'trauma-spine-cervical-guide']
+    ]),
+    cat('trauma-spine-tl', 'Thoracolumbar Spine', [
+      ['trauma-t-spine-tl', 'Thoracolumbar fracture: AO types, TLICS, brace or surgery', 'A0 to A4, B1 to B3, C, N grade, TLICS', 'trauma-spine-thoracolumbar-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']
