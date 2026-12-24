@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b50', date: '2026-12-24', kind: 'New topic', title: 'Outer corner: Kim view and single sling', text: 'New part on the corner surgery page: LaPrade tunnel and angle numbers, the single fibular sling, rehab and fibular tunnel problems, beside the AANA chapter.' },
   { id: 'n-2026-12-24-scopy-b49', date: '2026-12-24', kind: 'New topic', title: 'ACL tunnels page: outside-in with remnant saving', text: 'New part on the ACL tunnels page: outside-in femoral tunnel, tibial landmark numbers, how to save the remnant, and why results are not proven better, beside AANA.' },
   { id: 'whatsnew-trauma-fixation', date: '2026-12-24', kind: 'New topic', title: 'Fixation principles', text: 'Four pages from McRae ch. 5: stability and implant choice, screws and the lag screw steps, plates, nails with fixators and tension band wiring, with 28 figures.', topic: 'trauma-fixation-stability-guide' },
   { id: 'n-2026-12-24-scopy-b48', date: '2026-12-24', kind: 'New topic', title: 'AC joint: sideways instability (ESSKA)', text: 'New part on the AC joint page: dynamic posterior translation with an X-ray figure, the 30% CC grouping, chronic-case plan and incidence figures, beside Rockwood and AANA.' },
