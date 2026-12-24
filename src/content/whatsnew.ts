@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b48', date: '2026-12-24', kind: 'New topic', title: 'AC joint: sideways instability (ESSKA)', text: 'New part on the AC joint page: dynamic posterior translation with an X-ray figure, the 30% CC grouping, chronic-case plan and incidence figures, beside Rockwood and AANA.' },
   { id: 'n-2026-12-24-scopy-b47', date: '2026-12-24', kind: 'New topic', title: 'HAGL: ESSKA view and repair indication', text: 'New part on the Bankart and HAGL page: how often, MRI limits, when to repair, anchor position and the low portal, beside the AANA chapter.' },
   { id: 'rehab-b5', date: '2026-12-24', kind: 'New tool', title: 'Rehab visit tracker and phase checklist', text: 'Log motion, girth, muscle grade and pain at each visit (stays on your phone, no names), and a checklist for moving to the next rehab phase.', topic: 'rehab-assess-guide' },
   { id: 'whatsnew-trauma-softtissue', date: '2026-12-24', kind: 'New topic', title: 'Soft tissue and nerve injury', text: 'Soft tissue (blisters, degloving, crush syndrome, 48 hour look, reconstructive ladder) and nerve injury (Seddon, unique tests, MRC grades, when to operate) with 20 McRae figures. Also fixes links to the pelvic ring page.', topic: 'trauma-soft-tissue-guide' },
