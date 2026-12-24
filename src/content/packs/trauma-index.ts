@@ -7,7 +7,7 @@ import { traumaOpenFracture } from './trauma-open-fracture';
 import { traumaCompartment } from './trauma-compartment';
 import { traumaLimbThreat } from './trauma-limb-threat';
 import { traumaReduction, traumaSlabUpper, traumaSlabLower } from './trauma-casts-a';
-import { traumaFullCast, traumaSling, traumaCastCare } from './trauma-casts-b';
+import { traumaFullCast, traumaSling, traumaCastCare, traumaTraction } from './trauma-casts-b';
 import { traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid } from './trauma-wrist';
 import { traumaProxHumerus, traumaHumeralShaft } from './trauma-humerus';
 import { traumaClavicle, traumaAcJoint } from './trauma-shoulder-girdle';
@@ -16,7 +16,7 @@ import { traumaClavicle, traumaAcJoint } from './trauma-shoulder-girdle';
 export const TRAUMA_PACKS: Pack[] = [
   traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
-  traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare,
+  traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
   traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint
 ];
