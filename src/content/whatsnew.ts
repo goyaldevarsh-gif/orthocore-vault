@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rehab-b4', date: '2026-12-24', kind: 'New topic', title: 'Normal range of motion, shoulder to ankle', text: 'One page with the normal range of motion for each joint as printed in Hoppenfeld, with the credited lists, to compare with the patient and the other side.', topic: 'rehab-rom-guide' },
   { id: 'rehab-b3', date: '2026-12-24', kind: 'New topic', title: 'Rehab after fractures: 8 pages', text: 'What to advise after clavicle, proximal humerus, distal radius, hip, femoral shaft, tibial plateau, tibial shaft and ankle fractures: sling and movement, weight-bearing by fixation, brace ranges and review weeks, from McRae and the Handbook of Fractures.', topic: 'rehab-fx-clavicle-guide' },
   { id: 'whatsnew-trauma-paeds-c', date: '2026-12-24', kind: 'New topic', title: 'Child knee, tibia, ankle and foot', text: 'Child knee (distal femur, patella, tibial tuberosity), tibia shaft, ankle (Dias-Tachdjian, Tillaux, triplane) and foot, with 11 more figures.', topic: 'trauma-paeds-knee-guide' },
   { id: 'n-2026-12-24-scopy-b45', date: '2026-12-24', kind: 'New topic', title: 'Stiff shoulder: ESSKA treatment ladder', text: 'New part on the stiff shoulder page: pain-predominant and stiffness-predominant treatment ladder, hydrodilatation and nerve block steps, risk factors and the differences from AANA and DeLee.' },

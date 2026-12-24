@@ -168,3 +168,88 @@ export const rehabAssess = pack({
     ] }
   ]
 });
+
+export const rehabRom = pack({
+  id: 'rehab-rom-guide', title: 'Normal Range of Motion: Shoulder to Ankle', place: 'rehabGait', updated: '2026-12-24',
+  summary: 'The normal range of motion for the shoulder, elbow, wrist, hip, knee, ankle and foot as printed in Hoppenfeld, to compare with the patient and the other side',
+  aliases: ['normal range of motion', 'ROM normal values', 'goniometry normal', 'shoulder abduction 180', 'knee flexion 135', 'ankle dorsiflexion 20', 'hip rotation range', 'rehab goals range of motion'],
+  badges: ['Hoppenfeld'],
+  basis: 'Hoppenfeld, Physical Examination of the Spine and Extremities: range of motion lists at the start of each joint chapter',
+  tagline: 'Know the number you are aiming for, but always compare with the other side first. Write the motion as an arc.',
+  stats: [
+    ['180\u00b0', 'Shoulder abduction (passive)', 'info', 'Hoppenfeld, shoulder chapter.'],
+    ['135\u00b0', 'Knee flexion; extension 0\u00b0', 'info', 'Hoppenfeld, knee chapter.'],
+    ['20\u00b0 / 50\u00b0', 'Ankle dorsiflexion / plantar flexion', 'info', 'Hoppenfeld, foot and ankle chapter.']
+  ],
+  look: [
+    ['Measure the other side first. Normal differs between people.', 'Hoppenfeld: compare with the opposite side.'],
+    ['Write active and passive motion separately. A gap between them points to weakness or a block.', 'Hoppenfeld lists active and passive range of motion tests for each joint.']
+  ],
+  act: [
+    ['Record each motion as an arc, for example knee 0\u201390\u00b0, with the date.', 'McRae ch. 5: restrictions are documented as an arc.'],
+    ['Use the values below as a goal, not a diagnosis: the same person may sit a little under or over.', 'Our reading: Hoppenfeld gives single typical values.']
+  ],
+  flags: [
+    ['A hard, springy block before the end of range is not a stiff joint. Think of a mechanical block.', 'Our reading of Hoppenfeld\u2019s elbow section on abrupt blockage.'],
+    ['Loss of extension of the knee or elbow matters more than a few degrees of flexion.', 'Our reading: DeLee ch. 37 makes full extension the first goal after elbow and knee surgery.']
+  ],
+  numbers: ['Hip: flexion 120\u00b0, extension 30\u00b0, abduction 45\u201350\u00b0', 'Elbow: flexion 135\u00b0+, extension 0\u20135\u00b0', 'Wrist: flexion 80\u00b0, extension 70\u00b0'],
+  key: [
+    ['Shoulder: abduction 180\u00b0 (2:1 glenohumeral to scapulothoracic), adduction 45\u00b0, flexion 90\u00b0, extension 45\u00b0, internal rotation 55\u00b0, external rotation 40\u201345\u00b0.', 'Hoppenfeld, shoulder chapter. These are the values listed by the book for the passive tests.'],
+    ['Knee: flexion 135\u00b0, extension 0\u00b0, internal and external rotation 10\u00b0 each.', 'Hoppenfeld, knee chapter.'],
+    ['Hip: flexion 120\u00b0, extension 30\u00b0, abduction 45\u201350\u00b0, adduction 20\u201330\u00b0, internal rotation 35\u00b0, external rotation 45\u00b0.', 'Hoppenfeld, hip chapter.']
+  ],
+  glance: [
+    cards('Aim for, as printed', ['ArrowUpRight', 'Shoulder', 'Abduction 180\u00b0, flexion 90\u00b0, rotation 55\u00b0 and 40\u201345\u00b0', 'info'], ['Activity', 'Elbow', 'Flexion 135\u00b0+, extension 0\u20135\u00b0, pro- and supination 90\u00b0', 'info'], ['Footprints', 'Hip and knee', 'Hip flexion 120\u00b0, knee flexion 135\u00b0 and extension 0\u00b0', 'info'], ['Footprints', 'Ankle', 'Dorsiflexion 20\u00b0, plantar flexion 50\u00b0', 'info']),
+    dodont(['Compare with the other side', 'Record active and passive separately', 'Write the motion as an arc'], ['Treat a single number as a limit', 'Mix methods between visits', 'Ignore a loss of extension'])
+  ],
+  mistakes: [
+    ['Chasing the book value in a patient whose other side is lower', 'Normal differs between people and with age.', 'Use the other side as the goal when it is normal.'],
+    ['Measuring with a different method each visit', 'You cannot tell change from method.', 'Same position and landmark each time.'],
+    ['Forgetting extension', 'A knee or elbow that cannot straighten loses function and is hard to recover later.', 'Measure extension first.']
+  ],
+  from: 'Hoppenfeld S. Physical Examination of the Spine and Extremities (1976), range of motion lists in the opening page of the shoulder, elbow, wrist and hand, hip, knee and foot and ankle chapters.',
+  refs: ['hoppenfeld-gait'],
+  verify: [
+    'Values are from a 1976 textbook and are typical values. Newer sources give ranges that differ a little. They are a goal, not a diagnosis.',
+    'Spine range of motion is not on this page: the spine chapters in the book do not give the numbers in the same list, so they are not included.',
+    'The elbow and wrist values come from the book\u2019s lists. The wrist and finger values are in the Detailed view.'
+  ],
+  parts: [
+    { id: 'table', title: 'The numbers, joint by joint', blocks: [
+      quickFig('rh-rom-hoppenfeld', 'Range of motion lists from the chapter openings, top to bottom: shoulder, elbow, hip, knee, foot and ankle.', 'Courtesy: Hoppenfeld S. Physical Examination of the Spine and Extremities (1976), chapter contents: shoulder p. 1, elbow p. 35, hip p. 143, knee p. 171, foot and ankle p. 197.'),
+      table('Typical range of motion', ['Joint', 'Motion', 'Value'], [
+        ['Shoulder', 'Abduction / adduction', '180\u00b0 / 45\u00b0'],
+        ['Shoulder', 'Flexion / extension', '90\u00b0 / 45\u00b0'],
+        ['Shoulder', 'Internal / external rotation', '55\u00b0 / 40\u201345\u00b0'],
+        ['Elbow', 'Flexion / extension', '135\u00b0+ / 0\u20135\u00b0'],
+        ['Forearm', 'Supination / pronation', '90\u00b0 / 90\u00b0'],
+        ['Hip', 'Flexion / extension', '120\u00b0 / 30\u00b0'],
+        ['Hip', 'Abduction / adduction', '45\u201350\u00b0 / 20\u201330\u00b0'],
+        ['Hip', 'Internal / external rotation', '35\u00b0 / 45\u00b0'],
+        ['Knee', 'Flexion / extension', '135\u00b0 / 0\u00b0'],
+        ['Knee', 'Internal / external rotation', '10\u00b0 / 10\u00b0'],
+        ['Ankle', 'Dorsiflexion / plantar flexion', '20\u00b0 / 50\u00b0'],
+        ['Foot', 'Subtalar inversion / eversion', '5\u00b0 / 5\u00b0'],
+        ['Foot', 'Forefoot adduction / abduction', '20\u00b0 / 10\u00b0'],
+        ['Great toe MTP', 'Flexion / extension', '45\u00b0 / 70\u201390\u00b0']
+      ], 'Source: Hoppenfeld, range of motion lists at the start of each joint chapter.')
+    ], more: [
+      table('Wrist and hand', ['Joint', 'Motion', 'Value'], [
+        ['Wrist', 'Flexion / extension', '80\u00b0 / 70\u00b0'],
+        ['Wrist', 'Ulnar / radial deviation', '30\u00b0 / 20\u00b0'],
+        ['Fingers MCP', 'Flexion / extension', '90\u00b0 / 30\u201345\u00b0'],
+        ['Fingers', 'Abduction / adduction', '20\u00b0 / 0\u00b0'],
+        ['Thumb', 'Palmar abduction / adduction', '70\u00b0 / 0\u00b0']
+      ], 'Source: Hoppenfeld, wrist and hand chapter opening list, p. 59.')
+    ] },
+    { id: 'use', title: 'How to use them', blocks: [
+      how(['Start with the other side', 'Measure it the same way.'], ['Measure the injured side', 'Active first, then passive.'], ['Write the arc', 'For example knee 0\u201390\u00b0, with date.'], ['Compare', 'With the other side, and with the book value only when the other side is also abnormal.']),
+      link('/tools/rehab-side-difference', 'Side-to-side difference tool', 'Injured against other side')
+    ] },
+    { id: 'links', title: 'Where this fits', blocks: [
+      link('/topic/rehab-assess-guide', 'Muscle power and what to record', 'The rest of the visit record'),
+      link('/topic/rehab-orders-guide', 'Rehab orders', 'Write the allowed arc')
+    ] }
+  ]
+});
