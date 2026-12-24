@@ -1,0 +1,19 @@
+import type { Pack } from './kit';
+import { traumaPrimarySurvey } from './trauma-primary-survey';
+import { traumaShock } from './trauma-shock';
+import { traumaSecondarySurvey } from './trauma-secondary-survey';
+import { traumaPelvisBleed } from './trauma-pelvis-bleed';
+import { traumaOpenFracture } from './trauma-open-fracture';
+import { traumaCompartment } from './trauma-compartment';
+import { traumaLimbThreat } from './trauma-limb-threat';
+import { traumaReduction, traumaSlabUpper, traumaSlabLower } from './trauma-casts-a';
+import { traumaFullCast, traumaSling, traumaCastCare } from './trauma-casts-b';
+import { traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid } from './trauma-wrist';
+
+/** Trauma pages. Add new trauma packs here (kept apart from index.ts so parallel threads do not collide). */
+export const TRAUMA_PACKS: Pack[] = [
+  traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
+  traumaOpenFracture, traumaCompartment, traumaLimbThreat,
+  traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare,
+  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid
+];
