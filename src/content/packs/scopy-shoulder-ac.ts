@@ -1,6 +1,7 @@
 import { cards, dodont, facts, fig, how, link, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
-import { AANA_SHOULDER_FIG as AA } from '../courtesy';
+import { AANA_SHOULDER_FIG as AA, RANDELLI_FIG } from '../courtesy';
 
+const R50 = (f: string, pg: string) => RANDELLI_FIG(50, 'Kraus N, Scheibel M', f, pg);
 const A7 = (f: string, pg: string) => AA(7, 'Bottoni CR, Krul KP', f, pg);
 const A8 = (f: string, pg: string, savoie = false) => AA(8, 'Rush LN, O’Brien MJ, Savoie FH III', f, pg) + (savoie ? ' Reprinted in the book with permission from Felix H. Savoie III, MD.' : '');
 
@@ -9,7 +10,7 @@ export const scopyAcJoint = pack({
   id: 'scopy-ac-joint-guide', title: 'AC Joint: Repair and Reconstruction', place: 'scopyShoulderAc', updated: '2026-12-24',
   summary: 'Rockwood types, who needs surgery, acute arthroscopic repair within 2 weeks, graft reconstruction after that, rehab and complications',
   aliases: ['AC joint', 'acromioclavicular', 'acromioclavicular dislocation', 'AC separation', 'shoulder separation', 'Rockwood classification', 'coracoclavicular ligament', 'CC ligament reconstruction', 'ACCR', 'suture button', 'hook plate', 'Weaver-Dunn', 'distal clavicle excision', 'Zanca view', 'shrug test', 'high riding clavicle'],
-  badges: ['AANA Shoulder ch. 7 and 8'],
+  badges: ['AANA Shoulder ch. 7 and 8', 'Randelli ch. 50'],
   basis: 'AANA The Shoulder ch. 7 (Bottoni, Krul: acute AC joint repair) and ch. 8 (Rush, O’Brien, Savoie: reconstruction with allograft or autograft)',
   tagline: 'Types I and II heal in a sling or brace. Types IV to VI need surgery. Type III is a judgement call, and most do well without an operation.',
   stats: [
@@ -48,8 +49,10 @@ export const scopyAcJoint = pack({
     ['Loading the arm early', 'The clavicle moves with the scapula. Pushing up from a chair puts the full load on the repair.', 'Sling for 6 weeks, pendulums only, no active lifting (AANA ch. 7).']
   ],
   from: 'AANA The Shoulder ch. 7 (Bottoni CR, Krul KP); AANA The Shoulder ch. 8 (Rush LN, O’Brien MJ, Savoie FH III).',
-  refs: ['aana-shoulder-ch7', 'aana-shoulder-ch8'],
+  refs: ['aana-shoulder-ch7', 'aana-shoulder-ch8', 'randelli-2016-ch50'],
   verify: [
+    'Randelli ch. 50 adds the sideways (horizontal) instability of the clavicle (dynamic posterior translation) and a new grouping by CC distance difference above or below 30%. AANA ch. 7 and 8 use Rockwood. The Randelli grouping is the authors’ own, based partly on unpublished data, and is not a standard. Rockwood stays the main system here.',
+    'Type III: Randelli ch. 50 says there is no level I evidence for surgery or not, and quotes Smith (better look, longer sick leave, no other difference) and Korsten (8 studies, better scores but more complications). We did not open those papers.',
     'DeLee & Drez (the copy we have) has no chapter on AC joint arthroscopy. This page uses AANA ch. 7 and 8 only, so two chapters from one book.',
     'The coracoclavicular gap is 1.1 to 1.3 cm in ch. 7 and 13 to 15 mm on the Zanca view in ch. 8. We show both.',
     'Side-to-side gap increase that means a full tear: 40 to 50% (Bearden) or 25% (Rockwood and Young), both quoted in ch. 8.',
@@ -195,6 +198,23 @@ export const scopyAcJoint = pack({
       fig('scopy-sh-aa8_9', 'A hook plate with an allograft looped through it and around the coracoid.', A8('8-9', '90')),
       remember(['Reduce, tunnel, pass, tension, fix', 'The graft steps.']),
       pearl('Space the clavicle tunnels 20 to 25 mm apart. The outer tunnel should be no closer than 15 to 20 mm to the lateral edge, or the clavicle can break (AANA ch. 8).')
+    ] },
+    { id: 'esske', title: 'The ESSKA view: sideways instability', blocks: [
+      quickFig('scopy-rand50_2', 'Axillary or Alexander views, healthy side on the left of each pair. (a) Stable, no posterior translation. (b) Partial: the clavicle overlaps the acromion less. (c) Complete: no overlap, the clavicle sits behind the acromion by more than a shaft width.', R50('50.2', '617')),
+      table('Randelli ch. 50 beside AANA ch. 7 and 8', ['Point', 'AANA first', 'Randelli ch. 50 (Kraus, Scheibel)'], [
+        ['Grading', 'Rockwood I to VI.', 'Rockwood by CC distance on bilateral stress views with 10 kg: I and II 0 to 25%, III 25 to 100%, V over 100%. Adds dynamic posterior translation, graded none, partial or complete.'],
+        ['New grouping', 'Not in AANA.', 'Type I: CC difference under 30%. Type II: over 30%. Each split into A (none or partial translation) and B (complete translation).'],
+        ['Why add it', '—', 'Complete translation did worse after surgery, whatever the CC distance. Under 30% did better than over 30%, while types III and V did not differ.'],
+        ['Chronic', 'Reconstruct with a graft.', 'Try 3 to 6 months of shoulder-blade muscle training first. Resect the lateral clavicle if secondary arthritis is the main problem. High-grade chronic cases need a graft because the healing capacity is poor. Treat the sideways part as well.'],
+        ['Fixation', 'Anchors or graft options.', 'Hook plate or wires (AC), screw or loop (CC). Two pulley-like button implants are stronger than one in the lab, and a cerclage around the AC adds sideways stability. The brand names in the chapter are left out here.']
+      ], 'Source: AANA Shoulder ch. 7 and 8; Randelli ch. 50.'),
+      facts(
+        ['AC injuries are up to 12% of shoulder girdle injuries, 1.8 per 1,000 a year in the general population, and up to 9.2 per 1,000 person-years in young athletes. Lost time averages 18 days for low grade and 64 days for high grade.', 'Randelli ch. 50.'],
+        ['Return to work: manual workers 4 to 8 weeks after a minor injury, desk work 1 to 2 weeks. After surgery up to 12 weeks.', 'Randelli ch. 50.'],
+        ['No AC provocation test has proven diagnostic accuracy. Check for the sideways clavicle shift by fixing the acromion and moving the clavicle front to back, and compare with the other side.', 'Randelli ch. 50.'],
+        ['Arthroscopy shows other joint problems in up to 30% of patients. Nobody has shown that treating them helps.', 'Randelli ch. 50.'],
+        ['In one comparison, the hook plate needed removal and a second sick leave, so the arthroscopic double-button method came out better. Hook plates can also cause acromial bone loss or fracture.', 'Randelli ch. 50, quoting Jensen.']
+      )
     ] },
     { id: 'after', title: 'After surgery and complications', blocks: [
       table('Rehab', ['When', 'Acute repair (ch. 7)', 'Graft reconstruction (ch. 8)'], [

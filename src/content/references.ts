@@ -2404,6 +2404,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Seil R, Mouton C. Ramp lesions. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 18, pp. 217–226.'
   },
   {
+    id: 'kim-2021-ch9', short: 'Kim (ed), Knee Arthroscopy, ch. 9 (outside-in ACLR with remnant)', kind: 'textbook', year: 2021,
+    citation: 'Kim JM, Kim JG. Surgical techniques of anterior cruciate ligament reconstruction, C. Outside-in with remnant preservation technique. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 9, pp 91-103.'
+  },
+  {
     id: 'kim-2021-ch10', short: 'Kim (ed), Knee Arthroscopy, ch. 10 (ALL)', kind: 'textbook', year: 2021,
     citation: 'Delaloye J-R, Murar J, Pioger C, Franck F, Vieira TD, Sonnery-Cottet B. The role of anterolateral ligament reconstruction in anterior instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 10, pp. 105–119. doi:10.1007/978-981-15-8191-5_10'
   },
@@ -2686,6 +2690,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'randelli-2016-ch38', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 38 (HAGL lesions)', kind: 'textbook', year: 2016,
     citation: 'Proier P, Buchmann S, Imhoff A. Humeral avulsion of the glenohumeral ligament lesion (aHAGL and pHAGL): current concepts in treatment and management. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 38, from p. 499.'
+  },
+  {
+    id: 'randelli-2016-ch50', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 50 (AC joint)', kind: 'textbook', year: 2016,
+    citation: 'Kraus N, Scheibel M. AC joint pathology and instability. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 50, from p. 615.'
   },
   {
     id: 'randelli-2016-ch26', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 26 (PCL tear)', kind: 'textbook', year: 2016,
