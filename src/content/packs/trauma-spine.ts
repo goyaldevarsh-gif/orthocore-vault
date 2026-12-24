@@ -297,7 +297,7 @@ export const traumaSpineThoracolumbar = pack({
         ['Coccyx fracture', 'No X-ray needed; reassurance and analgesia; coccygectomy only for rare intractable pain', 'McRae ch. 14.'],
         ['Sacral fracture', 'Often missed and part of the pelvic ring: see the pelvis page', 'McRae ch. 14.']
       ]),
-      link('/topic/trauma-pelvis-ring-guide', 'Pelvic ring')
+      link('/topic/trauma-pelvic-ring-guide', 'Pelvic ring')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c14'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

@@ -405,6 +405,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-spine-tl', 'Thoracolumbar fracture: AO types, TLICS, brace or surgery', 'A0 to A4, B1 to B3, C, N grade, TLICS', 'trauma-spine-thoracolumbar-guide']
     ])
   ] },
+  { id: 'trauma-softtissue', group: 'trauma', no: '07', title: 'Soft Tissue and Nerve', icon: 'Bone', categories: [
+    cat('trauma-st-skin', 'Soft Tissue Injury', [
+      ['trauma-t-soft-tissue', 'Soft tissue: blisters, degloving, crush, cover', 'Skin signs, crush syndrome, 48 hour look, reconstructive ladder', 'trauma-soft-tissue-guide']
+    ]),
+    cat('trauma-st-nerve', 'Nerve Injury', [
+      ['trauma-t-nerve', 'Nerve injury: Seddon, unique tests, when to operate', 'Neurapraxia to neurotmesis, MRC grades, radial palsy, timing', 'trauma-nerve-injury-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']

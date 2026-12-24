@@ -229,7 +229,7 @@ export const traumaPaedsHip = pack({
         ['Complications: avascular necrosis (50% of unstable slips), chondrolysis from a screw in the joint, subtrochanteric fracture from a low entry, loss of fixation, early arthritis.', 'McRae ch. 25.'],
         ['There is no role for non-operative treatment: further slip is a real risk.', 'McRae ch. 25, non-operative.']
       ),
-      link('/topic/trauma-pelvis-ring-guide', 'Pelvis (triradiate cartilage injuries)')
+      link('/topic/trauma-pelvic-ring-guide', 'Pelvis (triradiate cartilage injuries)')
     ] }
   ]
 });
