@@ -381,6 +381,13 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-paeds-elbow', 'Elbow', [
       ['trauma-t-paeds-sc', 'Supracondylar fracture in a child', 'Gartland, hand colour, reduction and pinning, complications', 'trauma-paeds-supracondylar-guide'],
       ['trauma-t-paeds-elbow', 'Child elbow: condyle, epicondyle, radial neck', 'Weiss, Roberts manoeuvre, Metaizeau, dislocation', 'trauma-paeds-elbow-guide']
+    ]),
+    cat('trauma-paeds-forearm', 'Forearm and Wrist', [
+      ['trauma-t-paeds-forearm', 'Child forearm and wrist: both bones, Monteggia, distal radius', 'Cast or flexible nail, follow-up by age, buckle, k-wire', 'trauma-paeds-forearm-guide']
+    ]),
+    cat('trauma-paeds-lower', 'Hip and Femur', [
+      ['trauma-t-paeds-hip', 'Child hip: fracture, dislocation, slipped epiphysis', 'Delbet, spica or screws, Loder, Southwick, opposite hip', 'trauma-paeds-hip-guide'],
+      ['trauma-t-paeds-femur', 'Child femoral shaft: spica, nails or plate by age', 'Pavlik, gallows, TENS, bridge plate, acceptable limits', 'trauma-paeds-femur-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
