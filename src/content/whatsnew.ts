@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'mbd-b5', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: spondyloarthritis, psoriatic and reactive arthritis, JIA, lupus', text: 'Ankylosing spondylitis with wall test, X-ray and osteotomy figures; psoriatic, reactive and bowel arthritis; juvenile arthritis and lupus. New tools: ASAS axial SpA and CASPAR criteria.', topic: 'mbd-spondyloarthritis-guide' },
   { id: 'mbd-b4', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: rickets, osteomalacia, high calcium, kidney bone disease, Paget', text: 'Four pages from Apley ch. 7 with Looser zone, hyperparathyroid and Paget figures; calcium × phosphate tool and two checklists.', topic: 'mbd-rickets-osteomalacia-guide' },
   { id: 'mbd-b3', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: rheumatoid neck and antirheumatic drugs before surgery', text: 'Atlantoaxial subluxation and basilar invagination (Ranawat, Redlund-Johnell, Clark) with a check tool, and which rheumatic drugs to continue or hold before joint replacement, with a checklist.', topic: 'mbd-ra-neck-guide' },
   { id: 'mbd-b2', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: hot joint, gout, pseudogout, rheumatoid arthritis', text: 'Septic versus crystal versus inflammatory joint, gout, CPPD and calcific shoulder, rheumatoid arthritis. New tools: ACR/EULAR 2010 RA and 2015 gout classification, CDAI and SDAI, and a hot joint checklist.', topic: 'mbd-ra-guide' },

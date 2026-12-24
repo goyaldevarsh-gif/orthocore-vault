@@ -651,6 +651,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['mbd-t-ckd', 'Kidney disease and bone (CKD-MBD)', 'Three bone patterns, DXA limits, drugs when kidney is poor', 'mbd-ckd-mbd-guide'],
       ['mbd-t-paget', 'Paget disease of bone', 'Stages, X-ray, ALP, fractures, sarcoma, surgery', 'mbd-paget-guide']
     ])
+  ] },
+  { id: 'mbd-spa', group: 'metabolic', no: '05', title: 'Spondyloarthritis, Juvenile and Connective Tissue Disease', icon: 'Bone', categories: [
+    cat('mbd-spa-core', 'Spondyloarthritis and psoriatic arthritis', [
+      ['mbd-t-spa', 'Ankylosing spondylitis and axial spondyloarthritis', 'Inflammatory back pain, wall test, X-ray, ASAS and New York criteria, fracture, osteotomy', 'mbd-spondyloarthritis-guide'],
+      ['mbd-t-psa', 'Psoriatic, reactive and bowel-related arthritis', 'CASPAR, mutilans, hot joint after infection, Crohn hip and psoas', 'mbd-psoriatic-reactive-guide']
+    ]),
+    cat('mbd-jia-core', 'Juvenile arthritis and lupus', [
+      ['mbd-t-jia', 'Juvenile arthritis and lupus', 'Four JIA types, eyes, airway, splints and surgery; SLE and avascular necrosis', 'mbd-jia-ctd-guide']
+    ])
   ] }
 ];
 
