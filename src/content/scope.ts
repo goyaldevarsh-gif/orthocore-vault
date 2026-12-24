@@ -20,7 +20,7 @@ export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 
   // trauma tools, brought back Dec 2026 (each checked, see `check` on the tool)
   'mess', 'gustilo', 'compartment', 'nhfs', 'lrinec', 'kocher', 'ottawa-ankle', 'ottawa-knee', 'c-spine', 'tad', 'drf-check', 'tlics', 'asia', 'sins', 'mirels', 'cts6', 'beighton',
   // sports medicine tools
-  'limb-symmetry',
+  'limb-symmetry', 'lysholm-score', 'score-change',
   // rehabilitation tools
   'rehab-weight-bearing', 'rehab-side-difference']);
 export const LIVE_PATHWAY_IDS: ReadonlySet<string> = new Set(['knee-surgery-pathway', 'hip-pain-pathway', 'hip-oa-treatment', 'avn-pathway']);

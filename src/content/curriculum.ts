@@ -440,6 +440,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['sports-t-heat', 'Exertional heat illness', 'Exhaustion, heat stroke, low sodium, rhabdomyolysis', 'sports-heat-illness-guide']
     ])
   ] },
+  { id: 'sports-scores', group: 'sports', no: '06', title: 'Key Scores and Tests', icon: 'Medal', categories: [
+    cat('sports-scores-knee', 'Knee scores and change', [
+      ['sports-t-knee-scores', 'Knee scores: Lysholm, Tegner, IKDC, KOOS and more', 'Which one, and when; full Lysholm and Tegner tables; MCID and MDC', 'sports-knee-scores-guide']
+    ])
+  ] },
   { id: 'rehab-foundations', group: 'rehab', no: '01', title: 'Foundations of Rehabilitation', icon: 'Accessibility', categories: [
     cat('rehab-principles', 'Principles, phases and orders', [
       ['rehab-t-phases', 'Phases of rehabilitation: acute to return to activity', 'Four phases, the goals of each, and the rule for joint function', 'rehab-phases-guide'],
