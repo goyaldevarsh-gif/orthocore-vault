@@ -322,7 +322,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
       ['trauma-t-dr-frac', 'Distal radius fracture: patterns and decisions', 'Colles, Smith, Barton, stability', 'trauma-dr-fracture-guide'],
       ['trauma-t-dr-treat', 'Distal radius: cast, wires, plate, fixator', 'What each option offers', 'trauma-dr-treatment-guide'],
-      ['trauma-t-scaphoid', 'Scaphoid fracture and the clinical scaphoid', 'Examination, views, MRI, who needs a screw', 'trauma-scaphoid-guide']
+      ['trauma-t-scaphoid', 'Scaphoid fracture and the clinical scaphoid', 'Examination, views, MRI, who needs a screw', 'trauma-scaphoid-guide'],
+      ['trauma-t-perilunate', 'Carpal instability and perilunate dislocation', 'Terry Thomas, DISI, Mayfield, Tavernier', 'trauma-perilunate-guide'],
+      ['trauma-t-ctr', 'Acute carpal tunnel, hamate and other carpal injuries', 'Split the cast, decompression, hook of hamate, De Quervain', 'trauma-carpal-tunnel-guide']
     ])
   ] }
 ];
