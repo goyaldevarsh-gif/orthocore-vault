@@ -243,7 +243,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('scopy-shoulder-instab', 'Instability surgery', [
       ['scopy-s-instab-choose', 'Front instability: choosing the operation', 'Age, ISIS score, bone loss, glenoid track, the plan by group', 'scopy-instability-choose-guide'],
-      ['scopy-s-instab-repair', 'Arthroscopic Bankart repair and HAGL', 'Portals, freeing the capsule, anchors low to high, interval, HAGL, rehab', 'scopy-instability-repair-guide']
+      ['scopy-s-instab-repair', 'Arthroscopic Bankart repair and HAGL', 'Portals, freeing the capsule, anchors low to high, interval, HAGL, rehab', 'scopy-instability-repair-guide'],
+      ['scopy-s-instab-remplissage', 'Remplissage, failed Bankart and bone procedures', 'Filling the Hill-Sachs, why a Bankart fails, bone block and Latarjet principles', 'scopy-remplissage-bone-guide'],
+      ['scopy-s-instab-posterior', 'Posterior instability and MDI', 'Kim lesions, posterior labral repair, Beighton, plication, rehab', 'scopy-posterior-mdi-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */
