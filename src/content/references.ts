@@ -2358,6 +2358,22 @@ export const REFERENCES: Reference[] = [
     citation: 'Song G-Y, Feng H. High-grade pivot injuries and quantitative evaluation of degree of instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 6, pp. 65–73. doi:10.1007/978-981-15-8191-5_6'
   },
   {
+    id: 'kim-2021-ch19', short: 'Kim (ed), Knee Arthroscopy, ch. 19 (root tear: epidemiology)', kind: 'textbook', year: 2021,
+    citation: 'Min B, Park DY. Root tear: epidemiology, pathophysiology, and prognosis. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 19, from p. 229.'
+  },
+  {
+    id: 'kim-2021-ch20', short: 'Kim (ed), Knee Arthroscopy, ch. 20 (root tear: surgery)', kind: 'textbook', year: 2021,
+    citation: 'Chung KS. Root tear: surgical treatment and results. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 20, from p. 235.'
+  },
+  {
+    id: 'kim-2021-ch17', short: 'Kim (ed), Knee Arthroscopy, ch. 17 (discoid lateral meniscus)', kind: 'textbook', year: 2021,
+    citation: 'Ahn JH, Lee SH. Discoid lateral meniscus. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 17, from p. 201.'
+  },
+  {
+    id: 'kim-2021-ch18', short: 'Kim (ed), Knee Arthroscopy, ch. 18 (ramp lesions)', kind: 'textbook', year: 2021,
+    citation: 'Seil R, Mouton C. Ramp lesions. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 18, pp. 217–226.'
+  },
+  {
     id: 'kim-2021-ch10', short: 'Kim (ed), Knee Arthroscopy, ch. 10 (ALL)', kind: 'textbook', year: 2021,
     citation: 'Delaloye J-R, Murar J, Pioger C, Franck F, Vieira TD, Sonnery-Cottet B. The role of anterolateral ligament reconstruction in anterior instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 10, pp. 105–119. doi:10.1007/978-981-15-8191-5_10'
   },
