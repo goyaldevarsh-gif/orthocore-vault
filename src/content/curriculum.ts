@@ -643,6 +643,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['mbd-t-ra-neck', 'Rheumatoid neck: atlantoaxial subluxation and basilar invagination', 'Ranawat, Redlund-Johnell, Clark, McGregor; when to image', 'mbd-ra-neck-guide'],
       ['mbd-t-periop-drugs', 'Antirheumatic drugs around joint replacement', 'Continue, hold and restart; steroid rule; ACR/AAHKS 2022', 'mbd-periop-drugs-guide']
     ])
+  ] },
+  { id: 'mbd-mineral', group: 'metabolic', no: '04', title: 'Rickets, Hypercalcaemia and Bone Disease', icon: 'Bone', categories: [
+    cat('mbd-mineral-core', 'Mineral and bone disorders', [
+      ['mbd-t-rickets', 'Rickets and osteomalacia', 'Looser zones, osteomalacia vs osteoporosis, hypophosphataemic forms', 'mbd-rickets-osteomalacia-guide'],
+      ['mbd-t-hypercalc', 'High calcium and hyperparathyroidism', 'Cause path, phalangeal erosions, hungry bone', 'mbd-hypercalcaemia-hpt-guide'],
+      ['mbd-t-ckd', 'Kidney disease and bone (CKD-MBD)', 'Three bone patterns, DXA limits, drugs when kidney is poor', 'mbd-ckd-mbd-guide'],
+      ['mbd-t-paget', 'Paget disease of bone', 'Stages, X-ray, ALP, fractures, sarcoma, surgery', 'mbd-paget-guide']
+    ])
   ] }
 ];
 
