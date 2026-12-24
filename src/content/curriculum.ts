@@ -381,6 +381,13 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-paeds-elbow', 'Elbow', [
       ['trauma-t-paeds-sc', 'Supracondylar fracture in a child', 'Gartland, hand colour, reduction and pinning, complications', 'trauma-paeds-supracondylar-guide'],
       ['trauma-t-paeds-elbow', 'Child elbow: condyle, epicondyle, radial neck', 'Weiss, Roberts manoeuvre, Metaizeau, dislocation', 'trauma-paeds-elbow-guide']
+    ]),
+    cat('trauma-paeds-forearm', 'Forearm and Wrist', [
+      ['trauma-t-paeds-forearm', 'Child forearm and wrist: both bones, Monteggia, distal radius', 'Cast or flexible nail, follow-up by age, buckle, k-wire', 'trauma-paeds-forearm-guide']
+    ]),
+    cat('trauma-paeds-lower', 'Hip and Femur', [
+      ['trauma-t-paeds-hip', 'Child hip: fracture, dislocation, slipped epiphysis', 'Delbet, spica or screws, Loder, Southwick, opposite hip', 'trauma-paeds-hip-guide'],
+      ['trauma-t-paeds-femur', 'Child femoral shaft: spica, nails or plate by age', 'Pavlik, gallows, TENS, bridge plate, acceptable limits', 'trauma-paeds-femur-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
@@ -469,10 +476,16 @@ export const CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'rehab-by-region', group: 'rehab', no: '03', title: 'Rehab by Region and Pathology', icon: 'Stethoscope', categories: [
     cat('rehab-path-upper', 'Upper limb', [
-      ['rehab-t-path-shoulder', 'What to advise after shoulder surgery or injury', 'Cuff, SLAP, anterior and posterior stabilisation, non-operative: restrictions, week by week, what to prescribe', 'rehab-path-shoulder-guide']
+      ['rehab-t-path-cuff', 'Rotator cuff repair', 'Passive first, week 6 motion, month 4 strength', 'rehab-path-cuff-guide'],
+      ['rehab-t-path-slap', 'SLAP repair', 'No biceps, under 90 degrees, week 8 and 12 goals', 'rehab-path-slap-guide'],
+      ['rehab-t-path-bankart', 'Anterior stabilisation (Bankart)', 'External rotation limits by week', 'rehab-path-bankart-guide'],
+      ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
+      ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
-      ['rehab-t-path-knee', 'What to advise after knee surgery or injury', 'ACL, PCL, patellofemoral pain: weight-bearing, brace, exercises to choose and avoid', 'rehab-path-knee-guide']
+      ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
+      ['rehab-t-path-pcl', 'PCL reconstruction', 'Locked brace, quadriceps, 0 to 60 degrees', 'rehab-path-pcl-guide'],
+      ['rehab-t-path-pfps', 'Patellofemoral pain', 'Hip, trunk and quadriceps together', 'rehab-path-patellofemoral-guide']
     ])
   ] }
 ];
