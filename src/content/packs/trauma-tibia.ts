@@ -1,0 +1,246 @@
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+
+const C = (fig: string, page: string) => MCRAE_FIG(20, 'Tibia', fig, page);
+
+export const traumaTibialPlateau = pack({
+  id: 'trauma-tibial-plateau-guide', title: 'Tibial Plateau Fracture', place: 'traumaTibia', updated: '2026-12-24',
+  summary: 'Tibial plateau fracture: Schatzker and three-column, lipohaemarthrosis, CT, compartment syndrome, approaches, percutaneous screws, buttress plates, double plating, spanning fixator',
+  aliases: ['tibial plateau', 'Schatzker', 'bicondylar plateau', 'split depression', 'lipohaemarthrosis', 'three column', 'posteromedial approach', 'anterolateral approach', 'dead bone sandwich', 'B3.3', 'plateau buttress plate', 'raft screws', 'knee spanning external fixator'],
+  badges: ['McRae ch. 20', 'Handbook ch. 36'],
+  basis: 'McRae 4e ch. 20 (Tibial plateau fractures) and Handbook of Fractures 6e ch. 36',
+  tagline: 'Restore the joint surface and the limb axis, and protect the soft tissues. Image with CT, then choose the approach by the fracture column.',
+  stats: [
+    ['Over 2 mm', 'Articular step or gap widely regarded as the limit (Handbook: over 2 mm to 1 cm is quoted)', 'op', 'McRae ch. 20; Handbook ch. 36.'],
+    ['Up to 30%', 'Cruciate or collateral ligament injury; meniscal tears up to 50% (Handbook)', 'warn', 'Handbook ch. 36.'],
+    ['Under 5%', 'Later knee replacement after skilful fixation', 'info', 'McRae ch. 20.'],
+    ['8 to 12 weeks', 'Protected weight-bearing after plating (Handbook)', 'op', 'Handbook ch. 36.']
+  ],
+  look: [
+    ['Bimodal: high energy in the young, insufficiency fracture in the old. A blow on the outer side of the knee in sport is common.', 'McRae ch. 20.'],
+    ['Swollen knee, tender proximal tibia, bruising developing; check the soft tissue envelope.', 'McRae ch. 20, clinical features.'],
+    'Think compartment syndrome and popliteal artery injury after high energy'
+  ],
+  act: [
+    ['AP and lateral knee; a fat-fluid level on the lateral view proves an intra-articular fracture.', 'McRae ch. 20.'],
+    ['CT for nearly every complex fracture; MRI when ligament or meniscal injury is expected.', 'McRae ch. 20; Handbook ch. 36.'],
+    ['Above-knee backslab if realigned, otherwise a removable extension splint; refer all to orthopaedics.', 'McRae ch. 20.']
+  ],
+  flags: [
+    ['High-energy type VI fractures carry the most compartment syndrome and wound problems.', 'McRae ch. 20, complications.'],
+    ['Handbook: medial plateau fractures are often spontaneously reduced knee dislocations; check the artery.', 'Handbook ch. 36.']
+  ],
+  numbers: ['Schatzker I to III low energy, IV to VI high energy (Handbook)', 'Lateral plateau fractures 55% to 70%', 'Never excise the meniscus to gain exposure (Handbook)'],
+  key: [
+    ['Restoring coronal alignment and axial stability has the greatest effect on outcome.', 'McRae ch. 20, operative.'],
+    ['Plating both condyles through one midline incision strips both flaps: the "dead bone sandwich".', 'McRae ch. 20, key point.'],
+    ['Most fractures that look like type III on X-ray are really type II on CT.', 'McRae ch. 20, Schatzker classification.']
+  ],
+  glance: [
+    cards('Schatzker', ['I', 'Lateral split', 'Young, valgus', 'info'], ['II', 'Lateral split-depression', 'Most common', 'warn'], ['III', 'Lateral depression', 'Rare, fragile bone', 'info'], ['IV', 'Medial plateau', 'High energy, varus', 'warn'], ['V and VI', 'Bicondylar', 'VI: metaphysis separated', 'op']),
+    sequence('Plateau fracture', 'X-ray, lipohaemarthrosis', 'CT and neurovascular check', 'Backslab, admit', 'Swelling down: plan approach', 'Fix, early motion, protect load'),
+    dodont(['Get a CT', 'Choose the approach by column', 'Check for compartment syndrome'], ['Excise the meniscus for exposure', 'Plate both sides through one midline cut', 'Treat a young plateau without a ligament exam'])
+  ],
+  mistakes: [
+    ['Fixing a bicondylar fracture through one midline incision', 'Both skin flaps are stripped and wounds break down.', 'Use separate posteromedial and anterolateral incisions (McRae ch. 20).'],
+    ['Skipping the posterior column', 'Posteromedial fragments are missed on AP and lateral films.', 'Read the CT with the three-column concept (McRae ch. 20).'],
+    ['Operating on swollen skin', 'Wound dehiscence and infection follow.', 'Use a spanning fixator and wait for the skin (McRae ch. 20; Handbook ch. 36).']
+  ],
+  from: 'McRae 4e ch. 20; Handbook of Fractures 6e ch. 36.',
+  refs: ['mcrae4-c20', 'koval-hof6'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 20 and Handbook of Fractures 6e ch. 36 were used. They give different acceptable articular depression (2 mm in McRae; 2 mm to 1 cm in the Handbook) and different weight-bearing times; both are shown.'],
+  parts: [
+    { id: 'classify', title: 'Classify', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
+      quickFig('tr-tb-schatzker', 'Schatzker classification of tibial plateau fractures (I to VI) with radiographs.', C('20.2', '449')),
+      fig('tr-tb-b33', 'AO 41B3.3: medial condylar fracture exiting into the lateral compartment (a fracture dislocation).', C('20.3', '450')),
+      fig('tr-tb-3col', 'Three-column concept: medial, lateral and posterior columns.', C('20.4', '450')),
+      table('Schatzker', ['Type', 'Pattern', 'Patient and energy', 'Note'], [
+        ['I', 'Lateral split', 'Young, valgus injury; low energy', 'Medial collateral injury is associated (Handbook)'],
+        ['II', 'Lateral split-depression', 'Middle-aged and old; most common', ''],
+        ['III', 'Lateral depression', 'Rare; fragile bone', 'Often type II on CT'],
+        ['IV', 'Medial plateau', 'High energy, varus', 'Peroneal and artery injury more likely'],
+        ['V', 'Bicondylar', 'Rare, tibial spines kept', 'Posterior column may need its own plate'],
+        ['VI', 'Bicondylar with metaphysis separated', 'High energy', 'Highest soft-tissue complication rate']
+      ], C('20.2 and text', '449 to 450')),
+      link('/classifications/schatzker', 'Schatzker classification'),
+      fig('tr-tb-ptxr', 'Schatzker II fracture: loss of the smooth joint line is the clue.', C('20.5', '451')),
+      fig('tr-tb-lipo', 'Lipohaemarthrosis: the fat-blood level on a lateral view proves an intra-articular fracture.', C('20.6', '451')),
+      facts(
+        ['Hohl and Moore classify medial plateau fractures into five types (Handbook): split, entire condyle, rim avulsion (high neurovascular injury rate), rim compression, four-part.', 'Handbook ch. 36.'],
+        ['Soft-tissue injury occurs in about 90% of plateau fractures.', 'Handbook ch. 36.']
+      )
+    ] },
+    { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
+      ifthen('Treatment', [['Undisplaced or minimally displaced (usually I to III), or advanced osteoporosis', 'Hinged brace, non-weight-bearing; early motion', 'McRae ch. 20; Handbook ch. 36.'], ['Step or gap over 2 mm, instability, open fracture, vascular injury or compartment syndrome', 'Operate', 'McRae ch. 20; Handbook ch. 36.'], ['Contaminated open wound, vascular injury, poor skin', 'Spanning external fixator, definitive fixation later', 'McRae ch. 20; Handbook ch. 36.'], ['Simple split or depression, intact rim (I, II)', 'Percutaneous elevation and cannulated screws; cement or graft for the void', 'McRae ch. 20.'], ['Displaced I to IV needing open reduction', 'Buttress plate with raft screws; separate medial plate for IV', 'McRae ch. 20; Handbook ch. 36.'], ['V and VI', 'Posteromedial keystone plate then lateral (often locked) plate: double plating', 'McRae ch. 20; Handbook ch. 36 (locked plates reduce the need for double plating).'], ['Severe soft-tissue injury, extensive comminution', 'Fine-wire or hybrid frame with limited internal fixation', 'McRae ch. 20; Handbook ch. 36.']]),
+      table('Approach by pattern', ['Pattern', 'Approach', 'Fixation'], [
+        ['I', 'Percutaneous (anterolateral if open)', 'Cannulated screws; lateral buttress plate if open'],
+        ['II to III', 'Percutaneous, or anterolateral', 'Screws with cement; raft of screws under a lateral buttress plate'],
+        ['IV', 'Posteromedial', 'Medial buttress plate'],
+        ['B3.3', 'Posteromedial, plus anterolateral', 'CT shows incarcerated fragments; remove, then compress with a buttress plate'],
+        ['V and VI', 'Posteromedial, then anterolateral', 'Keystone plate, lag screws, lateral locked plate; third plate for avulsed tuberosity'],
+        ['Posterior column', 'Extended posteromedial', 'Patient prone; true posterior approach rarely']
+      ], C('Table 20.1', '455 to 456')),
+      facts(
+        ['Percutaneous reduction under arthroscopic view is possible in minimally displaced I to IV fractures.', 'McRae ch. 20, arthroscopic surgery.'],
+        ['Handbook: an avulsed ACL with a large fragment may be repaired; reconstruction is delayed if the fragment is small.', 'Handbook ch. 36.']
+      )
+    ] },
+    { id: 'approach', title: 'Approaches and fixation', refs: ['mcrae4-c20'], blocks: [
+      fig('tr-tb-setup', 'Patient set-up on the table for plateau surgery: knees flexed over the table end.', C('20.7', '452')),
+      fig('tr-tb-alapp', 'Anterolateral approach: midline incision, sub-meniscal arthrotomy.', C('20.8', '453')),
+      fig('tr-tb-pmapp', 'Posteromedial approach: protect the saphenous nerve and vein; pes anserinus.', C('20.9', '453')),
+      fig('tr-tb-extpm', 'Extended posteromedial approach: elevate popliteus, separate the gastrocnemius heads.', C('20.10', '454')),
+      fig('tr-tb-bicond', 'Bicondylar plating through two incisions.', C('20.11', '454')),
+      fig('tr-tb-percscrew', 'Percutaneous screw for a Schatzker I split.', C('20.12', '457')),
+      fig('tr-tb-percseq', 'Percutaneous fixation of a Schatzker II fracture: punch elevation (A), guide-wire (B), cannulated screws (C), cement (D).', C('20.13', '457')),
+      fig('tr-tb-plateVI', 'Plate fixation of a Schatzker VI fracture: posterior buttress, lag screws, lateral locked plate (A to D).', C('20.14', '459')),
+      fig('tr-tb-kneefix', 'Transarticular external fixator for an open plateau fracture.', C('20.31', '472')),
+      facts(
+        ['Anterolateral: supine, knee 90°, tourniquet, midline incision, lateral parapatellar through the extensor mechanism, sub-meniscal arthrotomy via the coronary ligament.', 'McRae ch. 20.'],
+        ['Posteromedial: incision over the posterior tibial edge; blunt dissection to protect the great saphenous nerve and vein; retract or divide the pes anserinus (mark with sutures).', 'McRae ch. 20.'],
+        ['Handbook: elevate depressed fragments en masse with a bone tamp and fill the void with graft or substitute.', 'Handbook ch. 36.'],
+        ['Hinged brace 0 to 90°; up to 12 weeks non-weight-bearing for complex fractures, shorter for simple ones; elderly patients are often allowed weight-bearing after type II percutaneous fixation.', 'McRae ch. 20, outpatient management.']
+      ),
+      link('/topic/trauma-compartment-guide', 'Compartment syndrome')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c20'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Imaging', 'AP, lateral, 40° obliques, 5 to 10° caudal tilt; stress views; traction view; CT and MRI', 'AP, lateral; CT for complex; MRI for ligament or meniscus'],
+        ['Acceptable depression', 'Over 2 mm to 1 cm quoted; instability over 10° in extension is an indication', 'Over 2 mm step or gap is the widely accepted limit'],
+        ['Closed treatment', 'Hinged brace; non-weight-bearing to 30 to 50 lb for 8 to 12 weeks', 'Brace, non-weight-bearing'],
+        ['Fixation', 'Percutaneous screws or periarticular plate; locked plates reduce double plating; ring or hybrid fixator for V and VI', 'Screws; buttress and double plating; frame for complications'],
+        ['Meniscus', 'Never excise to facilitate exposure; preserve or repair', 'Sub-meniscal arthrotomy'],
+        ['Complications', 'Arthrofibrosis common; popliteal artery intervention within 6 to 8 hours', 'Rule of thirds for nerve palsy; arthroplasty under 5%']
+      ], KOVAL_CH(36, 'Tibial Plateau Fractures'))
+    ] }
+  ]
+});
+
+export const traumaTibialShaft = pack({
+  id: 'trauma-tibial-shaft-guide', title: 'Tibial Shaft Fracture: Cast, Nail, Plate, Fixator', place: 'traumaTibia', updated: '2026-12-24',
+  summary: 'Tibial shaft fracture: reduction, above-knee backslab, cast, nailing set-up and steps, proximal and distal fractures, plating, external fixators, compartment syndrome, complications',
+  aliases: ['tibia fracture', 'tibial nail', 'intramedullary nail tibia', 'suprapatellar nail', 'blocking screw', 'stitch plate', 'plaster wedging', 'patellar tendon bearing cast', 'PTB cast', 'segmental tibia', 'intact fibula', 'monoaxial fixator', 'A-frame fixator', 'tibia compartment syndrome', 'knee pain after nailing'],
+  badges: ['McRae ch. 20', 'Handbook ch. 37'],
+  basis: 'McRae 4e ch. 20 (Tibial shaft fractures) and Handbook of Fractures 6e ch. 37',
+  tagline: 'Check for compartment syndrome and an open wound first. Nail most shafts; for proximal and distal fractures control alignment before you ream.',
+  stats: [
+    ['16 weeks', 'Average union of a closed tibial shaft fracture', 'info', 'McRae ch. 20; Handbook ch. 37 (16 plus or minus 4).'],
+    ['Under 1%', 'Non-union after closed nailing; exchange nailing works in 95%', 'info', 'McRae ch. 20, complications.'],
+    ['About 40%', 'Of patients have knee pain after tibial fracture; nailing most', 'warn', 'McRae ch. 20, complications.'],
+    ['Under 10°', 'Acceptable angulation or rotation, and under 10 mm shortening (cast)', 'op', 'McRae ch. 20; Handbook ch. 37 (5° varus/valgus).']
+  ],
+  look: [
+    ['Direct blow, fall, twist; deformity, skin wounds. Mark pulses with ink.', 'McRae ch. 20, clinical features.'],
+    ['Compartment syndrome: pain out of proportion, pain on passive toe stretch, paraesthesia, weakness, tense compartment.', 'McRae ch. 20, clinical features.'],
+    'Normal saphenous sensation does not exclude compartment syndrome'
+  ],
+  act: [
+    ['AP and lateral tibia including knee and ankle; check for intra-articular extension.', 'McRae ch. 20, radiological features.'],
+    ['Realign under sedation with traction; above-knee backslab with 20° knee flexion, first web in line with the patella.', 'McRae ch. 20, closed reduction.'],
+    ['Open fractures, vascular injury or compartment syndrome are emergencies: refer urgently.', 'McRae ch. 20.']
+  ],
+  flags: [
+    ['A below-knee backslab does not control rotation.', 'McRae ch. 20, immobilization.'],
+    ['Tibia fractured with an intact fibula tends to varus and has higher non-union: consider fixing it.', 'McRae ch. 20; Handbook ch. 37 (varus malunion 25%).']
+  ],
+  numbers: ['Cast: above-knee 4 to 6 weeks, PTB 6 weeks, below-knee 4 weeks', 'Nail 1 mm smaller than the last reamer', 'Fasciotomy: four compartments, do not close the fascia'],
+  key: [
+    ['If you ream in a malreduced tibia, the nail follows it: get the reduction before reaming.', 'McRae ch. 20, nailing.'],
+    ['Placing the distal wire in the centre of the metaphysis causes valgus; aim at the physeal scar in line with the talus centre.', 'McRae ch. 20, nailing.'],
+    ['Do not plate the fibula in a distal fracture routinely: it adds stiffness and non-union risk.', 'McRae ch. 20, operative.']
+  ],
+  glance: [
+    cards('Which method', ['Cast', 'Closed, undisplaced, under 10°', 'Long, then PTB, then below-knee', 'info'], ['Nail', 'Almost every other shaft', 'Reamed, locked', 'op'], ['Plate', 'Near or into the joint', 'Locked, careful soft tissue', 'warn'], ['Fixator', 'Open, contaminated, damage control', 'Convert early', 'warn']),
+    sequence('Tibial shaft', 'Pulses, skin, compartments', 'Reduce, above-knee slab', 'Admit', 'Nail (or cast if suitable)', 'Review at 2, 6, 16 weeks'),
+    dodont(['Check the four compartments', 'Reduce before reaming', 'Lock proximal and distal fragments with two or more screws'], ['Use a below-knee slab for a displaced fracture', 'Leave a monoaxial frame as definitive', 'Close the fascia after a fasciotomy'])
+  ],
+  mistakes: [
+    ['Missing compartment syndrome', 'Anterior compartment pain on passive toe flexion is easy to miss after sedation.', 'Reassess often, consider a monitor, fasciotomy all four compartments (McRae ch. 20; Handbook ch. 37).'],
+    ['Nailing a proximal fracture without a plan', 'It falls into valgus and flexion.', 'Lateral start point, blocking screws, stitch plate or semi-extended nailing (McRae ch. 20).'],
+    ['Treating a distal tibia with a plain cast and ignoring ankle extension', 'A fracture line may reach the ankle joint.', 'Check ankle films; lag screws first, then nail (McRae ch. 20).']
+  ],
+  from: 'McRae 4e ch. 20; Handbook of Fractures 6e ch. 37.',
+  refs: ['mcrae4-c20', 'koval-hof6'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 20 and Handbook of Fractures 6e ch. 37 were used. The Handbook gives a fuller reduction-acceptance list (5° varus/valgus, 10° AP, under 1 cm shortening); McRae uses under 10° for all planes. Both are shown.'],
+  parts: [
+    { id: 'first', title: 'First care and cast', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
+      quickFig('tr-tb-shaftxr', 'Tibial shaft fracture: simple transverse fractures of both bones.', C('20.15', '460')),
+      fig('tr-tb-reduce', 'Closed reduction: gentle traction, then thumbs on the tibial crest to check the reduction.', C('20.16', '461')),
+      fig('tr-tb-ptbplan', 'Cast plan: above-knee, PTB, below-knee over 16 weeks; weight-bearing from week 6.', C('20.17', '462')),
+      fig('tr-tb-wedge', 'Plaster wedging: mark the apex, leave a hinge, cut seven-eighths, open 2 cm.', C('20.18', '462')),
+      facts(
+        ['Reduction need not be anatomical: length, alignment, neutral rotation, no skin prominence.', 'McRae ch. 20, closed reduction.'],
+        ['Handbook limits: under 5° varus/valgus, under 10° AP (under 5° preferred), under 10° rotation, under 1 cm shortening, over 50% cortical contact.', 'Handbook ch. 37.'],
+        ['Stress fracture: short leg cast and partial weight-bearing; the "dreaded black line" in a dancer is pathognomonic; fibula fractures weight-bear as tolerated.', 'Handbook ch. 37.']
+      ),
+      link('/topic/trauma-compartment-guide', 'Compartment syndrome'),
+      link('/topic/trauma-open-fracture-guide', 'Open fracture'),
+      link('/tools/gustilo', 'Gustilo-Anderson calculator')
+    ] },
+    { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
+      ifthen('Method', [['Closed, undisplaced, intact neurovascularly, under 10° and under 10 mm shortening', 'Above-knee cast 4 to 6 weeks, then PTB 6 weeks, then below-knee 4 weeks', 'McRae ch. 20; Handbook ch. 37 (long leg cast, exchange to PTB at 3 to 6 weeks).'], ['Most displaced, comminuted or unstable shafts, open fractures', 'Reamed locked intramedullary nail (suprapatellar or infrapatellar)', 'McRae ch. 20; Handbook ch. 37.'], ['Fracture extending into the metaphysis or joint', 'Locked plate (percutaneous if possible)', 'McRae ch. 20; Handbook ch. 37.'], ['Severe open injury, remote evacuation, damage control', 'Monoaxial external fixator, convert early to nail or circular frame', 'McRae ch. 20; Handbook ch. 37.'], ['Bone or soft-tissue loss needing shortening or transport', 'Fine-wire circular frame', 'McRae ch. 20.'], ['Intact fibula, undisplaced', 'Cast with close varus watch, or nail even if undisplaced', 'Handbook ch. 37; McRae ch. 20.'], ['Compartment syndrome or critical ischaemia', 'Emergency fasciotomy or revascularisation, fix at the same sitting', 'McRae ch. 20; Handbook ch. 37.']]),
+      table('Nail variants', ['Question', 'McRae', 'Handbook'], [
+        ['Reamed or not', 'Reaming almost always, larger stronger nail, higher union', 'Reamed for most closed and open; unreamed acceptable in closed and where periosteal supply is lost'],
+        ['Approach', 'Suprapatellar in semi-extended, or infrapatellar on traction or triangle', 'Suprapatellar reduces knee pain, helps proximal fractures'],
+        ['Flexible nails', 'Not described', 'Only children or very narrow canals'],
+        ['Fibula', 'Ignore it; plating adds non-union risk', 'Fibula plating or blocking screws help distal alignment']
+      ], C('Text', '463 to 464')),
+      facts(
+        ['Proximal fractures: tend to flex and valgus; use a lateral start point, bicortical blocking screws (lateral against valgus, posterior against flexion), a stitch plate, or semi-extended nailing.', 'McRae ch. 20, proximal tibial fractures.'],
+        ['Distal fractures: two or more multiplanar locking screws; lag screws into articular extensions first.', 'McRae ch. 20, distal tibial fractures.'],
+        ['Segmental fractures nail well; one level may need exchange nailing later.', 'McRae ch. 20.']
+      )
+    ] },
+    { id: 'nail', title: 'Nailing step by step', refs: ['mcrae4-c20'], blocks: [
+      fig('tr-tb-nailxr', 'The fracture of Fig. 20.15 fixed with a locked intramedullary nail.', C('20.19', '463')),
+      fig('tr-tb-nailset', 'Set-up: semi-extended (A), traction table (B), radiolucent triangle (C).', C('20.20', '466')),
+      fig('tr-tb-nailred', 'Reduction aids: mallet pressure (A) or a percutaneous clamp (B).', C('20.21', '466')),
+      fig('tr-tb-nailinc', 'Transverse incision in Langer lines; split the quadriceps tendon.', C('20.22', '467')),
+      fig('tr-tb-nailstart', 'Start point and trajectory: thumb and finger on the crest.', C('20.23', '467')),
+      fig('tr-tb-nailproc', 'Nailing procedure in eight steps.', C('20.24', '467')),
+      fig('tr-tb-prox', 'Proximal fractures: lateral entry, blocking screws, stitch plate.', C('20.25', '469')),
+      fig('tr-tb-xlock', 'Multiplanar cross-locking screws in a distal fracture.', C('20.26', '470')),
+      fig('tr-tb-distext', 'Distal intra-articular extensions: screws first, then nail.', C('20.27', '470')),
+      facts(
+        ['Start point: AP mid-point of the proximal metaphysis; lateral at the corner between plateau and anterior cortex. Re-check the other view after every wire move.', 'McRae ch. 20, start point.'],
+        ['Wire tip at the physeal scar in line with the talus centre, not the centre of the metaphysis (that causes valgus).', 'McRae ch. 20, nailing.'],
+        ['Sequential sharp reamers at full speed until cortical chatter at the isthmus; choose a nail 1 mm smaller.', 'McRae ch. 20, reaming.'],
+        ['Cross-lock for length and rotation; freehand perfect circles distally; full weight-bearing allowed unless unstable.', 'McRae ch. 20, locking and postoperative restrictions.']
+      )
+    ] },
+    { id: 'other', title: 'Plate and fixator', refs: ['mcrae4-c20'], blocks: [
+      fig('tr-tb-plate', 'Plating of a distal tibial fracture with an anterolateral locking plate.', C('20.28', '471')),
+      fig('tr-tb-safe', 'Safe corridors for pins in the tibia.', C('20.29', '471')),
+      fig('tr-tb-monofix', 'Monoaxial external fixator: near-near-far-far pins.', C('20.30', '471')),
+      fig('tr-tb-aframe', 'A-frame external fixator spanning the ankle.', C('20.32', '472')),
+      facts(
+        ['Plating needs a bigger incision, dissection at the fracture and may not allow weight-bearing; very rare in the shaft.', 'McRae ch. 20, plating.'],
+        ['Monoaxial frames are temporary: high pin-track infection, convert early.', 'McRae ch. 20, external fixation.'],
+        ['Handbook: external fixation union rate up to 90%, average 3.6 months, pin-tract infection 10% to 15%.', 'Handbook ch. 37.']
+      )
+    ] },
+    { id: 'after', title: 'Follow-up and complications', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
+      table('Follow-up', ['Week', 'Check', 'Films'], [
+        ['2', 'Wound, neurovascular status; early weight-bearing if stable', 'AP and lateral tibia'],
+        ['6', 'Knee and ankle motion (may be omitted for a simple fracture)', 'AP and lateral tibia'],
+        ['16', 'Motion; discharge if united and walking without pain', 'AP and lateral ankle']
+      ], C('Outpatient summary', '473')),
+      facts(
+        ['Compartment syndrome: anticipate; four-compartment fasciotomy at once; Handbook threshold within 30 mm Hg of diastolic pressure, deep posterior compartment can hide behind a soft superficial one.', 'McRae ch. 20; Handbook ch. 37.'],
+        ['Vascular: three vessels injured needs emergency revascularisation; two vessels is a relative indication.', 'McRae ch. 20, complications.'],
+        ['Non-union: rare after closed nailing; exchange nailing succeeds in 95%; Handbook lists intact fibula, open Gustilo III and infection as risks.', 'McRae ch. 20; Handbook ch. 37.'],
+        ['Knee pain after nailing is most common; half settle after nail removal. Cast treatment gives malunion and hindfoot stiffness.', 'McRae ch. 20.']
+      )
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c20'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Casting', 'Long leg cast 0 to 15° knee flexion; to PTB or fracture brace at 3 to 6 weeks; union rates to 97%', 'Above-knee cast 20° flexion for 4 to 6 weeks, then PTB 6 weeks, then below-knee 4 weeks'],
+        ['Acceptable alignment', 'Under 5° varus/valgus, under 10° AP, under 10° rotation, under 1 cm shortening', 'Under 10° in all planes and under 10 mm shortening'],
+        ['Nailing', 'Recommended for most; reamed for most open and closed; unreamed acceptable', 'Almost universal; reaming almost always'],
+        ['Bifocal', 'About 5% of tibial fractures', 'Segmental fractures nail well'],
+        ['Hinge points', 'Fasciotomy: do not reapproximate fascia', 'Same'],
+        ['Delayed union', 'Over 20 weeks', 'Review at 4-week intervals']
+      ], KOVAL_CH(37, 'Tibia and Fibula Shaft Fractures'))
+    ] }
+  ]
+});
