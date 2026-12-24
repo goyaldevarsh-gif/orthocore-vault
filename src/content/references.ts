@@ -2350,6 +2350,10 @@ export const REFERENCES: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246/'
   },
   {
+    id: 'mri-ortho-ch1', short: 'MRI for Orthopaedic Surgeons, ch. 1', kind: 'textbook', year: 2010,
+    citation: 'Obray RW, Beall DP, Reeder JD, Carrino JA, Fayad LM. Essentials of MRI physics and pulse sequences. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 1, pp. 3–16.'
+  },
+  {
     id: 'mri-ortho-knee', short: 'MRI for Orthopaedic Surgeons, ch. 8', kind: 'textbook', year: 2010,
     citation: 'Cascio BM, Khanna AJ, Glait SA, Cosgarea AJ, Johnson TS, Reeder JD. The knee. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 8, pp. 165 onward.'
   },

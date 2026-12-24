@@ -3,6 +3,7 @@ import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, sequence, ta
 
 const INS = (fg: string, pg: string) => INSALL_FIG(fg, pg);
 const MRI = (fg: string, pg: string) => MRIBOOK_FIG(fg, pg);
+const MRI1 = (fg: string, pg: string) => `Courtesy: Khanna AJ (ed). MRI for Orthopaedic Surgeons (Thieme, 2010), chapter 1, Essentials of MRI Physics and Pulse Sequences (Obray RW, Beall DP, Reeder JD, Carrino JA, Fayad LM), Figure ${fg}, p. ${pg}.`;
 const FRK = (n: number) => FREITAS_FIG(`MRI Knee Anatomy atlas, image ${n}`, 'Knee/knee.php');
 
 /* ------------------------------------------------------------------ K8 */
@@ -37,7 +38,7 @@ export const scopyMriRead = pack({
   key: [
     ['The medial meniscus posterior horn is larger than the anterior horn. The lateral horns are about equal.', 'Insall & Scott ch. 1, Fig. 1.26.'],
     ['Most meniscal tears are medial, but most acute tears are lateral.', 'MRI for Orthopaedic Surgeons ch. 8.'],
-    ['Magic angle effect can make normal tissue look abnormal on short-echo images.', 'Atlas ch. 2 lists it among the pitfalls. We did not open a fuller explanation, so it is only named here.']
+    ['Magic angle effect: tissue with a highly ordered structure lying at 55 degrees to the main magnetic field gives extra signal and can look abnormal.', 'MRI for Orthopaedic Surgeons ch. 1. Grade II meniscal signal can be this artifact (ch. 8).']
   ],
   glance: [
     cards('Reading order', ['Search', 'Sequence', 'T1, PD or T2? Fat suppressed?', 'op'], ['Layers', 'Sagittal', 'Lateral to medial', 'info'], ['Layers', 'Coronal', 'Front to back', 'info'], ['Layers', 'Axial', 'Patella and trochlea', 'info']),
@@ -50,10 +51,11 @@ export const scopyMriRead = pack({
     ['Reading one sequence only', 'A T2 area that is vague may be clear on the T1 or on another plane.', 'Go through every sequence and match them (MRI for Orthopaedic Surgeons ch. 3).']
   ],
   from: 'MRI for Orthopaedic Surgeons ch. 3 and 8; Insall & Scott ch. 1; Atlas of Knee Arthroscopy ch. 2.',
-  refs: ['mri-ortho-knee', 'insall-6e-ch1', 'atlas-knee-ch1', 'freitas-knee-atlas', 'freitas-knee-basic', 'freitas-knee-checklist'],
+  refs: ['mri-ortho-ch1', 'mri-ortho-knee', 'insall-6e-ch1', 'atlas-knee-ch1', 'freitas-knee-atlas', 'freitas-knee-basic', 'freitas-knee-checklist'],
   verify: [
     'The order of reading is one author’s method (MRI for Orthopaedic Surgeons ch. 3). Other radiologists use other orders. A fixed order matters more than which one.',
-    'The magic angle effect is named in the Atlas but we did not open an explanation, so we give no rule for it.',
+    'The magic angle rule (55 degrees, ordered tissue) is from MRI for Orthopaedic Surgeons ch. 1. We found no knee-specific list of where it appears, so we give none.',
+    'Sequence strengths come from one chapter (ch. 1) and its Table 1.1. The chapter text says T1 shows cartilage tears while Table 1.1 lists gradient echo and T2 for cartilage; we show the table and the text as they are.',
     'The labelled slices are from Freitas’ knee atlas. It does not say which sequence each slice is, so no sequence is named in the captions. His checklist groups the knee by sequence (sagittal proton density for the cruciates and extensor mechanism, fat-suppressed sagittal for menisci and cartilage, coronal for the collaterals and back corner); our order goes by plane. Both are valid; keep one fixed.',
     'Normal signal values are not given in numbers because our sources describe them in words and figures.'
   ],
@@ -75,6 +77,28 @@ export const scopyMriRead = pack({
         ['5', 'Match T2 findings on T1', 'Detail of bone and soft tissue']
       ], 'MRI for Orthopaedic Surgeons ch. 3 (steps and the knee example), with the structure list added from ch. 8.'),
       link('/checklists/scopy-knee-mri-read', 'Knee MRI: reading checklist')
+    ] },
+    { id: 'sequences', title: 'Sequences and artifacts', blocks: [
+      p('Each sequence is good at one job. Learn the job, then you know which image to open for which question.'),
+      table('Which sequence for what', ['Sequence', 'Fat', 'Fluid', 'Best for', 'Weak at'], [
+        ['T1', 'Bright', 'Dark', 'Anatomic detail, bone marrow, blood products', 'Soft-tissue oedema'],
+        ['T2', 'Mid', 'Bright', 'Fluid and oedema (with fat suppression)', 'Marrow, if fat is not suppressed'],
+        ['Fat-suppressed T2', 'Very dark', 'Very bright', 'Oedema, bone bruise, fluid', 'Uneven suppression near metal, air or curves'],
+        ['Proton density (PD)', 'Mid to bright', 'Mid', 'Menisci and cartilage; best signal-to-noise', 'Fluid and marrow'],
+        ['Gradient echo', 'Mid', 'Mid to bright', 'Cartilage, blood, PVNS', 'Metal artifact is large']
+      ], 'MRI for Orthopaedic Surgeons ch. 1, Table 1.1 and text (Table 1.1 adapted from Khanna et al., JBJS Am 2001).'),
+      fig('scopy-ins-mri1-t1', 'Sagittal T1-weighted knee: tendons and ligaments are dark, fat is bright, muscle is mid grey. Use T1 for anatomy.', MRI1('1.10', '10')),
+      fig('scopy-ins-mri1-t2fs', 'Sagittal fat-suppressed T2: bright bone bruises in the lateral femoral condyle and tibia (arrows). Without fat suppression these are hard to see.', MRI1('1.12', '11')),
+      fig('scopy-ins-mri1-pdfs', 'Sagittal fat-suppressed PD: a linear signal in the medial posterior horn reaching the undersurface (arrow) was an arthroscopically proven meniscal tear.', MRI1('1.14', '12')),
+      facts(
+        ['Fat suppression is done by frequency-specific (spectral) suppression or by STIR. Spectral suppression can be patchy near metal, air or curved surfaces; STIR is more even but also suppresses anything else with fat-like T1.', 'MRI for Orthopaedic Surgeons ch. 1.'],
+        ['Gradient-echo sequences show blood, air or metal as signal loss and can overstate osteophytes and marrow change.', 'MRI for Orthopaedic Surgeons ch. 1.']
+      ),
+      pearl('Four artifacts to know: motion (blur), truncation (edge rings), susceptibility (signal loss near metal, air, blood) and magic angle.'),
+      warn('Magic angle: highly ordered tissue lying at 55 degrees to the magnet gives extra signal and can look like disease. Take care not to treat a normal structure for it (MRI for Orthopaedic Surgeons ch. 1).'),
+      p('Grade II meniscal signal is not always a tear. It can be a contusion or tear, myxoid degeneration, artifact (magic angle or truncation) or normal vascularity in a child or young adult (MRI for Orthopaedic Surgeons ch. 8).')
+    ], more: [
+      p('Fat-suppressed T1 after gadolinium is the sequence of choice for infection and tumour, because the bright fat is removed and the enhancement stands out. Do not use STIR with gadolinium.')
     ] },
     { id: 'normal', title: 'Normal cruciates and collaterals', blocks: [
       fig('freitas-knee-sagittal-cruciates', 'A labelled normal sagittal slice. Find the ACL and PCL, the patellar ligament and the patellar cartilage in front, and the medial intercondylar tubercle of the tibia.', FRK(13)),
