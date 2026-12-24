@@ -44,7 +44,35 @@ function sideDifference(v: Values): CalcResult | null {
   return { headline: `${rows.length} measure${rows.length > 1 ? 's' : ''} compared`, tone: 'ok', value: `${rows.length}`, lines };
 }
 
+
+function aidHeight(v: Values): CalcResult | null {
+  const dev = v.dev, c = v.wrist;
+  if (!has(dev) || !has(c) || c <= 0) return null;
+  const hand = `Handle: ${rd1(c)} cm from the floor (wrist crease), so the elbow bends about 15 to 30\u00b0.`;
+  if (dev === 1) return { headline: 'Cane, walker or rollator handle height', tone: 'ok', value: `${rd1(c)} cm`, lines: [hand, 'Hold the cane in the hand opposite the weak or painful leg.', 'Check the elbow angle on the patient with a goniometer.'] };
+  if (dev === 2) {
+    const a = v.armpit;
+    if (!has(a) || a <= 0) return null;
+    return { headline: 'Axillary crutch', tone: 'op', value: `${rd1(a - 5)}\u2013${rd1(a - 4)} cm`, lines: [`Top of the crutch: ${rd1(a - 5)} to ${rd1(a - 4)} cm from the floor (4 to 5 cm below the armpit).`, hand.replace('15 to 30\u00b0', 'about 30\u00b0'), 'Tip about 15 cm in front of and 5 cm to the side of the foot.', 'Leave a gap under the armpit. Bear weight through the hands, not the armpit.'] };
+  }
+  const o = v.olecranon;
+  if (!has(o) || o <= 0) return null;
+  return { headline: 'Forearm crutch', tone: 'op', value: `${rd1(o - 4)}\u2013${rd1(o - 2.5)} cm`, lines: [`Top of the cuff: ${rd1(o - 4)} to ${rd1(o - 2.5)} cm from the floor (2.5 to 4 cm below the olecranon).`, hand, 'Tip about 15 cm in front of and 5 cm to the side of the foot.'] };
+}
+
 export const REHAB_CALCULATORS: Calculator[] = [
+  {
+    id: 'rehab-aid-height', title: 'Height of a cane, walker or crutch', sub: 'Floor measurements to handle height, crutch top and forearm cuff', group: 'sports', area: 'general', tag: 'Rehabilitation',
+    fields: [
+      { id: 'dev', kind: 'choice', label: 'Aid', options: [{ label: 'Cane, walker or rollator', value: 1 }, { label: 'Axillary crutch', value: 2 }, { label: 'Forearm crutch', value: 3 }] },
+      { id: 'wrist', kind: 'number', label: 'C: wrist crease to floor', unit: 'cm', step: 0.5, help: 'Standing in shoes, arms relaxed' },
+      { id: 'armpit', kind: 'number', label: 'A: armpit to floor', unit: 'cm', step: 0.5, showIf: (v) => v.dev === 2 },
+      { id: 'olecranon', kind: 'number', label: 'B: olecranon to floor', unit: 'cm', step: 0.5, showIf: (v) => v.dev === 3 }
+    ],
+    compute: aidHeight, refs: ['bradley-2011-aafp-devices'], topic: 'rehab-aids-size-guide',
+    caveat: 'Check the elbow angle and the fit on the patient. Wheelchair size is not covered.',
+    check: ['Rules read in Bradley SM, Hernandez CR. Geriatric assistive devices. Am Fam Physician 2011;84:405-11: handle at the wrist crease, elbow 15 to 30 degrees; axillary crutch 1.6 to 2 inches (4 to 5 cm) below the axilla; forearm cuff 1 to 1.6 inches (2.5 to 4 cm) below the olecranon. Arithmetic only.']
+  },
   {
     id: 'rehab-weight-bearing', title: 'Weight-bearing helper', sub: 'Terms explained, and kilograms from a percentage you choose', group: 'sports', area: 'general', tag: 'Rehabilitation',
     fields: [

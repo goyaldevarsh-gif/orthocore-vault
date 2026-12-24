@@ -9,7 +9,7 @@ const OVERRIDE = 'These are the weeks printed in one chapter. The operating surg
 
 type Row = [string, string, string];
 export interface Path {
-  id: string; title: string; place: 'rehabPathUpper' | 'rehabPathLower' | 'rehabPathFracture';
+  id: string; title: string; place: 'rehabPathUpper' | 'rehabPathLower' | 'rehabPathFracture' | 'rehabPathSpine' | 'rehabPathHip';
   badge?: string; basis?: string; from?: string; refs?: string[]; summary: string; aliases: string[]; tagline: string;
   stats: [string, string, 'ok' | 'warn' | 'op' | 'info', string][];
   look: [string, string][]; act: [string, string][]; flags: [string, string][]; numbers: string[];
