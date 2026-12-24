@@ -4,6 +4,8 @@ import { cards, dodont, facts, ifthen, link, pack, quickFig, sequence, table } f
 const F = (n: string) => RG10_FIG(30, 'Ricci WM, Ollivere BJ', n);
 const M = (n: string) => RG10_FIG(31, 'Brinker MR, O’Connor DP, Warner SJ', n);
 const TM = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 31 (Brinker MR, O’Connor DP, Warner SJ), ${what}.`;
+const C = (n: string) => RG10_FIG(27, 'Frölke JP, Boersma E', n);
+const TC = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 27 (Frölke JP, Boersma E), ${what}.`;
 const I = (n: string) => RG10_FIG(29, 'Panteli M, Giannoudis PV', n);
 const TI = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 29 (Panteli M, Giannoudis PV), ${what}.`;
 const T = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 30 (Ricci WM, Ollivere BJ), ${what}.`;
@@ -290,6 +292,89 @@ export const traumaMalunion = pack({
       link('/topic/trauma-nonunion-guide', 'Nonunion'),
       link('/topic/trauma-fracture-infection-guide', 'Fracture infection'),
       link('/topic/trauma-tibial-shaft-guide', 'Tibial shaft')
+    ] }
+  ]
+});
+
+export const traumaCrps = pack({
+  id: 'trauma-crps-guide', title: 'Complex Regional Pain Syndrome After Fracture', place: 'traumaCrps', updated: '2026-12-24',
+  summary: 'CRPS after fracture or surgery: Budapest criteria, what else to exclude, role of disuse and immobilisation, prevention by early movement, active treatment (pain exposure therapy, graded motor imaging, mirror, desensitisation), why amputation is rarely right',
+  aliases: ['CRPS', 'complex regional pain syndrome', 'reflex sympathetic dystrophy', 'RSD', 'Sudeck atrophy', 'algodystrophy', 'causalgia', 'shoulder hand syndrome', 'Budapest criteria', 'allodynia', 'hyperalgesia', 'pain out of proportion', 'mirror therapy', 'graded motor imagery', 'pain exposure physical therapy', 'PEPT', 'kinesiophobia', 'disuse', 'stiff painful swollen hand after cast'],
+  badges: ['Rockwood ch. 27'],
+  basis: 'Rockwood and Green 10e ch. 27 (Complex regional pain syndrome): definition, Budapest criteria, differential diagnosis, management',
+  tagline: 'Pain out of proportion plus swelling, colour or temperature change and stiffness. First exclude hardware, malunion, nonunion and infection; then treat with education and early active movement.',
+  stats: [
+    ['0.36%', 'CRPS after wrist fracture in one Dutch multicentre study', 'info', 'Rockwood ch. 27, incidence.'],
+    ['0.85 / 0.69', 'Sensitivity and specificity of the Budapest clinical rule', 'info', 'Rockwood ch. 27, Table 27-3.'],
+    ['4 weeks', 'Forearm immobilisation in healthy volunteers produced CRPS-like features except pain', 'warn', 'Rockwood ch. 27, pathophysiology.'],
+    ['3 months', 'A treated case improved within this time with pain exposure therapy', 'info', 'Rockwood ch. 27, case examples.']
+  ],
+  look: [
+    ['Pain beyond what the injury explains, with swelling, colour or temperature change, sweating or stiffness.', 'Rockwood ch. 27, Table 27-3.'],
+    ['Temperature difference between limbs of more than 1 degree.', 'Rockwood ch. 27, Table 27-3.'],
+    'Limb held still, avoided or neglected by the patient'
+  ],
+  act: [
+    ['Rule out mechanical, fracture and infection causes first; scans only exclude other causes.', 'Rockwood ch. 27, differential and diagnostic tools.'],
+    ['Apply the Budapest criteria; it is a clinical diagnosis.', 'Rockwood ch. 27, Table 27-3.'],
+    ['Explain, set expectations for the year, and start an active home exercise programme at once.', 'Rockwood ch. 27, management.']
+  ],
+  flags: [
+    ['Overlong screw or pin, malunion, nonunion or infection can mimic it.', 'Rockwood ch. 27, differential diagnosis.'],
+    ['Amputation rarely helps; CRPS often recurs in the stump.', 'Rockwood ch. 27, management.']
+  ],
+  numbers: ['Temperature difference over 1 degree', 'Symptoms in 3 of 4 groups', 'Signs in 2 of 4 groups'],
+  key: [
+    ['CRPS is a clinical diagnosis by exclusion; no single test confirms it.', 'Rockwood ch. 27, clinical diagnosis.'],
+    ['Disuse and kinesiophobia are central; early mobilisation is the key to prevention and treatment.', 'Rockwood ch. 27, pathophysiology.'],
+    ['Radiographs, bone scan, CT and MRI are useful only to exclude other causes of pain.', 'Rockwood ch. 27, diagnostic tools.']
+  ],
+  glance: [
+    cards('Budapest groups', ['Sensory', 'Allodynia, hyperalgesia', 'Light touch, pinprick', 'info'], ['Vasomotor', 'Temperature or colour change', '1 degree difference', 'info'], ['Sudomotor and oedema', 'Swelling, sweating change', 'Often obvious', 'warn'], ['Motor and trophic', 'Less movement, weakness, tremor, hair, nail, skin', 'Joint range', 'warn']),
+    sequence('CRPS approach', 'Exclude mechanical and fracture causes', 'Budapest criteria', 'Explain and set expectations', 'Active home exercise', 'Desensitise, mirror, graded exposure', 'Refer if no progress'),
+    dodont(['Mobilise early after fracture', 'Check hardware, union and infection first', 'Explain that movement does not harm'], ['Prolong cast or sling without need', 'Treat pain-driven stiffness with more rest', 'Offer amputation outside a specialist unit'])
+  ],
+  mistakes: [
+    ['Calling it CRPS before excluding a mechanical cause', 'Overlong screws, impinging plates or a wrongly sized implant cause the same signs.', 'Look for hardware, malunion, nonunion and infection first (Rockwood ch. 27).'],
+    ['Leaving the limb immobilised for pain', 'Immobilisation and avoidance feed the syndrome.', 'Early active mobilisation and exposure (Rockwood ch. 27).'],
+    ['Offering amputation for refractory pain', 'Pain relief is unpredictable and CRPS often returns in the stump.', 'Only in a specialist multidisciplinary unit (Rockwood ch. 27).']
+  ],
+  from: 'Rockwood and Green 10e ch. 27.',
+  refs: ['rg10-ch27'],
+  verify: ['ATLS is not among our sources.', 'Rockwood ch. 27 only; its view that CRPS is largely a disuse-related functional disorder is stated as the recent trend, not a settled consensus.', 'No drug dosing is given: the chapter says drug treatment of chronic CRPS had limited effect, and vitamin C appears only in a case report, so we make no vitamin C recommendation.', 'The Budapest criteria are reproduced from Table 27-3 as printed (clinical rule).', 'The Pain Catastrophizing Scale short form is named in the chapter; it is not reproduced.'],
+  parts: [
+    { id: 'diagnose', title: 'Diagnose', refs: ['rg10-ch27'], blocks: [
+      quickFig('tr-crps-case1', 'CRPS of the right leg: A oedema, erythema and joint stiffness; B after treatment.', C('27-1')),
+      quickFig('tr-crps-case2', 'Severe CRPS of the left leg: A oedema, ulcer, erythema and stiff joints; B six months after below-knee amputation, with no sign of recurrence.', C('27-2')),
+      table('Budapest criteria (clinical use)', ['Step', 'Requirement'], [
+        ['1', 'Continuing pain disproportionate to the inciting event'],
+        ['2 Symptoms', 'At least one symptom in 3 of 4 groups: sensory (hyperaesthesia, allodynia); vasomotor (temperature or colour change); sudomotor or oedema (swelling, sweating change); motor or trophic (less movement, weakness, tremor, dystonia, hair, nail or skin change)'],
+        ['3 Signs', 'At least one sign at examination in 2 or more groups: sensory (pinprick hyperalgesia, allodynia); vasomotor (temperature difference over 1 degree, colour); sudomotor or oedema; motor or trophic'],
+        ['4', 'No other diagnosis explains the signs and symptoms']
+      ], TC('Table 27-3')),
+      facts(
+        ['Clinical rule: sensitivity 0.85, specificity 0.69. Research rule (symptoms in all 4 groups, signs in 2): sensitivity 0.70, specificity 0.94.', 'Rockwood ch. 27, Table 27-3.'],
+        ['Check against the other limb: tenderness by squeezing digits, allodynia by light touch, hyperalgesia by pinprick, temperature with a simple thermometer, swelling by volume or circumference.', 'Rockwood ch. 27, clinical diagnosis.'],
+        ['Look-alikes: overlong screws or pins, wrongly sized implants, malunion, nonunion, conscious exaggeration, psychiatric disease and chronic pain states.', 'Rockwood ch. 27, differential diagnosis.']
+      )
+    ] },
+    { id: 'treat', title: 'Which one, and when: management', refs: ['rg10-ch27'], blocks: [
+      ifthen('Which step?', [
+        ['A mechanical, union or infection cause is present', 'Treat that cause first; symptoms are usually less afterwards', 'Rockwood ch. 27, differential diagnosis.'],
+        ['Budapest criteria met, nothing else explains it', 'Explain the condition, set expectations for the coming year, start an active home exercise programme', 'Rockwood ch. 27, management.'],
+        ['Allodynia', 'Desensitisation: repeated stroking of the area while looking at it, started early', 'Rockwood ch. 27, management.'],
+        ['Early stiffness from fear of pain, not contracture', 'Same approach: guided active movement', 'Rockwood ch. 27, management.'],
+        ['Early CRPS with movement difficulty', 'Mirror visual feedback improved movement, pain and vasomotor instability in a pilot study', 'Rockwood ch. 27, pathophysiology.'],
+        ['Persisting disuse and fear of movement', 'Pain exposure physical therapy or graded motor imaging, which address cognitive and behavioural aspects', 'Rockwood ch. 27, management.'],
+        ['Severe, refractory disease and amputation is considered', 'Only in a specialised multidisciplinary unit, with careful selection and a warning that results are worse than for other amputations', 'Rockwood ch. 27, management.']
+      ]),
+      facts(
+        ['Prevention: avoid undue immobilisation and encourage early mobilisation after fracture or surgery.', 'Rockwood ch. 27, pathophysiology.'],
+        ['Drug treatment of chronic CRPS had limited effect in guidelines; the chapter does not give a drug plan.', 'Rockwood ch. 27, introduction.']
+      ),
+      link('/topic/trauma-nerve-injury-guide', 'Nerve injury'),
+      link('/topic/trauma-nonunion-guide', 'Nonunion'),
+      link('/topic/trauma-malunion-guide', 'Malunion')
     ] }
   ]
 });
