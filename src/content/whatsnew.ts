@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b28', date: '2026-12-24', kind: 'App', title: 'Portals page: DeLee & Drez added', text: 'The portals and survey page now has a third book for the knee (DeLee & Drez ch. 94): a portal diagram, how to enter, what to look at, nerve safety for the back portals, and how the books differ on closing.' },
   { id: 'n-2026-12-24-trauma-figfix', date: '2026-12-24', kind: 'New topic', title: 'Trauma: figures whole and clean', text: 'All trauma figures re-cut so nothing is clipped and stray text or header strips are gone.', topic: 'trauma-clavicle-guide' },
   { id: 'n-2026-12-24-scopy-b27', date: '2026-12-24', kind: 'App', title: 'Two new arthroscopy checklists', text: 'Rotator cuff repair in order, and ACL reconstruction tunnels and fixation. Both are in Tools under Arthroscopy and come from our cuff repair and single-bundle ACL pages.' },
   { id: 'n-2026-12-24-trauma-traction', date: '2026-12-24', kind: 'New topic', title: 'Trauma: traction page, sharper figures', text: 'New traction page (skin, skeletal pins, tongs). All McRae trauma figures re-cut at higher resolution so they stay sharp when enlarged. Cast pages gain Handbook of Fractures cross-checks.', topic: 'trauma-traction-guide' },
