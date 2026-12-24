@@ -64,6 +64,8 @@ const PLACE = {
   traumaSpineFirst: ['Spine / First Care and Cord Injury', 'Trauma'],
   traumaSpineCervical: ['Spine / Cervical Spine', 'Trauma'],
   traumaSpineTL: ['Spine / Thoracolumbar Spine', 'Trauma'],
+  traumaSoftTissue: ['Soft Tissue and Nerve / Soft Tissue Injury', 'Trauma'],
+  traumaNerve: ['Soft Tissue and Nerve / Nerve Injury', 'Trauma'],
   traumaKnee: ['Lower Limb Fractures / Knee', 'Trauma'],
   traumaFemur: ['Lower Limb Fractures / Femur', 'Trauma'],
   traumaHand: ['Upper Limb Fractures / Hand', 'Trauma'],
