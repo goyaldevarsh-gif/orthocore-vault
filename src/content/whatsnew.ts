@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-fri', date: '2026-12-24', kind: 'New topic', title: 'Fracture infection', text: 'FRI criteria, Cierny-Mader, common organisms, antibiotic course and surgical options from Rockwood ch. 29.', topic: 'trauma-fracture-infection-guide' },
   { id: 'whatsnew-trauma-nonunion', date: '2026-12-24', kind: 'New topic', title: 'Nonunion', text: 'Types (hypertrophic, atrophic, oligotrophic, septic), risk factors and which treatment when, with 6 Rockwood figures.', topic: 'trauma-nonunion-guide' },
   { id: 'rehab-b6', date: '2026-12-24', kind: 'New topic', title: 'Rehab: spine, hip, aids and bedridden care', text: 'After discectomy and fusion, hip arthroscopy and hip replacement; choosing and setting the height of a cane, crutch or walker (with a height calculator); caring for a bedridden patient with a daily checklist.', topic: 'rehab-spine-discectomy-guide' },
   { id: 'n-2026-12-24-scopy-b49', date: '2026-12-24', kind: 'New topic', title: 'ACL tunnels page: outside-in with remnant saving', text: 'New part on the ACL tunnels page: outside-in femoral tunnel, tibial landmark numbers, how to save the remnant, and why results are not proven better, beside AANA.' },
