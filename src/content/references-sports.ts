@@ -45,6 +45,26 @@ export const SPORTS_REFS: Reference[] = [
     citation: `Elbow arthroscopy, including arthroscopic debridement for lateral epicondylitis. ${DD}: chapter 64.`
   },
   {
+    id: 'delee-4e-ch10', short: 'DeLee & Drez, ch. 10 (imaging overview)', kind: 'textbook', year: 2015,
+    citation: `Spouge A. Imaging overview: radiography, ultrasound, CT, nuclear medicine and MRI, with advantages and disadvantages. ${DD}: chapter 10.`
+  },
+  {
+    id: 'delee-4e-ch80', short: 'DeLee & Drez, ch. 80 (hip diagnosis and decision making)', kind: 'textbook', year: 2015,
+    citation: `Brooks R, Redmond JM, Domb BG. Hip diagnosis and decision making, including Box 80-1 and Table 80-1. ${DD}: chapter 80, pp. 934–940.`
+  },
+  {
+    id: 'delee-4e-ch81', short: 'DeLee & Drez, ch. 81 (hip imaging)', kind: 'textbook', year: 2015,
+    citation: `Buconi B, Montano M, McMillan S, Cosme JE. Hip imaging. ${DD}: chapter 81, pp. 942–950.`
+  },
+  {
+    id: 'delee-4e-ch110', short: 'DeLee & Drez, ch. 110 (leg, ankle and foot diagnosis and decision making)', kind: 'textbook', year: 2015,
+    citation: `Leg, ankle, and foot diagnosis and decision making. ${DD}: chapter 110, pp. 1324–1331.`
+  },
+  {
+    id: 'delee-4e-ch111', short: 'DeLee & Drez, ch. 111 (imaging of the foot and ankle)', kind: 'textbook', year: 2015,
+    citation: `Kadakia AR. Imaging of the foot and ankle. ${DD}: chapter 111, pp. 1331–1342.`
+  },
+  {
     id: 'mri-ortho-hip', short: 'MRI for Orthopaedic Surgeons, ch. 7 (hip)', kind: 'textbook', year: 2010,
     citation: 'The hip. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 7 (muscle strains, stress fractures of the femoral neck).'
   }
