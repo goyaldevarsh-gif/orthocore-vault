@@ -123,14 +123,14 @@ describe('live scope', () => {
   });
   it('shows only hip, knee, arthroscopy, sports medicine and trauma', async () => {
     const { CATEGORIES } = await import('.');
-    expect(CATEGORIES.map((c) => c.id).sort()).toEqual(['arthroscopy', 'hip-arthroplasty', 'knee-arthroplasty', 'rehab-track', 'sports-medicine-track', 'trauma-track']);
+    expect(CATEGORIES.map((c) => c.id).sort()).toEqual(['arthroscopy', 'hip-arthroplasty', 'knee-arthroplasty', 'metabolic-track', 'rehab-track', 'sports-medicine-track', 'trauma-track']);
   });
   it('live pathways, guidelines and tools exist', async () => {
     const { LIVE_PATHWAYS, LIVE_GUIDELINES } = await import('.');
     const { LIVE_CALCULATORS } = await import('./calculators');
     expect(LIVE_PATHWAYS.length).toBe(4);
     expect(LIVE_GUIDELINES.length).toBe(3);
-    expect(LIVE_CALCULATORS.length).toBe(53);
+    expect(LIVE_CALCULATORS.length).toBe(54);
   });
 });
 

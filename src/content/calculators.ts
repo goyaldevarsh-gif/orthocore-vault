@@ -581,6 +581,7 @@ const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => b
 import { EXTRA_CALCULATORS } from './calculators-extra';
 import { JOINT_CALCULATORS } from './calculators-joint';
 import { SPORTS_CALCULATORS } from './calculators-sports';
+import { METABOLIC_CALCULATORS } from './calculators-metabolic';
 import { REHAB_CALCULATORS } from './calculators-rehab';
 const CORE_CALCULATORS: Calculator[] = [
   {
@@ -986,7 +987,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));

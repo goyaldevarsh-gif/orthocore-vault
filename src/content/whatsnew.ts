@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'mbd-b1', date: '2026-12-24', kind: 'New topic', title: 'New track: Metabolic Bone and Rheumatology', text: 'Calcium and vitamin D, bone tests, DXA T-score and Z-score, osteoporosis risk and treatment, vertebral fracture. Includes a T-score calculator, WHO bone density and vertebral grade classifications and a bone work-up checklist, from Apley ch. 7.', topic: 'mbd-dxa-guide' },
   { id: 'handbook-xcheck-3', date: '2026-12-24', kind: 'New topic', title: 'Handbook cross-check: survey and shock', text: 'Primary survey, secondary survey and shock pages now show where the Handbook of Fractures agrees or differs.', topic: 'trauma-t-primary' },
   { id: 'handbook-xcheck-2', date: '2026-12-24', kind: 'New topic', title: 'Handbook of Fractures cross-check', text: 'Distal radius, scaphoid, open fracture and compartment syndrome pages now show where the Handbook of Fractures agrees or differs.', topic: 'trauma-t-wrist-dr' },
   { id: 'search-easier', date: '2026-12-24', kind: 'App', title: 'Easier search', text: 'Search now shows the area on every result (Arthroplasty, Arthroscopy, Trauma, Sports, Rehab) with a filter row, puts a score or classification first when you type its name, finds pictures by their caption, understands two words typed as one, and knows more short forms and Hinglish words.' },

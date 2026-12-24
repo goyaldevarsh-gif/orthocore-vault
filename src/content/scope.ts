@@ -14,7 +14,7 @@ export const VISIBLE_TOPIC_IDS: ReadonlySet<string> = new Set([
 ]);
 
 /** Categories shown in the app. Planned (stub) topics are not shown until built. */
-export const VISIBLE_CATEGORY_IDS: ReadonlySet<string> = new Set(['knee-arthroplasty', 'hip-arthroplasty', 'arthroscopy', 'trauma-track', 'sports-medicine-track', 'rehab-track']);
+export const VISIBLE_CATEGORY_IDS: ReadonlySet<string> = new Set(['knee-arthroplasty', 'hip-arthroplasty', 'arthroscopy', 'trauma-track', 'sports-medicine-track', 'rehab-track', 'metabolic-track']);
 
 export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 'insall-salvati', 'cup-position', 'icm-2018', 'msis-2011', 'allowable-blood-loss', 'harris-hip', 'bmi', 'hip-offset-lld', 'charlson', 'caprini', 'padua', 'stop-bang', '4at', 'cfs', 'cockcroft-gault', 'rcri', 'canal-flare-index', 'spinopelvic', 'gap-planner', 'oxford-score', 'womac-normalised', 'fjs-12', 'kss-1989', 'ebjis-2021', 'pji-risk', 'klic', 'crime80', 'poly-wear',
   // trauma tools, brought back Dec 2026 (each checked, see `check` on the tool)
@@ -22,6 +22,6 @@ export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 
   // sports medicine tools
   'limb-symmetry', 'lysholm-score', 'score-change',
   // rehabilitation tools
-  'rehab-weight-bearing', 'rehab-side-difference', 'rehab-aid-height']);
+  'rehab-weight-bearing', 'mbd-tscore', 'rehab-side-difference', 'rehab-aid-height']);
 export const LIVE_PATHWAY_IDS: ReadonlySet<string> = new Set(['knee-surgery-pathway', 'hip-pain-pathway', 'hip-oa-treatment', 'avn-pathway']);
 export const LIVE_GUIDELINE_IDS: ReadonlySet<string> = new Set(['g-nice-ng226', 'g-nice-ng89', 'g-nice-ng125']);

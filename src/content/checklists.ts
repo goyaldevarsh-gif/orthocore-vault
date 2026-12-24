@@ -8,7 +8,7 @@ export interface Checklist {
   id: string;
   title: string;
   sub: string;
-  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports' | 'rehab';
+  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports' | 'rehab' | 'metabolic';
   /** Optional filing override in the Tools page (see docs/TOOLS.md). */
   area?: 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'general';
   tag?: string;
@@ -318,6 +318,17 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'Before and during transfer', items: ['Baseline neurological examination recorded', 'Transferred in full uniform to a hospital able to treat spine trauma', 'A team member goes along with clinical information'] }
     ],
     refs: ['delee-4e-ch123-127'], check: ['Items follow DeLee & Drez ch. 122 (Syré et al.) and ch. 126 (Even et al.), American football equipment. Other sports need their own protocol.']
+  },
+  {
+    id: 'mbd-op-workup', title: 'Fragility fracture: bone work-up', sub: 'History, tests, scan, causes and plan; from Apley ch. 7', joint: 'metabolic',
+    sections: [
+      { title: 'History', items: ['Age, sex, menopause, diet, sunlight and activity', 'Past fractures from a fall at standing height or less', 'Steroids (tablets or injections), other drugs, alcohol, smoking', 'Family history of hip fracture', 'Malabsorption, kidney or liver disease, thyroid or parathyroid disease', 'Height loss or new back pain'] },
+      { title: 'Tests', items: ['Fasting calcium and phosphate', 'Alkaline phosphatase', 'PTH (read with kidney function)', '25-OHD', 'Urine calcium and phosphate if a cause is likely', 'P1NP and CTX only if the turnover state matters'] },
+      { title: 'Scan', items: ['DXA of spine and hip, with VFA if available', 'Lateral spine film if a vertebral fracture is suspected'] },
+      { title: 'Look for a cause if the Z-score is low, or in a man under 60', items: ['Hyperparathyroidism', 'Cancer or myeloma (ESR, anaemia)', 'Steroid excess, hypogonadism, thyroid excess', 'Coeliac and other malabsorption, chronic liver or kidney disease', 'Alcohol'] },
+      { title: 'Plan', items: ['Fracture risk worked out with a tool such as FRAX or QFracture', 'Lifestyle advice: diet, weight-bearing exercise, no smoking, little alcohol', 'Calcium and vitamin D filled if intake is low', 'A fracture-risk drug if above the local threshold', 'Review of the need for treatment at 3 to 5 years'] }
+    ],
+    refs: ['apley10-ch7'], check: ['Items restate Apley & Solomon 10e ch. 7 (history, biochemical tests, DXA, secondary causes, prevention). No drug doses. The book gives no standard FRAX threshold, so none is listed.']
   },
 ];
 
