@@ -1,10 +1,11 @@
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CURRICULUM, GROUPS, isLive, PLACE_BY_ID, PLACE_OF_PAGE, searchCurriculum, topicLink, topicsOf, type CurriculumSection, type CurriculumTopic, type NavHit } from '../content/curriculum';
+import { CURRICULUM, GROUPS, isLive, PLACE_BY_ID, PLACE_OF_PAGE, PLACES, searchCurriculum, topicLink, topicsOf, type CurriculumSection, type CurriculumTopic, type NavHit } from '../content/curriculum';
 import { tallyText, useProgress, type Status } from '../lib/progress';
 import { read, useStored, write } from '../lib/storage';
 import { useStore } from '../lib/store';
 import { Icon } from './Icon';
+import { Ring } from './ProgressRing';
 
 const OPEN = 'nav.open';
 const LAST = 'nav.last';
@@ -83,7 +84,7 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
       ) : (
         <>
           <div className="cn-head">
-            <span>Master curriculum</span>
+            <span>Master curriculum · {tallyText(tally(PLACES.map((p) => p.topic)))} done</span>
             <button type="button" onClick={() => setOpen(ALL)}>Expand all</button>
             <button type="button" onClick={() => setOpen([])}>Collapse all</button>
           </div>
@@ -94,9 +95,9 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
               const g = GROUPS.find((x) => x.id === s.group)!;
               return (
                 <li key={s.id}>
-                  {CURRICULUM[si - 1]?.group !== s.group && <div className="cn-group" role="presentation"><Icon name={g.icon} size={15} />{g.title}</div>}
+                  {CURRICULUM[si - 1]?.group !== s.group && <div className="cn-group" role="presentation"><Icon name={g.icon} size={15} />{g.title}<span className="cn-gn">{tallyText(tally(CURRICULUM.filter((x) => x.group === s.group).flatMap(topicsOf)))}</span></div>}
                   <button type="button" className={`cn-sec${now ? ' now' : ''}`} aria-expanded={so} aria-controls={`${uid}-${s.id}`} onClick={() => flip(s.id)}>
-                    <span className="cn-no">{s.no}</span><span className="cn-t">{s.title}</span><span className="cn-n">{tallyText(tally(topicsOf(s)))}</span>
+                    <span className="cn-no">{s.no}</span><span className="cn-t">{s.title}</span><span className="cn-n">{tallyText(tally(topicsOf(s)))}</span><Ring t={tally(topicsOf(s))} size={22} />
                     <Icon name="ChevronRight" size={16} className="cn-chev" />
                   </button>
                   <ul className="cn-l2" id={`${uid}-${s.id}`} hidden={!so}>
@@ -106,7 +107,7 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
                       return (
                         <li key={c.id}>
                           <button type="button" className="cn-cat" aria-expanded={co} aria-controls={`${uid}-${c.id}`} onClick={() => flip(c.id)}>
-                            <span className="cn-t">{String.fromCharCode(65 + i)}. {c.title}</span><span className="cn-n">{tallyText(tally(c.topics))}</span>
+                            <span className="cn-t">{String.fromCharCode(65 + i)}. {c.title}</span><span className="cn-n">{tallyText(tally(c.topics))}</span><Ring t={tally(c.topics)} size={20} />
                             <Icon name="ChevronRight" size={15} className="cn-chev" />
                           </button>
                           <ul className="cn-l3" id={`${uid}-${c.id}`} hidden={!co}>{co && c.topics.map((t) => <li key={t.id}>{topicRow(t)}</li>)}</ul>

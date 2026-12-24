@@ -1590,3 +1590,25 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 @media (min-width: 900px) { .xr-picks { grid-template-columns: 1fr 1fr; gap: 16px; } .xr-stage { height: min(72vh, 680px); } }
 
 .xr-hint { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 70px); background: rgba(5,8,12,.78); color: #fff; font-size: .82rem; font-weight: 650; padding: 4px 10px; border-radius: 10px; pointer-events: none; }
+
+/* Reading progress: rings, group counts, overall bar */
+.ring { flex: none; } .ring-bg { fill: none; stroke: var(--line); stroke-width: 3; } .ring-fg { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; }
+.cu-gn, .cn-gn { margin-left: auto; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ov-bar { margin: 4px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ov-top { display: flex; justify-content: space-between; gap: 8px; font-size: .8125rem; color: var(--muted); } .ov-top b { color: var(--text); }
+.ov-bar .cu-bar { margin-top: 6px; }
+
+/* Stars */
+.star-btn { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); cursor: pointer; }
+.star-btn.on { color: #d98e04; border-color: #d98e04; } .star-btn.on svg { fill: currentColor; }
+.star-btn.sm { width: 36px; height: 36px; margin-left: auto; border-radius: 10px; }
+.star-btn.fig { width: 36px; height: 36px; margin-top: 6px; border-radius: 10px; }
+.done-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; } .done-row .mark-done { margin-top: 0; }
+.part-body h2:has(.star-btn) { display: flex; align-items: center; gap: 8px; }
+.star-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.star-grid li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.star-grid button { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); cursor: pointer; }
+.star-grid img { display: block; width: 100%; height: 110px; object-fit: contain; }
+.star-grid small { color: var(--muted); overflow-wrap: anywhere; }
+.star-open { display: block; margin-top: 8px; color: #fff; font-weight: 700; text-decoration: underline; }
+.star-btn.on svg { color: #d98e04; fill: #d98e04; stroke: #d98e04; }

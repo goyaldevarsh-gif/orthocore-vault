@@ -50,6 +50,7 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/tools?t=chk', label: 'Checklists', icon: 'CircleCheck' }
   ] },
   { id: 'me', title: 'My Library', icon: 'Bookmark', items: [
+    { to: '/starred', label: 'Starred', icon: 'Star' },
     { to: '/saved', label: 'Bookmarks & offline', icon: 'Bookmark' },
     { to: '/workspace', label: 'Recently viewed', icon: 'History' }
   ] },

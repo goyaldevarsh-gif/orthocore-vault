@@ -16,6 +16,7 @@ import { EvidencePage } from './pages/Evidence';
 import { PathwaysPage, PathwayPage } from './pages/Pathways';
 import { ToolsPage, DrfCheckTool } from './pages/Tools';
 import { XrayTool } from './pages/XrayTool';
+import { StarredPage } from './pages/Starred';
 import { AboutPage, NotFound, SavedPage, SettingsPage, SourcesPage, WorkspacePage } from './pages/Misc';
 import { ProfilePage, TeamPage } from './pages/Team';
 import { WelcomePage } from './pages/Welcome';
@@ -56,6 +57,7 @@ export function App() {
           <Route path="classifications" element={<ClassificationsPage />} />
           <Route path="classifications/:id" element={<ClassificationPage />} />
           <Route path="saved" element={<SavedPage />} />
+          <Route path="starred" element={<StarredPage />} />
           <Route path="workspace" element={<WorkspacePage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="settings" element={<SettingsPage />} />

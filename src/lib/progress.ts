@@ -41,8 +41,8 @@ export function useProgress() {
   }, [done, started, recent]);
 }
 
-/** "2 of 6 done" once something is completed, else how much of the section is written. */
-export const tallyText = (t: Tally) => (t.done ? `${t.done}/${t.live} done` : `${t.live}/${t.total}`);
+/** "2/6": topics completed out of topics that are live. Topics not written yet are never counted. */
+export const tallyText = (t: Tally) => `${t.done}/${t.live}`;
 
 /** The part of each page that was last on screen in Detailed, by section anchor. The first part and the last part are not kept: there is nothing to continue. */
 const PARTS = 'progress.parts';

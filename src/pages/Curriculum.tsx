@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { StatusDot } from '../components/CurriculumNav';
+import { OverallBar, Ring } from '../components/ProgressRing';
 import { Empty, PageHead, RowLink, SectionTitle } from '../components/ui';
 import { TOPIC_MAP } from '../content';
 import { CURRICULUM, GROUPS, isLive, PLACE_BY_ID, PLACES, SECTION_BY_ID, topicLink, topicsOf, type CurriculumSection } from '../content/curriculum';
@@ -17,16 +18,18 @@ export function SectionRows({ bars }: { bars?: boolean }) {
   const { tally } = useProgress();
   return (
     <>
+      <OverallBar t={tally(PLACES.map((p) => p.topic))} />
       {GROUPS.filter((g) => CURRICULUM.some((s) => s.group === g.id)).map((g) => (
         <section key={g.id} aria-label={g.title}>
-          <h3 className="cu-group"><Icon name={g.icon} size={15} />{g.title}</h3>
+          <h3 className="cu-group"><Icon name={g.icon} size={15} />{g.title}<span className="cu-gn">{(() => { const gt = tally(CURRICULUM.filter((x) => x.group === g.id).flatMap(topicsOf)); return `${gt.done}/${gt.live}`; })()}</span></h3>
           <div className="list-card">
             {CURRICULUM.filter((s) => s.group === g.id).map((s) => {
               const t = tally(topicsOf(s));
               return (
                 <Link key={s.id} to={`/section/${s.id}`} className="rowlink">
                   <span className="rowlink-icon"><Icon name={s.icon} size={20} /></span>
-                  <span className="rowlink-body"><b>{s.title}</b><small>{t.live} of {t.total} topics ready{t.done ? ` · ${t.done} completed` : ''}</small>{bars && t.live > 0 && <Bar t={t} />}</span>
+                  <span className="rowlink-body"><b>{s.title}</b><small>{t.done}/{t.live} topics completed{t.live < t.total ? ` · ${t.total - t.live} coming` : ''}</small>{bars && t.live > 0 && <Bar t={t} />}</span>
+                  <Ring t={t} />
                   <Icon name="ChevronRight" size={18} className="chev" />
                 </Link>
               );
