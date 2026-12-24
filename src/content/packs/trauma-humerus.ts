@@ -118,3 +118,96 @@ export const traumaProxHumerus = pack({
     ] }
   ]
 });
+
+export const traumaHumeralShaft = pack({
+  id: 'trauma-humeral-shaft-guide', title: 'Humeral Shaft Fracture: Brace First, Check the Radial Nerve', place: 'traumaHumerus', updated: '2026-12-24',
+  summary: 'Radial nerve and Holstein-Lewis, U-slab, hanging cast, Sarmiento brace, when to plate or nail, posterior and anterolateral approaches, follow-up',
+  aliases: ['humeral shaft fracture', 'humerus shaft', 'Holstein-Lewis', 'radial nerve palsy', 'functional brace', 'Sarmiento brace', 'hanging cast', 'U-slab', 'humerus plating', 'humerus nail', 'spiral groove', 'wrist drop', 'long head of biceps rupture', 'Popeye sign'],
+  badges: ['McRae ch. 9'],
+  basis: 'McRae 4e ch. 9 (Humerus: humeral shaft fractures)',
+  tagline: 'Most heal in a brace in about 9 weeks. Test the radial nerve before anything else.',
+  stats: [
+    ['10%', 'Radial nerve injured overall', 'warn', 'McRae ch. 9.'],
+    ['25%', 'Radial nerve injured in Holstein-Lewis (distal third)', 'warn', 'McRae ch. 9: the nerve crosses the lateral intermuscular septum and cannot yield.'],
+    ['30° / 3 cm', 'Acceptable angulation / shortening', 'ok', 'McRae ch. 9: rule of thumb.'],
+    ['9 weeks', 'Average union', 'info', 'McRae ch. 9.']
+  ],
+  look: [
+    ['Arm supported, deformed, swollen and shortened; bruising may be absent at first.', 'McRae ch. 9.'],
+    ['Exclude an open fracture. Check the shoulder and elbow.', 'McRae ch. 9.'],
+    'Wrist and finger extension and the first web space (radial nerve)'
+  ],
+  act: [
+    ['AP and lateral including the shoulder and elbow.', 'McRae ch. 9.'],
+    ['U-slab for comfort, or a functional brace from the start. Repeat nerve and vascular check and X-ray after.', 'McRae ch. 9.'],
+    ['Clinic within a week.', 'McRae ch. 9.']
+  ],
+  flags: [
+    ['Open fracture, multiple trauma, dysvascular limb or expanding haematoma: surgery.', 'McRae ch. 9.'],
+    ['Radial nerve palsy that develops later or after surgery: usually explore.', 'McRae ch. 9.']
+  ],
+  numbers: ['Acceptable: up to 30° angulation and 3 cm shortening', 'Brace at 2 weeks; X-ray at 2, 8 and 12 weeks', 'Radial palsy at presentation: not an indication to explore; most recover in 3 to 4 months'],
+  key: [
+    ['The humerus is well covered by muscle, not weight-bearing and mostly twisted, so management differs from the femur and tibia.', 'McRae ch. 9.'],
+    ['A radial palsy present at the start is not an indication for exploration. Most are lesions in continuity.', 'McRae ch. 9.'],
+    ['Malunion is usually functionally irrelevant because the shoulder compensates.', 'McRae ch. 9.']
+  ],
+  glance: [
+    sequence('First hour', 'Open? Skin and wounds', 'Radial nerve: wrist and finger extension', 'Pulse and swelling', 'U-slab or brace', 'Repeat nerve check and X-ray'),
+    dodont(['Record the radial nerve before and after splinting', 'Allow elbow, wrist and hand movement', 'Review within a week'], ['Explore a radial palsy found at presentation', 'Rely on a hanging cast without compliance', 'Plate for a small angulation'])
+  ],
+  mistakes: [
+    ['Not testing the radial nerve before the slab', 'A new palsy after splinting is blamed on the treatment.', 'Test and document first (McRae ch. 9).'],
+    ['Exploring an early radial palsy', 'Most are neurapraxia or axonotmesis and recover.', 'Observe; explore only if it evolves or appears after surgery (McRae ch. 9).'],
+    ['Posterior approach without finding the radial nerve', 'It runs with the profunda artery in the spiral groove.', 'Identify and protect it before splitting the medial head (McRae ch. 9).']
+  ],
+  from: 'McRae 4e ch. 9.',
+  refs: ['mcrae4-c9'],
+  verify: ['ATLS is not among our sources.', 'Only McRae 4e ch. 9 was used.'],
+  parts: [
+    { id: 'first', title: 'Emergency department and immobilisation', refs: ['mcrae4-c9'], blocks: [
+      quickFig('tr-hs-immob', 'Humeral shaft immobilisation: A, U-slab. B, hanging cast. C, functional brace.', C('9.19', '175')),
+      table('Three options', ['Option', 'Use'], [
+        ['U-slab', 'Protects the fracture in the first days'],
+        ['Hanging cast', 'Gravity traction for definitive care; now rarely used (awkward, needs compliance)'],
+        ['Functional (Sarmiento) brace', 'Preferred for most fractures; may be fitted at presentation. Removable for washing and adjustable as swelling falls']
+      ], 'Courtesy: McRae 4e ch. 9, Immobilization and reassessment.'),
+      facts(
+        ['Proximal to the deltoid insertion, the proximal fragment is adducted (pectoralis major, latissimus dorsi) and the distal fragment lateralised and shortened.', 'McRae ch. 9.'],
+        ['Distal to the deltoid insertion, the proximal fragment is abducted by the deltoid and the distal fragment medialised and shortened.', 'McRae ch. 9.'],
+        ['Refer: open fracture or neurovascular compromise.', 'McRae ch. 9, inpatient referral.']
+      )
+    ] },
+    { id: 'surgery', title: 'When to operate and how', refs: ['mcrae4-c9'], blocks: [
+      facts(
+        ['Surgery for: open fracture, multiple trauma, dysvascular limb or expanding haematoma, severe displacement, segmental or intra-articular fracture. About 10% in total.', 'McRae ch. 9.']
+      ),
+      table('Three operations', ['Operation', 'Notes'], [
+        ['Plate and screws', 'Most common. Direct reduction and compression; does not disturb shoulder or elbow. Aim for 6 to 8 cortices above and below'],
+        ['Antegrade nail', 'Segmental or pathological fractures. Shoulder pain from cuff irritation is the main complication. Proximal screws near the axillary nerve, distal near the median nerve and brachial artery'],
+        ['Retrograde nail', 'Entry at the olecranon fossa. Risk of fracture propagation and elbow pain']
+      ], 'Courtesy: McRae 4e ch. 9, Surgical techniques.'),
+      fig('tr-hs-post', 'Posterior approach for plating: A, the radial nerve and profunda brachii artery between the long and lateral heads of triceps. B, the nerve mobilised so the medial head can be split.', C('9.23', '178')),
+      fig('tr-hs-antlat', 'Anterolateral approach: A, the radial nerve between brachialis and brachioradialis. B, the humerus exposed with the brachialis split.', C('9.24', '179')),
+      facts(
+        ['Posterior approach: lateral decubitus; excellent for the distal humerus; no proximal extension. Protect the radial nerve in the spiral groove.', 'McRae ch. 9.'],
+        ['Anterolateral approach: extends the deltopectoral approach. Brachialis is split between its lateral third (radial nerve) and medial two-thirds. Protect the lateral cutaneous nerve of the forearm.', 'McRae ch. 9.'],
+        ['After surgery: early free shoulder and elbow movement, hand use for feeding, no lifting until union.', 'McRae ch. 9.']
+      )
+    ] },
+    { id: 'after', title: 'Follow-up, complications, biceps rupture', refs: ['mcrae4-c9'], blocks: [
+      table('Follow-up', ['Week', 'Non-operative', 'Operative'], [
+        ['1 to 2', 'Neurovascular check; remove U-slab; brace; pendular shoulder, full elbow', 'Neurovascular check; wound; no limit to active movement, restrict weight'],
+        ['8', 'X-ray; start physiotherapy', ''],
+        ['10 to 12', 'X-ray; if united, discharge', 'X-ray at 10 weeks; if united, discharge']
+      ], 'Courtesy: McRae 4e ch. 9, outpatient management. Average union 9 weeks; review every 4 weeks if delayed.'),
+      table('Complications', ['Complication', 'Note'], [
+        ['Radial nerve', 'Palsy at presentation: observe, most recover in 3 to 4 months. Evolving or after surgery: usually explore'],
+        ['Vascular', 'Rare; rich collateral flow. Pulsatile expanding haematoma is the sign'],
+        ['Non-union', 'Up to 10%; may need plating'],
+        ['Malunion', 'Usually functionally irrelevant']
+      ], 'Courtesy: McRae 4e ch. 9, Complications.'),
+      p('Long head of biceps rupture: attritional in the elderly (often relieves pain) or traumatic in weight-lifters. The Popeye sign is a bulging muscle belly in the mid-arm. Check the distal biceps insertion and test for a subscapularis tear (belly press). Collar and cuff for comfort (McRae ch. 9).')
+    ] }
+  ]
+});
