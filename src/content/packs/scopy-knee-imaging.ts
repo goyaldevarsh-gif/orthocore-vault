@@ -112,8 +112,8 @@ export const scopyMriRead = pack({
       fig('scopy-ins-mri-meniscal-signal', 'Meniscal signal on fat-suppressed PD images of the medial posterior horn. (A) Normal vascularity in a 19-year-old. (B) Poorly defined increased signal, grade I, in a 45-year-old. (C) Linear signal not reaching the surface, grade II. (D) Linear signal reaching the inferior surface, grade III, with a small meniscal cyst. (E, F) Complex tear of the posterior horn.', INS('1.27', '15')),
       warn('Only a signal that reaches an articular surface is a tear. Grade II signal is not a tear (MRI for Orthopaedic Surgeons ch. 8).')
     ], more: [
-      fig('scopy-ins-meniscofemoral-lig', 'The ligament of Wrisberg lies behind the PCL on sagittal MRI (D), and the Humphry ligament lies in front of it.', INS('1.36', '19')),
-      fig('scopy-ins-popliteal-hiatus', 'The popliteus tendon crossing the popliteal hiatus behind the lateral meniscus on sagittal MRI (D).', INS('1.37', '20')),
+      link('/topic/scopy-cruciates-guide', 'Meniscofemoral ligaments: pictures and anatomy'),
+      link('/topic/scopy-knee-view-guide', 'Popliteal hiatus: pictures and anatomy'),
       link('/topic/scopy-mri-meniscus-guide', 'Meniscus tears on MRI')
     ] }
   ]
