@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rehab-b5', date: '2026-12-24', kind: 'New tool', title: 'Rehab visit tracker and phase checklist', text: 'Log motion, girth, muscle grade and pain at each visit (stays on your phone, no names), and a checklist for moving to the next rehab phase.', topic: 'rehab-assess-guide' },
   { id: 'whatsnew-trauma-softtissue', date: '2026-12-24', kind: 'New topic', title: 'Soft tissue and nerve injury', text: 'Soft tissue (blisters, degloving, crush syndrome, 48 hour look, reconstructive ladder) and nerve injury (Seddon, unique tests, MRC grades, when to operate) with 20 McRae figures. Also fixes links to the pelvic ring page.', topic: 'trauma-soft-tissue-guide' },
   { id: 'rehab-b4', date: '2026-12-24', kind: 'New topic', title: 'Normal range of motion, shoulder to ankle', text: 'One page with the normal range of motion for each joint as printed in Hoppenfeld, with the credited lists, to compare with the patient and the other side.', topic: 'rehab-rom-guide' },
   { id: 'whatsnew-trauma-spine', date: '2026-12-24', kind: 'New topic', title: 'Spine injuries', text: 'Spine: first care and cord injury, cervical spine (atlas, axis, facet dislocation) and thoracolumbar fractures (AO types, TLICS), with 30 McRae figures and Handbook cross-checks.', topic: 'trauma-spine-first-guide' },
