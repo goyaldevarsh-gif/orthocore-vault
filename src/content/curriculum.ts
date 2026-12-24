@@ -639,7 +639,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['mbd-t-hot-joint', 'The hot swollen joint: septic, crystal or inflammatory', 'Gout versus sepsis, aspirate, mimics', 'mbd-hot-joint-guide'],
       ['mbd-t-gout', 'Gout', 'Attack, tophi, urate targets, drug choices, surgery', 'mbd-gout-guide'],
       ['mbd-t-cppd', 'Pseudogout (CPPD) and calcium phosphate disease', 'Chondrocalcinosis, acute CPP, calcific shoulder, Milwaukee shoulder', 'mbd-cppd-bcp-guide'],
-      ['mbd-t-ra', 'Rheumatoid arthritis: recognise, assess and plan', 'Signs, tests, 2010 criteria, CDAI, drugs, surgery, complications', 'mbd-ra-guide']
+      ['mbd-t-ra', 'Rheumatoid arthritis: recognise, assess and plan', 'Signs, tests, 2010 criteria, CDAI, drugs, surgery, complications', 'mbd-ra-guide'],
+      ['mbd-t-ra-neck', 'Rheumatoid neck: atlantoaxial subluxation and basilar invagination', 'Ranawat, Redlund-Johnell, Clark, McGregor; when to image', 'mbd-ra-neck-guide'],
+      ['mbd-t-periop-drugs', 'Antirheumatic drugs around joint replacement', 'Continue, hold and restart; steroid rule; ACR/AAHKS 2022', 'mbd-periop-drugs-guide']
     ])
   ] }
 ];

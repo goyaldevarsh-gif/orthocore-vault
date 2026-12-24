@@ -25,3 +25,13 @@ describe('metabolic calculators', () => {
     expect(gout2015({ ...full, pattern: 0, chars: 1, course: 1, urate: -4 })?.headline).toMatch(/Below 8/);
   });
 });
+
+import { craniocervical } from './calculators-metabolic';
+describe('craniocervical', () => {
+  it('uses sex-specific cut-offs', () => {
+    expect(craniocervical({ male: 1, ranawat: 14 })?.headline).toMatch(/Suggests/);
+    expect(craniocervical({ male: 0, ranawat: 14, rj: 30 })?.headline).toMatch(/Not suggestive/);
+    expect(craniocervical({ male: 0, rj: 28 })?.headline).toMatch(/Suggests/);
+    expect(craniocervical({ male: 1 })).toBeNull();
+  });
+});

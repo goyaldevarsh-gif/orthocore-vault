@@ -79,6 +79,30 @@ export function gout2015(v: Values): CalcResult | null {
   };
 }
 
+
+/** Ranawat and Redlund-Johnell cut-offs as printed in Measurements in MSK Radiology ch. 6 (Roche). */
+export function craniocervical(v: Values): CalcResult | null {
+  if (!has(v, 'male')) return null;
+  const male = v.male === 1;
+  const lines: string[] = [];
+  let abnormal = false; let any = false;
+  if (has(v, 'ranawat')) {
+    any = true;
+    const cut = male ? 15 : 13; const bad = (v.ranawat as number) < cut;
+    abnormal = abnormal || bad;
+    lines.push(`Ranawat ${v.ranawat} mm: ${bad ? `below ${cut} mm, suggests basilar invagination` : `${cut} mm or more, not suggestive`}. (Average ${male ? '17' : '15'} mm.)`);
+  }
+  if (has(v, 'rj')) {
+    any = true;
+    const cut = male ? 34 : 29; const bad = (v.rj as number) < cut;
+    abnormal = abnormal || bad;
+    lines.push(`Redlund-Johnell ${v.rj} mm: ${bad ? `below ${cut} mm, suggests basilar invagination` : `${cut} mm or more, not suggestive`}. (Average ${male ? '41.6' : '37.1'} mm.)`);
+  }
+  if (!any) return null;
+  lines.push(abnormal ? 'If any method suggests basilar invagination or is equivocal, get CT and MRI.' : 'Normal values do not exclude it: about 6% of rheumatoid basilar invagination is missed even with three methods. Image further if there are symptoms.', 'Plain film values differ from CT values (magnification).');
+  return { headline: abnormal ? 'Suggests basilar invagination' : 'Not suggestive on these lines', tone: abnormal ? 'op' : 'ok', lines };
+}
+
 export const METABOLIC_CALCULATORS: Calculator[] = [
   {
     id: 'mbd-tscore', title: 'T-score and Z-score from bone density', sub: 'Density, reference mean and SD to the WHO band', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
@@ -142,5 +166,16 @@ export const METABOLIC_CALCULATORS: Calculator[] = [
     compute: gout2015, refs: ['acr-eular-gout-2015', 'apley10-ch4'], topic: 'mbd-gout-guide',
     caveat: 'Classification criteria, not a diagnostic test. Certain diagnosis is crystals in fluid or a tophus.',
     check: ['Entry, sufficient criterion, every point value (pattern 1 and 2; characteristics 1 to 3; time course 1 and 2; tophus 4; urate 2, 3, 4, and minus 4 under 4 mg/dL; MSU-negative minus 2; imaging 4 and 4) and the cut-off of 8 are read in Table 2 of Neogi et al. 2015 (open author manuscript). Words are our own.']
+  },
+  {
+    id: 'ra-craniocervical', title: 'Rheumatoid neck: Ranawat and Redlund-Johnell', sub: 'Two plain film distances against the sex-specific cut-off', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
+    fields: [
+      { id: 'male', kind: 'choice', label: 'Sex', options: [{ label: 'Male', value: 1 }, { label: 'Female', value: 0 }] },
+      { id: 'ranawat', kind: 'number', label: 'Ranawat: C2 pedicle centre to the C1 transverse line', unit: 'mm', step: 0.5, help: 'Lateral cervical spine film.' },
+      { id: 'rj', kind: 'number', label: 'Redlund-Johnell: McGregor line to the lower endplate of C2', unit: 'mm', step: 0.5 }
+    ],
+    compute: craniocervical, refs: ['measure-msk-ch6'], topic: 'mbd-ra-neck-guide',
+    caveat: 'Enter either or both. No single line is more than 90% sensitive: use CT and MRI if abnormal or unclear.',
+    check: ['Cut-offs and averages are read in Measurements in Musculoskeletal Radiology ch. 6, sections 6.5 (Ranawat: under 15 mm men, under 13 mm women) and 6.7 (Redlund-Johnell: under 34 mm men, under 29 mm women).']
   }
 ];
