@@ -5,6 +5,8 @@ const A8 = (f: string, pg: string) => AANA_KNEE_FIG(8, 'Weller AL, Harner CD', f
 const A9 = (f: string, pg: string) => AANA_KNEE_FIG(9, 'Carter T', f, pg);
 const FAM = (n: string) => `Courtesy: Familiari FM, Palco M, Russo R, Moatshe G, Simonetta R. Arthroscopic repair of posterior root tears of the lateral meniscus with all-suture anchor. Arthrosc Tech 2022;11(5):e781–e787, Fig. ${n} (CC BY 4.0).`;
 const K17 = (f: string, pg: string) => KIM_FIG(17, 'Ahn JH, Lee SH', f, pg);
+const K21 = (f: string, pg: string) => KIM_FIG(21, 'Bin S-I', f, pg);
+const K22 = (f: string, pg: string) => KIM_FIG(22, 'Lee DW, Lee JI, Kim JG', f, pg);
 const K20 = (f: string, pg: string) => KIM_FIG(20, 'Chung KS', f, pg);
 const K18 = (f: string, pg: string) => KIM_FIG(18, 'Seil R, Mouton C', f, pg);
 const RAMP_TAN = (n: string) => `Courtesy: Taneja AK, Miranda FC, Rosemberg LA, Santos DCB. Meniscal ramp lesions: an illustrated review. Insights Imaging 2021;12, Fig. ${n} (CC BY 4.0).`;
@@ -372,8 +374,8 @@ export const scopyMeniscusTransplant = pack({
   id: 'scopy-meniscus-transplant-guide', title: 'Meniscal Transplant, and When a Repair Fails', place: 'scopyKneeMeniscus', updated: '2026-12-23',
   summary: 'Who gets a meniscal allograft, sizing, bone plug and dovetail techniques with images, rehabilitation and results, and what our sources say about a failed repair',
   aliases: ['meniscal allograft', 'meniscus transplant', 'meniscal transplantation', 'allograft sizing', 'Pollard sizing', 'bone plug', 'dovetail', 'bone bridge', 'meniscal substitution', 'failed meniscus repair', 'revision meniscus', 'post-meniscectomy syndrome'],
-  badges: ['AANA Knee ch. 9', 'Atlas ch. 2', 'ESSKA 2019', 'DeLee & Drez ch. 96'],
-  basis: 'AANA Knee ch. 9 (Carter) · Atlas of Knee Arthroscopy ch. 2 · ESSKA 2019 · DeLee & Drez ch. 96',
+  badges: ['AANA Knee ch. 9', 'Atlas ch. 2', 'ESSKA 2019', 'DeLee & Drez ch. 96', 'Kim 2021 ch. 21–22'],
+  basis: 'AANA Knee ch. 9 (Carter) · Atlas of Knee Arthroscopy ch. 2 · ESSKA 2019 · DeLee & Drez ch. 96 · Kim (ed), Knee Arthroscopy 2021, ch. 21 and 22',
   tagline: 'A transplant is for a knee that has lost most of its meniscus, still hurts in that side, and has little arthritis. It is not a first choice.',
   stats: [
     ['74.2% / 69.8%', '10-year survival, medial / lateral graft', 'info', 'AANA Knee ch. 9.'],
@@ -411,8 +413,10 @@ export const scopyMeniscusTransplant = pack({
     ['A graft that is too small', 'About 7% shrinkage is expected.', 'Size by the plateau length and go slightly larger.']
   ],
   from: 'AANA Knee ch. 9 (Carter); Atlas ch. 2; ESSKA 2019; DeLee & Drez ch. 96.',
-  refs: ['aana-knee-ch9', 'atlas-knee-ch2', 'esska-meniscus-2019', 'delee-4e-ch96'],
+  refs: ['aana-knee-ch9', 'atlas-knee-ch2', 'esska-meniscus-2019', 'delee-4e-ch96', 'kim-2021-ch21', 'kim-2021-ch22'],
   verify: [
+    'AANA ch. 9 (cartilage no worse than grade III, under 55) is more permissive than Kim ch. 21 (grade II or less, ideal under 50). Both are shown in the Kim part. Complications are 21.3% in AANA (a meta-analysis) and 13.9% in Kim (a different review).',
+    'The delayed rehab in Kim ch. 22 comes from the authors’ own comparison (one group, not a trial). The 10- and 15-year survival figures (73.5% and 60.3%) are quoted second-hand in ch. 22.',
     'AANA ch. 9 advises bone fixation. Atlas ch. 2 found no difference between soft-tissue and bone fixation. Both are shown.',
     'Failed repair: no source we opened describes a revision repair technique. AANA ch. 7 says an infected repair can be washed out with implants left in place (higher failure). AANA ch. 6 lists a previously failed repair as an indication for partial meniscectomy. ESSKA 2019 says partial meniscectomy if a radial repair retears. This is a gap.',
     'The Atlas text mentions cryopreserved and fresh-frozen options. We show the AANA preference for fresh-frozen.'
@@ -460,6 +464,35 @@ export const scopyMeniscusTransplant = pack({
         ['A previous failed repair is an indication for partial meniscectomy.', 'AANA Knee ch. 6.'],
         ['After an infected repair, wash out urgently and leave the implants. The failure rate is higher.', 'AANA Knee ch. 7.']
       )
-    ] }
+    ] },
+    { id: 'kim', title: 'A textbook view: Kim 2021 (ch. 21 and 22), beside AANA', blocks: [
+      p('Kim chapter 21 (Bin) covers who, which graft and results. Chapter 22 (Lee, Lee, Kim) covers a slower rehab plan meant to stop the graft pushing out. AANA ch. 9 comes first on this page. Where Kim is stricter or different, both are shown.'),
+      table('AANA ch. 9 and Atlas (above), and Kim beside them', ['Question', 'AANA ch. 9 and above', 'Kim 2021 (ch. 21 and 22)'], [
+        ['Age', 'Usually under 55', 'Ideal: active, under 50. The upper limit is 50–55, and age alone is not an absolute bar.'],
+        ['Cartilage', 'No worse than grade III', 'Ideal: Outerbridge grade II or less. Grade III–IV was a bar in the past. Some recent series did well with a cartilage procedure done at the same time, but survival is worse. Treat it as a salvage for young patients with no other option.'],
+        ['Joint space', 'Not covered', 'At least 2 mm on a standing AP film and a 45° flexed PA film (Rosenberg view).'],
+        ['Alignment', 'Treat malalignment at the same time', 'Do not do a lateral transplant in a valgus knee or a medial one in a varus knee. If the weight-bearing line falls in the affected compartment, correct to neutral or a little over, before or at the same time.'],
+        ['Other surgery done with it', 'ACL, osteotomy or cartilage repair often go with it.', 'In one review, over half had another procedure: cartilage 45%, ACL 37%, osteotomy 13%. Fix instability first or at the same time.'],
+        ['Absolute bars', 'Advanced arthritis, infection, inflammatory arthritis, synovial disease, obesity', 'Inflammatory arthritis, past infection of the knee, and skeletal immaturity.'],
+        ['No symptoms', 'Not covered', 'No routine prophylactic transplant. Check cartilage by imaging and follow up, since mild symptoms do not prove good cartilage.'],
+        ['Graft size', 'Pollard X-ray method, go slightly larger. Medial 80% and lateral 70% of plateau length.', 'The same Pollard method and percentages. A 5–10% size difference is well tolerated. Oversize rather than undersize. MRI or CT sizing is more exact, and the other knee can be scanned if the rim is gone.'],
+        ['Graft type', 'Fresh-frozen from a certified bank. Lyophilised not advised.', 'Agrees: fresh-frozen, non-irradiated is the commonest. Freeze-dried grafts shrank and failed more, and needed irradiation. Cryopreserved: only 4–54% of cells live. Fresh (viable) grafts must go in within 14 days.'],
+        ['Fixation', 'Bone fixation advised (AANA); no difference in the Atlas.', 'No proven difference. Bone fixation has slightly better lab properties and fewer problems, and is used more widely.'],
+        ['Results', '10-year survival 74.2% medial, 69.8% lateral. Complications 21.3%.', '35 studies, 1332 patients, 5.1 years: Lysholm 55.7 to 81.3, IKDC 47.0 to 70.0, Tegner 3.1 to 4.7. Failure 10.6% at 4.8 years and complications 13.9%. Survival 73.5% at 10 years and 60.3% at 15 years (a review quoted in ch. 22). Scores drift down over time.'],
+        ['Graft check', 'Not covered', 'Scores do not show the state of the graft. Use MRI or second-look arthroscopy. In 110 knees with bone fixation: satisfactory 81.8%, fair 7.3%, poor 10.9%.']
+      ], 'Source: AANA Knee ch. 9; Atlas ch. 2; Kim JG (ed), Knee Arthroscopy 2021, ch. 21 (Bin) and ch. 22 (Lee).'),
+      fig('scopy-kim21_4', 'Pollard sizing: the meniscal width is measured on the AP film (peak of the tibial eminence to the edge of each plateau), and the length on the true lateral film from the plateau length.', K21('4', '256')),
+      p('Graft extrusion is when the graft sits outside the edge of the plateau on a mid-coronal MRI. Kim ch. 22 calls it pathological above 3 mm. A meta-analysis it quotes found a mean of 3.2 mm with bone fixation, and above 3 mm in about half of all transplants. The chapter argues that a slower rehab protects the graft.'),
+      table('Rehab in the two sources', ['', 'AANA ch. 9', 'Kim ch. 22: usual plan', 'Kim ch. 22: delayed plan'], [
+        ['Immobilised', 'Brace, motion up to 90°', 'Long-leg splint 1 week, then a hinged brace to 7 weeks', 'Long-leg cast in extension for 3 weeks, then an unloading brace for 9 weeks'],
+        ['Weight', 'Non-weight-bearing 4 weeks', 'Partial weight for 6 weeks', 'Toe-touch for 3 weeks, then partial; full weight by week 6'],
+        ['Full motion', 'Up to 90° early', 'At 6 weeks', 'At 12 weeks: 120° for lateral, full for medial'],
+        ['Running', 'Jogging about 4 months', 'Light running at 12 weeks', '4–5 months'],
+        ['Sport', 'Release at 6 months', 'At 6 months', '7–9 months']
+      ], 'Source: AANA Knee ch. 9; Kim ch. 22 (Table 1). The delayed plan is the authors’ own.'),
+      fig('scopy-kim22_3', 'Delayed rehab: (a) no extrusion just after a lateral transplant; (b) none at 26 months.', K22('3', '268')),
+      fig('scopy-kim22_4', 'Usual rehab: (a) no extrusion at first; (b) the graft has pushed out (arrow) at 24 months.', K22('4', '268')),
+      pearl('Kim’s extra rule: no open-chain hamstring curls beyond 90° under load until 12 weeks, because the hamstring and popliteus pull the graft backward (Kim 2021, ch. 22).')
+    ] },
   ]
 });
