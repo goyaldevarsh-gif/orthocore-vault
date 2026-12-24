@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const MC = (fg: string, page: string, ch = 2, title = 'Management of the injured patient') => MCRAE_FIG(ch, title, fg, page);
@@ -171,6 +171,19 @@ export const traumaPrimarySurvey = pack({
       ], 'McRae ch. 2; Rockwood ch. 14.'),
       fig('tr-pelvis-xr', 'AP pelvis radiograph in the trauma series. Check Shenton’s lines, the pubic rami, the symphysis and both sacroiliac joints.', MC('2.4', '25')),
       warn('Where there is any suspicion of a pelvic fracture, put on the pelvic binder as part of the primary survey, before the X-ray (McRae ch. 2).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'rg10-ch14', 'mcrae4-c2'], blocks: [
+      table('Handbook of Fractures against this page', ['Point', 'Handbook of Fractures', 'This page (McRae, Rockwood)'], [
+        ['Order', 'ABCDE: airway, breathing, circulation, disability, exposure, with ATLS named as the framework (ATLS is not among our sources)', 'xABCDE; stop visible bleeding first'],
+        ['Neck and airway', 'Treat as a cervical spine injury, but nobody should die for lack of an airway; gentle axial traction allows safe intubation', 'Airway with the neck held still'],
+        ['Tension pneumothorax', 'Tracheal deviation, absent breath sounds, tympany, distended neck veins; large-bore needle in the second intercostal space, midclavicular line, then chest tube', 'Needle decompression now, drain after'],
+        ['Intubate if', 'Loss or expected loss of airway control, aspiration risk in an unconscious patient, hyperventilation for raised intracranial pressure, facial trauma obstruction', 'GCS 8 or less: secure the airway'],
+        ['Pulse and pressure rule of thumb', 'Radial pulse about 80 mm Hg, femoral 70, carotid 60 systolic', 'Carotid about 60, femoral 70, radial 90, foot 100 (Rockwood): the radial figure differs, 80 against 90'],
+        ['Access', 'Two large-bore lines, antecubital or groin, away from injured limbs; intraosseous tibial infusion in children under 6', 'Two cannulae, find the bleed'],
+        ['Disability', 'Consciousness, pupils, limb sensation and movement, rectal tone; GCS under 13, systolic under 90 or respiratory rate over 29 or under 10 goes to a trauma centre', 'AVPU or GCS; GCS 13 and over mild, 9 to 12 moderate, 8 or less severe'],
+        ['Neck imaging', 'NEXUS: posterior midline tenderness, neurological deficit, painful distracting injury, altered alertness or intoxication means image; CT has replaced plain films', 'Neck clearance on the secondary survey page']
+      ], KOVAL_CH(2, 'Multiple Trauma')),
+      p('Both agree on sequence and on needle then drain. The pulse-pressure rule of thumb differs for the radial pulse (80 or 90 mm Hg); treat it as a rough guide only.')
     ] }
   ]
 });

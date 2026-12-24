@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const MC = (fg: string, page: string) => MCRAE_FIG(2, 'Management of the injured patient', fg, page);
@@ -131,6 +131,17 @@ export const traumaShock = pack({
     ], more: [
       p('Rockwood ch. 14 describes REBOA (resuscitative endovascular balloon occlusion of the aorta) for exsanguination from below the diaphragm. A balloon is placed in zone 1 (from the left subclavian artery to the coeliac trunk) for belly bleeding, or zone 3 (from the lowest renal artery to the aortic bifurcation) for pelvic bleeding. The ischaemia limits use: survival has been reported up to about 60 minutes in zone 1 and 90 minutes in zone 3. The patient must go straight to theatre or the procedure suite. Watch for compartment syndrome in the legs after reperfusion.'),
       p('Rockwood lists the strongest evidence for REBOA in exsanguinating pelvic haemorrhage and gives indications and contraindications. It is mainly a major trauma centre tool.')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'rg10-ch14', 'mcrae4-c2'], blocks: [
+      table('Handbook of Fractures against this page', ['Point', 'Handbook of Fractures', 'This page (McRae, Rockwood)'], [
+        ['Default assumption', 'In a trauma patient shock is haemorrhagic until proven otherwise; over 90% of post-trauma shock is haemorrhagic', 'Bleeding is the commonest cause'],
+        ['Blood loss classes', 'I under 15%: crystalloid. II 15% to 30%: tachycardia, normal pressure, crystalloid. III 30% to 40%: tachycardia, tachypnoea, low pressure: rapid crystalloid then blood. IV over 40%: marked tachycardia and low pressure: blood at once', 'Giving blood like with like rather than litres of clear fluid'],
+        ['Blood', 'Fully cross-matched about 1 hour; saline cross-match about 10 minutes; O negative for life-threatening exsanguination; warm the blood; monitor clotting, platelets and calcium', 'Group O at once; warm blood and plasma in a fixed ratio'],
+        ['Control of bleeding', 'Direct pressure rather than tourniquets or blind clamping; Thomas or limb splints to limit bleeding from unstable fractures; angio-embolisation or surgery', 'Stop the bleeding in theatre, not in the scanner'],
+        ['Other shock types', 'Cardiogenic including tamponade (Beck triad); neurogenic (low pressure without tachycardia, volume then vasoactive drugs); septic (fever, late, from missed open injuries or contaminated closed wounds)', 'Spinal shock is not shock; neurogenic shock after blood loss is excluded'],
+        ['Anti-shock garment', 'Field use only; contraindicated in severe chest trauma; risk of compartment syndrome', 'Pelvic binder page']
+      ], KOVAL_CH(2, 'Multiple Trauma')),
+      p('The books agree. The Handbook gives the four-class table and the 90% figure; this page prefers blood over crystalloid and does not reproduce the class table from a second source.')
     ] }
   ]
 });

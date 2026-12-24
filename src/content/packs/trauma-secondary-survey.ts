@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 export const traumaSecondarySurvey = pack({
@@ -111,6 +111,18 @@ export const traumaSecondarySurvey = pack({
         ['Look again at the X-rays and CT with the radiologist.', 'Our practice point. McRae ch. 2 says the tertiary survey excludes injuries missed during resuscitation.']
       ),
       pearl('Signs of sepsis in a ward patient after trauma should make you look again for a missed injury (Rockwood ch. 14).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'rg10-ch14', 'mcrae4-c2'], blocks: [
+      table('Handbook of Fractures against this page', ['Point', 'Handbook of Fractures', 'This page (McRae, Rockwood)'], [
+        ['Exposure', 'Undress completely and examine the whole body', 'Head to toe, log roll'],
+        ['Neck clearance', 'Image if any NEXUS criterion: posterior midline tenderness, neurological deficit, distracting injury, altered alertness, intoxication; CT replaced plain films; MRI for disc, epidural haematoma, cord or ligament injury', 'Cross-table lateral and clinical clearance (McRae, Rockwood wording differs on clearing the neck)'],
+        ['Imaging', 'AP chest; AP pelvis when the mechanism suggests; CT as an adjunct; FAST replaced diagnostic peritoneal lavage', 'As needed by mechanism'],
+        ['Tertiary survey', 'Serial careful examination of the injured patient (named in the clinical evaluation of open fractures)', 'Repeat the whole examination after admission: missed injuries are common'],
+        ['Triage scores', 'Revised Trauma Score (respiratory rate, systolic pressure, GCS) and ISS: sum of the squares of the three worst body regions, range 1 to 75, any region at 6 gives 75; NISS takes the three worst injuries regardless of region', 'Not covered'],
+        ['Early surgery', 'Femur or pelvic fractures (fat embolism, ARDS risk), compartment syndrome, open fractures, vascular injury; most patients are stable within 4 to 6 hours', 'Damage control and timing on the shock and fixation pages'],
+        ['Thromboprophylaxis', 'VTE risk up to 58% in the multiply injured, highest with spinal cord, femur, tibia and pelvic fractures; LMWH beats compression devices unless bleeding risk', 'VTE page']
+      ], KOVAL_CH(2, 'Multiple Trauma')),
+      p('No disagreement. The Handbook adds RTS and ISS formulas that are not elsewhere on the trauma pages.')
     ] }
   ]
 });
