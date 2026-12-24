@@ -297,7 +297,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-prox-hum', 'Proximal humerus fracture: Neer, sling or surgery', 'Parts, collar and cuff, plate or replacement, approaches', 'trauma-prox-humerus-guide'],
       ['trauma-t-hum-shaft', 'Humeral shaft fracture: brace first, check the radial nerve', 'Radial nerve, brace, plate or nail, approaches', 'trauma-humeral-shaft-guide'],
       ['trauma-t-clavicle', 'Clavicle fracture: sling, plate or nothing', 'Robinson types, tenting, who needs a plate', 'trauma-clavicle-guide'],
-      ['trauma-t-acj', 'AC joint injury: Rockwood grades', 'Which grades need surgery, SCJ', 'trauma-ac-joint-guide']
+      ['trauma-t-acj', 'AC joint injury: Rockwood grades', 'Which grades need surgery, SCJ', 'trauma-ac-joint-guide'],
+      ['trauma-t-sh-dislo', 'Anterior shoulder dislocation: reduce gently, then check', 'Methods, nerves, surgery', 'trauma-shoulder-dislocation-guide'],
+      ['trauma-t-sh-post', 'Posterior and inferior shoulder dislocation: do not miss', 'Light-bulb sign, axial view, luxatio erecta, scapula', 'trauma-shoulder-posterior-guide']
     ]),
     cat('trauma-wrist', 'Wrist and carpus', [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],

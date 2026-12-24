@@ -184,3 +184,183 @@ export const traumaAcJoint = pack({
     ] }
   ]
 });
+
+export const traumaShoulderDislocation = pack({
+  id: 'trauma-shoulder-dislocation-guide', title: 'Anterior Shoulder Dislocation: Reduce Gently, Then Check', place: 'traumaHumerus', updated: '2026-12-24',
+  summary: 'Squared-off shoulder, X-ray, nerve check, Kocher, Hippocratic, Milch and Stimson reductions, after-care, who needs surgery',
+  aliases: ['shoulder dislocation', 'anterior dislocation', 'glenohumeral dislocation', 'Bankart', 'Hill-Sachs', 'Kocher', 'Stimson', 'Milch', 'Hippocratic', 'Latarjet', 'axillary nerve', 'regimental badge', 'recurrent dislocation', 'reduction shoulder'],
+  badges: ['McRae ch. 8'],
+  basis: 'McRae 4e ch. 8 (Anterior shoulder dislocation)',
+  tagline: 'Slow, gentle movement reduces it. Force breaks the humerus or the plexus.',
+  stats: [
+    ['90%', 'Of shoulder dislocations are anterior', 'info', 'McRae ch. 8.'],
+    ['25%', 'Hill-Sachs lesion at first dislocation (75% in recurrent)', 'info', 'McRae ch. 8.'],
+    ['40% / 60%', 'Cuff tears over 40 and over 60 years', 'warn', 'McRae ch. 8.'],
+    ['20%', 'Glenoid bone loss: above this, bony surgery', 'op', 'McRae ch. 8.']
+  ],
+  look: [
+    ['Squared-off shoulder, acromion prominent, no round head beneath it. Arm held supported.', 'McRae ch. 8, Fig. 8.20.'],
+    ['Numbness over the regimental badge area: axillary nerve.', 'McRae ch. 8.'],
+    'Pulses, other nerves, humeral neck fracture on the X-ray'
+  ],
+  act: [
+    ['AP view is enough to reduce. Look for a neck fracture or greater tuberosity fracture first.', 'McRae ch. 8.'],
+    ['Reduce early under sedation: slow, controlled movements. A humeral neck fracture is not reduced in ED.', 'McRae ch. 8.'],
+    ['After: repeat X-ray, neurovascular check, abduction to 45° and external rotation power (do not test range).', 'McRae ch. 8.']
+  ],
+  flags: [
+    ['New deficit after reduction: possible iatrogenic injury. Urgent senior review.', 'McRae ch. 8.'],
+    ['Head still out with neurovascular compromise: urgent surgery.', 'McRae ch. 8.']
+  ],
+  numbers: ['Sling 2 weeks with pendular exercises', 'Late (about 3 weeks): closed reduction may fail', 'Stimson: 4 kg, 10 to 15 minutes'],
+  key: [
+    ['Excessive force causes humerus fractures (especially in the elderly) and plexus injuries.', 'McRae ch. 8, key point.'],
+    ['Some axillary nerve injury is almost universal on EMG; sensory loss in half.', 'McRae ch. 8.'],
+    ['No reduction method has been shown to be better than another.', 'McRae ch. 8.']
+  ],
+  glance: [
+    sequence('Dislocation in ED', 'Look and neurovascular check', 'AP X-ray: neck fracture?', 'Sedation and analgesia', 'Gentle reduction', 'Repeat X-ray and nerve check', 'Sling, clinic'),
+    cards('Methods', ['Kocher', 'External rotation, lift, internal rotation', 'Slow, no traction', 'info'], ['Hippocratic', 'Foot in axilla, traction', 'Foot is a fulcrum only', 'info'], ['Milch', 'Abduct to overhead, then rotate and push head', 'Gentle', 'info'], ['Stimson', 'Prone, 4 kg weight', '10 to 15 min', 'info']),
+    dodont(['Document axillary nerve first', 'Allow muscles to relax', 'Examine cuff after reduction'], ['Use force or a lever', 'Reduce with a neck fracture', 'Test the range of external rotation after'])
+  ],
+  mistakes: [
+    ['Reducing before looking at the X-ray', 'A humeral neck fracture can break further.', 'Check the AP for a neck fracture first (McRae ch. 8).'],
+    ['Using strong force', 'Fractures and plexus injuries.', 'Slow controlled movement; wait for relaxation (McRae ch. 8).'],
+    ['No post-reduction cuff and nerve check', 'Cuff tears over 40 years and nerve deficits are missed.', 'Repeat the full assessment (McRae ch. 8).']
+  ],
+  from: 'McRae 4e ch. 8; Handbook of Fractures 6e ch. 14.',
+  refs: ['mcrae4-c8', 'koval-hof6'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 8 and Handbook of Fractures 6e ch. 14 were used. Sedation drugs and doses are not included: follow local protocol.'],
+  parts: [
+    { id: 'diagnose', title: 'Recognise it', refs: ['mcrae4-c8'], blocks: [
+      quickFig('tr-sd-clin', 'Clinical appearance of anterior shoulder dislocation: squared-off shoulder and the regimental badge area (axillary nerve).', C('8.20', '148')),
+      fig('tr-sd-xr', 'Anterior dislocation of the shoulder: A, AP radiograph. B, the humeral head lies in front of the glenoid and below the coracoid.', C('8.18', '147')),
+      fig('tr-sd-gt', 'Anterior dislocation with a greater tuberosity fracture: closed reduction is still allowed.', C('8.21', '149')),
+      facts(
+        ['Typical mechanism: external rotation with the shoulder abducted. First dislocations are usually high-energy sport or falls.', 'McRae ch. 8.'],
+        ['When the look is unclear (obese), palpate both shoulders together: loss of convexity under the acromion and anterior fullness.', 'McRae ch. 8.'],
+        ['A dislocated head with a humeral neck fracture is a fracture-dislocation and needs surgery.', 'McRae ch. 8.']
+      ),
+      fig('tr-sd-patho', 'Pathoanatomy of dislocation: capsule, labrum (Bankart), glenoid, humeral head (Hill-Sachs), cuff.', C('8.19', '147'))
+    ] },
+    { id: 'reduce', title: 'Reduction methods', refs: ['mcrae4-c8'], blocks: [
+      warn('Closed reduction does not need huge force. Slow, controlled movements that let the muscles relax work; excessive force fractures the humerus or injures the plexus (McRae ch. 8).'),
+      fig('tr-sd-kocher', 'Kocher technique, steps 1 to 4: take the elbow and wrist; external rotation slowly to 70 to 90°; lift forward to the chest; internal rotate to bring the hand to the opposite shoulder.', C('8.22', '149')),
+      fig('tr-sd-hippo', 'Hippocratic method: stockinged foot in the axilla as a fulcrum, traction and external rotation, then adduction.', C('8.23', '150')),
+      fig('tr-sd-milch', 'Milch technique: hand on the head of the humerus, slow full abduction, then gentle external rotation and traction with lateral pressure on the head.', C('8.24', '150')),
+      fig('tr-sd-stimpson', 'Stimson technique: prone, arm hanging, 4 kg at the wrist; reduces by itself in 10 to 15 minutes.', C('8.25', '151')),
+      table('Methods', ['Method', 'Key steps'], [
+        ['Kocher', 'No traction. External rotation to resistance (70 to 90°), lift forward, internal rotation to the opposite shoulder'],
+        ['Hippocratic', 'Supine; foot as a fulcrum, never as forceful counter-pressure on the ribs'],
+        ['Milch', 'Supine; abduct fully overhead, then external rotation, traction and lateral pressure on the head'],
+        ['Stimson', 'Prone, arm over the couch edge, 4 kg at the wrist, wait with relaxation']
+      ], 'Courtesy: McRae 4e ch. 8, Closed reduction.')
+    ] },
+    { id: 'after', title: 'After reduction and surgery', refs: ['mcrae4-c8'], blocks: [
+      facts(
+        ['Repeat X-rays. Ask for abduction to 45° and external rotation power in neutral to exclude a massive cuff tear. Do not test the range of external rotation.', 'McRae ch. 8.'],
+        ['Sling or collar and cuff. Rest with pendular exercises for 2 weeks, then physiotherapy.', 'McRae ch. 8.'],
+        ['A significant brachial plexus palsy goes to the regional plexus service.', 'McRae ch. 8.'],
+        ['All dislocations need orthopaedic follow-up for the cuff and a discussion about surgery.', 'McRae ch. 8.']
+      ),
+      ifthen('When is surgery needed?', [
+        ['Still dislocated with neurovascular compromise', 'Urgent surgery', 'McRae ch. 8.'],
+        ['Irreducible dislocation or fracture-dislocation', 'Surgery within days', 'McRae ch. 8.'],
+        ['Displaced greater tuberosity fracture after reduction', 'Consider fixation: the supraspinatus is defunctioned', 'McRae ch. 8.'],
+        ['Failed cuff function, young patient with acute tear', 'Ultrasound or MRI; acute repair', 'McRae ch. 8.'],
+        ['Age under 35 and contact sport', 'Acute stabilisation may be offered after a first dislocation', 'McRae ch. 8.'],
+        ['Recurrent after two or three dislocations', 'Elective: under 20% glenoid loss soft-tissue repair (Bankart, anchors); over 20% bony augmentation (Bristow-Latarjet)', 'McRae ch. 8.']
+      ]),
+      p('After about 3 weeks, closed reduction may be impossible and open reduction is needed. In the very elderly and frail a late dislocation without pain and with acceptable function may be left alone (McRae ch. 8).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Kocher', 'Not recommended: levering on the glenoid raises fracture risk', 'Described as a slow, gentle method with no traction'],
+        ['Stimson', 'Gentle traction or 5 lb at the wrist; 15 to 20 minutes', '4 kg; 10 to 15 minutes'],
+        ['Other methods', 'Scapular manipulation (prone, push the scapular tip medially and down); Milch; Hippocratic; traction and countertraction with analgesia, intra-articular block or sedation', 'Four methods; no one is better'],
+        ['Immobilisation', '2 to 5 weeks; shorter over 40 years because stiffness is common; Velpeau no better than a sling for recurrence', 'Sling; pendular exercises over 2 weeks'],
+        ['Surgery indications', 'First dislocation in a young active man; soft-tissue interposition; greater tuberosity over 5 mm up after reduction; glenoid rim fracture over 5 mm', 'Under 35 and contact sport; glenoid bone loss over 20% means bony surgery'],
+        ['Special views', 'West Point axillary, Hill-Sachs view, Stryker notch (shows 90% of defects), CT, MRI', 'AP; CT/MRI if needed'],
+        ['Nerve injury', 'Neurapraxia almost always recovers; if it persists beyond 3 months, evaluate and consider exploration', 'Plexus injury referred to the plexus service']
+      ], KOVAL_CH(14, 'Glenohumeral Dislocation'))
+    ] }
+  ]
+});
+
+export const traumaShoulderPosterior = pack({
+  id: 'trauma-shoulder-posterior-guide', title: 'Posterior and Inferior Shoulder Dislocation: Do Not Miss', place: 'traumaHumerus', updated: '2026-12-24',
+  summary: 'Light-bulb sign, loss of external rotation, axillary view, reduction, reverse Hill-Sachs, luxatio erecta, scapula fractures',
+  aliases: ['posterior shoulder dislocation', 'light bulb sign', 'reverse Hill-Sachs', 'luxatio erecta', 'inferior dislocation', 'seizure shoulder', 'missed dislocation', 'modified axial view', 'scapula fracture', 'glenoid fracture', 'Ideberg', 'scapulothoracic dissociation', 'floating shoulder'],
+  badges: ['McRae ch. 8'],
+  basis: 'McRae 4e ch. 8 (Posterior and inferior shoulder dislocation; scapula)',
+  tagline: 'No external rotation means posterior until proved otherwise. The AP film can look normal.',
+  stats: [
+    ['Under 10%', 'Of dislocations are posterior', 'info', 'McRae ch. 8. Handbook of Fractures gives 2% to 4%.'],
+    ['60% to 80%', 'Missed at first examination', 'warn', 'Handbook of Fractures ch. 14.'],
+    ['Under 1%', 'Inferior (luxatio erecta)', 'info', 'McRae ch. 8.'],
+    ['3 weeks', 'Late: closed reduction may fail', 'op', 'McRae ch. 8 (anterior) and ch. 14 of the Handbook.']
+  ],
+  look: [
+    ['Fit, electric shock or a blow to the front of the shoulder. Arm comfortable in the sling position.', 'McRae ch. 8.'],
+    ['Cannot externally rotate at all.', 'McRae ch. 8.'],
+    'Luxatio erecta: arm locked in the salute position, often with nerve or vessel injury'
+  ],
+  act: [
+    ['AP: light-bulb sign. Always a modified axial (or axillary) view. CT if any doubt.', 'McRae ch. 8.'],
+    ['Reduce under sedation or general anaesthetic: traction with internal rotation, flex and adduct, push head from behind, then gentle external rotation.', 'McRae ch. 8, Fig. 8.29.'],
+    ['Same reassessment as anterior: X-ray, nerves, cuff.', 'McRae ch. 8.']
+  ],
+  flags: [
+    ['A locked head: never force external rotation.', 'McRae ch. 8.'],
+    ['Electrocution: cardiac arrhythmia, burns, muscle injury, compartment syndrome.', 'McRae ch. 8.']
+  ],
+  numbers: ['50% follow a fit or electrocution', 'Surgery if irreducible or fracture-dislocation', 'Neurovascular compromise: inpatient referral'],
+  key: [
+    ['A posterior dislocation cannot be excluded on the AP film alone.', 'McRae ch. 8, key point.'],
+    ['Large engaging reverse Hill-Sachs lesion: splint in neutral may be tried, but recurrent instability needs surgery.', 'McRae ch. 8.'],
+    ['Inferior dislocation nearly always has neurovascular compromise.', 'McRae ch. 8.']
+  ],
+  glance: [
+    cards('Posterior signs', ['AP', 'Light-bulb sign, joint loses congruence', 'Not always obvious', 'info'], ['Axial', 'Head behind the glenoid, reverse Hill-Sachs', 'Obligatory', 'warn'], ['Exam', 'No external rotation', 'Key sign', 'warn']),
+    dodont(['Order a modified axial view', 'Ask about a fit or electric shock', 'Reduce under full relaxation'], ['Rely on the AP film', 'Force external rotation', 'Forget the cuff and nerves'])
+  ],
+  mistakes: [
+    ['Reading a normal-looking AP as no dislocation', 'Posterior dislocation is one of the most commonly missed ED diagnoses.', 'Check external rotation and get an axial view (McRae ch. 8).'],
+    ['Forcing external rotation', 'Fracture of the humeral head if locked on the glenoid.', 'Traction with internal rotation first (McRae ch. 8).'],
+    ['Missing an associated scapula injury', 'A floating shoulder needs a plan for the clavicle and neck.', 'CT; discuss with the shoulder team (McRae ch. 8).']
+  ],
+  from: 'McRae 4e ch. 8; Handbook of Fractures 6e ch. 14.',
+  refs: ['mcrae4-c8', 'koval-hof6'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 8 and Handbook of Fractures 6e ch. 14 were used. The scapula section is short and only from McRae ch. 8.'],
+  parts: [
+    { id: 'post', title: 'Posterior dislocation', refs: ['mcrae4-c8'], blocks: [
+      quickFig('tr-sd-post-xr', 'Posterior dislocation: A, AP radiograph with the light-bulb sign. B, the head lies behind the glenoid.', C('8.27', '153')),
+      fig('tr-sd-post-axial', 'Modified axial view: the dislocated head behind the glenoid and the reverse Hill-Sachs impaction on the front of the head.', C('8.28', '153')),
+      fig('tr-sd-post-red', 'Reduction of a posterior dislocation: 1 traction and internal rotation, 2 flexion and adduction, 3 direct posterior pressure, 4 external rotation.', C('8.29', '154')),
+      facts(
+        ['Half follow a fit or electrocution; half a direct blow from the front.', 'McRae ch. 8.'],
+        ['The deformity is less dramatic than anterior. The patient cannot demonstrate any external rotation.', 'McRae ch. 8.'],
+        ['Procedural sedation, sometimes general anaesthesia with muscle relaxation.', 'McRae ch. 8.']
+      )
+    ] },
+    { id: 'inf', title: 'Inferior dislocation and scapula injuries', refs: ['mcrae4-c8'], blocks: [
+      facts(
+        ['Luxatio erecta follows hyperabduction. The patient holds the arm in the salute position and cannot adduct. Neurovascular compromise is invariable.', 'McRae ch. 8.'],
+        ['Scapular fractures follow high-energy injury; assess with a full primary and secondary survey, as intrathoracic injuries are common. The muscles act as a splint.', 'McRae ch. 8.'],
+        ['AP chest and shoulder trauma series; CT with 3D reconstruction is often needed. Closed reduction is not indicated.', 'McRae ch. 8.'],
+        ['Surgery is debated. Proposed indications: severely displaced scapular neck, glenoid rim over 25% with instability, humeral head subluxation (type II), incongruent articular fractures, floating shoulder, acromial impingement.', 'McRae ch. 8.'],
+        ['Scapulothoracic dissociation: a closed forequarter amputation with plexus and axillary artery injury; the scapula is displaced laterally on the chest X-ray. Check the six Ps.', 'McRae ch. 8.']
+      )
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Frequency', '2% to 4% of shoulder dislocations; 60% to 80% missed at first', 'Under 10%'],
+        ['AP clues', 'Loss of elliptical overlap; vacant glenoid (anterior gap over 6 mm); trough sign (reverse Hill-Sachs, about 75%); humerus in full internal rotation', 'Light-bulb sign; loss of congruence'],
+        ['Examination', 'External rotation often under 0° and forward elevation under 90°', 'No external rotation'],
+        ['Surgery for reverse Hill-Sachs', '20% to 40% of head: lesser tuberosity transfer with subscapularis; over 40%: hemiarthroplasty', 'Splint in neutral if engaging; surgery for recurrent instability'],
+        ['Luxatio erecta', 'Traction and countertraction in line with the arm, slowly reducing abduction; fractures and axillary artery injuries are common', 'Associated neurovascular injury and cuff injury'],
+        ['After reduction', 'Sling and swathe; external rotation and deltoid isometrics; a large defect may be stabler in external rotation', 'Sling; neutral splint if engaging']
+      ], KOVAL_CH(14, 'Glenohumeral Dislocation'))
+    ] }
+  ]
+});

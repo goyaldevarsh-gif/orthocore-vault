@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-trauma-shoulder', date: '2026-12-24', kind: 'New topic', title: 'Trauma: shoulder dislocations', text: 'Anterior and posterior or inferior shoulder dislocation, reduction methods with figures, scapula injuries, cross-check against Handbook of Fractures.', topic: 'trauma-t-sh-dislo' },
   { id: 'n-2026-12-24-scopy-b29', date: '2026-12-24', kind: 'App', title: 'Arthroscopy audit: repeated pictures removed', text: 'Knee anatomy and MRI pages no longer repeat the same pictures. Each picture now lives on one page, and the other pages link to it.' },
   { id: 'n-2026-12-24-scopy-b28', date: '2026-12-24', kind: 'App', title: 'Portals page: DeLee & Drez added', text: 'The portals and survey page now has a third book for the knee (DeLee & Drez ch. 94): a portal diagram, how to enter, what to look at, nerve safety for the back portals, and how the books differ on closing.' },
   { id: 'n-2026-12-24-trauma-figfix', date: '2026-12-24', kind: 'New topic', title: 'Trauma: figures whole and clean', text: 'All trauma figures re-cut so nothing is clipped and stray text or header strips are gone.', topic: 'trauma-clavicle-guide' },
