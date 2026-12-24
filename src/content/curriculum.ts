@@ -450,6 +450,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-crps', 'Complex regional pain syndrome', 'Budapest criteria, mimics to exclude, early movement, desensitisation, amputation caution', 'trauma-crps-guide']
     ])
   ] },
+  { id: 'trauma-after', group: 'trauma', no: '11', title: 'After Surgery', icon: 'Bone', categories: [
+    cat('trauma-after-map', 'After Fracture Surgery Map', [
+      ['trauma-t-after', 'After fracture surgery: orders, rehab, follow-up, late problems', 'Rehab pages, orders, clot plan, cast and pin care, complication pages', 'trauma-after-surgery-map-guide']
+    ])
+  ] },
   { id: 'trauma-classlib', group: 'trauma', no: '12', title: 'Classifications', icon: 'Bone', categories: [
     cat('trauma-class-master', 'Master Library', [
       ['trauma-t-classlib', 'Trauma classifications by region: what each grades, where to find it', 'Entries with figures, fracture pages, Garden, Robinson, Frykman, TLICS and more', 'trauma-classification-library-guide']
