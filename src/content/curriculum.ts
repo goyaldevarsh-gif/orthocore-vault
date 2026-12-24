@@ -346,6 +346,11 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-femur', 'Femur', [
       ['trauma-t-fem-shaft', 'Femoral shaft fracture: traction, nail, plate', 'Blood loss, antegrade or retrograde nail, neck with shaft', 'trauma-femoral-shaft-guide'],
       ['trauma-t-dist-fem', 'Distal femoral fracture: nail, plate or replace', 'AO 33, Hoffa, broomstick in a bucket, locked plating', 'trauma-distal-femur-guide']
+    ]),
+    cat('trauma-knee', 'Knee', [
+      ['trauma-t-knee-dis', 'Knee dislocation and ligament injuries', 'Reduce, popliteal artery, Schenck, ACL, PCL, collaterals, tibial spine, meniscus', 'trauma-knee-dislocation-guide'],
+      ['trauma-t-extensor', 'Quadriceps and patellar tendon rupture', 'Straight leg raise, ultrasound, repair, brace', 'trauma-extensor-mechanism-guide'],
+      ['trauma-t-patella', 'Patellar fracture and dislocation', 'Tension band, patellectomy, MPFL, Q angle', 'trauma-patella-guide']
     ])
   ] }
 ];
