@@ -4,6 +4,7 @@ import { MISTAKES } from '../content/mistakes';
 import { videosOf, type Video } from '../content/videos';
 import { pagesOf, PLACE_OF_PAGE } from '../content/curriculum';
 import { toggleDone, usePageDone } from '../lib/progress';
+import { StarTopic } from './Stars';
 import { BlockView } from './Blocks';
 import { Icon } from './Icon';
 
@@ -78,9 +79,12 @@ export function MarkDone({ id }: { id: string }) {
   const done = usePageDone(id);
   if (!PLACE_OF_PAGE[id]) return null;
   return (
-    <button type="button" className={`btn mark-done${done ? ' on' : ''}`} aria-pressed={done} onClick={() => toggleDone(id)}>
-      <Icon name={done ? 'CircleCheck' : 'Check'} size={18} /> {done ? 'Completed' : 'Mark as completed'}
-    </button>
+    <div className="done-row">
+      <button type="button" className={`btn mark-done${done ? ' on' : ''}`} aria-pressed={done} onClick={() => toggleDone(id)}>
+        <Icon name={done ? 'CircleCheck' : 'Check'} size={18} /> {done ? 'Completed' : 'Mark as completed'}
+      </button>
+      <StarTopic id={id} title={TOPIC_MAP[id]?.title ?? 'this topic'} />
+    </div>
   );
 }
 

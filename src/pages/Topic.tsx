@@ -23,6 +23,7 @@ import { trackNav } from '../components/CurriculumNav';
 import { lastPart, markStarted, savePart } from '../lib/progress';
 import { reveal } from '../lib/reveal';
 import { NotWritten } from './Curriculum';
+import { StarPage, StarPart } from '../components/Stars';
 
 
 const SEC_ICON: Record<string, string> = {
@@ -222,6 +223,7 @@ export function TopicPage() {
     <div className="page topic">
       <ScrollProgress />
       <div className="topic-layout">
+        <StarPage.Provider value={topic.id}>
         <article className="topic-main">
           <PageHead back eyebrow={topic.crumb} title={topic.title}
             right={<button className={`icon-btn save ${saved ? 'on' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove bookmark' : 'Bookmark'} onClick={() => toggleSaved(topic.id)}><Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={22} /></button>} />
@@ -237,7 +239,7 @@ export function TopicPage() {
               <PartBar key={topic.id} parts={parts} at={at} go={go} />
               {!find && at > 0 && resume === here && <p className="resume-note"><span>You stopped here last time.</span><button type="button" className="linkbtn" onClick={() => go(0)}>Start from part 1</button></p>}
               <section key={sectionAnchor(part)} id={`s-${sectionAnchor(part)}`} className="part-body">
-                <h2><Icon name={SEC_ICON[part.kind] ?? 'FileText'} size={20} /> {sectionTitle(part)}</h2>
+                <h2><Icon name={SEC_ICON[part.kind] ?? 'FileText'} size={20} /> {sectionTitle(part)}<StarPart page={topic.id} anchor={sectionAnchor(part)} title={sectionTitle(part)} /></h2>
                 {part.kind === 'references' ? <References topic={topic} /> : <PartView blocks={visibleBlocks(part, 'detailed', true)} />}
                 {(part.kind === 'complications' || (part.kind === 'guide' && at === parts.length - 2)) && <Mistakes topic={topic} />}
               </section>
@@ -295,6 +297,7 @@ export function TopicPage() {
             Educational reference for clinicians. Recommendations are summarised in our own words from the cited sources; read the source before acting and follow local protocols. <Link to="/sources">Sources &amp; methodology</Link>.
           </p>}
         </article>
+        </StarPage.Provider>
       </div>
     </div>
     </PageId.Provider>

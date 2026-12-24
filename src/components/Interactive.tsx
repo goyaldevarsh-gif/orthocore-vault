@@ -3,6 +3,7 @@ import { Icon } from './Icon';
 import { Fact, StepText } from './Why';
 import { haptic } from '../lib/storage';
 import { HOTSPOTS } from '../content/hotspots';
+import { StarFigure, useStarPage } from './Stars';
 
 /**
  * Step-by-step walkthrough in the style of a surgical reference: one step open at a time.
@@ -61,6 +62,7 @@ export function ZoomFigure({ src, caption, credit }: { src: string; caption: str
   const [big, setBig] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const spots = HOTSPOTS[src];
+  const page = useStarPage();
   useEffect(() => {
     if (!big) return;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setBig(false); };
@@ -95,7 +97,7 @@ export function ZoomFigure({ src, caption, credit }: { src: string; caption: str
             {hs ? <><b>{hs.title}</b><span>{hs.text}</span></> : <span><Icon name="Hand" size={14} /> Tap a {spots[0].kind === 'label' ? 'value' : 'panel'} on the picture to see what it shows.</span>}
           </div>
         )}
-        <figcaption>{caption}<small className="credit">{credit}</small></figcaption>
+        <figcaption>{caption}<small className="credit">{credit}</small>{page && <StarFigure fig={{ src, caption, credit, page }} />}</figcaption>
       </figure>
       {big && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={caption} onClick={() => setBig(false)}>
