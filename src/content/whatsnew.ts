@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rehab-b3', date: '2026-12-24', kind: 'New topic', title: 'Rehab after fractures: 8 pages', text: 'What to advise after clavicle, proximal humerus, distal radius, hip, femoral shaft, tibial plateau, tibial shaft and ankle fractures: sling and movement, weight-bearing by fixation, brace ranges and review weeks, from McRae and the Handbook of Fractures.', topic: 'rehab-fx-clavicle-guide' },
   { id: 'n-2026-12-24-scopy-b44', date: '2026-12-24', kind: 'New topic', title: 'Biceps page: ESSKA view and Popeye numbers', text: 'New part on the biceps page: where AANA, DeLee and the ESSKA book differ on Popeye sign rate, who gets tenodesis, exam reliability and imaging, plus fixation and complication notes.' },
   { id: 'n-2026-12-24-scopy-b43', date: '2026-12-24', kind: 'New topic', title: 'Meniscus repair: Kim view on augmentation', text: 'Repair page now shows the Kim book on fibrin clot, PRP and stem cells, radial and horizontal tears, beside AANA and ESSKA 2019, with the differences noted.' },
   { id: 'whatsnew-trauma-paeds-b', date: '2026-12-24', kind: 'New topic', title: 'Child forearm, hip and femur', text: 'Child forearm and wrist (cast or flexible nail, Monteggia, buckle), child hip (Delbet, slipped epiphysis) and child femoral shaft (spica, nails, plate by age), with 30 sourced figures and Handbook cross-checks.', topic: 'trauma-paeds-forearm-guide' },

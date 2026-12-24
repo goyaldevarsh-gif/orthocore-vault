@@ -1,0 +1,147 @@
+import { MCRAE_FIG } from '../courtesy';
+import type { Pack } from './kit';
+import { mk } from './rehab-pathology';
+
+const FROM = (ch: string) => `White TO, Mackenzie SP. McRae\u2019s Orthopaedic Trauma and Emergency Fracture Management 4e, ${ch}; Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures 6e where named.`;
+const BASE = { place: 'rehabPathFracture' as const, badge: 'McRae', basis: 'McRae 4e (as cited per row), with Handbook of Fractures 6e where it is named' };
+const L = (to: string, label: string, sub: string): [string, string, string] => [to, label, sub];
+const GEN: [string, string, string][] = [L('/topic/rehab-orders-guide', 'Rehab orders', 'How to write motion and weight-bearing'), L('/topic/rehab-phases-guide', 'Phases of rehabilitation', 'Four-phase framework')];
+
+export const REHAB_FRACTURE_PACKS: Pack[] = [
+  mk({
+    ...BASE, id: 'rehab-fx-clavicle-guide', title: 'Clavicle Fracture: What to Advise', from: FROM('ch. 8'), refs: ['mcrae4-c8', 'koval-hof6'],
+    summary: 'Sling for comfort only, early elbow, wrist and hand movement, no strapping, and when to review',
+    aliases: ['clavicle fracture rehab', 'collarbone fracture advice', 'sling after clavicle fracture', 'when to start shoulder movement after clavicle fracture', 'figure of eight bandage'],
+    tagline: 'Most midshaft fractures heal in a sling. The sling is for comfort. Move the elbow, wrist and hand from day one and the shoulder as comfort allows.',
+    stats: [['4\u20136 wk', 'Sling period', 'info', 'Handbook, clavicle section: immobilise 4 to 6 weeks.'], ['10%', 'Non-union with sling treatment', 'warn', 'McRae ch. 8.'], ['Comfort', 'Sling is for comfort only', 'ok', 'McRae ch. 8.']],
+    look: [['Is the skin tented, the fracture open, or the shortening severe? Then the plan is surgical, not rehab.', 'McRae ch. 8.'], ['Is the patient moving the elbow, wrist and hand?', 'McRae ch. 8.']],
+    act: [['Sling for comfort, early movement, clinic review. Do not use a figure-of-eight strap.', 'McRae ch. 8; Handbook: a sling gives the same results with more comfort and fewer skin problems.'], ['Advise sleeping on the back with pillows, or a T-shirt over the sling.', 'McRae ch. 8.']],
+    flags: [['Repeat the neurovascular check after the sling goes on.', 'McRae ch. 8.'], ['Skin tenting or a fracture that is going through the skin needs the surgeon.', 'McRae ch. 8.']],
+    numbers: ['Sling 4 to 6 weeks, for comfort', 'Non-union about 10% with sling treatment', 'Review in clinic with X-ray'],
+    key: [['Sling is for comfort only. No strapping.', 'McRae ch. 8.'], ['Move the elbow, wrist and hand while in the sling.', 'McRae ch. 8.'], ['Sling versus figure-of-eight: the sling gives the same results with more comfort and fewer skin problems.', 'Handbook of Fractures 6e.']],
+    allow: ['Elbow, wrist and hand movement', 'Sling for comfort', 'Sleeping on the back with pillows'], avoid: ['Figure-of-eight strapping', 'Heavy lifting until healed', 'Ignoring skin tenting'],
+    mistakes: [['Strapping the shoulders back', 'No better than a sling and more skin problems.', 'Use a sling for comfort only.'], ['Keeping the whole arm still', 'The elbow, wrist and hand need movement from the start.', 'Teach free movement below the shoulder.'], ['Missing the skin at risk', 'Tenting is a surgical indication.', 'Look at the skin at every visit.']],
+    phases: [['First days', 'Sling for comfort, ice and analgesia, free elbow, wrist and hand movement.', 'McRae ch. 8.'], ['4 to 6 weeks', 'Sling as needed; shoulder movement as comfort allows; review with X-ray.', 'Handbook; McRae ch. 8.'], ['After union', 'Return to full activity as pain settles. The books opened give no stated week for contact sport.', 'Gap: see verify list.']],
+    fig: ['tr-cl-sling', 'Shortening gives an asymmetrical appearance and tenting (A). A poly sling supports the elbow (B).', MCRAE_FIG(8, 'Shoulder girdle', '8.10', '135')],
+    verify: ['The books opened give no week for return to lifting or contact sport and no shoulder exercise programme. This page does not invent one.', 'If a plate was used, the aftercare is the operating surgeon\u2019s.'], links: [L('/topic/trauma-clavicle-guide', 'Clavicle fracture: sling, plate or nothing', 'Treatment decision'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-prox-humerus-guide', title: 'Proximal Humerus Fracture: What to Advise', from: FROM('ch. 9'), refs: ['mcrae4-c9', 'koval-hof6'],
+    summary: 'Collar and cuff, pendular exercises from day one, active exercises at about 6 weeks when united, and the early stiffness trap',
+    aliases: ['proximal humerus fracture rehab', 'pendular exercises', 'shoulder fracture sling advice', 'frozen shoulder after fracture', 'collar and cuff exercises'],
+    tagline: 'About 90% need only a sling. Start pendular exercises early, add active motion when the tuberosities have united, and watch for stiffness.',
+    stats: [['Day 1', 'Pendular exercises start', 'ok', 'McRae ch. 9.'], ['Week 6', 'Active exercises when united', 'op', 'McRae ch. 9, outpatient management.'], ['Week 12', 'If united, to physiotherapy', 'info', 'McRae ch. 9.']],
+    look: [['Has the patient been holding the arm still for weeks? Stiffness follows.', 'McRae ch. 9.'], ['Is the elbow, wrist and hand free?', 'McRae ch. 9.']],
+    act: [['Take the wrist out of the cuff several times a day for pendular exercises.', 'McRae ch. 9.'], ['After an operation: pendular exercises only for 2 to 4 weeks, full active elbow, wrist and finger movement, no lifting until union.', 'McRae ch. 9.']],
+    flags: [['Stiff shoulder is common. If it persists, stretching or an arthrogram distension may be needed.', 'McRae ch. 9.'], ['Operated, well-reduced fractures can still have stiffness, weakness and discomfort. Warn the patient.', 'McRae ch. 9.']],
+    numbers: ['Pendular from day 1', 'Active at about 6 weeks', 'Union about 8 weeks; X-ray at 1, 6 and 12 weeks'],
+    key: [['Pendular exercises from day 1, with the elbow, wrist and hand free.', 'McRae ch. 9.'], ['Active exercises at about 6 weeks, when the tuberosities have united.', 'McRae ch. 9, follow-up table.'], ['Handbook: pendulum and passive motion at 7 to 10 days, active at 6 weeks, resisted at 6 to 12 weeks.', 'Handbook of Fractures 6e.']],
+    allow: ['Pendular exercises', 'Elbow, wrist and hand movement', 'Sleeping in a chair for the first two weeks, as advised'], avoid: ['Keeping the shoulder still for weeks', 'Lifting until union', 'Active exercises before the tuberosities unite'],
+    mistakes: [['Weeks of sling with no movement', 'Stiffness and a frozen shoulder follow.', 'Pendular exercises from day 1.'], ['Starting active exercises at week 2', 'The tuberosities are not yet united.', 'Wait for about 6 weeks and the X-ray.'], ['Promising a normal shoulder', 'Even surgery often leaves stiffness and weakness.', 'Set expectations early.']],
+    phases: [['Week 1', 'Collar and cuff; pendular exercises; check nerves, wound and skin; X-ray.', 'McRae ch. 9.'], ['Weeks 2 to 6', 'Continue pendular exercises and free elbow, wrist and hand. Passive motion at 7 to 10 days per Handbook.', 'McRae ch. 9; Handbook.'], ['About week 6', 'Active exercises if united on X-ray and the cuff is checked.', 'McRae ch. 9.'], ['Weeks 6 to 12', 'Resisted exercises per Handbook; if united at 12 weeks, discharge to physiotherapy.', 'McRae ch. 9; Handbook.']],
+    fig: ['tr-ph-collar', 'Collar and cuff: the weight of the arm realigns the fragments when the wrist is supported.', MCRAE_FIG(9, 'Humerus', '9.7', '165')],
+    verify: ['McRae and the Handbook differ a little in the timing of passive motion. Both are shown.', 'No shoulder-specific exercise list or sets are given in the opened chapters.'], links: [L('/topic/trauma-prox-humerus-guide', 'Proximal humerus fracture: Neer, sling or surgery', 'Treatment decision'), L('/topic/rehab-ex-shoulder-guide', 'Shoulder exercise menu', 'Choose exercises from the intermediate phase on'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-distal-radius-guide', title: 'Distal Radius Fracture: What to Advise', from: FROM('ch. 12'), refs: ['mcrae4-c12'],
+    summary: 'Cast care, free finger and thumb movement, review at 1 week with X-ray, external fixator removal at 6 weeks',
+    aliases: ['distal radius fracture rehab', 'Colles fracture advice', 'wrist fracture finger exercises', 'cast edge palmar crease', 'wrist stiffness after fracture'],
+    tagline: 'The cast must leave the fingers and thumb free. Make the patient move them. Review at 1 week with an X-ray.',
+    stats: [['1 week', 'Review with X-ray', 'info', 'McRae ch. 12.'], ['6 weeks', 'External fixator removed after union', 'info', 'McRae ch. 12.'], ['Free', 'Fingers and thumb must move', 'ok', 'McRae ch. 12, Fig. 12.17.']],
+    look: [['Does the cast edge reach past the palmar crease or block the thumb?', 'McRae ch. 12, Fig. 12.17.'], ['Is the median nerve working before and after the cast?', 'McRae ch. 12.']],
+    act: [['Trim the cast at the palmar crease and the thumb so the fingers move freely.', 'McRae ch. 12.'], ['Review at 1 week with an X-ray in case displacement recurs.', 'McRae ch. 12.']],
+    flags: [['Avoid the cotton-loader position of excessive wrist flexion.', 'McRae ch. 12, Fig. 12.17.'], ['A failing reduction should not be left. Call the surgeon.', 'McRae ch. 12.']],
+    numbers: ['Review at 1 week with X-ray', 'External fixator off at 6 weeks', 'Trim at the palmar crease'],
+    key: [['Cast edge must not pass the palmar crease or block the thumb.', 'McRae ch. 12, Fig. 12.17.'], ['Check the median nerve before and after.', 'McRae ch. 12.'], ['A non-bridging fixator allows some wrist movement; pin-track infection occurs.', 'McRae ch. 12, Fig. 12.22.']],
+    allow: ['Finger and thumb movement', 'Elbow and shoulder movement', 'Elevation to control swelling'], avoid: ['Cast past the palmar crease', 'Cotton-loader position', 'Leaving a failing reduction'],
+    mistakes: [['A cast that reaches the knuckles', 'It causes finger stiffness and skin abrasion.', 'Trim to allow free finger and thumb movement.'], ['No 1-week film', 'Displacement can recur in the first week.', 'Review with an X-ray at 1 week.'], ['Missing the median nerve', 'Swelling in a tight cast can compress it.', 'Test it before and after the cast.']],
+    phases: [['Days 1 to 7', 'Cast or splint, elevation, active finger, thumb, elbow and shoulder movement. Check the nerve.', 'McRae ch. 12.'], ['Week 1', 'Review with X-ray; keep or change the plan.', 'McRae ch. 12.'], ['To about week 6', 'Cast or fixator until union; remove the fixator in clinic after union at 6 weeks.', 'McRae ch. 12.'], ['After immobilisation', 'Wrist movement and strength work. The opened books give no wrist programme.', 'Gap: see verify list.']],
+    fig: ['tr-wr-cast-appraisal', 'The cast must be trimmed where it blocks the fingers or the thumb (A, B). The cotton-loader position of excessive flexion must be avoided (C).', MCRAE_FIG(12, 'Wrist and carpus', '12.17', '241')],
+    verify: ['No wrist range-of-motion or grip-strengthening programme is in the opened books. Hand therapy is not covered here.', 'Stiffness and CRPS are not covered on this page.'], links: [L('/topic/trauma-dr-treatment-guide', 'Distal radius: treatment', 'Cast or surgery'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-hip-guide', title: 'Hip Fracture: What to Advise', from: FROM('ch. 17'), refs: ['mcrae4-c17'],
+    summary: 'Surgery in 24 to 48 hours, full weight-bearing after most fixation and arthroplasty, toe-touch for 6 weeks in the young displaced neck fracture',
+    aliases: ['hip fracture rehab', 'neck of femur fracture mobilisation', 'weight bearing after hip fracture surgery', 'DHS rehab', 'hemiarthroplasty rehab'],
+    tagline: 'Operate early so the patient can bear weight at once. Full weight-bearing is the aim; the young displaced neck is the exception.',
+    stats: [['24\u201348 h', 'Surgery aim', 'op', 'McRae ch. 17.'], ['Full', 'Weight-bearing after DHS, nail, screws, hemiarthroplasty', 'ok', 'McRae ch. 17.'], ['6 wk', 'Toe-touch after fixation of a displaced neck in the young', 'warn', 'McRae ch. 17.']],
+    look: [['Which operation was done? It decides the weight-bearing order.', 'McRae ch. 17.'], ['Is the patient mobilising on day one?', 'Our reading of McRae ch. 17: one operation that allows full weight-bearing without delay is the aim.']],
+    act: [['Write the weight-bearing order: full after DHS, nail, screws or hemiarthroplasty.', 'McRae ch. 17.'], ['Young patient, displaced neck fracture fixed: toe-touch for 6 weeks.', 'McRae ch. 17.']],
+    flags: [['Do not restrict an elderly patient without a fixation reason. It is impractical and harmful.', 'McRae ch. 5 (restrictions) and ch. 17.'], ['Find and treat the cause of the fall.', 'McRae ch. 17.']],
+    numbers: ['Surgery within 24 to 48 hours', 'Full weight-bearing after most operations', 'Toe-touch 6 weeks: young displaced neck fixation'],
+    key: [['Aim for one operation that allows full weight-bearing without delay.', 'McRae ch. 17.'], ['Full weight-bearing is allowed after DHS, nail, screws or hemiarthroplasty.', 'McRae ch. 17.'], ['Toe-touch for 6 weeks after fixation of a displaced neck fracture in the young.', 'McRae ch. 17.']],
+    allow: ['Mobilise on day one with full weight-bearing after most operations', 'Physiotherapy', 'Medical optimisation'], avoid: ['Unneeded weight-bearing restriction in the elderly', 'Bed rest', 'Ignoring the cause of the fall'],
+    mistakes: [['Non-weight-bearing in an elderly patient after arthroplasty', 'They cannot comply and lose function.', 'Allow full weight-bearing as McRae states.'], ['Treating the young displaced neck like the elderly', 'Fixation needs protection; the book uses toe-touch for 6 weeks.', 'Check age and the operation.'], ['Missing the medical cause', 'The same fall recurs.', 'Look for the cause as part of the care.']],
+    phases: [['Day 0 to 2', 'Surgery (24 to 48 hours); early mobilisation; full weight-bearing after most procedures.', 'McRae ch. 17.'], ['Weeks 1 to 6', 'Young displaced neck fixation: toe-touch for 6 weeks; otherwise continue full weight-bearing.', 'McRae ch. 17.'], ['Later', 'Follow-up per the surgeon. The opened books give no exercise programme or hip precautions.', 'Gap: see verify list.']],
+    fig: ['tr-hp-dhs', 'Dynamic hip screw on X-ray: full weight-bearing is permitted after DHS fixation.', MCRAE_FIG(17, 'Hip', '17.20', '368')],
+    verify: ['No hip precautions after arthroplasty and no exercise programme are in the opened books.', 'Dislocation precautions are for the arthroplasty pages.'], links: [L('/topic/trauma-hip-fracture-guide', 'Hip fracture', 'Classification and implant choice'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-ankle-guide', title: 'Ankle Fracture: What to Advise', from: FROM('ch. 21'), refs: ['mcrae4-c21', 'koval-hof6'],
+    summary: 'Stable fracture: boot and full weight-bearing with a film at 1 week; non-weight-bearing 8 weeks after syndesmosis fixation, 6 weeks after a large posterior malleolus fixation',
+    aliases: ['ankle fracture rehab', 'weight bearing after ankle fracture', 'moon boot ankle fracture', 'syndesmosis fixation weight bearing', 'pilon fracture weight bearing'],
+    tagline: 'Stable ankle fracture: boot and walk, review at 1 week. After syndesmosis or posterior malleolus fixation: no weight on it for 6 to 8 weeks.',
+    stats: [['Boot', 'Stable fracture: full weight-bearing, X-ray at 1 week', 'ok', 'McRae ch. 21, stable fractures.'], ['8 weeks', 'Non-weight-bearing after syndesmosis fixation', 'warn', 'McRae ch. 21, postoperative.'], ['6 weeks', 'Non-weight-bearing after a large posterior malleolus', 'warn', 'McRae ch. 21.']],
+    look: [['Is it stable (isolated lateral malleolus with a congruent mortise, or an isolated medial malleolus)?', 'McRae ch. 21.'], ['Was the syndesmosis or the posterior malleolus fixed?', 'McRae ch. 21.']],
+    act: [['Stable: moon boot, full weight-bearing, repeat X-ray at 1 week.', 'McRae ch. 21.'], ['After syndesmosis fixation: non-weight-bearing 8 weeks. After a large posterior malleolus: 6 weeks.', 'McRae ch. 21.']],
+    flags: [['The Handbook uses a long leg cast for 4 to 6 weeks for undisplaced stable fractures. McRae prefers a boot and early weight-bearing. Both are shown.', 'Handbook ch. 38; McRae ch. 21.'], ['Pilon fractures: weight-bearing from 8 to 12 weeks (McRae) or 10 to 16 weeks (Handbook).', 'McRae ch. 21; Handbook ch. 38.']],
+    numbers: ['Stable: boot, full weight-bearing, film at 1 week', 'Syndesmosis fixed: non-weight-bearing 8 weeks', 'Large posterior malleolus fixed: non-weight-bearing 6 weeks'],
+    key: [['Stable fractures walk in a boot with a repeat X-ray at 1 week.', 'McRae ch. 21.'], ['Syndesmosis fixation: non-weight-bearing for 8 weeks. Large posterior malleolus: 6 weeks.', 'McRae ch. 21.'], ['Handbook is more conservative: long leg cast 4 to 6 weeks for stable undisplaced fractures.', 'Handbook of Fractures 6e.']],
+    allow: ['Boot and full weight-bearing for stable fractures', 'Elevation and toe movement', 'Review at 1 week'], avoid: ['Weight-bearing after syndesmosis fixation for 8 weeks', 'Skipping the 1-week film', 'Weight-bearing on a pilon fracture early'],
+    mistakes: [['Weight-bearing at week 3 after syndesmosis fixation', 'The fixation is protected for 8 weeks.', 'Order non-weight-bearing for 8 weeks.'], ['Plaster for a stable fracture by habit', 'McRae favours a boot and early weight-bearing.', 'Choose the boot where the criteria are met.'], ['Missing instability', 'A stable-looking Weber B can hide deltoid injury.', 'Check the mortise and the repeat film.']],
+    phases: [['Week 0 to 1', 'Stable: boot and full weight-bearing. Fixed unstable: splint, no weight.', 'McRae ch. 21.'], ['Week 1', 'Review with X-ray; confirm the plan.', 'McRae ch. 21.'], ['Weeks 6 to 8', 'Syndesmosis fixed: weight-bearing starts at 8 weeks; large posterior malleolus at 6 weeks.', 'McRae ch. 21.'], ['After', 'Ankle exercise menu from the intermediate phase.', 'DeLee ch. 37; the ankle exercises are for sprain, not fracture, so adapt with the surgeon.']],
+    fig: ['tr-an-ser', 'Management of supination-external rotation (SER) injuries I to IV with the matching X-rays.', MCRAE_FIG(21, 'Ankle', '21.23', '493')],
+    verify: ['The ankle exercise menu is from a sprain chapter. Fracture rehab exercises are not in the opened books.', 'McRae and the Handbook disagree on casting and on pilon weight-bearing times. Both are shown.'], links: [L('/topic/trauma-ankle-fracture-guide', 'Ankle fracture', 'Classification and fixation'), L('/topic/rehab-ex-ankle-guide', 'Ankle exercise menu', 'Strength and balance'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-tibial-shaft-guide', title: 'Tibial Shaft Fracture: What to Advise', from: FROM('ch. 20'), refs: ['mcrae4-c20', 'koval-hof6'],
+    summary: 'After a locked nail: full weight-bearing unless unstable; plating may not allow it; cast plan with weight-bearing from week 6',
+    aliases: ['tibial shaft fracture rehab', 'tibia nail weight bearing', 'tibia fracture cast plan', 'PTB cast', 'protected weight bearing tibia'],
+    tagline: 'A locked nail allows weight-bearing unless the fracture is unstable. Plate fixation may not. The cast pathway reaches weight-bearing by week 6.',
+    stats: [['Nail', 'Full weight-bearing unless unstable', 'ok', 'McRae ch. 20, postoperative restrictions.'], ['Week 6', 'Weight-bearing in the cast plan', 'info', 'McRae ch. 20, Fig. 20.17.'], ['8\u201312 wk', 'Protected weight-bearing after plating', 'warn', 'Handbook ch. 36.']],
+    look: [['Nail or plate? Nails usually allow immediate weight-bearing.', 'McRae ch. 5 and ch. 20.'], ['Is the fracture stable, and is the nail locked at both ends?', 'McRae ch. 20.']],
+    act: [['After a nail: early weight-bearing if stable. Check the wound and the neurovascular state at 2 weeks.', 'McRae ch. 20, outpatient table.'], ['Cast treatment: above knee, then PTB, then below knee over 16 weeks, with weight-bearing from week 6.', 'McRae ch. 20, Fig. 20.17.']],
+    flags: [['Compartment syndrome: pain out of proportion in a tight cast or after surgery needs immediate action.', 'McRae ch. 20 (see the compartment syndrome page).'], ['Plating may not allow weight-bearing.', 'McRae ch. 20, plating.']],
+    numbers: ['Nail: full weight-bearing if stable', 'Cast plan 16 weeks; weight-bearing from week 6', 'Plating: protected 8 to 12 weeks (Handbook)'],
+    key: [['Cross-lock for length and rotation; full weight-bearing is allowed unless the fracture is unstable.', 'McRae ch. 20.'], ['Plating needs a bigger incision and may not allow weight-bearing.', 'McRae ch. 20.'], ['Handbook: protected weight-bearing for 8 to 12 weeks after plating.', 'Handbook of Fractures 6e.']],
+    allow: ['Early weight-bearing after a nail if stable', 'Knee and ankle movement', 'Elevation'], avoid: ['Full weight-bearing on an unstable fracture', 'Missing compartment syndrome', 'Weight-bearing after plating without the surgeon\u2019s word'],
+    mistakes: [['Keeping a nailed patient non-weight-bearing', 'Nails usually allow immediate full weight-bearing.', 'Allow it unless unstable.'], ['Same plan after plating', 'Plates may not allow weight-bearing.', 'Ask the surgeon.'], ['Ignoring pain in the cast', 'Compartment syndrome may be developing.', 'Remove or split the cast and examine.']],
+    phases: [['Day 1 to 2', 'Check wound and neurovascular state; early weight-bearing if stable after a nail.', 'McRae ch. 20.'], ['Week 2', 'Wound and neurovascular check; X-ray.', 'McRae ch. 20.'], ['Cast pathway', 'Above-knee cast, then PTB, then below-knee over 16 weeks; weight-bearing from week 6.', 'McRae ch. 20.'], ['After plating', 'Protected weight-bearing 8 to 12 weeks (Handbook); surgeon\u2019s plan.', 'Handbook ch. 36.']],
+    fig: ['tr-tb-ptbplan', 'Cast plan: above-knee, PTB, below-knee over 16 weeks; weight-bearing from week 6.', MCRAE_FIG(20, 'Tibia', '20.17', '462')],
+    verify: ['No knee or ankle exercise programme is given in the opened tibia chapters.', 'McRae and the Handbook give different weight-bearing times after plating or for complex fractures.'], links: [L('/topic/trauma-tibial-shaft-guide', 'Tibial shaft fracture', 'Treatment decision'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-tibial-plateau-guide', title: 'Tibial Plateau Fracture: What to Advise', from: FROM('ch. 20'), refs: ['mcrae4-c20', 'koval-hof6'],
+    summary: 'Hinged brace 0 to 90 degrees and early motion with non-weight-bearing for up to 12 weeks in complex fractures',
+    aliases: ['tibial plateau fracture rehab', 'hinged knee brace after plateau fracture', 'non weight bearing plateau', 'knee motion after plateau fracture'],
+    tagline: 'Move the knee early in a hinged brace, but keep weight off it: up to 12 weeks for complex fractures, less for simple ones.',
+    stats: [['0\u201390\u00b0', 'Hinged brace range', 'op', 'McRae ch. 20, outpatient management.'], ['\u226412 wk', 'Non-weight-bearing for complex fractures', 'warn', 'McRae ch. 20.'], ['8\u201312 wk', 'Protected weight-bearing after plating', 'info', 'Handbook ch. 36.']],
+    look: [['Was it treated in a brace or fixed? Both start early motion.', 'McRae ch. 20.'], ['Is the knee reaching the allowed range?', 'McRae ch. 20.']],
+    act: [['Hinged brace 0 to 90\u00b0, early motion, non-weight-bearing.', 'McRae ch. 20; Handbook ch. 36.'], ['Elderly patients are often allowed weight-bearing after type II percutaneous fixation.', 'McRae ch. 20.']],
+    flags: [['A step or gap over 2 mm, instability or vascular injury needs the surgeon.', 'McRae ch. 20.'], ['Loss of motion that is not recovering needs review.', 'Our reading: the brace allows motion from the start.']],
+    numbers: ['Hinged brace 0 to 90\u00b0', 'Non-weight-bearing up to 12 weeks (complex)', 'Handbook: to 30 to 50 lb for 8 to 12 weeks'],
+    key: [['Hinged brace 0 to 90\u00b0; non-weight-bearing up to 12 weeks for complex fractures, shorter for simple ones.', 'McRae ch. 20, outpatient management.'], ['Handbook: brace and non-weight-bearing to 30 to 50 lb for 8 to 12 weeks.', 'Handbook of Fractures 6e.'], ['Early motion is part of the plan for both brace and fixation.', 'McRae ch. 20; Handbook.']],
+    allow: ['Knee motion in the brace 0\u201390\u00b0', 'Quadriceps setting', 'Elevation'], avoid: ['Weight-bearing before the surgeon allows', 'Locking the knee straight for weeks', 'Ignoring a loss of reduction'],
+    mistakes: [['Immobilising the knee in extension', 'Stiffness follows; early motion is part of the plan.', 'Use the hinged brace and move.'], ['Early full weight-bearing', 'The articular surface can collapse.', 'Hold weight-bearing to the surgeon\u2019s weeks.'], ['Missing displacement', 'A step over 2 mm changes the plan.', 'Review with X-rays.']],
+    phases: [['Early', 'Hinged brace, motion 0\u201390\u00b0, non-weight-bearing.', 'McRae ch. 20.'], ['To 8\u201312 weeks', 'Continue non-weight-bearing (to 30\u201350 lb in the Handbook); simple fractures sooner.', 'McRae ch. 20; Handbook.'], ['After union', 'Progressive weight-bearing and knee exercise menu.', 'DeLee ch. 37; surgeon\u2019s plan.']],
+    fig: ['tr-tb-schatzker', 'Schatzker classification of tibial plateau fractures (I to VI) with radiographs.', MCRAE_FIG(20, 'Tibia', '20.2', '449')],
+    verify: ['Weight-bearing times differ between McRae and the Handbook. Both shown.', 'No quadriceps or knee strengthening programme for plateau fractures is in the opened chapters.'], links: [L('/topic/trauma-tibial-plateau-guide', 'Tibial plateau fracture', 'Classification and treatment'), L('/topic/rehab-ex-knee-guide', 'Knee exercise menu', 'Exercises when allowed'), ...GEN]
+  }),
+  mk({
+    ...BASE, id: 'rehab-fx-femoral-shaft-guide', title: 'Femoral Shaft Fracture: What to Advise', from: FROM('ch. 18'), refs: ['mcrae4-c18', 'koval-hof6'],
+    summary: 'After a femoral nail: full weight-bearing for stable patterns, protected until callus for comminuted ones; physiotherapy from 2 weeks; knee stiffness',
+    aliases: ['femoral shaft fracture rehab', 'femur nail weight bearing', 'protected weight bearing femur', 'knee stiffness after femoral nail', 'distal femur fracture rehab'],
+    tagline: 'A transverse stable pattern allows full weight-bearing. A comminuted one makes the nail load-bearing, so some surgeons wait for callus. Keep the knee moving.',
+    stats: [['Stable', 'Full weight-bearing at once', 'ok', 'McRae ch. 18, postoperative restrictions.'], ['6\u201312 wk', 'Protected weight-bearing for comminuted fractures', 'warn', 'Handbook ch. 33.'], ['2 weeks', 'Start physiotherapy', 'info', 'McRae ch. 18, outpatient table.']],
+    look: [['Is the pattern stable transverse or comminuted? That decides the load.', 'McRae ch. 18.'], ['Does the knee bend? Stiffness is a main complication.', 'McRae ch. 18, complications.']],
+    act: [['Stable fixation: full weight-bearing is permitted. Comminuted: protected until callus, 6 to 12 weeks.', 'McRae ch. 18; Handbook ch. 33.'], ['Start physiotherapy at 2 weeks and continue to 16 weeks; start weight-bearing at 6 weeks if restricted.', 'McRae ch. 18.']],
+    flags: [['Knee stiffness that does not respond to physiotherapy may need manipulation, arthroscopic arthrolysis or quadricepsplasty.', 'McRae ch. 18, complications.'], ['Distal femur: touch weight-bearing; advance at 6 to 12 weeks.', 'Handbook ch. 33.']],
+    numbers: ['Stable: full weight-bearing', 'Comminuted: protected 6 to 12 weeks', 'Physiotherapy from 2 weeks'],
+    key: [['Stable transverse patterns allow full weight-bearing at once.', 'McRae ch. 18.'], ['Comminuted patterns make the nail load-bearing, so some surgeons wait for callus.', 'McRae ch. 18.'], ['Active motion and touch weight-bearing for distal femur fixation, advanced with healing at 6 to 12 weeks.', 'Handbook of Fractures 6e.']],
+    allow: ['Full weight-bearing if stable', 'Hip and knee motion', 'Physiotherapy from 2 weeks'], avoid: ['Full weight-bearing on a comminuted nail before callus', 'Knee stiffness unchecked', 'Delaying physiotherapy'],
+    mistakes: [['Treating every femoral nail alike', 'Comminuted patterns load the nail.', 'Match weight-bearing to the pattern.'], ['Late physiotherapy', 'The knee stiffens.', 'Start at 2 weeks.'], ['Accepting a stiff knee', 'Manipulation, arthrolysis or quadricepsplasty are options.', 'Refer early if physiotherapy fails.']],
+    phases: [['Early', 'Hip and knee motion; stable pattern: full weight-bearing; comminuted: protected.', 'McRae ch. 18.'], ['Week 2', 'Wound, motion, neurovascular check; start physiotherapy.', 'McRae ch. 18.'], ['Week 6', 'Start weight-bearing if it was restricted; motion check.', 'McRae ch. 18.'], ['To week 16', 'Physiotherapy continues; healing review.', 'McRae ch. 18.']],
+    fig: ['tr-fe-nails', 'Femoral nails: piriformis, trochanteric, lateral entry, lag screw cephalomedullary, reconstruction and retrograde.', MCRAE_FIG(18, 'Femur', '18.14', '398')],
+    verify: ['McRae and the Handbook give different weight-bearing times. Both shown.', 'No quadriceps or knee exercise programme is in the opened femur chapters.'], links: [L('/topic/trauma-femoral-shaft-guide', 'Femoral shaft fracture', 'Classification and nailing'), L('/topic/rehab-ex-knee-guide', 'Knee exercise menu', 'Exercises when allowed'), ...GEN]
+  })
+];
