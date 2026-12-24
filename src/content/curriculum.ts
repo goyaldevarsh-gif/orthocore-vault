@@ -186,7 +186,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-acl-double', 'Double-bundle reconstruction', 'Two bundles: when, how, and what the evidence says', 'scopy-acl-double-bundle-guide'],
       ['scopy-k-acl-allinside', 'All-inside ACL and ACL repair', 'Sockets, closed loops, length rule; repair of proximal tears', 'scopy-acl-allinside-guide'],
       ['scopy-k-acl-revision', 'Revision ACL', 'Why it failed, work-up, staging, results', 'scopy-acl-revision-guide'],
-      ['scopy-k-acl-child', 'ACL tear in a growing child', 'Technique by skeletal age, growth risk', 'scopy-acl-child-guide']
+      ['scopy-k-acl-child', 'ACL tear in a growing child', 'Technique by skeletal age, growth risk', 'scopy-acl-child-guide'],
+      ['scopy-k-acl-all', 'Anterolateral ligament with the ACL', 'Who needs a lateral procedure, gracilis technique, results', 'scopy-acl-all-guide']
     ]),
     cat('scopy-knee-pcl', 'PCL and multiligament', [
       ['scopy-k-pcl', 'PCL: treat or reconstruct, and how', 'Grading, who needs surgery, transtibial, inlay, all-inside, rehab', 'scopy-pcl-guide'],
