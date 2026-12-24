@@ -355,6 +355,10 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-tibia', 'Tibia', [
       ['trauma-t-plateau', 'Tibial plateau fracture', 'Schatzker, three columns, CT, approaches, plates', 'trauma-tibial-plateau-guide'],
       ['trauma-t-tib-shaft', 'Tibial shaft fracture: cast, nail, plate', 'Reduction, compartments, nailing steps, proximal and distal', 'trauma-tibial-shaft-guide']
+    ]),
+    cat('trauma-ankle', 'Ankle', [
+      ['trauma-t-ankle', 'Ankle fracture: Weber, Lauge-Hansen, cast or fix', 'Stable or unstable, reduction, fibula, malleoli, syndesmosis', 'trauma-ankle-fracture-guide'],
+      ['trauma-t-pilon', 'Pilon fracture', 'Span, scan, plan; AO 43; approaches; fusion', 'trauma-pilon-fracture-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [

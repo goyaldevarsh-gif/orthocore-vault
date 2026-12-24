@@ -13,6 +13,7 @@ import { traumaReduction, traumaSlabUpper, traumaSlabLower } from './trauma-cast
 import { traumaFullCast, traumaSling, traumaCastCare, traumaTraction } from './trauma-casts-b';
 import { traumaPelvisRing } from './trauma-pelvis';
 import { traumaHipFracture, traumaHipDislocation } from './trauma-hip';
+import { traumaAnkleFracture, traumaPilon } from './trauma-ankle';
 import { traumaTibialPlateau, traumaTibialShaft } from './trauma-tibia';
 import { traumaKneeDislocation, traumaExtensorMechanism, traumaPatella } from './trauma-knee';
 import { traumaFemoralShaft, traumaDistalFemur } from './trauma-femur';
@@ -27,7 +28,7 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
-  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft,
+  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior,
   traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation,
   traumaForearmRing, traumaBothBones, traumaMonteggia,

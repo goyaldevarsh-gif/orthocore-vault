@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'trauma-ankle', date: '2026-12-24', kind: 'New topic', title: 'Ankle fracture and pilon fracture', text: 'Two new trauma pages with about 50 McRae figures: Weber, Lauge-Hansen, reduction, fibula, malleoli, syndesmosis, pilon approaches, plus a Handbook cross-check.', topic: 'trauma-ankle-fracture-guide' },
   { id: 'n-2026-12-24-scopy-mri-audit', date: '2026-12-24', kind: 'App', title: 'MRI pictures checked', text: 'Every knee and shoulder MRI picture was checked against its caption. Stray book text was trimmed from four, one low-quality picture was replaced, and six new MRI examples were added: discoid meniscus, lateral collateral and biceps tendon tear, patellar and quadriceps tendon rupture, loose body, and a dislocated biceps with a torn subscapularis.' },
   { id: 'whatsnew-trauma-tibia', date: '2026-12-24', kind: 'New topic', title: 'Tibia fractures', text: 'Tibial plateau and tibial shaft pages with 30 figures, Schatzker grid, approach and nailing steps and decision tables.', topic: 'trauma-tibial-plateau-guide' },
   { id: 'whatsnew-trauma-knee', date: '2026-12-24', kind: 'New topic', title: 'Knee injuries', text: 'Knee dislocation and ligaments, quadriceps and patellar tendon rupture, patellar fracture and dislocation, with figures, grids and decision tables.', topic: 'trauma-knee-dislocation-guide' },
