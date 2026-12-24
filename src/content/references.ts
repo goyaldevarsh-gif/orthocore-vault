@@ -1,4 +1,5 @@
 import { TRAUMA_REFS } from './references-trauma';
+import { SPORTS_REFS } from './references-sports';
 import type { Reference } from './types';
 
 /**
@@ -2836,5 +2837,6 @@ export const REFERENCES: Reference[] = [
 ];
 
 REFERENCES.push(...TRAUMA_REFS);
+REFERENCES.push(...SPORTS_REFS);
 
 export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));
