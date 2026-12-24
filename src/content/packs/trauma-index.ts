@@ -13,6 +13,7 @@ import { traumaReduction, traumaSlabUpper, traumaSlabLower } from './trauma-cast
 import { traumaFullCast, traumaSling, traumaCastCare, traumaTraction } from './trauma-casts-b';
 import { traumaPelvisRing } from './trauma-pelvis';
 import { traumaHipFracture, traumaHipDislocation } from './trauma-hip';
+import { traumaSoftTissue, traumaNerveInjury } from './trauma-softtissue';
 import { traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar } from './trauma-spine';
 import { traumaPaedsKnee, traumaPaedsTibiaAnkle } from './trauma-paeds-c';
 import { traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur } from './trauma-paeds-b';
@@ -33,7 +34,7 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
-  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar,
+  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar, traumaSoftTissue, traumaNerveInjury,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior,
   traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation,
   traumaForearmRing, traumaBothBones, traumaMonteggia,
