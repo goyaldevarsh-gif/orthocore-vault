@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rehab-b2', date: '2026-12-24', kind: 'New topic', title: 'Rehab: what to advise, shoulder and knee', text: 'Two pages for the doctor: restrictions and goals by week after cuff, SLAP, anterior and posterior shoulder surgery, and ACL, PCL and anterior knee pain, with the exercise cards to prescribe.', topic: 'rehab-path-shoulder-guide' },
   { id: 'n-2026-12-24-scopy-b42', date: '2026-12-24', kind: 'New topic', title: 'Remplissage page: humeral head defect options (ESSKA)', text: 'New part: how big is too big (depth ratio, 3.9 mm, 20 to 40% of the head), and which operation fits, from humeroplasty and remplissage to allograft, resurfacing and arthroplasty, beside the AANA glenoid-track view.' },
   { id: 'n-2026-12-24-scopy-b41', date: '2026-12-24', kind: 'New topic', title: 'Stiff knee: ESSKA view and timing table', text: 'The ACL complications page has a new part: AANA and ESSKA timing side by side, the a/b/c motion record, scope grouping, release order and the step-up to open surgery.' },
   { id: 'n-2026-12-24-scopy-b40', date: '2026-12-24', kind: 'New topic', title: 'Child ACL page: growth phases and ESSKA view', text: 'New part on the growing-child ACL page: three growth phases by age, growth-plate injury limits, the three technique families, natural history numbers and a non-operative route, shown after DeLee and Atlas (AANA has no child chapter).' },

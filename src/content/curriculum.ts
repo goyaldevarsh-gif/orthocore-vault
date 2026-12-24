@@ -466,6 +466,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rehab-t-ex-knee', 'Knee exercises by purpose', 'Activation, squats, single-leg, hamstring and glute, balance', 'rehab-ex-knee-guide'],
       ['rehab-t-ex-ankle', 'Ankle exercises by purpose', 'Band and cuff, calf, single-leg, balance and perturbation', 'rehab-ex-ankle-guide']
     ])
+  ] },
+  { id: 'rehab-by-region', group: 'rehab', no: '03', title: 'Rehab by Region and Pathology', icon: 'Stethoscope', categories: [
+    cat('rehab-path-upper', 'Upper limb', [
+      ['rehab-t-path-shoulder', 'What to advise after shoulder surgery or injury', 'Cuff, SLAP, anterior and posterior stabilisation, non-operative: restrictions, week by week, what to prescribe', 'rehab-path-shoulder-guide']
+    ]),
+    cat('rehab-path-lower', 'Lower limb', [
+      ['rehab-t-path-knee', 'What to advise after knee surgery or injury', 'ACL, PCL, patellofemoral pain: weight-bearing, brace, exercises to choose and avoid', 'rehab-path-knee-guide']
+    ])
   ] }
 ];
 
