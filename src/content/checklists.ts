@@ -19,6 +19,16 @@ export interface Checklist {
 
 export const CHECKLISTS: Checklist[] = [
   {
+    id: 'rehab-phase-check', title: 'Ready for the next rehab phase?', sub: 'Goals of each phase from DeLee & Drez; tick before you move on', joint: 'rehab', area: 'general', tag: 'Rehabilitation',
+    sections: [
+      { title: 'Leaving the acute phase', items: ['Pain and inflammation are down', 'Motion is advancing within the surgeon\u2019s limits', 'Effects of immobilisation are limited (no new stiffness)', 'The patient knows the restrictions', 'The surgeon\u2019s week for the next step has been reached'] },
+      { title: 'Leaving the intermediate phase', items: ['Motion is normal or near the other side', 'Posture and flexibility limits are addressed', 'Weak muscles are activated and strength is building', 'Exercises are pain free and in safe ranges', 'Dynamic stability and balance are started'] },
+      { title: 'Leaving the advanced strengthening phase', items: ['Strength, power and endurance are improving on testing', 'Dynamic stability is good in challenging positions', 'Interval return programme is ready to start', 'No swelling or pain after the last sessions'] },
+      { title: 'Return to activity', items: ['Sport or work specific training is in place', 'Interval return programme is being followed', 'Surgeon has cleared the return'] }
+    ],
+    refs: ['delee-4e-ch37'], check: ['Items restate the goals in DeLee & Drez ch. 37, Table 37-2. The chapter gives no numeric exit criteria, so none are invented here. The operating surgeon decides.']
+  },
+  {
     id: 'rehab-order-checklist', title: 'What to state in a rehab order', sub: 'Motion, weight-bearing, aids, and when to call', joint: 'rehab', area: 'general', tag: 'Rehabilitation',
     sections: [
       { title: 'Motion', items: ['Joint and side', 'Type: active, active-assisted, passive or resisted', 'Range written as an arc, for example 0\u201390\u00b0', 'Brace or splint that enforces the range, and when it comes off', 'Movements that are not allowed (for example external rotation)'] },

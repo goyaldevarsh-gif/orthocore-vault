@@ -16,6 +16,7 @@ import { EvidencePage } from './pages/Evidence';
 import { PathwaysPage, PathwayPage } from './pages/Pathways';
 import { ToolsPage, DrfCheckTool } from './pages/Tools';
 import { XrayTool } from './pages/XrayTool';
+import { RehabTracker } from './pages/RehabTracker';
 import { StarredPage } from './pages/Starred';
 import { AboutPage, NotFound, SavedPage, SettingsPage, SourcesPage, WorkspacePage } from './pages/Misc';
 import { ProfilePage, TeamPage } from './pages/Team';
@@ -53,6 +54,7 @@ export function App() {
           <Route path="tools" element={<ToolsPage />} />
           <Route path="tools/drf-check" element={<DrfCheckTool />} />
           <Route path="tools/xray" element={<XrayTool />} />
+          <Route path="tools/rehab-tracker" element={<RehabTracker />} />
           <Route path="tools/:id" element={<CalcPage />} />
           <Route path="videos" element={<VideosPage />} />
           <Route path="checklists" element={<ChecklistsPage />} />
