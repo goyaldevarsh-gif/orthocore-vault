@@ -1,6 +1,7 @@
-import { AANA_KNEE_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, RANDELLI_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
+const R30 = (f: string, pg: string) => RANDELLI_FIG(30, 'Berruto M, Ferrua P, Pasqualotto S, et al', f, pg);
 const D107 = (f: string, pg: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter 107 (Shelbourne KD, Freeman H), Fig. ${f}, p. ${pg}.`;
 const A1 = (f: string, pg: string) => AANA_KNEE_FIG(1, 'Goradia VK', f, pg);
 
@@ -9,7 +10,7 @@ export const scopyCompLigament = pack({
   id: 'scopy-complications-ligament-guide', title: 'ACL and Ligament Surgery: Complications', place: 'scopyKneeAfter', updated: '2026-12-23',
   summary: 'The stiff knee after ACL surgery (arthrofibrosis, cyclops lesion, types 1–4 and what to do), graft failure, infection, nerve and other problems, and how to prevent them',
   aliases: ['arthrofibrosis', 'stiff knee', 'loss of knee motion', 'loss of extension', 'cyclops lesion', 'infrapatellar contraction syndrome', 'patella infera', 'manipulation under anaesthesia', 'MUA', 'lysis of adhesions', 'ACL complications', 'graft failure', 'tunnel widening', 'anterior knee pain after ACL', 'Shelbourne classification', 'extension deficit', 'heel prop', 'shelf sign'],
-  badges: ['DeLee & Drez ch. 98, 107', 'AANA Knee ch. 5, 25–28'],
+  badges: ['DeLee & Drez ch. 98, 107', 'AANA Knee ch. 5, 25–28', 'Randelli ch. 30'],
   basis: 'DeLee & Drez ch. 107 (Shelbourne, Freeman) and ch. 98 (Niska, Petrigliano, McAllister) · AANA Knee ch. 5 (Menon, Paulos) and ch. 25–28',
   tagline: 'The commonest problem after ACL surgery is a stiff knee. Prevent it: full motion before surgery, full extension at once after it. Stiffness is fixed in order: extension first, then bending, then strength.',
   stats: [
@@ -48,8 +49,11 @@ export const scopyCompLigament = pack({
     ['Skipping the other knee', 'Without the other knee you cannot tell what normal is, and you miss hyperextension.', 'Examine the normal knee first, both knees bare to mid thigh.']
   ],
   from: 'Shelbourne KD, Freeman H, DeLee & Drez ch. 107; Niska JA, Petrigliano FA, McAllister DR, ch. 98; Menon S, Paulos L, AANA Knee ch. 5; AANA Knee ch. 25, 27, 28.',
-  refs: ['delee-4e-ch98', 'delee-4e-ch107', 'aana-knee-ch5', 'aana-knee-ch25', 'aana-knee-ch27', 'aana-knee-ch28'],
+  refs: ['delee-4e-ch98', 'delee-4e-ch107', 'aana-knee-ch5', 'aana-knee-ch25', 'aana-knee-ch27', 'aana-knee-ch28', 'randelli-2016-ch30'],
   verify: [
+    'Randelli ch. 30 (ESSKA) gives the surgical cut-off as 10° loss of extension (Cosgarea) or 15° (Shelbourne) and says surgery should wait 8 to 12 weeks after the injury or operation while rehab is tried. AANA ch. 5 gives 4 months for manipulation alone and 16 weeks for a scope release. These are not the same clocks. AANA first, Randelli in the ESSKA part.',
+    'Manipulation: Randelli says it has lost favour because of fractures and extensor damage, and keeps it for minor early stiffness done gently. AANA ch. 5 allows manipulation before 4 months. Close, but the ESSKA chapter is more cautious.',
+    'The 20 to 25% failure to regain the original motion after release is the chapter authors’ figure, with no source named for it in the text we read.',
     'The 5% graft failure and the 20–42% front knee pain (patellar tendon graft) are quoted by DeLee ch. 98 from other studies that we did not open.',
     'Timing: AANA ch. 5 says manipulate alone before 4 months and add a scope release after 16 weeks. DeLee ch. 107 does not give a time cut-off but says forceful extension manipulation is not recommended. We show both.',
     'The Shelbourne types (Table 107-1) and the Del Pizzo groups (AANA ch. 5) are two different ways to grade stiffness. We show the DeLee table and mention the other.',
@@ -108,6 +112,26 @@ export const scopyCompLigament = pack({
         ['AANA Knee ch. 5 also lists skin tear, condyle fracture, peroneal palsy, partial patellar tendon rupture, bleeding needing re-operation, and renewed looseness if a graft is released.', 'AANA Knee ch. 5.']
       ),
       warn('Keep the infrapatellar fat pad. Release the adhesions between it and the patella, but do not remove it (AANA Knee ch. 5).')
+    ] },
+    { id: 'esske', title: 'Stiff knee: the ESSKA view', blocks: [
+      quickFig('scopy-rand30_12', 'Arthroscopic release of scar in the medial gutter with a motorised shaver.', R30('30.12', '393')),
+      table('How the two books set the clock', ['Question', 'AANA Knee ch. 5 first', 'Randelli ch. 30'], [
+        ['First treatment', 'Rehab led by pain, enough painkillers, no forced motion.', 'Conservative always first: isometric quadriceps, straight-leg raise, motion machine for flexion loss, extension brace for flexion deformity. NSAIDs or oral steroid help. No agreement on steroid injections.'],
+        ['Manipulation', 'Before 4 months, alone.', 'Only for minor early stiffness, done gently with the patella held. Also useful to tell real stiffness from muscle guarding.'],
+        ['Scope release', 'After 16 weeks of scar, release first and then manipulate.', 'If 8 to 12 weeks of proper rehab fail, or the loss is over 10° to 15° of extension, or gait is affected.'],
+        ['Chance of success', 'Not given in the text we used.', 'Tell the patient: 20 to 25% do not get their original motion back.']
+      ], 'Source: AANA Knee ch. 5 (Menon, Paulos); Randelli ch. 30 (Berruto et al).'),
+      facts(
+        ['Write the range as a/b/c: a is hyperextension, b is the extension deficit (0 is normal), c is the maximum flexion. No hyperextension, full extension and 90° bending is 0/0/90.', 'Randelli ch. 30.'],
+        ['Three kinds: loss of extension (a graft too far forward, a cyclops, posterior capsule or hamstring and calf tightness, anterior impingement after fixing a tibial eminence fracture), loss of flexion (posterior impingement, a graft too far back, patella infera, quadriceps contracture), and mixed.', 'Randelli ch. 30.'],
+        ['Scope grouping (Sprague): 1, scar only in the suprapatellar pouch. 2, pouch and gutters all closed. 3, group 2 plus scar outside the joint.', 'Randelli ch. 30. This is separate from the Shelbourne types in the table above.'],
+        ['Order for arthrolysis: pump on, three portals plus a superolateral portal, start in the suprapatellar pouch and keep the front of the femur and deep quadriceps safe, free the retinacula if the patella is stuck, clear the gutters from front to back, finish in the notch with the plica and Hoffa fat pad. Use radiofrequency or electrocautery, because the fat pad bleeds.', 'Randelli ch. 30. AANA says keep the fat pad and not resect it, so cut the adhesions but leave the pad.'],
+        ['If a flexion deformity comes from a graft too far forward, do a notchplasty. If extension is still not full at the end, the chapter says the graft should come out.', 'Randelli ch. 30.'],
+        ['For a back release: scope between the PCL and medial condyle, make a posteromedial portal and protect the saphenous nerve, use posterolateral or transseptal portals only if needed.', 'Randelli ch. 30.'],
+        ['Mixed or extra-articular stiffness: step up one at a time. Record motion under anaesthesia, then full arthroscopic release, then open release, then tibial tubercle osteotomy for patella infera (Caton-Deschamps 0.8 to 1 is the target), and last a quadriceps release (arthromyolysis), a salvage with high blood loss.', 'Randelli ch. 30.'],
+        ['After release: motion machine about 4 hours a day, early passive and self-assisted bending, isometric quadriceps, extension brace at night. The range reached under anaesthesia is the range the patient will keep, so aim to hold it.', 'Randelli ch. 30.']
+      ),
+      fig('scopy-rand30_13', 'Notchplasty for a graft that hits the roof of the notch. (a) Impingement. (b) The notch widened so the graft no longer catches.', R30('30.13', '393'))
     ] },
     { id: 'after', title: 'After a release', blocks: [
       facts(
