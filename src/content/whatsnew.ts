@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-after', date: '2026-12-24', kind: 'New topic', title: 'After fracture surgery map', text: 'Orders, fracture rehab pages, clot plan, cast and pin care and late complications in one place.', topic: 'trauma-after-surgery-map-guide' },
   { id: 'whatsnew-trauma-classlib', date: '2026-12-24', kind: 'New topic', title: 'Trauma classifications library', text: 'All trauma classifications by region: what each grades, its figure entry, and the page that uses it.', topic: 'trauma-classification-library-guide' },
   { id: 'whatsnew-trauma-wardmap', date: '2026-12-24', kind: 'New topic', title: 'Ward and wound map', text: 'One page that points to dressings, solutions, trolley, ward round, splints and traction.', topic: 'trauma-ward-map-guide' },
   { id: 'whatsnew-trauma-crps', date: '2026-12-24', kind: 'New topic', title: 'CRPS after fracture', text: 'Budapest criteria, mimics to exclude, early movement and active treatment, from Rockwood ch. 27.', topic: 'trauma-crps-guide' },
