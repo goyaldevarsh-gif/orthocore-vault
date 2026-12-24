@@ -46,7 +46,7 @@ export function DrfCheckTool() {
   );
 }
 
-const AREA_ICON: Record<ToolArea, string> = { arthroplasty: 'Bone', arthroscopy: 'Search', trauma: 'Siren', general: 'ListTree' };
+const AREA_ICON: Record<ToolArea, string> = { arthroplasty: 'Bone', arthroscopy: 'Search', trauma: 'Siren', sports: 'Medal', general: 'ListTree' };
 const TYPE_ICON: Record<ToolType, string> = { calc: 'Calculator', cls: 'ListTree', chk: 'CircleCheck', video: 'Video' };
 const low = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 

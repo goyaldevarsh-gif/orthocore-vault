@@ -8,13 +8,35 @@ export interface Checklist {
   id: string;
   title: string;
   sub: string;
-  joint: 'knee' | 'hip' | 'both' | 'scopy';
+  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports';
   sections: { title: string; items: string[] }[];
   refs: string[];
   check?: string[];
 }
 
 export const CHECKLISTS: Checklist[] = [
+  {
+    id: 'sports-rts-knee', title: 'Return to sport after a knee ligament or meniscus injury', sub: 'Tick every box before full sport; criteria are those printed in DeLee & Drez', joint: 'sports',
+    sections: [
+      { title: 'Knee on examination', items: ['Full range of motion', 'No effusion', 'No instability on testing', 'No mechanical symptoms (locking, catching)', 'No tenderness over the injured ligament'] },
+      { title: 'Strength and hop tests', items: ['Quadriceps and hamstring strength at least 85% of the other leg (ligament chapters); more than 80% in the meniscus chapter', 'Single-leg hop at least 85% of the other leg (posterolateral corner chapter); deficit under 15% on single-leg and crossover hops (meniscus chapter)', 'Repeat a hop test when tired: rested hops can look normal and 68% were abnormal when fatigued after ACL reconstruction'] },
+      { title: 'Control and sport', items: ['No pain with running, agility drills, jumping or strengthening', 'Good knee control on single-leg balance and dynamic proprioception work', 'Passes sport-specific drills and functional screens', 'Brace, tape or pad decided if needed'] },
+      { title: 'Decision (use the three-step model)', items: ['Health status checked (symptoms, swelling, range, strength, endurance, proprioception, mood)', 'Risk of this sport and position weighed', 'Pressures from coach, team, family and season named and set aside', 'Informed consent documented'] }
+    ],
+    refs: ['delee-4e-ch96', 'delee-4e-ch98', 'delee-4e-ch100', 'delee-4e-ch101', 'delee-4e-ch13'],
+    check: ['Items read on 2026-12-24 in DeLee & Drez 4e: ch. 100 Box 100-1 (full motion, no instability, 85% strength, proprioception, no tenderness, no effusion), ch. 101 Table 101-2 and text (85% strength, 85% single-leg hop, no pain with running, agility and jumping), ch. 96 (over 80% strength, under 15% hop deficit, full motion, no mechanical symptoms), ch. 98 (no standard criteria; fatigued hops). DeLee gives no single agreed standard: these are the authors\' own tests.']
+  },
+  {
+    id: 'sports-rtp-general', title: 'Return to play: the three steps for any injury', sub: 'Health status, sport risk, decision pressures', joint: 'sports',
+    sections: [
+      { title: 'Step 1: health status', items: ['Symptoms settled', 'Swelling and tenderness gone', 'Range of motion and flexibility', 'Strength, endurance and proprioception compared with the other side', 'Mood, fear and confidence', 'Past injuries and any other health problem'] },
+      { title: 'Step 2: risk of this sport', items: ['Type of sport: collision, contact or non-contact', 'Position and dominant side', 'Level of play', 'Can the injury be protected with a pad, brace or tape?'] },
+      { title: 'Step 3: pressures on the decision', items: ['Season timing and important games', 'Athlete, coach, family and agent pressure', 'Is pain being masked?', 'Who benefits from an early return?', 'Consent explained and written'] },
+      { title: 'Graded return', items: ['Sport-specific drills at the first level with good form and control', 'Each next level only after the last one is passed', 'Change only one of frequency, intensity, time or type at once', 'Training with the team before competition'] }
+    ],
+    refs: ['delee-4e-ch13'],
+    check: ['Steps and examples read on 2026-12-24 in DeLee & Drez 4e ch. 13 (McCormack, Lopez), which reproduces the decision-based model of Creighton and colleagues. The original paper was not opened.']
+  },
   {
     id: 'knee-exam', title: 'Knee examination before replacement', sub: 'OPD: what to check in the painful arthritic knee', joint: 'knee',
     sections: [

@@ -13,13 +13,14 @@ import { CHECKLISTS } from './checklists';
  * To override, set the optional `area` (and `tag`, the sub-group heading) on the tool itself.
  * A tool that serves several areas gets ONE area ('general') and appears once; never duplicate it.
  */
-export type ToolArea = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'general';
+export type ToolArea = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'general';
 export type ToolType = 'calc' | 'cls' | 'chk' | 'video';
 
 export const AREAS: { id: ToolArea; label: string; sub: string }[] = [
   { id: 'arthroplasty', label: 'Arthroplasty', sub: 'Knee and hip replacement' },
   { id: 'arthroscopy', label: 'Arthroscopy', sub: 'Knee and shoulder scopy' },
   { id: 'trauma', label: 'Trauma', sub: 'Fractures, emergency, fixation' },
+  { id: 'sports', label: 'Sports medicine', sub: 'Return to play, symmetry, rehab' },
   { id: 'general', label: 'General', sub: 'Risk scores used in every area' }
 ];
 export const TYPES: { id: ToolType; label: string; plural: string }[] = [
@@ -28,19 +29,20 @@ export const TYPES: { id: ToolType; label: string; plural: string }[] = [
   { id: 'chk', label: 'Checklist', plural: 'Checklists' },
   { id: 'video', label: 'Videos', plural: 'Videos' }
 ];
-export const AREA_LABEL: Record<ToolArea, string> = { arthroplasty: 'Arthroplasty', arthroscopy: 'Arthroscopy', trauma: 'Trauma', general: 'General' };
+export const AREA_LABEL: Record<ToolArea, string> = { arthroplasty: 'Arthroplasty', arthroscopy: 'Arthroscopy', trauma: 'Trauma', sports: 'Sports medicine', general: 'General' };
 
 export interface ToolEntry { id: string; type: ToolType; area: ToolArea; tag: string; title: string; sub: string; to: string }
 
-const JOINT_TAG: Record<string, string> = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', trauma: 'Trauma' };
-const asArea = (a: unknown): ToolArea | undefined => (a === 'arthroplasty' || a === 'arthroscopy' || a === 'trauma' || a === 'general' ? a : undefined);
+const JOINT_TAG: Record<string, string> = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', trauma: 'Trauma', sports: 'Sports medicine' };
+const asArea = (a: unknown): ToolArea | undefined => (a === 'arthroplasty' || a === 'arthroscopy' || a === 'trauma' || a === 'sports' || a === 'general' ? a : undefined);
 
 function calcArea(group: string): ToolArea {
   if (group === 'scopy') return 'arthroscopy';
+  if (group === 'sports') return 'sports';
   if (group === 'periop') return 'general';
   return (TRAUMA_CALC_GROUPS as string[]).includes(group) ? 'trauma' : 'arthroplasty';
 }
-const jointArea = (j: string): ToolArea => (j === 'trauma' ? 'trauma' : j === 'scopy' ? 'arthroscopy' : 'arthroplasty');
+const jointArea = (j: string): ToolArea => (j === 'trauma' ? 'trauma' : j === 'scopy' ? 'arthroscopy' : j === 'sports' ? 'sports' : 'arthroplasty');
 
 function build(): ToolEntry[] {
   const out: ToolEntry[] = [];

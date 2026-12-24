@@ -44,6 +44,7 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/tools?a=arthroplasty', label: 'Arthroplasty tools', icon: 'Bone' },
     { to: '/tools?a=arthroscopy', label: 'Arthroscopy tools', icon: 'ScanLine' },
     { to: '/tools?a=trauma', label: 'Trauma tools', icon: 'Siren' },
+    { to: '/tools?a=sports', label: 'Sports medicine tools', icon: 'Medal' },
     { to: '/tools?a=general', label: 'General risk scores', icon: 'Calculator' },
     { to: '/tools?t=calc', label: 'Calculators & scores', icon: 'Calculator' },
     { to: '/tools?t=cls', label: 'Classifications', icon: 'ListTree' },
