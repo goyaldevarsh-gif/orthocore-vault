@@ -8,7 +8,7 @@ export const scopyBiceps = pack({
   id: 'scopy-biceps-guide', title: 'Biceps Tenotomy and Tenodesis', place: 'scopyShoulderBiceps', updated: '2026-12-24',
   summary: 'The long head of the biceps: when to cut it, when to fix it, where to fix it, and the suprapectoral tenodesis step by step',
   aliases: ['biceps tenodesis', 'biceps tenotomy', 'long head of biceps', 'LHBT', 'suprapectoral tenodesis', 'subpectoral tenodesis', 'Popeye sign', 'hourglass biceps', 'bicipital groove', 'biceps pulley', 'length tension', 'interference screw tenodesis', 'transverse humeral ligament'],
-  badges: ['AANA Shoulder ch. 14', 'DeLee & Drez ch. 51'],
+  badges: ['AANA Shoulder ch. 14', 'DeLee & Drez ch. 51', 'Randelli ch. 49'],
   basis: 'AANA The Shoulder ch. 14 (Arce: suprapectoral tenodesis) and DeLee & Drez ch. 51 (proximal biceps tendon pathology)',
   tagline: 'Cut the biceps for a quick, low-demand fix. Fix it to bone for a young, active patient. Set the length right and take the sore part of the tendon out of the groove.',
   stats: [
@@ -47,8 +47,10 @@ export const scopyBiceps = pack({
     ['Leaving the sore tendon in the groove', 'The tendon in the groove is a pain source. Fixing it above the groove can leave pain.', 'Open the groove and fix below it, or remove the tender part (DeLee ch. 51, AANA ch. 14).']
   ],
   from: 'AANA The Shoulder ch. 14 (Arce G); DeLee & Drez ch. 51 (proximal biceps tendon pathology).',
-  refs: ['aana-shoulder-ch14', 'delee-4e-ch51'],
+  refs: ['aana-shoulder-ch14', 'delee-4e-ch51', 'randelli-2016-ch49'],
   verify: [
+    'Popeye sign after tenotomy: DeLee ch. 51 quotes up to 70%, Randelli ch. 49 quotes 45% (and 25% after tenodesis, quoting Hsu). The papers differ and we opened neither. AANA ch. 14 gives its own series (8.6% fixation failure). All three are shown.',
+    'Randelli ch. 49 proposes tenodesis for patients under 55, manual workers and athletes. It calls this a proposed consensus, not a guideline. Randelli says no consensus exists on the ideal treatment, and most studies mix biceps surgery with cuff repair.',
     'Where to feel the groove differs. AANA ch. 14: about 7 cm below the acromion with the arm turned in 10°. DeLee ch. 51 table: 3 to 6 cm below the acromion. We show both.',
     'The best site for the tenodesis is still debated. AANA ch. 14 favours suprapectoral fixation; DeLee ch. 51 lists above the groove, in the groove or suprapectoral, and subpectoral. We do not describe the subpectoral operation here.',
     'The AANA results are from 46 operations in 44 patients, one author team (14 months mean follow-up). Fixation failure was 8.6% and residual groove pain 6.5%.',
@@ -127,6 +129,20 @@ export const scopyBiceps = pack({
       remember(['Groove, socket, needle, tag, cut, fork, screw flush', 'The order of a suprapectoral tenodesis.']),
       pearl('Above the groove the tendon is fixed with the cuff repair. Inside the groove a tender tendon is left behind and can still hurt. The lower you fix, the more sore tendon you remove (DeLee ch. 51).'),
       warn('Releasing the transverse ligament cut revisions: 6.8% against 20.6% in one series. Protect the rotator interval, the coracohumeral ligament and the subscapularis insertion (DeLee ch. 51).')
+    ] },
+    { id: 'esske', title: 'The ESSKA view of the biceps', blocks: [
+      table('Biceps: where the books differ', ['Point', 'AANA ch. 14 and DeLee ch. 51', 'Randelli ch. 49'], [
+        ['Popeye sign after tenotomy', 'DeLee: up to 70%.', '45%, and only male sex predicted it. Age, dominant arm and BMI did not. After tenodesis about 25%.'],
+        ['Who gets tenodesis', 'Younger, active and manual patients (see the Tenotomy or tenodesis part).', 'Proposed: under 55, manual workers and athletes, with bone fixation preferred.'],
+        ['Exam', 'See the biceps and SLAP examination page.', 'Examination is the least reliable in the shoulder, because cuff, pulley, labrum and cartilage problems come with it. Speed test for partial tears: sensitivity 50%, specificity 67%. Groove tenderness adds little.'],
+        ['Imaging', 'See the Finding it part.', 'MRI arthrogram or CT arthrogram show the origin best. MRI gives many false-positive SLAP readings. Ultrasound is dynamic and shows an unstable upper tendon in a pulley lesion. Arthroscopy is the most accurate.']
+      ], 'Source: AANA Shoulder ch. 14; DeLee ch. 51; Randelli ch. 49 (Poberaj).'),
+      facts(
+        ['The trend over recent years: fewer SLAP repairs and more tenodesis or tenotomy, with or without a cuff repair.', 'Randelli ch. 49, quoting two reviews. We did not open them.'],
+        ['Tenotomy can be a simple cut at the origin, or a cut with a piece of labrum that catches under the transverse ligament (fish-tail or T-wedge). It is quicker, needs less rehab and gets back to daily life sooner.', 'Randelli ch. 49.'],
+        ['Tenodesis fixation can be soft tissue (wedge, sutured to cuff, interval or transverse ligament), anchor, interference screw, button, or implant-free bone tunnel. Screws sit best flush with the cortex. A Krackow stitch held better than a simple stitch or lasso loop with a knotless anchor, so the stitch can be the weak link.', 'Randelli ch. 49, quoting Kaback.'],
+        ['Tenotomy problems: Popeye sign, cramp-like arm pain, less elbow flexion strength and supination torque, fatigue. Tenodesis problems: nerve entrapment, humeral fracture, implant failure, screw reaction, re-rupture, pain.', 'Randelli ch. 49.']
+      )
     ] },
     { id: 'after', title: 'After surgery and problems', blocks: [
       table('Rehab (AANA ch. 14 and DeLee ch. 51)', ['When', 'What'], [
