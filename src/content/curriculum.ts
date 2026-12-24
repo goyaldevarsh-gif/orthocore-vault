@@ -425,6 +425,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-fix-nails', 'Nails, external fixators and tension band wiring', 'Working length, reaming, ex-fix frames, TBW, weight-bearing', 'trauma-fixation-nails-guide']
     ])
   ] },
+  { id: 'trauma-ward', group: 'trauma', no: '09', title: 'Ward and Wound', icon: 'Bone', categories: [
+    cat('trauma-ward-wound', 'Debridement and Wound Wash', [
+      ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']
