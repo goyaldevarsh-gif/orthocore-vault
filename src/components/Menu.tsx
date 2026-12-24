@@ -22,12 +22,16 @@ export function useUnread() {
 
 interface Item { to: string; label: string; icon: string }
 
+/** Quick shortcuts: a two-column grid right under the search box. */
 const TOP: Item[] = [
   { to: '/', label: 'Home', icon: 'House' },
   { to: '/curriculum', label: 'Overview', icon: 'BookOpen' },
-  { to: '/videos', label: 'Video library', icon: 'Video' },
-  { to: '/progress', label: 'My Learning Progress', icon: 'Gauge' },
-  { to: '/ai', label: 'Expert AI', icon: 'Sparkles' }
+  { to: '/starred', label: 'Starred', icon: 'Star' },
+  { to: '/workspace', label: 'Recent', icon: 'History' },
+  { to: '/progress', label: 'My progress', icon: 'Gauge' },
+  { to: '/videos', label: 'Videos', icon: 'Video' },
+  { to: '/ai', label: 'Expert AI', icon: 'Sparkles' },
+  { to: '/saved', label: 'Offline', icon: 'Bookmark' }
 ];
 
 /** ☰ menu, below the curriculum: plain links in a few groups. */
@@ -74,32 +78,55 @@ function isActive(pathname: string, search: string, to: string) {
 
 const QUERY = '(min-width: 1100px)';
 const isWide = () => typeof matchMedia !== 'undefined' && matchMedia(QUERY).matches;
-/** Desktop: the sidebar stays open until the reader hides it. */
-const useSide = () => useStored<boolean>('nav.side', true);
+/** Desktop: closed by default; the ☰ button opens it and it stays pinned until hidden. */
+const useSide = () => useStored<boolean>('nav.side.v2', false);
 export const useSidebarOpen = () => useSide()[0];
 
-/** Everything in the menu: search and curriculum first, then the other screens. */
+/** Everything in the menu: search, shortcuts and the curriculum first; the other screens sit in collapsed rows. */
 function MenuBody({ onPick }: { onPick: () => void }) {
   const unread = useUnread();
   const { pathname, search } = useLocation();
   const here = pathname.match(/^\/topic\/([^/]+)/)?.[1];
-  const row = (i: Item) => (
-    <li key={i.to}>
-      <Link to={i.to} className={`tree-row${isActive(pathname, search, i.to) ? ' on' : ''}`} onClick={onPick}>
-        <Icon name={i.icon} size={19} className="muted" /><span className="grow" style={{ fontWeight: 600 }}>{i.label}</span>
-      </Link>
-    </li>
+  const [openMore, setOpenMore] = useStored<string>('nav.more', '');
+  const inGroup = (g: (typeof LINK_SECTIONS)[number]) => g.items.some((i) => isActive(pathname, search, i.to));
+  const shown = LINK_SECTIONS.find(inGroup)?.id ?? openMore;
+  const lead = (
+    <ul className="mn-quick">
+      {TOP.map((i) => (
+        <li key={i.to}>
+          <Link to={i.to} className={`mn-chip${isActive(pathname, search, i.to) ? ' on' : ''}`} onClick={onPick}>
+            <Icon name={i.icon} size={16} /><span>{i.label}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
   return (
     <nav className="drawer-body" aria-label="All screens">
-      <ul className="tree compact">{TOP.map(row)}</ul>
-      <CurriculumNav here={here} onPick={onPick} />
-      {LINK_SECTIONS.map((g) => (
-        <div className="drawer-group flat" key={g.id}>
-          <p className="drawer-label">{g.title}{g.id === 'more' && unread > 0 ? <span className="news-count">{unread}</span> : null}</p>
-          <ul className="tree compact">{g.items.map(row)}</ul>
-        </div>
-      ))}
+      <CurriculumNav here={here} onPick={onPick} lead={lead} />
+      <ul className="mn-more">
+        {LINK_SECTIONS.map((g) => {
+          const o = shown === g.id;
+          return (
+            <li key={g.id}>
+              <button type="button" className="mn-grp" aria-expanded={o} aria-controls={`mn-${g.id}`} onClick={() => setOpenMore(o ? '' : g.id)}>
+                <Icon name={g.icon} size={17} className="muted" /><span className="grow">{g.title}</span>
+                {g.id === 'more' && unread > 0 ? <span className="news-count">{unread}</span> : null}
+                <Icon name="ChevronRight" size={15} className="cn-chev" />
+              </button>
+              <ul className="mn-sub" id={`mn-${g.id}`} hidden={!o}>
+                {o && g.items.map((i) => (
+                  <li key={i.to}>
+                    <Link to={i.to} className={`mn-link${isActive(pathname, search, i.to) ? ' on' : ''}`} onClick={onPick}>
+                      <Icon name={i.icon} size={15} className="muted" /><span>{i.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

@@ -1657,3 +1657,24 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 [data-theme='dark'] .pv-links a, [data-theme='dark'] .pv-all, [data-theme='dark'] .pv-cont small { color: #5eead4; }
 [data-theme='sepia'] .pv-head { background: radial-gradient(120% 90% at 85% 0%, #1d4a6b 0%, #102c43 55%, #0a1d2e 100%); }
 [data-theme='sepia'] .pv-search { background: #fbf5e6; color: #6b5a40; }
+
+/* Compact menu: shortcut chips, tighter curriculum rows, collapsed link groups */
+.mn-quick { list-style: none; margin: 8px 4px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.mn-chip { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 9px; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: .8125rem; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.mn-chip span { overflow: hidden; text-overflow: ellipsis; } .mn-chip svg { flex: none; color: var(--muted); }
+.mn-chip.on { background: var(--green-bg); color: var(--teal-d); } .mn-chip.on svg { color: var(--teal-d); }
+.cn { margin-top: 0; padding-top: 4px; border-top: 0; }
+.cn-search { min-height: 40px; }
+.cn-head { flex-wrap: nowrap; padding-top: 8px; } .cn-head span { flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cn-head button { min-height: 38px; padding-right: 8px; }
+.cn-group { margin-top: 8px !important; margin-bottom: 2px !important; }
+.cn-sec { min-height: 40px; padding-top: 3px; padding-bottom: 3px; font-size: .875rem; }
+.cn-cat { min-height: 38px; padding-top: 3px; padding-bottom: 3px; font-size: .8125rem; }
+.cn-topic { min-height: 38px; padding-top: 4px; padding-bottom: 4px; font-size: .8125rem; }
+.cn-l2 { margin-bottom: 2px !important; }
+.cn-sec .cn-n { display: none; }
+.mn-more { list-style: none; margin: 8px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); }
+.mn-grp { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 3px 10px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: .875rem; font-weight: 600; text-align: left; cursor: pointer; }
+.mn-grp:hover { background: var(--surface-2); }
+.mn-sub { list-style: none; margin: 0 0 4px 17px; padding: 0 0 0 8px; border-left: 1px solid var(--line); }
+.mn-link { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 3px 8px; border-radius: 9px; color: var(--text); font-size: .8125rem; }
+.mn-link:hover { background: var(--surface-2); } .mn-link.on { background: var(--green-bg); color: var(--teal-d); font-weight: 600; }

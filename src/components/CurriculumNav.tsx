@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CURRICULUM, GROUPS, isLive, PLACE_BY_ID, PLACE_OF_PAGE, PLACES, searchCurriculum, topicLink, topicsOf, type CurriculumSection, type CurriculumTopic, type NavHit } from '../content/curriculum';
 import { tallyText, useProgress, type Status } from '../lib/progress';
@@ -17,7 +17,7 @@ export function trackNav(page: string) {
   const p = PLACE_OF_PAGE[page];
   if (!p || read<string>(LAST, '') === p.topic.id) return;
   write(LAST, p.topic.id);
-  write(OPEN, [...new Set([...read<string[]>(OPEN, []), p.section.id, p.category.id])]);
+  write(OPEN, [p.section.id, p.category.id]);
 }
 
 export function StatusDot({ status }: { status: Status }) {
@@ -25,7 +25,7 @@ export function StatusDot({ status }: { status: Status }) {
 }
 
 /** The master curriculum as a three-level accordion. The same component fills the phone drawer and the desktop sidebar. */
-export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => void }) {
+export function CurriculumNav({ here, onPick, lead }: { here?: string; onPick: () => void; lead?: ReactNode }) {
   const uid = useId();
   const [q, setQ] = useState('');
   const [open, setOpen] = useStored<string[]>(OPEN, []);
@@ -34,8 +34,15 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
   const { status, tally } = useProgress();
   const active = (here && PLACE_OF_PAGE[here]?.topic.id) || last;
   useEffect(() => { if (here) setQ(''); }, [here]);
-  const flip = (id: string) => setOpen((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
-  const reveal = (...ids: string[]) => { setOpen((o) => [...new Set([...o, ...ids])]); setQ(''); };
+  // One section open at a time, and one category open inside it: keeps the menu short.
+  const flip = (id: string) => setOpen((o) => {
+    if (o.includes(id)) return o.filter((x) => x !== id);
+    const sec = CURRICULUM.find((x) => x.id === id);
+    if (sec) return [id, ...o.filter((x) => sec.categories.some((k) => k.id === x))];
+    const parent = CURRICULUM.find((c) => c.categories.some((k) => k.id === id))!;
+    return [...o.filter((x) => !parent.categories.some((k) => k.id === x)), id];
+  });
+  const reveal = (sec: string, cat?: string) => { setOpen(cat ? [sec, cat] : [sec]); setQ(''); };
 
   const topicRow = (t: CurriculumTopic, sub?: string) => {
     const body = <><span className="cn-num">{PLACE_BY_ID[t.id].n}</span><span className="cn-t">{t.title}{sub && <small>{sub}</small>}</span></>;
@@ -63,7 +70,7 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
     if (h.kind === 'lesson') return <Link to={h.to} className="cn-topic" onClick={onPick}><Icon name="FileText" size={15} className="muted" /><span className="cn-t">{h.title}<small>{h.place.topic.title}</small></span></Link>;
     if (h.kind === 'rules') return rulesRow(h.section);
     return (
-      <button type="button" className="cn-topic" onClick={() => reveal(h.section.id, ...(h.kind === 'category' ? [h.category.id] : []))}>
+      <button type="button" className="cn-topic" onClick={() => reveal(h.section.id, h.kind === 'category' ? h.category.id : undefined)}>
         <Icon name="ListTree" size={15} className="muted" /><span className="cn-t">{h.kind === 'section' ? h.section.title : h.category.title}<small>{h.kind === 'section' ? 'Section' : h.section.title}</small></span>
       </button>
     );
@@ -83,8 +90,9 @@ export function CurriculumNav({ here, onPick }: { here?: string; onPick: () => v
         </div>
       ) : (
         <>
+          {lead}
           <div className="cn-head">
-            <span>Master curriculum · {tallyText(tally(PLACES.map((p) => p.topic)))} done</span>
+            <span>{tallyText(tally(PLACES.map((p) => p.topic)))} done</span>
             <button type="button" onClick={() => setOpen(ALL)}>Expand all</button>
             <button type="button" onClick={() => setOpen([])}>Collapse all</button>
           </div>
