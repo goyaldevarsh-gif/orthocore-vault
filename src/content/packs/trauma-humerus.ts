@@ -76,6 +76,14 @@ export const traumaProxHumerus = pack({
         ['Non-operative (about 90%)', 'One-part; impacted surgical neck without severe angulation; two-, three- and four-part with under 30° articular angulation and good cortical contact; any pattern where age or function favours a sling']
       ], 'Courtesy: McRae 4e ch. 9, Proximal humeral fractures.'),
       warn('Only a minority of fractures benefit from reconstruction. Operatively treated, anatomically reduced fractures often still have stiffness, weakness and discomfort (McRae ch. 9).'),
+      table('Which fixation or replacement, by pattern and age', ['Pattern', 'Younger, good bone', 'Older, poor bone'], [
+        ['Displaced surgical neck, two-part', 'Plate or nail; pins or cannulated screws only with very good bone', 'Locking plate; replacement only in extreme osteopenia'],
+        ['Greater tuberosity displaced over 5 to 10 mm (5 mm if upward)', 'Fix, with or without cuff repair', 'Same if fit; otherwise it may heal badly and impinge'],
+        ['Three-part', 'Plate and screws; save the blood supply', 'Locking plate, but be ready to replace (reverse arthroplasty is used more now)'],
+        ['Four-part', 'Locking plate if the head sits in the glenoid with soft tissue attached', 'Reverse shoulder arthroplasty; hemiarthroplasty has fallen out of favour'],
+        ['Four-part valgus-impacted', 'Plate: lower rate of necrosis, excellent results', 'Plate'],
+        ['Anatomic neck, fracture-dislocation with a long-standing dislocation', 'Fix if possible', 'Replacement (high necrosis risk)']
+      ], 'Courtesy: Egol et al., Handbook of Fractures 6e, ch. 15 (Proximal humerus), Treatment by pattern. McRae ch. 9 agrees: locking plates for reducible fractures, replacement when fixation is not possible.'),
       ifthen('Which operation?', [
         ['Reducible fracture, reasonable bone', 'Percutaneous wires or screws, locking plate, or nail', 'McRae ch. 9: locking plates give a powerful hold in osteoporotic bone.'],
         ['Articular comminution or poor bone, older patient', 'Hemiarthroplasty or reverse total shoulder arthroplasty', 'McRae ch. 9: not amenable to fixation.']
@@ -194,6 +202,14 @@ export const traumaHumeralShaft = pack({
       facts(
         ['Surgery for: open fracture, multiple trauma, dysvascular limb or expanding haematoma, severe displacement, segmental or intra-articular fracture. About 10% in total.', 'McRae ch. 9.']
       ),
+      table('Which operation, and when', ['Situation', 'Choice', 'Source'], [
+        ['Most displaced shaft fractures needing surgery', 'Plate and screws: best functional results, no damage to the rotator cuff or elbow', 'McRae; Handbook'],
+        ['Considerable comminution', 'Bridge plate (spans the injury, little dissection); locked plate in osteopenic bone', 'Handbook'],
+        ['Segmental fracture where plating needs wide dissection', 'Intramedullary nail', 'Handbook; McRae'],
+        ['Very osteopenic bone, or pathological fracture', 'Intramedullary nail', 'Handbook; McRae'],
+        ['Fracture reaches the shoulder: proximal third', 'Anterolateral approach (extends to the shoulder); beach chair', 'Handbook'],
+        ['Fracture reaches the elbow: distal third', 'Posterior approach (cannot extend to the shoulder); lateral or prone', 'Handbook; McRae']
+      ], 'Courtesy: McRae 4e ch. 9; Egol et al., Handbook of Fractures 6e, ch. 16 (Humeral shaft). Choice of plate or nail in general is not settled in either book; both show plate as the common choice.'),
       table('Three operations', ['Operation', 'Notes'], [
         ['Plate and screws', 'Most common. Direct reduction and compression; does not disturb shoulder or elbow. Aim for 6 to 8 cortices above and below'],
         ['Antegrade nail', 'Segmental or pathological fractures. Shoulder pain from cuff irritation is the main complication. Proximal screws near the axillary nerve, distal near the median nerve and brachial artery'],

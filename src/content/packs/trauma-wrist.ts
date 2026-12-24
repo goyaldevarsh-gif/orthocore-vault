@@ -202,6 +202,17 @@ export const traumaDrTreatment = pack({
       ),
       link('/topic/trauma-reduction-guide', 'Closed reduction: reduce, hold, move')
     ] },
+    { id: 'choose', title: 'Which operation, and when', refs: ['mcrae4-c12', 'koval-hof6'], blocks: [
+      p('McRae states that there is no objective evidence that any one technique is clearly better. Use the fracture pattern to choose.'),
+      table('Choose the fixation', ['Fracture', 'Usual choice', 'Why'], [
+        ['Extra-articular or simple two-part, no articular displacement', 'K-wires (Kapandji for dorsal tilt). Handbook: also good in older patients', 'Simple and cheap; wires can loosen in soft osteoporotic bone, so add a fixator if comminuted'],
+        ['Colles-type with dorsal comminution that collapses in a cast', 'Volar locked plate', 'Locking resists collapse into dorsal tilt. Now the most popular method'],
+        ['Smith or volar Barton', 'Buttress (anti-glide) plate', 'These are unstable and cannot be held by closed reduction'],
+        ['Small isolated dorsal fragment a volar plate cannot hold', 'Dorsal plate to add to the volar plate', 'Dorsal plates irritate extensor tendons'],
+        ['Intra-articular or comminuted, cannot be plated', 'Bridging fixator (add K-wires for volar tilt)', 'Restores length and inclination but rarely volar tilt; avoid over-distraction'],
+        ['Fixator wanted but a large intact segment of volar cortex (over 1 cm)', 'Non-bridging fixator', 'Allows wrist movement and better volar tilt than bridging (Handbook)']
+      ], 'Courtesy: McRae 4e ch. 12, Surgical techniques; Egol et al., Handbook of Fractures 6e, ch. 22 (Distal radius), Operative techniques.')
+    ] },
     { id: 'surgery', title: 'Operations', refs: ['mcrae4-c12'], blocks: [
       how(
         ['K-wires', 'Closed reduction and 1.6 mm wires. One through the radial styloid in the coronal plane to the medial radial cortex, one near Lister’s tubercle in the sagittal plane out through the volar cortex. The Kapandji technique levers the dorsal segment forward with a wire driven into the volar cortex as a buttress.', 'McRae ch. 12, Fig. 12.18.'],

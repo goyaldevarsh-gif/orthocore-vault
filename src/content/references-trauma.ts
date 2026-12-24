@@ -15,6 +15,8 @@ const AO = (id: string, short: string, title: string): Reference => ({
 });
 
 export const TRAUMA_REFS: Reference[] = [
+  { id: 'rg10-prox-ulna', short: 'Rockwood & Green 10e, proximal ulna fractures', kind: 'textbook', year: 2025,
+    citation: 'Proximal ulna fractures (olecranon). In: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA, eds. Rockwood and Green’s Fractures in Adults. 10th ed. Wolters Kluwer; 2025. Chapter number not checked in our copy.' },
   RG(7, 'Imaging considerations in orthopaedic trauma', 'Dynako J, Joseph NM, Rickets C, Mamczak CN'),
   RG(10, 'Principles of nonoperative management of fractures', 'Ollivere BJ, Duckworth AD'),
   RG(11, 'Principles of external fixation', 'Watson JT'),
