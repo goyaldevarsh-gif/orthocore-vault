@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b37', date: '2026-12-24', kind: 'New topic', title: 'PCL: stress X-rays and the ESSKA view added', text: 'New part on the PCL page: kneeling and Telos stress X-rays with the 8 mm and 12 mm lines, varus and valgus gap numbers, MRI and ultrasound, the ESSKA treatment algorithm, and where it differs from AANA (grade II firm or soft end, timing).' },
   { id: 'n-2026-12-24-scopy-b36', date: '2026-12-24', kind: 'New topic', title: 'New: kneecap instability, classify then choose', text: 'Dejour trochlear dysplasia types A to D with credited figures, crossing sign, patellar height indices, TT-TG and tilt, and the treatment algorithm. AANA first, with ESSKA and Kim beside it where they differ.' },
   { id: 'n-2026-12-24-scopy-b35', date: '2026-12-24', kind: 'New topic', title: 'New: shoulder arthritis and what arthroscopy can do', text: 'Types of glenohumeral arthritis, the Walch, Hamada, Sirveaux and Samilson-Prieto classes with credited figures, and what debridement, capsular release, microfracture and biologic resurfacing have achieved. AANA view first.' },
   { id: 'trauma-paeds-a', date: '2026-12-24', kind: 'New topic', title: 'Children’s fractures: principles and elbow', text: 'Three new paediatric trauma pages with 29 credited McRae figures: growth plate and Salter-Harris, remodelling, abuse, supracondylar fracture, lateral condyle, epicondyle and radial neck.', topic: 'trauma-paeds-principles-guide' },

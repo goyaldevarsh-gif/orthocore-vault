@@ -1,16 +1,18 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, RANDELLI_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const A29 = (f: string, pg: string) => AANA_KNEE_FIG(29, 'Fanelli GC', f, pg);
 const A30 = (f: string, pg: string) => AANA_KNEE_FIG(30, 'Jacobson N, Sikka R, Dunlay R, Boyd J', f, pg);
+const R26 = (f: string, pg: string) => RANDELLI_FIG(26, 'Dean CS, LaPrade RF, Engebretsen L', f, pg);
+const R27 = (f: string, pg: string) => RANDELLI_FIG(27, 'Denti M, Randelli PS, Mangini L, Cucchi D', f, pg);
 const AT5 = (f: string, pg: string) => ATLAS_KNEE_FIG(5, 'Vermesan D, Ramadani F', f, pg);
 
 export const scopyPcl = pack({
   id: 'scopy-pcl-guide', title: 'PCL Injury: Treat or Reconstruct, and How', place: 'scopyKneeLigament', updated: '2026-12-23',
   summary: 'Grading the posterior drawer, who is treated without surgery, who needs reconstruction, the three techniques (transtibial, inlay, all-inside), single or double bundle, rehabilitation and complications',
   aliases: ['PCL', 'posterior cruciate ligament', 'PCL reconstruction', 'PCL tear', 'posterior drawer', 'killer turn', 'tibial inlay', 'transtibial PCL', 'all-inside PCL', 'PCL double bundle', 'posterior sag', 'quadriceps active test', 'dashboard injury', 'PCL grade', 'PCL stress x-ray', 'PCL brace', 'PCL rehab'],
-  badges: ['AANA Knee ch. 29, 30, 31', 'DeLee & Drez ch. 99', 'Atlas ch. 5'],
-  basis: 'AANA Knee ch. 29 (Fanelli), ch. 30 (Jacobson et al), ch. 31 (Crow et al) · DeLee & Drez ch. 99 (Petrigliano et al) · Atlas ch. 5 (Vermesan, Ramadani)',
+  badges: ['AANA Knee ch. 29, 30, 31', 'DeLee & Drez ch. 99', 'Atlas ch. 5', 'Randelli, Basic to Advanced ch. 26, 27'],
+  basis: 'AANA Knee ch. 29 (Fanelli), ch. 30 (Jacobson et al), ch. 31 (Crow et al) · DeLee & Drez ch. 99 (Petrigliano et al) · Atlas ch. 5 (Vermesan, Ramadani) · Randelli et al (eds), Arthroscopy: Basic to Advanced (ESSKA, 2016) ch. 26 (Dean, LaPrade, Engebretsen) and ch. 27 (Denti et al)',
   tagline: 'The PCL stops the shin sliding backwards. Isolated grade I and II tears are treated without surgery. Reconstruct grade III with symptoms, and any PCL that is part of a multiligament injury.',
   stats: [
     ['90% / 99%', 'Posterior drawer: sensitivity and specificity', 'ok', 'DeLee & Drez ch. 99 and AANA Knee ch. 31. It is the best clinical test for the PCL.'],
@@ -48,8 +50,11 @@ export const scopyPcl = pack({
     ['Overstating what the operation gives', 'Posterior laxity is not fully removed and no technique has proved better.', 'Say so before surgery and aim for stability and function.']
   ],
   from: 'Fanelli GC, AANA Knee ch. 29; Jacobson N et al, ch. 30; Crow A et al, ch. 31; Petrigliano FA et al, DeLee & Drez ch. 99; Vermesan D, Ramadani F, Atlas ch. 5.',
-  refs: ['aana-knee-ch29', 'aana-knee-ch30', 'aana-knee-ch31', 'delee-4e-ch99', 'atlas-knee-ch5'],
+  refs: ['aana-knee-ch29', 'aana-knee-ch30', 'aana-knee-ch31', 'delee-4e-ch99', 'atlas-knee-ch5', 'randelli-2016-ch26', 'randelli-2016-ch27'],
   verify: [
+    'Grade II isolated tears: AANA, DeLee and Atlas treat grade I and II without surgery. Randelli ch. 27 splits grade II by the end point at the step-off: firm end (IIA) is treated without surgery, soft end (IIB) and grade III go to reconstruction. AANA first, Randelli beside it.',
+    'Stress X-ray numbers: AANA ch. 30 gives 8 mm for a complete tear and over 12 mm for a combined corner injury. Randelli ch. 26 gives under 8 mm partial, 8 to 12 mm complete, over 12 mm combined. These agree. Randelli adds the techniques and the varus and valgus cut-offs, quoted from LaPrade and others. We did not open those papers.',
+    'Immobilisation after a conservative grade I or II: DeLee says 4 weeks in extension, Randelli 4 to 6 weeks. The acute-chronic cut-off in Randelli is 3 weeks.',
     'Grade I is 0–5 mm in DeLee ch. 99, ch. 30 and Atlas ch. 5. Ch. 31 says "5 mm" for grade I, and Atlas gives 5–10 mm for grade II, so 5 mm sits in both. We use 0–5, 6–10 and over 10 mm from DeLee.',
     'Femoral tunnels: Fanelli (ch. 29) drills at 90–110° of flexion; Atlas ch. 5 says 130° for the anterolateral and 110° for the posteromedial. We show both.',
     'Return to sport: ch. 29 says 9–12 months; ch. 31 says 6–9 months; ch. 30 says about 6 months for non-contact and 8 months for contact sport; DeLee says about 9 months. No trial compares these. We show them in a table.',
@@ -113,6 +118,34 @@ export const scopyPcl = pack({
         ['Chronic PCL and corner laxity with a varus knee: first correct the alignment. A medial opening wedge also raises the tibial slope, which pulls the resting shin forward. A closing wedge on the outside may lower the slope and is not suited.', 'DeLee & Drez ch. 99.']
       ),
       pearl('Ask what the extra bundle changes for this patient. For many, a well-placed single bundle with the corners treated is enough.')
+    ] },
+    { id: 'esske', title: 'Stress X-rays and the ESSKA view', blocks: [
+      quickFig('scopy-rand26_6', 'Single-leg kneeling posterior stress X-rays of the same patient. (a) The left leg: no measured translation. (b) The right leg: a clear side-to-side difference. The shift is measured from the posterior tibial cortex line, 15 cm below the joint, to the back of Blumensaat’s line.', R26('26.6', '315')),
+      table('Posterior stress X-ray: how, and what the numbers mean', ['Item', 'What the chapter says'], [
+        ['Kneeling method', 'Knee kneels on a bench at 90°, supported only to the tibial tubercle, so the femoral condyle and patella are free. Cheaper and quicker than the Telos device.'],
+        ['Telos method', 'Side-lying, knee at 90°, a 150 N backward force on the front of the tibia 10 cm below the joint line.'],
+        ['Other methods', 'Active hamstring contraction, or gravity with hip and knee at 90°.'],
+        ['Under 8 mm', 'Partial PCL tear.'],
+        ['8 to 12 mm', 'Complete PCL tear.'],
+        ['Over 12 mm', 'Complete PCL tear with a combined injury, most often the posterolateral corner.']
+      ], 'Source: Randelli ch. 26 (Dean, LaPrade, Engebretsen). AANA Knee ch. 30 gives the same 8 mm and 12 mm lines.'),
+      fig('scopy-rand26_7', 'Varus stress X-rays: a lateral gap of 12.2 mm on the right knee against 16.6 mm on the left, a side-to-side difference of 4.4 mm, which suggests a grade III posterolateral corner injury.', R26('26.7', '316')),
+      facts(
+        ['Varus stress: gapping over 2.7 mm more than the other side means a complete FCL tear. Over 4 mm means a grade III posterolateral corner injury. About 7.8 mm means a grade III corner plus PCL and ACL tears.', 'Randelli ch. 26, quoting LaPrade.'],
+        ['Valgus stress at 20°: medial gapping over 3.2 mm more than the other side means a grade III MCL injury.', 'Randelli ch. 26, quoting LaPrade.'],
+        ['MRI: sensitivity 100% and specificity 97 to 100% for acute tears. A normal PCL is a continuous low-signal band, up to 6 mm thick in the front-to-back direction on sagittal T2.', 'Randelli ch. 26.'],
+        ['Ultrasound from behind: a torn PCL is thicker than 10 mm and patchy. It can only see the back part. It needs more validation.', 'Randelli ch. 26.'],
+        ['Posterior stress X-rays were better than the posterior drawer and arthrometer in one study (Hewett).', 'Randelli ch. 26.']
+      ),
+      fig('scopy-rand26_8', 'MRI of PCL tears. (a) Sagittal T2: a complete tear at the femoral attachment. (b) Sagittal T1: a partial mid-substance tear.', R26('26.8', '317')),
+      fig('scopy-rand26_5', 'Lateral X-ray with a tibial avulsion of the PCL (arrow).', R26('26.5', '314')),
+      fig('scopy-rand27_1', 'ESSKA algorithm for acute PCL tears. Isolated grade I and IIA: 4 to 6 weeks in extension, then physical therapy. Grade IIB and III: surgical reconstruction. Combined injuries: reconstruct the PCL with the ACL or the posterolateral corner as needed.', R27('27.1', '326')),
+      table('Who says what', ['Question', 'AANA first', 'Randelli ch. 27'], [
+        ['Isolated grade II', 'No surgery (DeLee ch. 99, AANA ch. 31).', 'Firm end (IIA): no surgery. Soft end (IIB): surgery.'],
+        ['Isolated grade III', 'Operate if symptoms stay after proper rehab (ch. 30, 31); acute grade III argued both ways (ch. 29).', 'Surgery for grade IIB and III, acute or chronic with symptoms and laxity over 8 mm.'],
+        ['Timing', 'Atlas ch. 5: repair a combined injury in the 2nd to 3rd week. AANA ch. 31: within 2 weeks. AANA ch. 34: early means under 4 weeks (see the multiligament page).', 'Cut-off between acute and chronic: 3 weeks. Better results when done within 2 to 3 weeks, unless swelling or a vessel or compartment problem dictates otherwise.'],
+        ['Alignment', 'Check varus first (DeLee).', 'Correct malalignment with osteotomy, in the same sitting or staged. A biplanar osteotomy also raises the posterior slope.']
+      ], 'Sources as named. The sources agree in direction.')
     ] },
     { id: 'rehab', title: 'Rehabilitation and complications', blocks: [
       table('What the chapters advise', ['Source', 'First weeks', 'Return'], [
