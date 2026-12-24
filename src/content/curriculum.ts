@@ -248,7 +248,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-instab-posterior', 'Posterior instability and MDI', 'Kim lesions, posterior labral repair, Beighton, plication, rehab', 'scopy-posterior-mdi-guide']
     ]),
     cat('scopy-shoulder-biceps', 'SLAP and biceps', [
-      ['scopy-s-slap', 'SLAP lesions: repair or tenodesis', 'Snyder types, who needs surgery, anchor repair step by step, rehab and results', 'scopy-slap-guide']
+      ['scopy-s-slap', 'SLAP lesions: repair or tenodesis', 'Snyder types, who needs surgery, anchor repair step by step, rehab and results', 'scopy-slap-guide'],
+      ['scopy-s-biceps', 'Biceps tenotomy and tenodesis', 'When to cut, when to fix, length and tension, suprapectoral screw step by step', 'scopy-biceps-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */
