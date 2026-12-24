@@ -171,7 +171,7 @@ export const scopyPosteriorMdi = pack({
   id: 'scopy-posterior-mdi-guide', title: 'Posterior Instability and MDI', place: 'scopyShoulderInstab', updated: '2026-12-24',
   summary: 'Back instability and multidirectional instability: examination, MRI, when to operate, the repair and the rehab',
   aliases: ['posterior shoulder instability', 'posterior labral tear', 'reverse Bankart', 'Kim lesion', 'multidirectional instability', 'MDI', 'sulcus sign', 'Beighton score', 'capsular plication', 'inferior capsular shift', 'posterior capsular tear', 'push-pull test', 'jerk test'],
-  badges: ['DeLee & Drez ch. 47 and 48'],
+  badges: ['DeLee & Drez ch. 47 and 48', 'Randelli ch. 37'],
   basis: 'DeLee & Drez ch. 47 (Bradley, Tejwani: posterior instability) and ch. 48 (Tokish: multidirectional instability)',
   tagline: 'Posterior instability and MDI both start with long, good physiotherapy. Surgery repairs the labrum or tightens the capsule, then the muscles are woken up early.',
   stats: [
@@ -210,8 +210,10 @@ export const scopyPosteriorMdi = pack({
     ['Operating before a full course of rehab', 'Therapy helps up to 70% of athletes with posterior instability.', 'Rehab for at least 6 months first (DeLee ch. 47).']
   ],
   from: 'DeLee & Drez: ch. 47 (Bradley JP, Tejwani SG) and ch. 48 (Tokish JM).',
-  refs: ['delee-4e-ch47', 'delee-4e-ch48'],
+  refs: ['delee-4e-ch47', 'delee-4e-ch48', 'randelli-2016-ch37'],
   verify: [
+    'Glenoid retroversion: DeLee ch. 47 gives above 10° of chondrolabral retroversion as an indication for surgery. Randelli ch. 37 calls more than −7° in the sagittal plane excessive, with an average of −10° in posterior instability against −4° in controls, and says even CT measures it poorly. These are different measurements and thresholds. AANA has no posterior instability chapter beyond ch. 21, which we did not use.',
+    'Non-operative success: Randelli ch. 37 gives 70 to 89% for atraumatic and 16% for traumatic instability (one study). DeLee ch. 47 gives no matching split in the parts we used. We show Randelli only.',
     'Open posterior repair series in DeLee ch. 47 give recurrence 13.3% (33 shoulders) and 19% (44 shoulders). Arthroscopic series were not read in full. We show only what the chapter states.',
     'Rehab times are the chapter authors’ own plans. DeLee ch. 47 allows return to sport at 6 to 9 months, and ch. 48 at about 6 months.',
     'The Kim test, jerk test and circumduction tests are described by the chapter authors. Their sensitivity comes from the quoted studies, which we did not open.',
@@ -238,6 +240,21 @@ export const scopyPosteriorMdi = pack({
       fig('scopy-sh-dl47_8', 'MR arthrogram, axial, left shoulder: type III Kim lesion, chondrolabral erosion with loss of contour (arrow).', D47('47-8', '522')),
       link('/topic/scopy-labrum-mri-guide', 'Labrum on MRI', 'Posterior labrum and Kim lesions'),
       link('/topic/scopy-instability-exam-guide', 'Instability examination', 'Jerk test, Kim test and the others')
+    ] },
+    { id: 'post-esske', title: 'Posterior instability: the ESSKA view', blocks: [
+      table('Where Randelli ch. 37 adds to DeLee ch. 47', ['Point', 'DeLee ch. 47 (shown first)', 'Randelli ch. 37 (Kovacic, Funk, Gleyze)'], [
+        ['Exam', 'Jerk, Kim and circumduction tests. Kim plus jerk 97% sensitive.', 'Same 97% for Kim plus jerk. Adds the Wrightington test: resisted flexion in full adduction and inward turn, sensitivity 83% but low specificity.'],
+        ['Glenoid shape', 'Retroversion above 10° is an indication for surgery.', 'Retroversion beyond −7° is excessive. CT measures version poorly, and it is not known if shape change comes before or after instability.'],
+        ['Imaging', 'MRI arthrogram.', 'MR arthrogram is the gold standard but not 100%. Strong clinical suspicion should override a normal scan and lead to arthroscopy. Add bone-enhancing T1 sequences. CT for bone loss and version.'],
+        ['Without surgery', 'Rehab for 6 months first.', 'About two thirds improve with strengthening and nerve-muscle retraining. Success 70 to 89% in atraumatic and only 16% in traumatic instability. Surgery rarely works for voluntary or pure muscle-pattern instability.'],
+        ['Arthroscopic repair', 'Anchors inferior to superior.', 'Mean 2.3 anchors (1 to 4), first portal much more lateral than the usual soft spot, capsular plication added if the lower capsule is lax. Arthroscopic results equal or better than open in the reviews quoted.'],
+        ['Bone problems', 'Not detailed here.', 'Reverse bony Bankart, glenoid hypoplasia, large reverse Hill-Sachs: open or arthroscopic bone block (iliac crest or acromion). Reverse Hill-Sachs from about 10% of the surface may matter. Over 50% needs rotational osteotomy or a big reconstruction.']
+      ], 'Source: DeLee ch. 47; Randelli ch. 37. Figures from the authors are series, not trials.'),
+      facts(
+        ['Posterior instability comes from one injury, from cumulative microtrauma (the commonest, in weight lifters, throwers, racket sports, rugby, swimmers), or from lax joints without a true dislocation.', 'Randelli ch. 37.'],
+        ['Early open series failed often: Hawkins 50% after assorted procedures and Tibone 40% in athletes after staples. Those groups mixed in multidirectional and inferior instability.', 'Randelli ch. 37.'],
+        ['Options for a large reverse Hill-Sachs: lesser tuberosity transfer (Neer) is more used than the original subscapularis tendon transfer (McLaughlin). Arthroscopic reverse remplissage fixes the subscapularis into the defect with anchors.', 'Randelli ch. 37.']
+      )
     ] },
     { id: 'post-plan', title: 'Posterior instability: who gets surgery', blocks: [
       facts(
