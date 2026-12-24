@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-classlib', date: '2026-12-24', kind: 'New topic', title: 'Trauma classifications library', text: 'All trauma classifications by region: what each grades, its figure entry, and the page that uses it.', topic: 'trauma-classification-library-guide' },
   { id: 'whatsnew-trauma-wardmap', date: '2026-12-24', kind: 'New topic', title: 'Ward and wound map', text: 'One page that points to dressings, solutions, trolley, ward round, splints and traction.', topic: 'trauma-ward-map-guide' },
   { id: 'whatsnew-trauma-crps', date: '2026-12-24', kind: 'New topic', title: 'CRPS after fracture', text: 'Budapest criteria, mimics to exclude, early movement and active treatment, from Rockwood ch. 27.', topic: 'trauma-crps-guide' },
   { id: 'whatsnew-trauma-vte', date: '2026-12-24', kind: 'New topic', title: 'VTE and fat embolism', text: 'TESS and TRiP(cast) scores, prophylaxis algorithm by risk group, DVT diagnosis and treatment points, fat embolism criteria.', topic: 'trauma-vte-fat-embolism-guide' },
