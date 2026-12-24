@@ -472,6 +472,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-b', 'Elbow and Forearm', [
       ['trauma-t-approach-b', 'Approaches: elbow and forearm', 'Posterior with olecranon osteotomy, medial, anterolateral, radial head, Henry, ulna, posterior radius', 'trauma-approach-elbow-forearm-guide']
+    ]),
+    cat('trauma-approach-c', 'Wrist and Scaphoid', [
+      ['trauma-t-approach-c', 'Approaches: wrist and scaphoid', 'Dorsal, volar, volar and dorsolateral scaphoid; radial artery and superficial radial nerve', 'trauma-approach-wrist-scaphoid-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
