@@ -15,8 +15,6 @@ const w = (id: string, title: string, by: string, source: string, url: string, a
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
   /* Shoulder */
-  v('eats-slap2', 'Repair of a type II SLAP lesion in an overhead athlete', 'Stetson WB et al., 2019', '6714522', 'Right shoulder viewed from behind', 'shoulder-slap'),
-  v('eats-slap-anchor', 'Type II SLAP repair with suture anchors', 'Hamula M et al., 2017', '5766350', 'Lateral position; landmarks drawn first', 'shoulder-slap'),
   v('eats-biceps-supra', 'Suprapectoral biceps tenodesis, arthroscopic', 'Pratte T et al., 2022', '9520008', 'Narrated, four portals, right shoulder', 'shoulder-biceps'),
   v('eats-biceps-length', 'Biceps tenodesis at the right length and tension', 'Rao AJ et al., 2017', '5709792', 'Left shoulder, lateral position', 'shoulder-biceps'),
   v('eats-capsule-360', 'Frozen shoulder: 360° capsular release', 'Cutbush K et al., 2021', '8084753', 'Right shoulder, lateral position; posterior then anterior view', 'shoulder-capsular-release'),

@@ -246,6 +246,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-instab-repair', 'Arthroscopic Bankart repair and HAGL', 'Portals, freeing the capsule, anchors low to high, interval, HAGL, rehab', 'scopy-instability-repair-guide'],
       ['scopy-s-instab-remplissage', 'Remplissage, failed Bankart and bone procedures', 'Filling the Hill-Sachs, why a Bankart fails, bone block and Latarjet principles', 'scopy-remplissage-bone-guide'],
       ['scopy-s-instab-posterior', 'Posterior instability and MDI', 'Kim lesions, posterior labral repair, Beighton, plication, rehab', 'scopy-posterior-mdi-guide']
+    ]),
+    cat('scopy-shoulder-biceps', 'SLAP and biceps', [
+      ['scopy-s-slap', 'SLAP lesions: repair or tenodesis', 'Snyder types, who needs surgery, anchor repair step by step, rehab and results', 'scopy-slap-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */
