@@ -56,6 +56,8 @@ const PLACE = {
   traumaTibia: ['Lower Limb Fractures / Tibia', 'Trauma'],
   traumaAnkle: ['Lower Limb Fractures / Ankle', 'Trauma'],
   traumaFoot: ['Lower Limb Fractures / Foot', 'Trauma'],
+  traumaPaedsPrinc: ['Paediatric Trauma / Principles', 'Trauma'],
+  traumaPaedsElbow: ['Paediatric Trauma / Elbow', 'Trauma'],
   traumaKnee: ['Lower Limb Fractures / Knee', 'Trauma'],
   traumaFemur: ['Lower Limb Fractures / Femur', 'Trauma'],
   traumaHand: ['Upper Limb Fractures / Hand', 'Trauma'],
