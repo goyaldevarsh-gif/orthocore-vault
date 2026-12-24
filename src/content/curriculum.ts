@@ -312,6 +312,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-both-bones', 'Both-bones fracture, night stick, forearm compartment syndrome', 'Two incisions, radial bow, fasciotomy', 'trauma-both-bones-guide'],
       ['trauma-t-monteggia', 'Monteggia fracture-dislocation', 'Bado, PUDA, ulna first', 'trauma-monteggia-guide']
     ]),
+    cat('trauma-hand', 'Hand', [
+      ['trauma-t-hand-assess', 'Hand injury: examine, X-ray, splint', 'Cascade, rotation, position of safety, slabs', 'trauma-hand-assess-guide'],
+      ['trauma-t-metacarpal', 'Metacarpal fractures', 'Boxer, shaft, base, Bennett, Rolando', 'trauma-metacarpal-guide'],
+      ['trauma-t-phalanx', 'Phalanx fractures, mallet, gamekeeper, finger dislocations', 'PIP, MCP, DIP, central slip, thumb UCL', 'trauma-phalanx-dislocation-guide'],
+      ['trauma-t-hand-soft', 'Hand tendons, fingertips and infections', 'Tendon zones, nailbed, Kanavel signs', 'trauma-hand-soft-tissue-guide']
+    ]),
     cat('trauma-wrist', 'Wrist and carpus', [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
       ['trauma-t-dr-frac', 'Distal radius fracture: patterns and decisions', 'Colles, Smith, Barton, stability', 'trauma-dr-fracture-guide'],

@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-trauma-hand', date: '2026-12-24', kind: 'New topic', title: 'Trauma: hand', text: 'Hand examination and splinting, metacarpal fractures, phalanx fractures and finger dislocations, tendon, nailbed and infection, with 38 figures.', topic: 'trauma-t-hand-assess' },
   { id: 'n-2026-12-24-trauma-forearm', date: '2026-12-24', kind: 'New topic', title: 'Trauma: forearm', text: 'Galeazzi and Essex-Lopresti, both-bones fracture, night stick, forearm compartment syndrome, Monteggia, with figures and Handbook cross-checks.', topic: 'trauma-t-fa-ring' },
   { id: 'n-2026-12-24-trauma-elbow', date: '2026-12-24', kind: 'New topic', title: 'Trauma: elbow', text: 'Distal humerus, radial head and neck, olecranon, elbow dislocation and terrible triad, with figures and a Handbook of Fractures cross-check.', topic: 'trauma-t-dist-hum' },
   { id: 'n-2026-12-24-trauma-shoulder', date: '2026-12-24', kind: 'New topic', title: 'Trauma: shoulder dislocations', text: 'Anterior and posterior or inferior shoulder dislocation, reduction methods with figures, scapula injuries, cross-check against Handbook of Fractures.', topic: 'trauma-t-sh-dislo' },
