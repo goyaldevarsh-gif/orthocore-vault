@@ -265,6 +265,9 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('scopy-shoulder-stiff', 'Stiff shoulder', [
       ['scopy-s-stiff', 'Stiff shoulder: capsular release', 'Stages, when to operate, manipulation against release, 360° release step by step, rehab', 'scopy-stiff-shoulder-guide']
     ]),
+    cat('scopy-shoulder-arthritis', 'Cartilage and arthritis', [
+      ['scopy-s-arthritis', 'Glenohumeral arthritis: what arthroscopy can do', 'Types, Walch, Hamada, Sirveaux and Samilson-Prieto classes, debridement, microfracture, biologic resurfacing', 'scopy-gh-arthritis-guide']
+    ]),
     cat('scopy-shoulder-ac', 'AC joint', [
       ['scopy-s-ac', 'AC joint: repair and reconstruction', 'Rockwood types, who needs surgery, acute repair in 2 weeks, graft reconstruction, rehab', 'scopy-ac-joint-guide']
     ]),

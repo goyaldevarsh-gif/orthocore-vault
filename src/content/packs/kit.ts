@@ -45,6 +45,7 @@ const PLACE = {
   scopyShoulderInstab: ['Shoulder Arthroscopy / Instability surgery', 'Arthroscopy'],
   scopyShoulderBiceps: ['Shoulder Arthroscopy / SLAP and biceps', 'Arthroscopy'],
   scopyShoulderStiff: ['Shoulder Arthroscopy / Stiff shoulder', 'Arthroscopy'],
+  scopyShoulderArthritis: ['Shoulder Arthroscopy / Cartilage and arthritis', 'Arthroscopy'],
   scopyShoulderAc: ['Shoulder Arthroscopy / AC joint', 'Arthroscopy'],
   scopyShoulderAfter: ['Shoulder Arthroscopy / Complications and rehab', 'Arthroscopy'],
   traumaCasualty: ['Casualty and Emergency / Initial assessment', 'Trauma'],

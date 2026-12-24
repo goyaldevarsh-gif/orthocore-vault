@@ -2635,6 +2635,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Dodds JA. Arthroscopic treatment of popliteal cysts. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 3, from p. 37.'
   },
   {
+    id: 'randelli-2016-ch51', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 51 (glenohumeral cartilage damage and arthritis)', kind: 'textbook', year: 2016,
+    citation: 'Kordasiewicz B, Rosso C, Toussaint B. Glenohumeral cartilage damage and arthritis. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 51, from p. 633.'
+  },
+  {
     id: 'randelli-2016-ch42', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 42 (calcifying tendonitis)', kind: 'textbook', year: 2016,
     citation: 'Lorbach O, Seil R. Calcifying tendonitis of the rotator cuff. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 42, from p. 541.'
   },
