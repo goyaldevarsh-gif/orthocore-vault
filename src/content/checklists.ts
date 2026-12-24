@@ -330,6 +330,18 @@ export const CHECKLISTS: Checklist[] = [
     refs: ['apley10-ch4', 'apley10-ch3'], check: ['Items restate Apley & Solomon 10e ch. 4 (differential diagnosis, Table 4.1) and ch. 3 (infection in RA). No doses. “Before antibiotics where possible” is our practical addition so that cultures are not spoiled; Apley does not state it.']
   },
   {
+    id: 'mbd-ra-preop', title: 'Rheumatoid patient before joint replacement', sub: 'Drugs, neck, hands, skin, infection and steroids; from ACR/AAHKS 2022 and Apley ch. 3', joint: 'metabolic',
+    sections: [
+      { title: 'Drugs', items: ['Every antirheumatic listed, with the last-dose date', 'Methotrexate, leflunomide, sulfasalazine, hydroxychloroquine: continued', 'Biologic or JAK inhibitor: surgery timed to its week, or drug held (see the hold table)', 'Rheumatologist told the surgery date and restart plan'] },
+      { title: 'Steroids', items: ['Daily dose and duration noted', 'Usual daily dose planned for the day of surgery', 'Adrenal insufficiency or hypothalamic disease checked: those patients may need more'] },
+      { title: 'Neck', items: ['Lateral neck film in flexion and extension', 'Ranawat and Redlund-Johnell checked, CT and MRI if abnormal or unclear', 'Anaesthetist told about the rheumatoid neck'] },
+      { title: 'Other joints and skin', items: ['Hands, wrists, feet and other big joints that affect crutches, transfers and rehab', 'Skin thin or fragile, ulcers or vasculitis', 'Weak muscles or neuropathy: warn that rehab will be harder'] },
+      { title: 'Infection', items: ['No active infection elsewhere', 'Past severe or prosthetic joint infection: longer hold considered', 'Any sudden painful single joint aspirated first'] },
+      { title: 'After surgery', items: ['Restart held drugs when the wound is healing, stitches or staples are out, and no swelling, redness, drainage or infection (about 14 days)'] }
+    ],
+    refs: ['acr-aahks-2022', 'apley10-ch3', 'measure-msk-ch6'], check: ['Drug items restate the ACR/AAHKS 2022 summary (check the original). Neck items restate Measurements ch. 6 and Apley ch. 3. No doses.']
+  },
+  {
     id: 'mbd-op-workup', title: 'Fragility fracture: bone work-up', sub: 'History, tests, scan, causes and plan; from Apley ch. 7', joint: 'metabolic',
     sections: [
       { title: 'History', items: ['Age, sex, menopause, diet, sunlight and activity', 'Past fractures from a fall at standing height or less', 'Steroids (tablets or injections), other drugs, alcohol, smoking', 'Family history of hip fracture', 'Malabsorption, kidney or liver disease, thyroid or parathyroid disease', 'Height loss or new back pain'] },

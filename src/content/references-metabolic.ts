@@ -15,5 +15,9 @@ export const METABOLIC_REFS: Reference[] = [
   { id: 'pisetsky-ward-2012', short: 'Pisetsky and Ward 2012, advances in treatment of inflammatory arthritis (2010 RA criteria, ASAS axial SpA criteria)', kind: 'review', year: 2012,
     citation: 'Pisetsky DS, Ward MM. Advances in the treatment of inflammatory arthritis. Best Pract Res Clin Rheumatol 2012;26:251\u201383. doi:10.1016/j.berh.2012.03.001', url: 'https://doi.org/10.1016/j.berh.2012.03.001' },
   { id: 'reumatologia-2022-joint-scores', short: 'Reumatologia 2022, methods of assessment of joint involvement (CDAI, SDAI, DAS28 bands)', kind: 'review', year: 2022,
-    citation: 'Methods of assessment of joint involvement in various systemic connective tissue diseases. Reumatologia 2022;60:53\u201362. doi:10.5114/reum.2022.114186', url: 'https://doi.org/10.5114/reum.2022.114186' }
+    citation: 'Methods of assessment of joint involvement in various systemic connective tissue diseases. Reumatologia 2022;60:53\u201362. doi:10.5114/reum.2022.114186', url: 'https://doi.org/10.5114/reum.2022.114186' },
+  { id: 'measure-msk-ch6', short: 'Measurements in MSK Radiology, ch. 6 (cervical spine)', kind: 'textbook', year: 2020,
+    citation: 'Roche C. Cervical spine. In: Cassar-Pullicino VN, Davies AM, eds. Measurements in Musculoskeletal Radiology. Springer; 2020: chapter 6, pp. 105\u2013180.' },
+  { id: 'acr-aahks-2022', short: 'ACR/AAHKS 2022, perioperative antirheumatic drugs in hip and knee arthroplasty', kind: 'guideline', year: 2022,
+    citation: 'Goodman SM, et al. 2022 American College of Rheumatology/American Association of Hip and Knee Surgeons guideline for the perioperative management of antirheumatic medication in patients with rheumatic diseases undergoing elective total hip or total knee arthroplasty. PubMed 35732511. Read from the AAHKS summary table; the full text was not opened.', url: 'https://www.aahks.org/wp-content/uploads/2026/03/Periop-Management-of-Antirheumatic-Drugs.pdf' }
 ];
