@@ -361,6 +361,13 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-ankle', 'Ankle', [
       ['trauma-t-ankle', 'Ankle fracture: Weber, Lauge-Hansen, cast or fix', 'Stable or unstable, reduction, fibula, malleoli, syndesmosis', 'trauma-ankle-fracture-guide'],
       ['trauma-t-pilon', 'Pilon fracture', 'Span, scan, plan; AO 43; approaches; fusion', 'trauma-pilon-fracture-guide']
+    ]),
+    cat('trauma-foot', 'Foot', [
+      ['trauma-t-foot-assess', 'Painful foot: examine and X-ray', 'Columns, foot series, Bohler and Gissane, alignment lines', 'trauma-foot-assess-guide'],
+      ['trauma-t-talus', 'Talus fracture and dislocation: Hawkins', 'Neck, body, processes, reduction, avascular necrosis, subtalar dislocation', 'trauma-talus-guide'],
+      ['trauma-t-calcaneus', 'Calcaneus fracture: Sanders, cast or fix', 'CT, urgent tongue-type, lateral approach, fusion', 'trauma-calcaneus-guide'],
+      ['trauma-t-lisfranc', 'Midfoot and Lisfranc injury', 'Nutcracker, Quenu and Kuss, stress films, screws and fusion', 'trauma-midfoot-lisfranc-guide'],
+      ['trauma-t-forefoot', 'Metatarsal, toe, foot compartment and sprain', 'Fifth base zones, toes, fasciotomy, turf toe', 'trauma-forefoot-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
