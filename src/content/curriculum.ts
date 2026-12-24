@@ -291,6 +291,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-compartment', 'Acute compartment syndrome', 'Recognise, split, fasciotomy', 'trauma-compartment-guide'],
       ['trauma-t-open', 'Open fracture: the first hours', 'Antibiotics, debridement, cover', 'trauma-open-fracture-guide']
     ]),
+    cat('trauma-duty', 'On call', [
+      ['trauma-t-oncall', 'On call in casualty: quick sequence and where to look', 'First 10 minutes, which page for which call', 'trauma-on-call-guide']
+    ]),
     cat('trauma-analgesia', 'Pain relief and blocks', [
       ['trauma-t-analgesia', 'Casualty pain relief and local blocks', 'WHO ladder, lidocaine and bupivacaine limits, haematoma, ring, nerve and fascia iliaca blocks', 'trauma-analgesia-blocks-guide']
     ])
