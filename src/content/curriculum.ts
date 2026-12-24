@@ -406,7 +406,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['sports-t-bonestress', 'Stress fracture: stress reaction to fracture, low and high risk sites', 'Compression or tension side, MRI, who needs surgery', 'sports-bone-stress-guide']
     ])
   ] },
-  { id: 'sports-rtp', group: 'sports', no: '02', title: 'Return to Play and Rehab', icon: 'Trophy', categories: [
+  { id: 'sports-assess', group: 'sports', no: '02', title: 'Region Assessment and Imaging', icon: 'Search', categories: [
+    cat('sports-assess-regions', 'Which scan and region guides', [
+      ['sports-t-scan', 'Which scan when: X-ray, ultrasound, CT, bone scan, MRI', 'Strengths and limits of each test, hidden fractures, radiation', 'sports-scan-when-guide'],
+      ['sports-t-hip-groin', 'Hip and groin pain in the athlete', 'Where it hurts, log roll, impingement tests, X-ray views, MR arthrogram', 'sports-hip-groin-guide'],
+      ['sports-t-foot-ankle', 'Foot and ankle: examine and image', 'Swelling site, heel rise, standing films, MRI by tendon and ligament', 'sports-foot-ankle-assess-guide']
+    ])
+  ] },
+  { id: 'sports-rtp', group: 'sports', no: '03', title: 'Return to Play and Rehab', icon: 'Trophy', categories: [
     cat('sports-rtp-principles', 'Principles', [
       ['sports-t-rtp', 'Return to play: the three-step decision model', 'Health status, sport risk, decision modifiers', 'sports-rtp-model-guide']
     ])
