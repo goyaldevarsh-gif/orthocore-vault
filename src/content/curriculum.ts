@@ -481,6 +481,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-e', 'Hip and Femur', [
       ['trauma-t-approach-e', 'Approaches: hip and femur', 'Anterior, anterolateral, posterior hip; lateral and posterolateral femur; nail entry', 'trauma-approach-hip-femur-guide']
+    ]),
+    cat('trauma-approach-f', 'Tibia and Fibula', [
+      ['trauma-t-approach-f', 'Approaches: tibia and fibula', 'Plateau anterolateral and posteromedial, anterior and posterolateral shaft, distal windows, fibula, nail entry', 'trauma-approach-tibia-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [

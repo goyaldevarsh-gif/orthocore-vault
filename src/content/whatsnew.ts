@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'approach-tibia', date: '2026-12-24', kind: 'New topic', title: 'Approaches: tibia and fibula', text: 'Plateau, shaft, distal tibia, fibula, nail entry and fasciotomy incisions with 39 figures from Hoppenfeld.', topic: 'trauma-t-approach-f' },
   { id: 'trauma-approach-e', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for hip and femur', text: 'Anterior, anterolateral, posterior hip; lateral and posterolateral femur; nail entry, with 26 figures.', topic: 'trauma-t-approach-e' },
   { id: 'rehab-b7', date: '2026-12-24', kind: 'New topic', title: 'Rehab: UCL reconstruction and ankle sprain', text: 'Elbow UCL reconstruction (brace arc, motion by week 6, no early external rotation) and lateral ankle sprain (early motion, balance, peroneal training).', topic: 'rehab-path-ucl-guide' },
   { id: 'trauma-approach-d', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for pelvis and acetabulum', text: 'Symphysis, SI joint, ilioinguinal and posterior acetabular approaches with 19 figures; sciatic, femoral nerve, bladder dangers.', topic: 'trauma-t-approach-d' },
