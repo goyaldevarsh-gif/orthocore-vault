@@ -2283,6 +2283,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Arce G. Arthroscopic suprapectoral biceps tenodesis. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 14, pp. 165–179.'
   },
   {
+    id: 'aana-shoulder-ch15', short: 'AANA Shoulder, ch. 15', kind: 'textbook', year: 2016,
+    citation: 'Morris K, Esch J. Arthroscopic pancapsular release. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 15, pp. 181–188.'
+  },
+  {
     id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
     citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
   },

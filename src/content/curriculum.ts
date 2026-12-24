@@ -250,6 +250,9 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('scopy-shoulder-biceps', 'SLAP and biceps', [
       ['scopy-s-slap', 'SLAP lesions: repair or tenodesis', 'Snyder types, who needs surgery, anchor repair step by step, rehab and results', 'scopy-slap-guide'],
       ['scopy-s-biceps', 'Biceps tenotomy and tenodesis', 'When to cut, when to fix, length and tension, suprapectoral screw step by step', 'scopy-biceps-guide']
+    ]),
+    cat('scopy-shoulder-stiff', 'Stiff shoulder', [
+      ['scopy-s-stiff', 'Stiff shoulder: capsular release', 'Stages, when to operate, manipulation against release, 360° release step by step, rehab', 'scopy-stiff-shoulder-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */

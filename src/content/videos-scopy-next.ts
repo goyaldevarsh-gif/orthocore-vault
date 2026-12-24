@@ -5,19 +5,12 @@
  */
 import type { Video } from './videos';
 
-const ARTH = 'Arthroscopy Techniques, on PubMed Central';
-const JBJS = 'JBJS Essential Surgical Techniques, on PubMed Central';
-const pmc = (id: string) => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${id}/`;
-const v = (id: string, title: string, by: string, pmcId: string, note: string, slot: string, source = ARTH): Video => ({ id, title, by, source, url: pmc(pmcId), access: 'free', note, topics: [slot] });
 
 const w = (id: string, title: string, by: string, source: string, url: string, access: 'free' | 'login', note: string, slot: string): Video => ({ id, title, by, source, url, access, note, topics: [slot] });
 
 export const SCOPY_VIDEOS_NEXT: Video[] = [
   /* Knee */
   /* Shoulder */
-  v('eats-capsule-360', 'Frozen shoulder: 360° capsular release', 'Cutbush K et al., 2021', '8084753', 'Right shoulder, lateral position; posterior then anterior view', 'shoulder-capsular-release'),
-  v('est-capsule-kim', 'Capsular release for a stiff shoulder, in three parts', 'Kim YS et al., 2015', '6221416', 'Rotator interval, anterior capsule, inferior capsule', 'shoulder-capsular-release', JBJS),
-  v('eats-chl', 'Coracohumeral ligament release for frozen shoulder', 'Hagiwara Y et al., 2018', '5785948', 'Beach chair, viewed only from behind', 'shoulder-capsular-release'),
   /* Operative technique: JOMI, AAOS, Vumedi */
   w('jomi-acl-btb', 'ACL reconstruction with patellar tendon, anteromedial technique', 'Li X, Orvets ND (Boston University), 2016', 'Journal of Medical Insight', 'https://jomi.com/article/45/arthroscopic-acl-reconstruction-btb-autograft-using-anteromedial-technique', 'login', 'Seven chapters: exam, harvest, tunnels, passage, fixation. The page may ask for an account', 'knee-acl'),
   w('aaos-acl-remnant', 'ACL reconstruction that keeps the remnant, outside-in through the transseptal portal', 'AAOS, 2024 (authors not named on the open page)', 'AAOS Orthopaedic Video Theater', 'https://www.aaos.org/videos/video-detail-page/?id=26937__Videos', 'login', '12 min', 'knee-acl'),
