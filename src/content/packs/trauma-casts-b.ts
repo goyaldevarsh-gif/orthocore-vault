@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(4, 'Closed management of fractures', fig, page);
@@ -72,6 +72,18 @@ export const traumaFullCast = pack({
         ['Fracture clinic, swelling settled', 'Synthetic is usually preferred: lighter, stronger, water resistant', 'McRae ch. 4.'],
         ['Using synthetic', 'Wear gloves, it irritates skin. It moulds less well and the edges are more abrasive', 'McRae ch. 4.']
       ])
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c4'], blocks: [
+      table('Casting details', ['Point', 'Handbook of Fractures'], [
+        ['Goal', 'Semirigid immobilisation with no pressure or skin complications; use with caution in acute fractures because of swelling'],
+        ['Padding', 'Distal to proximal, 50% overlap, at least two layers, extra at fibular head, malleoli, patella, condyles, olecranon'],
+        ['Plaster', 'Cold water gives longer moulding time; hot water can burn. Room temperature preferred. Widths: thigh 6 in, leg 4 to 6 in, arm 4 to 6 in, forearm 2 to 4 in'],
+        ['Fibreglass', 'Harder to mould, more resistant to moisture, two to three times stronger for a given thickness'],
+        ['Below-knee cast', 'Support the metatarsal heads, ankle neutral, toes free, pad the fibular head and sole; build up the sole for walking'],
+        ['Above-knee cast', 'Below-knee first, knee 5 to 20° flexion, mould the supracondylar femur, extra padding in front of the patella'],
+        ['Short and long arm', 'MCP joints free (not beyond the proximal palmar crease), thumb free to the metacarpal base; mould with the heels of the palm only'],
+        ['Position of function', 'Ankle neutral; hand with MCP flexed 70 to 90° and IP joints extended']
+      ], KOVAL_CH(1, 'Closed Reduction, Casting, and Traction'))
     ] }
   ]
 });
@@ -226,6 +238,93 @@ export const traumaCastCare = pack({
         ['A tight ring: oil or washing-up liquid. Still stuck: compress the finger distally with twine and ease the ring over it. Otherwise a ring cutter.', 'McRae ch. 4.'],
         ['Orthoses (walker boot, hinged knee brace, wrist splint, mallet splint) let the patient adjust, wash and wean. Preferred to a cast for stable injuries and after surgery, where possible.', 'McRae ch. 4.']
       )
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c4'], blocks: [
+      table('Complications of casts and splints', ['Problem', 'Handbook of Fractures'], [
+        ['Pressure necrosis', 'Can start as early as 2 hours after application'],
+        ['Tight cast', 'Univalving alone drops pressure about 30%, bivalving about 60%; cutting the padding reduces it further; cast spreaders help'],
+        ['Thermal injury', 'Avoid plaster over 10 ply and water hotter than 24°C; unusual with fibreglass'],
+        ['Removal injuries', 'Cuts and burns from poor saw technique'],
+        ['Thrombosis', 'More with lower limb immobilisation, prophylaxis debated; upper limb up to 0.7%'],
+        ['Stiffness', 'Leave joints free where possible; otherwise position of function']
+      ], KOVAL_CH(1, 'Closed Reduction, Casting, and Traction'))
+    ] }
+  ]
+});
+
+export const traumaTraction = pack({
+  id: 'trauma-traction-guide', title: 'Traction: Skin, Skeletal Pins and Tongs', place: 'traumaCasts', updated: '2026-12-24',
+  summary: 'Buck skin traction limits, skeletal traction weights, tibial, femoral, calcaneal and olecranon pins, Gardner-Wells tongs, halo, spanning external fixator',
+  aliases: ['traction', 'skin traction', 'Buck traction', 'skeletal traction', 'tibial pin', 'femoral pin', 'calcaneal pin', 'Steinmann pin', 'Gardner-Wells tongs', 'halo', 'external fixator', 'Thomas splint', 'traction weight'],
+  badges: ['Handbook of Fractures ch. 1'],
+  basis: 'Handbook of Fractures 6e ch. 1 (Closed reduction, casting and traction)',
+  tagline: 'Skin traction up to 7 to 10 lb. Skeletal traction up to 15% to 20% of body weight.',
+  stats: [
+    ['7 to 10 lb', 'Skin traction maximum', 'warn', 'Handbook of Fractures ch. 1: limited force; skin problems in the elderly.'],
+    ['15 to 20%', 'Body weight, skeletal traction (lower limb)', 'info', 'Handbook of Fractures ch. 1.'],
+    ['2 cm / 1 cm', 'Tibial pin: behind and below the tubercle', 'op', 'Handbook of Fractures ch. 1: lateral to medial.'],
+    ['5 lb steps', 'Gardner-Wells: start 5 lb, add 5 lb with films', 'info', 'Handbook of Fractures ch. 1.']
+  ],
+  look: [
+    ['Use traction for temporary stabilisation of long bone, pelvic and acetabular fractures until surgery.', 'Handbook of Fractures ch. 1.'],
+    ['Skin or skeletal is a case decision. Skin traction cannot control length and rotation in theatre.', 'Handbook of Fractures ch. 1.'],
+    'Check skin, pin sites and neurovascular status every shift'
+  ],
+  act: [
+    ['Skeletal pin: local anaesthetic down to the periosteum. Insert from the side that keeps the pin away from the nerve or vessel.', 'Handbook of Fractures ch. 1.'],
+    ['Tibia: lateral to medial. Femur: medial to lateral. Calcaneus: medial to lateral.', 'Handbook of Fractures ch. 1.'],
+    ['Release skin at entry and exit; pad sharp ends.', 'Handbook of Fractures ch. 1.']
+  ],
+  flags: [
+    ['Skin traction in elderly or rheumatoid skin: watch for breakdown.', 'Handbook of Fractures ch. 1.'],
+    ['Distal femoral pin: spread down to bone to protect the superficial femoral artery.', 'Handbook of Fractures ch. 1.']
+  ],
+  numbers: ['Skin 7 to 10 lb; never over 10 lb', 'Skeletal 15% to 20% of body weight', 'Halo pins 6 to 8 ft-lb; retighten once at 24 hours'],
+  key: [
+    ['Femoral skeletal traction is the method of choice for pelvic, acetabular and many femoral shaft fractures, especially with ligament-injured knees.', 'Handbook of Fractures ch. 1.'],
+    ['A smooth pin is stronger but can slide; a threaded pin does not slide but bends more. Choose the largest pin (5 to 6 mm) if threaded.', 'Handbook of Fractures ch. 1.'],
+    ['Pin direction matters: always away from the neurovascular bundle.', 'Handbook of Fractures ch. 1.']
+  ],
+  glance: [
+    cards('Which pin', ['Tibia', '2 cm behind, 1 cm below the tubercle, lateral to medial', 'Away from peroneal nerve', 'info'], ['Femur', 'Adductor tubercle, medial to lateral', 'Away from the vessels', 'info'], ['Calcaneus', '2 to 2.5 cm behind and below the medial malleolus, medial to lateral', 'Traveling traction with a fixator', 'info'], ['Olecranon', '1.5 cm from the tip, medial to lateral', 'Rarely used today', 'info']),
+    dodont(['Infiltrate down to periosteum', 'Check the pin site daily', 'Add weight in steps with films (tongs)'], ['Go over 10 lb with skin traction', 'Put a pin through the anterior compartment', 'Leave sharp pin ends uncovered'])
+  ],
+  mistakes: [
+    ['Putting too much weight on skin traction', 'Skin breaks down, especially in the elderly.', 'Keep to 7 to 10 lb or use skeletal traction (Handbook of Fractures ch. 1).'],
+    ['Inserting the tibial pin from medial to lateral', 'The common peroneal nerve is at risk.', 'Go lateral to medial (Handbook of Fractures ch. 1).'],
+    ['Not spreading to bone at the distal femur', 'Superficial femoral artery injury.', 'Spread through soft tissue to bone (Handbook of Fractures ch. 1).']
+  ],
+  from: 'Handbook of Fractures 6e ch. 1.',
+  refs: ['koval-hof6'],
+  verify: ['ATLS is not among our sources.', 'Single source: Handbook of Fractures 6e ch. 1. McRae was not yet checked for traction. Check local policy for weights and pin care.'],
+  parts: [
+    { id: 'skin', title: 'Skin traction (Buck)', refs: ['koval-hof6'], blocks: [
+      facts(
+        ['Limited force, generally not above 10 lb; a soft dressing around calf and foot attached to a weight at the foot of the bed.', 'Handbook of Fractures ch. 1.'],
+        ['Temporary comfort in some femoral fractures and some paediatric fractures. Maximum 7 to 10 lb.', 'Handbook of Fractures ch. 1.'],
+        ['Not as powerful as skeletal traction for length and rotation in theatre.', 'Handbook of Fractures ch. 1.']
+      )
+    ] },
+    { id: 'skeletal', title: 'Skeletal traction: pins and sites', refs: ['koval-hof6'], blocks: [
+      quickFig('tr-tx-sites', 'Skeletal traction sites: olecranon, distal radius area, calcaneus, and skull tongs.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.3.'),
+      fig('tr-tx-femoral', 'Inserting a femoral traction pin: A, pin placed medial to lateral at the distal femur. B, padded pin with traction bow attached.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.4.'),
+      table('Pin sites', ['Site', 'Landmark and direction', 'Use'], [
+        ['Tibia', '2 cm posterior and 1 cm distal to the tibial tubercle (more distal in osteopenic bone); lateral to medial; avoid the anterior compartment', 'Temporising long bone fractures'],
+        ['Distal femur', 'At the adductor tubercle, slightly proximal to the epicondyle; medial to lateral; locate on the AP knee X-ray using the patella', 'Method of choice: pelvic, acetabular, many femoral shaft fractures'],
+        ['Calcaneus', '2 to 2.5 cm posterior and inferior to the medial malleolus; medial to lateral', 'Traveling traction with a fixator; irreducible ankle and some pilon fractures; ipsilateral long bone fractures'],
+        ['Olecranon', '1.5 cm from the tip, medial to lateral; forearm in skin traction, elbow at 90°', 'Rarely used']
+      ], KOVAL_CH(1, 'Closed Reduction, Casting, and Traction')),
+      facts(
+        ['Skeletal traction pulls up to 15% to 20% of body weight in the lower limb and controls fragments better than skin traction.', 'Handbook of Fractures ch. 1.'],
+        ['K-wire needs a tension bow. Steinmann pin: smooth is stronger but can slide, threaded does not slide but bends with weight.', 'Handbook of Fractures ch. 1.']
+      )
+    ] },
+    { id: 'neck', title: 'Neck traction and external fixation', refs: ['koval-hof6'], blocks: [
+      table('Spine and fixator', ['Device', 'Key points'], [
+        ['Gardner-Wells tongs', 'Unicortical screws one fingerbreadth above the pinna, slightly behind the external auditory meatus. Start 5 lb, add 5 lb with serial films and examination'],
+        ['Halo', 'Pin problems and respiratory compromise are the disadvantages. Pins above the eyebrow (avoid supraorbital vessels and nerve) and behind the ear. Tighten to 6 to 8 ft-lb; retighten once at 24 hours'],
+        ['Spanning external fixator', 'Damage control: stabilises long bones, allows transfer, avoids raised compartment pressure. Half pins in ilium, femur, tibia, calcaneus, talus or forefoot']
+      ], KOVAL_CH(1, 'Closed Reduction, Casting, and Traction'))
     ] }
   ]
 });
