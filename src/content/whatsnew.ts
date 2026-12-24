@@ -9,7 +9,7 @@
 export interface NewsItem {
   id: string;
   date: string;
-  kind: 'Guideline' | 'Trial' | 'Consensus' | 'New topic' | 'App';
+  kind: 'Guideline' | 'Trial' | 'Consensus' | 'New topic' | 'New tool' | 'App';
   title: string;
   text: string;
   url?: string;
@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-mri-learn', date: '2026-12-24', kind: 'New topic', title: 'Learn to read the knee and shoulder MRI', text: 'Two new pages: a short reading routine, labelled normal shoulder slices on each plane, normal beside abnormal for the menisci, ligaments, cartilage, kneecap, cuff, labrum and biceps, and the things that mimic disease. Gaps in our books are listed on each page.', topic: 'scopy-mri-learn-knee-guide' },
   { id: 'trauma-ankle', date: '2026-12-24', kind: 'New topic', title: 'Ankle fracture and pilon fracture', text: 'Two new trauma pages with about 50 McRae figures: Weber, Lauge-Hansen, reduction, fibula, malleoli, syndesmosis, pilon approaches, plus a Handbook cross-check.', topic: 'trauma-ankle-fracture-guide' },
   { id: 'n-2026-12-24-scopy-mri-audit', date: '2026-12-24', kind: 'App', title: 'MRI pictures checked', text: 'Every knee and shoulder MRI picture was checked against its caption. Stray book text was trimmed from four, one low-quality picture was replaced, and six new MRI examples were added: discoid meniscus, lateral collateral and biceps tendon tear, patellar and quadriceps tendon rupture, loose body, and a dislocated biceps with a torn subscapularis.' },
   { id: 'whatsnew-trauma-tibia', date: '2026-12-24', kind: 'New topic', title: 'Tibia fractures', text: 'Tibial plateau and tibial shaft pages with 30 figures, Schatzker grid, approach and nailing steps and decision tables.', topic: 'trauma-tibial-plateau-guide' },

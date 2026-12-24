@@ -43,7 +43,13 @@ Owner: Alex Freitas, MD. Credit shown: "Courtesy: Freitas A. MRI Knee Anatomy at
 | freitas-knee-sagittal-lateral-meniscus | Meniscus on MRI | Knee atlas, image 7 |
 | freitas-knee-coronal-posterior-corner | Ligaments on MRI | Knee atlas, image 70 |
 | freitas-knee-axial-patellofemoral | The kneecap on imaging | Knee atlas, image 34 |
+| freitas-shoulder-coronal-labrum | Learn the shoulder MRI | Shoulder atlas, image 42 |
+| freitas-shoulder-coronal-posterior | Learn the shoulder MRI | Shoulder atlas, image 45 |
+| freitas-shoulder-sagittal-cuff | Learn the shoulder MRI | Shoulder atlas, image 61 |
+| freitas-shoulder-sagittal-anchor | Learn the shoulder MRI | Shoulder atlas, image 67 |
+| freitas-shoulder-axial-labrum | Learn the shoulder MRI | Shoulder atlas, image 14 |
+| freitas-shoulder-axial-lower | Learn the shoulder MRI | Shoulder atlas, image 16 |
 
-Count: 7 figures, all from the knee atlas (https://freitasrad.net/pages/atlas/Knee/knee.php).
+Count: 13 figures: 7 from the knee atlas (https://freitasrad.net/pages/atlas/Knee/knee.php) and 6 from the shoulder atlas (https://freitasrad.net/pages/atlas/Shoulder/Shoulder.php). Shoulder credit: "Courtesy: Freitas A. MRI Shoulder Anatomy atlas, image N (freitasrad.net); structure labels are the author's."
 
-Link-only (no picture copied): Basic Knee MRI and the Knee MRI Checklist (https://freitasrad.net/pages/Basic_MSK_MRI/basic-knee-mri.php and https://freitasrad.net/pages/Knee/Knee_check.php), listed as further reading on the knee MRI pages. The shoulder atlases are not used yet, because the shoulder MRI pages are not written.
+Link-only (no picture copied): Basic Knee MRI and the Knee MRI Checklist (https://freitasrad.net/pages/Basic_MSK_MRI/basic-knee-mri.php and https://freitasrad.net/pages/Knee/Knee_check.php), listed as further reading on the knee MRI pages. The shoulder MR arthrogram atlas is not used yet.
