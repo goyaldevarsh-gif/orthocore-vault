@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'trauma-approach-c', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for wrist and scaphoid', text: 'Dorsal, volar, volar and dorsolateral scaphoid with 20 figures and nerve/artery dangers.', topic: 'trauma-t-approach-c' },
   { id: 'trauma-approach-b', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for elbow and forearm', text: 'Posterior with olecranon osteotomy, medial, anterolateral, radial head, Henry, ulna and posterior radius, with 30+ figures.', topic: 'trauma-t-approach-b' },
   { id: 'trauma-approach-a', date: '2026-12-24', kind: 'New topic', title: 'New: surgical approaches for clavicle, shoulder and humerus', text: 'Which approach, position, internervous plane, dangers (radial and axillary nerve) with 20+ figures from Hoppenfeld.', topic: 'trauma-t-approach-a' },
   { id: 'whatsnew-trauma-duty', date: '2026-12-24', kind: 'New topic', title: 'On call in casualty', text: 'First-minutes order and which page to open for which emergency call.', topic: 'trauma-on-call-guide' },
