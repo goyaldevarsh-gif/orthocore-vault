@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-trauma-figfix', date: '2026-12-24', kind: 'New topic', title: 'Trauma: figures whole and clean', text: 'All trauma figures re-cut so nothing is clipped and stray text or header strips are gone.', topic: 'trauma-clavicle-guide' },
   { id: 'n-2026-12-24-scopy-b27', date: '2026-12-24', kind: 'App', title: 'Two new arthroscopy checklists', text: 'Rotator cuff repair in order, and ACL reconstruction tunnels and fixation. Both are in Tools under Arthroscopy and come from our cuff repair and single-bundle ACL pages.' },
   { id: 'n-2026-12-24-trauma-traction', date: '2026-12-24', kind: 'New topic', title: 'Trauma: traction page, sharper figures', text: 'New traction page (skin, skeletal pins, tongs). All McRae trauma figures re-cut at higher resolution so they stay sharp when enlarged. Cast pages gain Handbook of Fractures cross-checks.', topic: 'trauma-traction-guide' },
   { id: 'n-2026-12-24-scopy-b26', date: '2026-12-24', kind: 'App', title: 'Knee MRI reading: sequences and artifacts', text: 'The knee MRI reading page now has a part on which sequence to open for which question (T1, T2, PD, fat suppression, gradient echo), three real knee MRI images, and the four artifacts to know, including the magic angle.' },
