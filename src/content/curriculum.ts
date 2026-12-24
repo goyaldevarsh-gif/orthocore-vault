@@ -205,6 +205,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-patella-surgery', 'Patellar instability surgery', 'Lateral release limits, MPFL reefing and reconstruction, tubercle transfer, rehab', 'scopy-patella-surgery-guide'],
       ['scopy-k-synovium', 'Synovium, plica, fat pad, loose bodies', 'Plica, synovectomy and PVNS, Hoffa fat pad, loose body removal', 'scopy-synovium-guide']
     ])
+    ,cat('scopy-knee-fracture', 'Fractures around the knee', [
+      ['scopy-k-fracture', 'Arthroscopy for fractures around the knee', 'Tibial plateau and tibial eminence: who, steps, fixation, rehab, fluid danger', 'scopy-knee-fracture-guide']
+    ])
     ,cat('scopy-knee-after', 'Complications and rehab', [
       ['scopy-k-comp-ligament', 'ACL and ligament surgery complications', 'Stiff knee and cyclops lesion, graft failure, infection, nerve, prevention', 'scopy-complications-ligament-guide'],
       ['scopy-k-comp-nerve', 'Meniscus, nerve and vessel complications', 'Saphenous and peroneal nerves, popliteal artery, cartilage damage, fluid, clots', 'scopy-complications-nerve-vessel-guide'],
@@ -244,7 +247,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-cuff-repair', 'Full-thickness repair: building the construct', 'Single row, double row, anchors, stitches, knots, rehab, risks', 'scopy-cuff-repair-guide'],
       ['scopy-s-cuff-mobilise', 'Mobilising a stiff cuff: releases and interval slides', 'Bursal release, excavation, capsular release, posterior and anterior slide, nerve danger', 'scopy-cuff-mobilise-guide'],
       ['scopy-s-cuff-irreparable', 'Massive, irreparable and failed repairs: options', 'Partial repair, graft patch, nerve release, reverse replacement, revision', 'scopy-cuff-irreparable-guide'],
-      ['scopy-s-subscap', 'Subscapularis tears: find, classify, repair', 'Tests, MRI, comma sign, biceps, repair from low to high, rehab, risks', 'scopy-subscapularis-guide']
+      ['scopy-s-subscap', 'Subscapularis tears: find, classify, repair', 'Tests, MRI, comma sign, biceps, repair from low to high, rehab, risks', 'scopy-subscapularis-guide'],
+      ['scopy-s-calcific', 'Calcific tendinitis', 'Phases, X-ray, needling and shock-wave, arthroscopic removal, open questions', 'scopy-calcific-guide']
     ]),
     cat('scopy-shoulder-instab', 'Instability surgery', [
       ['scopy-s-instab-choose', 'Front instability: choosing the operation', 'Age, ISIS score, bone loss, glenoid track, the plan by group', 'scopy-instability-choose-guide'],

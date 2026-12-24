@@ -30,3 +30,6 @@ export const RG10_FIG = (ch: number, authors: string, fig: string) => `Courtesy:
 export const AOP3_FIG = (part: string, fig: string, page: string) => `Courtesy: Buckley RE, Moran CG, Apivatthakakul T (eds). AO Principles of Fracture Management, 3rd ed. (Thieme, 2017), ${part}, Fig. ${fig}, p. ${page}.`;
 
 export const KOVAL_CH = (ch: number, title: string) => `Courtesy: Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures, 6th ed. (Wolters Kluwer, 2020), chapter ${ch} (${title}).`;
+
+/** Randelli P, Dejour D, van Dijk CN, Denti M, Seil R (eds). Arthroscopy: Basic to Advanced (ESSKA, Springer 2016). */
+export const RANDELLI_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R (eds). Arthroscopy: Basic to Advanced (ESSKA, Springer, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;

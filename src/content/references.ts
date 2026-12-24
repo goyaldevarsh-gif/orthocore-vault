@@ -2634,6 +2634,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Dodds JA. Arthroscopic treatment of popliteal cysts. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 3, from p. 37.'
   },
   {
+    id: 'randelli-2016-ch42', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 42 (calcifying tendonitis)', kind: 'textbook', year: 2016,
+    citation: 'Lorbach O, Seil R. Calcifying tendonitis of the rotator cuff. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 42, from p. 541.'
+  },
+  {
+    id: 'randelli-2016-ch31', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 31 (fractures around the knee)', kind: 'textbook', year: 2016,
+    citation: 'Randelli P, Cucchi D, Randelli F, Fossati C, Cabitza P. Arthroscopic fixation of fractures around the knee. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 31, from p. 399.'
+  },
+  {
     id: 'aana-knee-ch4', short: 'AANA Knee, ch. 4 (tibial plateau fractures)', kind: 'textbook', year: 2016,
     citation: 'Gilmer BB, Lubowitz JH. Arthroscopic management of tibial plateau fractures. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 4, from p. 53.'
   },
