@@ -146,7 +146,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-portals', 'Portals and the systematic survey', 'Knee and shoulder portals and the order of looking', 'scopy-portals-guide'],
       ['scopy-positioning', 'Positioning, tourniquet and anaesthesia', 'Leg holder, beach chair, lateral, and what to pad', 'scopy-positioning-guide'],
       ['scopy-choose', 'When arthroscopy helps and when it does not', 'The knee and shoulder trials, indications and what to tell the patient', 'scopy-choose-guide'],
-      ['scopy-septic', 'Septic joint: arthroscopic washout', 'Knee and shoulder: aspirate, drain, and how often a second washout is needed', 'scopy-septic-washout-guide']
+      ['scopy-septic', 'Septic joint: arthroscopic washout', 'Knee and shoulder: aspirate, drain, and how often a second washout is needed', 'scopy-septic-washout-guide'],
+      ['scopy-daycase', 'Day surgery: setting, nerve blocks and pain control', 'Who goes home, femoral and interscalene blocks, safety, pain plan, and a map to problems and recovery', 'scopy-daycase-guide']
     ])
   ] },
   { id: 'scopy-knee', group: 'arthroscopy', no: '02', title: 'Knee Arthroscopy', icon: 'Activity', categories: [
