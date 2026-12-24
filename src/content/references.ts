@@ -2688,6 +2688,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Proier P, Buchmann S, Imhoff A. Humeral avulsion of the glenohumeral ligament lesion (aHAGL and pHAGL): current concepts in treatment and management. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 38, from p. 499.'
   },
   {
+    id: 'randelli-2016-ch50', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 50 (AC joint)', kind: 'textbook', year: 2016,
+    citation: 'Kraus N, Scheibel M. AC joint pathology and instability. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 50, from p. 615.'
+  },
+  {
     id: 'randelli-2016-ch26', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 26 (PCL tear)', kind: 'textbook', year: 2016,
     citation: 'Dean CS, LaPrade RF, Engebretsen L. PCL tear: complete, partial, and associated with medial or lateral damage. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 26, from p. 307.'
   },
