@@ -10,6 +10,7 @@ import { traumaReduction, traumaSlabUpper, traumaSlabLower } from './trauma-cast
 import { traumaFullCast, traumaSling, traumaCastCare } from './trauma-casts-b';
 import { traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid } from './trauma-wrist';
 import { traumaProxHumerus, traumaHumeralShaft } from './trauma-humerus';
+import { traumaClavicle, traumaAcJoint } from './trauma-shoulder-girdle';
 
 /** Trauma pages. Add new trauma packs here (kept apart from index.ts so parallel threads do not collide). */
 export const TRAUMA_PACKS: Pack[] = [
@@ -17,5 +18,5 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare,
   traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid,
-  traumaProxHumerus, traumaHumeralShaft
+  traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint
 ];

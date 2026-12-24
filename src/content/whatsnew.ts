@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-trauma-clavicle', date: '2026-12-24', kind: 'New topic', title: 'Trauma: clavicle and AC joint', text: 'Robinson types, who needs a plate, safe drilling, Rockwood AC grades, SCJ injuries, with 6 book figures.', topic: 'trauma-clavicle-guide' },
   { id: 'n-2026-12-24-trauma-humshaft', date: '2026-12-24', kind: 'New topic', title: 'Trauma: humeral shaft', text: 'Radial nerve first, brace, plate or nail, approaches, follow-up, with 3 book figures.', topic: 'trauma-humeral-shaft-guide' },
   { id: 'n-2026-12-24-scopy-b18', date: '2026-12-24', kind: 'New topic', title: 'Arthroscopy: biceps tenotomy and tenodesis', text: 'New shoulder page. When to cut and when to fix the long head of the biceps, how to set length and tension, and the suprapectoral tenodesis step by step with 14 monitor and OT pictures. Two biceps videos added.' },
   { id: 'n-2026-12-24-trauma-humerus', date: '2026-12-24', kind: 'New topic', title: 'Trauma: proximal humerus', text: 'Neer parts, collar and cuff, who needs surgery, plating approaches, follow-up and complications, with 8 book figures.', topic: 'trauma-prox-humerus-guide' },
