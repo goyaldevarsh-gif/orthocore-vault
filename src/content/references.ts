@@ -2664,6 +2664,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Berruto M, Ferrua P, Pasqualotto S, Parente A, Uboldi F, Usellini E, Marelli B. Arthroscopic treatment of knee stiffness. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 30, from p. 387.'
   },
   {
+    id: 'randelli-2016-ch40', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 40 (humeral head defects)', kind: 'textbook', year: 2016,
+    citation: 'Ciais G, Hardy P. Shoulder instability associated to humeral head defects. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 40, from p. 515.'
+  },
+  {
     id: 'randelli-2016-ch26', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 26 (PCL tear)', kind: 'textbook', year: 2016,
     citation: 'Dean CS, LaPrade RF, Engebretsen L. PCL tear: complete, partial, and associated with medial or lateral damage. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 26, from p. 307.'
   },
