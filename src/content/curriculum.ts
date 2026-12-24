@@ -426,6 +426,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ])
   ] },
   { id: 'trauma-ward', group: 'trauma', no: '09', title: 'Ward and Wound', icon: 'Bone', categories: [
+    cat('trauma-ward-map', 'Ward and Wound Map', [
+      ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide']
+    ]),
     cat('trauma-ward-wound', 'Debridement and Wound Wash', [
       ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']
     ])
