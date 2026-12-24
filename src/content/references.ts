@@ -2603,6 +2603,10 @@ export const REFERENCES: Reference[] = [
     citation: 'DeBerardino TM, Scordino L. Shoulder arthroscopy. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 45, from p. 488.'
   },
   {
+    id: 'delee-4e-ch39', short: 'DeLee & Drez, ch. 39 (proprioception and joint dysfunction)', kind: 'textbook', year: 2015,
+    citation: 'Paine R, Hariri T. Proprioception and joint dysfunction. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 39, pp. 410–416.'
+  },
+  {
     id: 'delee-4e-ch46', short: 'DeLee & Drez, ch. 46 (anterior shoulder instability)', kind: 'textbook', year: 2015,
     citation: 'Thompson M, Al-Saati M, Litchfield R. Anterior shoulder instability. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 46, from p. 495.'
   },
