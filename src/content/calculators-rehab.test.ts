@@ -23,3 +23,12 @@ describe('rehabilitation tools', () => {
     expect(CHECKLISTS.find((c) => c.id === 'rehab-order-checklist')?.joint).toBe('rehab');
   });
 });
+
+describe('rehab-aid-height', () => {
+  it('follows the AAFP rules', () => {
+    expect(calc('rehab-aid-height').compute({ dev: 1, wrist: 80 })!.value).toBe('80 cm');
+    expect(calc('rehab-aid-height').compute({ dev: 2, wrist: 80, armpit: 140 })!.value).toBe('135\u2013136 cm');
+    expect(calc('rehab-aid-height').compute({ dev: 3, wrist: 80, olecranon: 100 })!.value).toBe('96\u201397.5 cm');
+    expect(calc('rehab-aid-height').compute({ dev: 2, wrist: 80 })).toBeNull();
+  });
+});
