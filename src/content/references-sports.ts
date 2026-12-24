@@ -21,6 +21,30 @@ export const SPORTS_REFS: Reference[] = [
     citation: `Medial collateral ligament injuries, with Box 100-1 return-to-play guidelines. ${DD}: chapter 100.`
   },
   {
+    id: 'delee-4e-ch106', short: 'DeLee & Drez, ch. 106 (extensor mechanism injuries of the knee)', kind: 'textbook', year: 2015,
+    citation: `Extensor mechanism injuries of the knee, including patellar tendinopathy, Fig. 106-9 algorithm and Table 106-1. ${DD}: chapter 106.`
+  },
+  {
+    id: 'delee-4e-ch116', short: 'DeLee & Drez, ch. 116 (ligamentous injuries of the foot and ankle)', kind: 'textbook', year: 2015,
+    citation: `Ligamentous injuries of the foot and ankle: lateral, medial and syndesmotic sprains. ${DD}: chapter 116.`
+  },
+  {
+    id: 'delee-4e-ch117', short: 'DeLee & Drez, ch. 117 (tendon injuries of the foot and ankle, Achilles)', kind: 'textbook', year: 2015,
+    citation: `Tendon injuries of the foot and ankle, including Achilles tendinopathy and rupture, Table 117-1. ${DD}: chapter 117.`
+  },
+  {
+    id: 'delee-4e-ch62', short: 'DeLee & Drez, ch. 62 (elbow diagnosis and decision making)', kind: 'textbook', year: 2015,
+    citation: `Chauhan A, Cunningham J, Bhatnagar R, Baratz C, Baratz ME. Elbow diagnosis and decision making. ${DD}: chapter 62.`
+  },
+  {
+    id: 'delee-4e-ch63', short: 'DeLee & Drez, ch. 63 (elbow imaging)', kind: 'textbook', year: 2015,
+    citation: `Elbow imaging, including epicondylitis and tendon ruptures. ${DD}: chapter 63.`
+  },
+  {
+    id: 'delee-4e-ch64', short: 'DeLee & Drez, ch. 64 (elbow arthroscopy)', kind: 'textbook', year: 2015,
+    citation: `Elbow arthroscopy, including arthroscopic debridement for lateral epicondylitis. ${DD}: chapter 64.`
+  },
+  {
     id: 'mri-ortho-hip', short: 'MRI for Orthopaedic Surgeons, ch. 7 (hip)', kind: 'textbook', year: 2010,
     citation: 'The hip. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 7 (muscle strains, stress fractures of the femoral neck).'
   }
