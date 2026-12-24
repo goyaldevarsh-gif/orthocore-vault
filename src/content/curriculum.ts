@@ -287,7 +287,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-slab-low', 'Backslabs for the leg', 'Below-knee, above-knee, the Z-shape', 'trauma-slab-lower-guide'],
       ['trauma-t-fullcast', 'Full casts and three-point moulding', 'Rolling, moulding, plaster or synthetic', 'trauma-full-cast-guide'],
       ['trauma-t-sling', 'Slings and limb elevation', 'Broad, elevation, collar and cuff, Bradford', 'trauma-sling-guide'],
-      ['trauma-t-castcare', 'Cast care, constriction and removal', 'Tight cast, saw, rings, orthoses', 'trauma-cast-care-guide']
+      ['trauma-t-castcare', 'Cast care, constriction and removal', 'Tight cast, saw, rings, orthoses', 'trauma-cast-care-guide'],
+      ['trauma-t-traction', 'Traction: skin, skeletal pins and tongs', 'Weights, pin sites, Gardner-Wells, halo, fixator', 'trauma-traction-guide']
     ])
   ] }
 ,
