@@ -2392,6 +2392,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Lee DW, Lee JI, Kim JG. Delayed rehabilitation after meniscal allograft transplantation. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 22, from p. 265.'
   },
   {
+    id: 'kim-2021-ch16', short: 'Kim (ed), Knee Arthroscopy, ch. 16 (meniscectomy and repair)', kind: 'textbook', year: 2021,
+    citation: 'Bae JH. Meniscal injury and surgical treatment: meniscectomy and meniscus repair. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 16.'
+  },
+  {
     id: 'kim-2021-ch17', short: 'Kim (ed), Knee Arthroscopy, ch. 17 (discoid lateral meniscus)', kind: 'textbook', year: 2021,
     citation: 'Ahn JH, Lee SH. Discoid lateral meniscus. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 17, from p. 201.'
   },
@@ -2642,6 +2646,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'aana-knee-ch3', short: 'AANA Knee, ch. 3 (popliteal cysts)', kind: 'textbook', year: 2016,
     citation: 'Dodds JA. Arthroscopic treatment of popliteal cysts. In: The Knee: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK; 2016: chapter 3, from p. 37.'
+  },
+  {
+    id: 'randelli-2016-ch49', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 49 (long head of biceps)', kind: 'textbook', year: 2016,
+    citation: 'Poberaj B. Long head of the biceps pathology. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 49, from p. 609.'
   },
   {
     id: 'randelli-2016-ch51', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 51 (glenohumeral cartilage damage and arthritis)', kind: 'textbook', year: 2016,
