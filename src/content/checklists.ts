@@ -217,6 +217,24 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'If it goes wrong', items: ['A knot locks in the cannula: stop pulling and free it without tension', 'The loop slips: keep tension on the post until the first hitch', 'Suture nicked or frayed: replace it'] }
     ],
     refs: ['aana-shoulder-ch1'], check: ['From AANA The Shoulder ch. 1 (Pedowitz), one author. The three-hitch rule is the chapter’s rule for every knee and shoulder repair.']
+  },
+  {
+    id: 'scopy-cuff-repair', title: 'Rotator cuff repair: in this order', sub: 'Bursa, footprint, rehearsal, anchors, stitches, knots', joint: 'scopy',
+    sections: [
+      { title: 'Before the first anchor', items: ['Joint survey, biceps and subscapularis checked', 'Bursectomy done and the muscle-tendon junction seen', 'Footprint prepared to bleeding bone without removing all the cortex', 'Tendon mobility checked and releases done if needed', 'Reduction rehearsed: the tendon reaches the footprint without strain'] },
+      { title: 'Anchors and stitches', items: ['Anchors placed as medial as needed to relieve tension', 'Gap between single-row anchors about 5–10 mm', 'Anchors kept at least 5 mm distal to the lateral corner of the tuberosity', 'Medial stitches 2–3 mm lateral to the muscle-tendon junction', 'Bite of tendon 10–15 mm from the edge for a simple stitch', 'One anchor at a time: pass its stitches, park and clamp them in order', 'Bigger anchor (6.5 mm) considered if the bone is poor'] },
+      { title: 'Tie and finish', items: ['Arm abducted while you tie, to take tension off the stitches', 'Lateral row first if knotted, or knotless as planned', 'Repair checked from above and from the joint', 'Rehab plan written: no cuff strengthening for about 12 weeks'] }
+    ],
+    refs: ['aana-shoulder-ch5', 'aana-shoulder-ch12', 'delee-4e-ch52'], check: ['Built from our full-thickness cuff repair page (AANA The Shoulder ch. 5 and ch. 12, DeLee & Drez ch. 52). The two AANA chapters disagree on single against double row; the choice is yours. Not a published list.']
+  },
+  {
+    id: 'scopy-acl-recon', title: 'ACL reconstruction: tunnels and fixation', sub: 'Footprint first, then tunnels, graft passage and fixation', joint: 'scopy',
+    sections: [
+      { title: 'Scope first', items: ['Menisci probed and treated before the graft is in', 'Soft tissue shaved so the ridge and the stump are seen', 'Tibial stump kept if you can', 'Notchplasty only for a narrow notch or large osteophytes'] },
+      { title: 'Tunnels', items: ['Tibial guide tip midway across the footprint, at the back edge of the anterior horn of the lateral meniscus', 'Tibial guide at 50–55 degrees', 'Femoral pin through the low medial portal with the knee at 110–120 degrees', 'Pin position checked with a flexible wire before drilling', 'Pin more than a few millimetres off centre: replaced, not forced', 'Femoral socket long enough for the device (27–30 mm for an intratunnel device)', 'Bone debris cleared through the tibial tunnel'] },
+      { title: 'Graft and fixation', items: ['Graft passed and the femoral side fixed first', 'Graft pretensioned and the knee cycled before the tibia is fixed', 'Tibial fixation position agreed with your source (the books differ)', 'Range of motion and stability checked at the end'] }
+    ],
+    refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98'], check: ['Built from our single-bundle ACL page (AANA The Knee ch. 25, Atlas ch. 3, DeLee & Drez ch. 98). The books differ on the fixation position and tension: both are on that page. Not a published list.']
   }
 ];
 
