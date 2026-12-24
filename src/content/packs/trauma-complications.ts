@@ -2,6 +2,8 @@ import { RG10_FIG } from '../courtesy';
 import { cards, dodont, facts, ifthen, link, pack, quickFig, sequence, table } from './kit';
 
 const F = (n: string) => RG10_FIG(30, 'Ricci WM, Ollivere BJ', n);
+const I = (n: string) => RG10_FIG(29, 'Panteli M, Giannoudis PV', n);
+const TI = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 29 (Panteli M, Giannoudis PV), ${what}.`;
 const T = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 30 (Ricci WM, Ollivere BJ), ${what}.`;
 
 export const traumaNonunion = pack({
@@ -91,6 +93,103 @@ export const traumaNonunion = pack({
       ),
       link('/topic/trauma-fixation-nails-guide', 'Nails, fixators and wires'),
       link('/topic/trauma-fixation-plates-guide', 'Plates')
+    ] }
+  ]
+});
+
+export const traumaInfection = pack({
+  id: 'trauma-fracture-infection-guide', title: 'Fracture-Related Infection and Osteomyelitis', place: 'traumaInfection', updated: '2026-12-24',
+  summary: 'Infection after fracture: FRI diagnostic criteria, Cierny-Mader staging, organisms, imaging, antibiotic course and route, surgical options (debridement, implant removal, local antibiotic carriers, defects, amputation)',
+  aliases: ['fracture related infection', 'FRI', 'osteomyelitis', 'chronic osteomyelitis', 'post-traumatic osteomyelitis', 'Cierny Mader', 'sequestrum', 'biofilm', 'implant infection', 'antibiotic beads', 'antibiotic cement', 'sinus', 'infected nonunion', 'Staphylococcus aureus', 'biodegradable antibiotic carrier'],
+  badges: ['Rockwood ch. 29'],
+  basis: 'Rockwood and Green 10e ch. 29 (Osteomyelitis and other orthopaedic infections): definitions, Cierny-Mader, pathogens, imaging, treatment',
+  tagline: 'A sinus or pus on the implant proves infection. Antibiotics alone do not cure it: debride, remove or exchange the implant, then 4 to 6 weeks of targeted antibiotics.',
+  stats: [
+    ['35 to 50%', 'Of post-traumatic osteomyelitis is Staphylococcus aureus', 'info', 'Rockwood ch. 29, Table 29-4.'],
+    ['4 to 6 weeks', 'Antibiotic course most authors use after debridement (no strong evidence)', 'info', 'Rockwood ch. 29, antibiotic treatment.'],
+    ['1 year', 'Follow-up before claiming remission; cure cannot be safely declared', 'warn', 'Rockwood ch. 29, definitions.'],
+    ['6 weeks', 'Oral antibiotics non-inferior to IV in the OVIVA trial', 'op', 'Rockwood ch. 29, route.']
+  ],
+  look: [
+    ['Fistula, sinus or wound breakdown reaching bone or implant, or pus at surgery: infection confirmed.', 'Rockwood ch. 29, Table 29-2.'],
+    ['Suggestive: new wound drainage, joint effusion, raised ESR, WBC or CRP, radiological signs, local or systemic signs.', 'Rockwood ch. 29, Table 29-2.'],
+    'X-ray: periosteal reaction, osteolysis, sequestrum, implant loosening'
+  ],
+  act: [
+    ['Take at least two deep tissue or implant samples at surgery, plus histology', 'Rockwood ch. 29, Table 29-2 and antibiotic section.'],
+    ['Debride radically, treat dead space and the implant, and fix the bone in a way that fits infection control.', 'Rockwood ch. 29, surgical treatment.'],
+    ['Choose antibiotics with a microbiologist; 4 to 6 weeks; oral is as good as IV after the early period.', 'Rockwood ch. 29, antibiotic treatment.']
+  ],
+  flags: [
+    ['Antibiotics cannot replace surgical debridement.', 'Rockwood ch. 29, antibiotic treatment.'],
+    ['Relapse is common; a long follow-up is needed.', 'Rockwood ch. 29, definitions.']
+  ],
+  numbers: ['Staph aureus 35 to 50%', '4 to 6 weeks of antibiotics', '1 year follow-up for remission'],
+  key: [
+    ['Confirmatory criteria: sinus, wound breakdown to bone or implant, pus, two matching deep cultures, or organisms on histology.', 'Rockwood ch. 29, Table 29-2.'],
+    ['Cierny-Mader: type I medullary, II superficial, III localised, IV diffuse; host A good, B compromised, C poor.', 'Rockwood ch. 29, Table 29-3.'],
+    ['Acute: inflammatory changes about 2 weeks; chronic: sequestra and bone destruction about 6 weeks or more.', 'Rockwood ch. 29, classification.']
+  ],
+  glance: [
+    cards('Cierny-Mader anatomic type', ['I Medullary', 'Medullary osteomyelitis', 'See Fig. 29-3A', 'info'], ['II Superficial', 'Superficial osteomyelitis', 'See Fig. 29-3B', 'info'], ['III Localised', 'Localised osteomyelitis', 'See Fig. 29-3C', 'warn'], ['IV Diffuse', 'Diffuse osteomyelitis', 'See Fig. 29-3D', 'warn']),
+    sequence('Infected fracture', 'Confirm with criteria', 'Samples at surgery', 'Debride and manage implant', 'Cover dead space', 'Targeted antibiotics', 'Follow 1 year'),
+    dodont(['Take deep specimens, not swabs', 'Debride radically', 'Treat the host factors'], ['Treat with antibiotics alone', 'Call it cured early', 'Leave a carrier in place that is not meant to stay'])
+  ],
+  mistakes: [
+    ['Relying on a superficial swab', 'It grows skin organisms and misses the deep pathogen.', 'Two or more deep samples (Rockwood ch. 29, Table 29-2).'],
+    ['Treating with antibiotics alone', 'Debridement is the most effective way of lowering the pathogen load.', 'Debride then antibiotics (Rockwood ch. 29).'],
+    ['Stopping follow-up at healing', 'Relapse is common even after years.', 'Follow for at least 1 year before calling remission (Rockwood ch. 29).']
+  ],
+  from: 'Rockwood and Green 10e ch. 29.',
+  refs: ['rg10-ch29'],
+  verify: ['ATLS is not among our sources.', 'Rockwood ch. 29 only. Rockwood ch. 30 gives infected nonunion steps (see the nonunion page). Early versus late implant retention rules are not given in the parts read.', 'Antibiotic names and doses are not given here: Rockwood says to use local guidelines and a microbiologist.', 'The imaging table (Table 29-5) was not reproduced; only the plain film signs are shown.'],
+  parts: [
+    { id: 'diagnose', title: 'Diagnosis', refs: ['rg10-ch29'], blocks: [
+      quickFig('tr-fri-map', 'Where orthopaedic infections occur: fracture-related, open fracture, periprosthetic, septic arthritis, metaphyseal, vertebral.', I('29-2')),
+      quickFig('tr-fri-xray', 'Ankle 5 months after distal tibia plating: periosteal reaction and osteolysis around the implant.', I('29-4')),
+      table('Fracture-related infection criteria', ['Group', 'Findings'], [
+        ['Confirmatory: clinical', 'Fistula, sinus or wound breakdown communicating with bone or implant; purulent drainage or pus at surgery'],
+        ['Confirmatory: operative', 'Two separate deep tissue or implant specimens with indistinguishable pathogens; or organisms on histology'],
+        ['Suggestive: clinical and imaging', 'Local and systemic signs; radiological signs; new joint effusion; raised ESR, WBC or CRP; new or increasing wound drainage'],
+        ['Suggestive: operative', 'One deep specimen with a pathogenic organism']
+      ], TI('Table 29-2')),
+      facts(
+        ['Plain films may be normal in the early weeks. Periosteal reaction, lucent lesions, sequestrum and implant loosening are late signs. CT shows sequestra and cortical detail.', 'Rockwood ch. 29, imaging.']
+      )
+    ] },
+    { id: 'classify', title: 'Staging and organisms', refs: ['rg10-ch29'], blocks: [
+      quickFig('tr-fri-cm', 'Cierny-Mader stages: A medullary, B superficial, C localised, D diffuse.', I('29-3')),
+      table('Cierny-Mader', ['Anatomic type', 'Meaning', 'Host class', 'Meaning'], [
+        ['I', 'Medullary', 'A', 'Good immune system and delivery'],
+        ['II', 'Superficial', 'B', 'Compromised locally or systemically'],
+        ['III', 'Localised', 'C', 'Treatment worse than disease, minimal disability, or not a surgical candidate'],
+        ['IV', 'Diffuse', '', '']
+      ], TI('Table 29-3')),
+      table('Common organisms after trauma', ['Organism', 'Share'], [
+        ['Staphylococcus aureus', '35 to 50%'], ['Coagulase-negative staphylococci', '9 to 25%'], ['Enterococcus faecalis', '5 to 8%'], ['Escherichia coli', '12 to 15%'], ['Enterobacter cloacae', '11 to 12%'], ['Acinetobacter', '6 to 20%'], ['Klebsiella pneumoniae', '4 to 12%'], ['Pseudomonas aeruginosa', '4%']
+      ], TI('Table 29-4 (post-traumatic osteomyelitis)')),
+      facts(
+        ['Systemic factors in class B: malnutrition, renal or hepatic failure, diabetes, hypoxia, immune disease, extremes of age, immunosuppression, tobacco, alcohol, malignancy. Local factors: lymphoedema, venous stasis, major vessel compromise, scarring, radiation fibrosis, small-vessel disease, neuropathy.', 'Rockwood ch. 29, Table 29-3.'],
+        ['Biofilm on implants and dead bone protects bacteria from antibiotics and immune cells.', 'Rockwood ch. 29, pathogenesis.']
+      )
+    ] },
+    { id: 'treat', title: 'Which one, and when: treatment', refs: ['rg10-ch29'], blocks: [
+      table('Surgical techniques (Table 29-7)', ['Technique', 'Advantage', 'Disadvantage', 'When'], [
+        ['Radical debridement', 'Cuts bacterial load; low recurrence', 'High morbidity; dead space', 'All patients unless contraindicated'],
+        ['Reaming of the canal (conventional or RIA)', 'Cleans the canal; RIA has lower morbidity', 'Bleeding, fracture, spread of infected material (RIA costs more)', 'Medullary involvement'],
+        ['Closed suction irrigation', 'One stage, high local antibiotic level', 'Blocks easily, high upkeep', 'Medullary involvement'],
+        ['Non-biodegradable carriers (cement spacer, beads, cement nail)', 'High local levels, low systemic levels', 'Must be removed; poor release kinetics', 'Dead space'],
+        ['Biodegradable carriers', 'Fill the dead space, no second removal', 'Costly; calcium sulfate can cause drainage and seroma', 'Dead space'],
+        ['Amputation', 'One stage; no recurrence', 'Stump complications, function', 'Marjolin ulcer, multiple failures, patient choice']
+      ], TI('Table 29-7 (excerpt)')),
+      facts(
+        ['Antibiotics: choose by local guidelines and microbiologist. Most authors give 4 to 6 weeks; the rationale (bone revascularises over 3 to 4 weeks) has no strong evidence, and longer courses did not lower recurrence but raised cost, adverse events and resistance.', 'Rockwood ch. 29, antibiotic treatment.'],
+        ['Oral antibiotics for the first 6 weeks were non-inferior to IV in a randomised trial; IV has more predictable levels.', 'Rockwood ch. 29, route of administration.'],
+        ['Critical bone defects after radical debridement: see the nonunion page (Masquelet, bone transport, shortening).', 'Rockwood ch. 29 and ch. 30.']
+      ),
+      link('/topic/trauma-nonunion-guide', 'Nonunion and infected nonunion'),
+      link('/topic/trauma-debridement-irrigation-guide', 'Debridement and wound wash'),
+      link('/topic/trauma-open-fracture-guide', 'Open fracture')
     ] }
   ]
 });

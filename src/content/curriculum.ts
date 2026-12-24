@@ -433,6 +433,9 @@ export const CURRICULUM: CurriculumSection[] = [
   { id: 'trauma-compl', group: 'trauma', no: '10', title: 'Complications', icon: 'Bone', categories: [
     cat('trauma-compl-nonunion', 'Nonunion', [
       ['trauma-t-nonunion', 'Nonunion: types, work-up, which treatment', 'Hypertrophic, atrophic, oligotrophic, septic; exchange nail, Masquelet', 'trauma-nonunion-guide']
+    ]),
+    cat('trauma-compl-infection', 'Fracture Infection', [
+      ['trauma-t-fri', 'Fracture-related infection and osteomyelitis', 'FRI criteria, Cierny-Mader, organisms, antibiotics, surgery options', 'trauma-fracture-infection-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
