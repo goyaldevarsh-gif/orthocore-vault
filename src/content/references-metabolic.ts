@@ -9,5 +9,11 @@ export const METABOLIC_REFS: Reference[] = [
   { id: 'apley10-ch3', short: 'Apley 10e, ch. 3 (inflammatory rheumatic disorders)', kind: 'textbook', year: 2018,
     citation: `Edwards C. Inflammatory rheumatic disorders. ${AP}: chapter 3, pp. 65\u201382.` },
   { id: 'apley10-ch4', short: 'Apley 10e, ch. 4 (crystal deposition disorders)', kind: 'textbook', year: 2018,
-    citation: `Creamer P, Kassimos D. Crystal deposition disorders. ${AP}: chapter 4, pp. 83\u201390.` }
+    citation: `Creamer P, Kassimos D. Crystal deposition disorders. ${AP}: chapter 4, pp. 83\u201390.` },
+  { id: 'acr-eular-gout-2015', short: 'Neogi 2015, ACR/EULAR gout classification criteria', kind: 'guideline', year: 2015,
+    citation: 'Neogi T, Jansen TLTA, Dalbeth N, et al. 2015 Gout classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Arthritis Rheumatol 2015;67:2557\u201368. doi:10.1002/art.39254', url: 'https://doi.org/10.1002/art.39254' },
+  { id: 'pisetsky-ward-2012', short: 'Pisetsky and Ward 2012, advances in treatment of inflammatory arthritis (2010 RA criteria, ASAS axial SpA criteria)', kind: 'review', year: 2012,
+    citation: 'Pisetsky DS, Ward MM. Advances in the treatment of inflammatory arthritis. Best Pract Res Clin Rheumatol 2012;26:251\u201383. doi:10.1016/j.berh.2012.03.001', url: 'https://doi.org/10.1016/j.berh.2012.03.001' },
+  { id: 'reumatologia-2022-joint-scores', short: 'Reumatologia 2022, methods of assessment of joint involvement (CDAI, SDAI, DAS28 bands)', kind: 'review', year: 2022,
+    citation: 'Methods of assessment of joint involvement in various systemic connective tissue diseases. Reumatologia 2022;60:53\u201362. doi:10.5114/reum.2022.114186', url: 'https://doi.org/10.5114/reum.2022.114186' }
 ];

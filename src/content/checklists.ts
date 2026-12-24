@@ -320,6 +320,16 @@ export const CHECKLISTS: Checklist[] = [
     refs: ['delee-4e-ch123-127'], check: ['Items follow DeLee & Drez ch. 122 (Syré et al.) and ch. 126 (Even et al.), American football equipment. Other sports need their own protocol.']
   },
   {
+    id: 'mbd-hot-joint-aspirate', title: 'Hot swollen joint: aspirate and decide', sub: 'History, aspirate, tests and what to send; from Apley ch. 3 and 4', joint: 'metabolic',
+    sections: [
+      { title: 'History', items: ['Onset: hours (gout) or 1 to 2 days (sepsis)', 'One joint or several; fever', 'Kidney disease, diuretics, aspirin, ciclosporin', 'Immune suppression, steroids, drug injection, a joint replacement', 'Recent surgery, transfusion, trauma or illness (pseudogout triggers)', 'Known rheumatoid arthritis, psoriasis, urethritis or colitis'] },
+      { title: 'Look', items: ['Tophi, nodules, skin rash or nail change', 'Which joint: first toe, knee, wrist, shoulder, ankle', 'Red hot leg that has not responded to antibiotics (think gout)'] },
+      { title: 'Aspirate and send', items: ['Joint aspirated before antibiotics where possible', 'Polarised light for urate needles and CPP rhomboids', 'Gram stain and culture, even if crystals are seen', 'Cell count', 'Blood: ESR, CRP, serum urate (may be normal in the attack)', 'X-ray: cartilage calcification, erosions, soft tissue'] },
+      { title: 'Decide', items: ['Treat as septic arthritis if fever, risk factors or doubt', 'Crystals plus no infection: treat the crystal disease', 'Ask rheumatology for diagnostic doubt, severe recurrent attacks, chronic tophaceous gout or kidney disease'] }
+    ],
+    refs: ['apley10-ch4', 'apley10-ch3'], check: ['Items restate Apley & Solomon 10e ch. 4 (differential diagnosis, Table 4.1) and ch. 3 (infection in RA). No doses. “Before antibiotics where possible” is our practical addition so that cultures are not spoiled; Apley does not state it.']
+  },
+  {
     id: 'mbd-op-workup', title: 'Fragility fracture: bone work-up', sub: 'History, tests, scan, causes and plan; from Apley ch. 7', joint: 'metabolic',
     sections: [
       { title: 'History', items: ['Age, sex, menopause, diet, sunlight and activity', 'Past fractures from a fall at standing height or less', 'Steroids (tablets or injections), other drugs, alcohol, smoking', 'Family history of hip fracture', 'Malabsorption, kidney or liver disease, thyroid or parathyroid disease', 'Height loss or new back pain'] },
