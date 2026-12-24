@@ -281,7 +281,9 @@ export const CURRICULUM: CurriculumSection[] = [
   { id: 'trauma-upper', group: 'trauma', no: '03', title: 'Upper Limb Fractures', icon: 'Bone', categories: [
     cat('trauma-humerus', 'Shoulder girdle and humerus', [
       ['trauma-t-prox-hum', 'Proximal humerus fracture: Neer, sling or surgery', 'Parts, collar and cuff, plate or replacement, approaches', 'trauma-prox-humerus-guide'],
-      ['trauma-t-hum-shaft', 'Humeral shaft fracture: brace first, check the radial nerve', 'Radial nerve, brace, plate or nail, approaches', 'trauma-humeral-shaft-guide']
+      ['trauma-t-hum-shaft', 'Humeral shaft fracture: brace first, check the radial nerve', 'Radial nerve, brace, plate or nail, approaches', 'trauma-humeral-shaft-guide'],
+      ['trauma-t-clavicle', 'Clavicle fracture: sling, plate or nothing', 'Robinson types, tenting, who needs a plate', 'trauma-clavicle-guide'],
+      ['trauma-t-acj', 'AC joint injury: Rockwood grades', 'Which grades need surgery, SCJ', 'trauma-ac-joint-guide']
     ]),
     cat('trauma-wrist', 'Wrist and carpus', [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
