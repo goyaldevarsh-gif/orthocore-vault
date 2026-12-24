@@ -33,3 +33,6 @@ export const KOVAL_CH = (ch: number, title: string) => `Courtesy: Egol KA, Koval
 
 /** Randelli P, Dejour D, van Dijk CN, Denti M, Seil R (eds). Arthroscopy: Basic to Advanced (ESSKA, Springer 2016). */
 export const RANDELLI_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R (eds). Arthroscopy: Basic to Advanced (ESSKA, Springer, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
+/** Sports Medicine track: DeLee & Drez 4th ed. (Elsevier, 2015) figure credit. */
+export const DELEE_SM_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;
+export const MRI_ORTHO_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Khanna AJ (ed). MRI for Orthopaedic Surgeons (Thieme, 2010), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;

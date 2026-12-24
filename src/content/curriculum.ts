@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -346,6 +346,38 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-femur', 'Femur', [
       ['trauma-t-fem-shaft', 'Femoral shaft fracture: traction, nail, plate', 'Blood loss, antegrade or retrograde nail, neck with shaft', 'trauma-femoral-shaft-guide'],
       ['trauma-t-dist-fem', 'Distal femoral fracture: nail, plate or replace', 'AO 33, Hoffa, broomstick in a bucket, locked plating', 'trauma-distal-femur-guide']
+    ]),
+    cat('trauma-knee', 'Knee', [
+      ['trauma-t-knee-dis', 'Knee dislocation and ligament injuries', 'Reduce, popliteal artery, Schenck, ACL, PCL, collaterals, tibial spine, meniscus', 'trauma-knee-dislocation-guide'],
+      ['trauma-t-extensor', 'Quadriceps and patellar tendon rupture', 'Straight leg raise, ultrasound, repair, brace', 'trauma-extensor-mechanism-guide'],
+      ['trauma-t-patella', 'Patellar fracture and dislocation', 'Tension band, patellectomy, MPFL, Q angle', 'trauma-patella-guide']
+    ]),
+    cat('trauma-tibia', 'Tibia', [
+      ['trauma-t-plateau', 'Tibial plateau fracture', 'Schatzker, three columns, CT, approaches, plates', 'trauma-tibial-plateau-guide'],
+      ['trauma-t-tib-shaft', 'Tibial shaft fracture: cast, nail, plate', 'Reduction, compartments, nailing steps, proximal and distal', 'trauma-tibial-shaft-guide']
+    ])
+  ] },
+  { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
+    cat('sports-healing', 'Load and tissue healing', [
+      ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']
+    ]),
+    cat('sports-muscle', 'Muscle', [
+      ['sports-t-contusion', 'Muscle contusion and myositis ossificans', 'Jackson and Feagin grades, knee flexion rule, thigh pad', 'sports-contusion-guide'],
+      ['sports-t-strain', 'Muscle strain: grades, quadriceps, adductor, hamstring', 'Grade I to III, MRI, rehab phases, proximal hamstring avulsion', 'sports-strain-guide']
+    ]),
+    cat('sports-tendon', 'Tendon', [
+      ['sports-t-tendinopathy', 'Tendinopathy: what it is and how it fails', 'Tendinosis not tendinitis, hypovascular sites, rupture', 'sports-tendinopathy-guide']
+    ]),
+    cat('sports-ligament', 'Ligament', [
+      ['sports-t-ligament', 'Ligament sprain: strain, rupture, avulsion', 'Healing, what to protect, what to move', 'sports-ligament-guide']
+    ]),
+    cat('sports-bone', 'Bone stress', [
+      ['sports-t-bonestress', 'Stress fracture: stress reaction to fracture, low and high risk sites', 'Compression or tension side, MRI, who needs surgery', 'sports-bone-stress-guide']
+    ])
+  ] },
+  { id: 'sports-rtp', group: 'sports', no: '02', title: 'Return to Play and Rehab', icon: 'Trophy', categories: [
+    cat('sports-rtp-principles', 'Principles', [
+      ['sports-t-rtp', 'Return to play: the three-step decision model', 'Health status, sport risk, decision modifiers', 'sports-rtp-model-guide']
     ])
   ] }
 ];

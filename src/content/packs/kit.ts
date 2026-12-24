@@ -52,12 +52,20 @@ const PLACE = {
   traumaWrist: ['Upper Limb Fractures / Wrist and carpus', 'Trauma'],
   traumaPelvis: ['Lower Limb Fractures / Pelvis and acetabulum', 'Trauma'],
   traumaHip: ['Lower Limb Fractures / Hip', 'Trauma'],
+  traumaTibia: ['Lower Limb Fractures / Tibia', 'Trauma'],
+  traumaKnee: ['Lower Limb Fractures / Knee', 'Trauma'],
   traumaFemur: ['Lower Limb Fractures / Femur', 'Trauma'],
   traumaHand: ['Upper Limb Fractures / Hand', 'Trauma'],
   traumaForearm: ['Upper Limb Fractures / Forearm', 'Trauma'],
   traumaElbow: ['Upper Limb Fractures / Elbow', 'Trauma'],
   traumaHumerus: ['Upper Limb Fractures / Shoulder girdle and humerus', 'Trauma'],
   traumaLimb: ['Casualty and Emergency / Limb-threatening injuries', 'Trauma'],
+  sportsHealing: ['Injury Core / Load and tissue healing', 'Sports'],
+  sportsMuscle: ['Injury Core / Muscle', 'Sports'],
+  sportsTendon: ['Injury Core / Tendon', 'Sports'],
+  sportsLigament: ['Injury Core / Ligament', 'Sports'],
+  sportsBone: ['Injury Core / Bone stress', 'Sports'],
+  sportsRtp: ['Return to Play and Rehab / Principles', 'Sports'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
@@ -106,7 +114,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

@@ -5,8 +5,8 @@ import { statusOf } from '../lib/progress';
 
 describe('master curriculum', () => {
   it('has three arthroplasty sections with 84 topics and the arthroscopy section', () => {
-    expect(CURRICULUM.filter((s) => s.group !== 'trauma').map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 24], ['hip', 24], ['common', 36], ['scopy-common', 9], ['scopy-knee', 45], ['scopy-shoulder', 33]]);
-    expect(PLACES.filter((p) => p.section.group !== 'trauma').length).toBe(171);
+    expect(CURRICULUM.filter((s) => s.group !== 'trauma' && s.group !== 'sports').map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 24], ['hip', 24], ['common', 36], ['scopy-common', 9], ['scopy-knee', 45], ['scopy-shoulder', 33]]);
+    expect(PLACES.filter((p) => p.section.group !== 'trauma' && p.section.group !== 'sports').length).toBe(171);
     const at = (n: number) => PLACES[n - 1].topic.id;
     expect([at(12), at(25), at(49), at(65), at(84)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'adv-old-infection']);
   });
