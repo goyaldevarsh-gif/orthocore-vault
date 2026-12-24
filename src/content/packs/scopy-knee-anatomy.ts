@@ -351,7 +351,7 @@ export const scopyCorners = pack({
       )
     ], more: [
       link('/topic/scopy-knee-view-guide', 'Popliteal hiatus pictures: the knee through the scope'),
-      fig('scopy-ins-lateral-all', '(A) Lateral aspect of the knee, layer 3. (B to D) The ALL on coronal T1-weighted MRI: a fibrous structure surrounded by fat, typically 1 to 3 mm thick, just in front of the femoral attachment of the LCL.', INS('1.71', '37')),
+      fig('scopy-ins-lateral-all', '(A) Lateral aspect of the knee, layer 3. (B, C) The ALL on coronal T1-weighted MRI and (D) on a fat-suppressed PD image, where joint fluid is bright: a fibrous structure surrounded by fat, typically 1 to 3 mm thick, just in front of the femoral attachment of the LCL.', INS('1.71', '37')),
       p('The ALL lies in front of the LCL origin and controls internal rotation, mostly beyond 35°. A Segond fracture is an avulsion of the ALL. It is fully seen on 1.5 T MRI in only 11 to 72% of knees (Insall & Scott ch. 1).')
     ] },
     { id: 'mri', title: 'The corners on MRI', blocks: [

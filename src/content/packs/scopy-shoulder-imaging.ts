@@ -174,7 +174,7 @@ export const scopyShoulderMriRead = pack({
   ],
   parts: [
     { id: 'method', title: 'Planes, sequences and arm position', blocks: [
-      quickFig('scopy-sh-dl44_6', 'The same healthy shoulder on MRI (top) and ultrasound (bottom). A Axial: biceps tendon and subscapularis. B Oblique coronal: supraspinatus. C Oblique sagittal: infraspinatus and the greater tuberosity (GT).', D44('44-6', '457')),
+      quickFig('scopy-sh-dl44_6', 'The same healthy shoulder on fat-suppressed T2 MRI (top) and ultrasound (bottom). Left: oblique sagittal, with the infraspinatus (IS), supraspinatus (SS) and greater tuberosity (GT). Middle: axial, with the biceps tendon and subscapularis. Right: oblique coronal, with the greater tuberosity and supraspinatus. (The panel letters in the printed figure do not follow the order of the book caption, so each panel is described by what it shows.)', D44('44-6', '457')),
       table('What each sequence is good for', ['Sequence', 'Shows well', 'Use it for'], [
         ['T1', 'Anatomy and bone. Fat is bright', 'Anatomy, spurs, fat in muscle, marrow'],
         ['Fat-suppressed T2 or PD', 'Fluid is bright. Fat is dark', 'Cuff tears, labral tears, bone bruises, paralabral cysts'],
@@ -326,7 +326,7 @@ export const scopyCuffMri = pack({
       ),
       remember(['Grey is not fluid', 'Tendinosis stays grey on T2'], ['Fluid goes through', 'Full-thickness: fluid from top to bottom'], ['Part way is partial', 'Partial: fluid stops inside'])
     ], more: [
-      fig('scopy-sh-mr4_16', 'Sagittal oblique T2 fat-suppressed: tendinosis (thin arrow, intermediate signal without a defect). Compare with the fluid in the subacromial bursa (thick arrow).', MR('4.16', '106')),
+      fig('scopy-sh-mr4_16', 'T2 fat-suppressed (the book calls it sagittal oblique, but the long humeral shaft makes it look like a coronal oblique slice): tendinosis (thin arrow, intermediate signal without a defect). Compare with the fluid in the subacromial bursa (thick arrow).', MR('4.16', '106')),
       fig('scopy-sh-mr4_17', 'Sagittal oblique T2: a partial-thickness tear (arrow) on a background of tendinosis.', MR('4.17', '106')),
       fig('scopy-sh-mr4_18', 'Coronal oblique T2 of the left shoulder: a high-grade partial-thickness tear (arrow).', MR('4.18', '107')),
       link('/topic/scopy-labrum-mri-guide', 'Labrum, SLAP, HAGL and pulley on MRI', 'Arthrogram pictures of the labrum')
