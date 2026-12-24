@@ -442,6 +442,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-compl-vte', 'VTE and Fat Embolism', [
       ['trauma-t-vte', 'VTE and fat embolism: risk, prophylaxis, diagnosis', 'TESS and TRiP(cast), prophylaxis algorithm by risk group, Wells and D-dimer, Gurd criteria', 'trauma-vte-fat-embolism-guide']
+    ]),
+    cat('trauma-compl-crps', 'CRPS', [
+      ['trauma-t-crps', 'Complex regional pain syndrome', 'Budapest criteria, mimics to exclude, early movement, desensitisation, amputation caution', 'trauma-crps-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [

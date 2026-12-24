@@ -29,6 +29,7 @@ export const TRAUMA_REFS: Reference[] = [
   RG(20, 'Principles of nerve injuries and their management', 'Hems TEJ'),
   RG(21, 'Limb amputation after trauma', 'Penn-Barwell JG, Kendrew JM, McVie JL, Sargeant ID, Rowlands TK'),
   RG(26, 'Venous thromboembolism in patients with skeletal trauma', 'Schneider PS'),
+  RG(27, 'Complex regional pain syndrome', 'Frölke JP, Boersma E'),
   RG(28, 'Perioperative pain management of fractures', 'Miller A, Flanagan CD, Mir H'),
   RG(29, 'Osteomyelitis and other orthopaedic infections', 'Panteli M, Giannoudis PV'),
   RG(30, 'Principles of nonunion and bone defect treatment', 'Ricci WM, Ollivere BJ'),

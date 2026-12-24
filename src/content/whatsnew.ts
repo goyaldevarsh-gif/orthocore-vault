@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-crps', date: '2026-12-24', kind: 'New topic', title: 'CRPS after fracture', text: 'Budapest criteria, mimics to exclude, early movement and active treatment, from Rockwood ch. 27.', topic: 'trauma-crps-guide' },
   { id: 'whatsnew-trauma-vte', date: '2026-12-24', kind: 'New topic', title: 'VTE and fat embolism', text: 'TESS and TRiP(cast) scores, prophylaxis algorithm by risk group, DVT diagnosis and treatment points, fat embolism criteria.', topic: 'trauma-vte-fat-embolism-guide' },
   { id: 'n-2026-12-24-scopy-b50', date: '2026-12-24', kind: 'New topic', title: 'Outer corner: Kim view and single sling', text: 'New part on the corner surgery page: LaPrade tunnel and angle numbers, the single fibular sling, rehab and fibular tunnel problems, beside the AANA chapter.' },
   { id: 'whatsnew-trauma-malunion', date: '2026-12-24', kind: 'New topic', title: 'Malunion', text: 'How to assess a malunion (MAD, CORA, four deformity types) and choose osteotomy and fixation, from Rockwood ch. 31.', topic: 'trauma-malunion-guide' },
