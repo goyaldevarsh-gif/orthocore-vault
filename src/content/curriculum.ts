@@ -571,12 +571,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-slap', 'SLAP repair', 'No biceps, under 90 degrees, week 8 and 12 goals', 'rehab-path-slap-guide'],
       ['rehab-t-path-bankart', 'Anterior stabilisation (Bankart)', 'External rotation limits by week', 'rehab-path-bankart-guide'],
       ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
-      ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide']
+      ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide'],
+      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
       ['rehab-t-path-pcl', 'PCL reconstruction', 'Locked brace, quadriceps, 0 to 60 degrees', 'rehab-path-pcl-guide'],
-      ['rehab-t-path-pfps', 'Patellofemoral pain', 'Hip, trunk and quadriceps together', 'rehab-path-patellofemoral-guide']
+      ['rehab-t-path-pfps', 'Patellofemoral pain', 'Hip, trunk and quadriceps together', 'rehab-path-patellofemoral-guide'],
+      ['rehab-t-path-ankle', 'Lateral ankle sprain', 'Early motion, balance, peroneals', 'rehab-path-ankle-sprain-guide']
     ]),
     cat('rehab-path-spine', 'Spine', [
       ['rehab-t-spine-disc', 'Lumbar discectomy and decompression', 'Walk now, 2 to 6 week limits, no corset', 'rehab-spine-discectomy-guide'],

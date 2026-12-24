@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rehab-b7', date: '2026-12-24', kind: 'New topic', title: 'Rehab: UCL reconstruction and ankle sprain', text: 'Elbow UCL reconstruction (brace arc, motion by week 6, no early external rotation) and lateral ankle sprain (early motion, balance, peroneal training).', topic: 'rehab-path-ucl-guide' },
   { id: 'trauma-approach-d', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for pelvis and acetabulum', text: 'Symphysis, SI joint, ilioinguinal and posterior acetabular approaches with 19 figures; sciatic, femoral nerve, bladder dangers.', topic: 'trauma-t-approach-d' },
   { id: 'trauma-approach-c', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for wrist and scaphoid', text: 'Dorsal, volar, volar and dorsolateral scaphoid with 20 figures and nerve/artery dangers.', topic: 'trauma-t-approach-c' },
   { id: 'trauma-approach-b', date: '2026-12-24', kind: 'New topic', title: 'New: approaches for elbow and forearm', text: 'Posterior with olecranon osteotomy, medial, anterolateral, radial head, Henry, ulna and posterior radius, with 30+ figures.', topic: 'trauma-t-approach-b' },
