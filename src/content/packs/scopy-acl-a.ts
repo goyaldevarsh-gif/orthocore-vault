@@ -1,7 +1,8 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, RANDELLI_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, KIM_FIG, RANDELLI_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
+const K9 = (f: string, pg: string) => KIM_FIG(9, 'Kim JM, Kim JG', f, pg);
 const R22 = (f: string, pg: string) => RANDELLI_FIG(22, 'Menetrey J, Cavaignac E, Tscholl P', f, pg);
 const A24 = (f: string, pg: string) => AANA_KNEE_FIG(24, 'Abrutyn DA, Kurzweil PR', f, pg);
 const A25 = (f: string, pg: string) => AANA_KNEE_FIG(25, 'Richmond JC, Maher JR, Dasti UR', f, pg);
@@ -228,7 +229,7 @@ export const scopyAclSingle = pack({
   id: 'scopy-acl-single-bundle-guide', title: 'ACL Reconstruction: Tunnels, Passage and Fixation', place: 'scopyKneeAcl', updated: '2026-12-23',
   summary: 'The standard anatomic single-bundle operation: scope first, find the footprint, tibial and femoral tunnels, pass the graft, tension and fix it, with monitor images and the rehabilitation in the sources',
   aliases: ['ACL reconstruction', 'single bundle ACL', 'anatomic ACL', 'femoral tunnel', 'tibial tunnel', 'medial portal technique', 'anteromedial portal drilling', 'transtibial technique', 'graft passage', 'graft tensioning', 'interference screw', 'suspensory fixation', 'notchplasty', 'ACL footprint', 'lateral intercondylar ridge', 'resident ridge', 'bifurcate ridge', 'graft tunnel mismatch', 'ACL rehab'],
-  badges: ['AANA Knee ch. 25', 'Atlas ch. 3', 'DeLee & Drez ch. 98'],
+  badges: ['AANA Knee ch. 25', 'Atlas ch. 3', 'DeLee & Drez ch. 98', 'Kim ch. 9'],
   basis: 'AANA Knee ch. 25 (Richmond, Maher, Dasti) · Atlas of Knee Arthroscopy ch. 3 · DeLee & Drez ch. 98',
   tagline: 'Put the tunnels where the native ACL was. Find the footprint first, drill the femur only when you are sure, and fix the graft with the knee in the position your plan says.',
   stats: [
@@ -267,8 +268,9 @@ export const scopyAclSingle = pack({
     ['Fixing the graft without thinking about tension', 'Atlas ch. 3: too little tension leaves it slack, and too much brings stiffness and poor healing.', 'Pretension on the table, cycle the knee, and fix in the planned position.']
   ],
   from: 'Richmond JC, Maher JR, Dasti UR, AANA Knee ch. 25; Prejbeanu R, Vermesan D, Atlas ch. 3; Niska JA et al, DeLee & Drez ch. 98.',
-  refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98'],
+  refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98', 'kim-2021-ch9'],
   verify: [
+    'Remnant preservation: Kim ch. 9 says clinical results are not shown to be better than removing the remnant (meta-analyses: similar stability) and that it can block the view of the femoral footprint, so it should be done by experienced surgeons. Single-centre studies it quotes are mixed on proprioception and tunnel widening. AANA ch. 25 does not describe it. We show it as an option, not a recommendation.',
     'The position for graft fixation differs: AANA ch. 25 (pearl 5) says fix in full extension with high tension. Atlas ch. 3 says about 30° with an 8 kg pull. AANA ch. 26 fixes the two bundles at 0° and 20–30°. AANA ch. 27 fixes the tibial side in full extension. We show all.',
     'AANA ch. 25 and ch. 27 describe the authors’ preferred devices. We use neutral wording. Look at the device manual for the exact steps.',
     'The brace and rehabilitation advice differs between the sources. See the table. DeLee ch. 98 covers rehabilitation in more detail. That will be used on the rehabilitation page.',
@@ -310,6 +312,21 @@ export const scopyAclSingle = pack({
         ['Medial portal', 'Better footprint and graft angle (Atlas ch. 3). Needs 110–120° and a low portal (AANA Knee ch. 25). Cartilage and nerve are at risk in a cadaver study with high and low flexion (Atlas ch. 3).'],
         ['Transtibial', 'Cannot reach the native footprint without a more posterior tibial tunnel. Grafts end up more vertical and rotational control is poorer (Atlas ch. 3).']
       ], 'Source: Atlas ch. 3; AANA Knee ch. 25.')
+    ] },
+    { id: 'kim-remnant', title: 'Outside-in and remnant saving (Kim)', blocks: [
+      quickFig('scopy-kim9_11', 'Final view after reconstruction with the remnant saved. (a) The probe marks the remnant (arrowhead) and (b) the new graft (arrow) lying beside it.', K9('11', '99')),
+      table('Outside-in with remnant saving: Kim ch. 9 beside AANA ch. 25', ['Point', 'AANA ch. 25 first', 'Kim ch. 9 (Kim JM, Kim JG)'], [
+        ['Remnant', 'Described without leaving a stump in place.', 'If a thick stump is left on the femur, trim it only a little and open the tibial stump for the guide. Either leave it in place around the graft or stitch it to the graft or a second tunnel.'],
+        ['Femoral tunnel', 'Medial portal or outside-in.', 'Outside-in with a retrograde cutter. Guide pin 60° to a line at right angles to the femur axis and 20° to the epicondylar axis, then ream a pilot first. Tunnel often longer than with the medial portal and less risk of back-wall blowout.'],
+        ['Tibial tunnel', 'Guide at the footprint.', 'Guide at the centre of the footprint: where the midline of the tibial spines meets the line between the front of the two menisci. Pin angle 45° to 55°, about 1 cm above the pes anserinus. Protect the reamer tip with a curette.'],
+        ['Fixation', 'Several devices.', 'Femur: suspensory button or screw. Tibia: screw, plus the graft tails tied round a washer at 10° to 15° of flexion.'],
+        ['Downside', 'Not stated.', 'Sharp bend of the graft at the femoral tunnel mouth (MRI signal worry, clinical meaning unclear), and an extra lateral incision.']
+      ], 'Source: AANA Knee ch. 25; Kim ch. 9. We leave the brand name of the cutter out.'),
+      facts(
+        ['Why bother with a remnant: it holds nerve endings for position sense around the attachments, and it contains stem-type cells in animal work.', 'Kim ch. 9. Theory, not proof.'],
+        ['Results: stability (KT, Lachman, pivot shift) is the same with or without remnant saving in the meta-analyses quoted. Some trials show better hop or position sense, others no difference. One quoted study found less tibial tunnel widening at 24 months, another found none.', 'Kim ch. 9, quoting Lee, Hong, Naraoka and others. We did not open them.'],
+        ['If the stump blocks the view of the femoral footprint, use an extra far medial portal to pull it aside, or a 70° scope from the back, or a trans-septal portal.', 'Kim ch. 9.']
+      )
     ] },
     { id: 'fixchoose', title: 'Which fixation', blocks: [
       table('Choosing the fixation', ['Graft', 'Fixation described', 'Source'], [
