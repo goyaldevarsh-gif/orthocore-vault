@@ -2255,6 +2255,22 @@ export const REFERENCES: Reference[] = [
     citation: 'Faulkner ND, Driscoll MD, Getelman MH. Arthroscopic Hill-Sachs remplissage. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 10, pp. 107–121.'
   },
   {
+    id: 'aana-shoulder-ch13', short: 'AANA Shoulder, ch. 13', kind: 'textbook', year: 2016,
+    citation: 'Shaffer B, Mantell M. Arthroscopic bony Bankart repair. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 13, from p. 147.'
+  },
+  {
+    id: 'aana-shoulder-ch16', short: 'AANA Shoulder, ch. 16', kind: 'textbook', year: 2016,
+    citation: 'Sugaya H. Arthroscopic anterior glenoid bone block stabilization. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 16, from p. 189.'
+  },
+  {
+    id: 'aana-shoulder-ch17', short: 'AANA Shoulder, ch. 17', kind: 'textbook', year: 2016,
+    citation: 'Gupta A, LaFosse L. Arthroscopic Latarjet stabilization. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 17, from p. 199.'
+  },
+  {
+    id: 'delee-4e-ch48', short: 'DeLee & Drez, ch. 48 (multidirectional instability)', kind: 'textbook', year: 2015,
+    citation: 'Tokish JM. Multidirectional instability of the shoulder. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 48, from p. 532.'
+  },
+  {
     id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
     citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
   },
