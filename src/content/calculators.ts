@@ -49,6 +49,9 @@ export interface Calculator {
   topic?: string;
   /** Measurement diagrams shown above the inputs. */
   figures?: { src: string; caption: string; credit: string }[];
+  /** Optional filing override in the Tools page (see docs/TOOLS.md). */
+  area?: 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'general';
+  tag?: string;
 }
 
 /** Groups on the Trauma tools side of the Tools page; the others belong to arthroplasty. */
@@ -578,6 +581,7 @@ const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => b
 import { EXTRA_CALCULATORS } from './calculators-extra';
 import { JOINT_CALCULATORS } from './calculators-joint';
 import { SPORTS_CALCULATORS } from './calculators-sports';
+import { REHAB_CALCULATORS } from './calculators-rehab';
 const CORE_CALCULATORS: Calculator[] = [
   {
     id: 'mess', title: 'Mangled Extremity Severity Score (MESS)', sub: 'Salvage or amputation discussion in severe limb trauma', group: 'trauma',
@@ -982,7 +986,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));

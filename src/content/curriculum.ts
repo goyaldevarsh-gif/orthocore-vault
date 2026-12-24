@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -422,6 +422,28 @@ export const CURRICULUM: CurriculumSection[] = [
       ['sports-t-rehab-knee', 'Knee rehab: ACL, meniscus, MCL, PCL, patellofemoral', 'What each needs and the return criteria DeLee prints', 'sports-rehab-knee-guide'],
       ['sports-t-rehab-shoulder', 'Shoulder and elbow rehab: protected ranges after repair', 'Cuff, SLAP, anterior and posterior repair, elbow brace', 'sports-rehab-shoulder-elbow-guide'],
       ['sports-t-rehab-ankle', 'Ankle rehab after sprain', 'Evertors, calf, single leg, balance and perturbation', 'sports-rehab-ankle-guide']
+    ])
+  ] },
+  { id: 'rehab-foundations', group: 'rehab', no: '01', title: 'Foundations of Rehabilitation', icon: 'Accessibility', categories: [
+    cat('rehab-principles', 'Principles, phases and orders', [
+      ['rehab-t-phases', 'Phases of rehabilitation: acute to return to activity', 'Four phases, the goals of each, and the rule for joint function', 'rehab-phases-guide'],
+      ['rehab-t-principles', 'Principles: muscle inhibition, stiffness, cartilage, kinetic chain', 'Why the quadriceps shuts down, how a stiff joint forms, what to protect', 'rehab-principles-guide'],
+      ['rehab-t-orders', 'Writing the rehab order: motion and weight bearing', 'Active, assisted, passive; non, toe-touch, partial, full; arc and brace', 'rehab-orders-guide'],
+      ['rehab-t-modalities', 'Ice, electrical stimulation, ultrasound, laser: what each does', 'Cryotherapy, TENS, muscle stimulation, iontophoresis, laser, ultrasound', 'rehab-modalities-guide']
+    ]),
+    cat('rehab-gait', 'Gait, aids and assessment', [
+      ['rehab-t-gait', 'Gait: normal cycle, limps and what causes them', 'Stance and swing, antalgic, lurch, drop foot, steppage', 'rehab-gait-guide'],
+      ['rehab-t-power', 'Muscle power grading and the rehab visit', 'Grade 0 to 5, how to test, what to record each visit', 'rehab-assess-guide']
+    ])
+  ] },
+  { id: 'rehab-exercises', group: 'rehab', no: '02', title: 'Exercise Library', icon: 'Dumbbell', categories: [
+    cat('rehab-ex-upper', 'Upper limb', [
+      ['rehab-t-ex-shoulder', 'Shoulder exercises by purpose', 'Dumbbell routines, cuff, scapular retraction and protraction, dynamic training', 'rehab-ex-shoulder-guide'],
+      ['rehab-t-ex-elbow', 'Elbow, forearm and wrist exercises', 'Flexors, extensors, forearm rotation, wrist, rhythmic stabilisation', 'rehab-ex-elbow-guide']
+    ]),
+    cat('rehab-ex-lower', 'Lower limb', [
+      ['rehab-t-ex-knee', 'Knee exercises by purpose', 'Activation, squats, single-leg, hamstring and glute, balance', 'rehab-ex-knee-guide'],
+      ['rehab-t-ex-ankle', 'Ankle exercises by purpose', 'Band and cuff, calf, single-leg, balance and perturbation', 'rehab-ex-ankle-guide']
     ])
   ] }
 ];
