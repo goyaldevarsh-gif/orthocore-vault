@@ -124,12 +124,9 @@ describe('hip', () => {
     const r = hipCoverage({ ...heads, E: [{ x: 700 + 100, y: 600 - 100 * Math.tan(rad(35)) }], tear: [{ x: 700, y: 600 }], tearO: [{ x: 300, y: 600 }] });
     expect(parseFloat(r.rows.find((x) => x.label.startsWith('Sharp'))!.value)).toBeCloseTo(35, 5);
   });
-  it('neck-shaft angle', () => {
-    // shaft vertical; neck goes up and medially at 130 degrees from the shaft's proximal direction
+  it('neck-shaft angle: neck 50 degrees from the shaft pointing up reads 130', () => {
     const c = { x: 600, y: 300 };
-    const dir = { x: Math.sin(rad(130)), y: -Math.cos(rad(130)) * -1 }; // from neck midpoint to head, 130 deg from up
-    void dir;
-    const toHead = { x: -Math.sin(rad(130)), y: -Math.cos(rad(130)) }; // unit, 130 deg from (0,-1); medial = -x for this limb
+    const toHead = { x: -Math.sin(rad(50)), y: -Math.cos(rad(50)) }; // up and medial (to the left for this hip)
     const nm = { x: c.x - toHead.x * 80, y: c.y - toHead.y * 80 };
     const perp = { x: -toHead.y, y: toHead.x };
     const r = neckShaft({ head: ring(c, 50), neck: [{ x: nm.x + perp.x * 20, y: nm.y + perp.y * 20 }, { x: nm.x - perp.x * 20, y: nm.y - perp.y * 20 }], sh1: [{ x: 700, y: 600 }], sh2: [{ x: 700, y: 1000 }] });
@@ -188,5 +185,50 @@ describe('protocol data', () => {
   it('every row carries a source and a normal range', () => {
     const r = kneeAlignment({ hip: ring({ x: 500, y: 100 }, 40), knee: [{ x: 500, y: 1000 }], ankle: [{ x: 500, y: 1900 }], fmed: [{ x: 600, y: 1000 }], flat: [{ x: 400, y: 1000 }], tmed: [{ x: 600, y: 1000 }], tlat: [{ x: 400, y: 1000 }] }, ctx);
     for (const row of r.rows) { expect(row.src.length).toBeGreaterThan(10); expect(row.normal.length).toBeGreaterThan(5); }
+  });
+});
+
+import { DEMOS, SAMPLE_IMAGES } from './samples.generated';
+describe('demos: the landmarks drawn into the practice films give the angles they were built with', () => {
+  const run = (id: string) => {
+    const d = DEMOS[id]; const p = PROTOCOLS.find((x) => x.id === id)!;
+    const mm = d.cal ? d.cal.mm / Math.hypot(d.cal.taps[0][0] - d.cal.taps[1][0], d.cal.taps[0][1] - d.cal.taps[1][1]) : null;
+    const taps = Object.fromEntries(Object.entries(d.taps).map(([k, v]) => [k, v.map(([x, y]) => ({ x, y }))]));
+    return { p, rows: p.compute(taps, { mm, params: d.params ?? {} }).rows, mm };
+  };
+  const num = (rows: { label: string; value: string }[], start: string) => parseFloat(rows.find((r) => r.label.startsWith(start))!.value);
+  it('every demo covers every required step and names a real film', () => {
+    for (const p of PROTOCOLS) {
+      const d = DEMOS[p.id]; expect(d, p.id).toBeTruthy(); expect(SAMPLE_IMAGES[d.sample], p.id).toBeTruthy();
+      expect(existsSync(`public/${SAMPLE_IMAGES[d.sample].src}`)).toBe(true);
+      for (const s of p.steps) if (!s.optional) expect(d.taps[s.id]?.length, `${p.id}/${s.id}`).toBe(s.taps ?? 1);
+      expect(run(p.id).rows.length, p.id).toBeGreaterThan(0);
+    }
+  });
+  it('calibration marker gives 0.5 mm per pixel', () => { expect(run('hip-coverage').mm).toBeCloseTo(0.5, 6); });
+  it('hip coverage: centre-edge 30, Tonnis 6, Sharp 38', () => {
+    const { rows } = run('hip-coverage');
+    expect(num(rows, 'Centre-edge')).toBeCloseTo(30, 0); expect(num(rows, 'Tonnis')).toBeCloseTo(6, 0); expect(num(rows, 'Sharp')).toBeCloseTo(38, 0);
+  });
+  it('neck-shaft 128', () => { expect(num(run('neck-shaft').rows, 'Femoral neck')).toBeCloseTo(128, 0); });
+  it('leg length: left of image 12 mm short; offsets 37 and 40 mm', () => {
+    const { rows } = run('lld-offset');
+    expect(rows[0].value).toContain('12.0 mm'); expect(rows[0].value).toContain('left of the image');
+    expect(rows[1].value).toContain('37.0 mm and 40.0 mm');
+  });
+  it('knee alignment: mLDFA 88, MPTA 86, cut angle 6, varus', () => {
+    const { rows } = run('knee-alignment');
+    expect(num(rows, 'mLDFA')).toBeCloseTo(88, 0); expect(num(rows, 'MPTA')).toBeCloseTo(86, 0); expect(num(rows, 'Femoral anatomical')).toBeCloseTo(6, 0);
+    expect(rows[0].value).toContain('varus'); expect(rows[0].flag).toBe('in');
+  });
+  it('tibial slope 7 and patella height in range, tilt 4', () => {
+    expect(num(run('tibial-slope').rows, 'Posterior')).toBeCloseTo(7, 0);
+    const ph = run('patellar-height').rows; for (const r of ph) expect(['in', 'out']).toContain(r.flag);
+    expect(num(ph, 'Insall')).toBeGreaterThan(0.8); expect(num(ph, 'Insall')).toBeLessThan(1.3);
+    expect(num(run('patellar-tilt').rows, 'Patellar tilt')).toBeCloseTo(4, 0);
+  });
+  it('templating demos give cut levels and cup size', () => {
+    const k = run('template-tka').rows; expect(k.find((r) => r.label.startsWith('Distal femoral resection'))!.value).toMatch(/mm and/);
+    const t = run('template-tha').rows; expect(t[0].value).toContain('58.0 mm');
   });
 });

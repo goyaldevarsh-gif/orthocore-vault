@@ -1614,3 +1614,19 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 .star-grid small { color: var(--muted); overflow-wrap: anywhere; }
 .star-open { display: block; margin-top: 8px; color: #fff; font-weight: 700; text-decoration: underline; }
 .star-btn.on svg { color: #d98e04; fill: #d98e04; stroke: #d98e04; }
+.xr-stepper { list-style: none; display: flex; gap: 4px; padding: 0; margin: 0 0 12px; font-size: .74rem; color: var(--muted); }
+.xr-stepper li { flex: 1; display: grid; justify-items: center; gap: 3px; text-align: center; }
+.xr-stepper li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1.5px solid var(--border); font-weight: 700; }
+.xr-stepper li.on { color: var(--navy); font-weight: 700; }
+.xr-stepper li.on span { background: var(--teal); border-color: var(--teal); color: #fff; }
+.xr-stepper li.past span { background: var(--teal-d); border-color: var(--teal-d); color: #fff; }
+.xr-now { border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 14%, transparent); }
+.xr-now .h2 small { font-weight: 500; color: var(--muted); font-size: .72em; display: block; }
+.xr-next { display: grid; gap: 2px; padding: 10px 12px; margin: 8px 0; border-radius: 12px; background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
+.xr-big { font-size: .76rem; font-weight: 700; color: var(--teal-d); text-transform: uppercase; letter-spacing: .04em; }
+.xr-next b { font-size: 1.12rem; color: var(--navy); }
+.xr-demo { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #f59e0b 14%, var(--surface)); font-size: .92rem; }
+.xr-pulse { animation: xrp 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes xrp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.xr-card details { margin-top: 8px; }
+.xr-card details summary { cursor: pointer; color: var(--teal-d); font-weight: 650; min-height: 32px; }
