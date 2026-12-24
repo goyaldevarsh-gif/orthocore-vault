@@ -108,6 +108,8 @@ export const VIDEOS: Video[] = [
   { id: 'eats-bankart', title: 'Knotless Bankart repair with all-suture anchors', by: 'Lacheta L et al., 2019', source: ARTH, url: pmc('6624186'), access: 'free', note: 'Left shoulder, beach chair, three anchors, step by step', topics: ['scopy-instability-repair-guide'] },
   { id: 'eats-slap2', title: 'Repair of a type II SLAP lesion in an overhead athlete', by: 'Stetson WB et al., 2019', source: ARTH, url: pmc('6714522'), access: 'free', note: 'Right shoulder viewed from behind', topics: ['scopy-slap-guide'] },
   { id: 'eats-slap-anchor', title: 'Type II SLAP repair with suture anchors', by: 'Hamula M et al., 2017', source: ARTH, url: pmc('5766350'), access: 'free', note: 'Lateral position; landmarks drawn first', topics: ['scopy-slap-guide'] },
+  { id: 'eats-biceps-supra', title: 'Suprapectoral biceps tenodesis, arthroscopic', by: 'Pratte T et al., 2022', source: ARTH, url: pmc('9520008'), access: 'free', note: 'Narrated, four portals, right shoulder', topics: ['scopy-biceps-guide'] },
+  { id: 'eats-biceps-length', title: 'Biceps tenodesis at the right length and tension', by: 'Rao AJ et al., 2017', source: ARTH, url: pmc('5709792'), access: 'free', note: 'Left shoulder, lateral position', topics: ['scopy-biceps-guide'] },
   { id: 'yt-ebraheim-lachman', title: 'Lachman test for ACL injury', by: 'Nabil Ebraheim, MD (University of Toledo)', source: 'YouTube', url: 'https://www.youtube.com/watch?v=tf2xBJZFcg4', access: 'free', note: 'Found by search, not played: YouTube cannot be opened from our build environment. Title and channel are as the listing shows them.', topics: ['scopy-ligament-exam-guide'] },
   { id: 'yt-ebraheim-pivot', title: 'Pivot shift test: everything you need to know', by: 'Nabil Ebraheim, MD (University of Toledo)', source: 'YouTube', url: 'https://www.youtube.com/watch?v=cy20eA9qTlM', access: 'free', note: 'Found by search, not played: YouTube cannot be opened from our build environment. Title and channel are as the listing shows them.', topics: ['scopy-ligament-exam-guide'] },
   { id: 'yt-dold-lachman-pivot', title: 'The ACL-deficient knee exam: Lachman and pivot-shift tests', by: 'Andrew Dold, MD, orthopaedic surgeon', source: 'YouTube', url: 'https://www.youtube.com/watch?v=PpHa2DPi1Vo', access: 'free', note: 'Found by search, not played: YouTube cannot be opened from our build environment. Title and channel are as the listing shows them.', topics: ['scopy-ligament-exam-guide'] },
@@ -152,6 +154,7 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'scopy', title: 'Rotator cuff repair', ids: ['eats-rc-doublerow', 'eats-rc-pasta'] },
   { joint: 'scopy', title: 'Bankart repair', ids: ['eats-bankart'] },
   { joint: 'scopy', title: 'SLAP repair', ids: ['eats-slap2', 'eats-slap-anchor'] },
+  { joint: 'scopy', title: 'Biceps tenodesis', ids: ['eats-biceps-supra', 'eats-biceps-length'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
   { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
 ];

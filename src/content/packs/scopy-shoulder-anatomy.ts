@@ -121,7 +121,8 @@ export const scopyShoulderAnatomy = pack({
       link('/topic/scopy-shoulder-stability-guide', 'How the shoulder stays stable and moves'),
       link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The bursa and arch as seen at arthroscopy'),
       link('/topic/scopy-subscapularis-guide', 'Subscapularis tears: find, classify, repair', 'The front of the cuff on the monitor'),
-      link('/topic/scopy-slap-guide', 'SLAP lesions: repair or tenodesis', 'Types, decision and repair')
+      link('/topic/scopy-slap-guide', 'SLAP lesions: repair or tenodesis', 'Types, decision and repair'),
+      link('/topic/scopy-biceps-guide', 'Biceps tenotomy and tenodesis', 'When to cut, when to fix, and how')
     ] }
   ]
 });
@@ -408,7 +409,8 @@ export const scopyShoulderPain = pack({
       link('/topic/scopy-biceps-slap-exam-guide', 'Biceps, SLAP and AC examination'),
       link('/topic/scopy-subacromial-guide', 'Subacromial space: entry, bursa, decompression', 'The arthroscopic view of the space under the acromion'),
       link('/topic/scopy-subscapularis-guide', 'Subscapularis tears: find, classify, repair', 'The front of the cuff on the monitor'),
-      link('/topic/scopy-slap-guide', 'SLAP lesions: repair or tenodesis', 'Types, decision and repair')
+      link('/topic/scopy-slap-guide', 'SLAP lesions: repair or tenodesis', 'Types, decision and repair'),
+      link('/topic/scopy-biceps-guide', 'Biceps tenotomy and tenodesis', 'When to cut, when to fix, and how')
     ] },
     { id: 'examine', title: 'Look, feel, move', blocks: [
       facts(
