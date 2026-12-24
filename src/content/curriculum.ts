@@ -307,6 +307,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-olecranon', 'Olecranon fracture', 'Mayo, tension band, plate', 'trauma-olecranon-guide'],
       ['trauma-t-elbow-disl', 'Elbow dislocation and terrible triad', 'Reduction, coronoid, ligaments', 'trauma-elbow-dislocation-guide']
     ]),
+    cat('trauma-forearm', 'Forearm', [
+      ['trauma-t-fa-ring', 'Forearm injuries: Galeazzi, Essex-Lopresti, radial shaft', 'Six patterns, DRUJ, Henry approach', 'trauma-forearm-ring-guide'],
+      ['trauma-t-both-bones', 'Both-bones fracture, night stick, forearm compartment syndrome', 'Two incisions, radial bow, fasciotomy', 'trauma-both-bones-guide'],
+      ['trauma-t-monteggia', 'Monteggia fracture-dislocation', 'Bado, PUDA, ulna first', 'trauma-monteggia-guide']
+    ]),
     cat('trauma-wrist', 'Wrist and carpus', [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
       ['trauma-t-dr-frac', 'Distal radius fracture: patterns and decisions', 'Colles, Smith, Barton, stability', 'trauma-dr-fracture-guide'],
