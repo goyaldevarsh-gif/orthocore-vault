@@ -77,6 +77,7 @@ export const scopyAcJoint = pack({
         ['VI', 'Clavicle pushed down under the coracoid. Rare. Tingling in the arm can occur', 'Surgery if medically fit']
       ], 'Source: AANA The Shoulder ch. 7 and 8.'),
       remember(['I II sling, III think, IV V VI operate', 'The plan in one line.']),
+      link('/topic/trauma-ac-joint-guide', 'AC joint injury in casualty', 'First care and the open options (trauma section)'),
       link('/topic/scopy-subacromial-guide', 'The subacromial space', 'Arthroscopic decompression and the bursa'),
       link('/topic/scopy-shoulder-pain-guide', 'The painful shoulder', 'Where the AC joint fits in the exam')
     ] },
