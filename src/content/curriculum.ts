@@ -351,6 +351,10 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-knee-dis', 'Knee dislocation and ligament injuries', 'Reduce, popliteal artery, Schenck, ACL, PCL, collaterals, tibial spine, meniscus', 'trauma-knee-dislocation-guide'],
       ['trauma-t-extensor', 'Quadriceps and patellar tendon rupture', 'Straight leg raise, ultrasound, repair, brace', 'trauma-extensor-mechanism-guide'],
       ['trauma-t-patella', 'Patellar fracture and dislocation', 'Tension band, patellectomy, MPFL, Q angle', 'trauma-patella-guide']
+    ]),
+    cat('trauma-tibia', 'Tibia', [
+      ['trauma-t-plateau', 'Tibial plateau fracture', 'Schatzker, three columns, CT, approaches, plates', 'trauma-tibial-plateau-guide'],
+      ['trauma-t-tib-shaft', 'Tibial shaft fracture: cast, nail, plate', 'Reduction, compartments, nailing steps, proximal and distal', 'trauma-tibial-shaft-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
