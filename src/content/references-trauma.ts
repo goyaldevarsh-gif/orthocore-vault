@@ -53,5 +53,6 @@ export const TRAUMA_REFS: Reference[] = [
   MC(23, 'Principles of paediatric trauma'),
   MC(24, 'Upper limb paediatric trauma'),
   MC(25, 'Lower limb paediatric trauma'),
+  { id: 'koval-hof6', short: 'Handbook of Fractures 6e', kind: 'textbook', year: 2020, citation: 'Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Wolters Kluwer; 2020.' },
   AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
 ];

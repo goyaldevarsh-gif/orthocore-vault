@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(8, 'Shoulder girdle', fig, page);
@@ -48,7 +48,7 @@ export const traumaClavicle = pack({
   ],
   from: 'McRae 4e ch. 8.',
   refs: ['mcrae4-c8'],
-  verify: ['ATLS is not among our sources.', 'Only McRae 4e ch. 8 was used. Indications for surgery are described as contentious.'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 8 and Handbook of Fractures 6e ch. 11 were used. Surgical indications are contentious; differences are in the last section.'],
   parts: [
     { id: 'classify', title: 'Classification and X-rays', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-cl-robinson', 'Robinson (Edinburgh) classification of clavicle fractures: location (1, 2, 3), A undisplaced and B displaced, with joint involvement or comminution.', C('8.9', '134')),
@@ -84,6 +84,16 @@ export const traumaClavicle = pack({
         ['Symptomatic malunion', 'Bone spike (rucksack users): excise the spike. Ptosis ache: unclear indication'],
         ['Wound problems', 'Poor soft-tissue cover over plates']
       ], 'Courtesy: McRae 4e ch. 8, Complications.')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Classification', 'Allman: group I middle 80%, II distal 15% (types I, IIA, IIB, III), III proximal 5%', 'Robinson (Edinburgh) with the same location shares'],
+        ['Cephalad tilt view', '30°', '20°'],
+        ['Sling versus figure-of-eight', 'Sling gives the same results with more comfort and fewer skin problems; immobilise 4 to 6 weeks', 'Sling for comfort only; no strapping; move early'],
+        ['Surgery indications', 'Accepted: open, neurovascular compromise, tenting. Debated: over 100% displacement, comminution (Z), shortening over 1 to 2 cm', 'Open, tenting or skin breakdown, severe shortening, severe comminution, symptomatic non-union'],
+        ['Non-union', '0.1% to 13%; 85% in the middle third; risks include open wound, displacement, interposition, primary ORIF', '10% with non-operative care'],
+        ['Distal type II', 'Higher non-union; some authors fix all, others accept healing if ends touch', 'Lateral third 3B has higher non-union']
+      ], KOVAL_CH(11, 'Clavicle Fractures'))
     ] }
   ]
 });
@@ -132,7 +142,7 @@ export const traumaAcJoint = pack({
   ],
   from: 'McRae 4e ch. 8.',
   refs: ['mcrae4-c8'],
-  verify: ['ATLS is not among our sources.', 'Only McRae 4e ch. 8 was used. Grade III treatment is described as controversial.'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 8 and Handbook of Fractures 6e ch. 12 were used. Grade III is controversial; the two books differ on grades I and II (last section).'],
   parts: [
     { id: 'grades', title: 'Grades', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-ac-fix', 'Acromioclavicular joint stabilisation: A, Rockwood grade V injury. B, fixation with a hook plate. C, suspensory device.', C('8.15', '142')),
@@ -162,6 +172,15 @@ export const traumaAcJoint = pack({
         ['Anterior: reassurance, collar and cuff, early active movement.', 'McRae ch. 8.'],
         ['Posterior: closed reduction under anaesthesia with a bolster between the scapulae; reduction forceps through stab incisions; open stabilisation with sutures or tendon allograft if it fails. Avoid wires.', 'McRae ch. 8.']
       )
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Grades I and II', 'I: rest 7 to 10 days; II: sling 1 to 2 weeks, no heavy activity for 6 weeks. More than 50% remain symptomatic long term', 'Invariably heal, usually excellent function; a small number need late surgery'],
+        ['Grade III', 'Non-operative for inactive or recreational patients; consider surgery for young active patients and overhead labourers; avoid repair in contact athletes', 'Controversial; little evidence that surgery improves function'],
+        ['Grades IV to VI', 'Open reduction and coracoclavicular repair or reconstruction; no level 1 evidence', 'More likely to need stabilisation'],
+        ['Stress views', 'CC interspace 25% to 100% wider in III and 100% to 300% in V', 'Not routine; do not change management'],
+        ['Sternoclavicular', 'Only 3% of shoulder girdle dislocations; medial clavicle physis fuses at 25 to 30 years so many are physeal injuries', 'Under 25 may be transphyseal fracture (Salter-Harris 2)']
+      ], KOVAL_CH(12, 'Acromioclavicular and Sternoclavicular Joint Injuries'))
     ] }
   ]
 });

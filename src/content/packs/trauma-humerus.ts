@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(9, 'Humerus', fig, page);
@@ -48,7 +48,7 @@ export const traumaProxHumerus = pack({
   ],
   from: 'McRae 4e ch. 9.',
   refs: ['mcrae4-c9'],
-  verify: ['ATLS is not among our sources.', 'Only McRae 4e ch. 9 was used. Rockwood and AO chapters on the proximal humerus were not yet read for this page.'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 9 and Handbook of Fractures 6e ch. 15 were used. Rockwood and AO chapters were not yet read. Differences are in the last section.'],
   parts: [
     { id: 'anatomy', title: 'Anatomy and blood supply', refs: ['mcrae4-c9'], blocks: [
       fig('tr-ph-osteo', 'Osteology of the proximal humerus: head, anatomical neck, greater and lesser tuberosities, bicipital groove, surgical neck, deltoid tuberosity. The four parts: 1 head, 2 greater tuberosity, 3 lesser tuberosity, 4 shaft.', C('9.1', '160')),
@@ -115,6 +115,18 @@ export const traumaProxHumerus = pack({
         ['Avascular necrosis', 'Often an asymptomatic X-ray finding; arthroplasty if the head collapses'],
         ['Stiff shoulder', 'Common; early movement; stretching or distension arthrogram if it persists']
       ], 'Courtesy: McRae 4e ch. 9, Complications.')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c9'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Share of fractures', '4% to 5% of all fractures; 85% nondisplaced; 2:1 female', '5% of adult fractures; most stable'],
+        ['Neer part', 'Displaced if over 1 cm or 45°', 'Same'],
+        ['Greater tuberosity', 'Operate if displaced over 5 to 10 mm (5 mm superior translation) or it may impinge or not unite', 'Tuberosity displaced over 1 cm is a relative indication'],
+        ['Early movement', 'Pendulum and passive motion at 7 to 10 days; active at 6 weeks; resistive 6 to 12 weeks', 'Pendular from day 1; active at about 6 weeks when united'],
+        ['Elderly displaced', 'Reverse shoulder replacement preferred; hemiarthroplasty has fallen out of favour in the elderly', 'Hemiarthroplasty or reverse replacement both named'],
+        ['Four-part', 'Osteonecrosis 4% to 35%; valgus-impacted does well with ORIF', 'Segmental necrosis; head collapse may need arthroplasty'],
+        ['Complications', 'Vascular injury 5% to 6% (axillary artery); plexus 6%; explore a complete axillary nerve injury not improving in 2 to 3 months', 'Axillary and musculocutaneous nerve risks listed; no figures given'],
+        ['MRI', 'Not usually needed; only for cuff integrity', 'CT or CTA for complex fractures or vascular doubt']
+      ], KOVAL_CH(15, 'Proximal Humerus Fractures'))
     ] }
   ]
 });
@@ -163,7 +175,7 @@ export const traumaHumeralShaft = pack({
   ],
   from: 'McRae 4e ch. 9.',
   refs: ['mcrae4-c9'],
-  verify: ['ATLS is not among our sources.', 'Only McRae 4e ch. 9 was used.'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 9 and Handbook of Fractures 6e ch. 16 were used; differences are in the last section.'],
   parts: [
     { id: 'first', title: 'Emergency department and immobilisation', refs: ['mcrae4-c9'], blocks: [
       quickFig('tr-hs-immob', 'Humeral shaft immobilisation: A, U-slab. B, hanging cast. C, functional brace.', C('9.19', '175')),
@@ -208,6 +220,16 @@ export const traumaHumeralShaft = pack({
         ['Malunion', 'Usually functionally irrelevant']
       ], 'Courtesy: McRae 4e ch. 9, Complications.'),
       p('Long head of biceps rupture: attritional in the elderly (often relieves pain) or traumatic in weight-lifters. The Popeye sign is a bulging muscle belly in the mid-arm. Check the distal biceps insertion and test for a subscapularis tear (belly press). Collar and cuff for comfort (McRae ch. 9).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c9'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Share and open rate', '3% to 5% of fractures; 2% to 10% open', 'Under 5% open'],
+        ['Acceptable alignment', '10° anterior, 25° varus, 10° valgus, up to 3 cm bayonet apposition', 'Up to 30° in any direction and 3 cm shortening'],
+        ['Non-operative share', 'Over 90%; brace at least 8 weeks or until union', 'About 90%; average union 9 weeks'],
+        ['Initial splint', 'Coaptation splint or hanging cast, brace after 1 to 2 weeks; sling can cause varus', 'U-slab, hanging cast rarely, brace from presentation'],
+        ['Surgery indications', 'Also floating elbow, bilateral, brachial plexus injury, segmental, pathological, intra-articular, obesity', 'Open, multiple trauma, vascular, severe displacement, segmental, intra-articular'],
+        ['Radial nerve', 'Found 14 to 15 cm above the lateral epicondyle; palsy after manipulation is a controversial indication', 'Palsy at presentation: observe 3 to 4 months; evolving or after surgery: explore']
+      ], KOVAL_CH(16, 'Humeral Shaft Fractures'))
     ] }
   ]
 });
