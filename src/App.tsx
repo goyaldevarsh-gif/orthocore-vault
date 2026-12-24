@@ -22,6 +22,7 @@ import { ProfilePage, TeamPage } from './pages/Team';
 import { WelcomePage } from './pages/Welcome';
 import { AiPage } from './pages/Ai';
 import { WhatsNewPage } from './pages/WhatsNew';
+import PreviewHome from './pages/PreviewHome';
 import { FinderPage, FinderResultPage } from './pages/Finder';
 
 export function App() {
@@ -30,6 +31,7 @@ export function App() {
       <Routes>
         <Route element={<Shell />}>
           <Route index element={<HomePage />} />
+          <Route path="preview-home" element={<PreviewHome />} />
           <Route path="explore" element={<ExplorePage />} />
           <Route path="curriculum" element={<OverviewPage />} />
           <Route path="section/:id" element={<SectionPage />} />
