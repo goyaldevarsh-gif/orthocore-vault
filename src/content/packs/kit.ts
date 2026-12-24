@@ -81,6 +81,7 @@ const PLACE = {
   rehabExLower: ['Exercise Library / Lower limb', 'Rehab'],
   rehabPathUpper: ['Rehab by Region and Pathology / Upper limb', 'Rehab'],
   rehabPathLower: ['Rehab by Region and Pathology / Lower limb', 'Rehab'],
+  rehabPathFracture: ['Rehab by Region and Pathology / Fractures', 'Rehab'],
   sportsScores: ['Key Scores and Tests / Knee scores and change', 'Sports'],
   sportsOnfield: ['Concussion and On-Field Emergencies / Recognise and act', 'Sports'],
   sportsInject: ['Injections and Medicines / Choose and evidence', 'Sports'],

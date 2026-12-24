@@ -490,6 +490,16 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
       ['rehab-t-path-pcl', 'PCL reconstruction', 'Locked brace, quadriceps, 0 to 60 degrees', 'rehab-path-pcl-guide'],
       ['rehab-t-path-pfps', 'Patellofemoral pain', 'Hip, trunk and quadriceps together', 'rehab-path-patellofemoral-guide']
+    ]),
+    cat('rehab-path-fracture', 'Fractures', [
+      ['rehab-t-fx-clavicle', 'Clavicle fracture', 'Sling for comfort, early movement', 'rehab-fx-clavicle-guide'],
+      ['rehab-t-fx-prox-humerus', 'Proximal humerus fracture', 'Pendular day 1, active at week 6', 'rehab-fx-prox-humerus-guide'],
+      ['rehab-t-fx-distal-radius', 'Distal radius fracture', 'Cast care, free fingers, week-1 review', 'rehab-fx-distal-radius-guide'],
+      ['rehab-t-fx-hip', 'Hip fracture', 'Full weight-bearing after most operations', 'rehab-fx-hip-guide'],
+      ['rehab-t-fx-femoral-shaft', 'Femoral shaft fracture', 'Load by pattern, physiotherapy from 2 weeks', 'rehab-fx-femoral-shaft-guide'],
+      ['rehab-t-fx-tibial-plateau', 'Tibial plateau fracture', 'Hinged brace, non-weight-bearing', 'rehab-fx-tibial-plateau-guide'],
+      ['rehab-t-fx-tibial-shaft', 'Tibial shaft fracture', 'Nail or plate, cast plan', 'rehab-fx-tibial-shaft-guide'],
+      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide']
     ])
   ] }
 ];

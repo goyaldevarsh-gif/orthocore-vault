@@ -8,8 +8,9 @@ const OVERRIDE = 'These are the weeks printed in one chapter. The operating surg
 
 
 type Row = [string, string, string];
-interface Path {
-  id: string; title: string; place: 'rehabPathUpper' | 'rehabPathLower'; summary: string; aliases: string[]; tagline: string;
+export interface Path {
+  id: string; title: string; place: 'rehabPathUpper' | 'rehabPathLower' | 'rehabPathFracture';
+  badge?: string; basis?: string; from?: string; refs?: string[]; summary: string; aliases: string[]; tagline: string;
   stats: [string, string, 'ok' | 'warn' | 'op' | 'info', string][];
   look: [string, string][]; act: [string, string][]; flags: [string, string][]; numbers: string[];
   key: [string, string][]; avoid: string[]; allow: string[];
@@ -18,28 +19,28 @@ interface Path {
   tableRows?: { cap: string; head: string[]; rows: string[][] };
 }
 
-const mk = (x: Path): Pack => pack({
+export const mk = (x: Path): Pack => pack({
   id: x.id, title: x.title, place: x.place, updated: '2026-12-24', summary: x.summary, aliases: x.aliases,
-  badges: ['DeLee & Drez ch. 37'], basis: 'DeLee & Drez 4e ch. 37 (Johnson, Paine), the protocol text for this condition and Tables 37-2 to 37-10', tagline: x.tagline,
+  badges: [x.badge ?? 'DeLee & Drez ch. 37'], basis: x.basis ?? 'DeLee & Drez 4e ch. 37 (Johnson, Paine), the protocol text for this condition and Tables 37-2 to 37-10', tagline: x.tagline,
   stats: x.stats, look: x.look, act: x.act, flags: x.flags, numbers: x.numbers, key: x.key,
   glance: [
     cards('At a glance', ['ShieldCheck', 'Allowed early', x.allow.join('; '), 'ok'], ['Ban', 'Avoid first', x.avoid.join('; '), 'warn']),
     dodont(x.allow.slice(0, 3), x.avoid.slice(0, 3))
   ],
-  mistakes: x.mistakes, from: BOOK, refs: ['delee-4e-ch37', 'delee-4e-ch36'],
-  verify: [OVERRIDE, ...x.verify],
+  mistakes: x.mistakes, from: x.from ?? BOOK, refs: x.refs ?? ['delee-4e-ch37', 'delee-4e-ch36'],
+  verify: [x.from ? 'The operating surgeon\u2019s plan overrides every week and limit on this page.' : OVERRIDE, ...x.verify],
   parts: [
     { id: 'now', title: 'What do I prescribe now?', blocks: [
       quickFig(x.fig[0], x.fig[1], x.fig[2]),
-      ifthen('Phase by phase', x.phases, 'Our reading of DeLee & Drez ch. 37.'),
+      ifthen('Phase by phase', x.phases, x.from ? 'Our reading of the McRae and Handbook text cited in each row.' : 'Our reading of DeLee & Drez ch. 37.'),
       how(['Name the operation or condition and the week', 'Find the row above.'], ['Write the order', 'Motion type and arc, weight-bearing term (see Rehab orders).'], ['Pick exercises', 'Use the exercise menu: one from each group, by the weak muscle.'], ['Set the review', 'Review at the week the next restriction lifts.'])
     ], more: [
-      ...(x.tableRows ? [table(x.tableRows.cap, x.tableRows.head, x.tableRows.rows, 'Source: DeLee & Drez ch. 37.')] : []),
+      ...(x.tableRows ? [table(x.tableRows.cap, x.tableRows.head, x.tableRows.rows, x.from ? 'Source: as cited in this page.' : 'Source: DeLee & Drez ch. 37.')] : []),
       ...(x.facts ? [facts(...x.facts)] : []),
       ...x.links.map(([to, l, sub]) => link(to, l, sub))
     ] },
     { id: 'tell', title: 'What to tell the patient', blocks: [
-      table('Allowed and avoided early', ['Allowed early', 'Avoid first'], [[x.allow.join('; '), x.avoid.join('; ')]], 'Source: DeLee & Drez ch. 37, this condition.'),
+      table('Allowed and avoided early', ['Allowed early', 'Avoid first'], [[x.allow.join('; '), x.avoid.join('; ')]], x.from ? 'Source: as cited in this page.' : 'Source: DeLee & Drez ch. 37, this condition.'),
       facts(...x.key)
     ] }
   ]
