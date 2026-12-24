@@ -363,8 +363,9 @@ export const scopyMeniscusRepair = pack({
     ['Using one method for every tear', 'Anterior horn tears are difficult with inside-out or all-inside, and outside-in was developed for them.', 'Choose by tear place, and have the other methods ready.']
   ],
   from: 'AANA Knee ch. 7 (Goodwillie, Myers, Sgaglione); Atlas ch. 2 (Prejbeanu, Vermesan); Thaunat 2018; Abdelkafy 2024; ESSKA 2019.',
-  refs: ['aana-knee-ch7', 'delee-4e-ch96', 'atlas-knee-ch2', 'thaunat-allinside-2018', 'abdelkafy-2024', 'esska-meniscus-2019'],
+  refs: ['aana-knee-ch7', 'delee-4e-ch96', 'atlas-knee-ch2', 'thaunat-allinside-2018', 'abdelkafy-2024', 'esska-meniscus-2019', 'kim-2021-ch16'],
   verify: [
+    'PRP: Kim ch. 16 calls it promising but unproven, ESSKA 2019 does not recommend it. AANA ch. 7 does not list it, only PRFM as an option. All three are shown.',
     'The two videos (Thaunat 2018 and Abdelkafy 2024) are NC-ND, so we use their text and link to the video only. We reproduce no figure from them.',
     'AANA ch. 7 says vertical mattress sutures are strongest. We did not find a head-to-head trial in the sources we opened.',
     'Fibrin clot: AANA ch. 7 lists it as an option, and ESSKA 2019 finds only weak evidence for radial tears. We show both.',
@@ -409,7 +410,11 @@ export const scopyMeniscusRepair = pack({
       fig('scopy-k-7_9', 'A prepared fibrin clot (A), and the clot during insertion and in its final position (B, C).', A7('7-9', '99')),
       facts(
         ['Notch microfracture, fibrin clot and PRFM are described as augmentations.', 'AANA Knee ch. 7.'],
-        ['Rasping: unclear. Needling: not supported. Fibrin clot: weak evidence for radial tears. PRP and cells: not recommended.', 'ESSKA 2019.']
+        ['Rasping: unclear. Needling: not supported. Fibrin clot: weak evidence for radial tears. PRP and cells: not recommended.', 'ESSKA 2019.'],
+        ['Kim ch. 16 (Bae), shown beside the two sources above: abrasion at the junction with the synovium, notch microfracture or drilling makes bleeding so the clot sticks. An outside clot can also be made and placed in the repair. With a same-sitting ACL reconstruction, healing is expected without any additive.', 'Kim ch. 16. AANA and ESSKA come first.'],
+        ['Kim ch. 16 calls PRP and stem cells promising from case reports and small series, but limited by cost, time and equipment. It says more studies are needed to show they beat a clot, abrasion or microfracture. ESSKA 2019 goes further and does not recommend PRP.', 'Kim ch. 16; ESSKA 2019.'],
+        ['Radial tear: only 2 to 4 sutures fit, so holding strength is a worry. Kim advises no weight on the leg for 4 to 6 weeks. A fibrin clot may help a lateral radial tear in the white-white or red-white zone.', 'Kim ch. 16, the author’s view.'],
+        ['Horizontal tear in a young patient with good tissue: repair is stronger than partial meniscectomy in the lab, and vertical sutures with a clot or PRP have healed in small series. But the complication rate is higher than for meniscectomy, and knots can scuff cartilage when passed through front portals.', 'Kim ch. 16 (quoting Shanmugaraj for the complication rate). We did not open that paper.']
       )
     ], more: [pearl('Augmentation is optional. A good reduction and a stable repair matter more than any additive.')] },
     { id: 'after', title: 'After the repair', blocks: [

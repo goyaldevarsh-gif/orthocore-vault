@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b43', date: '2026-12-24', kind: 'New topic', title: 'Meniscus repair: Kim view on augmentation', text: 'Repair page now shows the Kim book on fibrin clot, PRP and stem cells, radial and horizontal tears, beside AANA and ESSKA 2019, with the differences noted.' },
   { id: 'whatsnew-trauma-paeds-b', date: '2026-12-24', kind: 'New topic', title: 'Child forearm, hip and femur', text: 'Child forearm and wrist (cast or flexible nail, Monteggia, buckle), child hip (Delbet, slipped epiphysis) and child femoral shaft (spica, nails, plate by age), with 30 sourced figures and Handbook cross-checks.', topic: 'trauma-paeds-forearm-guide' },
   { id: 'rehab-b2', date: '2026-12-24', kind: 'New topic', title: 'Rehab: what to advise, shoulder and knee', text: 'Two pages for the doctor: restrictions and goals by week after cuff, SLAP, anterior and posterior shoulder surgery, and ACL, PCL and anterior knee pain, with the exercise cards to prescribe.', topic: 'rehab-path-shoulder-guide' },
   { id: 'n-2026-12-24-scopy-b42', date: '2026-12-24', kind: 'New topic', title: 'Remplissage page: humeral head defect options (ESSKA)', text: 'New part: how big is too big (depth ratio, 3.9 mm, 20 to 40% of the head), and which operation fits, from humeroplasty and remplissage to allograft, resurfacing and arthroplasty, beside the AANA glenoid-track view.' },
