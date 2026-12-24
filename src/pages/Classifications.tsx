@@ -4,28 +4,29 @@ import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';
 import { CLASSIFICATIONS, CLASSIFICATION_GROUPS, CLASSIFICATION_MAP, type ClsFigure } from '../content/classifications';
 import { TRAUMA_GROUPS } from '../content/classifications-trauma';
+import { SCOPY_GROUPS } from '../content/classifications-scopy';
 import { ZoomFigure } from '../components/Interactive';
 import { Icon } from '../components/Icon';
 import { TOPIC_MAP, isVisibleTopic } from '../content';
 
-const JOINT_LABEL = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', trauma: 'Trauma' } as const;
-type Filter = 'all' | 'knee' | 'hip' | 'trauma';
-type J = 'knee' | 'hip' | 'both' | 'trauma';
+const JOINT_LABEL = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', trauma: 'Trauma', scopy: 'Arthroscopy' } as const;
+type Filter = 'all' | 'knee' | 'hip' | 'trauma' | 'scopy';
+type J = 'knee' | 'hip' | 'both' | 'trauma' | 'scopy';
 
 /** ☰ → Tools → Classifications: every grade on one screen, with what it changes for surgery. */
 export function ClassificationsPage() {
   const [q] = useSearchParams();
-  const [f, setF] = useState<Filter>(q.get('j') === 'trauma' ? 'trauma' : 'all');
-  const show = (j: J) => f === 'all' || (f === 'trauma' ? j === 'trauma' : j === 'both' || j === f);
+  const [f, setF] = useState<Filter>(q.get('j') === 'trauma' ? 'trauma' : q.get('j') === 'scopy' ? 'scopy' : 'all');
+  const show = (j: J) => f === 'all' || (f === 'trauma' || f === 'scopy' ? j === f : j === 'both' || j === f);
   return (
     <div className="page">
-      <PageHead back eyebrow="Clinical tools" title="Classifications" sub="Knee and hip arthroplasty, and trauma. Tap one to see every grade and what it changes." />
+      <PageHead back eyebrow="Clinical tools" title="Classifications" sub="Knee and hip arthroplasty, trauma and arthroscopy. Tap one to see every grade and what it changes." />
       <div className="segmented small" role="group" aria-label="Joint">
-        {(['all', 'knee', 'hip', 'trauma'] as Filter[]).map((k) => (
-          <button key={k} className={f === k ? 'on' : ''} aria-pressed={f === k} onClick={() => setF(k)}>{k === 'all' ? 'All' : k === 'knee' ? 'Knee' : k === 'hip' ? 'Hip' : 'Trauma'}</button>
+        {(['all', 'knee', 'hip', 'trauma', 'scopy'] as Filter[]).map((k) => (
+          <button key={k} className={f === k ? 'on' : ''} aria-pressed={f === k} onClick={() => setF(k)}>{k === 'all' ? 'All' : k === 'knee' ? 'Knee' : k === 'hip' ? 'Hip' : k === 'scopy' ? 'Scopy' : 'Trauma'}</button>
         ))}
       </div>
-      {[...CLASSIFICATION_GROUPS, ...TRAUMA_GROUPS].map((g) => {
+      {[...CLASSIFICATION_GROUPS, ...TRAUMA_GROUPS, ...SCOPY_GROUPS].map((g) => {
         const list = CLASSIFICATIONS.filter((c) => c.group === g && show(c.joint));
         if (!list.length) return null;
         return (

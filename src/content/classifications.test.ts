@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CLASSIFICATIONS, CLASSIFICATION_GROUPS } from './classifications';
 import { TRAUMA_GROUPS } from './classifications-trauma';
+import { SCOPY_GROUPS } from './classifications-scopy';
 import { REF_MAP, TOPIC_MAP } from '.';
 
 describe('classifications', () => {
@@ -8,7 +9,7 @@ describe('classifications', () => {
     const ids = CLASSIFICATIONS.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const c of CLASSIFICATIONS) {
-      expect([...CLASSIFICATION_GROUPS, ...TRAUMA_GROUPS], c.id).toContain(c.group);
+      expect([...CLASSIFICATION_GROUPS, ...TRAUMA_GROUPS, ...SCOPY_GROUPS], c.id).toContain(c.group);
       expect(c.refs.length, c.id).toBeGreaterThan(0);
       for (const r of c.refs) expect(REF_MAP[r], `${c.id} → ${r}`).toBeTruthy();
       if (c.topic) expect(TOPIC_MAP[c.topic], `${c.id} topic`).toBeTruthy();
