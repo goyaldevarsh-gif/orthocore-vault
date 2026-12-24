@@ -436,6 +436,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-compl-infection', 'Fracture Infection', [
       ['trauma-t-fri', 'Fracture-related infection and osteomyelitis', 'FRI criteria, Cierny-Mader, organisms, antibiotics, surgery options', 'trauma-fracture-infection-guide']
+    ]),
+    cat('trauma-compl-malunion', 'Malunion', [
+      ['trauma-t-malunion', 'Malunion: assess, CORA, osteotomy, fixation', 'Four deformity types, CORA, opening/closing/dome/clamshell, acute vs gradual', 'trauma-malunion-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
