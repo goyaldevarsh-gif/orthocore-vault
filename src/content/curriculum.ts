@@ -331,6 +331,10 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-pelvis', 'Pelvis and acetabulum', [
       ['trauma-t-pelvic-ring', 'Pelvic ring fractures: classify, stabilise, fix', 'Young and Burgess, Tile, Denis, packing, fixation', 'trauma-pelvic-ring-guide'],
       ['trauma-t-acetabulum', 'Acetabular fractures: Judet views, classification, approach', 'Columns, spur sign, operate or not, Stoppa, Kocher-Langenbeck', 'trauma-acetabulum-guide']
+    ]),
+    cat('trauma-hip', 'Hip', [
+      ['trauma-t-hip-fx', 'Hip fracture: neck, trochanteric, subtrochanteric', 'Garden, Evans, replace or fix, DHS or nail, TAD', 'trauma-hip-fracture-guide'],
+      ['trauma-t-hip-dis', 'Hip dislocation, femoral head and periprosthetic fractures', 'Reduction, Pipkin, dislocated THR, Vancouver', 'trauma-hip-dislocation-guide']
     ])
   ] }
 ];
