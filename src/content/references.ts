@@ -2271,6 +2271,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Tokish JM. Multidirectional instability of the shoulder. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 48, from p. 532.'
   },
   {
+    id: 'delee-4e-ch49', short: 'DeLee & Drez, ch. 49 (SLAP tears)', kind: 'textbook', year: 2015,
+    citation: 'Weber SC. SLAP tears. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine: Principles and Practice. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 49, from p. 543.'
+  },
+  {
+    id: 'aana-shoulder-ch25', short: 'AANA Shoulder, ch. 25', kind: 'textbook', year: 2016,
+    citation: 'Romeo AA, Chalmers PN, Mellano CR. Arthroscopic superior labral anteroposterior repair. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 25, pp. 297–311.'
+  },
+  {
     id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
     citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
   },
