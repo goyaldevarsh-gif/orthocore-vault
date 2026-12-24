@@ -5,5 +5,7 @@ import { rehabGait, rehabAssess, rehabRom } from './rehab-gait';
 import { rehabExShoulder, rehabExElbow, rehabExKnee, rehabExAnkle } from './rehab-exercises';
 import { REHAB_PATH_PACKS } from './rehab-pathology';
 import { REHAB_FRACTURE_PACKS } from './rehab-fractures';
+import { REHAB_SPINE_HIP_PACKS } from './rehab-spine-hip';
+import { REHAB_AIDS_PACKS } from './rehab-aids';
 
-export const REHAB_PACKS: Pack[] = [rehabPhases, rehabPrinciples, rehabOrders, rehabModalities, rehabGait, rehabAssess, rehabRom, rehabExShoulder, rehabExElbow, rehabExKnee, rehabExAnkle, ...REHAB_PATH_PACKS, ...REHAB_FRACTURE_PACKS];
+export const REHAB_PACKS: Pack[] = [rehabPhases, rehabPrinciples, rehabOrders, rehabModalities, rehabGait, rehabAssess, rehabRom, rehabExShoulder, rehabExElbow, rehabExKnee, rehabExAnkle, ...REHAB_PATH_PACKS, ...REHAB_FRACTURE_PACKS, ...REHAB_SPINE_HIP_PACKS, ...REHAB_AIDS_PACKS];

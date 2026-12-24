@@ -19,6 +19,17 @@ export interface Checklist {
 
 export const CHECKLISTS: Checklist[] = [
   {
+    id: 'rehab-bedridden-checklist', title: 'Bedridden patient: daily care', sub: 'Skin, turning, surface, hygiene. For the carer to tick', joint: 'rehab', area: 'general', tag: 'Rehabilitation',
+    sections: [
+      { title: 'Skin, twice a day', items: ['Whole skin checked, including the back, buttocks and heels', 'Red areas pressed for 3 seconds: does the redness stay?', 'No lying on a red area', 'Pain at any spot noted'] },
+      { title: 'Turning', items: ['Turned every 2 hours by day and every 4 to 6 hours at night', 'Lying at 30\u00b0 tilt (right side, back, left side)', 'Patient lifted, not dragged', 'Head of bed no higher than 30\u00b0 unless breathing or feeding needs it', 'Not left on a bedpan longer than needed', 'No tubes or objects under the patient'] },
+      { title: 'Surface and sitting', items: ['Pressure-reducing mattress in use if at risk', 'Mattress not in direct contact with the skin', 'No heating pad or hot water bottle on the skin', 'Sitting out: feet supported, no more than 30 minutes without relief'] },
+      { title: 'Cleanliness and body care', items: ['Skin clean and dry; cleaned at once after soiling', 'Barrier product used with incontinence', 'Bath, mouth care, clean clothes and linen, nails', 'Fluids and fibre; bowel pattern noted'] },
+      { title: 'Call the doctor', items: ['Skin broken or a red area that stays red', 'Fever, cough or new breathing trouble', 'Urine problems', 'The carer cannot cope'] }
+    ],
+    refs: ['palliative-pu-2023', 'lee-2025-bedridden'], check: ['Items restate the guideline for caregivers (Indian J Palliat Care 2023, Tables 3 and 4) and Lee, Singapore Med J 2025. Turning times have no proven best value; they follow the guideline. The treating doctor adjusts them.']
+  },
+  {
     id: 'rehab-phase-check', title: 'Ready for the next rehab phase?', sub: 'Goals of each phase from DeLee & Drez; tick before you move on', joint: 'rehab', area: 'general', tag: 'Rehabilitation',
     sections: [
       { title: 'Leaving the acute phase', items: ['Pain and inflammation are down', 'Motion is advancing within the surgeon\u2019s limits', 'Effects of immobilisation are limited (no new stiffness)', 'The patient knows the restrictions', 'The surgeon\u2019s week for the next step has been reached'] },

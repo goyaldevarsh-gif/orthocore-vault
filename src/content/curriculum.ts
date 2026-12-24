@@ -511,6 +511,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-pcl', 'PCL reconstruction', 'Locked brace, quadriceps, 0 to 60 degrees', 'rehab-path-pcl-guide'],
       ['rehab-t-path-pfps', 'Patellofemoral pain', 'Hip, trunk and quadriceps together', 'rehab-path-patellofemoral-guide']
     ]),
+    cat('rehab-path-spine', 'Spine', [
+      ['rehab-t-spine-disc', 'Lumbar discectomy and decompression', 'Walk now, 2 to 6 week limits, no corset', 'rehab-spine-discectomy-guide'],
+      ['rehab-t-spine-fusion', 'Spinal fusion and disc replacement', '12 weeks for fusion; neck rehab from 4 to 6 weeks', 'rehab-spine-fusion-guide']
+    ]),
+    cat('rehab-path-hip', 'Hip', [
+      ['rehab-t-hip-arthro', 'Hip arthroscopy (FAI, labral repair)', 'Brace 2 weeks, gluteus medius, jog at week 12', 'rehab-hip-arthroscopy-guide'],
+      ['rehab-t-hip-tha', 'Total hip replacement', 'Phases, exit criteria and the precautions evidence', 'rehab-hip-tha-guide']
+    ]),
     cat('rehab-path-fracture', 'Fractures', [
       ['rehab-t-fx-clavicle', 'Clavicle fracture', 'Sling for comfort, early movement', 'rehab-fx-clavicle-guide'],
       ['rehab-t-fx-prox-humerus', 'Proximal humerus fracture', 'Pendular day 1, active at week 6', 'rehab-fx-prox-humerus-guide'],
@@ -520,6 +528,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rehab-t-fx-tibial-plateau', 'Tibial plateau fracture', 'Hinged brace, non-weight-bearing', 'rehab-fx-tibial-plateau-guide'],
       ['rehab-t-fx-tibial-shaft', 'Tibial shaft fracture', 'Nail or plate, cast plan', 'rehab-fx-tibial-shaft-guide'],
       ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide']
+    ])
+  ] },
+  { id: 'rehab-aids', group: 'rehab', no: '04', title: 'Aids and Bedridden Care', icon: 'Stethoscope', categories: [
+    cat('rehab-aids-walk', 'Walking aids and wheelchairs', [
+      ['rehab-t-aids-choose', 'Choosing an aid', 'Cane, crutch, walker, rollator, wheelchair', 'rehab-aids-choose-guide'],
+      ['rehab-t-aids-size', 'Setting the height', 'Wrist crease, armpit and olecranon rules', 'rehab-aids-size-guide']
+    ]),
+    cat('rehab-aids-bed', 'Bed care and pressure injury', [
+      ['rehab-t-bedridden', 'Caring for a bedridden patient', 'Turning, mattress, skin checks, when to refer', 'rehab-bedridden-guide']
     ])
   ] }
 ];
