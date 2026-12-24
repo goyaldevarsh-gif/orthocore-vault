@@ -10,7 +10,7 @@ export const scopyCornersSurgery = pack({
   id: 'scopy-corners-surgery-guide', title: 'Posterolateral and Medial Corner Surgery', place: 'scopyKneeLigament', updated: '2026-12-23',
   summary: 'When to treat the outer corner (PLC) and the inner corner (MCL and posteromedial), repair or reconstruct, the traps (varus knee, nerve, order of fixation) and rehabilitation',
   aliases: ['PLC reconstruction', 'posterolateral corner', 'FCL', 'popliteus', 'popliteofibular ligament', 'LaPrade', 'MCL reconstruction', 'posteromedial corner', 'POL', 'Stener lesion of the knee', 'valgus stress x-ray', 'varus stress x-ray', 'dial test', 'reverse pivot shift', 'peroneal nerve neurolysis', 'genu varus osteotomy', 'anteromedial rotatory instability'],
-  badges: ['AANA Knee ch. 32, 33', 'Atlas ch. 5', 'DeLee & Drez ch. 99'],
+  badges: ['AANA Knee ch. 32, 33', 'Atlas ch. 5', 'DeLee & Drez ch. 99', 'Kim ch. 15'],
   basis: 'AANA Knee ch. 32 (Johannsen, James, LaPrade) and ch. 33 (Blackman, Sousa, Levy) · Atlas ch. 5 · DeLee & Drez ch. 99',
   tagline: 'Grade I and II corner injuries heal in a brace. A complete (grade III) corner injury is reconstructed, and the corner must be fixed with the cruciates or they stretch.',
   stats: [
@@ -49,8 +49,10 @@ export const scopyCornersSurgery = pack({
     ['Repairing late', 'After about 3 weeks scar makes repair poor, and repair failed 28% more than reconstruction.', 'Reconstruct anatomically unless repair is clearly possible in the first 1–2 weeks.']
   ],
   from: 'Johannsen AM, James EW, LaPrade RF, AANA Knee ch. 32; Blackman AJ, Sousa PL, Levy BA, ch. 33; Vermesan D, Ramadani F, Atlas ch. 5; Petrigliano FA et al, DeLee & Drez ch. 99.',
-  refs: ['aana-knee-ch32', 'aana-knee-ch33', 'atlas-knee-ch5', 'delee-4e-ch99'],
+  refs: ['aana-knee-ch32', 'aana-knee-ch33', 'atlas-knee-ch5', 'delee-4e-ch99', 'kim-2021-ch15'],
   verify: [
+    'Kim ch. 15 gives the dial-test sign as more than 10° side-to-side, more outward turn at 30° only for an isolated corner injury, and at both angles for a corner plus PCL. AANA ch. 32 says some authors operate on 15°, and ch. 34 says 10 to 15°. Close, with different edges. AANA first.',
+    'Kim ch. 15 treats grade 1 and moderate grade 2 as conservative (Noyes found residual mild laxity after grade 2) and grade 3 as surgical. The author’s own preferred operation is the single fibular sling, not the full anatomic one in AANA ch. 32. Kim says whether a one-sling or a two-sling method is enough is debated.',
     'Dial test: ch. 32 says some authors operate on a 15° difference between legs; ch. 34 says a 10–15° difference at 30° means an isolated outer corner injury and a difference at 90° means a combined PCL injury; DeLee ch. 99 calls over 10° abnormal. We show all.',
     'The 3 mm valgus cut-off for inner corner reconstruction is the authors’ rule. They state that it has not been validated clinically.',
     'Atlas ch. 5 (LaPrade) uses two grafts (16 cm for the superficial MCL and 12 cm for the POL); ch. 33 uses one Achilles allograft with a bone block for the MCL and repairs the other structures. Both are shown.',
@@ -81,6 +83,20 @@ export const scopyCornersSurgery = pack({
         ['External rotation recurvatum', 'Severe injury, often with the ACL'],
         ['Reverse pivot shift', 'Outer corner; varies between normal knees, compare sides']
       ], 'Source: AANA Knee ch. 32 and 34; DeLee & Drez ch. 99.')
+    ] },
+    { id: 'kim-plc', title: 'Outer corner: the Kim view', blocks: [
+      table('Anatomic and single-sling reconstruction', ['Point', 'AANA ch. 32 first', 'Kim ch. 15 (Lee YS)'], [
+        ['Who operates', 'Grade III injuries and the combined cases.', 'Grade 1 and moderate grade 2 treated without surgery. Grade 3 is best treated with surgery. Noyes found mild laxity left after treated grade 2.'],
+        ['Anatomic method', 'Hockey-stick incision, free the peroneal nerve, find the popliteus attachment, anatomic tunnels, split Achilles allograft.', 'The same idea (LaPrade, 2004). Fibular head tunnel from the FCL point to the popliteofibular point, 7 mm. Tibial tunnel from the popliteal sulcus, 9 mm. Two femoral pins about 18.5 to 19 mm apart.'],
+        ['Fixation angles', 'Not given in the part we used.', 'FCL graft screwed with the knee in 20° of flexion and a valgus force. Tibial graft at 60° of flexion with a forward force on the tibia.'],
+        ['Single fibular sling', 'Not described.', 'The author’s choice. Two small incisions. Femoral pin 5 to 7 mm in front of and below the epicondyle. Isometry check: under 3 mm strain change. Grafts go under the IT band in a figure of eight. Preload about 20 cycles, then absorbable screws at neutral rotation and 70° of flexion.'],
+        ['Rehab', 'See the After surgery part.', 'With a PCL reconstruction: full extension 2 weeks, crutches as tolerated. With ACL plus PLC: motion from day 3 to 4. Progressive motion from 3 to 6 weeks. Brace off at 12 weeks.'],
+        ['Problems of a fibular tunnel', 'Peroneal nerve.', 'Fibular head fracture, peroneal nerve injury, infection, haematoma, stiffness, failure, hamstring weakness, hardware irritation. Reaming 6 mm or more needs care in a small fibular head.']
+      ], 'Source: AANA Knee ch. 32; Kim ch. 15 (Lee YS).'),
+      facts(
+        ['Exam extras in Kim: posterior translation a little up at 30° but near normal at 90° points to a corner injury with an intact PCL. If both are clearly up, think PCL plus corner. Loss of a firm end point with forward translation on Lachman in an intact ACL (pseudo-Lachman) hints at PCL or corner injury.', 'Kim ch. 15.'],
+        ['Reverse pivot shift: reduction of the subluxed lateral tibia at about 35 to 40°. Recurvatum test: measure heel height or hyperextension against the other side. Check the peroneal nerve first.', 'Kim ch. 15.']
+      )
     ] },
     { id: 'mcl', title: 'Inner corner (MCL and posteromedial)', blocks: [
       fig('scopy-pcl-33_1', 'Fluoroscopy of a right knee under valgus stress: the inner joint space opens widely, a combined MCL and posteromedial corner injury.', A33('33-1', '463')),

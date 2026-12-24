@@ -2352,6 +2352,10 @@ export const REFERENCES: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246/'
   },
   {
+    id: 'kim-2021-ch15', short: 'Kim (ed), Knee Arthroscopy, ch. 15 (posterolateral corner)', kind: 'textbook', year: 2021,
+    citation: 'Lee YS. Combined injury: posterolateral rotational injury. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 15, from p. 169.'
+  },
+  {
     id: 'kim-2021-ch12', short: 'Kim (ed), Knee Arthroscopy, ch. 12 (ACL rehab)', kind: 'textbook', year: 2021,
     citation: 'Kim JG, Lee DW. Rehabilitation and return to sports after anterior cruciate ligament reconstruction. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 12, pp. 133–148. doi:10.1007/978-981-15-8191-5_12'
   },
