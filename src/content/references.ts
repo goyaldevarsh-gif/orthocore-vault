@@ -2350,6 +2350,14 @@ export const REFERENCES: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246/'
   },
   {
+    id: 'kim-2021-ch10', short: 'Kim (ed), Knee Arthroscopy, ch. 10 (ALL)', kind: 'textbook', year: 2021,
+    citation: 'Delaloye J-R, Murar J, Pioger C, Franck F, Vieira TD, Sonnery-Cottet B. The role of anterolateral ligament reconstruction in anterior instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 10, pp. 105–119. doi:10.1007/978-981-15-8191-5_10'
+  },
+  {
+    id: 'kim-2021-ch11', short: 'Kim (ed), Knee Arthroscopy, ch. 11 (revision ACL)', kind: 'textbook', year: 2021,
+    citation: 'Park J-Y, Yoon KH. Revision anterior cruciate ligament reconstruction. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 11, pp. 125–131. doi:10.1007/978-981-15-8191-5_11'
+  },
+  {
     id: 'mri-ortho-ch1', short: 'MRI for Orthopaedic Surgeons, ch. 1', kind: 'textbook', year: 2010,
     citation: 'Obray RW, Beall DP, Reeder JD, Carrino JA, Fayad LM. Essentials of MRI physics and pulse sequences. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 1, pp. 3–16.'
   },

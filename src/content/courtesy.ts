@@ -15,6 +15,8 @@ export const AANA_KNEE_FIG = (ch: number, authors: string, fig: string, page: st
 export const AANA_SHOULDER_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Ryu RKN, Angelo RL, Abrams JS (eds). The Shoulder: AANA Advanced Arthroscopic Surgical Techniques (SLACK, 2016), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
 export const ATLAS_KNEE_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Prejbeanu R (ed). Atlas of Knee Arthroscopy (Springer, 2015), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;
 
+export const KIM_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Kim JG (ed). Knee Arthroscopy: An Up-to-Date Guide (Springer, 2021), chapter ${ch} (${authors}), Figure ${fig}, p. ${page}.`;
+
 export const MRIBOOK_FIG = (fig: string, page: string) => `Courtesy: Khanna AJ (ed). MRI for Orthopaedic Surgeons (Thieme, 2010), chapter 8, The Knee (Cascio BM, Khanna AJ, Glait SA, Cosgarea AJ, Johnson TS, Reeder JD), Figure ${fig}, p. ${page}.`;
 
 export const HKB_FIG = (page: string, where = 'Knee X-rays, Templating TKA') => `Courtesy: Parcells B. Hip & Knee Book (Arthroplasty Education Foundation, hipandkneebook.com), ${where}. Source: ${page}`;

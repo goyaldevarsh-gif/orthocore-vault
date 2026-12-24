@@ -1,6 +1,7 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, KIM_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
+const K11 = (f: string, pg: string) => KIM_FIG(11, 'Park J-Y, Yoon KH', f, pg);
 const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
 const A27 = (f: string, pg: string) => AANA_KNEE_FIG(27, 'Smith PA', f, pg);
 const A28 = (f: string, pg: string) => AANA_KNEE_FIG(28, 'Metzler AV, Brunkhorst J, Johnson DL', f, pg);
@@ -107,8 +108,8 @@ export const scopyAclRevision = pack({
   id: 'scopy-acl-revision-guide', title: 'Revision ACL Reconstruction', place: 'scopyKneeAcl', updated: '2026-12-23',
   summary: 'Why the first ACL failed, the work-up, hardware and tunnels, bone grafting and staging, the outside-in method, rehabilitation and the results to expect',
   aliases: ['revision ACL', 'failed ACL reconstruction', 'ACL graft failure', 'ACL re-rupture', 'tunnel widening', 'staged revision', 'bone grafting tunnel', 'hardware removal', 'outside-in ACL', 'tunnel convergence', 'retear ACL', 'ACL failure causes'],
-  badges: ['AANA Knee ch. 28', 'DeLee & Drez ch. 98', 'Atlas ch. 3'],
-  basis: 'AANA Knee ch. 28 (Metzler, Brunkhorst, Johnson) · DeLee & Drez ch. 98 · Atlas ch. 3',
+  badges: ['AANA Knee ch. 28', 'DeLee & Drez ch. 98', 'Atlas ch. 3', 'Kim 2021 ch. 11'],
+  basis: 'AANA Knee ch. 28 (Metzler, Brunkhorst, Johnson) · DeLee & Drez ch. 98 · Atlas ch. 3 · Kim, Knee Arthroscopy ch. 11 (Park, Yoon)',
   tagline: 'Find out why the first operation failed before you plan the second. Results are worse than the first time, so set the patient’s hopes honestly.',
   stats: [
     ['32%', 'of failures are a new injury, now the main cause', 'info', 'DeLee & Drez ch. 98. Past failures were mostly technical.'],
@@ -146,12 +147,13 @@ export const scopyAclRevision = pack({
     ['Overpromising', 'Return to play is about 60%, and results are worse than a first reconstruction.', 'Tell the patient before surgery. For some, a goal of daily-life stability is a success.']
   ],
   from: 'Metzler AV, Brunkhorst J, Johnson DL, AANA Knee ch. 28; Niska JA et al, DeLee & Drez ch. 98; Atlas ch. 3.',
-  refs: ['aana-knee-ch28', 'delee-4e-ch98', 'atlas-knee-ch3'],
+  refs: ['aana-knee-ch28', 'delee-4e-ch98', 'atlas-knee-ch3', 'kim-2021-ch11'],
   verify: [
     'The 16–17 mm tunnel limit, and one-stage versus two-stage bone grafting, are from AANA ch. 28 and are the authors’ rule. We found no other source.',
     'The failure causes are listed in two different ways: DeLee ch. 98 (biologic, technical, traumatic) and AANA ch. 28 (mostly non-anatomic technique and missed laxity). We show both.',
     'The senior author of ch. 28 uses the outside-in method for most revisions. Other methods are acceptable.',
-    'We did not open a source with a revision ACL failure rate from a registry. This is a gap.'
+    'We did not open a source with a revision ACL failure rate from a registry. This is a gap.',
+    'Kim ch. 11 gives a different tunnel rule from AANA ch. 28 (14 mm against 16 to 17 mm) and cites a newer study that favours one stage under 12 mm. All three numbers are shown in the Kim part. The Kim chapter quotes the MARS group for its failure groups and the 2.78 times higher re-rupture with allograft; we did not open MARS itself.'
   ],
   parts: [
     { id: 'why', title: 'Why did it fail', blocks: [
@@ -175,6 +177,26 @@ export const scopyAclRevision = pack({
         ['Graft: individualised. For athletes under 22 the authors use autograft. Allograft is useful in revision for its size and shorter surgery.', 'AANA Knee ch. 28.']
       ),
       fig('scopy-k-28_2', 'Portals for revision: a high and tight anterolateral (red), a central medial (yellow) and an accessory anteromedial (blue).', A28('28-2', '394'))
+    ] },
+    { id: 'kim', title: 'A fourth book: Kim 2021, side by side', refs: ['kim-2021-ch11'], blocks: [
+      p('Kim, Knee Arthroscopy (2021) ch. 11 agrees with the other books on the main plan: find the cause first, look at the tunnels on CT, and stage if the bone is lost. It differs on some numbers.'),
+      fig('scopy-kim11_2', '3D CT of the femur. (a) Very malpositioned tunnels: the femoral tunnel is too anterior (the tibial tunnel too posterior). (b) A new, divergent tunnel made to bypass the old ones.', K11('2', '128')),
+      table('Where the books differ', ['Point', 'AANA Knee ch. 28', 'Kim ch. 11'], [
+        ['One stage or two, by tunnel width', 'Bone graft and stage when the tunnel is wider than 16 to 17 mm', 'Usually one stage under 14 mm, two stages over 14 mm. A newer study (Yoon 2018, quoted by Kim) found better one-stage results when the tunnel was under 12 mm. The authors note the experts disagree.'],
+        ['Time to the second stage', 'About 6 months', '4 to 6 months, and check fusion on X-ray or CT first'],
+        ['Graft', 'Individual. Autograft for athletes under 22. Allograft is useful for its size.', 'Prefer autograft in young and active patients. In the MARS cohort re-rupture was 2.78 times higher with allograft. Avoid re-using the same graft type that failed.'],
+        ['Fixation', 'Ream up in small steps through biocomposite screws', 'Use stronger fixation than the first time. If the graft is only 2 to 3 mm smaller than the tunnel, add a big bone plug or an extra screw.'],
+        ['Well-placed old tunnel', 'Leave screws that do not block the new tunnels', 'Reuse it. If it is badly placed, drill a new divergent tunnel (outside-in or an accessory anteromedial portal). In between, choose a new tunnel with a bigger graft, or stage.'],
+        ['Other laxity', 'Treat the corners and the MCL', 'Also check alignment (consider high tibial osteotomy), a steep lateral posterior tibial slope, a deficient medial meniscus (repair, or consider a transplant) and the anterolateral complex (lateral tenodesis or ALL reconstruction can add rotational stability).']
+      ], 'AANA Knee ch. 28 (Metzler, Brunkhorst, Johnson); Kim, Knee Arthroscopy ch. 11 (Park, Yoon).'),
+      facts(
+        ['Failure groups from the MARS study as Kim quotes it: traumatic, technical and biologic. A too-front femoral tunnel is the most common technical problem. It is tight in flexion and loose in extension.', 'Kim ch. 11.'],
+        ['A tibial tunnel too far forward can hit the notch roof. One too far back gives a vertical graft.', 'Kim ch. 11.'],
+        ['Imaging: standing AP, lateral at 30 degrees, PA at 45 degrees, skyline, stress views and long films. 3D CT is the best way to measure the tunnel. MRI shows the graft, menisci and cartilage.', 'Kim ch. 11.'],
+        ['Kim ch. 11 uses flexible reamers in all revisions, to avoid hyperflexing the knee when preparing the femur.', 'Kim ch. 11 (one senior author).']
+      ),
+      fig('scopy-kim11_3', 'CT of tunnel widening. (a) Femoral tunnel. (b) Tibial tunnel.', K11('3', '129')),
+      pearl('If an old tunnel is well placed, use it. If it is far off, drill a new one beside it. The hard case is the old tunnel that is nearly right.')
     ] },
     { id: 'after', title: 'After surgery and results', blocks: [
       facts(
