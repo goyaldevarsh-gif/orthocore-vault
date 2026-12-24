@@ -8,13 +8,25 @@ export interface Checklist {
   id: string;
   title: string;
   sub: string;
-  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports';
+  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports' | 'rehab';
+  /** Optional filing override in the Tools page (see docs/TOOLS.md). */
+  area?: 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'general';
+  tag?: string;
   sections: { title: string; items: string[] }[];
   refs: string[];
   check?: string[];
 }
 
 export const CHECKLISTS: Checklist[] = [
+  {
+    id: 'rehab-order-checklist', title: 'What to state in a rehab order', sub: 'Motion, weight-bearing, aids, and when to call', joint: 'rehab', area: 'general', tag: 'Rehabilitation',
+    sections: [
+      { title: 'Motion', items: ['Joint and side', 'Type: active, active-assisted, passive or resisted', 'Range written as an arc, for example 0\u201390\u00b0', 'Brace or splint that enforces the range, and when it comes off', 'Movements that are not allowed (for example external rotation)'] },
+      { title: 'Weight-bearing', items: ['One term: non, toe-touch, partial or full', 'If partial: the percentage or the aim, and how the patient will check it', 'For how many weeks, and who will review it', 'Aid: crutches, frame or stick, and that the patient can use it', 'Acetabular fracture: toe-touch considered instead of non-weight-bearing'] },
+      { title: 'Safety', items: ['The patient repeats the order back', 'Written copy given', 'Swelling, new pain, fever or numbness: whom to call', 'The surgeon\u2019s protocol attached or named'] }
+    ],
+    refs: ['mcrae4-c5'], check: ['Items follow McRae 4e ch. 5, pp. 101\u2013102 (terms, arc of motion, weight-bearing options and reasons). The last section is our working list.']
+  },
   {
     id: 'sports-rts-knee', title: 'Return to sport after a knee ligament or meniscus injury', sub: 'Tick every box before full sport; criteria are those printed in DeLee & Drez', joint: 'sports',
     sections: [
