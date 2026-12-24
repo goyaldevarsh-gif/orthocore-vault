@@ -290,6 +290,9 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-limb', 'Cold limb, mangled limb, signpost injuries', 'Six Ps, ABI, when to think of amputation', 'trauma-limb-threat-guide'],
       ['trauma-t-compartment', 'Acute compartment syndrome', 'Recognise, split, fasciotomy', 'trauma-compartment-guide'],
       ['trauma-t-open', 'Open fracture: the first hours', 'Antibiotics, debridement, cover', 'trauma-open-fracture-guide']
+    ]),
+    cat('trauma-analgesia', 'Pain relief and blocks', [
+      ['trauma-t-analgesia', 'Casualty pain relief and local blocks', 'WHO ladder, lidocaine and bupivacaine limits, haematoma, ring, nerve and fascia iliaca blocks', 'trauma-analgesia-blocks-guide']
     ])
   ] }
 ,
