@@ -204,6 +204,7 @@ export const CURRICULUM: CurriculumSection[] = [
     ])
     ,cat('scopy-knee-patella', 'Patella and synovium', [
       ['scopy-k-patella-surgery', 'Patellar instability surgery', 'Lateral release limits, MPFL reefing and reconstruction, tubercle transfer, rehab', 'scopy-patella-surgery-guide'],
+      ['scopy-k-patella-classify', 'Kneecap instability: classify, measure, then choose', 'Dejour groups, trochlear dysplasia A to D, height, TT-TG, tilt, and the algorithm', 'scopy-patella-classify-guide'],
       ['scopy-k-synovium', 'Synovium, plica, fat pad, loose bodies', 'Plica, synovectomy and PVNS, Hoffa fat pad, loose body removal', 'scopy-synovium-guide']
     ])
     ,cat('scopy-knee-fracture', 'Fractures around the knee', [

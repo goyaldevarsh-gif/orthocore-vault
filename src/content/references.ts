@@ -2372,6 +2372,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Ra HJ. Cartilage repair with autogenous cells. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 25, from p. 303.'
   },
   {
+    id: 'kim-2021-ch27', short: 'Kim (ed), Knee Arthroscopy, ch. 27 (general concepts for patellofemoral instability)', kind: 'textbook', year: 2021,
+    citation: 'Jang K-M. General concepts for patellofemoral instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 27, from p. 321.'
+  },
+  {
+    id: 'kim-2021-ch28', short: 'Kim (ed), Knee Arthroscopy, ch. 28 (surgical reconstruction of the MPFL)', kind: 'textbook', year: 2021,
+    citation: 'Kim S-H, Moon H-S. Surgical reconstruction of the medial patellofemoral ligament. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 28, from p. 333.'
+  },
+  {
     id: 'kim-2021-ch26', short: 'Kim (ed), Knee Arthroscopy, ch. 26 (collagen gel, ACIC)', kind: 'textbook', year: 2021,
     citation: 'Kim SJ, Shetty AA, Kim YS. Cartilage repair with collagen gel (ACIC: autologous collagen induced chondrogenesis). In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 26, from p. 313.'
   },
@@ -2638,6 +2646,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'randelli-2016-ch51', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 51 (glenohumeral cartilage damage and arthritis)', kind: 'textbook', year: 2016,
     citation: 'Kordasiewicz B, Rosso C, Toussaint B. Glenohumeral cartilage damage and arthritis. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 51, from p. 633.'
+  },
+  {
+    id: 'randelli-2016-ch28', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 28 (patellofemoral instability)', kind: 'textbook', year: 2016,
+    citation: 'Ferrua P, Ntagiopoulos PG, Mader R, Dejour D. Patellofemoral instability: classification, indications for surgery and results. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 28, from p. 343.'
   },
   {
     id: 'randelli-2016-ch42', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 42 (calcifying tendonitis)', kind: 'textbook', year: 2016,
