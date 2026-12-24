@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b23', date: '2026-12-24', kind: 'New topic', title: 'Arthroscopy classifications in Tools', text: 'Eleven shoulder and knee classifications are now in Tools, under the new Scopy filter: SLAP types, back labral tear, frozen shoulder stages, cuff fat grades, subscapularis tear, ISIS score, load and shift, root tears, discoid meniscus and posterior drawer. Each links to its page.' },
   { id: 'n-2026-12-24-scopy-b22', date: '2026-12-24', kind: 'New topic', title: 'Shoulder arthroscopy: rehab by operation, and the thrower', text: 'One set of tables for the sling, motion, strength and sport after cuff, subscapularis, Bankart, Latarjet, posterior, biceps, SLAP and release operations, plus conditioning and the stepped throwing programme with the book tables.' },
   { id: 'n-2026-12-24-scopy-b21', date: '2026-12-24', kind: 'New topic', title: 'Shoulder arthroscopy: what can go wrong', text: 'Overall risks, positioning, heat and chondrolysis, a nerve danger map and the main problems after each shoulder operation, gathered from DeLee and AANA.' },
   { id: 'n-2026-12-24-trauma-koval', date: '2026-12-24', kind: 'New topic', title: 'Trauma: Handbook of Fractures cross-check', text: 'Proximal humerus, humeral shaft, clavicle and AC joint pages now list where the Handbook of Fractures 6e differs from McRae.', topic: 'trauma-prox-humerus-guide' },

@@ -29,9 +29,10 @@ export interface Classification {
   id: string;
   title: string;
   sub: string;
-  joint: 'knee' | 'hip' | 'both' | 'trauma';
+  joint: 'knee' | 'hip' | 'both' | 'trauma' | 'scopy';
   group: 'Arthritis grading' | 'Bone loss and deformity' | 'Fractures' | 'Radiographic zones and fixation' | 'Infection and other' | 'Perioperative'
-    | 'Open fractures' | 'Shoulder and arm' | 'Elbow and forearm' | 'Wrist and hand' | 'Pelvis and hip' | 'Knee and leg' | 'Ankle and foot' | 'Spine' | 'Children';
+    | 'Open fractures' | 'Shoulder and arm' | 'Elbow and forearm' | 'Wrist and hand' | 'Pelvis and hip' | 'Knee and leg' | 'Ankle and foot' | 'Spine' | 'Children'
+    | 'Shoulder arthroscopy' | 'Knee arthroscopy';
   /** One line on how to apply it. */
   use: string;
   grades: Grade[];
@@ -49,6 +50,7 @@ export interface Classification {
 export const CLASSIFICATION_GROUPS: Classification['group'][] = ['Arthritis grading', 'Bone loss and deformity', 'Fractures', 'Radiographic zones and fixation', 'Infection and other', 'Perioperative'];
 
 import { TRAUMA_CLASSIFICATIONS } from './classifications-trauma';
+import { SCOPY_CLASSIFICATIONS } from './classifications-scopy';
 
 const RAW: Classification[] = [
   // ------------------------------------------------------------ Arthritis grading
@@ -559,5 +561,5 @@ const RAW: Classification[] = [
 ];
 
 import { VISUALS } from './classification-visuals';
-export const CLASSIFICATIONS: Classification[] = [...RAW.map((c) => ({ ...c, ...(VISUALS[c.id] ?? {}) })), ...TRAUMA_CLASSIFICATIONS];
+export const CLASSIFICATIONS: Classification[] = [...RAW.map((c) => ({ ...c, ...(VISUALS[c.id] ?? {}) })), ...TRAUMA_CLASSIFICATIONS, ...SCOPY_CLASSIFICATIONS];
 export const CLASSIFICATION_MAP: Record<string, Classification> = Object.fromEntries(CLASSIFICATIONS.map((c) => [c.id, c]));
