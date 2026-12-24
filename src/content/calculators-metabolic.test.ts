@@ -1,0 +1,27 @@
+import { describe, it, expect } from 'vitest';
+import { ra2010, cdaiSdai, gout2015, tScore } from './calculators-metabolic';
+
+describe('metabolic calculators', () => {
+  it('T-score', () => {
+    expect(tScore({ bmd: 0.7, youngMean: 1.0, sd: 0.12 })?.value).toBe('T -2.5');
+  });
+  it('RA 2010: 6 or more classifies', () => {
+    expect(ra2010({ joints: 3, sero: 2, acute: 1, dur: 0 })?.headline).toMatch(/Classified/);
+    expect(ra2010({ joints: 1, sero: 2, acute: 1, dur: 1 })?.headline).toMatch(/Below 6/);
+    expect(ra2010({ joints: 1 })).toBeNull();
+  });
+  it('CDAI and SDAI bands', () => {
+    const r = cdaiSdai({ tjc: 4, sjc: 3, pga: 3, ega: 2, crp: 0.5 });
+    expect(r?.value).toBe('CDAI 12 · SDAI 12.5');
+    expect(r?.headline).toMatch(/moderate/);
+    expect(cdaiSdai({ tjc: 0, sjc: 0, pga: 1, ega: 1 })?.headline).toMatch(/remission/);
+    expect(cdaiSdai({ tjc: 29, sjc: 0, pga: 1, ega: 1 })).toBeNull();
+  });
+  it('Gout 2015: crystals suffice; else 8 needed', () => {
+    expect(gout2015({ entry: 1, msu: 1 })?.headline).toMatch(/crystals/);
+    expect(gout2015({ entry: 0 })?.headline).toMatch(/Entry/);
+    const full = { entry: 1, msu: 0, pattern: 2, chars: 3, course: 2, tophus: 0, urate: 3, fluid: 0, dcs: 0, erosion: 0 };
+    expect(gout2015(full)?.value).toBe('10');
+    expect(gout2015({ ...full, pattern: 0, chars: 1, course: 1, urate: -4 })?.headline).toMatch(/Below 8/);
+  });
+});

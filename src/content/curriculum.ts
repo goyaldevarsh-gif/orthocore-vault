@@ -633,6 +633,14 @@ export const CURRICULUM: CurriculumSection[] = [
       ['mbd-t-op-treat', 'Osteoporosis: drugs, duration and side effects', 'Bisphosphonates, denosumab, teriparatide, raloxifene, strontium', 'mbd-op-treatment-guide'],
       ['mbd-t-vertebral', 'Osteoporotic vertebral fracture', 'Grade by height loss, pain care, augmentation', 'mbd-vertebral-fracture-guide']
     ])
+  ] },
+  { id: 'mbd-joint', group: 'metabolic', no: '03', title: 'Inflammatory and Crystal Joint Disease', icon: 'Bone', categories: [
+    cat('mbd-joint-core', 'Hot joint, gout and rheumatoid arthritis', [
+      ['mbd-t-hot-joint', 'The hot swollen joint: septic, crystal or inflammatory', 'Gout versus sepsis, aspirate, mimics', 'mbd-hot-joint-guide'],
+      ['mbd-t-gout', 'Gout', 'Attack, tophi, urate targets, drug choices, surgery', 'mbd-gout-guide'],
+      ['mbd-t-cppd', 'Pseudogout (CPPD) and calcium phosphate disease', 'Chondrocalcinosis, acute CPP, calcific shoulder, Milwaukee shoulder', 'mbd-cppd-bcp-guide'],
+      ['mbd-t-ra', 'Rheumatoid arthritis: recognise, assess and plan', 'Signs, tests, 2010 criteria, CDAI, drugs, surgery, complications', 'mbd-ra-guide']
+    ])
   ] }
 ];
 
