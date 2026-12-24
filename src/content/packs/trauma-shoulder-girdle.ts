@@ -72,6 +72,12 @@ export const traumaClavicle = pack({
         ['Symptomatic non-union (late)', 'Surgery', 'McRae ch. 8.'],
         ['Simple midshaft fracture (type 2)', 'Sling', 'McRae ch. 8: most heal rapidly without surgery.']
       ]),
+      table('Plate or nail, and where', ['Situation', 'Choice', 'Source'], [
+        ['Midshaft, usual indications met (open, tenting skin, neurovascular injury)', 'Fixation is accepted. Plate is the main option; superior placement is easiest, anteroinferior is less prominent', 'McRae; Handbook'],
+        ['Plate or intramedullary device', 'Plate: more exposure but more secure against tension, can be prominent. Intramedullary: less exposure but needs frequent X-rays, a second operation to remove it, and old pins eroded skin (complications up to 50%)', 'Handbook'],
+        ['Displaced over 100%, Z-shaped comminution, shortening over 1 to 2 cm', 'Controversial; some benefit from fixation. Discuss with the patient', 'Handbook; McRae'],
+        ['Distal third, type II', 'Controversial. Fix by coracoclavicular fixation (tape, suture, wire, screw) or a lateral clavicle plate; or sling if the ends are in contact', 'Handbook; McRae']
+      ], 'Courtesy: McRae 4e ch. 8; Egol et al., Handbook of Fractures 6e, ch. 11 (Clavicle fractures).'),
       warn('Only under 15% of patients have problems that justify intervention. Surgical risks: infection, wound breakdown, prominent metalwork, numbness from supraclavicular nerve division, and injury to subclavian vessels, plexus or lung apex (McRae ch. 8).'),
       fig('tr-cl-drill', 'Safe drilling: in the medial third the vessels lie directly behind the bone; in the middle third posteroinferior; in the lateral third they are remote.', C('8.13', '138')),
       facts(
@@ -163,6 +169,14 @@ export const traumaAcJoint = pack({
         ['Types IV, V, VI are uncommon and more likely to need reduction and stabilisation.', 'McRae ch. 8.'],
         ['Hook plate: very robust, but often irritates the cuff and usually needs removal. Coracoid fixation with tapes, sutures or suture-button devices has largely replaced the single screw.', 'McRae ch. 8.']
       ),
+      table('Which grade, which treatment', ['Grade', 'Treatment', 'Source'], [
+        ['I', 'Rest 7 to 10 days, ice, sling; full activity when painless (about 2 weeks)', 'Handbook'],
+        ['II', 'Sling 1 to 2 weeks, early movement, no heavy activity for 6 weeks', 'Handbook; McRae'],
+        ['III, low demand or non-dominant arm', 'Non-operative: sling, early movement, accept the bump', 'Handbook; McRae'],
+        ['III, young, heavy overhead worker, severe displacement', 'May benefit from stabilisation. Avoid repair in contact athletes (re-injury)', 'Handbook'],
+        ['IV, V, VI', 'Open reduction and repair or reconstruction of the coracoclavicular ligaments for vertical stability; no level 1 evidence', 'Handbook; McRae']
+      ], 'Courtesy: Egol et al., Handbook of Fractures 6e, ch. 12; McRae 4e ch. 8.'),
+      p('Which implant: McRae says a hook plate is very robust but often irritates the cuff and needs removal, and that tapes, sutures or suture-button devices have largely replaced the single screw. Neither book ranks one technique over another; we do not pick one.'),
       p('After surgery, expect activity restrictions for up to 8 weeks. Lateral clavicle fractures use the same stabilisation techniques (McRae ch. 8).')
     ] },
     { id: 'scj', title: 'Sternoclavicular joint', refs: ['mcrae4-c8'], blocks: [
@@ -249,6 +263,14 @@ export const traumaShoulderDislocation = pack({
       fig('tr-sd-hippo', 'Hippocratic method: stockinged foot in the axilla as a fulcrum, traction and external rotation, then adduction.', C('8.23', '150')),
       fig('tr-sd-milch', 'Milch technique: hand on the head of the humerus, slow full abduction, then gentle external rotation and traction with lateral pressure on the head.', C('8.24', '150')),
       fig('tr-sd-stimpson', 'Stimson technique: prone, arm hanging, 4 kg at the wrist; reduces by itself in 10 to 15 minutes.', C('8.25', '151')),
+      table('Which method first', ['Point', 'Guidance', 'Source'], [
+        ['No clear ranking', 'Neither book ranks one method as best. Choose the one you can do gently, with good analgesia or sedation', 'McRae; Handbook'],
+        ['Kocher', 'Handbook does not recommend it because of the risk of fracture; McRae describes it step by step with slow, gentle rotation only', 'Handbook; McRae (they differ)'],
+        ['One person, no assistant', 'Hippocratic (foot in the axilla, with caution), or Stimson (prone, weight on the wrist, 15 to 20 minutes)', 'Handbook'],
+        ['Prone and relaxed', 'Stimson (weight on the wrist) or scapular manipulation (push the scapular tip medially and down) are the prone options', 'Handbook'],
+        ['Irreducible, or soft tissue in the joint', 'Open reduction', 'Handbook'],
+        ['After 3 weeks or so', 'Closed reduction may fail; open reduction', 'McRae']
+      ], 'Courtesy: McRae 4e ch. 8; Egol et al., Handbook of Fractures 6e, ch. 14 (Glenohumeral dislocation).'),
       table('Methods', ['Method', 'Key steps'], [
         ['Kocher', 'No traction. External rotation to resistance (70 to 90°), lift forward, internal rotation to the opposite shoulder'],
         ['Hippocratic', 'Supine; foot as a fulcrum, never as forceful counter-pressure on the ribs'],

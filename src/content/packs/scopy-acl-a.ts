@@ -1,5 +1,5 @@
 import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
 const A24 = (f: string, pg: string) => AANA_KNEE_FIG(24, 'Abrutyn DA, Kurzweil PR', f, pg);
@@ -288,6 +288,15 @@ export const scopyAclSingle = pack({
         ['Medial portal', 'Better footprint and graft angle (Atlas ch. 3). Needs 110–120° and a low portal (AANA Knee ch. 25). Cartilage and nerve are at risk in a cadaver study with high and low flexion (Atlas ch. 3).'],
         ['Transtibial', 'Cannot reach the native footprint without a more posterior tibial tunnel. Grafts end up more vertical and rotational control is poorer (Atlas ch. 3).']
       ], 'Source: Atlas ch. 3; AANA Knee ch. 25.')
+    ] },
+    { id: 'fixchoose', title: 'Which fixation', blocks: [
+      table('Choosing the fixation', ['Graft', 'Fixation described', 'Source'], [
+        ['Bone-patellar tendon-bone', 'Interference screw in the bone-block socket on both sides (a 7 mm screw, 20 to 25 mm long, on the femur; 8 or 9 mm titanium on the tibia, with the threads on the cancellous side of the block). No creep, so no pre-cycling needed', 'AANA Knee ch. 25'],
+        ['Soft tissue (hamstring or allograft), femur', 'Two families: suspensory (fixation on the cortex, such as a continuous-loop button) or aperture (fixation within the tunnel, such as an interference device). No consensus in the literature on which is better; the authors use a suspensory button in some chapters and a permanent aperture device in another', 'AANA Knee ch. 24, 25'],
+        ['Revision, or all-inside with sockets', 'Suspensory fixation at both ends keeps clear of old tunnels', 'AANA Knee ch. 27'],
+        ['Absorbable or metal screw', 'A permanent material avoids resorption cavities; an absorbable screw avoids cutting the sutures in some constructs', 'AANA Knee ch. 25 and 27 (authors differ)']
+      ], 'Source: AANA Advanced Arthroscopic Surgical Techniques, Knee, chapters 24, 25, 27. Brand names left out.'),
+      p('Where the sources stop: they do not rank one device over another. Choose by graft, the tunnel or socket, revision or not, and what you can do well.')
     ] },
     { id: 'pass', title: 'Graft passage, tension and fixation', blocks: [
       fig('scopy-atlas-a3_22', 'The tibial tunnel being drilled in steps. Hooking the passing suture with a probe.', A3('3.22', '69')),
