@@ -134,7 +134,7 @@ export const scopyInstabilityRepair = pack({
   id: 'scopy-instability-repair-guide', title: 'Arthroscopic Bankart Repair and HAGL', place: 'scopyShoulderInstab', updated: '2026-12-23',
   summary: 'Step by step on the monitor: portals, freeing the capsule, anchors from low to high, rotator interval, rehab and the HAGL lesion',
   aliases: ['Bankart repair', 'arthroscopic Bankart', 'anterior labral repair', 'IGHL', 'capsular shift', 'anchors at 6 o clock', 'rotator interval closure', 'HAGL', 'humeral avulsion of the glenohumeral ligament', 'reverse HAGL', 'bipolar lesion', 'J sign', 'Bankart rehab'],
-  badges: ['AANA Shoulder ch. 2, 3'],
+  badges: ['AANA Shoulder ch. 2, 3', 'Randelli ch. 38'],
   basis: 'AANA The Shoulder ch. 2 (Song, Abrams): Arthroscopic Anterior Bankart Repair · ch. 3 (Mallo et al.): Arthroscopic HAGL Repair',
   tagline: 'Free the capsule until you see the subscapularis muscle. Put anchors in from the lowest point up, and shift the tissue up as you tie. Check for a HAGL if the joint still feels loose.',
   stats: [
@@ -173,9 +173,12 @@ export const scopyInstabilityRepair = pack({
     ['Placing anchors too close and with big holes', 'It makes a weak line in the bone, and a fall can break the rim.', 'Keep spacing and use narrow holes (AANA ch. 2).']
   ],
   from: 'Song FS, Abrams JS, AANA The Shoulder ch. 2; Mallo GC et al., ch. 3.',
-  refs: ['aana-shoulder-ch2', 'aana-shoulder-ch3'],
+  refs: ['aana-shoulder-ch2', 'aana-shoulder-ch3', 'randelli-2016-ch38'],
   verify: [
-    'This page rests on two AANA chapters. DeLee ch. 46 technique text was not used, so books are not compared.',
+    'HAGL frequency: AANA ch. 3 quotes 7.5% of 547 unstable shoulders (Bokor). Randelli ch. 38 quotes 1 to 9% of recurrent instability. These agree. Randelli adds that 7% of HAGLs are posterior and about 20% have a bone fragment.',
+    'Whether every HAGL needs repair: Randelli ch. 38 says the indication is not well known, that small lesions (about 18 mm) did not destabilise a cadaver shoulder while large ones (about 36 mm) did, and that MRI probably over-diagnoses it. AANA ch. 3 advises repairing it. Both are shown, and neither is a trial.',
+    'Portal numbers differ in detail: AANA uses a 7 and a 5 o’clock portal. Randelli uses a 5:30 portal 8 to 10 cm below the coracoid. Both are one centre’s technique.',
+        'This page rests on two AANA chapters. DeLee ch. 46 technique text was not used, so books are not compared.',
     'Rotator interval closure and capsular plication have mixed results. AANA ch. 2 says so and does not recommend interval closure in throwers. The separate capsular plication chapter (AANA ch. 11) was not used.',
     'AANA ch. 2 and ch. 3 use brand names. We removed them.',
     'The rehab timetable is the authors’ own plan, not a trial.'
@@ -248,6 +251,23 @@ export const scopyInstabilityRepair = pack({
         ['Prepare and anchor', 'Lift the capsule off the subscapularis. Roughen the bone of the humeral neck. Place anchors through the 7 o’clock or 5 o’clock portal and pass mattress stitches through the capsule just inside the avulsion.', 'AANA ch. 3: the humeral bone is soft. Use a screw-in anchor over 3.5 mm.']
       ),
       warn('The axillary nerve is at risk with deep front or lower portals, and about 5 cm lateral to the acromion. Use the portals the chapter names and keep lateral to the humerus (AANA ch. 3).')
+    ] },
+    { id: 'hagl-esske', title: 'HAGL: the ESSKA view', blocks: [
+      table('HAGL: AANA ch. 3 first, Randelli ch. 38 beside it', ['Point', 'AANA ch. 3', 'Randelli ch. 38 (Proier, Buchmann, Imhoff)'], [
+        ['How often', '7.5% of 547 unstable shoulders.', '1 to 9% of recurrent instability. 7% are posterior. About 20% carry a bone fragment that shows on X-ray.'],
+        ['Think of it when', 'Instability and no grating as the head slides.', 'Traumatic instability without a Bankart. High-energy or contact sport (hockey, rugby, football). Also throwers from repeated strain. 68 to 95% have other injuries too.'],
+        ['MRI', 'MR arthrogram best. J-shaped pouch.', 'MR arthrogram sensitivity about 70% against surgery. Arthrogram needed if there is no effusion. Over-diagnosis is possible, so confirm at arthroscopy.'],
+        ['Repair or watch', 'Repair, first if there is also a Bankart.', 'Indication not well known. Small tears may be harmless and some have healed on later imaging. Repair mainly large tears, and only if history and exam fit.'],
+        ['Anchors', 'Humeral neck, stitches through the capsule.', 'Anchors on the humeral neck restore anterior restraint better than juxtachondral ones. Two or three anchors for open repair. Repair HAGL first, then the labrum or shift.'],
+        ['Portal', 'Extra 7 o’clock and 5 o’clock portals.', 'Low 5:30 portal 8 to 10 cm below the coracoid and lateral to the axillary fold. It goes through the lower third of the subscapularis with no long-term harm shown. Alternate 30° and 70° scopes.']
+      ], 'Source: AANA The Shoulder ch. 3; Randelli ch. 38.'),
+      facts(
+        ['Arm position at injury (cadaver): front HAGL at about 105° of hyperabduction and outward turn. Back HAGL from a cross-body push on a flexed, adducted arm turned slightly outward.', 'Randelli ch. 38, quoting Nicola.'],
+        ['Posterior HAGL gives vague pain or posterior instability. The one sign found regularly was back-of-shoulder pain on flexion and inward turn.', 'Randelli ch. 38.'],
+        ['West Point system (Bui-Mansfield) from MRI: six types by front or back band, bone fragment, and labral tear. A floating IGHL means the Bankart is also torn.', 'Randelli ch. 38.'],
+        ['The first arthroscopic repair (Wolf) pulled the capsule into a bone trough and tied over the subscapularis, but it does not fix the ligament to bone directly. Burkhart’s 2004 anchor repair is the model for today.', 'Randelli ch. 38.'],
+        ['Open or mini-open repair is described with the arm abducted to 60° and turned outward so the capsule is not overtightened. Mini-open approach splits above the subscapularis. Axillary nerve lies just below the subscapularis.', 'Randelli ch. 38. Most published repairs were open.']
+      )
     ] },
     { id: 'after', title: 'After surgery and risks', blocks: [
       table('Bankart rehab (authors’ plan, AANA ch. 2)', ['Time', 'What'], [
