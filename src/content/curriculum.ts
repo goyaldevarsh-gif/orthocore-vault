@@ -329,7 +329,8 @@ export const CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'trauma-lower', group: 'trauma', no: '04', title: 'Lower Limb Fractures', icon: 'Bone', categories: [
     cat('trauma-pelvis', 'Pelvis and acetabulum', [
-      ['trauma-t-pelvic-ring', 'Pelvic ring fractures: classify, stabilise, fix', 'Young and Burgess, Tile, Denis, packing, fixation', 'trauma-pelvic-ring-guide']
+      ['trauma-t-pelvic-ring', 'Pelvic ring fractures: classify, stabilise, fix', 'Young and Burgess, Tile, Denis, packing, fixation', 'trauma-pelvic-ring-guide'],
+      ['trauma-t-acetabulum', 'Acetabular fractures: Judet views, classification, approach', 'Columns, spur sign, operate or not, Stoppa, Kocher-Langenbeck', 'trauma-acetabulum-guide']
     ])
   ] }
 ];
