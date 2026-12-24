@@ -120,6 +120,7 @@ const PLACE = {
   sportsRehab: ['Return to Play and Rehab / Joint-wise rehab and criteria', 'Sports'],
   mbdBasics: ['Bone Biology and Investigation / Regulation and tests', 'Metabolic'],
   mbdOsteoporosis: ['Osteoporosis and Fragility Fracture / Osteoporosis', 'Metabolic'],
+  mbdMineral: ['Rickets, Hypercalcaemia and Bone Disease / Mineral and bone disorders', 'Metabolic'],
   mbdJoint: ['Inflammatory and Crystal Joint Disease / Hot joint, gout and rheumatoid arthritis', 'Metabolic'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],

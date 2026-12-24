@@ -103,6 +103,17 @@ export function craniocervical(v: Values): CalcResult | null {
   return { headline: abnormal ? 'Suggests basilar invagination' : 'Not suggestive on these lines', tone: abnormal ? 'op' : 'ok', lines };
 }
 
+
+/** Calcium x phosphate product: Apley ch. 7 Table 7.2 prints under 2.4 mmol/L (squared units) for osteomalacia and above 2.4 for osteoporosis. */
+export function caPhosphate(v: Values): CalcResult | null {
+  if (!has(v, 'ca') || !has(v, 'p')) return null;
+  const prod = rd2((v.ca as number) * (v.p as number));
+  const low = prod < 2.4;
+  return { value: `${prod}`, headline: low ? 'Below 2.4: fits osteomalacia (with the other features)' : 'Above 2.4: fits osteoporosis rather than osteomalacia', tone: low ? 'warn' : 'ok', lines: [
+    `Calcium × phosphate = ${prod} (mmol/L × mmol/L).`,
+    'Apley Table 7.2 lists this beside ALP, phosphate, muscle weakness, pain and Looser zones. It is one clue and not a test on its own.', 'Use the same fasting sample for both values.' ] };
+}
+
 export const METABOLIC_CALCULATORS: Calculator[] = [
   {
     id: 'mbd-tscore', title: 'T-score and Z-score from bone density', sub: 'Density, reference mean and SD to the WHO band', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
@@ -177,5 +188,15 @@ export const METABOLIC_CALCULATORS: Calculator[] = [
     compute: craniocervical, refs: ['measure-msk-ch6'], topic: 'mbd-ra-neck-guide',
     caveat: 'Enter either or both. No single line is more than 90% sensitive: use CT and MRI if abnormal or unclear.',
     check: ['Cut-offs and averages are read in Measurements in Musculoskeletal Radiology ch. 6, sections 6.5 (Ranawat: under 15 mm men, under 13 mm women) and 6.7 (Redlund-Johnell: under 34 mm men, under 29 mm women).']
+  },
+  {
+    id: 'mbd-ca-phosphate', title: 'Calcium × phosphate product', sub: 'Osteomalacia or osteoporosis clue from Apley Table 7.2', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
+    fields: [
+      { id: 'ca', kind: 'number', label: 'Serum calcium', unit: 'mmol/L', step: 0.01 },
+      { id: 'p', kind: 'number', label: 'Serum phosphate', unit: 'mmol/L', step: 0.01 }
+    ],
+    compute: caPhosphate, refs: ['apley10-ch7'], topic: 'mbd-rickets-osteomalacia-guide',
+    caveat: 'A clue from one table, not a diagnosis. Read with ALP, symptoms, muscle strength and X-ray.',
+    check: ['The cut-off of 2.4 mmol/L (product) is as printed in Apley & Solomon 10e ch. 7, Table 7.2, p. 142. The book does not say how well it performs.']
   }
 ];

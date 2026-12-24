@@ -342,6 +342,26 @@ export const CHECKLISTS: Checklist[] = [
     refs: ['acr-aahks-2022', 'apley10-ch3', 'measure-msk-ch6'], check: ['Drug items restate the ACR/AAHKS 2022 summary (check the original). Neck items restate Measurements ch. 6 and Apley ch. 3. No doses.']
   },
   {
+    id: 'mbd-osteomalacia-workup', title: 'Suspected rickets or osteomalacia', sub: 'Look, test, image and treat the cause; from Apley ch. 7', joint: 'metabolic',
+    sections: [
+      { title: 'Look', items: ['Child: bow legs or knock knees, thick wrists and knees, rickety rosary, Harrison sulcus, short stature', 'Adult: widespread bone ache, proximal weakness, waddling gait, unexplained hip or long bone pain', 'Diet, sun exposure, clothing, pregnancy, nursing-home life', 'Malabsorption, coeliac, liver, kidney disease; anticonvulsants'] },
+      { title: 'Tests', items: ['Calcium and phosphate (fasting)', 'ALP', 'PTH', '25-OHD', 'Calcium × phosphate product (below 2.4 mmol/L fits osteomalacia)', 'Kidney and liver function', 'FGF23 if phosphate is low and the vitamin D picture does not fit'] },
+      { title: 'X-ray', items: ['Child: wide physes, cupped flared metaphyses, bowing', 'Adult: Looser zones in pubic rami, medial femoral neck, axillary scapula', 'Biconcave or wedge vertebrae', 'Signs of secondary hyperparathyroidism'] },
+      { title: 'Plan', items: ['Cause identified and treated', 'Vitamin D replaced by the local protocol; 25-OHD rechecked', 'Phosphate-wasting forms referred to endocrinology', 'Deformity: brace or osteotomy only after the bone disease is controlled', 'Immobilised hypophosphataemic child: vitamin D paused'] }
+    ],
+    refs: ['apley10-ch7'], check: ['Items restate Apley & Solomon 10e ch. 7 (rickets, osteomalacia, hypophosphataemic rickets, Table 7.2). No doses.']
+  },
+  {
+    id: 'mbd-hypercalcaemia-path', title: 'High calcium: find the cause', sub: 'PTH, urine calcium, then the cause; from Apley ch. 7', joint: 'metabolic',
+    sections: [
+      { title: 'First', items: ['Calcium confirmed (repeat, correct for albumin per the lab)', 'Symptoms and level noted: lassitude, nausea, weakness, stones', 'Dehydration treated with intravenous fluids if severe'] },
+      { title: 'PTH', items: ['PTH measured', 'Normal or high: 24-hour urine calcium', 'High PTH with high urine calcium: primary or tertiary hyperparathyroidism', 'Normal or high PTH with low urine calcium: familial hypocalciuric hypercalcaemia', 'Suppressed PTH: search for another cause'] },
+      { title: 'If PTH is suppressed', items: ['Chest, abdomen and pelvis CT', 'Bone scan or skeletal survey', 'Serum and urine electrophoresis (myeloma)', 'TSH and cortisol', 'Drugs: thiazide, lithium, vitamin A or D', 'Granulomatous disease: sarcoid, TB'] },
+      { title: 'If hyperparathyroidism', items: ['Hand X-ray for phalangeal erosions; bones for brown tumours', 'Kidney: stones, nephrocalcinosis, function', 'DXA and spine films for osteoporosis', 'Surgery referral if marked and unremitting hypercalcaemia, recurrent stones, progressive nephrocalcinosis or severe osteoporosis', 'Calcium watched after surgery (hungry bone)'] }
+    ],
+    refs: ['apley10-ch7'], check: ['Items restate Apley & Solomon 10e ch. 7 (hypercalcaemia, hyperparathyroidism, malignancy). “Correct for albumin per the lab” is our wording: Apley does not give the formula.']
+  },
+  {
     id: 'mbd-op-workup', title: 'Fragility fracture: bone work-up', sub: 'History, tests, scan, causes and plan; from Apley ch. 7', joint: 'metabolic',
     sections: [
       { title: 'History', items: ['Age, sex, menopause, diet, sunlight and activity', 'Past fractures from a fall at standing height or less', 'Steroids (tablets or injections), other drugs, alcohol, smoking', 'Family history of hip fracture', 'Malabsorption, kidney or liver disease, thyroid or parathyroid disease', 'Height loss or new back pain'] },

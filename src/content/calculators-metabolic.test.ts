@@ -35,3 +35,11 @@ describe('craniocervical', () => {
     expect(craniocervical({ male: 1 })).toBeNull();
   });
 });
+
+import { caPhosphate } from './calculators-metabolic';
+describe('Ca x P', () => {
+  it('splits at 2.4', () => {
+    expect(caPhosphate({ ca: 2.0, p: 1.0 })?.headline).toMatch(/Below 2.4/);
+    expect(caPhosphate({ ca: 2.4, p: 1.2 })?.headline).toMatch(/Above 2.4/);
+  });
+});

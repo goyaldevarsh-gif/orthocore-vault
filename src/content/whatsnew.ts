@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'mbd-b4', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: rickets, osteomalacia, high calcium, kidney bone disease, Paget', text: 'Four pages from Apley ch. 7 with Looser zone, hyperparathyroid and Paget figures; calcium × phosphate tool and two checklists.', topic: 'mbd-rickets-osteomalacia-guide' },
   { id: 'mbd-b3', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: rheumatoid neck and antirheumatic drugs before surgery', text: 'Atlantoaxial subluxation and basilar invagination (Ranawat, Redlund-Johnell, Clark) with a check tool, and which rheumatic drugs to continue or hold before joint replacement, with a checklist.', topic: 'mbd-ra-neck-guide' },
   { id: 'mbd-b2', date: '2026-12-24', kind: 'New topic', title: 'Metabolic track: hot joint, gout, pseudogout, rheumatoid arthritis', text: 'Septic versus crystal versus inflammatory joint, gout, CPPD and calcific shoulder, rheumatoid arthritis. New tools: ACR/EULAR 2010 RA and 2015 gout classification, CDAI and SDAI, and a hot joint checklist.', topic: 'mbd-ra-guide' },
   { id: 'mbd-b1', date: '2026-12-24', kind: 'New topic', title: 'New track: Metabolic Bone and Rheumatology', text: 'Calcium and vitamin D, bone tests, DXA T-score and Z-score, osteoporosis risk and treatment, vertebral fracture. Includes a T-score calculator, WHO bone density and vertebral grade classifications and a bone work-up checklist, from Apley ch. 7.', topic: 'mbd-dxa-guide' },
