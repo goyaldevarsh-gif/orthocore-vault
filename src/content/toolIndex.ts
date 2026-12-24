@@ -33,7 +33,7 @@ export const AREA_LABEL: Record<ToolArea, string> = { arthroplasty: 'Arthroplast
 
 export interface ToolEntry { id: string; type: ToolType; area: ToolArea; tag: string; title: string; sub: string; to: string }
 
-const JOINT_TAG: Record<string, string> = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', trauma: 'Trauma', sports: 'Sports medicine', rehab: 'Rehabilitation' };
+const JOINT_TAG: Record<string, string> = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', trauma: 'Trauma', sports: 'Sports medicine', rehab: 'Rehabilitation', metabolic: 'Metabolic bone and rheumatology' };
 const asArea = (a: unknown): ToolArea | undefined => (a === 'arthroplasty' || a === 'arthroscopy' || a === 'trauma' || a === 'sports' || a === 'general' ? a : undefined);
 
 function calcArea(group: string): ToolArea {
@@ -42,7 +42,7 @@ function calcArea(group: string): ToolArea {
   if (group === 'periop') return 'general';
   return (TRAUMA_CALC_GROUPS as string[]).includes(group) ? 'trauma' : 'arthroplasty';
 }
-const jointArea = (j: string): ToolArea => (j === 'trauma' ? 'trauma' : j === 'scopy' ? 'arthroscopy' : j === 'sports' ? 'sports' : 'arthroplasty');
+const jointArea = (j: string): ToolArea => (j === 'trauma' ? 'trauma' : j === 'scopy' ? 'arthroscopy' : j === 'sports' ? 'sports' : j === 'metabolic' ? 'general' : 'arthroplasty');
 
 function build(): ToolEntry[] {
   const out: ToolEntry[] = [];

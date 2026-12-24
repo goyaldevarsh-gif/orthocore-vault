@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -618,6 +618,20 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('rehab-aids-bed', 'Bed care and pressure injury', [
       ['rehab-t-bedridden', 'Caring for a bedridden patient', 'Turning, mattress, skin checks, when to refer', 'rehab-bedridden-guide']
+    ])
+  ] },
+  { id: 'mbd-bone', group: 'metabolic', no: '01', title: 'Bone Biology and Investigation', icon: 'Bone', categories: [
+    cat('mbd-bone-basics', 'Regulation and tests', [
+      ['mbd-t-calcium', 'Calcium, phosphate, PTH and vitamin D', 'How bone is regulated; low calcium and its first treatment', 'mbd-calcium-vitd-guide'],
+      ['mbd-t-tests', 'Bone tests: what to order and what it shows', 'Bloods, urine, X-ray, bone markers, biopsy', 'mbd-bone-tests-guide'],
+      ['mbd-t-dxa', 'DXA: T-score, Z-score and who to scan', 'WHO bands, indications, what DXA cannot tell', 'mbd-dxa-guide']
+    ])
+  ] },
+  { id: 'mbd-osteoporosis', group: 'metabolic', no: '02', title: 'Osteoporosis and Fragility Fracture', icon: 'Bone', categories: [
+    cat('mbd-op-core', 'Osteoporosis', [
+      ['mbd-t-op-risk', 'Osteoporosis: risk factors, causes and fracture risk', 'Bone loss, Box 7.1 risk factors, secondary causes, men, steroids', 'mbd-op-risk-guide'],
+      ['mbd-t-op-treat', 'Osteoporosis: drugs, duration and side effects', 'Bisphosphonates, denosumab, teriparatide, raloxifene, strontium', 'mbd-op-treatment-guide'],
+      ['mbd-t-vertebral', 'Osteoporotic vertebral fracture', 'Grade by height loss, pain care, augmentation', 'mbd-vertebral-fracture-guide']
     ])
   ] }
 ];

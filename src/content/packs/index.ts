@@ -85,6 +85,7 @@ import { thrSpecial } from './thr-special';
 import { thrTroubleshooting } from './thr-troubleshooting';
 import { SPORTS_PACKS } from './sports-index';
 import { REHAB_PACKS } from './rehab-index';
+import { METABOLIC_PACKS } from './mbd-index';
 import { thrComplications } from './thr-complications';
 import { thrPostopXray } from './thr-postop-xray';
 import { hipImplantFailure } from './hip-implant-failure';
@@ -138,3 +139,4 @@ export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kn
 PACKS.push(...TRAUMA_PACKS);
 PACKS.push(...SPORTS_PACKS);
 PACKS.push(...REHAB_PACKS);
+PACKS.push(...METABOLIC_PACKS);
