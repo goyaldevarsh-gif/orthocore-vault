@@ -1,0 +1,231 @@
+import { MCRAE_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
+
+const C = (fig: string, page: string) => MCRAE_FIG(4, 'Closed management of fractures', fig, page);
+
+export const traumaFullCast = pack({
+  id: 'trauma-full-cast-guide', title: 'Full Casts, Moulding and Three-Point Fixation', place: 'traumaCasts', updated: '2026-12-24',
+  summary: 'When a full cast is used, how to roll it, how to mould it with three points of pressure, and plaster versus synthetic',
+  aliases: ['full cast', 'plaster cast', 'three point fixation', 'three-point moulding', 'cast moulding', 'fibreglass cast', 'synthetic cast', 'plaster of Paris', 'cast technique', 'cast padding', 'wrist cast'],
+  badges: ['McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Full casts, moulding and three-point fixation, synthetic casts)',
+  tagline: 'Not for the first hours. A bent cast holds a straight bone. Use the flat of the hand.',
+  stats: [
+    ['Not in ED', 'A full cast is not recommended for acute treatment in the emergency department', 'warn', 'McRae ch. 4: swelling makes it hard to remove if circulation is compromised.'],
+    ['3 points', 'Three points of pressure, so three hands: an assistant is essential', 'op', 'McRae ch. 4.'],
+    ['2–3 layers', 'Over the shaft; 4 to 5 over the wrist', 'info', 'McRae ch. 4.']
+  ],
+  look: [
+    ['Definitive treatment of many fractures, once swelling is controlled.', 'McRae ch. 4.'],
+    ['A full cast supports better than a slab and allows three-point fixation.', 'McRae ch. 4.']
+  ],
+  act: [
+    ['Wool two layers, extra at bony points and the ends.', 'McRae ch. 4.'],
+    ['Smooth every layer so it becomes one mass of plaster.', 'McRae ch. 4: excludes trapped air.'],
+    ['Mould with the heel of the hand and thenar eminence, never the fingertips.', 'McRae ch. 4: small-area pressure causes skin damage.']
+  ],
+  flags: [
+    ['Swelling expected: do not use synthetic material.', 'McRae ch. 4: removal is harder than plaster.'],
+    ['Any change in colour, refill or sensation: remove or split at once.', 'McRae ch. 4.']
+  ],
+  numbers: ['Plaster roll: 8 to 10 cm upper limb, 15 cm lower limb', 'Check X-ray after every cast', 'Mould until the plaster has set'],
+  key: [
+    ['A well-moulded cast is never flat on the outside.', 'McRae ch. 4: a bent cast is needed to hold a straight bone.'],
+    ['Three-point moulding uses the intact periosteal hinge on the compression side.', 'McRae ch. 4: in a Colles fracture the dorsal periosteum is intact and the volar torn.'],
+    ['Judge your moulding from the X-ray: look at where the wool is compressed.', 'McRae ch. 4.']
+  ],
+  glance: [
+    sequence('Full cast in order', 'Stockinette, extra length', 'Wool, half overlapped', 'Wet the roll until bubbles stop', 'Roll plaster from the straightest part, smooth each layer', 'Mould with three-point pressure', 'Fold edges back, checks, X-ray'),
+    cards('Plaster or synthetic?', ['Plaster', 'Moulds well, cheap, heavy', 'Easier to remove', 'ok'], ['Synthetic', 'Light, strong, can get wet', 'Harder to mould and remove; gloves', 'info']),
+    dodont(['Moulding with the flat of the hand', 'Ease your hand back and forth over a long area', 'Hold the mould until the plaster sets'], ['Press with fingertips', 'Use synthetic when swelling is expected', 'Leave the edges unprotected'])
+  ],
+  mistakes: [
+    ['Pressing with fingertips', 'High pressure under a small area damages skin.', 'Use the heel of the hand and thenar eminence (McRae ch. 4).'],
+    ['Full cast in the acute phase', 'Harder to remove if swelling compromises circulation.', 'Backslab first, full cast later (McRae ch. 4).'],
+    ['Leaving a hard plaster edge at the thumb base', 'Abrasion at the thumb web.', 'Trim the bandage and roll the stockinette and wool back over the edge (McRae ch. 4).']
+  ],
+  from: 'McRae 4e ch. 4.',
+  refs: ['mcrae4-c4'],
+  verify: ['ATLS is not among our sources.', 'The full ankle cast for unstable ankle fractures is described in McRae ch. 21 and is not copied here.'],
+  parts: [
+    { id: 'technique', title: 'Rolling the cast', refs: ['mcrae4-c4'], blocks: [
+      quickFig('tr-fullcast', 'Full-cast technique: stockinette, wool, wet roll, plaster, bandage. Layers: three over the shaft, five over the wrist.', C('4.18', '74')),
+      how(
+        ['Prepare', 'Plaster rolls (8 to 10 cm arm, 15 cm leg), stockinette, wool, tepid water, rings off. Everything to hand: it cures in minutes.', 'McRae ch. 4.'],
+        ['Stockinette and wool', 'Two layers of wool, each half over the last, extra at bony points and both ends, a pad at the thumb base.', 'McRae ch. 4.'],
+        ['Wet the roll', 'Hold roll and tail so the tail is not lost. Tepid water until the bubbles stop. Squeeze gently.', 'McRae ch. 4.'],
+        ['Roll', 'Start at the straightest part. Use only enough tension to compress the wool to half thickness. Catch the edge with the other thumb for neat tucks.', 'McRae ch. 4.'],
+        ['Smooth every layer', 'Two or three layers on the shaft, four or five over the wrist. Care at the thumb web.', 'McRae ch. 4.'],
+        ['Finish', 'Roll the stockinette and wool back before the last turn so the edge is padded. Check elbow, fingers and thumb move to 90 degrees. Colour, refill, sensation. Check X-ray.', 'McRae ch. 4.']
+      )
+    ] },
+    { id: 'mould', title: 'Moulding: three-point fixation', refs: ['mcrae4-c4'], blocks: [
+      fig('tr-3point', 'Three-point fixation of a Colles fracture: 1 volar fulcrum at the fracture, 2 and 3 dorsal pressure proximal and distal.', C('4.19', '75')),
+      facts(
+        ['The periosteum is torn on the tension side of the fracture and intact on the compression side. Use the intact side as a hinge.', 'McRae ch. 4.'],
+        ['Press on the volar side at the fracture (1), then on the dorsum proximal (2) and distal (3). The dorsal periosteum comes under tension and gives stability.', 'McRae ch. 4, Fig. 4.19.'],
+        ['Use the heel of the hand and thenar eminence. Ask the assistant to use a flat hand and to ease back and forth over a long area, for example the back of the thigh.', 'McRae ch. 4.'],
+        ['Keep the mould until the plaster sets.', 'McRae ch. 4.']
+      ),
+      ifthen('Plaster or synthetic?', [
+        ['Swelling expected', 'Plaster. A synthetic cast is harder to remove', 'McRae ch. 4.'],
+        ['Fracture clinic, swelling settled', 'Synthetic is usually preferred: lighter, stronger, water resistant', 'McRae ch. 4.'],
+        ['Using synthetic', 'Wear gloves, it irritates skin. It moulds less well and the edges are more abrasive', 'McRae ch. 4.']
+      ])
+    ] }
+  ]
+});
+
+export const traumaSling = pack({
+  id: 'trauma-sling-guide', title: 'Slings and Limb Elevation', place: 'traumaCasts', updated: '2026-12-24',
+  summary: 'Broad arm sling, elevation sling, collar and cuff and the Bradford sling: which sling for which injury, and why hands must not hang',
+  aliases: ['broad arm sling', 'elevation sling', 'collar and cuff', 'Bradford sling', 'triangular bandage', 'arm sling', 'limb elevation', 'Braun frame', 'hand swelling', 'clavicle sling', 'proximal humerus sling'],
+  badges: ['McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Limb elevation)',
+  tagline: 'Swelling follows gravity. Raise the hand above the elbow, and the foot above the heart.',
+  stats: [
+    ['Broad sling', 'Supports elbow to wrist: clavicle, AC joint, proximal humerus', 'info', 'McRae ch. 4.'],
+    ['Elevation sling', 'Hand on the opposite shoulder: for hand injuries', 'op', 'McRae ch. 4.'],
+    ['Foot above heart', 'Lower limb elevation, not just a chair', 'warn', 'McRae ch. 4: a leg at hip level in a chair will swell.']
+  ],
+  look: [
+    ['Clavicle or AC injury: broad arm sling.', 'McRae ch. 4: more comfortable if the elbow is supported.'],
+    ['Hand injury: elevation sling or collar and cuff held up. Not a broad sling.', 'McRae ch. 4: a broad sling lets the hand hang and constricts the wrist.']
+  ],
+  act: [
+    ['Reef knot behind the shoulder, never over the fingers.', 'McRae ch. 4.'],
+    ['Inpatient with swelling: Bradford sling.', 'McRae ch. 4: made from a pillowcase, string and a drip stand.'],
+    ['Leg: pillows or a Braun frame, foot above heart level.', 'McRae ch. 4.']
+  ],
+  flags: [
+    ['Hand hanging in a dependent position.', 'McRae ch. 4: it encourages hand swelling.'],
+    ['Stiff shoulder in a Bradford sling.', 'McRae ch. 4: give short periods out of the sling.']
+  ],
+  numbers: ['Elbow at 90 degrees in a broad sling', 'Collar-and-cuff keeps the hand above the elbow', 'Foot above the heart for leg elevation'],
+  key: [
+    ['A collar-and-cuff does not support the elbow. The arm weight gives gentle traction in proximal humeral fractures.', 'McRae ch. 4.'],
+    ['Position the cuff so the hand and wrist stay above the elbow.', 'McRae ch. 4: a dependent position must be avoided.']
+  ],
+  glance: [
+    cards('Which sling', ['Broad', 'Clavicle, AC joint', 'Supports the elbow', 'ok'], ['Elevation', 'Hand injury, swelling', 'Hand on opposite shoulder', 'op'], ['Collar and cuff', 'Proximal humerus, hand if raised', 'Cuff keeps hand above elbow', 'info'], ['Bradford', 'Inpatient, hand or forearm swelling', 'Pillowcase and drip stand', 'info']),
+    dodont(['Hand higher than the elbow', 'Reef knot behind the shoulder', 'Foot above the heart for leg injuries'], ['Broad sling for a swollen hand', 'Tie the knot over the fingers', 'Rest the leg at hip level in a chair'])
+  ],
+  mistakes: [
+    ['Putting a swollen hand in a broad arm sling', 'The hand hangs and swelling worsens.', 'Use an elevation sling or Bradford sling (McRae ch. 4).'],
+    ['Leaving a leg injury resting in a chair', 'The leg at hip level swells.', 'Raise the foot above the heart on pillows or a Braun frame (McRae ch. 4).'],
+    ['A collar and cuff with the hand hanging below the elbow', 'Dependent hand and wrist constriction.', 'Place the cuff so the hand and wrist are above the elbow (McRae ch. 4).']
+  ],
+  from: 'McRae 4e ch. 4.',
+  refs: ['mcrae4-c4'],
+  verify: ['ATLS is not among our sources.'],
+  parts: [
+    { id: 'broad', title: 'Broad arm sling', refs: ['mcrae4-c4'], blocks: [
+      quickFig('tr-sling-broad', 'Application of a broad arm sling.', C('4.21', '77')),
+      how(
+        ['1', 'Hand across the abdomen, elbow at 90 degrees. Place the triangular bandage under the forearm and shoulder, apex towards the elbow, the long edge hanging vertically.', 'McRae ch. 4.'],
+        ['2', 'Bring the lower point up over the elbow and around the neck. Tie a reef knot with the other corner.', 'McRae ch. 4.'],
+        ['3', 'Pin the loose apex behind the point of the elbow.', 'McRae ch. 4.']
+      ),
+      p('Use it for clavicle fractures and AC joint sprains, which are more comfortable with the elbow supported. Avoid it for hand injuries.')
+    ] },
+    { id: 'elevation', title: 'Elevation sling, collar and cuff, Bradford sling', refs: ['mcrae4-c4'], blocks: [
+      fig('tr-sling-elev', 'Application of an elevation sling. The last picture shows the dependent position to avoid.', C('4.22', '78')),
+      fig('tr-sling-collar', 'Limb elevation: A, hand on the opposite shoulder. B, collar and cuff.', C('4.20', '76')),
+      fig('tr-sling-bradford', 'Making a Bradford sling from a pillowcase.', C('4.23', '79')),
+      how(
+        ['Elevation sling', 'Hand on the opposite shoulder, triangular bandage over forearm and shoulder, apex at the elbow. Lower point under the elbow and across the back, reef knot just behind the shoulder, not over the fingers. Pin the apex.', 'McRae ch. 4.'],
+        ['Bradford sling', 'Pillowcase, opening to the ceiling. Pinch one lower corner and push it into the opposite corner. Bring the top corners together. Rest the elbow in the new corner. Tie string to the top and attach to a drip stand.', 'McRae ch. 4.']
+      ),
+      facts(
+        ['The Bradford sling is highly effective, but the shoulder may feel stiff: allow short periods out of the sling. Change the drip stand height so the elbow rests on the bed or chair arm.', 'McRae ch. 4.'],
+        ['Lower limb: the foot must be above the level of the heart, in bed or chair. Pillows or a Braun frame are enough.', 'McRae ch. 4.']
+      ),
+      link('/topic/trauma-cast-care-guide', 'Cast care, constriction and removal')
+    ] }
+  ]
+});
+
+export const traumaCastCare = pack({
+  id: 'trauma-cast-care-guide', title: 'Cast Care, Constriction and Removal', place: 'traumaCasts', updated: '2026-12-24',
+  summary: 'What to tell the patient, how to act on a tight cast, how to remove a slab or saw a cast, ring removal, and when to choose an orthosis',
+  aliases: ['cast care', 'cast constriction', 'tight cast', 'cast removal', 'plaster saw', 'bivalve', 'ring removal', 'orthosis', 'moon boot', 'cast checks', 'swelling in cast', 'split the cast', 'plaster shears', 'cast window'],
+  badges: ['McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Cast aftercare, constriction, removal, orthoses)',
+  tagline: 'Pain or numbness under a cast: split it to skin first, think about the fracture second.',
+  stats: [
+    ['To skin', 'Split the cast and padding from end to end, down to skin', 'warn', 'McRae ch. 4 key point.'],
+    ['15–20 min', 'Elevate and reassess mild tightness', 'info', 'McRae ch. 4: if better, continue elevation. If not, split.'],
+    ['3 questions', 'Comfortable? Loose? Joints free?', 'ok', 'McRae ch. 4: ask at every clinic visit.']
+  ],
+  look: [
+    ['Pain, swelling, discolouration, paraesthesia, numbness: return at once.', 'McRae ch. 4: tell patients this in words and in writing.'],
+    'Move the fingers or toes and the joints above and below',
+    'Keep the cast dry and raised; nothing down the cast'
+  ],
+  act: [
+    ['Mild tightness: elevate high and reassess at 15 to 20 minutes.', 'McRae ch. 4.'],
+    ['Worse or neurovascular change: split from end to end to skin.', 'McRae ch. 4: loss of fracture position is a secondary concern.'],
+    ['Still bad after splitting: urgent senior review.', 'McRae ch. 4: think compartment syndrome, vessel entrapment, arterial dissection.']
+  ],
+  flags: [
+    ['Not relieved by splitting: delay is limb-threatening.', 'McRae ch. 4.'],
+    ['Plaster saw plunging beyond the cast.', 'McRae ch. 4: burns and cuts if used wrongly.']
+  ],
+  numbers: ['Reassess after 15 to 20 minutes of elevation', 'Saw: move 2 cm between cuts', 'Rings off before swelling'],
+  key: [
+    ['A split cast needs a light crepe bandage to hold it, and acts as a splint.', 'McRae ch. 4.'],
+    ['Cut a window if the patient has pain, and replace the window. Otherwise skin swells through it.', 'McRae ch. 4.'],
+    ['A loose cast gives no support. Exchange it unless the reduction was difficult.', 'McRae ch. 4.']
+  ],
+  glance: [
+    sequence('Tight cast in order', 'Elevate high, reassess in 15 to 20 minutes', 'No better: split cast, padding and skin layer to skin, end to end', 'Elevate, crepe bandage on top', 'Still symptoms: senior now', 'Think compartment syndrome, vessel injury'),
+    dodont(['Split every layer to skin', 'Move the blade up and down, 2 cm steps', 'Cut a window, then replace it'], ['Wait for the fracture position', 'Slide the saw sideways', 'Leave a window off'])
+  ],
+  mistakes: [
+    ['Worrying about fracture position when the limb is compromised', 'Time lost in a limb-threatening situation.', 'Split first. Position is secondary (McRae ch. 4).'],
+    ['Splitting only the cast', 'Wool and stockinette still constrict.', 'Cut all padding and dressings down to skin (McRae ch. 4).'],
+    ['Leaving a window out', 'Skin swells through the window and is injured on the sawn edge.', 'Replace the window every time (McRae ch. 4).']
+  ],
+  from: 'McRae 4e ch. 4.',
+  refs: ['mcrae4-c4', 'mcrae4-c3'],
+  verify: ['ATLS is not among our sources.', 'Compartment syndrome after a cast is on its own page.'],
+  parts: [
+    { id: 'aftercare', title: 'Aftercare and constriction', refs: ['mcrae4-c4'], blocks: [
+      facts(
+        ['Give verbal and written instructions: return for pain, excessive swelling, discolouration, paraesthesia or numbness.', 'McRae ch. 4.'],
+        ['Move the neighbouring joints and keep fingers or toes mobile. Stretch the elbow and shoulder, or hip and knee, for about 5 minutes every waking hour.', 'McRae ch. 4.'],
+        ['Keep the cast clean and dry. Water under it macerates the skin. Nothing is pushed down inside. Keep it elevated.', 'McRae ch. 4.']
+      ),
+      ifthen('Tight cast', [
+        ['Mild: modest swelling and some discomfort', 'High elevation, reassess after 15 to 20 minutes. If better, continue', 'McRae ch. 4.'],
+        ['Not improved, severe, or any new neurovascular change', 'Split cast, padding and dressings from end to end to skin', 'McRae ch. 4.'],
+        ['Splitting does not help', 'Urgent senior review for compartment syndrome, vessel entrapment, arterial dissection', 'McRae ch. 4.']
+      ]),
+      link('/topic/trauma-compartment-guide', 'Acute compartment syndrome')
+    ] },
+    { id: 'removal', title: 'Removing a slab or cast', refs: ['mcrae4-c4'], blocks: [
+      quickFig('tr-cast-remove', 'Backslab removal with bandage scissors.', C('4.24', '80')),
+      how(
+        ['Backslab', 'Cut the bandages, wool and stockinette until skin is fully visible, with bandage scissors. Ease back the plaster edges. Check hardened blood-stained dressings: they constrict too.', 'McRae ch. 4.'],
+        ['Plaster saw', 'Sharp blade. Choose a padded line, not over a bony prominence (volar wrist and forearm, anterior leg). Cut straight down until the noise changes and resistance falls, lift, move 2 cm, repeat. Never slide sideways. Pain means you are plunging too deep. Spread the cast, then cut all padding to skin.', 'McRae ch. 4.'],
+        ['Bivalve', 'A leg cast can be divided completely into two shells with two longitudinal cuts.', 'McRae ch. 4.'],
+        ['Shears', 'Start at one end between the plaster and the wool, lower blade parallel to the limb. Lift the upper blade and push forward so the plaster fills the throat of the shears. Cut with the upper blade. Spread, then cut the padding.', 'McRae ch. 4.']
+      ),
+      fig('tr-cast-saw', 'Using a plaster saw: the blade oscillates and moves up and down, not sideways.', C('4.25', '80')),
+      warn('Warn the patient: the saw and vacuum are noisy (McRae ch. 4).')
+    ] },
+    { id: 'clinic', title: 'Clinic checks, rings and orthoses', refs: ['mcrae4-c4'], blocks: [
+      table('Three questions at every visit', ['Question', 'If the answer is a problem'], [
+        ['Is the cast comfortable?', 'Remove it, or cut a window and replace it. Consider an orthosis'],
+        ['Is it loose?', 'Test by moving it up and down. Exchange it, unless a lost reduction would be worse'],
+        ['Does it allow the next joint to move?', 'Trim or replace']
+      ], 'McRae 4e ch. 4, cast checks in the outpatient clinic.'),
+      fig('tr-ring-remove', 'Ring removal with twine.', C('4.26', '81')),
+      facts(
+        ['Remove rings as early as possible after injury, before swelling.', 'McRae ch. 4.'],
+        ['A tight ring: oil or washing-up liquid. Still stuck: compress the finger distally with twine and ease the ring over it. Otherwise a ring cutter.', 'McRae ch. 4.'],
+        ['Orthoses (walker boot, hinged knee brace, wrist splint, mallet splint) let the patient adjust, wash and wean. Preferred to a cast for stable injuries and after surgery, where possible.', 'McRae ch. 4.']
+      )
+    ] }
+  ]
+});
