@@ -1630,3 +1630,30 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 @keyframes xrp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .xr-card details { margin-top: 8px; }
 .xr-card details summary { cursor: pointer; color: var(--teal-d); font-weight: 650; min-height: 32px; }
+
+/* ---- PREVIEW ONLY: minimal Home (/#/preview-home), not linked anywhere ---- */
+.main:has(.pv) { max-width: none; padding: 0; }
+.pv { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
+.pv-head { position: relative; padding: calc(env(safe-area-inset-top) + 8px) 16px 46px; background: radial-gradient(120% 90% at 85% 0%, #1d4a6b 0%, #102c43 55%, #0a1d2e 100%); color: #fff; }
+.pv-top { display: flex; align-items: center; gap: 8px; margin: 0 -8px; }
+.pv-top .icon-btn { color: #fff; order: 2; margin-left: auto; }
+.pv-hi { display: flex; flex-direction: column; font-size: .875rem; opacity: .85; margin-left: 8px; line-height: 1.3; } .pv-hi b { font-size: 1.0625rem; font-weight: 700; opacity: 1; }
+.pv-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 22px; font-size: 1.6rem; font-weight: 300; letter-spacing: .01em; } .pv-logo b { font-weight: 700; color: #5eead4; } .pv-logo img { border-radius: 12px; background: #fff; padding: 3px; }
+.pv-search { position: absolute; left: 16px; right: 16px; bottom: -28px; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px; border-radius: 999px; background: #fff; color: #52667a; box-shadow: 0 6px 20px rgb(16 42 67 / .22); font-size: 1.0625rem; }
+.pv-search span { flex: 1; } .pv-search svg:last-child { color: var(--teal-d); }
+.pv-body { width: 100%; max-width: 560px; margin: 0 auto; padding: 56px 20px 40px; display: flex; flex-direction: column; gap: 26px; }
+.pv-links { display: flex; justify-content: center; align-items: center; gap: 14px; } .pv-links a { color: var(--teal-d); font-weight: 700; font-size: 1.0625rem; padding: 8px 2px; } .pv-links i { width: 1px; height: 18px; background: var(--line); }
+.pv-cont { display: block; padding: 4px 2px 4px 14px; border-left: 3px solid var(--teal); color: var(--text); } .pv-cont small { display: block; color: var(--teal-d); font-weight: 700; font-size: .8125rem; } .pv-cont b { display: block; font-size: 1.0625rem; margin: 2px 0; } .pv-cont span { color: var(--muted); font-size: .9rem; }
+.pv-ai { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 18px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.0625rem; } .pv-ai svg { color: var(--teal); flex: none; }
+.pv-groups { display: flex; flex-direction: column; }
+.pv-group { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 6px 2px; border-bottom: 1px solid var(--line); color: var(--text); }
+.pv-gico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); color: var(--teal-d); flex: none; }
+.pv-gtxt { flex: 1; display: flex; flex-direction: column; } .pv-gtxt b { font-size: 1.125rem; font-weight: 700; } .pv-gtxt small { color: var(--muted); font-size: .875rem; }
+.pv-all { align-self: center; margin-top: 16px; color: var(--teal-d); font-weight: 700; }
+.pv-xray { align-self: center; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; font-size: .95rem; }
+@media (min-width: 900px) { .pv-head { padding-bottom: 50px; } .pv-body { max-width: 520px; } }
+[data-theme='dark'] .pv-head { background: radial-gradient(120% 90% at 85% 0%, #17405d 0%, #0b1f31 55%, #07121c 100%); }
+[data-theme='dark'] .pv-search { background: #12273a; color: #a9bccd; box-shadow: 0 6px 20px rgb(0 0 0 / .4); } [data-theme='dark'] .pv-search svg:last-child { color: #5eead4; }
+[data-theme='dark'] .pv-links a, [data-theme='dark'] .pv-all, [data-theme='dark'] .pv-cont small { color: #5eead4; }
+[data-theme='sepia'] .pv-head { background: radial-gradient(120% 90% at 85% 0%, #1d4a6b 0%, #102c43 55%, #0a1d2e 100%); }
+[data-theme='sepia'] .pv-search { background: #fbf5e6; color: #6b5a40; }
