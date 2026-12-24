@@ -1,6 +1,7 @@
 import { AANA_KNEE_FIG, AANA_SHOULDER_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
+const DL94 = (fg: string, page: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed. (Elsevier, 2015), chapter 94, Basics of Knee Arthroscopy (Griffin JW, Hart JA, Thompson SR, Miller MD), Figure ${fg}, p. ${page}. From Miller MD, Chhabra AB, Safran MR: Primer of Arthroscopy (Elsevier, 2010).`;
 const KNEE = (fg: string, page: string) => AANA_KNEE_FIG(1, 'Goradia VK', fg, page);
 
 export const scopyPortals = pack({
@@ -47,8 +48,9 @@ export const scopyPortals = pack({
     ['Making a posterior knee portal in the wrong position', 'The popliteal vessels, the saphenous nerve or the peroneal nerve can be injured.', 'Flex to 90°, use the needle and a blunt cannula under direct vision, and keep the posterolateral portal in front of the biceps tendon.']
   ],
   from: 'AANA The Knee ch. 1; Atlas of Knee Arthroscopy ch. 1; AANA The Shoulder ch. 2 and 3; Crimmins et al, Arthrosc Tech 2019.',
-  refs: ['aana-knee-ch1', 'atlas-knee-ch1', 'aana-shoulder-book', 'crimmins-2019'],
+  refs: ['aana-knee-ch1', 'atlas-knee-ch1', 'delee-4e-ch94', 'aana-shoulder-book', 'crimmins-2019'],
   verify: [
+    'DeLee & Drez ch. 94 says to inject local anaesthetic into the skin only at the end, while AANA Knee ch. 1 injects into the joint. It also says nonabsorbable portal sutures come out at 10 to 14 days, and that some centres leave portals open. Both are shown in the DeLee part.',
     'Portal positions differ between our sources. AANA Knee puts the posteromedial portal 2 cm above and 1 cm behind the medial epicondyle. The Atlas puts it 1 cm above the joint line behind the MCL. Both are shown, not merged.',
     'Safe flexion angles for the posterior portals come from one cadaver study, as cited in AANA Knee ch. 1. We could not open that study.',
     'Shoulder portal distances differ between authors (2 cm, 1.5 to 3 cm for the posterior portal). They are given as ranges from named sources. Adjust to the patient’s size.',
@@ -123,6 +125,26 @@ export const scopyPortals = pack({
         ['Looking at the back of the knee', 'Always, in the author’s routine, though the chapter notes that others think it unnecessary and that it can add time and morbidity', 'Notes the back of the knee through the notch with a 70° scope'],
         ['Closing', 'Irrigate and suction. Close portals. Inject local anaesthetic into the joint.', 'Check for loose bodies. Release the tourniquet to look for active bleeding.']
       ], 'Both orders work. Pick one and use it every time.')
+    ] },
+    { id: 'knee-delee', title: 'Knee: a third book, DeLee & Drez ch. 94', refs: ['delee-4e-ch94'], blocks: [
+      p('DeLee & Drez gives the same basic plan in one short chapter. It agrees with the two books above on the main points, and adds a few practical details.'),
+      fig('scopy-dl94-portals', 'Knee portals. Front view and the lateral and medial side views. Note the peroneal nerve behind the posterolateral portal and the saphenous vein and nerve beside the posteromedial portal.', DL94('94-3', '1103')),
+      table('What this chapter adds', ['Step', 'What it says'], [
+        ['Position', 'Supine with a lateral post for counter-traction, or the leg in a holder. The other leg is padded so the peroneal nerve is not compressed.'],
+        ['Cuts', 'Vertical, about 1 cm, with a No. 11 blade and the knee flexed. Mark the lower pole of the patella and the joint line first. A spinal needle shows the anteromedial portal before you cut.'],
+        ['First entry', 'Cut the inferolateral portal with the knee at 60 to 90 degrees and point toward the notch. Extend the knee to slide into the suprapatellar pouch.'],
+        ['Inflow and outflow', 'Superior portals are now optional with newer fluid control systems.'],
+        ['Look at', 'Pouch, patellofemoral joint, both gutters, both compartments, the notch. The patella should engage fully by 40 degrees.'],
+        ['Medial side', 'Valgus stress and extension, with an assistant or your hip under the ankle. Rotate the foot out if it helps.'],
+        ['Lateral side', 'Figure-of-four position.'],
+        ['Instruments', 'A 30 degree scope in most cases, 70 degree for the back corners. Upward-angled biters for the medial side, straight ones for the lateral side.']
+      ], 'DeLee & Drez ch. 94 (Griffin, Hart, Thompson, Miller).'),
+      facts(
+        ['Posterolateral portal: it must lie in front of the biceps tendon to protect the peroneal nerve.', 'DeLee & Drez ch. 94.'],
+        ['Proximal superomedial portal: 4 cm above and in line with the medial edge of the patella, for watching patellar tracking.', 'DeLee & Drez ch. 94.'],
+        ['Posteromedial portal: pass the cannula from front to back on the notch side of the medial femoral condyle, then use a spinal needle, a skin-only cut and blunt spreading to the capsule. Avoid the saphenous nerve and vein.', 'DeLee & Drez ch. 94.']
+      ),
+      p('At the end: drain the fluid. Close the portals with nonabsorbable stitches, taken out at 10 to 14 days, or leave them open (some centres think open portals reduce swelling and pain). Local anaesthetic goes into the skin only (DeLee & Drez ch. 94). AANA Knee ch. 1 injects into the joint, so the books differ.')
     ] },
     { id: 'shoulder', title: 'Shoulder: portals and the 14-point survey', refs: ['crimmins-2019', 'aana-shoulder-book'], blocks: [
       p('In the shoulder, one posterior portal is usually the viewing portal, and the anterior portals are made by needle from inside. The 14-point survey looks at the glenoid side, then the humeral side, then the subacromial space.'),

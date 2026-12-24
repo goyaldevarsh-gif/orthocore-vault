@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b28', date: '2026-12-24', kind: 'App', title: 'Portals page: DeLee & Drez added', text: 'The portals and survey page now has a third book for the knee (DeLee & Drez ch. 94): a portal diagram, how to enter, what to look at, nerve safety for the back portals, and how the books differ on closing.' },
   { id: 'n-2026-12-24-scopy-b27', date: '2026-12-24', kind: 'App', title: 'Two new arthroscopy checklists', text: 'Rotator cuff repair in order, and ACL reconstruction tunnels and fixation. Both are in Tools under Arthroscopy and come from our cuff repair and single-bundle ACL pages.' },
   { id: 'n-2026-12-24-scopy-b26', date: '2026-12-24', kind: 'App', title: 'Knee MRI reading: sequences and artifacts', text: 'The knee MRI reading page now has a part on which sequence to open for which question (T1, T2, PD, fat suppression, gradient echo), three real knee MRI images, and the four artifacts to know, including the magic angle.' },
   { id: 'n-2026-12-24-scopy-b25', date: '2026-12-24', kind: 'New topic', title: 'Day surgery: nerve blocks and pain control', text: 'New page in Arthroscopy, Common Foundations: which operations are day cases, femoral and interscalene blocks, safety, a pain plan for home, clots after arthroscopy, and a map to the complication and rehab pages. Main source: DeLee and Drez chapter 34.' },
