@@ -2287,6 +2287,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Morris K, Esch J. Arthroscopic pancapsular release. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 15, pp. 181–188.'
   },
   {
+    id: 'aana-shoulder-ch11', short: 'AANA Shoulder, ch. 11', kind: 'textbook', year: 2016,
+    citation: 'Ferkel E, Curtis A, Miller S. Arthroscopic capsular plication. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 11, from p. 123.'
+  },
+  {
+    id: 'aana-shoulder-ch20', short: 'AANA Shoulder, ch. 20', kind: 'textbook', year: 2016,
+    citation: 'Angelo RL. Arthroscopic transtendon repair of partial-thickness rotator cuff tear. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 20, from p. 245.'
+  },
+  {
     id: 'aana-shoulder-ch7', short: 'AANA Shoulder, ch. 7', kind: 'textbook', year: 2016,
     citation: 'Bottoni CR, Krul KP. Arthroscopic acromioclavicular joint repair for acute injury. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 7, pp. 71–80.'
   },
