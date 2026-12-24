@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-nonunion', date: '2026-12-24', kind: 'New topic', title: 'Nonunion', text: 'Types (hypertrophic, atrophic, oligotrophic, septic), risk factors and which treatment when, with 6 Rockwood figures.', topic: 'trauma-nonunion-guide' },
   { id: 'rehab-b6', date: '2026-12-24', kind: 'New topic', title: 'Rehab: spine, hip, aids and bedridden care', text: 'After discectomy and fusion, hip arthroscopy and hip replacement; choosing and setting the height of a cane, crutch or walker (with a height calculator); caring for a bedridden patient with a daily checklist.', topic: 'rehab-spine-discectomy-guide' },
   { id: 'n-2026-12-24-scopy-b49', date: '2026-12-24', kind: 'New topic', title: 'ACL tunnels page: outside-in with remnant saving', text: 'New part on the ACL tunnels page: outside-in femoral tunnel, tibial landmark numbers, how to save the remnant, and why results are not proven better, beside AANA.' },
   { id: 'whatsnew-trauma-wound', date: '2026-12-24', kind: 'New topic', title: 'Debridement and wound wash', text: 'Steps layer by layer, how to judge dead tissue, saline volume and pressure (McRae and Rockwood side by side), when to look again and cover.', topic: 'trauma-debridement-irrigation-guide' },

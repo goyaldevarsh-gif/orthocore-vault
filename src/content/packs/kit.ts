@@ -66,6 +66,7 @@ const PLACE = {
   traumaSpineTL: ['Spine / Thoracolumbar Spine', 'Trauma'],
   traumaSoftTissue: ['Soft Tissue and Nerve / Soft Tissue Injury', 'Trauma'],
   traumaWound: ['Ward and Wound / Debridement and Wound Wash', 'Trauma'],
+  traumaNonunion: ['Complications / Nonunion', 'Trauma'],
   traumaNerve: ['Soft Tissue and Nerve / Nerve Injury', 'Trauma'],
   traumaFixStability: ['Operative Principles / Stability and Implant Choice', 'Trauma'],
   traumaFixScrews: ['Operative Principles / Screws and Plates', 'Trauma'],
