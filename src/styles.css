@@ -1678,3 +1678,10 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 .mn-sub { list-style: none; margin: 0 0 4px 17px; padding: 0 0 0 8px; border-left: 1px solid var(--line); }
 .mn-link { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 3px 8px; border-radius: 9px; color: var(--text); font-size: .8125rem; }
 .mn-link:hover { background: var(--surface-2); } .mn-link.on { background: var(--green-bg); color: var(--teal-d); font-weight: 600; }
+
+/* Search: area label on a result and the area filter */
+.sr-area { display: inline-block; flex: none; font-size: .6875rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); color: var(--muted); background: transparent; vertical-align: 1px; }
+.sr-area.a1 { color: #0f6b6b; border-color: #0f6b6b55; } .sr-area.a2 { color: #6b4ba1; border-color: #6b4ba155; } .sr-area.a3 { color: #b4452a; border-color: #b4452a55; } .sr-area.a4 { color: #2f7d32; border-color: #2f7d3255; } .sr-area.a5 { color: #a86a00; border-color: #a86a0055; }
+[data-theme='dark'] .sr-area.a1 { color: #5fd0d0; } [data-theme='dark'] .sr-area.a2 { color: #b79af0; } [data-theme='dark'] .sr-area.a3 { color: #f0917a; } [data-theme='dark'] .sr-area.a4 { color: #7fd281; } [data-theme='dark'] .sr-area.a5 { color: #f0be5c; }
+.sr-areas { flex-wrap: nowrap; overflow-x: auto; margin: 10px 0 2px; padding-bottom: 4px; }
+.sr-areas .chip { flex: none; white-space: nowrap; } .sr-areas .chip .count { opacity: .7; font-size: .75rem; }
