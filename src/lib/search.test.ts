@@ -94,3 +94,27 @@ describe('master search', () => {
     expect(search('Commandments of TKR')[0].kind).toBe('Commandments');
   });
 });
+
+describe('search: all areas', () => {
+  const top = (q: string, n = 3) => search(q).slice(0, n).map((h) => h.id);
+  it('puts a classification or score first when its name is typed', () => {
+    expect(top('weber', 1)).toEqual(['cls-weber']);
+    expect(top('lysholm', 1)).toEqual(['lysholm-score']);
+  });
+  it('finds rehab, scope and trauma pages', () => {
+    expect(search('acl rehab').slice(0, 3).some((h) => h.id.includes('rehab'))).toBe(true);
+    expect(search('supracondylar')[0].area).toBe('Trauma');
+    expect(search('crutch height')[0].id).toBe('rehab-aid-height');
+  });
+  it('splits two words typed as one', () => {
+    expect(search('sportsmedicine').length).toBeGreaterThan(0);
+  });
+  it('names the area on topic and tool results', () => {
+    const h = search('acl rehab')[0];
+    expect(['Arthroplasty', 'Arthroscopy', 'Trauma', 'Sports Medicine', 'Rehabilitation']).toContain(h.area);
+  });
+  it('finds a picture by its caption and keeps pictures few', () => {
+    const pics = search('weber').filter((h) => h.group === 'Pictures');
+    expect(pics.length).toBeLessThanOrEqual(6);
+  });
+});

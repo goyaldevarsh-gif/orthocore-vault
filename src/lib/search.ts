@@ -5,15 +5,15 @@ import { CHECKLISTS } from '../content/checklists';
 import { toolAreaLabel } from '../content/toolIndex';
 import { VIDEOS } from '../content/videos';
 import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP } from '../content';
-import { CURRICULUM } from '../content/curriculum';
+import { CURRICULUM, PLACE_OF_PAGE, GROUPS } from '../content/curriculum';
 import { MISTAKES } from '../content/mistakes';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
-export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
+export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pictures' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
 /** What a result is, shown as a small label on its row. */
-export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Video' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
-export type Hit = { group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
-export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Videos', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
+export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Video' | 'Figure' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
+export type Hit = { /** Arthroplasty, Arthroscopy, Trauma, Sports medicine, Rehabilitation or General. */ area?: string; group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
+export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pictures', 'Videos', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
 
 /** Spellings that split in two are joined, so that "X-ray", "x ray" and "xray" are one word. */
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -41,6 +41,10 @@ export const TOOL_NAMES: Record<string, string[]> = {
   dair: ['dair', 'debridement', 'washout'], 'revision-tkr-planning': ['revision tkr checklist', 'revision knee'], 'revision-thr-planning': ['revision thr checklist', 'revision hip'], 'safe-discharge': ['discharge checklist', 'discharge'], 'scopy-setup': ['arthroscopy checklist', 'scope checklist', 'before first incision'], 'scopy-knee-survey': ['knee arthroscopy survey', 'diagnostic knee scope'], 'scopy-shoulder-survey': ['shoulder arthroscopy survey', '14 point survey', 'diagnostic shoulder scope'], 'scopy-knot': ['knot checklist', 'arthroscopic knot'], 'scopy-cuff-repair': ['cuff repair checklist', 'rotator cuff repair steps'], 'scopy-acl-recon': ['acl reconstruction checklist', 'acl tunnel checklist'],
 };
 const toolNames = (id: string) => TOOL_NAMES[id] ?? [];
+const GROUP_TITLE: Record<string, string> = Object.fromEntries(GROUPS.map((g) => [g.id, g.title]));
+/** The area a topic belongs to, for the small label on a result. */
+export const topicArea = (id: string): string | undefined => { const g = PLACE_OF_PAGE[id]?.section.group; return g ? GROUP_TITLE[g] : undefined; };
+export const AREA_ORDER = ['Arthroplasty', 'Arthroscopy', 'Trauma', 'Sports Medicine', 'Rehabilitation'];
 
 type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string; pw: string[]; sw: string[]; /** Full names. Typing one of these exactly opens this result first. */ names: string[]; section?: { topicNorm: string; lines: (Line & { doc: Doc })[] } };
 
@@ -75,6 +79,7 @@ function blockLines(b: Block): Line[] {
 const blockHeads = (b: Block): string => (b.t === 'gapgrid' ? GAP_GRID.map((c) => `Extension ${GAP_WORD[c.ext]}, flexion ${GAP_WORD[c.flex]}: ${c.act}. ${c.steps.join(' ')}`).join(' ') : b.t === 'table' ? [b.caption ?? '', ...b.head].join(' ') : b.t === 'ladder' || b.t === 'ifthen' ? b.title : '');
 const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.quickCard.act, ...t.quickCard.flags, ...t.quickCard.numbers].join(' ') : '';
 
+const tArea = (type: 'calc' | 'cls' | 'chk', id: string) => { const a = toolAreaLabel(type, id); return a === 'Sports medicine' ? 'Sports Medicine' : a || undefined; };
 const mk = ({ aka = [], ...d }: Omit<Doc, 'pw' | 'sw' | 'tn' | 'names'> & { aka?: string[] }): Doc => ({ ...d, tn: norm(d.title), names: [d.title, ...aka].map(norm), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
@@ -100,13 +105,19 @@ function build(): Doc[] {
   const out: Doc[] = [];
   for (const t of TOPICS) {
     out.push(mk({
-      group: 'Conditions', kind: t.id.endsWith('-commandments') ? 'Commandments' : 'Topic', aka: t.aliases, id: t.id, title: t.title, stub: t.status === 'stub',
+      area: topicArea(t.id), group: 'Conditions', kind: t.id.endsWith('-commandments') ? 'Commandments' : 'Topic', aka: t.aliases, id: t.id, title: t.title, stub: t.status === 'stub',
       sub: `${t.crumb.split(' / ').join(' · ')}${t.status === 'stub' ? ' · coming soon' : ''}`,
       to: `/topic/${t.id}`,
       primary: norm([t.title, ...(t.aliases ?? [])].join(' ')),
       secondary: norm([t.region, CATEGORY_MAP[t.category].title, t.summary, ...(t.keyPoints ?? []), quickCardText(t)].join(' '))
     }));
     if (t.status === 'full') {
+      const seenFig = new Set<string>();
+      for (const sec of t.sections ?? []) for (const b of [...sec.quick, ...(sec.detailed ?? [])]) {
+        if (b.t !== 'figure' || seenFig.has(b.src) || b.caption.length < 12) continue;
+        seenFig.add(b.src);
+        out.push(mk({ area: topicArea(t.id), group: 'Pictures', kind: 'Figure', id: `fig-${t.id}-${seenFig.size}`, title: b.caption.split(/(?<=[.!?])\s/)[0].slice(0, 120), sub: t.title, to: `/topic/${t.id}?s=${sectionAnchor(sec)}`, find: b.caption.slice(0, 60), primary: norm(b.caption), secondary: norm(t.title) }));
+      }
       // Words that fit the whole topic, not one part of it. A specific other name, such as "peroneal nerve palsy", still finds its lines.
       const topicNorm = norm(`${t.title} ${WIDE}`);
       for (const s of t.sections ?? []) {
@@ -117,15 +128,15 @@ function build(): Doc[] {
         const lines = [...blocks.flatMap(blockLines), ...extra.map((x) => ({ show: x, find: x }))];
         const body = [...blocks.map(blockHeads), ...lines.map((l) => `${l.show} ${l.find}`)].join(' ');
         out.push(mk({
-          group: 'Inside topics', kind: 'Part', id: `${t.id}#${sectionAnchor(s)}`, title: sectionTitle(s), sub: t.title,
+          area: topicArea(t.id), group: 'Inside topics', kind: 'Part', id: `${t.id}#${sectionAnchor(s)}`, title: sectionTitle(s), sub: t.title,
           to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${body}`), section: { topicNorm, lines: lines.map((l) => ({ ...l, doc: mk({ group: 'Inside topics', kind: 'Part', id: '', title: '', sub: '', to: '', primary: norm(l.show), secondary: '' }) })) }
         }));
       }
     }
   }
-  for (const c of LIVE_CALCULATORS) out.push(mk({ group: 'Tools', kind: 'Calculator', aka: toolNames(c.id), id: c.id, title: c.title, sub: `${toolAreaLabel('calc', c.id)} · ${c.sub}`, to: `/tools/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} calculator score`) }));
-  for (const c of CLASSIFICATIONS) out.push(mk({ group: 'Tools', kind: 'Classification', aka: toolNames(c.id), id: `cls-${c.id}`, title: c.title, sub: `${toolAreaLabel('cls', c.id)} · ${c.sub}`, to: `/classifications/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
-  for (const c of CHECKLISTS) out.push(mk({ group: 'Tools', kind: 'Checklist', aka: toolNames(c.id), id: `chk-${c.id}`, title: c.title, sub: `${toolAreaLabel('chk', c.id)} · ${c.sub}`, to: `/checklists/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
+  for (const c of LIVE_CALCULATORS) out.push(mk({ area: tArea('calc', c.id), group: 'Tools', kind: 'Calculator', aka: toolNames(c.id), id: c.id, title: c.title, sub: `${toolAreaLabel('calc', c.id)} · ${c.sub}`, to: `/tools/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} calculator score`) }));
+  for (const c of CLASSIFICATIONS) out.push(mk({ area: tArea('cls', c.id), group: 'Tools', kind: 'Classification', aka: toolNames(c.id), id: `cls-${c.id}`, title: c.title, sub: `${toolAreaLabel('cls', c.id)} · ${c.sub}`, to: `/classifications/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} classification grade stage type ${c.grades.map((g) => g.grade).join(' ')}`) }));
+  for (const c of CHECKLISTS) out.push(mk({ area: tArea('chk', c.id), group: 'Tools', kind: 'Checklist', aka: toolNames(c.id), id: `chk-${c.id}`, title: c.title, sub: `${toolAreaLabel('chk', c.id)} · ${c.sub}`, to: `/checklists/${c.id}`, primary: norm([c.title, ...toolNames(c.id)].join(' ')), secondary: norm(`${c.sub} checklist ${c.sections.flatMap((s) => s.items).join(' ')}`) }));
   for (const v of VIDEOS) out.push(mk({ group: 'Videos', kind: 'Video', id: `vid-${v.id}`, title: v.title, sub: v.by, to: `/videos?v=${v.id}`, primary: norm(v.title), secondary: norm(`${v.note} ${v.by} ${v.source} video`) }));
   for (const p of PATHWAYS) out.push(mk({ group: 'Pathways', kind: 'Pathway', id: p.id, title: p.title, sub: p.summary, to: `/pathways/${p.id}`, primary: norm(p.title), secondary: norm(p.summary) }));
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', kind: 'Guideline', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
@@ -181,6 +192,10 @@ Object.assign(SYNONYMS, {
   chalna: ['limping', 'weight bearing'], langda: ['limping'], langdana: ['limping'], akdan: ['frozen shoulder'], jakdan: ['frozen shoulder'],
   sunn: ['carpal tunnel', 'myelopathy'], jhunjhuni: ['carpal tunnel', 'myelopathy'], numbness: ['carpal tunnel', 'myelopathy'], tingling: ['carpal tunnel'],
   limp: ['limping'], clubfoot: ['clubfoot'],
+  physio: ['rehab'], physiotherapy: ['rehab'], rehabilitation: ['rehab'], exercises: ['rehab'], exercise: ['rehab'], protocol: ['rehab'], 'return to play': ['return to sport', 'return to play'], rts: ['return to sport'], 'post op': ['rehab'], postop: ['rehab'],
+  'frozen shoulder': ['stiff shoulder', 'capsular release'], 'adhesive capsulitis': ['stiff shoulder', 'capsular release'], 'stiff shoulder': ['stiff shoulder', 'capsular release'],
+  scan: ['mri'], 'sports med': ['sports medicine'],
+  fx: ['fracture'], dislocated: ['dislocation'], kneecap: ['patella'], shin: ['tibia'], collarbone: ['clavicle'], 'collar bone': ['clavicle'], 'shoulder blade': ['scapula'], thigh: ['femur'], 'funny bone': ['elbow'], heelbone: ['calcaneus'], 'heel bone': ['calcaneus'],
   'back pain': ['low back pain', 'lumbar', 'thoracolumbar'], 'low back': ['lumbar'], 'kamar dard': ['lumbar', 'low back pain'], 'kamar me dard': ['lumbar'], 'kamar mein dard': ['lumbar'],
   'neck pain': ['cervical', 'myelopathy'], 'knee pain': ['knee osteoarthritis', 'meniscal', 'acl'], 'ghutne me dard': ['knee'], 'ghutne mein dard': ['knee'], 'ghutna dard': ['knee'],
   'shoulder pain': ['rotator cuff', 'frozen shoulder', 'shoulder'], 'kandhe me dard': ['shoulder'], 'kandhe mein dard': ['shoulder'],
@@ -251,8 +266,21 @@ function scoreUnit(d: Doc, unit: string, phrase: boolean): number {
 type Unit = { text: string; phrase: boolean };
 
 /** Split a query into units: known two/three-word phrases first, then single words; filler words dropped. */
+let known: Set<string> | undefined;
+/** "sportsmedicine" or "kneearthroscopy": one long word that is really two known words. */
+function splitCompound(w: string): string[] {
+  docs ??= build();
+  known ??= new Set([...docs.filter((d) => d.group !== 'Inside topics' && d.group !== 'References' && d.group !== 'Pictures').flatMap((d) => d.pw), ...Object.keys(SYNONYMS)].filter((x) => x.length >= 3));
+  if (w.length < 7 || known.has(w) || SYNONYMS[w]) return [w];
+  for (let i = w.length - 3; i >= 3; i--) {
+    const a = w.slice(0, i), b = w.slice(i);
+    if (known.has(a) && known.has(b)) return [a, b];
+  }
+  return [w];
+}
+
 export function queryUnits(q: string): Unit[] {
-  const words = norm(q).split(' ').filter(Boolean);
+  const words = norm(q).split(' ').filter(Boolean).flatMap(splitCompound);
   const units: Unit[] = [];
   for (let i = 0; i < words.length;) {
     let took = 0;
@@ -270,18 +298,29 @@ export function queryUnits(q: string): Unit[] {
 /** Words to highlight in results: what the person typed, 2+ letters. */
 export const highlightTerms = (q: string) => norm(q).split(' ').filter((w) => w.length >= 2);
 
-function scoreDoc(d: Doc, units: Unit[]): number {
+/** A rare word (ACL, Lysholm) counts for more than a common one (knee), so "ghutne ka acl" opens ACL pages before general knee pages. */
+function unitWeights(units: Unit[]): number[] {
+  const base = docs!.filter((d) => !d.section && d.group !== 'References' && d.group !== 'Pictures');
+  return units.map((u) => {
+    let df = 0;
+    for (const d of base) if (scoreUnit(d, u.text, u.phrase) > 0) df++;
+    return df ? Math.min(1.7, Math.max(0.7, 0.5 + 1.5 * Math.log(base.length / df) / Math.log(base.length))) : 1;
+  });
+}
+
+function scoreDoc(d: Doc, units: Unit[], w: number[]): number {
   let score = 0;
   let discriminating = !d.section;
-  for (const u of units) {
+  for (const [i, u] of units.entries()) {
     const sc = scoreUnit(d, u.text, u.phrase);
     if (!sc) return 0;
-    score += sc;
+    score += sc * (units.length > 1 ? w[i] : 1);
     if (d.section && (u.phrase || hasPrefix(d.primary, u.text) || ![u.text, ...(SYNONYMS[u.text] ?? []).map(norm)].some((x) => hasPrefix(d.section!.topicNorm, x)))) discriminating = true;
   }
   if (!discriminating) return 0;
   if (d.group === 'Conditions' && !d.stub) score += 6;
   if (d.section) score = Math.max(1, score - 3);
+  if (d.group === 'Pictures') score = Math.max(1, score - 8);
   return score;
 }
 
@@ -312,11 +351,15 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   docs ??= build();
   const whole = norm(q);
   let hits: Hit[] = [];
+  const w = units.length > 1 ? unitWeights(units) : [1];
+  const topicNamed = docs.some((d) => d.group === 'Conditions' && d.names[0] === whole);
   for (const d of docs) {
-    let score = scoreDoc(d, units);
+    let score = scoreDoc(d, units, w);
     if (score <= 0) continue;
+    // A tool whose name starts with what was typed ("weber", "lysholm") is what was asked for, ahead of topics that merely mention it.
+    if (!d.section && d.group === 'Tools' && !topicNamed && (d.tn === whole || d.tn.startsWith(`${whole} `) || d.names.some((n) => n === whole || n.startsWith(`${whole} `)))) score += 30;
     // A full name typed in full: that tool or topic is what was asked for. A tool beats a topic that only lists the name.
-    if (!d.section && d.names.includes(whole)) score += d.group === 'Tools' ? 30 : 20;
+    if (!d.section && d.names.includes(whole)) score += (d.group === 'Tools' ? 30 : 20) / (d.names[0] === whole ? 1 : 2.5);
     const hit = toHit(d, score);
     if (d.section) {
       const b = bestLine(d, units);
@@ -329,7 +372,7 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
     // Nothing matches every word: show what matches most of them.
     const ranked: { d: Doc; n: number; score: number }[] = [];
     for (const d of docs) {
-      if (d.section || d.group === 'References') continue;
+      if (d.section || d.group === 'References' || d.group === 'Pictures') continue;
       let n = 0, score = 0;
       for (const u of units) { const sc = scoreUnit(d, u.text, u.phrase); if (sc) { n++; score += sc; } }
       if (n >= Math.ceil(units.length / 2) && n < units.length) ranked.push({ d, n, score });
@@ -340,10 +383,10 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   }
   if (!partial) hits.sort((a, b) => b.score - a.score);
   // Keep "inside topics" and book references to a handful so they do not bury whole topics.
-  let inside = 0, books = 0;
+  let inside = 0, books = 0, pics = 0;
   const seen = new Set<string>();
   const fresh = (h: Hit) => { const k = h.line ?? h.id; if (seen.has(k)) return false; seen.add(k); return true; };
-  return { hits: hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).filter((h) => h.group !== 'References' || ++books <= 8).filter((h, i) => i < limit || h.group === 'Browse'), partial };
+  return { hits: hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).filter((h) => h.group !== 'References' || ++books <= 8).filter((h) => h.group !== 'Pictures' || ++pics <= 6).filter((h, i) => i < limit || h.group === 'Browse'), partial };
 }
 
 export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit).hits;
@@ -351,7 +394,7 @@ export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit)
 /** "Did you mean": corrects words that match nothing, using topic names, aliases and everyday words. */
 export function didYouMean(q: string): string | null {
   docs ??= build();
-  vocab ??= [...new Set([...docs.filter((d) => d.group !== 'Inside topics' && d.group !== 'References').flatMap((d) => d.pw), ...Object.keys(SYNONYMS).filter((k) => !k.includes(' '))])].filter((w) => w.length >= 4);
+  vocab ??= [...new Set([...docs.filter((d) => d.group !== 'Inside topics' && d.group !== 'References' && d.group !== 'Pictures').flatMap((d) => d.pw), ...Object.keys(SYNONYMS).filter((k) => !k.includes(' '))])].filter((w) => w.length >= 4);
   const words = norm(q).split(' ').filter(Boolean);
   let changed = false;
   const fixed = words.map((w) => {

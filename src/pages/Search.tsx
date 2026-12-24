@@ -1,17 +1,19 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
+import { AREA_ORDER, GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
 import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
-const TRY = ['knee replacement', 'hip replacement', 'TKA', 'THA', 'peroneal nerve', 'tibial slope', 'flexion contracture', 'AVN hip', 'DVT'];
-const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Videos: 'Video', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
-const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Videos: 'Videos', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
+const TRY = ['acl rehab', 'weber', 'lysholm', 'supracondylar', 'crutch height', 'TKA', 'peroneal nerve', 'tibial slope', 'DVT', 'frozen shoulder'];
+const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pictures: 'Image', Videos: 'Video', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
+const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Pictures: 'Pictures', Videos: 'Videos', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
 
-const KIND_ICON: Partial<Record<Kind, string>> = { Commandments: 'Star', Classification: 'ListTree', Checklist: 'CircleCheck' };
+const AREA_CLS: Record<string, string> = { Arthroplasty: 'a1', Arthroscopy: 'a2', Trauma: 'a3', 'Sports Medicine': 'a4', Rehabilitation: 'a5' };
+const AREA_SHORT: Record<string, string> = { 'Sports Medicine': 'Sports' };
+const KIND_ICON: Partial<Record<Kind, string>> = { Figure: 'Image', Commandments: 'Star', Classification: 'ListTree', Checklist: 'CircleCheck' };
 
 type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: () => void };
 const SpeechCtor: (new () => Rec) | undefined = typeof window === 'undefined' ? undefined
@@ -38,6 +40,7 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const q = params.get('q') ?? '';
   const ref = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(0);
+  const [area, setArea] = useState<string>('');
   const [recentQ, setRecentQ] = useStored<string[]>(RECENT_KEY, []);
   useEffect(() => { if (!home) { ref.current?.focus(); warmSearch(); } }, [home]);
   const recent = useStore((s) => s.recent).filter((r) => TOPIC_MAP[r.id]).slice(0, 4);
@@ -61,7 +64,10 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const loc = useLocation();
   useEffect(() => { if (!home && (loc.state as { mic?: boolean } | null)?.mic && SpeechCtor) speak(); /* eslint-disable-next-line */ }, []);
 
-  const { hits, partial } = useMemo(() => searchWithMeta(q), [q]);
+  const { hits: allHits, partial } = useMemo(() => searchWithMeta(q), [q]);
+  const areaCounts = useMemo(() => AREA_ORDER.map((a) => [a, allHits.filter((h) => h.area === a).length] as const).filter(([, n]) => n > 0), [allHits]);
+  const areaOn = areaCounts.some(([a]) => a === area) ? area : '';
+  const hits = areaOn ? allHits.filter((h) => h.area === areaOn || h.group === 'Browse') : allHits;
   const terms = useMemo(() => highlightTerms(q), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
@@ -87,8 +93,8 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
         className={`rowlink sr-row${big ? ' sr-best' : ''}${on ? ' on' : ''}${h.stub ? ' is-muted' : ''}`}>
         <span className="sr-ico"><Icon name={KIND_ICON[h.kind] ?? GROUP_ICON[h.group]} size={big ? 22 : 18} /></span>
         {h.line
-          ? <span className="rowlink-body sr-ans"><b><Mark text={h.line} terms={terms} /></b><small>{h.sub} · {h.title}</small></span>
-          : <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp"><span className="sr-kind">{h.kind}</span> {h.sub}</small></span>}
+          ? <span className="rowlink-body sr-ans"><b><Mark text={h.line} terms={terms} /></b><small>{h.area && <span className={`sr-area ${AREA_CLS[h.area] ?? ''}`}>{AREA_SHORT[h.area] ?? h.area}</span>}{h.sub} · {h.title}</small></span>
+          : <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp"><span className="sr-kind">{h.kind}</span>{h.area && <span className={`sr-area ${AREA_CLS[h.area] ?? ''}`}>{AREA_SHORT[h.area] ?? h.area}</span>} {h.sub}</small></span>}
         <Icon name="ChevronRight" size={18} className="chev" />
       </Link>
     );
@@ -141,8 +147,8 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
         <div className="sr-empty">
           <Icon name="Search" size={28} />
           <b>Nothing found for “{q}”</b>
-          <span>Try one key word, a short form (DVT, TKA) or a body part.</span>
-          {chips(TRY.slice(0, 5))}
+          <span>Try one key word (acl, weber), a short form (DVT, TKA), a score name (lysholm) or a body part (ghutna, kandha).</span>
+          {chips(['acl rehab', 'weber', 'lysholm', 'supracondylar', 'crutch height'])}
           <div className="sr-browse">
             <Link to={`/ai?q=${encodeURIComponent(q)}`} className="btn primary"><Icon name="Sparkles" size={16} /> Ask Expert AI</Link>
             <Link to="/curriculum" className="btn">All topics</Link>
@@ -153,6 +159,12 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
       {q && hits.length > 0 && (
         <div id="sr-list" role="listbox" aria-label="Search results">
           <p className="sr-count" aria-live="polite">{partial ? `No result has every word. Closest matches (${hits.length}):` : `${hits.length} result${hits.length === 1 ? '' : 's'}`}<span className="sr-keys"> · ↑ ↓ then Enter</span></p>
+          {areaCounts.length > 1 && (
+            <div className="chips sr-areas" role="group" aria-label="Filter by area">
+              <button className={`chip${areaOn ? '' : ' on'}`} aria-pressed={!areaOn} onClick={() => setArea('')}>All</button>
+              {areaCounts.map(([a, n]) => <button key={a} className={`chip${areaOn === a ? ' on' : ''}`} aria-pressed={areaOn === a} onClick={() => setArea(a)}>{AREA_SHORT[a] ?? a} <span className="count">{n}</span></button>)}
+            </div>
+          )}
           {best && (<div className="list-card sr-bestcard"><div className="sr-label">Top match</div>{rowFor(best, true)}</div>)}
           {groups.map(([g, list]) => (
             <div key={g}>
