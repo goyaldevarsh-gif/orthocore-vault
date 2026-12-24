@@ -1,4 +1,4 @@
-import { cards, dodont, facts, how, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, how, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const DEL = (ch: number, authors: string, f: string, pg: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${f}, p. ${pg}.`;
 
@@ -321,8 +321,9 @@ export const scopyReturnSport = pack({
     ['Going back to full sport in one step', 'A knee that is strong in a line may fail on a cut.', 'Add speed, direction, a defender, then play.']
   ],
   from: 'DeLee & Drez ch. 96, 97, 98, 101, 107; AANA Knee ch. 24–34.',
-  refs: ['delee-4e-ch96', 'delee-4e-ch97', 'delee-4e-ch98', 'delee-4e-ch101', 'delee-4e-ch107', 'aana-knee-ch24', 'aana-knee-ch25', 'aana-knee-ch26', 'aana-knee-ch27', 'aana-knee-ch28', 'aana-knee-ch30', 'aana-knee-ch32', 'aana-knee-ch33'],
+  refs: ['delee-4e-ch96', 'delee-4e-ch97', 'delee-4e-ch98', 'delee-4e-ch101', 'delee-4e-ch107', 'aana-knee-ch24', 'aana-knee-ch25', 'aana-knee-ch26', 'aana-knee-ch27', 'aana-knee-ch28', 'aana-knee-ch30', 'aana-knee-ch32', 'aana-knee-ch33', 'kim-2021-ch12'],
   verify: [
+    'Kim ch. 12 and the other books give slightly different times and limits (see the Kim part). Kim’s 70% pass at 3 months and 85 to 90% at 6 to 9 months are that author group’s plan, not trial-tested criteria.',
     'DeLee ch. 98 states that no standard or objective return-to-play criteria exist. The limits in this page are the authors’ own and are not trial-tested.',
     'Strength limits differ: 60% to start agility work, 80% for meniscus and PCL, 85% for the corner, within 10% for a stiff knee. We show the source of each.',
     'Hop-test limits: the under-15% limit is from DeLee ch. 96 (meniscus). DeLee ch. 98 does not give a number.',
@@ -362,6 +363,31 @@ export const scopyReturnSport = pack({
         ['Agility drills may start', 'Motion 0–120° and quadriceps at 60%', 'DeLee ch. 98']
       ], 'Source: as listed. No standard objective criteria exist (DeLee ch. 98).'),
       warn('Self-check at home: sit on the heels. A tilt of the pelvis means the knee does not bend fully, and the end feel of a towel stretch tells you if extension is short (DeLee ch. 107).')
+    ] },
+    { id: 'kim', title: 'ACL: the Kim 2021 view, beside AANA and DeLee', blocks: [
+      p('Kim, Knee Arthroscopy (2021) ch. 12 agrees with the others that there is no standard test. It gives a five-step plan and a set of limits. They are one author group’s plan.'),
+      table('Kim ch. 12 five-step plan after an ACL', ['Step', 'Weeks', 'Aim'], [
+        ['1', '0 to 3', 'Control swelling. Wake up the quadriceps with full extension. Bend to 90 degrees by week 1 and at least 130 by week 3. Weight shifting from day 2 to 3, normal walking by 2 to 3 weeks.'],
+        ['2', '4 to 6', 'Normal gait on a treadmill. Single-leg balance. Start light strength. Active leg curls without weight.'],
+        ['3', '7 to 12', 'More strength: leg press at a limited angle, leg extension from 90 to 45 degrees only, leg curl with weight.'],
+        ['4', '13 to 18', 'Test at 3 months (strength, balance, laxity, questionnaire; pass at 70% of the other leg). Light running if passed. Jumping, plyometrics, balance disturbance training.'],
+        ['5', '19 to 24', 'Speed, agility and sport-specific work. Return to sport when the knee reaches 85 to 90% of the other side at 6 to 9 months.']
+      ], 'Kim ch. 12 (Kim, Lee).'),
+      table('Where the books differ', ['Point', 'AANA and DeLee', 'Kim ch. 12'], [
+        ['Straight-line running', 'About 3 months (DeLee ch. 98, AANA ch. 26, 27)', 'About 3 months, if the 3-month test is passed at 70%'],
+        ['Return to full sport', '8 to 9 months (DeLee). AANA: 4.5 to 9 months by graft, 9 ± 2 months for double bundle', '6 to 9 months, when 85 to 90% of the other side on every test'],
+        ['Open-chain leg extension', 'DeLee: open chain can be added at about 6 weeks', 'Only 90 to 45 degrees (from 6 weeks, up to 12 weeks); the full range after 12 weeks'],
+        ['Hamstring graft, leg curl', 'Not specified in this page', 'Isolated curls from 6 weeks (from 3 weeks if pain allows); eccentric work at 5 months'],
+        ['Using time alone', 'No standard exists (DeLee ch. 98)', 'Time was the only criterion in 42% of 209 studies, and over 80% allowed return before 9 months']
+      ], 'DeLee ch. 98, AANA ch. 25–27, Kim ch. 12.'),
+      facts(
+        ['Of 7556 patients in a review: 81% returned to any sport, 65% to their pre-injury level, 55% to competitive level.', 'Kim ch. 12.'],
+        ['Three steps in return: return to participation, return to sport, return to performance.', 'Kim ch. 12, consensus statement.'],
+        ['Laxity limit used for clearance in some studies: side-to-side difference under 3 mm. A pivot shift that is back to normal is a key condition.', 'Kim ch. 12.'],
+        ['After a hamstring graft, flexor strength is down 10 to 30%. After a patellar tendon graft the extensors are weaker.', 'Kim ch. 12.'],
+        ['A functional brace is helpful in theory, but there is no proof.', 'Kim ch. 12.']
+      ),
+      link('/topic/scopy-acl-pivot-guide', 'High-grade pivot shift')
     ] },
     { id: 'build', title: 'Building sport back, and avoiding reinjury', blocks: [
       how(

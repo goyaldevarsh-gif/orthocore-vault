@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b31', date: '2026-12-24', kind: 'New topic', title: 'Arthroscopy: high-grade pivot shift page and Kim ACL return-to-sport view', text: 'New page on what else may be torn when the pivot shift is high-grade (from Kim, Knee Arthroscopy, 2021, ch. 6), and a Kim 2021 part on the ACL return-to-sport page, beside the AANA and DeLee views.' },
   { id: 'n-2026-12-24-scopy-b30', date: '2026-12-24', kind: 'New topic', title: 'New: anterolateral ligament with the ACL', text: 'New knee page from Kim, Knee Arthroscopy (2021): what the ALL is, who may need an extra lateral procedure, the gracilis technique step by step, and the results. The revision ACL page also now shows where Kim differs from AANA.' },
   { id: 'whatsnew-trauma-femur', date: '2026-12-24', kind: 'New topic', title: 'Femur fractures', text: 'Femoral shaft (traction, nail, plate) and distal femur (nail, plate, replacement) with figures and decision tables.', topic: 'trauma-femoral-shaft-guide' },
   { id: 'whatsnew-trauma-hip', date: '2026-12-24', kind: 'New topic', title: 'Hip fractures and dislocations', text: 'Hip fracture classification and implant choice, hip dislocation reduction, Pipkin and Vancouver, with figures.', topic: 'trauma-hip-fracture-guide' },
