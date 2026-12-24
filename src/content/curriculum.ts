@@ -326,6 +326,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-perilunate', 'Carpal instability and perilunate dislocation', 'Terry Thomas, DISI, Mayfield, Tavernier', 'trauma-perilunate-guide'],
       ['trauma-t-ctr', 'Acute carpal tunnel, hamate and other carpal injuries', 'Split the cast, decompression, hook of hamate, De Quervain', 'trauma-carpal-tunnel-guide']
     ])
+  ] },
+  { id: 'trauma-lower', group: 'trauma', no: '04', title: 'Lower Limb Fractures', icon: 'Bone', categories: [
+    cat('trauma-pelvis', 'Pelvis and acetabulum', [
+      ['trauma-t-pelvic-ring', 'Pelvic ring fractures: classify, stabilise, fix', 'Young and Burgess, Tile, Denis, packing, fixation', 'trauma-pelvic-ring-guide']
+    ])
   ] }
 ];
 
