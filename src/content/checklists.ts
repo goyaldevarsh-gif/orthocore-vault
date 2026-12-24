@@ -269,7 +269,16 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'Graft and fixation', items: ['Graft passed and the femoral side fixed first', 'Graft pretensioned and the knee cycled before the tibia is fixed', 'Tibial fixation position agreed with your source (the books differ)', 'Range of motion and stability checked at the end'] }
     ],
     refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98'], check: ['Built from our single-bundle ACL page (AANA The Knee ch. 25, Atlas ch. 3, DeLee & Drez ch. 98). The books differ on the fixation position and tension: both are on that page. Not a published list.']
-  }
+  },
+  {
+    id: 'sports-inject-before', title: 'Before any injection in sport', sub: 'A safety pause built from DeLee & Drez and Apley; no doses are given', joint: 'sports',
+    sections: [
+      { title: 'Why and where', items: ['The structure is named (tendon, joint, bursa, tendon sheath or nerve)', 'The aim is clear: relief, diagnosis, or a bridge to rehab', 'Not into or beside the patellar tendon or Achilles for steroid', 'Another cause has been considered (inflammatory arthropathy, neuropathy, stress fracture)'] },
+      { title: 'Safety', items: ['No fever, hot swollen joint or suspected infection', 'Bleeding tendency and blood thinners asked about', 'Patient told the relief is temporary and tendon rupture is a risk', 'Small dose, limited area'] },
+      { title: 'After', items: ['Site and drug recorded', 'Rehab or loading plan started', 'Review booked; if pain persists, the diagnosis is questioned'] }
+    ],
+    refs: ['delee-4e-ch106', 'apley10-ch14'], check: ['Statements follow DeLee & Drez ch. 106 (steroid and tendon rupture) and Apley 10e injection passages. The bleeding and fever rows are general safety points, not from a printed rule.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));
