@@ -84,6 +84,7 @@ import { thrSpinopelvic } from './thr-spinopelvic';
 import { thrSpecial } from './thr-special';
 import { thrTroubleshooting } from './thr-troubleshooting';
 import { SPORTS_PACKS } from './sports-index';
+import { REHAB_PACKS } from './rehab-index';
 import { thrComplications } from './thr-complications';
 import { thrPostopXray } from './thr-postop-xray';
 import { hipImplantFailure } from './hip-implant-failure';
@@ -136,3 +137,4 @@ export const PACKS: Pack[] = [kneeAnatomy, kneeBiomechanics, kneeExamination, kn
 // Trauma pages are listed in trauma-index.ts
 PACKS.push(...TRAUMA_PACKS);
 PACKS.push(...SPORTS_PACKS);
+PACKS.push(...REHAB_PACKS);
