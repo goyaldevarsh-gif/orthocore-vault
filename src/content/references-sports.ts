@@ -17,6 +17,10 @@ export const SPORTS_REFS: Reference[] = [
     citation: `Guanche CA. Hamstring injuries. ${DD}: chapter 88, pp. 1015–1021.`
   },
   {
+    id: 'delee-4e-ch100', short: 'DeLee & Drez, ch. 100 (medial collateral ligament injuries)', kind: 'textbook', year: 2015,
+    citation: `Medial collateral ligament injuries, with Box 100-1 return-to-play guidelines. ${DD}: chapter 100.`
+  },
+  {
     id: 'mri-ortho-hip', short: 'MRI for Orthopaedic Surgeons, ch. 7 (hip)', kind: 'textbook', year: 2010,
     citation: 'The hip. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 7 (muscle strains, stress fractures of the femoral neck).'
   }

@@ -319,6 +319,9 @@ export const sportsRtp = pack({
         ['Change one part of load at a time: the same load can come from more sessions, higher intensity, longer time or a new type.', 'DeLee ch. 13, FITT.']
       ),
       warn('Time-based guidelines are less safe than progression by performance.')
+      ,link('/tools/limb-symmetry', 'Limb symmetry index calculator', 'Strength and hop tests as a percentage of the other leg'),
+      link('/checklists/sports-rtp-general', 'Return to play checklist', 'The three steps, tick as you go'),
+      link('/checklists/sports-rts-knee', 'Knee return-to-sport checklist', 'Criteria printed in DeLee & Drez')
     ] }
   ]
 });

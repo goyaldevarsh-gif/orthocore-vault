@@ -31,7 +31,7 @@ export interface CalcResult {
   lines: string[];
 }
 
-export type CalcGroup = 'trauma' | 'spine' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic' | 'knee' | 'hip' | 'periop' | 'scores';
+export type CalcGroup = 'trauma' | 'spine' | 'infection' | 'oncology' | 'fixation' | 'imaging' | 'clinic' | 'knee' | 'hip' | 'periop' | 'scores' | 'sports';
 
 export interface Calculator {
   id: string;
@@ -64,7 +64,8 @@ export const CALC_GROUPS: { id: CalcGroup; title: string }[] = [
   { id: 'fixation', title: 'Fixation and reduction' },
   { id: 'oncology', title: 'Oncology' },
   { id: 'imaging', title: 'When to X-ray' },
-  { id: 'clinic', title: 'Clinic diagnosis' }
+  { id: 'clinic', title: 'Clinic diagnosis' },
+  { id: 'sports', title: 'Sports medicine' }
 ];
 
 const allSet = (v: Values, ids: string[]) => ids.every((id) => v[id] !== undefined && !Number.isNaN(v[id]));
@@ -576,6 +577,7 @@ const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => b
 
 import { EXTRA_CALCULATORS } from './calculators-extra';
 import { JOINT_CALCULATORS } from './calculators-joint';
+import { SPORTS_CALCULATORS } from './calculators-sports';
 const CORE_CALCULATORS: Calculator[] = [
   {
     id: 'mess', title: 'Mangled Extremity Severity Score (MESS)', sub: 'Salvage or amputation discussion in severe limb trauma', group: 'trauma',
@@ -980,7 +982,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));

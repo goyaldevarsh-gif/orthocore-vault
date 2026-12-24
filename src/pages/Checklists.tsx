@@ -4,13 +4,13 @@ import { RefLink } from '../components/Blocks';
 import { PageHead, RowLink } from '../components/ui';
 import { CHECKLISTS, CHECKLIST_MAP } from '../content/checklists';
 
-const JOINT_LABEL = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy' } as const;
+const JOINT_LABEL = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', sports: 'Sports medicine' } as const;
 const KEY = 'ocv.checklists';
 type Ticks = Record<string, boolean>;
 const load = (): Ticks => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } };
 
 export function ChecklistsPage() {
-  const groups: ('knee' | 'hip' | 'both' | 'scopy')[] = ['knee', 'hip', 'both', 'scopy'];
+  const groups: ('knee' | 'hip' | 'both' | 'scopy' | 'sports')[] = ['knee', 'hip', 'both', 'scopy', 'sports'];
   return (
     <div className="page">
       <PageHead back eyebrow="Clinical tools" title="Checklists" sub="Examination, planning, theatre and follow-up. Tick as you go." />
