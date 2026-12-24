@@ -129,7 +129,7 @@ export const SCOPY_CLASSIFICATIONS: Classification[] = [
     check: ['Read in Familiari 2022 (open access review).']
   },
   {
-    id: 'watanabe-discoid', title: 'Discoid meniscus (Watanabe)', sub: 'Three types, stable or unstable', joint: 'scopy', group: 'Knee arthroscopy',
+    id: 'watanabe-discoid', title: 'Watanabe types of discoid meniscus', sub: 'Three types, stable or unstable', joint: 'scopy', group: 'Knee arthroscopy',
     use: 'Types the discoid lateral meniscus. Type III is the unstable snapping-knee type.',
     grades: [
       { grade: 'I', features: 'Complete: covers the lateral tibial plateau. Stable. The most common.' },
