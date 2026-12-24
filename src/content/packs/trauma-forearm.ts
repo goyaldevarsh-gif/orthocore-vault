@@ -149,6 +149,13 @@ export const traumaBothBones = pack({
         ['The ulna incision runs on the subcutaneous border between the olecranon tip and the ulnar styloid, between extensor and flexor carpi ulnaris.', 'McRae ch. 11.'],
         ['After surgery movement is unrestricted at once; review at 1, 6 and 8 weeks as needed.', 'McRae ch. 11.']
       ),
+      table('Plate or something else?', ['Situation', 'Choice', 'Source'], [
+        ['Usual displaced both-bones fracture', 'Plate both bones (compression plating). The nail is not offered as the first choice in either book', 'McRae; Handbook'],
+        ['Comminuted', 'Bridge plate', 'Handbook'],
+        ['Bone loss', 'Plate with acute bone graft; external fixator if severe', 'Handbook'],
+        ['Segmental, open, or a failed plate', 'Intramedullary nail', 'Handbook'],
+        ['Undisplaced, adult', 'Long arm cast, neutral rotation, 90° elbow, frequent review', 'Handbook']
+      ], 'Courtesy: McRae 4e ch. 11; Egol et al., Handbook of Fractures 6e, ch. 21 (Radius and ulna shaft).'),
       link('/topic/trauma-forearm-ring-guide', 'Forearm injuries: Galeazzi, Essex-Lopresti and the radius')
     ] },
     { id: 'nightstick', title: 'Night stick ulna', refs: ['mcrae4-c11'], blocks: [

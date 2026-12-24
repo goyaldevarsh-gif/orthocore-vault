@@ -216,7 +216,7 @@ export const traumaOlecranon = pack({
   ],
   numbers: ['Mayo 1, 2, 3 with A or B', 'Two 1.6-mm K-wires, one 1.2-mm wire', 'Discharge at 6 weeks if satisfied'],
   key: [
-    ['Type 2A: tension band wire. Types 2B and 3: plate.', 'McRae ch. 10.'],
+    ['Which one: 2A simple, stable elbow, joint intact: tension band wire (or plate). 2B comminuted, 3 unstable, or fracture below the coronoid: plate. Over 70 and stable: consider no surgery.', 'McRae ch. 10; Rockwood and Green 10e; Handbook of Fractures 6e.'],
     ['The tension band wire must pass deep to the triceps and rest on the K-wires.', 'McRae ch. 10.'],
     ['Metalwork irritation under the skin is the commonest problem.', 'McRae ch. 10.']
   ],
@@ -230,8 +230,8 @@ export const traumaOlecranon = pack({
     ['Operating on every displaced olecranon fracture in the elderly', 'Results without surgery are surprisingly good.', 'Consider non-operative management over 70 (McRae ch. 10).']
   ],
   from: 'McRae 4e ch. 10; Handbook of Fractures 6e ch. 19.',
-  refs: ['mcrae4-c10', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 19 were used. Wire sizes are as printed in McRae.'],
+  refs: ['mcrae4-c10', 'koval-hof6', 'rg10-prox-ulna'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Green 10e (proximal ulna chapter) added to the choice block; chapter number not checked.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 19 were used. Wire sizes are as printed in McRae.'],
   parts: [
     { id: 'class', title: 'Mayo classification', refs: ['mcrae4-c10'], blocks: [
       quickFig('tr-el-mayo', 'Mayo classification: I undisplaced, II displaced and stable, III unstable; A non-comminuted, B comminuted.', C('10.24', '202')),
@@ -240,6 +240,21 @@ export const traumaOlecranon = pack({
         ['Type 2 fractures in patients over 70 often do well without surgery, with a slight loss of extension power but no surgical complications. A splint may be needed for 2 weeks.', 'McRae ch. 10.'],
         ['Reduction in ED is only for type 3 and aims to restore the joint with the trochlea; reducing the proximal fragment is not possible.', 'McRae ch. 10.']
       )
+    ] },
+    { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c10', 'rg10-prox-ulna', 'koval-hof6'], blocks: [
+      table('Choose the treatment', ['Situation', 'Choice', 'Source'], [
+        ['Mayo 1, undisplaced, or displaced but stable in an older low-demand patient', 'No surgery: collar and cuff or splint 1 to 2 weeks, then movement. Check X-ray at about 2 weeks', 'McRae; Rockwood'],
+        ['Mayo 2A, simple transverse fracture, stable elbow, joint intact, proximal to the coronoid', 'Tension band wire. A plate is equally acceptable', 'McRae; Rockwood; Handbook'],
+        ['Mayo 2B, comminuted joint surface', 'Plate. Tension band collapses a comminuted joint', 'McRae; Rockwood'],
+        ['Mayo 3, elbow unstable, transolecranon fracture-dislocation, or fracture extending distal to the coronoid', 'Plate (use a stronger plate below the coronoid)', 'McRae; Rockwood; Handbook'],
+        ['Elderly, osteoporotic, so comminuted that fixation will not hold', 'Excision with triceps advancement, only if the fragment is under 75% of the joint surface, no instability, low demand', 'Rockwood; Handbook (up to 50%)']
+      ], 'Courtesy: McRae 4e ch. 10; Rockwood and Green 10e, proximal ulna fractures; Egol et al., Handbook of Fractures 6e, ch. 19.'),
+      table('Tension band versus plate: what the trials show', ['Point', 'Tension band wire', 'Plate'], [
+        ['Result at 1 year', 'Similar function to plate', 'Similar function to tension band'],
+        ['Hardware removal', 'Higher (about 50% in one trial; more than half in another series)', 'Lower (about 22% in the same trial; 15% in a large series)'],
+        ['Other', 'Cheaper; wire migration, prominent K-wires', 'More infections and revisions in one trial, not significant']
+      ], 'Courtesy: Rockwood and Green 10e, proximal ulna fractures (numbers quoted from the studies it cites).'),
+      p('Where the books differ: McRae gives the plan by Mayo type and age (70 years). Rockwood says either method suits a simple fracture and leaves the choice to the surgeon, and some surgeons plate every olecranon fracture to avoid wire problems. Both views are shown; neither source gives an age cut-off beyond McRae’s 70.')
     ] },
     { id: 'fix', title: 'Tension band or plate', refs: ['mcrae4-c10'], blocks: [
       fig('tr-el-tbw-xr', 'Tension band fixation of a Mayo 2A olecranon fracture, lateral and AP.', C('10.26', '203')),
