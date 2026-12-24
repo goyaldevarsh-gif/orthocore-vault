@@ -476,7 +476,8 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('rehab-gait', 'Gait, aids and assessment', [
       ['rehab-t-gait', 'Gait: normal cycle, limps and what causes them', 'Stance and swing, antalgic, lurch, drop foot, steppage', 'rehab-gait-guide'],
-      ['rehab-t-power', 'Muscle power grading and the rehab visit', 'Grade 0 to 5, how to test, what to record each visit', 'rehab-assess-guide']
+      ['rehab-t-power', 'Muscle power grading and the rehab visit', 'Grade 0 to 5, how to test, what to record each visit', 'rehab-assess-guide'],
+      ['rehab-t-rom', 'Normal range of motion', 'Shoulder to ankle, as printed in Hoppenfeld', 'rehab-rom-guide']
     ])
   ] },
   { id: 'rehab-exercises', group: 'rehab', no: '02', title: 'Exercise Library', icon: 'Dumbbell', categories: [

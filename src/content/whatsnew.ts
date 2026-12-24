@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rehab-b4', date: '2026-12-24', kind: 'New topic', title: 'Normal range of motion, shoulder to ankle', text: 'One page with the normal range of motion for each joint as printed in Hoppenfeld, with the credited lists, to compare with the patient and the other side.', topic: 'rehab-rom-guide' },
   { id: 'whatsnew-trauma-spine', date: '2026-12-24', kind: 'New topic', title: 'Spine injuries', text: 'Spine: first care and cord injury, cervical spine (atlas, axis, facet dislocation) and thoracolumbar fractures (AO types, TLICS), with 30 McRae figures and Handbook cross-checks.', topic: 'trauma-spine-first-guide' },
   { id: 'rehab-b3', date: '2026-12-24', kind: 'New topic', title: 'Rehab after fractures: 8 pages', text: 'What to advise after clavicle, proximal humerus, distal radius, hip, femoral shaft, tibial plateau, tibial shaft and ankle fractures: sling and movement, weight-bearing by fixation, brace ranges and review weeks, from McRae and the Handbook of Fractures.', topic: 'rehab-fx-clavicle-guide' },
   { id: 'whatsnew-trauma-paeds-c', date: '2026-12-24', kind: 'New topic', title: 'Child knee, tibia, ankle and foot', text: 'Child knee (distal femur, patella, tibial tuberosity), tibia shaft, ankle (Dias-Tachdjian, Tillaux, triplane) and foot, with 11 more figures.', topic: 'trauma-paeds-knee-guide' },
