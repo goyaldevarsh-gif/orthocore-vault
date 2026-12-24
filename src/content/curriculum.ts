@@ -430,6 +430,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']
     ])
   ] },
+  { id: 'trauma-compl', group: 'trauma', no: '10', title: 'Complications', icon: 'Bone', categories: [
+    cat('trauma-compl-nonunion', 'Nonunion', [
+      ['trauma-t-nonunion', 'Nonunion: types, work-up, which treatment', 'Hypertrophic, atrophic, oligotrophic, septic; exchange nail, Masquelet', 'trauma-nonunion-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']
