@@ -70,6 +70,7 @@ export const scopyPatella = pack({
         ['Reefing is for mild or moderate laxity, a good native MPFL, and children with open growth plates. Reconstruction is for severe instability, dysplasia, poor tissue, or a failed reefing.', 'AANA Knee ch. 11.'],
         ['The MPFL heals long after a dislocation, which is why it is lax. After about 6 weeks it is usually reattached. An acute avulsion seen on MRI in the first 6 weeks needs open reattachment.', 'AANA Knee ch. 11.']
       ),
+      link('/topic/scopy-patella-classify-guide', 'Classify and measure: Dejour A to D, height, TT-TG, tilt'),
       link('/topic/scopy-mri-patella-guide', 'Patella on imaging: TT-TG, height, trochlea'),
       link('/topic/scopy-ligament-exam-guide', 'Knee exam')
     ], more: [
