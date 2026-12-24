@@ -439,6 +439,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-compl-malunion', 'Malunion', [
       ['trauma-t-malunion', 'Malunion: assess, CORA, osteotomy, fixation', 'Four deformity types, CORA, opening/closing/dome/clamshell, acute vs gradual', 'trauma-malunion-guide']
+    ]),
+    cat('trauma-compl-vte', 'VTE and Fat Embolism', [
+      ['trauma-t-vte', 'VTE and fat embolism: risk, prophylaxis, diagnosis', 'TESS and TRiP(cast), prophylaxis algorithm by risk group, Wells and D-dimer, Gurd criteria', 'trauma-vte-fat-embolism-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
