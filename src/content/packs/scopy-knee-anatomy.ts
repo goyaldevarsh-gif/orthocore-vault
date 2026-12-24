@@ -245,10 +245,10 @@ export const scopyMeniscusAnatomy = pack({
         ['Mobility', 'Less mobile. Semimembranosus sends a part to the posteromedial meniscus.', 'More mobile, up to 1 cm. Up to half of popliteus fibres attach to it.']
       ], 'Insall & Scott ch. 1.')
     ], more: [
-      fig('scopy-ins-deep-mcl-meniscus', '(A) The C-shaped medial meniscus has a continuous attachment to the capsule. The deep MCL (d) attaches to its periphery. Laterally the popliteus tendon (p) enters the joint at the popliteal hiatus, where the lateral meniscus (l) is not attached to the capsule. (B) Arthroscopic view of the deep MCL.', INS('1.34', '18')),
-      fig('scopy-ins-mri-transverse-lig', '(A) Axial MRI: the transverse intermeniscal ligament joins the anterior horns. (B) Sagittal MRI: the join between the transverse ligament and the anterior horn can be taken for a tear.', INS('1.33', '17')),
-      fig('scopy-ins-meniscofemoral-lig', 'Meniscofemoral ligaments. Humphry in front of the PCL, Wrisberg behind it.', INS('1.36', '19')),
-      fig('scopy-ins-semimembranosus', 'Semimembranosus: direct insertion on the posteromedial tibia, an extension deep to the superficial MCL, and the oblique popliteal ligament.', INS('1.69', '36'))
+      link('/topic/scopy-knee-view-guide', 'The knee through the scope: deep MCL and popliteal hiatus pictures'),
+      link('/topic/scopy-cruciates-guide', 'Cruciate ligaments: meniscofemoral ligament pictures'),
+      link('/topic/scopy-corners-guide', 'The corners: semimembranosus pictures'),
+      link('/topic/scopy-mri-read-guide', 'Knee MRI: the transverse ligament that looks like a tear')
     ] },
     { id: 'fibres-blood', title: 'Fibres and blood supply', blocks: [
       p('Surface fibres run randomly and are mostly type II collagen. Deeper, large type I bundles run around the meniscus like a hoop. Radial tie fibres, more abundant at the back, bind the bundles together (DeLee & Drez ch. 1).'),
@@ -350,7 +350,7 @@ export const scopyCorners = pack({
         ['LCL, PCL and the popliteal–arcuate complex act together against varus, external rotation and posterior translation.', 'Insall & Scott ch. 1.']
       )
     ], more: [
-      fig('scopy-ins-popliteal-hiatus', 'Popliteal hiatus: dissection, arthroscopic views and sagittal MRI.', INS('1.37', '20')),
+      link('/topic/scopy-knee-view-guide', 'Popliteal hiatus pictures: the knee through the scope'),
       fig('scopy-ins-lateral-all', '(A) Lateral aspect of the knee, layer 3. (B to D) The ALL on coronal T1-weighted MRI: a fibrous structure surrounded by fat, typically 1 to 3 mm thick, just in front of the femoral attachment of the LCL.', INS('1.71', '37')),
       p('The ALL lies in front of the LCL origin and controls internal rotation, mostly beyond 35°. A Segond fracture is an avulsion of the ALL. It is fully seen on 1.5 T MRI in only 11 to 72% of knees (Insall & Scott ch. 1).')
     ] },
