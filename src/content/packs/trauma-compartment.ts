@@ -1,5 +1,5 @@
-import { MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, warn } from './kit';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 export const traumaCompartment = pack({
   id: 'trauma-compartment-guide', title: 'Acute Compartment Syndrome', place: 'traumaLimb', updated: '2026-12-24',
@@ -87,6 +87,15 @@ export const traumaCompartment = pack({
         ['Leave the wounds open. Return to theatre at 48 hours. Close by delayed primary closure, gradual closure, or skin graft.', 'McRae ch. 3.']
       ),
       pearl('Late diagnosis at 24 to 48 hours or more: little to gain from release because the muscle is dead and infection is common. Discuss with a senior. Amputation may be preferable (McRae ch. 3).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c3'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Signs', 'Pain out of proportion, tense swelling, numbness or paraesthesia, painful passive stretch of the fingers or toes', 'Pain out of proportion, passive stretch pain, tenseness'],
+        ['Pulse', 'Distal pulses may stay present long after irreversible muscle and nerve ischaemia', 'A pulse does not exclude it; a lost pulse is late'],
+        ['Pressure rule', 'Over 30 mm Hg raises concern; within 30 mm Hg of the diastolic pressure (delta P) means compartment syndrome: fasciotomy at once', 'Delta P is diastolic minus compartment pressure; keep above 30 mm Hg'],
+        ['Who to monitor', 'Strong suspicion or an unconscious patient: monitor pressures; open fractures can still develop it, particularly after severe blunt or crush injury', 'Measure delta P if the patient cannot report pain']
+      ], KOVAL_CH(3, 'Open Fractures')),
+      p('No disagreement. The Handbook states the pressure rule briefly inside its open fracture chapter; the fasciotomy incisions are on the tibia approaches page.')
     ] }
   ]
 });
