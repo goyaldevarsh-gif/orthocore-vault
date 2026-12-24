@@ -70,6 +70,7 @@ const PLACE = {
   sportsTendon: ['Injury Core / Tendon', 'Sports'],
   sportsLigament: ['Injury Core / Ligament', 'Sports'],
   sportsBone: ['Injury Core / Bone stress', 'Sports'],
+  sportsAssess: ['Region Assessment and Imaging / Which scan and region guides', 'Sports'],
   sportsRtp: ['Return to Play and Rehab / Principles', 'Sports'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
