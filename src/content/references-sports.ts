@@ -65,6 +65,14 @@ export const SPORTS_REFS: Reference[] = [
     citation: `Kadakia AR. Imaging of the foot and ankle. ${DD}: chapter 111, pp. 1331–1342.`
   },
   {
+    id: 'delee-4e-ch36', short: 'DeLee & Drez, ch. 36 (principles of rehabilitation)', kind: 'textbook', year: 2015,
+    citation: `Paine R, Chicas E. Principles of rehabilitation: kinetic chain, muscle inhibition, adhesions, articular cartilage protection. ${DD}: chapter 36, pp. 383–385.`
+  },
+  {
+    id: 'delee-4e-ch37', short: 'DeLee & Drez, ch. 37 (overview of rehabilitation protocols)', kind: 'textbook', year: 2015,
+    citation: `Johnson RM, Paine R. Overview of rehabilitation protocols: phases, shoulder, elbow, knee and ankle exercise outlines, Tables 37-1 to 37-10. ${DD}: chapter 37, pp. 386–400.`
+  },
+  {
     id: 'mri-ortho-hip', short: 'MRI for Orthopaedic Surgeons, ch. 7 (hip)', kind: 'textbook', year: 2010,
     citation: 'The hip. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 7 (muscle strains, stress fractures of the femoral neck).'
   }

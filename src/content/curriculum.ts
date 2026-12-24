@@ -415,7 +415,13 @@ export const CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'sports-rtp', group: 'sports', no: '03', title: 'Return to Play and Rehab', icon: 'Trophy', categories: [
     cat('sports-rtp-principles', 'Principles', [
-      ['sports-t-rtp', 'Return to play: the three-step decision model', 'Health status, sport risk, decision modifiers', 'sports-rtp-model-guide']
+      ['sports-t-rtp', 'Return to play: the three-step decision model', 'Health status, sport risk, decision modifiers', 'sports-rtp-model-guide'],
+      ['sports-t-rehab-principles', 'Rehab principles: four phases, AIR, protecting cartilage', 'Phases and goals, muscle inhibition, stiffness, kinetic chain', 'sports-rehab-principles-guide']
+    ]),
+    cat('sports-rtp-joints', 'Joint-wise rehab and criteria', [
+      ['sports-t-rehab-knee', 'Knee rehab: ACL, meniscus, MCL, PCL, patellofemoral', 'What each needs and the return criteria DeLee prints', 'sports-rehab-knee-guide'],
+      ['sports-t-rehab-shoulder', 'Shoulder and elbow rehab: protected ranges after repair', 'Cuff, SLAP, anterior and posterior repair, elbow brace', 'sports-rehab-shoulder-elbow-guide'],
+      ['sports-t-rehab-ankle', 'Ankle rehab after sprain', 'Evertors, calf, single leg, balance and perturbation', 'sports-rehab-ankle-guide']
     ])
   ] }
 ];
