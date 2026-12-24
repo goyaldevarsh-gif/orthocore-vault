@@ -9,7 +9,7 @@ export const scopyStiffShoulder = pack({
   id: 'scopy-stiff-shoulder-guide', title: 'Stiff Shoulder: Capsular Release', place: 'scopyShoulderStiff', updated: '2026-12-24',
   summary: 'Frozen and stiff shoulders: stages, when to stop waiting, manipulation against release, and the pancapsular release step by step',
   aliases: ['frozen shoulder', 'adhesive capsulitis', 'pancapsular release', 'capsular release', 'arthroscopic capsular release', '360 degree release', 'manipulation under anaesthesia', 'MUA', 'stiff shoulder', 'postoperative stiffness', 'rotator interval release', 'Neviaser stages', 'axillary nerve release'],
-  badges: ['AANA Shoulder ch. 15', 'DeLee & Drez ch. 55'],
+  badges: ['AANA Shoulder ch. 15', 'DeLee & Drez ch. 55', 'Randelli ch. 52'],
   basis: 'AANA The Shoulder ch. 15 (Morris, Esch: pancapsular release) and DeLee & Drez ch. 55 (Harris, Griesser, Jones: stiff shoulder)',
   tagline: 'Most frozen shoulders settle. Release the capsule only after 4 to 6 months of gentle stretching has failed, never in the early painful stage.',
   stats: [
@@ -48,8 +48,10 @@ export const scopyStiffShoulder = pack({
     ['Letting the patient stiffen again', 'Pain stops people moving. Recurrent stiffness is the main complication.', 'Start therapy on day 0 or 1, with a nerve block, and keep it painless (AANA ch. 15, DeLee ch. 55).']
   ],
   from: 'AANA The Shoulder ch. 15 (Morris K, Esch J); DeLee & Drez ch. 55 (Harris JD, Griesser MJ, Jones GL).',
-  refs: ['aana-shoulder-ch15', 'delee-4e-ch55'],
+  refs: ['aana-shoulder-ch15', 'delee-4e-ch55', 'randelli-2016-ch52'],
   verify: [
+    'Stage timing: Randelli ch. 52 gives freezing 0 to 3 months, frozen 3 to 9, thawing 9 to 18 (Reeves) and Neviaser arthroscopic stages at 0 to 3, 4 to 9 and 10 to 15 months, and says the course is a spectrum, so treat by symptoms and not by stage. The other chapters give their own stage bands. We show each.',
+    'Randelli ch. 52 prefers hydrodilatation before surgery for pain with stiffness, but says it works less well in severe stiffness. DeLee ch. 55 only lists it. The Randelli success figures are the authors’ own series.',
     'The minimum time before surgery differs: 4 to 6 months of stretching (AANA ch. 15) against at least 6 months (DeLee ch. 55 Box 55-5). We show both.',
     'The severity bands are from different chapters. AANA ch. 15: mild outward turn over 45°, moderate under 45°, severe under 10°. DeLee Box 55-5: moderate means over 30° loss against the other side, severe means 0° of outward turn. We show both.',
     'Whether to release the back capsule is debated. AANA ch. 15 quotes a trial (Snow) with no gain. The 360° release is popular but we did not find a comparison in the opened books.',
@@ -102,6 +104,20 @@ export const scopyStiffShoulder = pack({
         ['Not for', 'The freezing stage, hardware that must come out, malunion needing an osteotomy, or a past front operation that took down the subscapularis (open release)']
       ], 'Source: DeLee & Drez ch. 55. AANA ch. 15 uses 4 to 6 months of failed stretching.'),
       warn('Controversial in AANA ch. 15: a one-stage cuff repair in a stiff shoulder, superior head migration with a cuff tear, and release combined with debridement for arthritis.')
+    ] },
+    { id: 'esske', title: 'The ESSKA view of the stiff shoulder', blocks: [
+      table('Treatment ladder in Randelli ch. 52 (Funk, Mandaleson)', ['Picture', 'What they do'], [
+        ['Pain predominant', 'Simple painkillers and gentle stretching with a physiotherapist. If pain rises, an intra-articular steroid injection for painful synovitis. If stiffness limits use too, a low threshold for hydrodilatation.'],
+        ['Stiffness predominant', 'Physiotherapy, with an injection if needed. Hydrodilatation is less effective in severe stiffness but less invasive than surgery.'],
+        ['Surgery', 'Prolonged stiffness-predominant shoulder, or failure of the above. Arthroscopic release has replaced manipulation alone. Start physiotherapy early.']
+      ], 'Source: Randelli ch. 52. AANA ch. 15 and DeLee ch. 55 are on the earlier parts.'),
+      facts(
+        ['Frozen shoulder is a diagnosis of exclusion. Passive motion is reduced, and X-rays rule out glenohumeral arthritis. Arthroscopy should not be used to make the diagnosis.', 'Randelli ch. 52.'],
+        ['Risk factors in the chapter: previous injury or surgery, surgery near the shoulder girdle, diabetes (2 to 5% in the general population, both shoulders in up to 40% of diabetics), thyroid disease, cervical disc disease, cardiac and lung disease, Parkinson disease, and some drugs (isoniazid, protease inhibitors). Usual age 40 to 60.', 'Randelli ch. 52.'],
+        ['Suprascapular nerve block: the nerve carries about 70% of the sensory supply of the shoulder. Under ultrasound a needle goes to the suprascapular notch below the transverse ligament. Promising, outpatient.', 'Randelli ch. 52.'],
+        ['Hydrodilatation: 18 gauge needle into the joint under fluoroscopy, contrast to confirm, then local anaesthetic, steroid and saline until no more goes in or a pop is heard. Physiotherapy within a week. Two-year data from the authors show gains.', 'Randelli ch. 52. Capsular rupture did not change the result in the studies quoted.'],
+        ['Manipulation: more than 90% satisfied at 6 months in some series, sustained up to 15 years in one. Risks: humeral fracture, subscapularis tear, labral and biceps injury. Release allows a precise capsulotomy and checking for other pathology.', 'Randelli ch. 52, quoting reviews we did not open.']
+      )
     ] },
     { id: 'steps', title: 'Pancapsular release step by step', blocks: [
       how(
