@@ -255,6 +255,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-shock', 'Shock, blood and the lethal triad', 'Types of shock, fluids and blood, what keeps bleeding going', 'trauma-shock-resuscitation-guide'],
       ['trauma-t-secondary', 'Secondary and tertiary survey', 'AMPLE, head to toe, log roll, clearing the neck', 'trauma-secondary-survey-guide'],
       ['trauma-t-pelvis', 'Pelvic binder and pelvic bleeding', 'Binder at the trochanters, then packing or embolisation', 'trauma-pelvic-binder-guide']
+    ]),
+    cat('trauma-limb', 'Limb-threatening injuries', [
+      ['trauma-t-limb', 'Cold limb, mangled limb, signpost injuries', 'Six Ps, ABI, when to think of amputation', 'trauma-limb-threat-guide'],
+      ['trauma-t-compartment', 'Acute compartment syndrome', 'Recognise, split, fasciotomy', 'trauma-compartment-guide'],
+      ['trauma-t-open', 'Open fracture: the first hours', 'Antibiotics, debridement, cover', 'trauma-open-fracture-guide']
     ])
   ] }
 ];
