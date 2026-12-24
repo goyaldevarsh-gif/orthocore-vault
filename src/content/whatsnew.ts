@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-femur', date: '2026-12-24', kind: 'New topic', title: 'Femur fractures', text: 'Femoral shaft (traction, nail, plate) and distal femur (nail, plate, replacement) with figures and decision tables.', topic: 'trauma-femoral-shaft-guide' },
   { id: 'whatsnew-trauma-hip', date: '2026-12-24', kind: 'New topic', title: 'Hip fractures and dislocations', text: 'Hip fracture classification and implant choice, hip dislocation reduction, Pipkin and Vancouver, with figures.', topic: 'trauma-hip-fracture-guide' },
   { id: 'whatsnew-trauma-acetabulum', date: '2026-12-24', kind: 'New topic', title: 'Acetabular fractures', text: 'Judet views, classification, when to operate and approach choice, with McRae and Handbook figures.', topic: 'trauma-acetabulum-guide' },
   { id: 'whatsnew-trauma-pelvis', date: '2026-12-24', kind: 'New topic', title: 'Pelvic ring fractures', text: 'Young and Burgess, Tile and Denis classification, binder, packing and fixation, with a decision table.', topic: 'trauma-pelvic-ring-guide' },

@@ -335,6 +335,10 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-hip', 'Hip', [
       ['trauma-t-hip-fx', 'Hip fracture: neck, trochanteric, subtrochanteric', 'Garden, Evans, replace or fix, DHS or nail, TAD', 'trauma-hip-fracture-guide'],
       ['trauma-t-hip-dis', 'Hip dislocation, femoral head and periprosthetic fractures', 'Reduction, Pipkin, dislocated THR, Vancouver', 'trauma-hip-dislocation-guide']
+    ]),
+    cat('trauma-femur', 'Femur', [
+      ['trauma-t-fem-shaft', 'Femoral shaft fracture: traction, nail, plate', 'Blood loss, antegrade or retrograde nail, neck with shaft', 'trauma-femoral-shaft-guide'],
+      ['trauma-t-dist-fem', 'Distal femoral fracture: nail, plate or replace', 'AO 33, Hoffa, broomstick in a bucket, locked plating', 'trauma-distal-femur-guide']
     ])
   ] }
 ];
