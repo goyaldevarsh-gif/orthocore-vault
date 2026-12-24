@@ -412,7 +412,7 @@ export const scopyMriCartilage = pack({
         ['Intra-articular gadolinium beneath the fragment', 'Unstable']
       ], 'Insall & Scott ch. 9: one or more of these. Healing: no fluid between fragment and bone and the fat signal returns.')
     ], more: [
-      fig('scopy-ins-ocd-unstable-mri', 'Unstable osteochondral lesion of the lateral part of the medial femoral condyle: coronal T1 (A), coronal fat-suppressed T2 (B) and sagittal fat-suppressed T2 (C). Fluid lies between the lesion and the normal femoral condyle. The caption in the book states this corresponds to Anderson stage IV.', INS('9.20', '195')),
+      fig('scopy-ins-ocd-unstable-mri', 'Unstable osteochondral lesion of the lateral part of the medial femoral condyle: coronal T1 (A), coronal fat-suppressed T2 (B) and sagittal fat-suppressed T2 (C). Fluid lies between the lesion and the normal femoral condyle. The book describes this as Anderson stage IV.', INS('9.20', '195')),
       table('Two staging systems for OCD', ['Stage', 'Berndt and Harty', 'Anderson (MRI)'], [
         ['1', 'No break between lesion and bone. Stable.', 'I: bone marrow oedema'],
         ['2', 'Partly detached, stable', 'IIa: cystic change below. IIb: partly detached lesion with oedema.'],
