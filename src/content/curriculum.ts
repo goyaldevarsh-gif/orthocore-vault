@@ -167,7 +167,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-k-mri-meniscus', 'Meniscus on MRI', 'Tear patterns, roots, bucket-handle and pitfalls', 'scopy-mri-meniscus-guide'],
       ['scopy-k-mri-ligament', 'Ligaments on MRI', 'ACL, PCL, collaterals, corners and dislocation', 'scopy-mri-ligament-guide'],
       ['scopy-k-mri-cartilage', 'Cartilage and OCD on MRI', 'Grading, unstable fragments, and sequences', 'scopy-mri-cartilage-guide'],
-      ['scopy-k-mri-patella', 'The kneecap on imaging', 'Dislocation, MPFL and the measurements', 'scopy-mri-patella-guide']
+      ['scopy-k-mri-patella', 'The kneecap on imaging', 'Dislocation, MPFL and the measurements', 'scopy-mri-patella-guide'],
+      ['scopy-k-mri-learn', 'Learn the knee MRI: normal next to abnormal', 'A short routine, then normal beside torn for each structure, and the mimics', 'scopy-mri-learn-knee-guide']
     ]),
     cat('scopy-knee-meniscus', 'Meniscus surgery', [
       ['scopy-k-men-access', 'Opening the knee for meniscus work', 'Tight compartments, accessory portals and the probe check', 'scopy-meniscus-access-guide'],
@@ -235,6 +236,7 @@ export const CURRICULUM: CurriculumSection[] = [
       ['scopy-s-mri-read', 'Shoulder MRI: how to read it', 'Planes, sequences, arm position, arthrogram, ultrasound, order, traps', 'scopy-shoulder-mri-read-guide'],
       ['scopy-s-cuff-mri', 'Rotator cuff on MRI', 'Tendinosis, partial and full tears, retraction, fat, tangent sign, subscapularis', 'scopy-cuff-mri-guide'],
       ['scopy-s-labrum-mri', 'Labrum, SLAP, HAGL and pulley on MRI', 'Normal variants, SLAP types, Bankart family, HAGL, interval, biceps', 'scopy-labrum-mri-guide'],
+      ['scopy-s-mri-normal', 'Learn the shoulder MRI: normal on each plane', 'Labelled normal slices, then normal beside abnormal for cuff, labrum, biceps', 'scopy-shoulder-mri-normal-guide'],
       ['scopy-s-bone-loss', 'Glenoid bone loss and Hill-Sachs', 'CT methods, percent of glenoid, inverted pear, on-track and off-track', 'scopy-bone-loss-guide']
     ]),
     cat('scopy-shoulder-setup', 'Set-up and survey', [

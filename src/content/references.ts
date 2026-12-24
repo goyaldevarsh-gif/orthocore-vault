@@ -2733,7 +2733,7 @@ export const REFERENCES: Reference[] = [
   },
   {
     id: 'freitas-shoulder-atlas', short: 'freitasrad.net: shoulder MRI atlas', kind: 'reference', year: 2021,
-    citation: 'Freitas A. Shoulder MRI atlas (unlabelled slices). freitasrad.net teaching site. Further reading only; not copied here. Accessed 23 December 2026.',
+    citation: 'Freitas A. Shoulder MRI atlas (labelled slices). freitasrad.net teaching site. Six labelled normal slices are shown, with credit, on the shoulder MRI normal-anatomy page; the others are further reading. Accessed 24 December 2026.',
     url: 'https://freitasrad.net/pages/atlas/Shoulder/Shoulder.php'
   },
   {
