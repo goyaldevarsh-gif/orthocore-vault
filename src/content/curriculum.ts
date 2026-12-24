@@ -469,6 +469,9 @@ export const CURRICULUM: CurriculumSection[] = [
   { id: 'trauma-approaches', group: 'trauma', no: '13', title: 'Surgical Approaches', icon: 'Bone', categories: [
     cat('trauma-approach-a', 'Shoulder and Humerus', [
       ['trauma-t-approach-a', 'Approaches: clavicle, shoulder and humerus', 'Which approach, position, plane, dangers, radial and axillary nerve', 'trauma-approach-shoulder-humerus-guide']
+    ]),
+    cat('trauma-approach-b', 'Elbow and Forearm', [
+      ['trauma-t-approach-b', 'Approaches: elbow and forearm', 'Posterior with olecranon osteotomy, medial, anterolateral, radial head, Henry, ulna, posterior radius', 'trauma-approach-elbow-forearm-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
