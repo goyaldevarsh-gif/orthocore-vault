@@ -81,6 +81,14 @@ export const SPORTS_REFS: Reference[] = [
     citation: `Medications and athletes: NSAIDs, asthma drugs and anti-doping (Ciocca, Sakr). ${DD}: chapter 6.`
   },
   {
+    id: 'delee-4e-ch123-127', short: 'DeLee & Drez, ch. 122–127 (head and spine in sport)', kind: 'textbook', year: 2015,
+    citation: `Emergency and field-side management of the spine-injured athlete (ch. 122), head and spine diagnosis (ch. 123), imaging (ch. 124), concussion and brain injury (ch. 125), cervical spine injuries (ch. 126), stingers (ch. 127), with Zurich graduated return-to-play tables. ${DD}: chapters 122-127, pp. 1472-1522.`
+  },
+  {
+    id: 'delee-4e-ch25', short: 'DeLee & Drez, ch. 25 (environmental illness)', kind: 'textbook', year: 2015,
+    citation: `Environmental illness: cold injury, exertional heat illness, hyponatraemia, rhabdomyolysis (Grove, Gómez), Boxes 25-1 to 25-3. ${DD}: chapter 25.`
+  },
+  {
     id: 'mri-ortho-hip', short: 'MRI for Orthopaedic Surgeons, ch. 7 (hip)', kind: 'textbook', year: 2010,
     citation: 'The hip. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 7 (muscle strains, stress fractures of the femoral neck).'
   }
