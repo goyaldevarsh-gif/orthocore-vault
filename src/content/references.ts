@@ -2303,6 +2303,21 @@ export const REFERENCES: Reference[] = [
     citation: 'Rush LN, O’Brien MJ, Savoie FH III. Arthroscopic acromioclavicular joint reconstruction with allograft/autograft. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 8, pp. 81–93.'
   },
   {
+    id: 'kennedy-septic-knee-2024', short: 'Kennedy, arthroscopic or open washout of the septic knee, Syst Rev 2024', kind: 'reference', year: 2024,
+    citation: 'Kennedy GEM, Tharmaseelan A, Phillips JRA, Evans JT, Kunutsor SK. Does arthroscopic or open washout in native knee septic arthritis result in superior post-operative function? A systematic review and meta-analysis of randomised controlled trials and observational studies. Syst Rev. 2024;13:106. Full text (CC BY): PMC11010436.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11010436/'
+  },
+  {
+    id: 'liang-septic-knee-2022', short: 'Liang, arthroscopy and arthrotomy in the septic knee, Front Surg 2022', kind: 'reference', year: 2022,
+    citation: 'Liang Z, Deng X, Li L, Wang J. Similar efficacy of arthroscopy and arthrotomy in infection eradication in the treatment of septic knee: a systematic review and meta-analysis. Front Surg. 2022;8:801911. Full text (CC BY): PMC8792537.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8792537/'
+  },
+  {
+    id: 'padaki-septic-2022', short: 'Padaki, open or arthroscopic treatment of septic knee and shoulder, 2022', kind: 'reference', year: 2022,
+    citation: 'Padaki AS, Ma GC, Truong NM, Cogan CJ, Lansdown DA. Arthroscopic treatment yields lower reoperation rates than open treatment for native knee but not native shoulder septic arthritis. Arthrosc Sports Med Rehabil. 2022. Full text (CC BY-NC-ND, text only): PMC9210470.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9210470/'
+  },
+  {
     id: 'aana-shoulder-book', short: 'AANA Shoulder (chapters named in text)', kind: 'textbook', year: 2016,
     citation: 'Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016. Chapters used: 2 (anterior Bankart, Song and Abrams), 5 (single-row cuff repair, Burks and Robins), 12 (linked double-row repair, Burkhart and Denard), 14 (suprapectoral biceps tenodesis, Arce), 17 (Latarjet, Gupta and LaFosse), 18 (suprascapular nerve release, Plancher and Petterson), 19 (subscapularis repair, Ryu and Provencher), 23 (scapulothoracic bursitis, Euler, Warth and Millett), 24 (panlabral repair, Warner et al.), 25 (SLAP repair, Romeo et al.).'
   },
