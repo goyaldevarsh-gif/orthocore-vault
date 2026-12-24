@@ -1,6 +1,7 @@
 import { cards, dodont, facts, fig, how, link, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
-import { AANA_SHOULDER_FIG as AA } from '../courtesy';
+import { AANA_SHOULDER_FIG as AA, RANDELLI_FIG } from '../courtesy';
 
+const R40 = (f: string, pg: string) => RANDELLI_FIG(40, 'Ciais G, Hardy P', f, pg);
 const A10 = (f: string, pg: string) => AA(10, 'Faulkner ND, Driscoll MD, Getelman MH', f, pg);
 const DEL = (ch: number, authors: string, f: string, pg: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${f}, p. ${pg}.`;
 const D47 = (f: string, pg: string) => DEL(47, 'Bradley JP, Tejwani SG', f, pg);
@@ -10,7 +11,7 @@ export const scopyRemplissage = pack({
   id: 'scopy-remplissage-bone-guide', title: 'Remplissage, Failed Bankart and Bone Procedures', place: 'scopyShoulderInstab', updated: '2026-12-24',
   summary: 'How remplissage fills a Hill-Sachs lesion, when a failed Bankart needs more, and the principles of bony Bankart, bone block and Latarjet',
   aliases: ['remplissage', 'Hill-Sachs remplissage', 'infraspinatus tenodesis', 'posterior capsulodesis', 'Bankart remplissage', 'failed Bankart', 'revision stabilisation', 'Latarjet', 'coracoid transfer', 'bone block', 'bony Bankart', 'glenoid bone loss surgery', 'triple block effect'],
-  badges: ['AANA Shoulder ch. 4, 10, 13, 16, 17'],
+  badges: ['AANA Shoulder ch. 4, 10, 13, 16, 17', 'Randelli ch. 40'],
   basis: 'AANA The Shoulder ch. 10 (Faulkner et al., remplissage), ch. 4 (Cole et al., revision), ch. 13 (Shaffer, Mantell: bony Bankart), ch. 16 (Sugaya: bone block), ch. 17 (Gupta, LaFosse: Latarjet)',
   tagline: 'Remplissage turns a Hill-Sachs dent into a dent outside the joint. Big glenoid bone loss needs bone, not more soft tissue.',
   stats: [
@@ -49,8 +50,10 @@ export const scopyRemplissage = pack({
     ['Repeating the same repair after a failure', 'In one series 75% of 16 failures were due to technique, but bone loss and an off-track lesion are also causes.', 'Find the cause first: bone, capsule, anchors or injury (AANA ch. 4).']
   ],
   from: 'AANA The Shoulder: ch. 4 (Cole BJ et al.), ch. 10 (Faulkner ND et al.), ch. 13 (Shaffer B, Mantell M), ch. 16 (Sugaya H), ch. 17 (Gupta A, LaFosse L).',
-  refs: ['aana-shoulder-ch4', 'aana-shoulder-ch10', 'aana-shoulder-ch13', 'aana-shoulder-ch16', 'aana-shoulder-ch17'],
+  refs: ['aana-shoulder-ch4', 'aana-shoulder-ch10', 'aana-shoulder-ch13', 'aana-shoulder-ch16', 'aana-shoulder-ch17', 'randelli-2016-ch40'],
   verify: [
+    'Hill-Sachs size: AANA ch. 10 uses the glenoid track (on or off track) and lists the grading schemes. Randelli ch. 40 uses the depth-to-radius ratio over 15% (Hardy), depth over 3.9 mm on X-ray (Itoi), and a 20 to 40% of head rule for when to act. These are different yardsticks, not the same cut-off. AANA first, Randelli in the ESSKA part. Neither chapter proves one is best.',
+    'Remplissage recurrence: AANA ch. 10 quotes 5.3% in a review of 220 patients. Randelli ch. 40 quotes 5.4% against 25.7% for Bankart alone in one study (Cho), and a review of 167 patients (Buza). Close, from different papers.',
     'This page gives principles only. Bone block and Latarjet steps are not written here: we did not copy a technique from the chapters.',
     'The glenoid bone loss level that calls for bone differs between chapters: 20 to 25% (ch. 13, 16, 17), more than 20% as a contraindication to arthroscopic revision (ch. 4). Remplissage is called controversial up to 25% loss (ch. 10). We show the range.',
     'The rehab for remplissage is the authors’ own plan (AANA ch. 10). The Bankart-with-remplissage results are from short-term series quoted in the chapter.',
@@ -109,6 +112,27 @@ export const scopyRemplissage = pack({
         ['After 3 months', 'Strengthening'],
         ['About 6 months', 'Return to sport']
       ], 'Source: AANA The Shoulder ch. 10. This is the authors’ own plan, not a trial result.')
+    ] },
+    { id: 'esske', title: 'Humeral head defects: the ESSKA view', blocks: [
+      quickFig('scopy-rand40_6', 'Arthroscopic remplissage. (a) The Hill-Sachs lesion is prepared. (b) Anchors with sutures pass through the infraspinatus tendon to fill the defect.', R40('40.6', '518')),
+      table('Which yardstick, and which operation', ['Question', 'AANA ch. 10 first', 'Randelli ch. 40'], [
+        ['Size rule', 'Is the lesion on or off the glenoid track (Hill-Sachs interval against track).', 'Depth over 15% of the head radius (Hardy). Depth over 3.9 mm on a 135° flexion, 15° inward-turn X-ray (Itoi). Specific treatment from about 20 to 40% of the head; above 40% it is a must.'],
+        ['Most Hill-Sachs', 'Remplissage added to Bankart for an off-track lesion.', 'Remplissage is the most used technique. ISIS over 3 with a clean glenoid points to remplissage with Bankart.'],
+        ['With a Latarjet', 'Bone procedure covers the glenoid.', 'The humeral lesion rarely needs its own treatment because the coracoid transfer is enough.'],
+        ['Acute or young, under 40% loss', 'Not covered.', 'Humeroplasty if under 3 weeks (lift the depressed bone with a balloon, open or through the skin). Fresh or frozen humeral allograft in a young patient.'],
+        ['Older patient, enough bone', 'Not covered.', 'Partial metal resurfacing. Not for weak bone.'],
+        ['Over 40% loss, older', 'Not covered.', 'Hemiarthroplasty, or total shoulder if the glenoid is eroded.']
+      ], 'Source: AANA The Shoulder ch. 10; Randelli ch. 40 (Ciais, Hardy). AANA has no chapter on allograft or resurfacing here.'),
+      fig('scopy-rand40_2', 'Hardy’s method on an AP X-ray in inward turn: a circle is fitted to the head and the defect depth (D, marked P here) is set against the radius (R). A ratio over 15% carried a higher risk of repeat dislocation.', R40('40.2', '516')),
+      fig('scopy-rand40_3', 'Arthroscopic view of an engaging Hill-Sachs lesion.', R40('40.3', '516')),
+      facts(
+        ['Hill-Sachs lesions are present in 40 to 90% of anterior dislocations. An engaging lesion sits in front of the glenoid rim with the arm out and turned outward (Burkhart and De Beer).', 'Randelli ch. 40.'],
+        ['Remplissage covers the defect with the infraspinatus tendon so it becomes outside the joint and cannot engage. Usually two anchors, more for a big defect.', 'Randelli ch. 40, after Wolf.'],
+        ['In one comparison of engaging lesions, recurrence was 25.7% with Bankart alone and 5.4% with Bankart and remplissage. Outward turn lost 8° after remplissage against 3° after Bankart alone, with no loss of strength.', 'Randelli ch. 40, quoting Cho.'],
+        ['Complications of remplissage: stiffness and back-of-shoulder pain from a tight tenodesis. A suture line too medial costs outward turn.', 'Randelli ch. 40.'],
+        ['Graft problems: infection transmission, resorption, non-union, and screw irritation that may need removal. Allograft review: 35 patients, mean defect 3 cm.', 'Randelli ch. 40, quoting Saltzman.'],
+        ['Reverse Hill-Sachs (McLaughlin lesion) after posterior dislocation: the literature is thin. Size and place matter as they do in front.', 'Randelli ch. 40.']
+      )
     ] },
     { id: 'failed', title: 'Failed Bankart', blocks: [
       facts(
