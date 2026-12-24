@@ -30,8 +30,9 @@ export function App() {
     <HashRouter>
       <Routes>
         <Route element={<Shell />}>
-          <Route index element={<HomePage />} />
-          <Route path="preview-home" element={<PreviewHome />} />
+          <Route index element={<PreviewHome />} />
+          <Route path="preview-home" element={<Navigate to="/" replace />} />
+          <Route path="old-home" element={<HomePage />} />
           <Route path="explore" element={<ExplorePage />} />
           <Route path="curriculum" element={<OverviewPage />} />
           <Route path="section/:id" element={<SectionPage />} />

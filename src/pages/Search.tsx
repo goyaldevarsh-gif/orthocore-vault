@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
 import { TOPIC_MAP } from '../content';
@@ -57,6 +57,9 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
     rec.onerror = () => setListening(false);
     recRef.current = rec; setListening(true); rec.start();
   };
+
+  const loc = useLocation();
+  useEffect(() => { if (!home && (loc.state as { mic?: boolean } | null)?.mic && SpeechCtor) speak(); /* eslint-disable-next-line */ }, []);
 
   const { hits, partial } = useMemo(() => searchWithMeta(q), [q]);
   const terms = useMemo(() => highlightTerms(q), [q]);
