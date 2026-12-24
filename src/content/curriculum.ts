@@ -478,6 +478,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-d', 'Pelvis and Acetabulum', [
       ['trauma-t-approach-d', 'Approaches: pelvis and acetabulum', 'Symphysis, SI joint, ilioinguinal, posterior acetabulum; sciatic, femoral nerve, bladder', 'trauma-approach-pelvis-acetabulum-guide']
+    ]),
+    cat('trauma-approach-e', 'Hip and Femur', [
+      ['trauma-t-approach-e', 'Approaches: hip and femur', 'Anterior, anterolateral, posterior hip; lateral and posterolateral femur; nail entry', 'trauma-approach-hip-femur-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
