@@ -475,6 +475,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-c', 'Wrist and Scaphoid', [
       ['trauma-t-approach-c', 'Approaches: wrist and scaphoid', 'Dorsal, volar, volar and dorsolateral scaphoid; radial artery and superficial radial nerve', 'trauma-approach-wrist-scaphoid-guide']
+    ]),
+    cat('trauma-approach-d', 'Pelvis and Acetabulum', [
+      ['trauma-t-approach-d', 'Approaches: pelvis and acetabulum', 'Symphysis, SI joint, ilioinguinal, posterior acetabulum; sciatic, femoral nerve, bladder', 'trauma-approach-pelvis-acetabulum-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [

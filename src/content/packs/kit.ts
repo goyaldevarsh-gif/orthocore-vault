@@ -66,6 +66,7 @@ const PLACE = {
   traumaSpineTL: ['Spine / Thoracolumbar Spine', 'Trauma'],
   traumaSoftTissue: ['Soft Tissue and Nerve / Soft Tissue Injury', 'Trauma'],
   traumaWound: ['Ward and Wound / Debridement and Wound Wash', 'Trauma'],
+  traumaApproachD: ['Surgical Approaches / Pelvis and Acetabulum','Trauma'],
   traumaApproachC: ['Surgical Approaches / Wrist and Scaphoid','Trauma'],
   traumaApproachB: ['Surgical Approaches / Elbow and Forearm','Trauma'],
   traumaApproachA: ['Surgical Approaches / Shoulder and Humerus','Trauma'],

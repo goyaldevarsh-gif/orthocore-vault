@@ -62,5 +62,6 @@ export const TRAUMA_REFS: Reference[] = [
   { id: 'hop4-ch3', short: 'Hoppenfeld, Surgical Exposures, ch. 3', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Elbow. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 3.' },
   { id: 'hop4-ch4', short: 'Hoppenfeld, Surgical Exposures, ch. 4', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Forearm. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 4.' },
   { id: 'hop4-ch5', short: 'Hoppenfeld, Surgical Exposures, ch. 5', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Wrist and Hand. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 5.' },
+  { id: 'hop4-ch7', short: 'Hoppenfeld, Surgical Exposures, ch. 7', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. Pelvis and Acetabulum. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 7.' },
   AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
 ];
