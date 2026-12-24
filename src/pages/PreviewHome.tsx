@@ -11,10 +11,9 @@ import { useParts, useProgress } from '../lib/progress';
 import { useStars } from '../lib/stars';
 
 /**
- * PREVIEW ONLY, reached at /#/preview-home and linked nowhere.
+ * Home. The previous Home is still at /#/old-home (route in App.tsx), for an easy way back.
  * A quieter Home: navy header with greeting, ☰ and the logo mark, one big search that overlaps the header edge,
  * three plain links, one Ask AI box, the four groups as a simple list, and a round mic.
- * To apply: in App.tsx change `<Route index element={<HomePage />} />` to `<PreviewHome />` (and Shell treats it as Home already).
  * To swap the logo: change LOGO below.
  */
 const LOGO = './brand/mark-96.webp';
@@ -39,7 +38,10 @@ export default function PreviewHome() {
           <span className="pv-hi">{name ? <>Welcome back<b>{name}</b></> : <b>Welcome</b>}</span>
         </div>
         <div className="pv-logo"><img src={LOGO} alt="" width={44} height={44} /><span>OrthoCore <b>Vault</b></span></div>
-        <Link to="/search" className="pv-search" aria-label="Search"><Icon name="Search" size={22} /><span>Search topics, scores, figures</span><Icon name="Mic" size={20} /></Link>
+        <div className="pv-search">
+          <Link to="/search" className="pv-sgo" aria-label="Search"><Icon name="Search" size={22} /><span>Search topics, scores…</span></Link>
+          <Link to="/search" state={{ mic: true }} className="pv-mic" aria-label="Search by voice"><Icon name="Mic" size={20} /></Link>
+        </div>
       </header>
 
       <div className="pv-body">
@@ -55,7 +57,7 @@ export default function PreviewHome() {
           </Link>
         )}
 
-        <Link to="/ai" className="pv-ai"><Icon name="Sparkles" size={20} /><span>Ask any orthopaedic question…</span></Link>
+        <Link to="/ai" className="pv-ai"><Icon name="Sparkles" size={20} /><span>Ask any question…</span></Link>
 
         <section aria-label="Curriculum" className="pv-groups">
           {groups.map((g) => {

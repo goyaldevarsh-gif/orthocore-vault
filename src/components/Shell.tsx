@@ -14,7 +14,7 @@ import { startTeam } from '../lib/team';
 export function Shell() {
   const nav = useNavigate();
   const { pathname } = useLocation();
-  const home = pathname === '/' || pathname === '/preview-home' || pathname === '/welcome';
+  const home = pathname === '/' || pathname === '/old-home' || pathname === '/welcome';
   const ready = useUpdateReady();
   const side = useSidebarOpen() && pathname !== '/welcome';
   useEffect(() => { startTeam(); }, []);
@@ -41,7 +41,7 @@ export function Shell() {
           {pathname !== '/search' && <Link to="/search" className="icon-btn" aria-label="Search"><Icon name="Search" /></Link>}
         </header>
       )}
-      <main className={`main${home && pathname !== '/preview-home' ? ' main-home' : ''}`} id="main"><Outlet />{pathname !== '/welcome' && <CopyrightFooter />}</main>
+      <main className={`main${home && pathname !== '/' ? ' main-home' : ''}`} id="main"><Outlet />{pathname !== '/welcome' && <CopyrightFooter />}</main>
       <MenuDrawer />
       {ready && (
         <div className="update-bar" role="status">
