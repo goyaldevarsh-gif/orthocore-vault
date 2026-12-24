@@ -1,3 +1,4 @@
+import { traumaForearmRing, traumaBothBones, traumaMonteggia } from './trauma-forearm';
 import { traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation } from './trauma-elbow';
 import type { Pack } from './kit';
 import { traumaPrimarySurvey } from './trauma-primary-survey';
@@ -20,5 +21,6 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
   traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior,
-  traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation
+  traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation,
+  traumaForearmRing, traumaBothBones, traumaMonteggia
 ];
