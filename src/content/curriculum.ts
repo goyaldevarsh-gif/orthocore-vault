@@ -487,6 +487,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-g', 'Knee', [
       ['trauma-t-approach-g', 'Approaches: knee', 'Medial parapatellar, lateral, posterior; infrapatellar nerve, common peroneal nerve, popliteal vessels', 'trauma-approach-knee-guide']
+    ]),
+    cat('trauma-approach-h', 'Ankle and Hindfoot', [
+      ['trauma-t-approach-h', 'Approaches: ankle and hindfoot', 'Anterior ankle, medial and lateral malleolus, posterolateral, lateral calcaneus; sural, saphenous, peroneal nerves', 'trauma-approach-ankle-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
