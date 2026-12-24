@@ -45,6 +45,7 @@ const PLACE = {
   scopyShoulderBiceps: ['Shoulder Arthroscopy / SLAP and biceps', 'Arthroscopy'],
   scopyShoulderStiff: ['Shoulder Arthroscopy / Stiff shoulder', 'Arthroscopy'],
   scopyShoulderAc: ['Shoulder Arthroscopy / AC joint', 'Arthroscopy'],
+  scopyShoulderAfter: ['Shoulder Arthroscopy / Complications and rehab', 'Arthroscopy'],
   traumaCasualty: ['Casualty and Emergency / Initial assessment', 'Trauma'],
   traumaCasts: ['Splints, Casts and Slings / Reduce, hold, move', 'Trauma'],
   traumaWrist: ['Upper Limb Fractures / Wrist and carpus', 'Trauma'],

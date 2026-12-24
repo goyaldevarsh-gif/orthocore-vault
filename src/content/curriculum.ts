@@ -256,6 +256,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('scopy-shoulder-ac', 'AC joint', [
       ['scopy-s-ac', 'AC joint: repair and reconstruction', 'Rockwood types, who needs surgery, acute repair in 2 weeks, graft reconstruction, rehab', 'scopy-ac-joint-guide']
+    ]),
+    cat('scopy-shoulder-after', 'Complications and rehab', [
+      ['scopy-s-complications', 'Shoulder arthroscopy: what can go wrong', 'Overall risks, position, heat and chondrolysis, nerve danger map, problems by operation', 'scopy-shoulder-complications-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */
