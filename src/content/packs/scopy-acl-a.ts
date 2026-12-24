@@ -11,7 +11,7 @@ export const scopyAclDecide = pack({
   id: 'scopy-acl-decide-guide', title: 'ACL Tear: Operate or Not, and When', place: 'scopyKneeAcl', updated: '2026-12-23',
   summary: 'Who needs an ACL reconstruction, who can manage without, the best time to operate, partial tears, what else is torn with the ACL, and what the stump looks like on the monitor',
   aliases: ['ACL tear treatment', 'ACL surgery timing', 'early or delayed ACL reconstruction', 'ACL nonoperative', 'ACL partial tear', 'ACL remnant', 'ACL stump', 'ACL stump preservation', 'ACL indications', 'unhappy triad', 'ACL arthrofibrosis', 'ACL osteoarthritis', 'ACL in over 40', 'ACL female athletes', 'giving way', 'ACL bone bruise', 'ACL MRI'],
-  badges: ['DeLee & Drez ch. 98', 'Atlas ch. 3', 'AANA Knee ch. 25'],
+  badges: ['DeLee & Drez ch. 98', 'Atlas ch. 3', 'AANA Knee ch. 25', 'Randelli ch. 18'],
   basis: 'DeLee & Drez ch. 98 (Niska, Petrigliano, McAllister) · Atlas of Knee Arthroscopy ch. 3 · AANA Knee ch. 25 and 26',
   tagline: 'Operate for the knee that gives way in a person who pivots. Wait for a calm knee with full movement, but do not wait for months.',
   stats: [
@@ -50,8 +50,9 @@ export const scopyAclDecide = pack({
     ['Waiting too long with a giving-way knee', 'Repairable meniscal tears are lost with time and cartilage is hurt.', 'Plan surgery once the knee is calm and movement is back.']
   ],
   from: 'Niska JA, Petrigliano FA, McAllister DR, DeLee & Drez ch. 98; Prejbeanu R, Vermesan D, Atlas of Knee Arthroscopy ch. 3; AANA Knee ch. 25 and 26.',
-  refs: ['delee-4e-ch98', 'atlas-knee-ch3', 'aana-knee-ch25', 'aana-knee-ch26'],
+  refs: ['delee-4e-ch98', 'atlas-knee-ch3', 'aana-knee-ch25', 'aana-knee-ch26', 'randelli-2016-ch18'],
   verify: [
+    'Partial tears by bundle (anteromedial or posterolateral) come only from Randelli ch. 18, which quotes one author. DeLee, Atlas and AANA do not split them. KT cut-offs agree with the Atlas.',
     'Timing: DeLee ch. 98 quotes most studies as favouring delay, and one meta-analysis found no difference between surgery before 3 weeks and after 6 weeks. Atlas ch. 3 reports a higher stiffness rate with surgery in the first 3 weeks in some studies and faster recovery with surgery in the first 2 weeks in another. The authors of Atlas ch. 3 operate at 4–8 weeks. We show all, and do not choose one date.',
     'The Lachman angle differs: Atlas ch. 3 says 20°, AANA ch. 25 says 30°. See the ligament examination page.',
     'The nonoperative figures (14% back to unlimited sport at 4 years, 44% moderate or severe arthritis at 11 years) are from older series quoted in DeLee ch. 98, not traced to the originals.',
@@ -93,7 +94,10 @@ export const scopyAclDecide = pack({
         ['KT arthrometer: a difference of 3–4 mm from the other side, especially if the total is over 10 mm, confirms an ACL deficiency.', 'Atlas ch. 3.'],
         ['MCL injury occurs in about 23% of ACL tears. Bracing a grade III MCL gave results equal to repair in trials quoted by DeLee & Drez ch. 98.', 'DeLee & Drez ch. 98.'],
         ['In the acute ACL tear, lateral meniscal tears are more common (56%). In the chronic ACL-deficient knee, medial tears are more common (70%).', 'DeLee & Drez ch. 98.'],
-        ['Stable partial-thickness vertical tears behind the popliteus tendon may do well without surgery.', 'DeLee & Drez ch. 98.']
+        ['Stable partial-thickness vertical tears behind the popliteus tendon may do well without surgery.', 'DeLee & Drez ch. 98.'],
+        ['Which bundle is torn changes the story (ESSKA, shown beside the books above). Anteromedial bundle: the knee feels unstable in daily life, drawer 1+, Lachman 0 to 1+, pivot shift negative or 0 to 1+, KT side-to-side 2 to 4 mm. Posterolateral bundle: pivoting sports fail while straight sports are fine, pivot shift 1+, drawer 0 to 1+, KT 1 to 3 mm.', 'Randelli ch. 18 (Siebold, Karidakis), quoting Siebold. The books above do not give this split.'],
+        ['KT arthrometer, ESSKA cut-offs for an ACL deficiency: side-to-side over 3 mm, or manual maximum translation over 10 mm, or over 2 mm difference between the 67 and 89 N pulls.', 'Randelli ch. 18. This agrees with the Atlas 3 to 4 mm line.'],
+        ['With a Lachman or pivot shift of 2+ or 3+, or KT over 7 to 10 mm, suspect an extra injury at the medial or lateral corner and test both.', 'Randelli ch. 18.']
       ),
       fig('scopy-atlas-a3_2b', 'Different ACL stumps on the monitor: absent, ganglion-like, stuck to the PCL, covered in synovium, and with scar continuity.', A3('3.2', '50–51')),
       fig('scopy-atlas-a3_3', 'A narrow notch can predispose to ACL tears. It is not clear whether this is from impingement or from a smaller ACL.', A3('3.3', '52'))
