@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ra2010, cdaiSdai, gout2015, tScore } from './calculators-metabolic';
+import { ra2010, cdaiSdai, gout2015, tScore, axspa, caspar } from './calculators-metabolic';
 
 describe('metabolic calculators', () => {
   it('T-score', () => {
@@ -41,5 +41,15 @@ describe('Ca x P', () => {
   it('splits at 2.4', () => {
     expect(caPhosphate({ ca: 2.0, p: 1.0 })?.headline).toMatch(/Below 2.4/);
     expect(caPhosphate({ ca: 2.4, p: 1.2 })?.headline).toMatch(/Above 2.4/);
+  });
+  it('ASAS axSpA: imaging arm or HLA-B27 arm', () => {
+    expect(axspa({ pain: 1, age: 1, sij: 1, b27: 0, feat: 1 })?.headline).toMatch(/imaging arm/);
+    expect(axspa({ pain: 1, age: 1, sij: 0, b27: 1, feat: 2 })?.headline).toMatch(/HLA-B27 arm/);
+    expect(axspa({ pain: 1, age: 1, sij: 0, b27: 1, feat: 1 })?.value).toBe('Not met');
+    expect(axspa({ pain: 1, age: 0 })?.value).toBe('Not applicable');
+  });
+  it('CASPAR: 3 or more', () => {
+    expect(caspar({ psor: 2, nail: 1, rf: 0, dact: 0, bone: 0 })?.headline).toMatch(/Meets/);
+    expect(caspar({ psor: 1, nail: 0, rf: 1, dact: 0, bone: 0 })?.headline).toMatch(/Below 3/);
   });
 });

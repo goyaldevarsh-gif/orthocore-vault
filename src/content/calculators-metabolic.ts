@@ -114,6 +114,41 @@ export function caPhosphate(v: Values): CalcResult | null {
     'Apley Table 7.2 lists this beside ALP, phosphate, muscle weakness, pain and Looser zones. It is one clue and not a test on its own.', 'Use the same fasting sample for both values.' ] };
 }
 
+/** ASAS classification criteria for axial spondyloarthritis, as printed in Table 2 of Pisetsky and Ward 2012. */
+export function axspa(v: Values): CalcResult | null {
+  if (!has(v, 'pain') || !has(v, 'age')) return null;
+  if (v.pain === 0 || v.age === 0) return { value: 'Not applicable', headline: 'Entry features not met', tone: 'ok', lines: ['The criteria apply to chronic back pain with onset before age 45. Both must be present.'] };
+  if (!has(v, 'sij') || !has(v, 'b27') || !has(v, 'feat')) return null;
+  const n = v.feat as number;
+  const imaging = v.sij === 1 && n >= 1;
+  const b27 = v.b27 === 1 && n >= 2;
+  const yes = imaging || b27;
+  return {
+    value: yes ? 'Meets criteria' : 'Not met', headline: yes ? `Classified as axial spondyloarthritis (${imaging ? 'imaging arm' : 'HLA-B27 arm'})` : 'Criteria not met', tone: yes ? 'op' : 'ok',
+    lines: [
+      'Chronic back pain, onset before age 45, then EITHER sacroiliitis on imaging (MRI or radiographs) with 1 or more SpA feature, OR HLA-B27 positive with 2 or more SpA features.',
+      `You entered: sacroiliitis on imaging ${v.sij === 1 ? 'yes' : 'no'}, HLA-B27 ${v.b27 === 1 ? 'positive' : 'not positive or not done'}, ${n} SpA feature${n === 1 ? '' : 's'}.`,
+      'HLA-B27 is itself on the feature list in the table. The opened review does not say whether it counts towards the 2 features in the HLA-B27 arm: check the original ASAS paper.',
+      'Classification criteria, tested against an expert diagnosis (sensitivity 0.83, specificity 0.84 in the paper). The clinical picture decides.'
+    ]
+  };
+}
+
+/** CASPAR psoriatic arthritis classification: 3 or more points, with inflammatory articular disease. As printed in Pisetsky and Ward 2012 (text). */
+export function caspar(v: Values): CalcResult | null {
+  if (!has(v, 'psor') || !has(v, 'nail') || !has(v, 'rf') || !has(v, 'dact') || !has(v, 'bone')) return null;
+  const total = (v.psor as number) + (v.nail as number) + (v.rf as number) + (v.dact as number) + (v.bone as number);
+  const yes = total >= 3;
+  return {
+    value: `${total} points`, headline: yes ? 'Meets CASPAR (3 or more)' : 'Below 3: does not meet CASPAR', tone: yes ? 'op' : 'ok',
+    lines: [
+      'CASPAR applies to a patient who already has inflammatory articular disease (joint, spine or entheseal).',
+      'Points: current psoriasis 2; past psoriasis or family history of psoriasis 1; nail dystrophy 1; RF negative 1; dactylitis 1; new bone formation on hand or foot X-ray 1.',
+      'The X-ray item may reduce sensitivity in early disease. A lower score does not exclude psoriatic arthritis.'
+    ]
+  };
+}
+
 export const METABOLIC_CALCULATORS: Calculator[] = [
   {
     id: 'mbd-tscore', title: 'T-score and Z-score from bone density', sub: 'Density, reference mean and SD to the WHO band', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
@@ -198,5 +233,31 @@ export const METABOLIC_CALCULATORS: Calculator[] = [
     compute: caPhosphate, refs: ['apley10-ch7'], topic: 'mbd-rickets-osteomalacia-guide',
     caveat: 'A clue from one table, not a diagnosis. Read with ALP, symptoms, muscle strength and X-ray.',
     check: ['The cut-off of 2.4 mmol/L (product) is as printed in Apley & Solomon 10e ch. 7, Table 7.2, p. 142. The book does not say how well it performs.']
+  },
+  {
+    id: 'axspa-asas', title: 'Axial spondyloarthritis: ASAS criteria', sub: 'Chronic back pain under 45: imaging arm or HLA-B27 arm', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
+    fields: [
+      { id: 'pain', kind: 'choice', label: 'Back pain for 3 months or more', options: [{ label: 'No', value: 0 }, { label: 'Yes', value: 1 }] },
+      { id: 'age', kind: 'choice', label: 'Age at onset under 45 years', options: [{ label: 'No', value: 0 }, { label: 'Yes', value: 1 }] },
+      { id: 'sij', kind: 'choice', label: 'Sacroiliitis on imaging (MRI or X-ray)', showIf: (v) => v.pain === 1 && v.age === 1, options: [{ label: 'No or not done', value: 0 }, { label: 'Yes', value: 1 }] },
+      { id: 'b27', kind: 'choice', label: 'HLA-B27', showIf: (v) => v.pain === 1 && v.age === 1, options: [{ label: 'Negative or not done', value: 0 }, { label: 'Positive', value: 1 }] },
+      { id: 'feat', kind: 'number', label: 'Number of SpA features present (0 to 11)', unit: '', step: 1, showIf: (v) => v.pain === 1 && v.age === 1, help: 'Inflammatory back pain, arthritis, heel enthesitis, dactylitis, uveitis, psoriasis, colitis or Crohn, good response to NSAIDs, family history of SpA, HLA-B27, raised CRP.' }
+    ],
+    compute: axspa, refs: ['pisetsky-ward-2012', 'apley10-ch3'], topic: 'mbd-spondyloarthritis-guide',
+    caveat: 'Classification criteria, not a diagnostic test. They also do not need a definite X-ray sacroiliitis, unlike the modified New York criteria.',
+    check: ['Criteria and the list of SpA features read in Table 2 of Pisetsky and Ward 2012 (open author manuscript). Sensitivity 0.83 and specificity 0.84 are quoted there. Whether HLA-B27 counts as one of the 2 features in its own arm is not stated in the opened review and is flagged in the result text.']
+  },
+  {
+    id: 'psa-caspar', title: 'Psoriatic arthritis: CASPAR criteria', sub: 'Inflammatory joint disease plus 3 points', group: 'scores', area: 'general', tag: 'Metabolic bone and rheumatology',
+    fields: [
+      { id: 'psor', kind: 'choice', label: 'Psoriasis', options: [{ label: 'None', value: 0 }, { label: 'Past psoriasis or family history', value: 1 }, { label: 'Current psoriasis', value: 2 }] },
+      { id: 'nail', kind: 'choice', label: 'Nail dystrophy (pitting, onycholysis, hyperkeratosis)', options: [{ label: 'No', value: 0 }, { label: 'Yes', value: 1 }] },
+      { id: 'rf', kind: 'choice', label: 'Rheumatoid factor', options: [{ label: 'Positive or not tested', value: 0 }, { label: 'Negative', value: 1 }] },
+      { id: 'dact', kind: 'choice', label: 'Dactylitis', options: [{ label: 'No', value: 0 }, { label: 'Yes', value: 1 }] },
+      { id: 'bone', kind: 'choice', label: 'New bone formation near joints on hand or foot X-ray', options: [{ label: 'No', value: 0 }, { label: 'Yes', value: 1 }] }
+    ],
+    compute: caspar, refs: ['pisetsky-ward-2012', 'apley10-ch3'], topic: 'mbd-psoriatic-reactive-guide',
+    caveat: 'Use only in a patient with inflammatory joint, spine or entheseal disease. Classification, not diagnosis.',
+    check: ['Point values read in the text of Pisetsky and Ward 2012 (open author manuscript): current psoriasis 2; past or family history 1; nail dystrophy, RF negative, dactylitis and new bone formation 1 each; 3 or more. The nail and bone descriptions in brackets are our wording and should be checked against the CASPAR paper.']
   }
 ];
