@@ -198,7 +198,8 @@ export const CURRICULUM: CurriculumSection[] = [
     ,cat('scopy-knee-cartilage', 'Cartilage and OCD', [
       ['scopy-k-cartilage-choose', 'Cartilage: choosing the procedure', 'What to fix first, chondroplasty, microfracture and marrow stimulation', 'scopy-cartilage-choose-guide'],
       ['scopy-k-cartilage-restore', 'Cartilage restoration', 'Plug transfer, fresh allograft, cell implant, selection and rehab', 'scopy-cartilage-restore-guide'],
-      ['scopy-k-ocd', 'Osteochondritis dissecans', 'Stable or unstable, drilling, fixation, lost fragment', 'scopy-ocd-guide']
+      ['scopy-k-ocd', 'Osteochondritis dissecans', 'Stable or unstable, drilling, fixation, lost fragment', 'scopy-ocd-guide'],
+      ['scopy-k-acic', 'One-stage collagen gel repair (ACIC)', 'Microdrilling with a gel under CO₂, who it suits, steps, rehab', 'scopy-acic-guide']
     ])
     ,cat('scopy-knee-patella', 'Patella and synovium', [
       ['scopy-k-patella-surgery', 'Patellar instability surgery', 'Lateral release limits, MPFL reefing and reconstruction, tubercle transfer, rehab', 'scopy-patella-surgery-guide'],

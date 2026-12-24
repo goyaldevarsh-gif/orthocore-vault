@@ -2366,6 +2366,22 @@ export const REFERENCES: Reference[] = [
     citation: 'Chung KS. Root tear: surgical treatment and results. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 20, from p. 235.'
   },
   {
+    id: 'kim-2021-ch25', short: 'Kim (ed), Knee Arthroscopy, ch. 25 (cartilage repair with autogenous cells)', kind: 'textbook', year: 2021,
+    citation: 'Ra HJ. Cartilage repair with autogenous cells. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 25, from p. 303.'
+  },
+  {
+    id: 'kim-2021-ch26', short: 'Kim (ed), Knee Arthroscopy, ch. 26 (collagen gel, ACIC)', kind: 'textbook', year: 2021,
+    citation: 'Kim SJ, Shetty AA, Kim YS. Cartilage repair with collagen gel (ACIC: autologous collagen induced chondrogenesis). In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 26, from p. 313.'
+  },
+  {
+    id: 'kim-2021-ch21', short: 'Kim (ed), Knee Arthroscopy, ch. 21 (meniscal allograft: principles)', kind: 'textbook', year: 2021,
+    citation: 'Bin S-I. Meniscus allograft transplantation: basic principle. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 21, from p. 251.'
+  },
+  {
+    id: 'kim-2021-ch22', short: 'Kim (ed), Knee Arthroscopy, ch. 22 (delayed rehab after MAT)', kind: 'textbook', year: 2021,
+    citation: 'Lee DW, Lee JI, Kim JG. Delayed rehabilitation after meniscal allograft transplantation. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 22, from p. 265.'
+  },
+  {
     id: 'kim-2021-ch17', short: 'Kim (ed), Knee Arthroscopy, ch. 17 (discoid lateral meniscus)', kind: 'textbook', year: 2021,
     citation: 'Ahn JH, Lee SH. Discoid lateral meniscus. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 17, from p. 201.'
   },
