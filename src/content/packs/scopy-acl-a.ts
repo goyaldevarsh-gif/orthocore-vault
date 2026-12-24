@@ -1,7 +1,8 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, RANDELLI_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
+const R22 = (f: string, pg: string) => RANDELLI_FIG(22, 'Menetrey J, Cavaignac E, Tscholl P', f, pg);
 const A24 = (f: string, pg: string) => AANA_KNEE_FIG(24, 'Abrutyn DA, Kurzweil PR', f, pg);
 const A25 = (f: string, pg: string) => AANA_KNEE_FIG(25, 'Richmond JC, Maher JR, Dasti UR', f, pg);
 const A26 = (f: string, pg: string) => AANA_KNEE_FIG(26, 'Walker GN, Bullock JM, Fu FH', f, pg);
@@ -116,7 +117,7 @@ export const scopyAclGraft = pack({
   id: 'scopy-acl-graft-guide', title: 'ACL Graft Choice and Harvest', place: 'scopyKneeAcl', updated: '2026-12-23',
   summary: 'Hamstring, patellar tendon, quadriceps and allograft: how to choose, how to harvest each with clinical photos, and when a graft is too small',
   aliases: ['ACL graft choice', 'hamstring graft', 'patellar tendon graft', 'BPTB', 'quadriceps tendon graft', 'ACL allograft', 'graft harvest', 'hamstring harvest', 'pes anserinus', 'graft size', 'graft diameter 8 mm', 'Krackow stitch', 'graft preparation', 'tendon stripper', 'saphenous nerve', 'anterior knee pain', 'kneeling pain'],
-  badges: ['AANA Knee ch. 24', 'DeLee & Drez ch. 98'],
+  badges: ['AANA Knee ch. 24', 'DeLee & Drez ch. 98', 'Randelli ch. 22'],
   basis: 'AANA Knee ch. 24 (Abrutyn, Kurzweil) · DeLee & Drez ch. 98',
   tagline: 'No graft is best for everyone. Match it to the person, check the size on the back table, and harvest with care for the nerve and the MCL.',
   stats: [
@@ -155,8 +156,9 @@ export const scopyAclGraft = pack({
     ['Letting a patient with a hamstring graft return to sport early', 'Most hamstring re-ruptures in one study were in the first year, and patients feel well early.', 'Delay return. The authors wait at least 9 months with anatomic reconstruction.']
   ],
   from: 'Abrutyn DA, Kurzweil PR, AANA Knee ch. 24; Niska JA et al, DeLee & Drez ch. 98.',
-  refs: ['aana-knee-ch24', 'delee-4e-ch98'],
+  refs: ['aana-knee-ch24', 'delee-4e-ch98', 'randelli-2016-ch22'],
   verify: [
+    'Quadriceps tendon: AANA ch. 24 says the authors have little experience with it. Randelli ch. 22 (Geneva group) makes it their first graft for primary ACL. Both are author views, and the book chapter gives no registry data. AANA first, Randelli beside it in the Quadriceps part.',
     'The 8-mm rule is debated: the Mariscalco paper in ch. 24 found 0.0% against 7.0% revision, while the Norwegian registry found no link between size and failure. We show both.',
     'Graft choice here is the authors’ choice in AANA ch. 24, not a guideline.',
     'We have not repeated the graft fixation devices. See the fixation page.',
@@ -186,6 +188,22 @@ export const scopyAclGraft = pack({
         ['Pull on each tendon. Calf dimpling means a band is left. Free it by finger or scissors.', 'AANA Knee ch. 24.'],
         ['Harvest each tendon with the knee at 90° in a figure-4 position and a push-pull closed stripper.', 'AANA Knee ch. 24.'],
         ['On the table: remove muscle, fold each tendon over a suture, size it, then whip-stitch 30 mm at each end.', 'AANA Knee ch. 24.']
+      )
+    ] },
+    { id: 'quad', title: 'Quadriceps tendon: the ESSKA view', blocks: [
+      quickFig('scopy-rand22_5', 'Quadriceps tendon harvest without opening the joint: the graft is flipped over and the deep layer of the tendon is left in place.', R22('22.5', '242')),
+      table('Quadriceps tendon: who says what', ['Point', 'AANA Knee ch. 24', 'Randelli ch. 22'], [
+        ['Place', 'One of four choices. The authors have little experience with it.', 'First choice for primary ACL in the authors’ own practice. They suggest it especially for kneeling jobs, skiers, rugby and ice-hockey players.'],
+        ['Incision', '4 to 5 cm above the patella.', '3 to 4 cm, one third below the upper patella edge and two thirds above. The skin is elastic, so retractors expose the whole tendon.'],
+        ['Depth', 'Cut the medial side first. If the pouch opens, close it.', 'Take only the two superficial layers so the joint is not opened.'],
+        ['Size', 'Adjustable length and width.', 'Graft 7 to 8 cm long, 6 to 7 mm thick, 9 to 10 mm wide. Optional triangular bone block from the patella, 15 to 20 mm long and 7 to 10 mm wide.']
+      ], 'Source: AANA Knee ch. 24 and Randelli ch. 22 (Menetrey, Cavaignac, Tscholl).'),
+      fig('scopy-rand22_7', 'The harvested quadriceps tendon graft with bone block, and the donor site.', R22('22.7', '243')),
+      facts(
+        ['Average tendon width 27 mm and thickness 8 mm. The tendon has three layers. It has about 20% more collagen than patellar tendon for the same thickness. The area 1 to 2 cm above the patella has the weakest blood supply.', 'Randelli ch. 22, quoting anatomical studies.'],
+        ['Cadaver: a 10 mm quadriceps strip had a larger cross-section and higher load to failure than a patellar strip. Taking the central third left a stronger extensor mechanism than taking the patellar graft.', 'Randelli ch. 22, quoting Shani and Adams. We did not open those papers.'],
+        ['Close the donor tendon tightly with size 2 absorbable suture. Partial weight bearing 15 to 30 kg for 3 weeks, then full. Clinic review at 45 days, 3 months, 6 months and 1 year.', 'Randelli ch. 22, the authors’ own routine.'],
+        ['Results: 81 to 94% good or excellent, Lysholm 88.5 to 94 at 1 to 3 years, no clear difference from patellar tendon in KT laxity or IKDC. Anterior knee pain 5 to 19% against 27 to 44% for patellar tendon.', 'Randelli ch. 22, from short-term series, one large comparison of 93 against 101 patients.']
       )
     ] },
     { id: 'patellar', title: 'Patellar tendon and quadriceps harvest', blocks: [
