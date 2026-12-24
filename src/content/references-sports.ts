@@ -89,6 +89,10 @@ export const SPORTS_REFS: Reference[] = [
     citation: `Environmental illness: cold injury, exertional heat illness, hyponatraemia, rhabdomyolysis (Grove, Gómez), Boxes 25-1 to 25-3. ${DD}: chapter 25.`
   },
   {
+    id: 'insall-6e-ch42-43', short: 'Insall & Scott, ch. 42–43 (knee ligament rating and sports knee scores)', kind: 'textbook', year: 2018,
+    citation: `Classification of knee ligament injuries (ch. 42, Tables 42.1 to 42.3) and Sports knee rating systems and related statistics (ch. 43, Kuenze and Hart, Tables 43.1 and 43.2). Insall & Scott Surgery of the Knee, 6th ed. (Elsevier, 2018), pp. 569-579.`
+  },
+  {
     id: 'mri-ortho-hip', short: 'MRI for Orthopaedic Surgeons, ch. 7 (hip)', kind: 'textbook', year: 2010,
     citation: 'The hip. In: Khanna AJ, ed. MRI for Orthopaedic Surgeons. New York: Thieme; 2010: chapter 7 (muscle strains, stress fractures of the femoral neck).'
   }
