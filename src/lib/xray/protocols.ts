@@ -41,7 +41,7 @@ const S = {
 const f1 = (n: number) => (Math.round(n * 10) / 10).toFixed(1);
 const f2 = (n: number) => (Math.round(n * 100) / 100).toFixed(2);
 const inRange = (v: number, lo: number, hi: number): Flag => (v >= lo && v <= hi ? 'in' : 'out');
-const need = 'Calibrate the film first (Step 2)';
+const need = 'Calibrate the film first (Step 3)';
 const mmOf = (px: number, c: Ctx) => (c.mm ? px * c.mm : null);
 const c3 = (t: Taps, id: string) => (t[id]?.length === 3 ? circle3(t[id][0], t[id][1], t[id][2]) : null);
 const one = (t: Taps, id: string) => t[id]?.[0] ?? null;
@@ -207,7 +207,8 @@ export function neckShaft(t: Taps): Result {
   if (!h || n?.length !== 2 || !s1 || !s2) return empty;
   const nm = mid(n[0], n[1]);
   const shaftUp = unit(sub(s1, s2)); // s1 proximal, s2 distal
-  const nsa = angleVec(shaftUp, sub(h.c, nm));
+  // The neck runs up and inward to the head, about 50° from the shaft pointing up. The neck-shaft angle is the obtuse angle on the inner side: 180° minus that.
+  const nsa = 180 - angleVec(shaftUp, sub(h.c, nm));
   const [e1, e2] = ext(s1, s2, 0.8);
   return {
     shapes: [{ k: 'circle', c: h.c, r: h.r, tone: 'ref' }, { k: 'line', a: n[0], b: n[1], tone: 'ref', dash: true }, { k: 'line', a: ext(nm, h.c, 0.3)[0], b: ext(nm, h.c, 0.3)[1], tone: 'axis', label: 'neck axis' }, { k: 'line', a: e1, b: e2, tone: 'axis', label: 'shaft axis' }],
