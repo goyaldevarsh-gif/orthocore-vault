@@ -2350,6 +2350,14 @@ export const REFERENCES: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246/'
   },
   {
+    id: 'kim-2021-ch12', short: 'Kim (ed), Knee Arthroscopy, ch. 12 (ACL rehab)', kind: 'textbook', year: 2021,
+    citation: 'Kim JG, Lee DW. Rehabilitation and return to sports after anterior cruciate ligament reconstruction. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 12, pp. 133–148. doi:10.1007/978-981-15-8191-5_12'
+  },
+  {
+    id: 'kim-2021-ch6', short: 'Kim (ed), Knee Arthroscopy, ch. 6 (pivot shift)', kind: 'textbook', year: 2021,
+    citation: 'Song G-Y, Feng H. High-grade pivot injuries and quantitative evaluation of degree of instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 6, pp. 65–73. doi:10.1007/978-981-15-8191-5_6'
+  },
+  {
     id: 'kim-2021-ch10', short: 'Kim (ed), Knee Arthroscopy, ch. 10 (ALL)', kind: 'textbook', year: 2021,
     citation: 'Delaloye J-R, Murar J, Pioger C, Franck F, Vieira TD, Sonnery-Cottet B. The role of anterolateral ligament reconstruction in anterior instability. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 10, pp. 105–119. doi:10.1007/978-981-15-8191-5_10'
   },
