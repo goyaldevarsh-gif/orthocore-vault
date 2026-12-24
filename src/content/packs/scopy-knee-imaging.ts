@@ -203,6 +203,11 @@ export const scopyMriMeniscus = pack({
       fig('scopy-mri-vertical-longitudinal', 'Vertical longitudinal tear in the right knee: a peripheral tear of the posterior horn of the medial meniscus on sagittal fat-suppressed PD, with effusion and a Baker cyst.', MRI('8.7', '170')),
       link('/topic/scopy-meniscus-anatomy-guide', 'Why the root matters: anatomy of the meniscus')
     ] },
+    { id: 'discoid', title: 'Discoid lateral meniscus', blocks: [
+      p('A discoid lateral meniscus is a thick, disc-shaped meniscus. On MRI the anterior and posterior horns are joined across the joint (central bridging), where a normal lateral meniscus shows a gap.'),
+      fig('scopy-mri-discoid-lateral', 'Discoid lateral meniscus, right knee. Coronal fat-suppressed T2 (A) and sagittal fat-suppressed PD (B) show central bridging (arrow on each) of the anterior and posterior horns of the lateral meniscus.', MRI('8.39', '189')),
+      link('/topic/scopy-meniscus-discoid-guide', 'Discoid meniscus: when to leave it, when to saucerise')
+    ] },
     { id: 'displaced', title: 'Where the torn piece has gone', blocks: [
       p('A displaced fragment is a common cause of a locked knee. It can sit in the notch, behind the PCL, in front of the posterior horn, or in the recess beside the condyle.'),
       fig('scopy-mri-bucket-handle', 'Bucket-handle tear, right knee. Sagittal fat-suppressed PD: a flap from the medial meniscus displaced below the PCL (arrowhead), the double-PCL sign.', MRI('8.8', '170')),
@@ -314,6 +319,7 @@ export const scopyMriLigament = pack({
       fig('scopy-ins-mri-mcl-grades', 'MCL injury on coronal fat-suppressed PD, Insall & Scott grades. (A) Grade I: ligament intact with surrounding signal. (B) Grade II: thickening and abnormal signal. (C) A more severe grade II with disrupted fibres, but still taut. (D) Grade III: complete disruption.', INS('1.68', '35')),
       fig('scopy-mri-mcl-moderate', 'Moderate MCL injury, right knee: a focal tear of the proximal MCL on coronal T1 (A) and fat-suppressed T2 (B), with an impaction bone bruise of the lateral femoral condyle and a lateral meniscal tear.', MRI('8.24', '179')),
       fig('scopy-mri-mcl-severe', 'Marked MCL injury, right knee: a high-grade injury on coronal T1 (A) and fat-suppressed T2 (B), with a marked lateral femoral condyle bone contusion.', MRI('8.25', '180')),
+      fig('scopy-mri-fcl-biceps-tear', 'Coronal fat-suppressed T2, right knee: tears of the fibular collateral ligament (arrow) and the biceps femoris tendon at the fibular head, with an impaction injury of the medial femoral condyle.', MRI('8.26', '180')),
       fig('scopy-mri-plc-edema', 'Posterolateral corner injury, right knee, in a patient with an acute ACL injury: marked soft-tissue oedema (arrows) on coronal fat-suppressed T2 (A) and sagittal fat-suppressed PD (B).', MRI('8.27', '181')),
       link('/topic/scopy-corners-guide', 'Anatomy of the medial and lateral corners, and LCL and MCL figures')
     ] },
@@ -480,6 +486,12 @@ export const scopyMriPatella = pack({
         ['A hypoplastic lateral trochlea predisposes to dislocation.', 'MRI for Orthopaedic Surgeons ch. 8.']
       ),
       link('/topic/scopy-meniscus-pf-exam-guide', 'Examination: apprehension, tilt and glide')
+    ] },
+    { id: 'tendons', title: 'Extensor tendon ruptures and loose bodies', blocks: [
+      p('Examples from MRI for Orthopaedic Surgeons ch. 8 of three findings that are easy to miss: a ruptured patellar tendon, a ruptured quadriceps tendon, and a loose body in a recess.'),
+      fig('scopy-mri-patellar-tendon-rupture', 'Patellar tendon rupture. Sagittal fat-suppressed PD (A) and sagittal T1 (B) show a complete tear (arrow on each) of the proximal patellar tendon.', MRI('8.32', '184')),
+      fig('scopy-mri-quadriceps-rupture', 'Quadriceps tendon rupture. Sagittal fat-suppressed T2 (A) and sagittal T1 (B) show a rupture of the quadriceps tendon (arrow on each).', MRI('8.33', '185')),
+      fig('scopy-mri-loose-body', 'Loose body, right knee. Coronal fat-suppressed T2 (A) and sagittal fat-suppressed PD (B) show a loose body (arrow on each) in the recess lateral to the posterior horn of the medial meniscus.', MRI('8.35', '186'))
     ] },
     { id: 'trochlea', title: 'Trochlear groove depth', blocks: [
       table('Trochlear groove depth', ['Depth', 'Meaning'], [

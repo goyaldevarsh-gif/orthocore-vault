@@ -1144,6 +1144,8 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .g-stat { border-radius: 14px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-top-width: 4px; display: flex; flex-direction: column; gap: 4px; }
 .g-stat b { font-size: 1.6rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
 .g-stat span { font-size: 0.8125rem; color: var(--muted); line-height: 1.3; }
+.g-stats > .g-stat { min-width: 0; }
+@media (max-width: 360px) { .g-stat b { font-size: 1.35rem; } }
 .tone-ok { --tc: #15803d; } .tone-warn { --tc: #d97706; } .tone-danger { --tc: #dc2626; } .tone-info { --tc: #2f6f9f; } .tone-op { --tc: var(--teal); }
 [data-theme='dark'] .tone-ok { --tc: #4ade80; } [data-theme='dark'] .tone-warn { --tc: #fbbf24; } [data-theme='dark'] .tone-danger { --tc: #f87171; } [data-theme='dark'] .tone-info { --tc: #7cc0ee; }
 .g-stat { border-top-color: var(--tc); } .g-stat b { color: var(--tc); }

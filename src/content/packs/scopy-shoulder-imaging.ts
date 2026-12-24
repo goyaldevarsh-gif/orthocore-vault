@@ -520,7 +520,8 @@ export const scopyLabrumMri = pack({
       fig('scopy-sh-mr4_25', 'Sagittal oblique T2: a thickened biceps tendon with increased signal (arrow) and a joint effusion: biceps tendinosis.', MR('4.25', '111')),
       fig('scopy-sh-mr4_26', 'Axial fat-suppressed PD: a longitudinal tear of the biceps tendon (arrow).', MR('4.26', '111')),
       fig('scopy-sh-mr4_27', 'Axial fat-suppressed T2: no biceps tendon in the groove (thin arrow) and complex fluid in the sheath (thick arrow): a complete rupture.', MR('4.27', '111')),
-      fig('scopy-sh-mr4_28', 'Axial PD: subluxation of the biceps tendon (thin arrow) from the groove (thick arrow). A subscapularis tear is also present.', MR('4.28', '111'))
+      fig('scopy-sh-mr4_28', 'Axial PD: subluxation of the biceps tendon (thin arrow) from the groove (thick arrow). A subscapularis tear is also present.', MR('4.28', '111')),
+      fig('scopy-sh-mr4_29', 'Axial fat-suppressed T2, left shoulder: the biceps tendon has dislocated medial to an empty bicipital groove (thin arrow = tendon, thick arrow = groove). The subscapularis tendon is also ruptured.', MR('4.29', '112'))
     ] }
   ]
 });
