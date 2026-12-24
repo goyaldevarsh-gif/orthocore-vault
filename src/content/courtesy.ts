@@ -36,3 +36,8 @@ export const RANDELLI_FIG = (ch: number, authors: string, fig: string, page: str
 /** Sports Medicine track: DeLee & Drez 4th ed. (Elsevier, 2015) figure credit. */
 export const DELEE_SM_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;
 export const MRI_ORTHO_FIG = (ch: number, authors: string, fig: string, page: string) => `Courtesy: Khanna AJ (ed). MRI for Orthopaedic Surgeons (Thieme, 2010), chapter ${ch} (${authors}), Fig. ${fig}, p. ${page}.`;
+
+/** Rehabilitation track: Hoppenfeld, Physical Examination of the Spine and Extremities (our copy), chapter on gait. */
+export const HOPPENFELD_GAIT_FIG = (fig: string, page: string) => `Courtesy: Hoppenfeld S. Physical Examination of the Spine and Extremities (1976), Examination of Gait, Fig. ${fig}, p. ${page}.`;
+/** Rehabilitation track: a table from DeLee & Drez 4th ed. */
+export const DELEE_TABLE = (ch: number, authors: string, table: string, page: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Table ${table}, p. ${page}.`;

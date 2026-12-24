@@ -72,6 +72,10 @@ const PLACE = {
   sportsBone: ['Injury Core / Bone stress', 'Sports'],
   sportsAssess: ['Region Assessment and Imaging / Which scan and region guides', 'Sports'],
   sportsRtp: ['Return to Play and Rehab / Principles', 'Sports'],
+  rehabPrinciples: ['Foundations of Rehabilitation / Principles, phases and orders', 'Rehab'],
+  rehabGait: ['Foundations of Rehabilitation / Gait, aids and assessment', 'Rehab'],
+  rehabExUpper: ['Exercise Library / Upper limb', 'Rehab'],
+  rehabExLower: ['Exercise Library / Lower limb', 'Rehab'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
@@ -120,7 +124,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

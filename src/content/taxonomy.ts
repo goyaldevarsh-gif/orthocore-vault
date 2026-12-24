@@ -19,6 +19,7 @@ export const CATEGORIES: Category[] = [
   { id: 'hip-arthroplasty', area: 'cold', title: 'Hip Arthroplasty', subtitle: 'Osteoarthritis and replacement · Avascular necrosis', icon: 'CircleDot', regions: ['Hip'] },
   { id: 'trauma-track', area: 'cold', title: 'Trauma', subtitle: 'Casualty · Splints · Fractures · Children · Spine', icon: 'Siren', regions: ['Trauma'] },
   { id: 'sports-medicine-track', area: 'cold', title: 'Sports Medicine', subtitle: 'Muscle · Tendon · Ligament · Bone stress · Return to play', icon: 'Medal', regions: ['Sports'] },
+  { id: 'rehab-track', area: 'cold', title: 'Rehabilitation', subtitle: 'Phases · Orders · Gait · Exercises', icon: 'Accessibility', regions: ['Rehab'] },
   { id: 'arthroscopy', area: 'cold', title: 'Arthroscopy', subtitle: 'Knee and shoulder scopy · Equipment · Techniques', icon: 'Microscope', regions: ['Arthroscopy', 'Knee', 'Shoulder'] },
   { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee'] },
   { id: 'shoulder-elbow', area: 'cold', title: 'Shoulder & Elbow', subtitle: 'Rotator cuff · Instability · Arthroplasty', icon: 'PersonStanding', regions: ['Shoulder', 'Elbow'] },

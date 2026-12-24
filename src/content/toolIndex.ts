@@ -33,7 +33,7 @@ export const AREA_LABEL: Record<ToolArea, string> = { arthroplasty: 'Arthroplast
 
 export interface ToolEntry { id: string; type: ToolType; area: ToolArea; tag: string; title: string; sub: string; to: string }
 
-const JOINT_TAG: Record<string, string> = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', trauma: 'Trauma', sports: 'Sports medicine' };
+const JOINT_TAG: Record<string, string> = { knee: 'Knee', hip: 'Hip', both: 'Knee and hip', scopy: 'Arthroscopy', trauma: 'Trauma', sports: 'Sports medicine', rehab: 'Rehabilitation' };
 const asArea = (a: unknown): ToolArea | undefined => (a === 'arthroplasty' || a === 'arthroscopy' || a === 'trauma' || a === 'sports' || a === 'general' ? a : undefined);
 
 function calcArea(group: string): ToolArea {
