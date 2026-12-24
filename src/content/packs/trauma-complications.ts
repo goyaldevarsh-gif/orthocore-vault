@@ -2,6 +2,8 @@ import { RG10_FIG } from '../courtesy';
 import { cards, dodont, facts, ifthen, link, pack, quickFig, sequence, table } from './kit';
 
 const F = (n: string) => RG10_FIG(30, 'Ricci WM, Ollivere BJ', n);
+const M = (n: string) => RG10_FIG(31, 'Brinker MR, O’Connor DP, Warner SJ', n);
+const TM = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 31 (Brinker MR, O’Connor DP, Warner SJ), ${what}.`;
 const I = (n: string) => RG10_FIG(29, 'Panteli M, Giannoudis PV', n);
 const TI = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 29 (Panteli M, Giannoudis PV), ${what}.`;
 const T = (what: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter 30 (Ricci WM, Ollivere BJ), ${what}.`;
@@ -190,6 +192,104 @@ export const traumaInfection = pack({
       link('/topic/trauma-nonunion-guide', 'Nonunion and infected nonunion'),
       link('/topic/trauma-debridement-irrigation-guide', 'Debridement and wound wash'),
       link('/topic/trauma-open-fracture-guide', 'Open fracture')
+    ] }
+  ]
+});
+
+export const traumaMalunion = pack({
+  id: 'trauma-malunion-guide', title: 'Malunion: Assess and Correct', place: 'traumaMalunion', updated: '2026-12-24',
+  summary: 'Malunion: clinical and radiographic assessment (alignment, MAD, joint orientation, CORA), the four deformity types, osteotomy choice (opening, neutral, closing, dome, clamshell), acute versus gradual correction, fixation by site',
+  aliases: ['malunion', 'malunited fracture', 'deformity correction', 'CORA', 'center of rotation of angulation', 'mechanical axis deviation', 'MAD', 'osteotomy', 'opening wedge', 'closing wedge', 'dome osteotomy', 'clamshell osteotomy', 'rotational malunion', 'limb length discrepancy', 'Ilizarov', 'Taylor spatial frame', 'joint line congruence angle', 'malalignment'],
+  badges: ['Rockwood ch. 31'],
+  basis: 'Rockwood and Green 10e ch. 31 (Principles of malunion treatment): evaluation, deformity types, osteotomy principles, treatment by type and site',
+  tagline: 'Describe every malunion in four terms: length, angulation, rotation, translation. Find the CORA, then choose the osteotomy and fixation that fit the site.',
+  stats: [
+    ['1 to 15 mm', 'Normal medial position of the limb mechanical axis from the knee centre', 'info', 'Rockwood ch. 31, limb alignment.'],
+    ['0 to 2 deg', 'Normal medial joint line congruence angle at the knee', 'info', 'Rockwood ch. 31, joint orientation.'],
+    ['4 cm', 'Lower limb shortening above which restoring length usually helps', 'warn', 'Rockwood ch. 31, treatment of length.'],
+    ['1 mm/day', 'Usual gradual distraction rate (0.25 mm four times a day)', 'op', 'Rockwood ch. 31, gradual correction.']
+  ],
+  look: [
+    ['Limb alignment, rotation (foot axis), shortening and the joints above and below.', 'Rockwood ch. 31, clinical evaluation.'],
+    ['Stress the site: pain means look for a nonunion, not a malunion.', 'Rockwood ch. 31, clinical evaluation.'],
+    'Fixed compensatory deformity of the next joint'
+  ],
+  act: [
+    ['Get AP and lateral films with both joints; for the leg add bilateral weight-bearing 51-inch AP films.', 'Rockwood ch. 31, radiographic evaluation.'],
+    ['Draw the axes, find the CORA, and name length, angulation, rotation and translation.', 'Rockwood ch. 31, treatment.'],
+    ['Pick osteotomy and fixation by site; correct gradually if nerves or vessels lie on the concave side.', 'Rockwood ch. 31, treatment.']
+  ],
+  flags: [
+    ['Straightening the bone but not a fixed compensatory joint leaves a disabled limb.', 'Rockwood ch. 31, clinical evaluation.'],
+    ['Osteotomy away from the CORA adds translation.', 'Rockwood ch. 31, osteotomies.']
+  ],
+  numbers: ['MAD 1 to 15 mm medial', 'JLCA 0 to 2 deg medial', 'Shorter than 4 cm: lift; longer: restore'],
+  key: [
+    ['A solid malunion is painless on manual stress; pain suggests an ununited fracture.', 'Rockwood ch. 31, clinical evaluation.'],
+    ['CORA is where the proximal and distal axes cross; use anatomic axes in the shaft and mechanical axes near a joint.', 'Rockwood ch. 31, CORA and Table 31-2.'],
+    ['If the CORA sits at different levels on AP and lateral films, translation is present as well.', 'Rockwood ch. 31, deformity types.']
+  ],
+  glance: [
+    cards('Four deformity types', ['Length', 'Short or overlong', 'Joint centre to joint centre vs other side', 'info'], ['Angulation', 'Size and apex direction', 'AP and lateral, CORA', 'info'], ['Rotation', 'Distal vs proximal segment', 'Clinic exam or CT', 'warn'], ['Translation', 'Shift of distal segment', 'Horizontal distance of axes', 'warn']),
+    sequence('Malunion work-up', 'History and old films', 'Stress the site', 'Long films', 'Axes and CORA', 'Name the four types', 'Plan osteotomy and fixation'),
+    dodont(['Check the joints above and below', 'Use the other limb as the template', 'Plan for soft tissues and nerves'], ['Treat a painful site as a malunion', 'Cut away from the CORA without planning for translation', 'Ignore a fixed compensatory joint'])
+  ],
+  mistakes: [
+    ['Missing a fixed compensatory deformity', 'The bone looks straight but the joint stays maloriented.', 'Test whether the joint can be placed parallel to the deformity (Rockwood ch. 31, Fig. 31-1).'],
+    ['Calling a painful deformed fracture a malunion', 'Pain on stressing the site points to an ununited fracture.', 'Stress the site and look for nonunion (Rockwood ch. 31, clinical evaluation).'],
+    ['Osteotomy at the wrong level', 'Cutting away from the CORA gives translation as well as angulation.', 'Plan CORA, correction axis and cut together (Rockwood ch. 31, Fig. 31-17).']
+  ],
+  from: 'Rockwood and Green 10e ch. 31.',
+  refs: ['rg10-ch31'],
+  verify: ['ATLS is not among our sources.', 'Rockwood ch. 31 only. Acceptable alignment limits for each fracture are not given in the parts read; see the individual fracture pages.', 'Normal joint orientation values (Table 31-1) did not extract cleanly and are not reproduced.', 'Evaluation of oblique-plane deformity by the trigonometric or graphic method is mentioned, not worked through.', 'Rockwood ch. 31 text on Ilizarov methods and on upper-limb malunions was not read in full.'],
+  parts: [
+    { id: 'assess', title: 'Assess the deformity', refs: ['rg10-ch31'], blocks: [
+      quickFig('tr-mu-compens', 'A tibial deformity can produce a compensatory subtalar deformity. A: the foot cannot be placed parallel to the deformity, so the joint deformity is fixed. B: it can, so it is flexible.', M('31-1')),
+      quickFig('tr-mu-mad', 'Mechanical axis of the whole limb: A normal, B medial mechanical axis deviation.', M('31-3')),
+      facts(
+        ['History: date and mechanism, every operation, past wounds and infection, cultures, pain and function.', 'Rockwood ch. 31, clinical evaluation.'],
+        ['Mechanical axis deviation (MAD) is the distance from the knee centre to the line from hip centre to ankle centre. Normal is 1 to 15 mm medial; more than 15 mm medial is varus; any lateral deviation is valgus.', 'Rockwood ch. 31, limb alignment.'],
+        ['Joint line congruence angle: 0 to 2 degrees medial is normal; any lateral angle is valgus malorientation; 3 degrees medial or more is varus.', 'Rockwood ch. 31, joint orientation.'],
+        ['Use manual or digital measurement: accuracy is equivalent.', 'Rockwood ch. 31, radiographic evaluation.']
+      ),
+      table('Measuring each deformity', ['Type', 'How it is measured'], [
+        ['Length', 'Joint centre to joint centre in cm, compared with the other limb, with a marker to correct magnification'],
+        ['Angulation', 'Magnitude and direction of the apex; CORA for the level; AP and lateral both bent at one level means an oblique plane'],
+        ['Rotation', 'Foot axis against femoral or tibial axis in the clinic; axial CT is more precise'],
+        ['Translation', 'Horizontal distance between the proximal and distal anatomic axes at the proximal end of the distal segment']
+      ], TM('deformity types, text')),
+      quickFig('tr-mu-cora', 'CORA and bisector. A: uniapical deformity. B: multiapical deformity, where the apparent CORA lies outside the bone and there are two true CORAs.', M('31-8'))
+    ] },
+    { id: 'osteotomy', title: 'Choose the osteotomy', refs: ['rg10-ch31'], blocks: [
+      quickFig('tr-mu-result', 'Three outcomes of an osteotomy: A CORA, correction axis and cut together give pure angulation; B cut off the CORA gives angulation plus translation; C correction axis away from the CORA leaves a translational deformity.', M('31-17')),
+      quickFig('tr-mu-wedge', 'Wedge osteotomies at the CORA: A opening, B neutral, C closing.', M('31-18')),
+      table('Wedge osteotomy', ['Type', 'CORA and correction axis lie on', 'Effect on length'], [
+        ['Opening', 'Convex cortex', 'Longer'], ['Neutral', 'Middle of the bone', 'No change'], ['Closing', 'Concave cortex', 'Shorter']
+      ], TM('osteotomies, text')),
+      quickFig('tr-mu-dome', 'Dome osteotomies: A opening, B neutral, C closing. Translation always occurs, and a closing dome can leave bone overhang that needs resection.', M('31-20')),
+      quickFig('tr-mu-clam', 'Clamshell osteotomy with an intramedullary nail for a diaphyseal tibial malunion with combined deformity.', M('31-21'))
+    ] },
+    { id: 'choose', title: 'Which one, and when: correction and fixation', refs: ['rg10-ch31'], blocks: [
+      ifthen('Which correction?', [
+        ['Shaft, acute correction possible', 'Intramedullary nail when practical; plate and screws are the other option', 'Rockwood ch. 31, Table 31-2.'],
+        ['Shaft, gradual or complex deformity, or shortening', 'Ilizarov or Taylor Spatial Frame; a lengthening nail for shortening', 'Rockwood ch. 31, Table 31-2.'],
+        ['Near the joint, acute correction', 'Plate and screws; external fixation for a small distal fragment', 'Rockwood ch. 31, Table 31-2.'],
+        ['Nerves or vessels on the concave side, or tenuous soft tissue', 'Gradual correction with external fixation', 'Rockwood ch. 31, treatment.'],
+        ['Shortening up to 2 cm in the leg', 'Shoe lift; 2 to 4 cm lifts are poorly tolerated', 'Rockwood ch. 31, treatment of length.'],
+        ['Shortening over 4 cm in the leg, or over 3 to 4 cm in the arm', 'Restore length (acute with graft, or gradual); this improves function', 'Rockwood ch. 31, treatment of length.'],
+        ['Pain on stressing the site', 'Treat as nonunion (see the nonunion page)', 'Rockwood ch. 31, clinical evaluation.']
+      ]),
+      table('Diaphysis versus metaphysis or epiphysis', ['', 'Diaphysis', 'Metaphysis or epiphysis'], [
+        ['CORA method', 'Anatomic axes', 'Mechanical axes'], ['Osteotomy', 'Wedge', 'Dome'], ['Characterise', 'Straightforward; MAD', 'Difficult; may include joint malreduction and compensatory deformity'], ['Acute fixation', 'IM nail, or plate', 'Plates and screws, or ex-fix for small fragments'], ['Gradual or complex', 'Ilizarov or TSF; lengthening nail for shortening', 'Ilizarov or TSF']
+      ], TM('Table 31-2')),
+      quickFig('tr-mu-nail', 'Femoral shaft malunion after traction treatment (A, B) corrected by closed antegrade nailing (C, D).', M('31-26')),
+      facts(
+        ['Acute lengthening needs a bone graft in the gap; acute shortening of paired bones needs a partial excision of the intact bone, for example the fibula.', 'Rockwood ch. 31, treatment of length.'],
+        ['Gradual distraction: corticotomy, then 1 mm a day as 0.25 mm four times daily.', 'Rockwood ch. 31, treatment of length.']
+      ),
+      link('/topic/trauma-nonunion-guide', 'Nonunion'),
+      link('/topic/trauma-fracture-infection-guide', 'Fracture infection'),
+      link('/topic/trauma-tibial-shaft-guide', 'Tibial shaft')
     ] }
   ]
 });
