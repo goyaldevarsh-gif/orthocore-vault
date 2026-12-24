@@ -46,6 +46,7 @@ const PLACE = {
   traumaCasualty: ['Casualty and Emergency / Initial assessment', 'Trauma'],
   traumaCasts: ['Splints, Casts and Slings / Reduce, hold, move', 'Trauma'],
   traumaWrist: ['Upper Limb Fractures / Wrist and carpus', 'Trauma'],
+  traumaHumerus: ['Upper Limb Fractures / Shoulder girdle and humerus', 'Trauma'],
   traumaLimb: ['Casualty and Emergency / Limb-threatening injuries', 'Trauma'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
