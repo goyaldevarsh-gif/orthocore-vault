@@ -2,6 +2,7 @@ import { APLEY_FIG, DELEE_SM_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, link, pack, quickFig, sequence, table, warn } from './kit';
 
 void APLEY_FIG;
+const D87 = (f: string, pg: string) => DELEE_SM_FIG(87, 'McMillan S, Buconi B, Montano M', f, pg);
 const D5 = (f: string, pg: string) => DELEE_SM_FIG(5, 'Orthobiologics: Clinical Application of Platelet-Rich Plasma and Stem Cell Therapy', f, pg);
 
 /* ------------------------------------------------------------------ which injection */
@@ -185,7 +186,7 @@ export const sportsPrp = pack({
       warn('The chapter says that “a clear consensus for or against the use of PRP in the treatment of musculoskeletal diseases still eludes the medical community.”')
     ] },
     { id: 'cells', title: 'Stem cells and marrow', blocks: [
-      fig('sp-bma-harvest', 'Harvesting bone marrow aspirate from the proximal humerus during rotator cuff repair (A and B), the aspirate being drawn through the anchor drill hole under view (C, D), and the layers after centrifugation (E, F).', D5('5-4', '64')),
+      fig('sp-bma-harvest', 'Bone marrow aspirate harvest during shoulder arthroscopy: operating room set-up (A, B), arthroscopic views (C), fluoroscopy with the needle and arthroscope in the humeral head (D), and tubes after centrifugation showing the marrow layers (E, F).', D5('5-4', '64')),
       table('What exists', ['Therapy', 'Evidence in DeLee ch. 5'], [
         ['Skin-derived tenocyte-like cells', 'Randomised trials in patellar tendinopathy and Achilles midportion, a small case series in tennis elbow. Symptoms improved at 6 months. Structure on ultrasound not different in patellar', 'Early data only'],
         ['Bone marrow aspirate cells into tendon', 'Case series of 8 and of 14 patients with 24-month follow-up. No control groups', 'Promising but uncontrolled'],
@@ -252,6 +253,7 @@ export const sportsMedicines = pack({
   ],
   parts: [
     { id: 'nsaid', title: 'NSAIDs', blocks: [
+      quickFig('sp-thigh-pad-ring', 'A thigh contusion with a ring pad over it. DeLee ch. 6 says at least 2 weeks of scheduled NSAID may lower heterotopic calcification after a contusion.', D87('87-2', '1008')),
       table('Which one, and when', ['Use', 'What DeLee says', 'Caution'], [
         ['Oral NSAID', 'Reduces swelling and soreness and helps early recovery of motion and short-term muscle function after activity. Improved pain and function in hip and knee arthritis vs placebo', 'Gastritis, ulcer, GI bleeding (prostaglandin block). Bleeding (thromboxane block). Stroke, MI, thrombosis. Kidney toxicity, including in adolescents'],
         ['NSAID after muscle contusion', 'At least 2 weeks of scheduled use may lower heterotopic calcification', 'Same risks'],
