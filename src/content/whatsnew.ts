@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'n-2026-12-24-scopy-b41', date: '2026-12-24', kind: 'New topic', title: 'Stiff knee: ESSKA view and timing table', text: 'The ACL complications page has a new part: AANA and ESSKA timing side by side, the a/b/c motion record, scope grouping, release order and the step-up to open surgery.' },
   { id: 'n-2026-12-24-scopy-b40', date: '2026-12-24', kind: 'New topic', title: 'Child ACL page: growth phases and ESSKA view', text: 'New part on the growing-child ACL page: three growth phases by age, growth-plate injury limits, the three technique families, natural history numbers and a non-operative route, shown after DeLee and Atlas (AANA has no child chapter).' },
   { id: 'n-2026-12-24-scopy-b39', date: '2026-12-24', kind: 'New topic', title: 'ACL graft page: quadriceps tendon ESSKA view', text: 'New part on the graft page: quadriceps tendon harvest and results from the ESSKA book, in a table beside the AANA view, with two credited photos.' },
   { id: 'n-2026-12-24-scopy-b38', date: '2026-12-24', kind: 'New topic', title: 'ACL page: partial tears by bundle added', text: 'ACL decision page now shows what an anteromedial or posterolateral bundle tear looks like on examination, and the ESSKA KT arthrometer cut-offs, beside the DeLee and Atlas numbers.' },
