@@ -295,8 +295,8 @@ export const traumaTraction = pack({
     ['Not spreading to bone at the distal femur', 'Superficial femoral artery injury.', 'Spread through soft tissue to bone (Handbook of Fractures ch. 1).']
   ],
   from: 'Handbook of Fractures 6e ch. 1.',
-  refs: ['koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'Single source: Handbook of Fractures 6e ch. 1. McRae was not yet checked for traction. Check local policy for weights and pin care.'],
+  refs: ['koval-hof6', 'mcrae4-c18'],
+  verify: ['ATLS is not among our sources.', 'Handbook of Fractures 6e ch. 1; the skin-or-skeletal choice also uses McRae ch. 18 (femur). Check local policy for weights and pin care.'],
   parts: [
     { id: 'skin', title: 'Skin traction (Buck)', refs: ['koval-hof6'], blocks: [
       facts(
@@ -304,6 +304,16 @@ export const traumaTraction = pack({
         ['Temporary comfort in some femoral fractures and some paediatric fractures. Maximum 7 to 10 lb.', 'Handbook of Fractures ch. 1.'],
         ['Not as powerful as skeletal traction for length and rotation in theatre.', 'Handbook of Fractures ch. 1.']
       )
+    ] },
+    { id: 'which', title: 'Skin or skeletal, and when', refs: ['mcrae4-c18', 'koval-hof6'], blocks: [
+      table('Choose the traction', ['Situation', 'Choice', 'Source'], [
+        ['Short-term comfort, ED or ward, no equipment, no anaesthetic', 'Skin traction (up to about 10 lb)', 'McRae ch. 18; Handbook ch. 1'],
+        ['Traction needed for more than a few days', 'Skeletal traction', 'McRae ch. 18'],
+        ['Skin already damaged', 'Skeletal traction (tapes would not stick or would worsen it)', 'McRae ch. 18'],
+        ['Expected delay of hours with a webbing ankle-strap splint', 'Convert to skin or skeletal traction, to avoid skin necrosis', 'McRae ch. 18'],
+        ['High-energy femoral fracture in the resuscitation room', 'Definitive skin or skeletal traction is preferred over a temporary splint, to avoid skin problems and a later change of splint', 'McRae ch. 18'],
+        ['Pelvic, acetabular or many femoral shaft fractures needing strong pull', 'Skeletal traction through a distal femoral pin (more force, up to 15% to 20% of body weight)', 'Handbook ch. 1']
+      ], 'Courtesy: McRae 4e ch. 18 (Femur), Traction; Egol et al., Handbook of Fractures 6e, ch. 1.')
     ] },
     { id: 'skeletal', title: 'Skeletal traction: pins and sites', refs: ['koval-hof6'], blocks: [
       quickFig('tr-tx-sites', 'Skeletal traction sites: olecranon, distal radius area, calcaneus, and skull tongs.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.3.'),
