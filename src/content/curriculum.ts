@@ -413,6 +413,18 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-nerve', 'Nerve injury: Seddon, unique tests, when to operate', 'Neurapraxia to neurotmesis, MRC grades, radial palsy, timing', 'trauma-nerve-injury-guide']
     ])
   ] },
+  { id: 'trauma-ot', group: 'trauma', no: '08', title: 'Operative Principles', icon: 'Bone', categories: [
+    cat('trauma-ot-stability', 'Stability and Implant Choice', [
+      ['trauma-t-fix-stability', 'Fixation principles: stability, reduction, which implant', 'Absolute and relative stability, moment arm, strain, implant choice table', 'trauma-fixation-stability-guide']
+    ]),
+    cat('trauma-ot-screwplate', 'Screws and Plates', [
+      ['trauma-t-fix-screws', 'Screws: types, sizes, lag screw steps', 'Cortical and cancellous, Table 5.1, seven steps', 'trauma-fixation-screws-guide'],
+      ['trauma-t-fix-plates', 'Plates: compression, neutralisation, buttress, bridge, locking', 'Four jobs, DCP technique, locked plate failure', 'trauma-fixation-plates-guide']
+    ]),
+    cat('trauma-ot-nails', 'Nails, Fixators and Wires', [
+      ['trauma-t-fix-nails', 'Nails, external fixators and tension band wiring', 'Working length, reaming, ex-fix frames, TBW, weight-bearing', 'trauma-fixation-nails-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']

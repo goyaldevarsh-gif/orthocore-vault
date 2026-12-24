@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'whatsnew-trauma-fixation', date: '2026-12-24', kind: 'New topic', title: 'Fixation principles', text: 'Four pages from McRae ch. 5: stability and implant choice, screws and the lag screw steps, plates, nails with fixators and tension band wiring, with 28 figures.', topic: 'trauma-fixation-stability-guide' },
   { id: 'n-2026-12-24-scopy-b48', date: '2026-12-24', kind: 'New topic', title: 'AC joint: sideways instability (ESSKA)', text: 'New part on the AC joint page: dynamic posterior translation with an X-ray figure, the 30% CC grouping, chronic-case plan and incidence figures, beside Rockwood and AANA.' },
   { id: 'n-2026-12-24-scopy-b47', date: '2026-12-24', kind: 'New topic', title: 'HAGL: ESSKA view and repair indication', text: 'New part on the Bankart and HAGL page: how often, MRI limits, when to repair, anchor position and the low portal, beside the AANA chapter.' },
   { id: 'rehab-b5', date: '2026-12-24', kind: 'New tool', title: 'Rehab visit tracker and phase checklist', text: 'Log motion, girth, muscle grade and pain at each visit (stays on your phone, no names), and a checklist for moving to the next rehab phase.', topic: 'rehab-assess-guide' },
