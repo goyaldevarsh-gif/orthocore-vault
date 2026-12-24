@@ -1,4 +1,4 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, KIM_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, KIM_FIG, RANDELLI_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const K11 = (f: string, pg: string) => KIM_FIG(11, 'Park J-Y, Yoon KH', f, pg);
@@ -6,6 +6,7 @@ const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D
 const A27 = (f: string, pg: string) => AANA_KNEE_FIG(27, 'Smith PA', f, pg);
 const A28 = (f: string, pg: string) => AANA_KNEE_FIG(28, 'Metzler AV, Brunkhorst J, Johnson DL', f, pg);
 const DEL = (f: string, pg: string, orig: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter 135, Fig. ${f}, p. ${pg}. Original: ${orig}`;
+const R24 = (f: string, pg: string) => RANDELLI_FIG(24, 'Seil R, Coquay J, Hoffmann A, Chotel F', f, pg);
 const MIL = 'Milewski MD, Beck NA, Lawrence JT, et al. Clin Sports Med 2011;30(4):801–810.';
 
 /* ------------------------------------------------------------------ K25 */
@@ -217,7 +218,7 @@ export const scopyAclChild = pack({
   id: 'scopy-acl-child-guide', title: 'ACL Tear in the Growing Child', place: 'scopyKneeAcl', updated: '2026-12-23',
   summary: 'Why surgery is now often advised, how to judge growth, the techniques by skeletal age, growth risks, and a rehabilitation programme',
   aliases: ['ACL child', 'pediatric ACL', 'paediatric ACL', 'skeletally immature ACL', 'open physis ACL', 'transphyseal ACL', 'all-epiphyseal ACL', 'physeal sparing ACL', 'Tanner stage ACL', 'bone age ACL', 'growth disturbance ACL', 'tibial spine fracture', 'iliotibial band reconstruction', 'adolescent ACL'],
-  badges: ['DeLee & Drez ch. 135', 'Atlas ch. 3'],
+  badges: ['DeLee & Drez ch. 135', 'Atlas ch. 3', 'Randelli ch. 24'],
   basis: 'DeLee & Drez ch. 135 (knee injuries in skeletally immature athletes) · Atlas ch. 3 · algorithm from Milewski et al, Clin Sports Med 2011, as shown in DeLee & Drez',
   tagline: 'Delay costs menisci and cartilage, and surgery has a small risk to the growth plate. Choose the operation by skeletal age, and protect the plate.',
   stats: [
@@ -256,8 +257,11 @@ export const scopyAclChild = pack({
     ['Skipping the bone age', 'The choice of operation depends on it.', 'Use Tanner stage, family height and a hand X-ray.']
   ],
   from: 'DeLee & Drez ch. 135 (pp. 1636–1641, Anderson and colleagues’ algorithm after Milewski); Atlas ch. 3.',
-  refs: ['delee-4e-peds', 'atlas-knee-ch3'],
+  refs: ['delee-4e-peds', 'atlas-knee-ch3', 'randelli-2016-ch24'],
   verify: [
+    'AANA Knee has no chapter on the immature knee. DeLee and Atlas are shown first, Randelli ch. 24 beside them in the ESSKA part.',
+    'Where growth ends: Randelli ch. 24 gives the adult phase from 14 in girls and 16 in boys, and a surgical indication after growth ends at 13.5 (girls) and 15.5 (boys). DeLee’s chart puts transphyseal surgery at 13 in girls and 13 to 14 in boys. These are close but not the same. Both are shown.',
+    'Randelli ch. 24 also describes a non-operative path (3 to 6 months of structured rehab, brace for pivoting) quoting Moksnes and others, while DeLee and Atlas favour early surgery. We show both and call neither a guideline.',
     'Skeletal-age cutoffs (6, 8–10, 12, 14 years) are from Milewski’s algorithm as printed in DeLee ch. 135. The text there says 7–12 years for all-epiphyseal and the chart shows ages 6, 8, 10, 12 and 14. We show the chart.',
     'Growth disturbance figures differ: DeLee ch. 135 says 1.8% overall. Atlas ch. 3 (Frosch) reports 1.8% leg-length or axis problems, 4.8% re-rupture, and found transphyseal fewer growth problems (1.9% vs 5.8%) but more re-ruptures (4.2% vs 1.4%).',
     'Evidence for all these techniques is level IV. The consensus is limited.'
@@ -294,6 +298,24 @@ export const scopyAclChild = pack({
         ['Re-rupture', '4.8% overall; transphyseal 4.2% vs physeal-sparing 1.4%'],
         ['Good or excellent function', '84.2% of knees']
       ], 'Source: Atlas ch. 3, summarising Frosch et al. Level IV evidence.')
+    ] },
+    { id: 'esske', title: 'Growth phases and the ESSKA view', blocks: [
+      quickFig('scopy-rand24_5', 'Three ways to reconstruct the ACL in a growing knee. Left: transphyseal, the graft crosses the growth plates. Middle and right: physeal-sparing, either extraphyseal (around the plates) or epiphyseal (tunnels stay inside the bone ends).', R24('24.5', '275')),
+      table('Growth phases, as the chapter sets them out', ['Phase', 'Age', 'What it means'], [
+        ['Prepubertal', 'Up to 13 in girls, up to 15 in boys', 'Large growth left at the lower femur and upper tibia. Paediatric (physeal-sparing) techniques are a must.'],
+        ['Pubertal', 'About 1 year: 13 to 14 in girls, 15 to 16 in boys', 'Growth is slowing. Paediatric techniques are still advised, because plate injury can still cause deformity.'],
+        ['Adult', 'From 14 in girls and 16 in boys', 'Plates closed at the lower femur and upper tibia. Adult techniques can be used.']
+      ], 'Source: Randelli ch. 24 (Seil et al), growth chart after Gicquel. DeLee’s chart is on the first part.'),
+      fig('scopy-rand24_3', 'Three charts side by side against age: growth speed of the leg falls from 14 in girls and 16 in boys; knee laxity falls to its adult level; ACL operations in Sweden rise after growth ends.', R24('24.3', '273')),
+      facts(
+        ['Tanner stage alone is not reliable for judging maturity. Use skeletal age rather than age in years.', 'Randelli ch. 24.'],
+        ['Growth plate cartilage does not regrow after a drill injury. A central lesion above about 7 to 9% of the plate, or a peripheral lesion above about 3 to 5% of its circumference, may cause deformity. Oblique drilling makes the injury bigger. Risk falls as remaining growth falls.', 'Randelli ch. 24, from Seil et al’s list of principles.'],
+        ['Excess graft tension may fuse the plate. Permanent hardware across the plate can cause deformity. Synthetic grafts should not stay in a growing knee.', 'Randelli ch. 24.'],
+        ['Kocher method: iliotibial band, physeal sparing, for Tanner 1 and 2 with much growth left. Transphyseal hamstring with fixation away from the plate for Tanner 3.', 'Randelli ch. 24, quoting Kocher.'],
+        ['The authors’ routine: graft 6 to 8 mm. Under 10 years, drill the femoral tunnel through the tibial tunnel, which is more perpendicular to the plate. Over 10 years with growth left, drill through the medial portal in deep flexion, with a 5 to 7 mm offset guide to avoid blowing out the back of the femur. Start the tibial tunnel more medial to spare the tibial tubercle apophysis, which prevents recurvatum.', 'Randelli ch. 24, authors’ technique.'],
+        ['Natural history: initial meniscal injury in 36 to 100% of midsubstance tears, and secondary meniscal injury in 75% in the first year. In one non-operative follow-up 32% went on to reconstruction and 19.5% had new meniscal injury over about 4 years. In Streich’s group 58% needed surgery.', 'Randelli ch. 24, quoting several series.'],
+        ['The non-operative path proposed: 3 to 6 months structured rehab, normal activity, brace for pivoting sport, tight follow-up. Operate for secondary meniscal lesions, repeated giving way, or once growth is complete (13.5 years in girls, 15.5 in boys).', 'Randelli ch. 24, quoting Moksnes. DeLee and Atlas favour early surgery.']
+      )
     ] },
     { id: 'rehab', title: 'Rehabilitation and return', blocks: [
       facts(
