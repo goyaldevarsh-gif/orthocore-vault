@@ -2392,6 +2392,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Lee DW, Lee JI, Kim JG. Delayed rehabilitation after meniscal allograft transplantation. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 22, from p. 265.'
   },
   {
+    id: 'kim-2021-ch16', short: 'Kim (ed), Knee Arthroscopy, ch. 16 (meniscectomy and repair)', kind: 'textbook', year: 2021,
+    citation: 'Bae JH. Meniscal injury and surgical treatment: meniscectomy and meniscus repair. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 16.'
+  },
+  {
     id: 'kim-2021-ch17', short: 'Kim (ed), Knee Arthroscopy, ch. 17 (discoid lateral meniscus)', kind: 'textbook', year: 2021,
     citation: 'Ahn JH, Lee SH. Discoid lateral meniscus. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 17, from p. 201.'
   },
