@@ -277,6 +277,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-castcare', 'Cast care, constriction and removal', 'Tight cast, saw, rings, orthoses', 'trauma-cast-care-guide']
     ])
   ] }
+,
+  { id: 'trauma-upper', group: 'trauma', no: '03', title: 'Upper Limb Fractures', icon: 'Bone', categories: [
+    cat('trauma-wrist', 'Wrist and carpus', [
+      ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
+      ['trauma-t-dr-frac', 'Distal radius fracture: patterns and decisions', 'Colles, Smith, Barton, stability', 'trauma-dr-fracture-guide'],
+      ['trauma-t-dr-treat', 'Distal radius: cast, wires, plate, fixator', 'What each option offers', 'trauma-dr-treatment-guide'],
+      ['trauma-t-scaphoid', 'Scaphoid fracture and the clinical scaphoid', 'Examination, views, MRI, who needs a screw', 'trauma-scaphoid-guide']
+    ])
+  ] }
 ];
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
