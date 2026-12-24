@@ -26,3 +26,5 @@ export const FREITAS_FIG = (atlas: string, file: string) => `Courtesy: Freitas A
 export const MCRAE_FIG = (ch: number, title: string, fig: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter ${ch} (${title}), Fig. ${fig}, p. ${page}.`;
 export const RG10_FIG = (ch: number, authors: string, fig: string) => `Courtesy: Tornetta P III, Ricci WM, Ostrum RF, McKee MD, Ollivere BJ, de Ridder VA (eds). Rockwood and Green’s Fractures in Adults, 10th ed. (Wolters Kluwer, 2025), chapter ${ch} (${authors}), Figure ${fig}.`;
 export const AOP3_FIG = (part: string, fig: string, page: string) => `Courtesy: Buckley RE, Moran CG, Apivatthakakul T (eds). AO Principles of Fracture Management, 3rd ed. (Thieme, 2017), ${part}, Fig. ${fig}, p. ${page}.`;
+
+export const KOVAL_CH = (ch: number, title: string) => `Courtesy: Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures, 6th ed. (Wolters Kluwer, 2020), chapter ${ch} (${title}).`;
