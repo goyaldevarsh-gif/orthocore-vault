@@ -60,6 +60,7 @@ const PLACE = {
   traumaPaedsElbow: ['Paediatric Trauma / Elbow', 'Trauma'],
   traumaPaedsForearm: ['Paediatric Trauma / Forearm and Wrist', 'Trauma'],
   traumaPaedsLower: ['Paediatric Trauma / Hip and Femur', 'Trauma'],
+  traumaPaedsKneeLeg: ['Paediatric Trauma / Knee, Tibia, Ankle and Foot', 'Trauma'],
   traumaKnee: ['Lower Limb Fractures / Knee', 'Trauma'],
   traumaFemur: ['Lower Limb Fractures / Femur', 'Trauma'],
   traumaHand: ['Upper Limb Fractures / Hand', 'Trauma'],

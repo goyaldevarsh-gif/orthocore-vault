@@ -388,6 +388,10 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('trauma-paeds-lower', 'Hip and Femur', [
       ['trauma-t-paeds-hip', 'Child hip: fracture, dislocation, slipped epiphysis', 'Delbet, spica or screws, Loder, Southwick, opposite hip', 'trauma-paeds-hip-guide'],
       ['trauma-t-paeds-femur', 'Child femoral shaft: spica, nails or plate by age', 'Pavlik, gallows, TENS, bridge plate, acceptable limits', 'trauma-paeds-femur-guide']
+    ]),
+    cat('trauma-paeds-kneeleg', 'Knee, Tibia, Ankle and Foot', [
+      ['trauma-t-paeds-knee', 'Child knee: distal femur, patella, tibial tuberosity', 'Physeal fractures, sleeve fracture, Watson-Jones, Cozen valgus', 'trauma-paeds-knee-guide'],
+      ['trauma-t-paeds-tibia-ankle', 'Child tibia, ankle and foot: shaft, triplane, Tillaux', 'Cast limits, flexible nails, Dias-Tachdjian, CT', 'trauma-paeds-tibia-ankle-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
