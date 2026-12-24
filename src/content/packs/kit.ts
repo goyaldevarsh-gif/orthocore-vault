@@ -66,6 +66,7 @@ const PLACE = {
   traumaSpineTL: ['Spine / Thoracolumbar Spine', 'Trauma'],
   traumaSoftTissue: ['Soft Tissue and Nerve / Soft Tissue Injury', 'Trauma'],
   traumaWound: ['Ward and Wound / Debridement and Wound Wash', 'Trauma'],
+  traumaClassLib: ['Classifications / Master Library','Trauma'],
   traumaWardMap: ['Ward and Wound / Ward and Wound Map','Trauma'],
   traumaCrps: ['Complications / CRPS', 'Trauma'],
   traumaVte: ['Complications / VTE and Fat Embolism', 'Trauma'],
