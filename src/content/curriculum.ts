@@ -466,6 +466,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-classlib', 'Trauma classifications by region: what each grades, where to find it', 'Entries with figures, fracture pages, Garden, Robinson, Frykman, TLICS and more', 'trauma-classification-library-guide']
     ])
   ] },
+  { id: 'trauma-approaches', group: 'trauma', no: '13', title: 'Surgical Approaches', icon: 'Bone', categories: [
+    cat('trauma-approach-a', 'Shoulder and Humerus', [
+      ['trauma-t-approach-a', 'Approaches: clavicle, shoulder and humerus', 'Which approach, position, plane, dangers, radial and axillary nerve', 'trauma-approach-shoulder-humerus-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']

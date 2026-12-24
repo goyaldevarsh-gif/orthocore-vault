@@ -57,5 +57,7 @@ export const TRAUMA_REFS: Reference[] = [
   MC(24, 'Upper limb paediatric trauma'),
   MC(25, 'Lower limb paediatric trauma'),
   { id: 'koval-hof6', short: 'Handbook of Fractures 6e', kind: 'textbook', year: 2020, citation: 'Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Wolters Kluwer; 2020.' },
+  { id: 'hop4-ch1', short: 'Hoppenfeld, Surgical Exposures, ch. 1', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Shoulder. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 1.' },
+  { id: 'hop4-ch2', short: 'Hoppenfeld, Surgical Exposures, ch. 2', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Humerus. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 2.' },
   AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
 ];
