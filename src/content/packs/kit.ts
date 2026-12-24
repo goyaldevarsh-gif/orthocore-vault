@@ -76,6 +76,8 @@ const PLACE = {
   rehabGait: ['Foundations of Rehabilitation / Gait, aids and assessment', 'Rehab'],
   rehabExUpper: ['Exercise Library / Upper limb', 'Rehab'],
   rehabExLower: ['Exercise Library / Lower limb', 'Rehab'],
+  sportsOnfield: ['Concussion and On-Field Emergencies / Recognise and act', 'Sports'],
+  sportsInject: ['Injections and Medicines / Choose and evidence', 'Sports'],
   sportsRehab: ['Return to Play and Rehab / Joint-wise rehab and criteria', 'Sports'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],

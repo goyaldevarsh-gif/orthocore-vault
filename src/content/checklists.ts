@@ -269,7 +269,35 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'Graft and fixation', items: ['Graft passed and the femoral side fixed first', 'Graft pretensioned and the knee cycled before the tibia is fixed', 'Tibial fixation position agreed with your source (the books differ)', 'Range of motion and stability checked at the end'] }
     ],
     refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98'], check: ['Built from our single-bundle ACL page (AANA The Knee ch. 25, Atlas ch. 3, DeLee & Drez ch. 98). The books differ on the fixation position and tension: both are on that page. Not a published list.']
-  }
+  },
+  {
+    id: 'sports-inject-before', title: 'Before any injection in sport', sub: 'A safety pause built from DeLee & Drez and Apley; no doses are given', joint: 'sports',
+    sections: [
+      { title: 'Why and where', items: ['The structure is named (tendon, joint, bursa, tendon sheath or nerve)', 'The aim is clear: relief, diagnosis, or a bridge to rehab', 'Not into or beside the patellar tendon or Achilles for steroid', 'Another cause has been considered (inflammatory arthropathy, neuropathy, stress fracture)'] },
+      { title: 'Safety', items: ['No fever, hot swollen joint or suspected infection', 'Bleeding tendency and blood thinners asked about', 'Patient told the relief is temporary and tendon rupture is a risk', 'Small dose, limited area'] },
+      { title: 'After', items: ['Site and drug recorded', 'Rehab or loading plan started', 'Review booked; if pain persists, the diagnosis is questioned'] }
+    ],
+    refs: ['delee-4e-ch106', 'apley10-ch14'], check: ['Statements follow DeLee & Drez ch. 106 (steroid and tendon rupture) and Apley 10e injection passages. The bleeding and fever rows are general safety points, not from a printed rule.']
+  },
+  {
+    id: 'sports-concussion-sideline', title: 'Concussion: sideline check', sub: 'Tick as you go; built from DeLee & Drez ch. 123 and 125 (Zurich era)', joint: 'sports',
+    sections: [
+      { title: 'First minutes', items: ['Airway, breathing, circulation checked', 'Neck pain, limb weakness or numbness, or unconscious: cervical spine immobilised', 'Athlete removed from play', 'Observed by a trained person'] },
+      { title: 'Send to hospital if', items: ['Loss of consciousness longer than brief', 'Focal neurological deficit', 'Consciousness declining or worse than before', 'Repeat loss of consciousness or a seizure'] },
+      { title: 'Sideline tools', items: ['Symptom scale scored', 'Event-specific memory questions (score, opponent, plays) asked', 'Concentration tested (digits backward, months in reverse)', 'Balance tested', 'Cranial nerves, motor, sensory, coordination and gait examined'] },
+      { title: 'Before leaving', items: ['No return to play on the day of injury', 'Written advice on rest, physical and mental, given to the athlete and a responsible adult', 'Repeat check planned; graded return started only when symptom-free'] }
+    ],
+    refs: ['delee-4e-ch123-127'], check: ['Items follow DeLee & Drez ch. 123 and 125. The hospital list repeats the book statements; the written advice row is our working addition. The book is 2015 (Zurich consensus); check the current consensus and tool.']
+  },
+  {
+    id: 'sports-onfield-spine', title: 'Suspected neck injury on the field', sub: 'Plan, hold, airway, roll, move; from DeLee & Drez ch. 122 and 126', joint: 'sports',
+    sections: [
+      { title: 'Before the match', items: ['A leader is named', 'Spine board, stretcher, cervical collar, helmet-removal tools and phone are at the field', 'Transfer hospital agreed'] },
+      { title: 'On the field', items: ['Head and neck held manually; breathing checked', 'Face mask cut away or removed if the airway needs access; helmet and pads left on', 'Jaw thrust or head tilt–jaw lift used if the airway is compromised', 'No traction; stopped if pain, new neurology or resistance on realigning', 'Four-person log-roll onto the board with the leader commanding'] },
+      { title: 'Before and during transfer', items: ['Baseline neurological examination recorded', 'Transferred in full uniform to a hospital able to treat spine trauma', 'A team member goes along with clinical information'] }
+    ],
+    refs: ['delee-4e-ch123-127'], check: ['Items follow DeLee & Drez ch. 122 (Syré et al.) and ch. 126 (Even et al.), American football equipment. Other sports need their own protocol.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));

@@ -2648,6 +2648,34 @@ export const REFERENCES: Reference[] = [
     citation: 'Kordasiewicz B, Rosso C, Toussaint B. Glenohumeral cartilage damage and arthritis. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 51, from p. 633.'
   },
   {
+    id: 'randelli-2016-ch18', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 18 (ACL tear)', kind: 'textbook', year: 2016,
+    citation: 'Siebold R, Karidakis G. ACL tear: complete and partial, associated to medial and lateral damage. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 18.'
+  },
+  {
+    id: 'randelli-2016-ch22', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 22 (quadriceps tendon ACL)', kind: 'textbook', year: 2016,
+    citation: 'Menetrey J, Cavaignac E, Tscholl P. Anterior cruciate ligament reconstruction with a single-bundle autologous quadriceps tendon. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 22, from p. 239.'
+  },
+  {
+    id: 'randelli-2016-ch24', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 24 (ACL in immature athletes)', kind: 'textbook', year: 2016,
+    citation: 'Seil R, Coquay J, Hoffmann A, Chotel F. ACL reconstruction in immature athletes. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 24, from p. 269.'
+  },
+  {
+    id: 'randelli-2016-ch30', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 30 (knee stiffness)', kind: 'textbook', year: 2016,
+    citation: 'Berruto M, Ferrua P, Pasqualotto S, Parente A, Uboldi F, Usellini E, Marelli B. Arthroscopic treatment of knee stiffness. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 30, from p. 387.'
+  },
+  {
+    id: 'randelli-2016-ch40', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 40 (humeral head defects)', kind: 'textbook', year: 2016,
+    citation: 'Ciais G, Hardy P. Shoulder instability associated to humeral head defects. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 40, from p. 515.'
+  },
+  {
+    id: 'randelli-2016-ch26', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 26 (PCL tear)', kind: 'textbook', year: 2016,
+    citation: 'Dean CS, LaPrade RF, Engebretsen L. PCL tear: complete, partial, and associated with medial or lateral damage. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 26, from p. 307.'
+  },
+  {
+    id: 'randelli-2016-ch27', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 27 (PCL-deficient knee)', kind: 'textbook', year: 2016,
+    citation: 'Denti M, Randelli PS, Mangini L, Cucchi D. Posterior cruciate ligament-deficient knee: indications for reconstruction. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 27, from p. 325.'
+  },
+  {
     id: 'randelli-2016-ch28', short: 'Randelli et al (eds), Arthroscopy: Basic to Advanced, ch. 28 (patellofemoral instability)', kind: 'textbook', year: 2016,
     citation: 'Ferrua P, Ntagiopoulos PG, Mader R, Dejour D. Patellofemoral instability: classification, indications for surgery and results. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 28, from p. 343.'
   },

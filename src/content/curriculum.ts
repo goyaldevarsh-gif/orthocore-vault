@@ -424,6 +424,22 @@ export const CURRICULUM: CurriculumSection[] = [
       ['sports-t-rehab-ankle', 'Ankle rehab after sprain', 'Evertors, calf, single leg, balance and perturbation', 'sports-rehab-ankle-guide']
     ])
   ] },
+  { id: 'sports-inject', group: 'sports', no: '04', title: 'Injections and Medicines', icon: 'Shield', categories: [
+    cat('sports-inject-choose', 'Choose and evidence', [
+      ['sports-t-inject', 'Injections: which one, and when', 'Steroid, PRP, anaesthetic by site; where steroid is risky', 'sports-inject-choose-guide'],
+      ['sports-t-prp', 'PRP and stem cells: evidence by condition', 'Tennis elbow, tendons, cuff, ACL, cartilage, muscle', 'sports-prp-biologics-guide'],
+      ['sports-t-nsaid', 'NSAIDs and medicines in athletes', 'Benefits, risks, ketorolac, asthma drugs, banned list', 'sports-nsaid-medicines-guide']
+    ])
+  ] },
+  { id: 'sports-onfield', group: 'sports', no: '05', title: 'Concussion and On-Field Emergencies', icon: 'Siren', categories: [
+    cat('sports-onfield-recognise', 'Recognise and act', [
+      ['sports-t-concussion', 'Concussion on the sideline', 'Red flags, symptom and memory check, no same-day return', 'sports-concussion-sideline-guide'],
+      ['sports-t-concussion-rtp', 'Concussion: graduated return and slow recovery', 'Six steps, 24 hours each, school first, when to stop', 'sports-concussion-rtp-guide'],
+      ['sports-t-cspine', 'On-field cervical spine injury', 'Plan, log-roll, face mask and helmet, NEXUS, return criteria', 'sports-cspine-onfield-guide'],
+      ['sports-t-stinger', 'Stingers and burners', 'Grades, imaging, EMG, Torg ratio, return', 'sports-stinger-guide'],
+      ['sports-t-heat', 'Exertional heat illness', 'Exhaustion, heat stroke, low sodium, rhabdomyolysis', 'sports-heat-illness-guide']
+    ])
+  ] },
   { id: 'rehab-foundations', group: 'rehab', no: '01', title: 'Foundations of Rehabilitation', icon: 'Accessibility', categories: [
     cat('rehab-principles', 'Principles, phases and orders', [
       ['rehab-t-phases', 'Phases of rehabilitation: acute to return to activity', 'Four phases, the goals of each, and the rule for joint function', 'rehab-phases-guide'],
