@@ -370,6 +370,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-forefoot', 'Metatarsal, toe, foot compartment and sprain', 'Fifth base zones, toes, fasciotomy, turf toe', 'trauma-forefoot-guide']
     ])
   ] },
+  { id: 'trauma-paeds', group: 'trauma', no: '05', title: 'Paediatric Trauma', icon: 'Bone', categories: [
+    cat('trauma-paeds-principles', 'Principles', [
+      ['trauma-t-paeds-principles', 'Child fractures: growth plate, remodelling, abuse', 'Salter-Harris, torus and greenstick, remodelling, nerves, non-accidental injury', 'trauma-paeds-principles-guide']
+    ]),
+    cat('trauma-paeds-elbow', 'Elbow', [
+      ['trauma-t-paeds-sc', 'Supracondylar fracture in a child', 'Gartland, hand colour, reduction and pinning, complications', 'trauma-paeds-supracondylar-guide'],
+      ['trauma-t-paeds-elbow', 'Child elbow: condyle, epicondyle, radial neck', 'Weiss, Roberts manoeuvre, Metaizeau, dislocation', 'trauma-paeds-elbow-guide']
+    ])
+  ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
     cat('sports-healing', 'Load and tissue healing', [
       ['sports-t-healing', 'Tissue healing and load: tendon, ligament, bone', 'Phases, timelines, what load helps and what harms', 'sports-healing-load-guide']
