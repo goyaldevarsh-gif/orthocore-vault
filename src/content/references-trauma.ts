@@ -29,6 +29,7 @@ export const TRAUMA_REFS: Reference[] = [
   RG(20, 'Principles of nerve injuries and their management', 'Hems TEJ'),
   RG(21, 'Limb amputation after trauma', 'Penn-Barwell JG, Kendrew JM, McVie JL, Sargeant ID, Rowlands TK'),
   RG(26, 'Venous thromboembolism in patients with skeletal trauma', 'Schneider PS'),
+  RG(27, 'Complex regional pain syndrome', 'Frölke JP, Boersma E'),
   RG(28, 'Perioperative pain management of fractures', 'Miller A, Flanagan CD, Mir H'),
   RG(29, 'Osteomyelitis and other orthopaedic infections', 'Panteli M, Giannoudis PV'),
   RG(30, 'Principles of nonunion and bone defect treatment', 'Ricci WM, Ollivere BJ'),
@@ -56,5 +57,11 @@ export const TRAUMA_REFS: Reference[] = [
   MC(24, 'Upper limb paediatric trauma'),
   MC(25, 'Lower limb paediatric trauma'),
   { id: 'koval-hof6', short: 'Handbook of Fractures 6e', kind: 'textbook', year: 2020, citation: 'Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures. 6th ed. Wolters Kluwer; 2020.' },
+  { id: 'hop4-ch1', short: 'Hoppenfeld, Surgical Exposures, ch. 1', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Shoulder. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 1.' },
+  { id: 'hop4-ch2', short: 'Hoppenfeld, Surgical Exposures, ch. 2', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Humerus. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 2.' },
+  { id: 'hop4-ch3', short: 'Hoppenfeld, Surgical Exposures, ch. 3', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Elbow. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 3.' },
+  { id: 'hop4-ch4', short: 'Hoppenfeld, Surgical Exposures, ch. 4', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Forearm. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 4.' },
+  { id: 'hop4-ch5', short: 'Hoppenfeld, Surgical Exposures, ch. 5', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Wrist and Hand. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 5.' },
+  { id: 'hop4-ch7', short: 'Hoppenfeld, Surgical Exposures, ch. 7', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. Pelvis and Acetabulum. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 7.' },
   AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
 ];

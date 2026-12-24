@@ -290,6 +290,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['trauma-t-limb', 'Cold limb, mangled limb, signpost injuries', 'Six Ps, ABI, when to think of amputation', 'trauma-limb-threat-guide'],
       ['trauma-t-compartment', 'Acute compartment syndrome', 'Recognise, split, fasciotomy', 'trauma-compartment-guide'],
       ['trauma-t-open', 'Open fracture: the first hours', 'Antibiotics, debridement, cover', 'trauma-open-fracture-guide']
+    ]),
+    cat('trauma-duty', 'On call', [
+      ['trauma-t-oncall', 'On call in casualty: quick sequence and where to look', 'First 10 minutes, which page for which call', 'trauma-on-call-guide']
+    ]),
+    cat('trauma-analgesia', 'Pain relief and blocks', [
+      ['trauma-t-analgesia', 'Casualty pain relief and local blocks', 'WHO ladder, lidocaine and bupivacaine limits, haematoma, ring, nerve and fascia iliaca blocks', 'trauma-analgesia-blocks-guide']
     ])
   ] }
 ,
@@ -426,8 +432,52 @@ export const CURRICULUM: CurriculumSection[] = [
     ])
   ] },
   { id: 'trauma-ward', group: 'trauma', no: '09', title: 'Ward and Wound', icon: 'Bone', categories: [
+    cat('trauma-ward-map', 'Ward and Wound Map', [
+      ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide']
+    ]),
     cat('trauma-ward-wound', 'Debridement and Wound Wash', [
       ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']
+    ])
+  ] },
+  { id: 'trauma-compl', group: 'trauma', no: '10', title: 'Complications', icon: 'Bone', categories: [
+    cat('trauma-compl-nonunion', 'Nonunion', [
+      ['trauma-t-nonunion', 'Nonunion: types, work-up, which treatment', 'Hypertrophic, atrophic, oligotrophic, septic; exchange nail, Masquelet', 'trauma-nonunion-guide']
+    ]),
+    cat('trauma-compl-infection', 'Fracture Infection', [
+      ['trauma-t-fri', 'Fracture-related infection and osteomyelitis', 'FRI criteria, Cierny-Mader, organisms, antibiotics, surgery options', 'trauma-fracture-infection-guide']
+    ]),
+    cat('trauma-compl-malunion', 'Malunion', [
+      ['trauma-t-malunion', 'Malunion: assess, CORA, osteotomy, fixation', 'Four deformity types, CORA, opening/closing/dome/clamshell, acute vs gradual', 'trauma-malunion-guide']
+    ]),
+    cat('trauma-compl-vte', 'VTE and Fat Embolism', [
+      ['trauma-t-vte', 'VTE and fat embolism: risk, prophylaxis, diagnosis', 'TESS and TRiP(cast), prophylaxis algorithm by risk group, Wells and D-dimer, Gurd criteria', 'trauma-vte-fat-embolism-guide']
+    ]),
+    cat('trauma-compl-crps', 'CRPS', [
+      ['trauma-t-crps', 'Complex regional pain syndrome', 'Budapest criteria, mimics to exclude, early movement, desensitisation, amputation caution', 'trauma-crps-guide']
+    ])
+  ] },
+  { id: 'trauma-after', group: 'trauma', no: '11', title: 'After Surgery', icon: 'Bone', categories: [
+    cat('trauma-after-map', 'After Fracture Surgery Map', [
+      ['trauma-t-after', 'After fracture surgery: orders, rehab, follow-up, late problems', 'Rehab pages, orders, clot plan, cast and pin care, complication pages', 'trauma-after-surgery-map-guide']
+    ])
+  ] },
+  { id: 'trauma-classlib', group: 'trauma', no: '12', title: 'Classifications', icon: 'Bone', categories: [
+    cat('trauma-class-master', 'Master Library', [
+      ['trauma-t-classlib', 'Trauma classifications by region: what each grades, where to find it', 'Entries with figures, fracture pages, Garden, Robinson, Frykman, TLICS and more', 'trauma-classification-library-guide']
+    ])
+  ] },
+  { id: 'trauma-approaches', group: 'trauma', no: '13', title: 'Surgical Approaches', icon: 'Bone', categories: [
+    cat('trauma-approach-a', 'Shoulder and Humerus', [
+      ['trauma-t-approach-a', 'Approaches: clavicle, shoulder and humerus', 'Which approach, position, plane, dangers, radial and axillary nerve', 'trauma-approach-shoulder-humerus-guide']
+    ]),
+    cat('trauma-approach-b', 'Elbow and Forearm', [
+      ['trauma-t-approach-b', 'Approaches: elbow and forearm', 'Posterior with olecranon osteotomy, medial, anterolateral, radial head, Henry, ulna, posterior radius', 'trauma-approach-elbow-forearm-guide']
+    ]),
+    cat('trauma-approach-c', 'Wrist and Scaphoid', [
+      ['trauma-t-approach-c', 'Approaches: wrist and scaphoid', 'Dorsal, volar, volar and dorsolateral scaphoid; radial artery and superficial radial nerve', 'trauma-approach-wrist-scaphoid-guide']
+    ]),
+    cat('trauma-approach-d', 'Pelvis and Acetabulum', [
+      ['trauma-t-approach-d', 'Approaches: pelvis and acetabulum', 'Symphysis, SI joint, ilioinguinal, posterior acetabulum; sciatic, femoral nerve, bladder', 'trauma-approach-pelvis-acetabulum-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
