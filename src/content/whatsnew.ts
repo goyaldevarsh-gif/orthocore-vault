@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'handbook-xcheck-2', date: '2026-12-24', kind: 'New topic', title: 'Handbook of Fractures cross-check', text: 'Distal radius, scaphoid, open fracture and compartment syndrome pages now show where the Handbook of Fractures agrees or differs.', topic: 'trauma-t-wrist-dr' },
   { id: 'search-easier', date: '2026-12-24', kind: 'App', title: 'Easier search', text: 'Search now shows the area on every result (Arthroplasty, Arthroscopy, Trauma, Sports, Rehab) with a filter row, puts a score or classification first when you type its name, finds pictures by their caption, understands two words typed as one, and knows more short forms and Hinglish words.' },
   { id: 'approach-ankle', date: '2026-12-24', kind: 'New topic', title: 'Approaches: ankle and hindfoot', text: 'Anterior ankle, malleoli, posterolateral and lateral calcaneus approaches with 22 figures from Hoppenfeld.', topic: 'trauma-t-approach-h' },
   { id: 'approach-knee', date: '2026-12-24', kind: 'New topic', title: 'Approaches: knee', text: 'Medial parapatellar, lateral and posterior knee approaches with 17 figures from Hoppenfeld.', topic: 'trauma-t-approach-g' },

@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 export const traumaOpenFracture = pack({
@@ -101,6 +101,17 @@ export const traumaOpenFracture = pack({
       ]),
       pearl('If your hospital cannot offer an experienced team, transfer the patient rather than start the surgery locally (McRae ch. 3).'),
       link('/tools/gustilo', 'Gustilo grade calculator')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c3', 'rg10-ch16'], blocks: [
+      table('Handbook of Fractures against McRae and Rockwood', ['Point', 'Handbook of Fractures', 'This page (McRae, Rockwood)'], [
+        ['Timing of surgery', 'Optimal timing unclear; the only measure shown to cut infection is early IV antibiotics; open fractures without limb-threatening injury can wait up to 24 hours', 'Antibiotics within 1 hour; debridement within 24 hours; emergency if gross contamination, dysvascular limb or compartment syndrome'],
+        ['Antibiotics', 'Types I and II: first-generation cephalosporin; type III: add an aminoglycoside; farm injuries: add penicillin and an aminoglycoside', 'Local protocol; cefazolin for I and II, clindamycin if anaphylactic penicillin allergy; 72 hours for type III (Rockwood)'],
+        ['Wound in the department', 'Do not irrigate, debride or probe if immediate surgery is planned; gentle saline irrigation only if a delay over 24 hours is expected; do not remove bone fragments; control bleeding with direct pressure, not tourniquet or blind clamping', 'Photograph, saline dressing, splint; do not wash or probe the wound in the department'],
+        ['Cultures', 'Initial debridement cultures are not recommended', 'Not covered'],
+        ['Grading', 'Gustilo type II is a laceration over 1 cm; segmental, farmyard, shotgun and high-velocity gunshot injuries are type III automatically; final typing after debridement; Tscherne grades I to IV also given', 'Gustilo grade decided in theatre; type II 1 to 10 cm'],
+        ['Tetanus', 'Toxoid 0.5 mL at any age; immune globulin 75 U under 5 years, 125 U for 5 to 10, 250 U over 10, separate syringe and site', 'Check tetanus; give where immunity is in doubt']
+      ], KOVAL_CH(3, 'Open Fractures')),
+      p('The books agree on early antibiotics, debridement and no probing in the department. The Handbook adds a delay-up-to-24-hours statement and a 1 cm minimum for type II, with no upper size limit: grade by the Gustilo calculator after debridement.')
     ] }
   ]
 });

@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(12, 'Wrist and carpus', fig, page);
@@ -146,6 +146,18 @@ export const traumaDrFracture = pack({
       warn('Median nerve palsy means acute carpal tunnel syndrome and may need urgent decompression. Forearm compartment syndrome can follow high-energy injuries (McRae ch. 12).'),
       link('/tools/drf-check', 'Distal radius: acceptable reduction? (by age)'),
       link('/topic/trauma-dr-treatment-guide', 'Distal radius: cast, wires, plate, fixator')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c12'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Acceptable healed radius (active, healthy patient)', 'Radial length within 2 to 3 mm of the other wrist; palmar tilt neutral (0°); articular step-off under 2 mm; radial inclination loss under 5°', 'Dorsal tilt over 10°, ulnar variance over 5 mm or step over 2 mm counts as significant displacement; no consensus'],
+        ['Best predictor of outcome', 'Carpal alignment on the lateral view: a line along the radial shaft and a line through the capitate should meet inside the carpus', 'Radiocarpal alignment on the lateral view (capitate in the lunate cup)'],
+        ['Redisplacement after closed reduction', 'More initial displacement (especially shortening), older osteopenic bone, more metaphyseal comminution; displacement in the cast predicts instability and a repeat manipulation seldom works', 'Unstable, grossly displaced or slipping in the cast: consider surgery'],
+        ['Reduce first?', 'Close-reduce every fracture, even if surgery is expected: it limits swelling, relieves pain and relieves the median nerve', 'Planned reduction under a Bier or haematoma block, urgent if nerve or skin at risk'],
+        ['Operate if', 'High-energy injury, loss of reduction, articular comminution or step, metaphyseal comminution or bone loss, loss of volar buttress, DRUJ incongruity, open, associated carpal, nerve or tendon injury, bilateral fractures, impaired other limb', 'Very comminuted, unstable or displaced into the joint; Smith and Barton'],
+        ['Smith and Barton', 'Smith notoriously unstable, often needs ORIF; almost all Barton fractures unstable, buttress plate', 'Smith or Barton: surgery'],
+        ['Carpal tunnel symptoms', 'Common (13% to 23%): traction in hyperextension, fragments, haematoma, raised compartment pressure', 'Median palsy means acute carpal tunnel syndrome: may need urgent decompression']
+      ], KOVAL_CH(22, 'Distal Radius Fractures')),
+      p('The two books agree on direction; the numbers differ in what they measure (Handbook: target for a healed radius; McRae: what counts as significant displacement). Neither gives age-adjusted limits: use the tool for that.')
     ] }
   ]
 });
@@ -225,6 +237,15 @@ export const traumaDrTreatment = pack({
       fig('tr-wr-joystick', 'K-wire joystick technique: the joystick wire is levered to restore volar tilt, then locking screws give definitive fixation.', C('12.20', '243')),
       fig('tr-wr-lift', 'Lift technique: the plate is fixed to the distal fragment first and lifted into reduction as the shaft screw is tightened.', C('12.21', '244')),
       pearl('Smith and Barton fractures are stabilised with a buttress (anti-glide) plate. Cancellous screws in the distal fragment help resist flexion and extension and forearm rotation forces (McRae ch. 12).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c12'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Splint after reduction', 'Well-molded sugar-tong splint, wrist neutral to slight flexion, MCP joints free; short arm splints do as well with better satisfaction; avoid extreme flexion (raises carpal canal pressure)', 'Backslab after reduction; Colles-type cast'],
+        ['Immobilisation', 'Cast about 6 weeks or until union; ideal position, duration and need for a long arm cast remain controversial', 'Cast appraisal and follow-up as on this page'],
+        ['Percutaneous pins', 'For extra-articular and simple two-part articular fractures; remove at 6 to 8 weeks, cast 2 to 3 weeks more', 'K-wires; Kapandji for dorsal tilt'],
+        ['External fixator', 'Spanning restores length and inclination, seldom volar tilt; avoid over-distraction; off at 6 to 8 weeks; non-spanning needs over 1 cm of intact volar cortex', 'Bridging fixator for comminuted fractures; avoid over-distraction'],
+        ['Approaches', 'Volar through the floor of FCR with the pronator quadratus lifted (most used with locked plates); dorsal through the third compartment; radial between first and second compartments', 'Volar and dorsal plates as described on this page']
+      ], KOVAL_CH(22, 'Distal Radius Fractures'))
     ] }
   ]
 });
@@ -298,6 +319,17 @@ export const traumaScaphoid = pack({
         ['6 / 8 / 12', 'Distal pole / waist / proximal pole: clinical review and series. Pain-free and united: discharge. Delayed union: CT or MRI and consider surgery']
       ], 'Courtesy: McRae 4e ch. 12, outpatient management summary.'),
       warn('Non-union ends in SNAC wrist (radioscaphoid, then scaphocapitate, then lunocapitate arthritis), which may need a proximal row carpectomy or a fusion (McRae ch. 12).')
+    ] },
+    { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c12'], blocks: [
+      table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
+        ['Where it breaks', 'Waist 80%, proximal pole 10% to 20%, distal pole and tuberosity 5%', 'Hump-back, displaced and proximal pole fractures are operative'],
+        ['Normal early X-ray', 'Non-diagnostic in up to 25%; immobilise in a thumb spica 1 to 2 weeks, repeat films; MRI if still unclear, or at once if an early answer is needed', 'Repeat scaphoid series at 1 to 2 weeks; MRI if uncertain'],
+        ['Unstable means', 'More than 1 mm displacement, more than 10° angulation, comminution, radiolunate angle over 15°, scapholunate angle over 60°, intrascaphoid angle over 35°', 'Displaced or hump-back'],
+        ['Cast', 'Long arm thumb spica 6 weeks then short arm until union, but long versus short arm, position and thumb inclusion are all controversial', 'Colles-type cast'],
+        ['Time to union and healing', 'Union: distal third 6 to 8 weeks, middle 8 to 12, proximal 12 to 24. Healing: distal and tuberosity 100%, waist 80% to 90%, proximal pole 60% to 70%', 'Review at 6, 8 and 12 weeks for distal, waist and proximal fractures'],
+        ['Surgery', 'Screw in the middle third of the central axis; volar approach between FCR and radial artery gentlest on the proximal pole vessels, needs the radioscapholunate ligament cut and repaired; return to sport after at least 3 months', 'Percutaneous screw is an option for earlier return in young or active patients']
+      ], KOVAL_CH(23, 'Carpal Fractures and Dislocations')),
+      p('No real conflict: the Handbook gives the numbers (unstable criteria, union times, healing rates) that McRae gives qualitatively.')
     ] }
   ]
 });
