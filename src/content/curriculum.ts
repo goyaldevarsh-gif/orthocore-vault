@@ -372,10 +372,15 @@ export const CURRICULUM: CurriculumSection[] = [
       ['sports-t-strain', 'Muscle strain: grades, quadriceps, adductor, hamstring', 'Grade I to III, MRI, rehab phases, proximal hamstring avulsion', 'sports-strain-guide']
     ]),
     cat('sports-tendon', 'Tendon', [
-      ['sports-t-tendinopathy', 'Tendinopathy: what it is and how it fails', 'Tendinosis not tendinitis, hypovascular sites, rupture', 'sports-tendinopathy-guide']
+      ['sports-t-tendinopathy', 'Tendinopathy: what it is and how it fails', 'Tendinosis not tendinitis, hypovascular sites, rupture', 'sports-tendinopathy-guide'],
+      ['sports-t-patellar', 'Patellar tendinopathy (jumper’s knee)', 'Blazina stages, 3-month loading plan, which scan', 'sports-patellar-tendinopathy-guide'],
+      ['sports-t-achilles', 'Achilles tendinopathy: insertional and mid-portion', 'Which site, eccentric loading, which operation', 'sports-achilles-tendinopathy-guide'],
+      ['sports-t-achilles-rupture', 'Achilles tendon rupture', 'Thompson test, operate or not, week-by-week protocol', 'sports-achilles-rupture-guide'],
+      ['sports-t-epicondylitis', 'Tennis and golfer’s elbow', 'Tests, other causes, loading, steroid and surgery', 'sports-epicondylitis-guide']
     ]),
     cat('sports-ligament', 'Ligament', [
-      ['sports-t-ligament', 'Ligament sprain: strain, rupture, avulsion', 'Healing, what to protect, what to move', 'sports-ligament-guide']
+      ['sports-t-ligament', 'Ligament sprain: strain, rupture, avulsion', 'Healing, what to protect, what to move', 'sports-ligament-guide'],
+      ['sports-t-ankle', 'Ankle sprain: lateral, high ankle, medial', 'Drawer and tilt, grades, brace, syndesmosis', 'sports-ankle-sprain-guide']
     ]),
     cat('sports-bone', 'Bone stress', [
       ['sports-t-bonestress', 'Stress fracture: stress reaction to fracture, low and high risk sites', 'Compression or tension side, MRI, who needs surgery', 'sports-bone-stress-guide']

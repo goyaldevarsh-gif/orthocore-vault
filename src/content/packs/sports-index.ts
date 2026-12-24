@@ -1,7 +1,8 @@
 import type { Pack } from './kit';
 import { sportsHealing } from './sports-healing';
 import { sportsContusion, sportsStrain } from './sports-muscle';
+import { sportsPatellar, sportsAchillesTendinopathy, sportsAchillesRupture, sportsAnkleSprain, sportsEpicondylitis } from './sports-tendon-sites';
 import { sportsTendinopathy, sportsLigament, sportsBoneStress, sportsRtp } from './sports-tissue';
 
 /** Sports Medicine pages. Add new sports packs here (kept apart from index.ts so parallel threads do not collide). */
-export const SPORTS_PACKS: Pack[] = [sportsHealing, sportsContusion, sportsStrain, sportsTendinopathy, sportsLigament, sportsBoneStress, sportsRtp];
+export const SPORTS_PACKS: Pack[] = [sportsHealing, sportsContusion, sportsStrain, sportsTendinopathy, sportsLigament, sportsBoneStress, sportsRtp, sportsPatellar, sportsAchillesTendinopathy, sportsAchillesRupture, sportsAnkleSprain, sportsEpicondylitis];
