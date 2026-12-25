@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b17', date: '2026-12-25', kind: 'New topic', title: 'Radiology: hip views in theatre', text: 'True AP, standard and rollover lateral, the screw-inside-the-head rule and the positioning trade-offs for proximal femur surgery.', topic: 'rad-hip-fluoro-guide' },
   { id: 'rad-b16', date: '2026-12-25', kind: 'New topic', title: 'Radiology: pelvis and sacrum views in theatre', text: 'AP, inlet, outlet, sacral lateral and rollover: how to know each view is true, the S1 safe zone and sacral dysmorphism.', topic: 'rad-pelvis-fluoro-guide' },
   { id: 'rad-b15', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the painful implant', text: 'Serial films, aspiration, MRI and CT near metal, and the leucocyte plus colloid scan for infection against loosening, with links to the Gruen and arthroplasty X-ray pages.', topic: 'rad-painful-implant-guide' },
   { id: 'rad-b14', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the child’s foot film and a clubfoot angle checker', text: 'The two reference lines, the printed normal and clubfoot angles, flatfoot, adolescent hallux valgus and metatarsus adductus, with a tool to check each angle.', topic: 'rad-child-foot-guide' },

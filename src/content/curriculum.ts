@@ -732,7 +732,8 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-radiation', 'Radiation safety in the operating room', 'Printed doses, limits, distance, shielding', 'rad-radiation-safety-guide']
     ]),
     cat('rad-fluoro-core', 'Fluoroscopic views by region', [
-      ['rad-t-pelvis-fluoro', 'Pelvis and sacrum: AP, inlet, outlet, lateral, rollover', 'True-view landmarks and the S1 safe zone', 'rad-pelvis-fluoro-guide']
+      ['rad-t-pelvis-fluoro', 'Pelvis and sacrum: AP, inlet, outlet, lateral, rollover', 'True-view landmarks and the S1 safe zone', 'rad-pelvis-fluoro-guide'],
+      ['rad-t-hip-fluoro', 'Hip and proximal femur: AP, standard and rollover lateral', 'Screw inside the head on every view; positions and trade-offs', 'rad-hip-fluoro-guide']
     ])
   ] },
   { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [
