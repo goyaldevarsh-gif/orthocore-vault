@@ -677,6 +677,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-cspine-film', 'The lateral C-spine film in injury', 'Pseudosubluxation, Swischuk line, translation, odontoid displacement, soft tissue', 'rad-cspine-film-guide'],
       ['rad-t-lumbar', 'Thoracolumbar films: Cobb angle and slip grade', 'Scoliosis measurement, Meyerding percentage, standing films', 'rad-lumbar-spine-guide']
     ])
+  ] },
+  { id: 'rad-shoulder-elbow', group: 'radiology', no: '04', title: 'Shoulder and Elbow Imaging', icon: 'ScanLine', categories: [
+    cat('rad-shoulder-elbow-core', 'Films, CT and lines', [
+      ['rad-t-shoulder-measures', 'Shoulder measures: critical angle, acromial index, version, bone loss', 'True AP and CT numbers linked to cuff tear, arthritis and instability', 'rad-shoulder-measures-guide'],
+      ['rad-t-elbow-lines', 'The elbow film: lines, Baumann angle, effusion', 'Radiocapitellar and anterior humeral lines, reduction of supracondylar fracture', 'rad-elbow-lines-guide']
+    ])
   ] }
 ];
 
