@@ -91,7 +91,7 @@ const blockHeads = (b: Block): string => (b.t === 'gapgrid' ? GAP_GRID.map((c) =
 const quickCardText = (t: Topic) => t.quickCard ? [...t.quickCard.look, ...t.quickCard.act, ...t.quickCard.flags, ...t.quickCard.numbers].join(' ') : '';
 
 const tArea = (type: 'calc' | 'cls' | 'chk', id: string) => { const a = toolAreaLabel(type, id); return a === 'Sports medicine' ? 'Sports Medicine' : a || undefined; };
-const mk = ({ aka = [], ...d }: Omit<Doc, 'pw' | 'sw' | 'tn' | 'names'> & { aka?: string[] }): Doc => ({ ...d, tn: norm(d.title), names: [d.title, ...aka].map(norm), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
+const mk = ({ aka = [], ...d }: Omit<Doc, 'pw' | 'sw' | 'tn' | 'names'> & { aka?: string[] }): Doc => ({ ...d, tn: norm(d.title), names: [d.title, ...(d.title.includes(':') ? [d.title.split(':')[0]] : []), ...aka].map(norm), pw: d.primary.split(' '), sw: d.secondary.split(' ') });
 
 const BROWSE: [string, string, string, string, string][] = [
   ['curriculum', 'Master Curriculum', '84 topics on hip and knee', '/curriculum', 'curriculum topics joints knee hip arthroplasty replacement tka tha tkr thr'],
@@ -221,6 +221,8 @@ Object.assign(SYNONYMS, {
 });
 
 Object.assign(SYNONYMS, {
+  examine: ['examination'], examining: ['examination'], exam: ['examination'], limping: ['limp', 'child hip', 'perthes', 'irritable hip'], 'red flags': ['red flag', 'cauda equina', 'infection', 'tumour'], 'red flag': ['cauda equina', 'infection', 'tumour'],
+  infected: ['infection', 'pji', 'septic'], infection: ['infection'], numb: ['numbness', 'nerve injury', 'sensation'], xray: ['film', 'radiograph', 'xray'], film: ['xray'], radiograph: ['xray', 'film'], radiographs: ['xray', 'film'],
   tray: ['tibial component', 'tibial tray', 'baseplate'], baseplate: ['tibial tray', 'tibial component', 'glenoid baseplate'], 'base plate': ['tibial tray', 'baseplate'], 'tibial component': ['tibial tray', 'tibial position'], 'tibial plate': ['tibial tray'],
   'femoral component': ['femoral rotation', 'distal femur', 'femoral cut'], 'acetabular component': ['cup', 'acetabular'], cup: ['acetabular component', 'cup position'], stem: ['femoral stem'],
   placement: ['position', 'positioning'], positioning: ['position'], orientation: ['position', 'rotation'], sizing: ['size', 'templating'], size: ['sizing', 'templating'], template: ['templating'], planning: ['templating', 'preoperative'],
@@ -230,7 +232,7 @@ Object.assign(SYNONYMS, {
 });
 
 /** Filler words: dropped when other words are present, so "wrist pain" or "kamar dard" are not blocked by them. */
-const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye']);
+const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye']);
 
 /** Edit distance (insert, delete, replace, swap of neighbours) with an early exit once it exceeds `max`. */
 function within(a: string, b: string, max: number): boolean {
@@ -266,7 +268,17 @@ function scoreTerm(d: Doc, term: string): number {
   return 0;
 }
 
+/** The same word is scored against every page several times in one search: remember it. */
+const unitCache = new Map<string, Map<Doc, number>>();
 function scoreUnit(d: Doc, unit: string, phrase: boolean): number {
+  const key = phrase ? `${unit}|p` : unit;
+  let m = unitCache.get(key);
+  if (!m) { if (unitCache.size > 40) unitCache.clear(); m = new Map(); unitCache.set(key, m); }
+  let v = m.get(d);
+  if (v === undefined) { v = scoreUnitRaw(d, unit, phrase); m.set(d, v); }
+  return v;
+}
+function scoreUnitRaw(d: Doc, unit: string, phrase: boolean): number {
   let best = phrase ? 0 : scoreTerm(d, unit);
   for (const p0 of SYNONYMS[unit] ?? []) {
     const p = norm(p0);
@@ -281,12 +293,29 @@ function scoreUnit(d: Doc, unit: string, phrase: boolean): number {
     if (hasPrefix(d.primary, stem)) return 5;
     if (hasPrefix(d.secondary, stem)) return 2;
   }
-  const budget = typoBudget(unit.length);
-  if (budget) {
-    if (d.pw.some((w) => within(w, unit, budget))) return 3;
-    if (d.sw.some((w) => within(w, unit, budget))) return 1;
+  const near = typoWords(unit);
+  if (near) {
+    if (d.pw.some((w) => near.has(w))) return 3;
+    if (d.sw.some((w) => near.has(w))) return 1;
   }
   return 0;
+}
+
+/** Words of the content that are one or two typos away from what was typed. A real word is never "corrected". Worked out once per word. */
+let allWords: Set<string> | undefined;
+const nearCache = new Map<string, Set<string> | null>();
+function typoWords(unit: string): Set<string> | null {
+  const hit = nearCache.get(unit);
+  if (hit !== undefined) return hit;
+  const budget = typoBudget(unit.length);
+  let out: Set<string> | null = null;
+  if (budget) {
+    allWords ??= new Set(docs!.flatMap((d) => [...d.pw, ...d.sw]));
+    if (!allWords.has(unit)) { const s = new Set<string>(); for (const w of allWords) if (within(w, unit, budget)) s.add(w); out = s.size ? s : null; }
+  }
+  if (nearCache.size > 500) nearCache.clear();
+  nearCache.set(unit, out);
+  return out;
 }
 
 type Unit = { text: string; phrase: boolean };
@@ -408,7 +437,7 @@ const GENERIC = new Set(['test', 'tests', 'sign', 'signs', 'classification', 'cl
 /** Words that are always written with a capital letter in the content: the names of people ("Bennett", "Kaplan"). */
 let lowerSeen: Set<string> | undefined;
 const isPersonName = (w: string) => {
-  lowerSeen ??= new Set(readableText(TOPICS).join(' ').match(/(?<![A-Za-zÀ-ÿ])[a-zà-ÿ]{3,}/g)?.map(norm));
+  lowerSeen ??= new Set(readableText(TOPICS).join(' ').match(new RegExp(`(?<![A-Za-zÀ-ÿ])[a-zà-ÿ]{3,}(?![A-Za-zÀ-ÿ])(?! (?:${NAMED_KIND})\\b)`, 'g'))?.map(norm));
   return w.length >= 4 && !lowerSeen.has(w);
 };
 const KIND_WORDS = new Set(NAMED_KIND.split('|'));
@@ -419,15 +448,16 @@ const core = (x: string) => {
 };
 /** Sound-alike form, so "lakman", "lachmann" and "lachman" meet. */
 const phon = (x: string) => x.replace(/oe/g, 'o').replace(/ph/g, 'f').replace(/ck/g, 'k').replace(/ch(?=m)/g, 'k').replace(/[cqk]+/g, 'k').replace(/w/g, 'v').replace(/z/g, 's').replace(/h/g, '').replace(/(.)\1+/g, '$1');
-interface Def { core: string; ph: string; weight: number; id: string; topic: string; title: string; lead: string; show: string; find?: string; to: string; area?: string; sub: string }
+interface Def { /** Looks like the name of a test, sign, angle, score or person, not an everyday phrase. */ named: boolean; core: string; ph: string; weight: number; id: string; topic: string; title: string; lead: string; show: string; find?: string; to: string; area?: string; sub: string }
 let defs: Def[] | undefined;
 function buildDefs(): Def[] {
   docs ??= build();
   const out: Def[] = [];
-  const add = (c: string, weight: number, d: Doc, lead: string, show: string, find?: string) => { if (c.length >= 3) out.push({ core: c, ph: phon(c), weight, id: d.id, topic: d.id.split('#')[0], title: d.title, lead, show, find, to: d.to, area: d.area, sub: d.sub }); };
+  const examish = (d: Doc) => /exam|test|assess|classif|score|angle|measure|view|line|sign|criteria|grade|stage/i.test(`${d.title} ${d.sub}`);
+  const add = (c: string, weight: number, d: Doc, lead: string, show: string, find?: string) => { if (c.length >= 3) out.push({ named: c.split(' ').some(isPersonName) || KIND_WORDS.has(norm(lead).split(' ').pop() ?? '') || examish(d), core: c, ph: phon(c), weight, id: d.id, topic: d.id.split('#')[0], title: d.title, lead, show, find, to: d.to, area: d.area, sub: d.sub }); };
   for (const d of docs) {
     if (d.group === 'Conditions' && !d.stub) {
-      for (const seg of d.title.split(/[,;:/()]| and /i)) if (seg.trim() !== d.title && core(seg).length >= 4) out.push({ core: core(seg), ph: phon(core(seg)), weight: 15, id: d.id, topic: d.id, title: 'the topic', lead: seg.trim(), show: d.title, to: d.to, area: d.area, sub: d.title });
+      for (const seg of d.title.split(/[,;:/()]| and /i)) if (seg.trim() !== d.title && core(seg).length >= 4) out.push({ named: core(seg).split(' ').some(isPersonName), core: core(seg), ph: phon(core(seg)), weight: 5, id: d.id, topic: d.id, title: 'the topic', lead: seg.trim(), show: d.title, to: d.to, area: d.area, sub: d.title });
       continue;
     }
     if (!d.section) continue;
@@ -469,10 +499,13 @@ function findGo(q: string): Hit | undefined {
     const qc = NAME_ALIAS[t] ?? t;
     if (qc.length < 4) continue;
     const qp = phon(qc);
-    const m = defs.map((d) => [d, matchCore(qc, qp, d)] as const).filter(([, v]) => v > 0);
-    if (!m.length) continue;
+    const all = defs.map((d) => [d, matchCore(qc, qp, d)] as const).filter(([, v]) => v > 0);
     // A common word ("position", "cement") is explained in many topics: it is not a name.
-    if (new Set(m.map(([d]) => d.topic)).size > 6) continue;
+    if (new Set(all.map(([d]) => d.topic)).size > 6) continue;
+    // A name goes straight to its place. A longer phrase that only one topic uses as a row or step name does too.
+    const one = new Set(all.map(([d]) => d.topic)).size === 1 && qc.split(' ').length >= 3;
+    const m = all.filter(([d]) => d.named || one);
+    if (!m.length) continue;
     let best: Def | undefined, top = 0;
     for (const [d, v] of m) {
       const sc = v + d.weight + Math.min(d.show.length, 300) / 30 + (d.show.length < 25 ? -15 : 0)
@@ -500,14 +533,17 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   const whole = norm(q);
   let hits: Hit[] = [];
   const w = units.length > 1 ? unitWeights(units) : [1];
-  const topicNamed = docs.some((d) => d.group === 'Conditions' && d.names[0] === whole);
+  const sing = (x: string) => x.split(' ').map((w) => (w.length > 3 ? w.replace(/(es|s)$/, '') : w)).join(' ');
+  const swhole = sing(whole);
+  const nameIs = (d: Doc, i?: number) => (i === 0 ? sing(d.names[0]) === swhole : d.names.some((n) => sing(n) === swhole));
+  const topicNamed = docs.some((d) => d.group === 'Conditions' && !d.stub && (d.names[0] === whole || (d.names.length > 1 && d.title.includes(':') && sing(d.names[1]) === swhole)));
   for (const d of docs) {
     let score = scoreDoc(d, units, w);
     if (score <= 0) continue;
     // A tool whose name starts with what was typed ("weber", "lysholm") is what was asked for, ahead of topics that merely mention it.
     if (!d.section && d.group === 'Tools' && !topicNamed && (d.tn === whole || d.tn.startsWith(`${whole} `) || d.names.some((n) => n === whole || n.startsWith(`${whole} `)))) score += 30;
     // A full name typed in full: that tool or topic is what was asked for. A tool beats a topic that only lists the name.
-    if (!d.section && d.names.includes(whole)) score += (d.group === 'Tools' ? 30 : 20) / (d.names[0] === whole ? 1 : 2.5);
+    if (!d.section && nameIs(d)) score += (d.group === 'Tools' ? 30 : 20) / (nameIs(d, 0) ? 1 : 2.5);
     const hit = toHit(d, score);
     if (d.section) {
       const b = bestLine(d, units);
@@ -522,9 +558,13 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
     for (const d of docs) {
       if (d.section || d.group !== 'Conditions' || d.stub) continue;
       let n = 0, score = 0;
-      for (const [i, u] of units.entries()) { const sc = scoreUnit(d, u.text, u.phrase); if (sc) { n++; score += sc * w[i]; } }
-      if (n === units.length - 1 && score >= 12 && !hits.some((h) => h.id === d.id)) near.push(toHit(d, score));
+      let missW = 1;
+      for (const [i, u] of units.entries()) { const sc = scoreUnit(d, u.text, u.phrase); if (sc) { n++; score += sc * w[i]; } else missW = w[i]; }
+      if (n === units.length - 1 && score >= 12 && !hits.some((h) => h.id === d.id)) near.push(toHit(d, score * (missW < 1 ? 2 : 1)));
     }
+    // A page that lacks one weak word can come close to the pages that have every word, but never above them.
+    const ceiling = 0.9 * Math.max(0, ...hits.filter((h) => h.group === 'Conditions').map((h) => h.score));
+    for (const h of near) if (ceiling > 0) h.score = Math.min(h.score, ceiling);
     near.sort((x, y) => y.score - x.score);
     hits.push(...near.slice(0, 3));
   }
