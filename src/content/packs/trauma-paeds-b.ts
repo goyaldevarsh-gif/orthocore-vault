@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RWC9_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const U = (fig: string, page: string) => MCRAE_FIG(24, 'Upper limb paediatric trauma', fig, page);
 const L = (fig: string, page: string) => MCRAE_FIG(25, 'Lower limb paediatric trauma', fig, page);
@@ -9,8 +9,8 @@ export const traumaPaedsForearm = pack({
   id: 'trauma-paeds-forearm-guide', title: 'Child Forearm and Wrist: Both Bones, Monteggia, Distal Radius', place: 'traumaPaedsForearm', updated: '2026-12-24',
   summary: 'Child forearm and wrist: both-bones shaft fractures, cast or flexible nail, follow-up by age, Monteggia, Galeazzi, buckle fracture, dorsal and volar angulation, k-wire for Salter-Harris II, scaphoid and hand',
   aliases: ['paediatric forearm fracture', 'child both bones forearm', 'greenstick forearm', 'TENS nail forearm', 'flexible nail radius ulna', 'Monteggia child', 'Galeazzi child', 'buckle fracture', 'torus fracture', 'distal radius child', 'Salter-Harris II radius', 'wrist fracture child', 'forearm cast child', 're-fracture forearm'],
-  badges: ['McRae ch. 24', 'Handbook ch. 45, 46'],
-  basis: 'McRae 4e ch. 24 (Forearm, Wrist, Hand and carpus) and Handbook of Fractures 6e ch. 45 and 46',
+  badges: ['Rockwood children ch. 9', 'McRae ch. 24', 'Handbook ch. 45, 46'],
+  basis: 'McRae 4e ch. 24 (Forearm, Wrist, Hand and carpus) and Handbook of Fractures 6e ch. 45 and 46. Cross-checked against Rockwood and Wilkins children 9e ch. 9 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most child forearm fractures are treated in a cast. A flexible nail is for open, Monteggia, irreducible or slipping fractures. A buckle fracture needs only a splint.',
   stats: [
     ['Under 15 degrees', 'Shaft angulation that can be treated in a cast, with no malrotation and the radial bow kept (McRae)', 'op', 'McRae ch. 24, diaphyseal fractures, non-operative.'],
@@ -49,8 +49,8 @@ export const traumaPaedsForearm = pack({
     ['Sending a buckle fracture to repeated clinics', 'It is a stable fracture that heals.', 'Splint 2 to 3 weeks, no formal follow-up (McRae ch. 24).']
   ],
   from: 'McRae 4e ch. 24; Handbook of Fractures 6e ch. 45 and 46.',
-  refs: ['koval-hof6', 'mcrae4-c24'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 45 and 46 were used. McRae gives under 15 degrees for casting a shaft fracture; the Handbook gives bayonet apposition up to 1 cm, 15 degrees of wrist correction and no accepted deformity over 10 years. Both are shown. Hand and scaphoid are kept short here; adult carpus pages are linked.'],
+  refs: ['rwc9-ch9', 'rwc9-ch8', 'koval-hof6', 'mcrae4-c24'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 45 and 46 were used. McRae gives under 15 degrees for casting a shaft fracture; the Handbook gives bayonet apposition up to 1 cm, 15 degrees of wrist correction and no accepted deformity over 10 years. Both are shown. Hand and scaphoid are kept short here; adult carpus pages are linked.', 'Rockwood and Wilkins children 9e ch. 9 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'shaft', title: 'Both bones: cast or nail', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
       quickFig('tr-pd-bothbones', 'Both-bones forearm fracture treated in a cast: initial injury, after manipulation, and at 6 weeks.', U('24.16', '589')),
@@ -122,6 +122,17 @@ export const traumaPaedsForearm = pack({
       ),
       link('/topic/trauma-scaphoid-guide', 'Scaphoid (adult rules)')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch9', 'rwc9-ch8', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Torus fractures', 'Simple removable splint is enough; once comfortable begin movement. Healing usually 3 to 4 weeks. No long-term problems', 'Removable wrist splint 2 to 3 weeks, no formal follow-up. Rockwood says 3 to 4 weeks'],
+        ['Accepted alignment (shaft)', 'Established criteria: 100% translation, up to 15 degrees of angulation and up to 45 degrees of malrotation. Cast and surgery each have their own trade-offs', 'Cast if under 15 degrees (McRae). Same angle; the 45 degrees of rotation is Rockwood only'],
+        ['Refracture', 'Forearm shaft is the commonest site of refracture; it can occur 6 to 12 months after the injury; splint for a further period after the cast', 'About 5% at plate ends (McRae); no sport for 2 months after cast. Rockwood gives the 6 to 12 month window'],
+        ['Flexible nail size', '1.5 to 2.5 mm; a nail too large causes incarceration or distraction, especially in the ulna, and delays union. One text size rule: implant 60% to 70% of the isthmus width', 'Not over 50% of the isthmus; usually 1.5 to 2.5 mm. Rockwood allows a larger nail (60% to 70%); the page warns against over 50%'],
+        ['Nail removal', 'Nails were removed at about 6 months in the series shown; implants out only after clear healing, then a period of splint protection', 'Out at 3 to 6 months'],
+        ['Both-bone cast follow-up', 'Weekly follow-up and films in unstable casts', 'Films at 1 week, and at 2 weeks over 10 years']
+      ], RWC9_CH(9, 'Diaphyseal Radius and Ulna Fractures', 'Mehlman CT, Wall EJ')),
+      warn('Not compared: Monteggia and Galeazzi (Rockwood children ch. 11), the plate versus nail choice by age, and forearm remodelling by age were not compared.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c24'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Shaft acceptable alignment', 'Up to 1 cm bayonet if under 8 to 10 years; no deformity accepted over 10 years; 15 degrees of wrist correction under 10', 'Under 15 degrees, no malrotation, radial bow kept'],
@@ -138,8 +149,8 @@ export const traumaPaedsHip = pack({
   id: 'trauma-paeds-hip-guide', title: 'Child Hip: Fracture, Dislocation, Slipped Epiphysis', place: 'traumaPaedsLower', updated: '2026-12-24',
   summary: 'Child hip: Delbet fracture types and avascular necrosis, spica or screws, traumatic dislocation, slipped capital femoral epiphysis, Loder stable and unstable, Southwick angle, in situ screw, opposite hip',
   aliases: ['paediatric hip fracture', 'Delbet', 'child femoral neck fracture', 'hip spica', 'child hip dislocation', 'SCFE', 'slipped capital femoral epiphysis', 'slipped upper femoral epiphysis', 'Loder', 'Southwick', 'Klein line', 'frog lateral', 'in situ pinning', 'AVN child hip', 'limp child knee pain'],
-  badges: ['McRae ch. 25', 'Handbook ch. 47'],
-  basis: 'McRae 4e ch. 25 (Pelvis, Hip) and Handbook of Fractures 6e ch. 47',
+  badges: ['Rockwood children ch. 23', 'McRae ch. 25', 'Handbook ch. 47'],
+  basis: 'McRae 4e ch. 25 (Pelvis, Hip) and Handbook of Fractures 6e ch. 47. Cross-checked against Rockwood and Wilkins children 9e ch. 23 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A child hip fracture is an emergency because of avascular necrosis. A teenager with knee or thigh pain and a limp has a slipped epiphysis until a frog lateral film says otherwise.',
   stats: [
     ['24 hours', 'Fix a displaced child hip fracture within this time to lower the risk of avascular necrosis', 'warn', 'McRae ch. 25, operative.'],
@@ -178,8 +189,8 @@ export const traumaPaedsHip = pack({
     ['Screw entry too low', 'A low start breaks the femur below the lesser trochanter.', 'Keep the entry above the lesser trochanter (McRae ch. 25, complications).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 47.',
-  refs: ['koval-hof6', 'mcrae4-c25'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 47 were used. The Handbook chapter covers fractures and dislocation but not the slip; slip text is from McRae only. Percentages differ between the two sources and both are shown.'],
+  refs: ['rwc9-ch23', 'koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 47 were used. The Handbook chapter covers fractures and dislocation but not the slip; slip text is from McRae only. Percentages differ between the two sources and both are shown.', 'Rockwood and Wilkins children 9e ch. 23 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'fracture', title: 'Hip fracture (Delbet)', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-delbet', 'Delbet classification of child hip fractures: types IA, IB, II, III and IV.', L('25.1', '597')),
@@ -230,6 +241,17 @@ export const traumaPaedsHip = pack({
         ['There is no role for non-operative treatment: further slip is a real risk.', 'McRae ch. 25, non-operative.']
       ),
       link('/topic/trauma-pelvic-ring-guide', 'Pelvis (triradiate cartilage injuries)')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch23', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Osteonecrosis by Delbet type', 'Moon and Mehlman: type I 38%, II 28%, III 18%, IV 5%', 'Type I about 100%, II up to 50%, III 20% to 30%, IV fewer. Rockwood gives lower figures for types I and II'],
+        ['How common is each type', 'Type I about 8%, type II (transcervical) 45% to 50%, type III (cervicotrochanteric) about 34%, type IV (intertrochanteric) about 12%', '8%, 45%, 30%, 10% to 15%. Close; type III 34% against 30%'],
+        ['Timing of fixation', 'Several series show less osteonecrosis when treated within 24 hours; others found no link. Early reduction may reduce tamponade', 'Reduce and fix within 24 hours. Rockwood is less certain it matters'],
+        ['Spica after fixation', 'Types II and III: spica for at least 6 weeks when the implants do not cross the physis. Undisplaced type IV under 3 to 4 years: spica 6 to 12 weeks', 'Spica 6 to 12 weeks after traction (McRae), a shorter spica 3 to 4 weeks for dislocation. Dislocation: Rockwood 4 to 6 weeks in younger children'],
+        ['Dislocation', 'Osteonecrosis in about 10%; urgent reduction may reduce it', 'Hip dislocation: reduce urgently. Same direction'],
+        ['Complications of type III', 'Premature physeal closure 25%, coxa vara about 14%', 'Not stated']
+      ], RWC9_CH(23, 'Fractures and Traumatic Dislocations of the Hip in Children', 'Goldstein RY, Kim YJ')),
+      warn('Not compared: Slipped capital femoral epiphysis (the page uses McRae ch. 25) is not in Rockwood children ch. 23 and was not compared.')
     ] }
   ]
 });
@@ -238,8 +260,8 @@ export const traumaPaedsFemur = pack({
   id: 'trauma-paeds-femur-guide', title: 'Child Femoral Shaft: Spica, Flexible Nail or Plate by Age', place: 'traumaPaedsLower', updated: '2026-12-24',
   summary: 'Child femoral shaft fracture: Pavlik, gallows traction, spica, flexible TENS nails, submuscular plate, lateral entry nail, acceptable deformity by age, abuse under 4 years, leg length',
   aliases: ['paediatric femur fracture', 'child femoral shaft', 'gallows traction', 'Bryant traction', 'spica cast', 'TENS nail femur', 'elastic nail', 'flexible nailing femur', 'submuscular plate', 'bridge plating', 'abuse femur fracture', 'overgrowth femur'],
-  badges: ['McRae ch. 25', 'Handbook ch. 48'],
-  basis: 'McRae 4e ch. 25 (Femur) and Handbook of Fractures 6e ch. 48',
+  badges: ['Rockwood children ch. 24', 'McRae ch. 25', 'Handbook ch. 48'],
+  basis: 'McRae 4e ch. 25 (Femur) and Handbook of Fractures 6e ch. 48. Cross-checked against Rockwood and Wilkins children 9e ch. 24 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Pick the treatment by age and weight: harness, spica, flexible nails, or plate. Under walking age, think of abuse first.',
   stats: [
     ['Up to 50%', 'Of femoral fractures in children under 4 can be non-accidental (McRae)', 'warn', 'McRae ch. 25, femoral shaft.'],
@@ -278,8 +300,8 @@ export const traumaPaedsFemur = pack({
     ['Accepting too much shortening in an older child', 'Limits fall with age.', 'Use Table 25.2 limits (McRae ch. 25).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 48.',
-  refs: ['koval-hof6', 'mcrae4-c25'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 48 were used. The two limit tables differ in the sagittal plane at 2 to 5 years (McRae 30 degrees, Handbook 20) and shortening under 2 years (20 mm, Handbook 15 mm); both are shown.'],
+  refs: ['rwc9-ch24', 'koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 48 were used. The two limit tables differ in the sagittal plane at 2 to 5 years (McRae 30 degrees, Handbook 20) and shortening under 2 years (20 mm, Handbook 15 mm); both are shown.', 'Rockwood and Wilkins children 9e ch. 24 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-gallows', 'Gallows traction.', L('25.7', '603')),
@@ -327,6 +349,18 @@ export const traumaPaedsFemur = pack({
       fig('tr-pd-femmal', 'Malunion. A, Valgus malunion of a mid-shaft femoral fracture in a 3-year-old treated in traction. B, One year later, remodelling has occurred.', L('25.12', '607')),
       link('/topic/trauma-femoral-shaft-guide', 'Adult femoral shaft'),
       link('/topic/trauma-paeds-principles-guide', 'Child fracture principles and abuse')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch24', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Abuse', 'Before walking age up to 80% of femoral fractures may be abuse; 67% of lower limb fractures under 18 months (against 1% over 18 months). Three risk factors (history, prior injury signs, pattern) together gave a 92% chance', 'Under 4 years: check for abuse (McRae). Rockwood is more specific about the age limit of 18 months'],
+        ['Young infants', 'Pavlik harness or early spica; shortening 1 to 2 cm or angulation over 30 degrees may need reduction and spica', 'Pavlik harness (2 to 3 weeks) or spica. Same'],
+        ['Spica age band', '6 months to 5 years: early spica casting is the treatment of choice if shortening is under 2 cm; 3 to 10 days of traction first if more shortening or marked instability', '6 months to 4 years traction or spica (McRae); up to about 5 years spica (Handbook). Same band'],
+        ['5 to 11 years', 'Flexible intramedullary nails are the main treatment; submuscular plate or external fixator for length-unstable fractures or those in the proximal or distal third. Spica is not used in polytrauma, head injury, vascular injury, floating knee or multiple fractures', 'Over 5 years under 50 kg length-stable: two flexible nails; heavier or unstable: submuscular plate. Same'],
+        ['Weight limit for flexible nails', 'Poorer results over 49 to 50 kg or older than 11 years', 'Flexible nails lose stability above about 50 kg. Same'],
+        ['Acceptable alignment (Table 24-2)', 'Age: birth to 2 years 30/30 degrees and 15 mm; 2 to 5 years 15/20 and 20 mm; 6 to 10 years 10/15 and 15 mm; 11 years to maturity 5/10 and 10 mm', 'Page table shows both McRae and Handbook. Rockwood matches the Handbook column'],
+        ['Shortening in a spica', 'Acceptable but should not exceed 2 cm; if shortening exceeds 2 cm use traction or an external fixator', 'Same upper limit as the page tables']
+      ], RWC9_CH(24, 'Femoral Shaft Fractures', 'Flynn JM, Skaggs DL')),
+      warn('Not compared: Nail ends 10 to 15 mm outside the bone, device removal after 9 months and one week per year of age were not found in Rockwood and stay McRae and Handbook.')
     ] }
   ]
 });

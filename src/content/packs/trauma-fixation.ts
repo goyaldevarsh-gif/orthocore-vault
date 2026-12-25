@@ -1,5 +1,5 @@
-import { MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const S = (f: string, page: string) => MCRAE_FIG(5, 'Operative management of fractures', f, page);
 const T = (what: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter 5 (Operative management of fractures), ${what}, p. ${page}.`;
@@ -8,8 +8,8 @@ export const traumaFixStability = pack({
   id: 'trauma-fixation-stability-guide', title: 'Fixation Principles: Stability, Reduction, Choosing the Implant', place: 'traumaFixStability', updated: '2026-12-24',
   summary: 'How to fix a fracture: reduce (open or closed), hold (absolute or relative stability, moment arm, comminution, fracture gap and strain) and move; which implant for which fracture',
   aliases: ['absolute stability', 'relative stability', 'primary bone healing', 'secondary bone healing', 'callus', 'moment arm', 'load sharing', 'load bearing', 'Perren strain', 'fracture gap', 'open reduction', 'closed reduction', 'scale of stability', 'which implant', 'plate or nail', 'construct stability', 'micromotion'],
-  badges: ['McRae ch. 5'],
-  basis: 'McRae 4e ch. 5 (Operative management of fractures): reduce, hold (construct stability, implant choice)',
+  badges: ['Rockwood ch. 12', 'McRae ch. 5'],
+  basis: 'McRae 4e ch. 5 (Operative management of fractures): reduce, hold (construct stability, implant choice). Cross-checked against Rockwood and Green 10e ch. 12 (see the Rockwood section)',
   tagline: 'Reduce, hold, move. Joint surfaces need an exact reduction and absolute stability. Shafts need length, rotation and alignment and relative stability.',
   stats: [
     ['2 kinds', 'Absolute stability (no callus) and relative stability (callus)', 'info', 'McRae ch. 5, Key points.'],
@@ -48,8 +48,8 @@ export const traumaFixStability = pack({
     ['Fixing a joint surface by closed means', 'Ligamentotaxis does not reduce die-punch fragments.', 'Open reduction and compression (McRae ch. 5, reduce).']
   ],
   from: 'McRae 4e ch. 5.',
-  refs: ['mcrae4-c5'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. AO Principles 3e and Rockwood ch. 10 to 12 were not read for this page, so no second opinion is shown.', 'McRae gives no fracture gap size in millimetres and no fixed rule for choosing between a nail and a plate; the choice table below only restates its text.'],
+  refs: ['rg10-ch12', 'mcrae4-c5'],
+  verify: ['ATLS is not among our sources.', 'McRae gives no fracture gap size in millimetres and no fixed rule for choosing between a nail and a plate; the choice table below only restates its text.', 'Rockwood and Green 10e ch. 12 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'reduce', title: 'Reduce: open or closed', refs: ['mcrae4-c5'], blocks: [
       facts(
@@ -104,6 +104,16 @@ export const traumaFixStability = pack({
       link('/topic/trauma-open-fracture-guide', 'Open fracture'),
       link('/topic/trauma-tibial-shaft-guide', 'Tibial shaft'),
       link('/topic/trauma-femoral-shaft-guide', 'Femoral shaft')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch12'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Strain theory', 'Perren strain theory: high strain gives granulation and fibrous tissue, intermediate strain gives cartilage, small strain gives bone. Strain is motion divided by gap; a simple fracture has high strain for the same motion, a comminuted one has low', 'Under 2% bone, 2 to 10% cartilage, over 10% fibrous tissue; a small gap gets 100% strain. The percentages are not given in the chapter text read'],
+        ['Strain changes with time', 'Strain is dynamic: it falls as granulation and then cartilage form. Zero strain does not give maximum bone formation; some load is needed', 'Not covered on this page'],
+        ['Rigid fixation of simple fractures', 'Compression with rigid fixation is right after anatomical reduction; rigid bridge plating of a simple fracture that is not anatomically reduced can lead to non-union (seen with locked bridge plates in the distal femur)', 'A bridge plate without compression on a simple fracture fails. Same message'],
+        ['Working length', 'Stability falls as working length rises; bending stiffness is inversely proportional to the square of working length', 'Moment arm and working length mentioned'],
+        ['Nail stiffness', 'Bending stiffness rises with the fourth power of the radius', 'Same (radius to the 4th)']
+      ], RG10_CH(12, 'Principles and Biomechanics of Internal Fixation', 'Julius A. Bishop, L. Henry Goodnough, and Michael J. Gardner')),
+      warn('Not compared: Healing times, primary against secondary healing percentages and nail stiffness values beyond the table.')
     ] }
   ]
 });
@@ -112,8 +122,8 @@ export const traumaFixScrews = pack({
   id: 'trauma-fixation-screws-guide', title: 'Screws: Types, Sizes, the Lag Screw Steps', place: 'traumaFixScrews', updated: '2026-12-24',
   summary: 'Screw anatomy, cortical and cancellous screws, lag and position screws, AO screw and drill sizes, and the step-by-step technique of inserting a screw and a cortical lag screw',
   aliases: ['lag screw', 'cortical screw', 'cancellous screw', 'position screw', 'locking screw', 'self-tapping', 'cannulated screw', 'core diameter', 'thread pitch', 'gliding hole', 'pilot hole', 'countersink', 'depth gauge', 'tap', 'AO screw sizes', '3.5 mm screw', '4.5 mm screw', '6.5 mm screw'],
-  badges: ['McRae ch. 5'],
-  basis: 'McRae 4e ch. 5 (Operative management of fractures): screws, Table 5.1, Figs 5.5 to 5.8',
+  badges: ['Rockwood ch. 12', 'McRae ch. 5'],
+  basis: 'McRae 4e ch. 5 (Operative management of fractures): screws, Table 5.1, Figs 5.5 to 5.8. Cross-checked against Rockwood and Green 10e ch. 12 (see the Rockwood section)',
   tagline: 'A screw turns torque into compression. Gliding hole in the near cortex, thread hole in the far cortex, and the thread must grip only the far fragment.',
   stats: [
     ['3.5 / 4.5 mm', 'Common cortical screw diameters (small and large fragment sets)', 'info', 'McRae ch. 5, Table 5.1.'],
@@ -152,8 +162,8 @@ export const traumaFixScrews = pack({
     ['Leaving a lag screw unprotected', 'Shear and torsion can make it fail.', 'Add a neutralisation plate (McRae ch. 5, plates).']
   ],
   from: 'McRae 4e ch. 5.',
-  refs: ['mcrae4-c5'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. Table 5.1 shows common AO set sizes; other manufacturers may differ and the pilot hole values for the compact and small sets were read from the table image, which is shown on the page.'],
+  refs: ['rg10-ch12', 'mcrae4-c5'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. Table 5.1 shows common AO set sizes; other manufacturers may differ and the pilot hole values for the compact and small sets were read from the table image, which is shown on the page.', 'Rockwood and Green 10e ch. 12 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'anatomy', title: 'Anatomy and types', refs: ['mcrae4-c5'], blocks: [
       quickFig('tr-fx-cortscrew', 'Cortical screw: head (hexagon or star socket), shaft, thread, pitch, core and outer diameter, tip, region of purchase.', S('5.5', '87')),
@@ -186,6 +196,16 @@ export const traumaFixScrews = pack({
       ]),
       facts(['Gaps: McRae gives no rule for the number of screws or the number of cortices needed.', 'Stated in verify.']),
       link('/topic/trauma-fixation-stability-guide', 'Stability and implant choice')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch12'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Lag screw by technique', 'Drill a gliding hole in the near fragment equal to or larger than the screw major diameter, a tight hole in the far fragment, both co-linear and perpendicular to the fracture; use a top-hat guide; countersink to spread the load and reduce cracking', 'Gliding hole equal to thread diameter, drill-centring device, core drill far cortex, countersink. Same'],
+        ['Lag screw by design', 'Partially threaded screw: only a core-diameter drill is needed and the threads must lie wholly in the far fragment', 'Not covered'],
+        ['Locking screws', 'Threaded head locks in the plate and gives no compression between plate and bone; finer pitch and a larger core diameter', 'Locking screws described on the plate page'],
+        ['Cannulated screws', 'Core diameter is larger, so thread depth and pull-out strength fall', 'Not stated'],
+        ['Screw fatigue', 'Torsional fatigue strength is proportional to the fourth power of the radius', 'Not stated']
+      ], RG10_CH(12, 'Principles and Biomechanics of Internal Fixation', 'Julius A. Bishop, L. Henry Goodnough, and Michael J. Gardner')),
+      warn('Not compared: Screw diameter and drill size table (McRae Table 5.1) was not compared; Rockwood describes screw design but did not give an equivalent table in the text read.')
     ] }
   ]
 });
@@ -194,8 +214,8 @@ export const traumaFixPlates = pack({
   id: 'trauma-fixation-plates-guide', title: 'Plates: Compression, Neutralisation, Buttress, Bridge, Locking', place: 'traumaFixPlates', updated: '2026-12-24',
   summary: 'The four functions of a plate, the dynamic compression plate technique, plate contouring, oblique fracture compression, compression devices, buttress and bridge plating, fixed-angle devices and locked plates',
   aliases: ['dynamic compression plate', 'DCP', 'LCP', 'locking plate', 'neutralisation plate', 'protection plate', 'buttress plate', 'bridge plate', 'compression plate', 'plate contouring', 'pre-bend', 'MIPPO', 'blade plate', 'dynamic condylar screw', 'DCS', 'DHS', 'Verbrugge clamp', 'articulated compression device', 'cold welding', 'locked screw failure', 'plate function'],
-  badges: ['McRae ch. 5'],
-  basis: 'McRae 4e ch. 5 (Operative management of fractures): plates, fixed-angle devices, locked plating, Figs 5.9 to 5.19',
+  badges: ['Rockwood ch. 12', 'McRae ch. 5'],
+  basis: 'McRae 4e ch. 5 (Operative management of fractures): plates, fixed-angle devices, locked plating, Figs 5.9 to 5.19. Cross-checked against Rockwood and Green 10e ch. 12 (see the Rockwood section)',
   tagline: 'Every plate has one job: compress, neutralise, buttress or bridge. Say the job before you pick the plate.',
   stats: [
     ['4 jobs', 'Compression, neutralisation (protection), buttress, bridging', 'info', 'McRae ch. 5, plates.'],
@@ -234,8 +254,8 @@ export const traumaFixPlates = pack({
     ['Locking screws on both sides of a gap', 'Rigid; the small gap does not move and may not heal.', 'Use bridging with a longer working length or hybrid fixation (McRae ch. 5, locked plating).']
   ],
   from: 'McRae 4e ch. 5.',
-  refs: ['mcrae4-c5'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. The 1 to 2 mm pre-bend and the cortex counts (six upper limb, eight lower limb) are the text values; other sources may differ.', 'Locking plates: McRae gives no screw spacing or working length numbers.'],
+  refs: ['rg10-ch12', 'mcrae4-c5'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. The 1 to 2 mm pre-bend and the cortex counts (six upper limb, eight lower limb) are the text values; other sources may differ.', 'Locking plates: McRae gives no screw spacing or working length numbers.', 'Rockwood and Green 10e ch. 12 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'functions', title: 'The four jobs of a plate', refs: ['mcrae4-c5'], blocks: [
       quickFig('tr-fx-platefunc', 'Four plate functions: neutralisation (fibula), compression (radius and ulna), buttress (tibial plateau), bridging (femur).', S('5.9', '90')),
@@ -297,6 +317,16 @@ export const traumaFixPlates = pack({
       ]),
       facts(['Gaps: McRae gives no plate length ratio (plate to fracture length) and no screw density rule for bridge plates.', 'Stated in verify.']),
       link('/topic/trauma-fixation-screws-guide', 'Screws')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch12'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Pre-bending', 'When plating a transverse pattern, slightly overcontour or pre-tension the plate so the far cortex is not distracted when the near cortex is compressed (flat plate on flat bone gaps the far cortex)', 'Pre-bend about 1 to 2 mm (McRae). The millimetres are not in Rockwood'],
+        ['Oblique fractures', 'Fix the plate to the right fragment first to make an axilla; the wrong fragment first causes shear. A lag screw through the plate can add compression', 'Lag screw then neutralisation plate, DCP steps. Compatible'],
+        ['Buttress plate', 'Under-contoured plate at the apex of a vertical partial articular fracture; the antiglide feature stops translation', 'Buttress listed among plate types'],
+        ['Screws on each side of the fracture', 'Locked plates need at least two screws in each segment, some surgeons use three; bridge plate working length matters more than the number of screws or cortices', '3 screws (6 cortices) upper limb, 4 screws (8 cortices) lower limb (McRae). Rockwood gives a looser rule for locked plates'],
+        ['Bicortical locking screws', 'Preferred over unicortical in osteoporotic bone for torsional stability', 'Not stated']
+      ], RG10_CH(12, 'Principles and Biomechanics of Internal Fixation', 'Julius A. Bishop, L. Henry Goodnough, and Michael J. Gardner')),
+      warn('Not compared: Plate length-to-fracture ratios for bridge plating are given as unknown in Rockwood; the page does not claim them.')
     ] }
   ]
 });
@@ -305,8 +335,8 @@ export const traumaFixNails = pack({
   id: 'trauma-fixation-nails-guide', title: 'Nails, External Fixators and Tension Band Wiring', place: 'traumaFixNails', updated: '2026-12-24',
   summary: 'Intramedullary nailing principles, nail rigidity and working length, reaming, blocking screws, external fixators (frame stability, pin care, ring and Taylor frame), tension band wiring, and weight-bearing and movement restrictions',
   aliases: ['intramedullary nail', 'IM nail', 'reaming', 'working length', 'nail rigidity', 'cross screws', 'blocking screw', 'poller screw', 'entry point', 'fat embolism reaming', 'external fixator', 'pin site', 'near near far far', 'ring fixator', 'Ilizarov', 'Taylor spatial frame', 'tension band wire', 'tension band wiring', 'TBW', 'weight bearing', 'toe-touch', 'partial weight bearing', 'range of motion restriction'],
-  badges: ['McRae ch. 5'],
-  basis: 'McRae 4e ch. 5 (Operative management of fractures): external fixators, tension band wire, intramedullary nails, move (activity and weight-bearing), Figs 5.20 to 5.26',
+  badges: ['Rockwood ch. 12', 'McRae ch. 5'],
+  basis: 'McRae 4e ch. 5 (Operative management of fractures): external fixators, tension band wire, intramedullary nails, move (activity and weight-bearing), Figs 5.20 to 5.26. Cross-checked against Rockwood and Green 10e ch. 12 (see the Rockwood section)',
   tagline: 'The nail shares the load and keeps length with cross-screws. The fixator holds a limb while soft tissue heals. The tension band turns pull into compression.',
   stats: [
     ['1st instrument', 'Gives the greatest fat embolisation (the guide wire), little difference reamed or unreamed', 'warn', 'McRae ch. 5, reaming.'],
@@ -345,8 +375,8 @@ export const traumaFixNails = pack({
     ['Nailing a metaphyseal fracture with no blocking screw', 'The nail floats like a broomstick in a bucket and the fracture malunites.', 'Add blocking (poller) screws (McRae ch. 5, blocking screws).']
   ],
   from: 'McRae 4e ch. 5.',
-  refs: ['mcrae4-c5'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. Nail entry points and nail technique for each bone are on the bone pages, not here.', 'McRae gives no wire gauge and no pin sizes for external fixators.'],
+  refs: ['rg10-ch12', 'mcrae4-c5'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. Nail entry points and nail technique for each bone are on the bone pages, not here.', 'McRae gives no wire gauge and no pin sizes for external fixators.', 'Rockwood and Green 10e ch. 12 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'nails', title: 'Intramedullary nails', refs: ['mcrae4-c5'], blocks: [
       quickFig('tr-fx-nailrigid', 'Factors affecting nail rigidity: solid, thick walled, contoured, thin wall.', S('5.25', '100')),
@@ -422,6 +452,14 @@ export const traumaFixNails = pack({
       ]),
       facts(['Gaps: McRae does not compare nail with plate for the tibia or distal radius here, and gives no time limit for how long a temporary fixator may stay on.', 'Stated in verify.']),
       link('/topic/trauma-fixation-stability-guide', 'Stability and implant choice')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch12'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Nail stiffness', 'Torsional and bending stiffness rises with radius to the fourth power; interlocking screws determine working length in the metaphysis', 'Radius to the 4th. Same'],
+        ['Rigidity and callus', 'In a femoral study, rods with 12% of intact torsional stiffness made much more callus than rods with 42%', 'Not covered'],
+        ['Reaming and non-union', 'In femoral shaft fractures, non-reamed nails had a 4.5 times higher non-union risk than reamed nails (one series)', 'Not covered on this page']
+      ], RG10_CH(12, 'Principles and Biomechanics of Internal Fixation', 'Julius A. Bishop, L. Henry Goodnough, and Michael J. Gardner')),
+      warn('Not compared: External fixator and tension band wire details sit in Rockwood ch. 11 (external fixation) and the regional chapters and were not compared; the Rockwood nail technique chapters were not read.')
     ] }
   ]
 });

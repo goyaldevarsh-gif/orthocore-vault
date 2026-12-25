@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RWC9_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const L = (fig: string, page: string) => MCRAE_FIG(25, 'Lower limb paediatric trauma', fig, page);
 const T = (ch: number, title: string, what: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter ${ch} (${title}), ${what}, p. ${page}.`;
@@ -8,8 +8,8 @@ export const traumaPaedsKnee = pack({
   id: 'trauma-paeds-knee-guide', title: 'Child Knee: Distal Femur, Patella, Tibial Tuberosity, Proximal Tibia', place: 'traumaPaedsKneeLeg', updated: '2026-12-24',
   summary: 'Child knee injuries: distal femoral physeal fracture, patellar dislocation and sleeve fracture, tibial tuberosity (Watson-Jones), proximal tibial metaphysis and Cozen phenomenon, growth arrest',
   aliases: ['distal femoral physeal fracture', 'child knee fracture', 'Salter-Harris distal femur', 'patellar sleeve fracture', 'tibial tuberosity fracture', 'Watson-Jones', 'Cozen phenomenon', 'proximal tibia child', 'cylinder cast', 'popliteal artery child', 'tibial spine child', 'growth arrest knee'],
-  badges: ['McRae ch. 25', 'Handbook ch. 49'],
-  basis: 'McRae 4e ch. 25 (Knee) and Handbook of Fractures 6e ch. 49',
+  badges: ['Rockwood children ch. 25', 'McRae ch. 25', 'Handbook ch. 49'],
+  basis: 'McRae 4e ch. 25 (Knee) and Handbook of Fractures 6e ch. 49. Cross-checked against Rockwood and Wilkins children 9e ch. 25 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'The distal femoral and proximal tibial growth plates grow fastest and sit next to the popliteal artery. Do not force a reduction; expect growth problems; follow up for 2 years.',
   stats: [
     ['Up to 50%', 'Of distal femoral physeal injuries show growth disturbance; follow for 2 years', 'warn', 'McRae ch. 25, distal femur complications.'],
@@ -48,8 +48,8 @@ export const traumaPaedsKnee = pack({
     ['Discharging a proximal tibial greenstick without warning', 'Valgus may appear 1 to 2 years later.', 'Tell the family; review (McRae ch. 25).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 49.',
-  refs: ['koval-hof6', 'mcrae4-c25'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 49 were used. Patellar dislocation and tibial spine fracture are only mentioned in McRae (it refers to its other chapters); Handbook figures are quoted for tibial spine casting. Both sources are shown where they differ.'],
+  refs: ['rwc9-ch25', 'rwc9-ch26', 'koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 49 were used. Patellar dislocation and tibial spine fracture are only mentioned in McRae (it refers to its other chapters); Handbook figures are quoted for tibial spine casting. Both sources are shown where they differ.', 'Rockwood and Wilkins children 9e ch. 25 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'femur', title: 'Distal femur', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-dfsh2', 'Salter-Harris II fracture of the distal femur.', L('25.13', '608')),
@@ -96,6 +96,16 @@ export const traumaPaedsKnee = pack({
       ),
       link('/topic/trauma-compartment-guide', 'Compartment syndrome')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch25', 'rwc9-ch26', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Distal femoral physis: growth disturbance', 'Complications needing more surgery in about 40% to 60%; growth disturbance in 52% in a meta-analysis of 564 fractures, whatever the type, reduction or treatment', 'Growth disturbance up to 50% (McRae); follow 2 years. Same figure'],
+        ['Vascular risk', 'Popliteal artery may be injured by a displaced distal femoral physeal fracture (laceration, intimal tear, thrombosis)', 'Close to the popliteal artery; do not force reduction. Same'],
+        ['Proximal tibial metaphyseal (Cozen) fracture', 'Metaphyseal fractures may autocorrect the valgus deformity; observation is warranted. Valgus appears over the first year or more', 'Valgus may appear 1 to 2 years later; most remodel over 2 to 3 years. Same'],
+        ['Proximal tibial physis', 'Compartment syndrome and popliteal artery risk; use a univalved or bivalved cast and watch swelling', 'Cylinder or long-leg cast; frequent films. Rockwood adds the compartment warning'],
+        ['Tibial spine', 'Meyers and McKeever classification; avulsion of the ACL insertion; cast in near-full extension for undisplaced types', 'Not a separate section on this page']
+      ], RWC9_CH(25, 'Fractures of the Distal Femoral Physis', 'Andras L, Smith BG')),
+      warn('Not compared: Patellar sleeve fracture and tibial tuberosity fracture treatment timings (4 weeks on the page) were not compared in detail.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c25'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Distal femur casting', 'Long-leg cast, flexion by direction; 4 to 8 weeks', 'Cylinder cast, slight flexion, until callus at 3 to 4 weeks'],
@@ -111,8 +121,8 @@ export const traumaPaedsTibiaAnkle = pack({
   id: 'trauma-paeds-tibia-ankle-guide', title: 'Child Tibia, Ankle and Foot: Shaft, Toddler, Triplane, Tillaux', place: 'traumaPaedsKneeLeg', updated: '2026-12-24',
   summary: 'Child tibial shaft (cast limits, flexible nails), toddler fracture, distal tibial metaphysis, Dias-Tachdjian ankle classification, Tillaux and triplane fractures, SH VI lawnmower, child foot',
   aliases: ['child tibia fracture', 'tibial shaft child', 'toddler fracture', 'TENS nail tibia', 'wedging cast', 'Dias-Tachdjian', 'child ankle fracture', 'Tillaux', 'triplane fracture', 'juvenile Tillaux', 'lawnmower injury', 'distal tibial physis', 'child foot fracture', 'Salter-Harris V ankle'],
-  badges: ['McRae ch. 25', 'Handbook ch. 50, 51, 52'],
-  basis: 'McRae 4e ch. 25 (Tibia, Ankle, Foot) and Handbook of Fractures 6e ch. 50 to 52',
+  badges: ['Rockwood children ch. 28', 'McRae ch. 25', 'Handbook ch. 50, 51, 52'],
+  basis: 'McRae 4e ch. 25 (Tibia, Ankle, Foot) and Handbook of Fractures 6e ch. 50 to 52. Cross-checked against Rockwood and Wilkins children 9e ch. 28 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most child tibia and ankle fractures heal in a cast. Look for the adolescent triplane and Tillaux fractures, order a CT, and follow a growth plate injury for 2 years.',
   stats: [
     ['Table 25.3', 'Under 8 years: 1 cm shortening, 10 degrees angulation or rotation; 8 and over: 0.5 cm and 5 degrees', 'op', 'McRae ch. 25, Table 25.3.'],
@@ -151,8 +161,8 @@ export const traumaPaedsTibiaAnkle = pack({
     ['Discharging a swollen ankle with normal films', 'A Salter-Harris I or V injury looks normal.', 'Cast, review at 1 week, and follow up (McRae ch. 25).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 50, 51 and 52.',
-  refs: ['koval-hof6', 'mcrae4-c25'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 50 were used for the tibia. Ankle and foot are from McRae; the Handbook chapters 51 and 52 were not read in detail and are not quoted. Both sources are shown where they differ.'],
+  refs: ['rwc9-ch28', 'rwc9-ch29', 'rwc9-ch30', 'koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 50 were used for the tibia. Ankle and foot are from McRae; the Handbook chapters 51 and 52 were not read in detail and are not quoted. Both sources are shown where they differ.', 'Rockwood and Wilkins children 9e ch. 28 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'shaft', title: 'Tibial shaft', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-tibtens', 'TENS nailing of the tibia: an oblique fracture united with acceptable valgus. A, AP. B, Lateral.', L('25.19', '613')),
@@ -220,6 +230,18 @@ export const traumaPaedsTibiaAnkle = pack({
         ['Pin tract infection occurs in about 5%.', 'McRae ch. 25, complications.']
       ),
       link('/topic/trauma-foot-assess-guide', 'Adult foot assessment')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch28', 'rwc9-ch29', 'rwc9-ch30', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Acceptable alignment (shaft)', 'Varus or valgus up to 10 degrees under age 8 and a little over 5 degrees at 8 and older; up to 10 degrees apex-anterior; minimal recurvatum; up to 1 cm of shortening; adolescents need at least 50% apposition', 'Under 8: 1 cm shortening, 10 degrees; 8 and over: 0.5 cm and 5 degrees (page). Same angles; shortening limit differs (1 cm against 0.5 cm in older children)'],
+        ['Casting and wedging', 'Isolated cast treatment needs weekly visits and X-rays; wedge or re-reduce if position is lost; 4 to 6 weeks immobilisation; weight-bearing when callus is visible', 'Long-leg cast 2 to 4 weeks then short leg; wedge in the first 2 to 3 weeks. Rockwood gives a longer total of 4 to 6 weeks'],
+        ['Varus drift', 'Varus develops in about 60% of isolated tibial fractures (intact fibula) in the first 2 weeks', 'Wedge early, which fits Rockwood'],
+        ['Proximal tibial metaphysis', 'Long-leg cast 4 to 6 weeks until healed and non-tender', 'Long-leg cast 4 to 6 weeks. Same'],
+        ['Ankle: when to reduce', 'Triplane and juvenile Tillaux: reduce if over 2 mm displaced; under 2 mm cast. CT is the way to define the fracture. Over 7 to 14 days after injury up to 2 mm may be accepted', 'Ankle displacement over 2 mm: reduce; CT for triplane. Same'],
+        ['Ankle cast', 'Below-knee cast 3 to 4 weeks, first 1 to 2 weeks non-weight-bearing; then boot for a further 3 to 4 weeks', 'Below-knee cast 4 to 8 weeks by age; non-weight-bearing 6 weeks after fixation. Rockwood totals 6 to 8 weeks'],
+        ['Distal fibula Salter-Harris I', 'Diagnosis is made when growth arrest appears later if the film is normal; the physeal sprain concept is debated', 'Treat fibular physis tenderness as a fracture. Rockwood notes the diagnosis is uncertain']
+      ], RWC9_CH(28, 'Fractures of the Shaft of the Tibia and Fibula', 'Ho CA, Mooney JF')),
+      warn('Not compared: Foot injuries (Rockwood children ch. 30), flexible nail details for the tibia, and toddler fracture casting times were not compared in detail.')
     ] }
   ]
 });
