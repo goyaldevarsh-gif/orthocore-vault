@@ -289,7 +289,7 @@ export const traumaScaphoid = pack({
   basis: 'McRae 4e ch. 12 (Scaphoid fractures, Table 12.2). Cross-checked against Rockwood and Green 10e ch. 44 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'It hides on the first X-ray. Waist fractures can lose the blood supply to the proximal pole.',
   stats: [
-    ['Waist', 'About 85% unite, in 8 weeks', 'info', 'McRae ch. 12, Table 12.2.'],
+    ['Waist', 'About 85% unite, in 8 weeks (McRae); Handbook says 8 to 12 weeks', 'info', 'McRae ch. 12, Table 12.2.'],
     ['Proximal pole', 'About 70% unite, in 12 weeks', 'warn', 'McRae ch. 12, Table 12.2: tenuous blood supply.'],
     ['About 5%', 'Of normal-X-ray cases show any carpal abnormality on MRI', 'ok', 'McRae ch. 12: a waist fracture or need for surgery is exceptionally remote.']
   ],
@@ -307,7 +307,7 @@ export const traumaScaphoid = pack({
     ['Displaced or hump-back deformity: surgery.', 'McRae ch. 12.'],
     ['Proximal pole injury, or associated perilunate injury: surgery.', 'McRae ch. 12.']
   ],
-  numbers: ['Union: distal third and tuberosity 6 weeks (100%), waist 8 weeks (85%), proximal pole 12 weeks (70%)', 'Confirmed fracture: review within 1 week', 'Suspected: review at 2 weeks'],
+  numbers: ['Union (McRae): distal third and tuberosity 6 weeks (100%), waist 8 weeks (85%), proximal pole 12 weeks (70%). Handbook: 6 to 8, 8 to 12 and 12 to 24 weeks', 'Confirmed fracture: review within 1 week', 'Suspected: review at 2 weeks'],
   key: [
     ['Snuff-box tenderness is a poor sign. Palpate the poles and use the compression test.', 'McRae ch. 12.'],
     ['No reduction manoeuvre works for a displaced scaphoid fracture.', 'McRae ch. 12.'],

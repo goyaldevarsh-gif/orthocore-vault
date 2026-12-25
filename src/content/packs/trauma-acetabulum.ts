@@ -30,7 +30,7 @@ export const traumaAcetabulum = pack({
     ['Irreducible dislocation, open fracture or new sciatic palsy after reduction: urgent surgery.', 'Handbook ch. 26, surgical urgencies.'],
     ['A Morel-Lavallee lesion is colonised in one third and needs debriding before fixation.', 'Handbook ch. 26.']
   ],
-  numbers: ['Posterior wall under 20%: usually non-operative; over 50%: almost always operate', 'Roof arc under 45°: fracture through the weight-bearing dome', 'Weight-bearing withheld to 8 to 12 weeks (Handbook) or toe-touch up to 12 weeks (McRae)'],
+  numbers: ['Posterior wall under 20%: usually non-operative; over 50%: almost always operate (Rockwood: size alone does not prove stability, so test the hip under anaesthesia)', 'Roof arc under 45°: fracture through the weight-bearing dome (Rockwood: newer limits are medial 45°, anterior 25°, posterior 70°)', 'Weight-bearing withheld to 8 to 12 weeks (Handbook) or toe-touch up to 12 weeks (McRae)'],
   key: [
     ['The AP pelvis gives an oblique view: roof, anterior and posterior walls, teardrop, iliopectineal line (anterior column) and ilioischial line (posterior column).', 'McRae ch. 16, Fig. 16.2.'],
     ['The spur sign is the ilium in profile and is pathognomonic of a both-column fracture.', 'McRae ch. 16, Fig. 16.6; Handbook ch. 26.'],
