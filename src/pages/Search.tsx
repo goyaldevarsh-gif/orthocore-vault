@@ -7,8 +7,8 @@ import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
 const TRY = ['acl rehab', 'weber', 'lysholm', 'supracondylar', 'crutch height', 'TKA', 'peroneal nerve', 'tibial slope', 'DVT', 'frozen shoulder'];
-const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pictures: 'Image', Videos: 'Video', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
-const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Pictures: 'Pictures', Videos: 'Videos', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
+const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pictures: 'Image', Related: 'Layers', Videos: 'Video', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
+const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Pictures: 'Pictures', Related: 'Related', Videos: 'Videos', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
 
 const AREA_CLS: Record<string, string> = { Arthroplasty: 'a1', Arthroscopy: 'a2', Trauma: 'a3', 'Sports Medicine': 'a4', Rehabilitation: 'a5' };
