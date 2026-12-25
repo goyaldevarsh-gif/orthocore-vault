@@ -701,6 +701,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-knee-xray', 'The knee film: alignment, tibial slope, patellar height', 'Long-leg angles, slope and patella ratios with the printed limits', 'rad-knee-xray-guide']
     ])
   ] },
+  { id: 'rad-tumour', group: 'radiology', no: '10', title: 'Tumour, Infection and Metabolic Imaging', icon: 'ScanLine', categories: [
+    cat('rad-bone-core', 'Bone lesions', [
+      ['rad-t-bone-lesion', 'Reading a bone lesion: age, margin, periosteal reaction, matrix', 'Aggressive against slow lesions, cartilage cap, fracture risk', 'rad-bone-lesion-guide']
+    ])
+  ] },
   { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [
     cat('rad-foot-core', 'Ankle films and foot angles', [
       ['rad-t-ankle-lines', 'The ankle film: clear spaces, overlap, talocrural angle, stress', 'Syndesmosis, deltoid and lateral ligament numbers', 'rad-ankle-lines-guide'],
