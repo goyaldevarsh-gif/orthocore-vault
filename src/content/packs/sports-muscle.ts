@@ -1,5 +1,5 @@
 import { DELEE_SM_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const D87 = (f: string, pg: string) => DELEE_SM_FIG(87, 'McMillan S, Buconi B, Montano M', f, pg);
 const D88 = (f: string, pg: string) => DELEE_SM_FIG(88, 'Guanche CA', f, pg);
@@ -207,6 +207,22 @@ export const sportsStrain = pack({
       facts(
         ['The commonest groin injury in athletes. Forced push-off or side-to-side movement in soccer, hockey, rugby, martial arts and football. Reported incidence 13% to 43%.', 'DeLee ch. 87, adductor strains.'],
         ['MRI grades adductor strains in the same three degrees.', 'MRI for Orthopaedic Surgeons ch. 7.']
+      ),
+      table('Groin pain that is not an adductor strain (DeLee & Drez ch. 88)', ['Cause', 'Where it hurts', 'What sets it off'], [
+        ['Adductor strain', 'Medial groin, at the adductor longus junction', 'Resisted hip adduction; side-to-side movement'],
+        ['Osteitis pubis', 'Over the pubic tubercle or inguinal ring', 'Sit-ups'],
+        ['Athletic pubalgia', 'Over the pubic tubercle', 'Resisted sit-up, Valsalva (cough or strain)'],
+        ['Hernia', 'Inguinal region', 'Do an inguinal hernia examination'],
+        ['Stress fracture', 'Groin; named in the differential', 'The standing X-ray is the first test']
+      ], 'DeLee & Drez ch. 88. Groin pain in 27% to 90% of athletes has more than one cause, so examine for all of these.'),
+      how(
+        ['Examine', 'Feel the whole medial groin for tenderness, swelling, bruising and a defect. Test range of motion and strength. Pain on resisted adduction points to the adductors. Look at the pubic rami and the lower abdominal wall for another cause.'],
+        ['Image only when it changes the plan', 'A standing single-leg X-ray of the pelvis rules out avulsion fracture and osteitis pubis. MRI is not routine: use it to estimate how long recovery will take (more than half the cross-section involved, a fluid collection or a deep muscle tear mean slower return).'],
+        ['Phase I, first days', 'PRICE and a 5 to 7 day course of NSAIDs. From day 3 start passive range of motion and gentle isometrics. No eccentric loading and no stretching yet.', 'Early stretching can aggravate a severe strain.'],
+        ['Phase II', 'Start when the athlete can adduct against gravity without pain. Supervised isotonic exercises, stationary bike, swimming, core and upper body work. Gentle stretching to the point of discomfort, not pain.'],
+        ['Phase III', 'Start when pain-free against submaximal adduction and abduction resistance. Add isokinetic work, then sport-specific drills.'],
+        ['Return to play', 'Pain-free sport-specific movement, single-leg strength equal to the other side in all planes, and adduction strength at least 80% of abduction strength. Most return in 2 to 3 weeks; severe cases take 8 to 12 weeks.', 'A low adduction-to-abduction ratio is a risk factor for the next strain, so train the ratio.'],
+        ['When to think of surgery', 'Rarely. Only a complete avulsion that keeps the athlete out for 6 months or more (repair), or a symptomatic partial tear that has not settled (tenotomy). The evidence is case reports and results are mixed.']
       ),
       link('/topic/hip-xray-guide', 'Hip X-ray', 'Arthroplasty track: views and measurements')
     ] }
