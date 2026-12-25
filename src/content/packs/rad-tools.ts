@@ -2,9 +2,9 @@ import { MEASURE_FIG } from '../courtesy';
 import { cards, dodont, ifthen, link, pack, quickFig } from './kit';
 
 export const radToolsLibrary = pack({
-  id: 'rad-tools-guide', title: 'Imaging Tools Library: Which Measuring Tool for Which Film', place: 'radTools', updated: '2026-12-25',
+  id: 'rad-tools-guide', title: 'Which Measuring Tool for Which Film', place: 'radTools', updated: '2026-12-25',
   summary: 'One page that lists every angle and measurement tool in the app by the question you are asking, with the film each needs and the book each range comes from',
-  aliases: ['radiology tools', 'angle calculators', 'xray measurement tools', 'which angle tool', 'imaging calculators', 'measurement library', 'xray measure tool', 'radiology calculators list'],
+  aliases: ['angle calculators', 'xray measurement tool', 'which angle tool', 'imaging calculators', 'measurement library', 'xray measure tool', 'radiology calculators list'],
   badges: ['Tools'],
   basis: 'The app’s own tools; ranges are those printed in Measurements in Musculoskeletal Radiology and Grainger & Allison, as each tool page states',
   tagline: 'Pick the tool by the film you hold. Each tool shows the book range and what the result means, and none replaces your own look at the film.',
