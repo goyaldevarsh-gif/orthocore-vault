@@ -670,6 +670,13 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-mri-routine', 'Reading any MRI in five steps', 'A fixed routine, plane by plane', 'rad-mri-routine-guide'],
       ['rad-t-nuc', 'Bone scan, SPECT-CT and arthrography', 'What function and joint-link tests add', 'rad-bone-scan-arthro-guide']
     ])
+  ] },
+  { id: 'rad-spine', group: 'radiology', no: '03', title: 'Spine Imaging', icon: 'ScanLine', categories: [
+    cat('rad-spine-core', 'Cervical and thoracolumbar', [
+      ['rad-t-craniocervical', 'Craniocervical junction on X-ray', 'Basilar invagination lines, atlanto-occipital dissociation, atlantoaxial interval', 'rad-craniocervical-guide'],
+      ['rad-t-cspine-film', 'The lateral C-spine film in injury', 'Pseudosubluxation, Swischuk line, translation, odontoid displacement, soft tissue', 'rad-cspine-film-guide'],
+      ['rad-t-lumbar', 'Thoracolumbar films: Cobb angle and slip grade', 'Scoliosis measurement, Meyerding percentage, standing films', 'rad-lumbar-spine-guide']
+    ])
   ] }
 ];
 

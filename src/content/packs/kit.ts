@@ -124,6 +124,7 @@ const PLACE = {
   mbdJia: ['Spondyloarthritis, Juvenile and Connective Tissue Disease / Juvenile arthritis and lupus', 'Metabolic'],
   mbdMineral: ['Rickets, Hypercalcaemia and Bone Disease / Mineral and bone disorders', 'Metabolic'],
   mbdJoint: ['Inflammatory and Crystal Joint Disease / Hot joint, gout and rheumatoid arthritis', 'Metabolic'],
+  radSpine: ['Spine Imaging / Cervical and thoracolumbar', 'Radiology'],
   radFound: ['Foundations of Imaging / Which test and how it works', 'Radiology'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],

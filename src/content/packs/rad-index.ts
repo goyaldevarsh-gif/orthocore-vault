@@ -1,5 +1,6 @@
 import type { Pack } from './kit';
+import { radCraniocervical, radCspineTrauma, radLumbarSpine } from './rad-spine';
 import { radChooseTest, radXrayViews, radCtDect, radMriSequences, radMriRoutine, radNuclearArthro } from './rad-found';
 
 /** Radiology and Imaging pages. Add new packs here. */
-export const RADIOLOGY_PACKS: Pack[] = [radChooseTest, radXrayViews, radCtDect, radMriSequences, radMriRoutine, radNuclearArthro];
+export const RADIOLOGY_PACKS: Pack[] = [radChooseTest, radXrayViews, radCtDect, radMriSequences, radMriRoutine, radNuclearArthro, radCraniocervical, radCspineTrauma, radLumbarSpine];

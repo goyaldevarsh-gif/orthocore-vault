@@ -1,0 +1,99 @@
+/**
+ * Radiology and imaging measurement checks. Filed under General in the Tools page.
+ * Each row compares a number you measured with a limit printed in an opened source.
+ * A row has no verdict where the book prints no limit. Never add a limit that is not read in the book.
+ */
+import { MEASURE_FIG } from './courtesy';
+import type { Calculator, CalcResult, Field, Tone, Values } from './calculators';
+
+export interface Row {
+  id: string; label: string; unit: string; hint?: string; step?: number;
+  /** Verdict for a typed number. `male` is 1, 0 or undefined when the tool has no sex field. */
+  judge: (v: number, male?: number) => { tone: Tone; text: string };
+}
+
+const has = (v: Values, id: string) => v[id] !== undefined && !Number.isNaN(v[id]);
+
+export function rangeCalc(d: { id: string; title: string; sub: string; topic: string; rows: Row[]; refs: string[]; check: string[]; caveat: string; sex?: boolean; figures?: Calculator['figures'] }): Calculator {
+  const fields: Field[] = [
+    ...(d.sex ? [{ id: 'male', kind: 'choice', label: 'Sex', options: [{ label: 'Male', value: 1 }, { label: 'Female', value: 0 }] } as Field] : []),
+    ...d.rows.map((r) => ({ id: r.id, kind: 'number', label: r.label, unit: r.unit, step: r.step ?? 0.5, ...(r.hint ? { help: r.hint } : {}) }) as Field)
+  ];
+  const compute = (v: Values): CalcResult | null => {
+    const given = d.rows.filter((r) => has(v, r.id));
+    if (!given.length) return null;
+    if (d.sex && !has(v, 'male') && given.some((r) => r.judge(v[r.id] as number, 1).text !== r.judge(v[r.id] as number, 0).text)) return null;
+    const out = given.map((r) => ({ r, j: r.judge(v[r.id] as number, v.male) }));
+    const bad = out.filter((o) => o.j.tone !== 'ok');
+    const worst: Tone = out.some((o) => o.j.tone === 'op') ? 'op' : bad.length ? 'warn' : 'ok';
+    return {
+      value: `${bad.length} of ${out.length} outside`,
+      headline: bad.length ? `${bad.length} of ${out.length} measures outside the printed limit` : 'All entered measures are inside the printed limit',
+      tone: worst,
+      lines: [...out.map((o) => `${o.r.label}: ${v[o.r.id]} ${o.r.unit}. ${o.j.text}`), 'Limits are the ones printed in the cited book. Method, film type and landmarks change the numbers, so read the film as a whole.']
+    };
+  };
+  return { id: d.id, title: d.title, sub: d.sub, group: 'imaging', area: 'general', tag: 'Radiology and imaging', fields, compute, refs: d.refs, topic: d.topic, caveat: d.caveat, check: d.check, ...(d.figures ? { figures: d.figures } : {}) };
+}
+
+const ok = (text: string) => ({ tone: 'ok' as Tone, text });
+const warn = (text: string) => ({ tone: 'warn' as Tone, text });
+const op = (text: string) => ({ tone: 'op' as Tone, text });
+
+export const cervicalRows: Row[] = [
+  { id: 'chamb', label: 'Chamberlain: odontoid tip above the line (negative if below)', unit: 'mm', hint: 'Line from the back of the hard palate to the back of the foramen magnum. Lateral film.',
+    judge: (x) => (x >= 6.6 ? op('6.6 mm or more indicates basilar invagination on a radiograph (Measurements ch. 6.2).') : x > 3.3 ? warn('Above the usual 3.3 mm; below the 6.6 mm abnormal mark. Use another method.') : ok('Within the usual range (tip within 3.3 mm of the line).')) },
+  { id: 'mcg', label: 'McGregor: odontoid tip above the line (negative if below)', unit: 'mm', hint: 'Line from the back of the hard palate to the lowest point of the occipital curve.',
+    judge: (x) => (x > 4.5 ? op('More than 4.5 mm: the limit printed under Fig. 6.21 (Measurements ch. 6.3).') : ok('Not above 4.5 mm.')) },
+  { id: 'rana', label: 'Ranawat: C2 pedicle centre to the C1 transverse line', unit: 'mm', hint: 'Lateral film. Useful when the hard palate or odontoid is poorly seen.',
+    judge: (x, m) => (m === 1 ? (x < 15 ? op('Under 15 mm in a man suggests basilar invagination: do an MRI.') : ok('15 mm or more.')) : x < 13 ? op('Under 13 mm in a woman suggests basilar invagination: do an MRI.') : ok('13 mm or more.')) },
+  { id: 'rj', label: 'Redlund-Johnell: McGregor line to the lower endplate of C2', unit: 'mm', hint: 'Lateral film or sagittal CT or MRI.',
+    judge: (x, m) => (m === 1 ? (x < 34 ? op('Under 34 mm in a man is abnormal.') : ok('34 mm or more.')) : x < 29 ? op('Under 29 mm in a woman is abnormal.') : ok('29 mm or more.')) },
+  { id: 'bdi', label: 'Basion-dens interval', unit: 'mm', hint: 'Basion to the tip of the odontoid.',
+    judge: (x) => (x > 12 ? op('More than 12 mm is very suggestive of atlanto-occipital dissociation (Measurements ch. 6.11). On CT the 95% value is under 8.5 mm.') : ok('Within 12 mm (95% of adults on a radiograph).')) },
+  { id: 'bai', label: 'Basion-axial interval (positive = in front of the posterior axial line)', unit: 'mm', hint: 'Basion to the line along the back of the C2 body, extended upward.',
+    judge: (x) => (x > 12 ? op('More than 12 mm in front of the line.') : x < -4 ? op('More than 4 mm behind the line.') : ok('Inside the recommended cut-offs: 12 mm in front, 4 mm behind.')) },
+  { id: 'adi', label: 'Atlanto-dens interval (adult)', unit: 'mm', hint: 'Back of the anterior arch of C1 to the front of the odontoid.',
+    judge: (x) => (x > 2 ? warn('Above the range of 95% of normal adults (0.4 to 2.0 mm in neutral). Look for anterior atlantoaxial subluxation; read the posterior interval too.') : ok('Inside the range of 95% of normal adults.')) },
+  { id: 'powers', label: 'Powers ratio (BC divided by OA)', unit: '', step: 0.05, hint: 'B basion, O opisthion, A back of the C1 anterior arch, C front of the C1 posterior arch.',
+    judge: (x) => (x >= 1 ? op('1 or more implies anterior atlanto-occipital dislocation. A normal ratio does not exclude it: the ratio is accurate in only about a third of cases.') : ok('Below 1 is normal for the ratio, but it can miss a dislocation.')) },
+  { id: 'c1c2', label: 'C1 on C2 total lateral mass offset (open-mouth film)', unit: 'mm', hint: 'Add the right and the left offset.',
+    judge: (x) => (x >= 7 ? warn('7 mm or more: Spence’s rule suggests a transverse ligament tear. Below 8.1 mm the ligament is usually intact because of magnification (Heller). Up to 6 mm is normal in a child under 7.') : ok('Under 7 mm.')) },
+  { id: 'swis', label: 'Swischuk line: gap between the line and the C2 spinolaminar line', unit: 'mm', hint: 'Child with C2 sitting forward on C3. Line joins the C1 and C3 spinolaminar junctions.',
+    judge: (x) => (x > 2 ? op('More than 2 mm points to traumatic disruption, not pseudosubluxation.') : ok('Within 2 mm: fits pseudosubluxation.')) },
+  { id: 'trans', label: 'Cervical translation of one vertebra on the next', unit: 'mm', hint: 'Between the posterior vertebral body lines.',
+    judge: (x) => (x >= 3.5 ? op('3.5 mm or more is usually mechanical instability. Some use 2 mm as the critical threshold.') : x >= 2 ? warn('2 mm is the threshold some use; most agree on 3.5 mm.') : ok('Under 2 mm.')) },
+  { id: 'dens', label: 'Odontoid fracture: sagittal displacement', unit: 'mm', hint: 'Between tangents to the front of the peg and the C2 body.',
+    judge: (x) => (x > 5 ? warn('More than 5 to 6 mm is a high risk of non-union.') : ok('Under 5 mm.')) }
+];
+
+export const RADIOLOGY_CALCULATORS: Calculator[] = [
+  rangeCalc({
+    id: 'rad-cervical-check', title: 'Cervical spine: craniocervical and trauma measures', sub: 'Type in what you measured; each is checked against the printed limit', topic: 'rad-craniocervical-guide', sex: true, rows: cervicalRows,
+    refs: ['rad-meas-6'], caveat: 'A measure you leave blank is not checked. Cut-offs depend on landmark and film type; CT and radiograph values differ.',
+    check: ['Every limit is read in Measurements in Musculoskeletal Radiology ch. 6 (pdf = printed + 8): Chamberlain 6.2 (abnormal 6.6 mm or more; usual within 3.3 mm), McGregor 6.3 (Fig. 6.21 caption: not above 4.5 mm), Ranawat 6.5 (under 15 mm men, 13 mm women), Redlund-Johnell 6.7 (under 34 men, 29 women), basion-dens interval 6.11 (over 12 mm), basion-axial interval 6.12 (12 mm anterior, 4 mm posterior), atlanto-dens interval 6.14 (95% adults 0.4 to 2.0 mm), Powers ratio 6.10 (1 or more), C1/C2 offset and Swischuk line in 6.1 (7 mm Spence; 8.1 mm Heller; 2 mm), translation 3.5 mm and odontoid displacement 5 to 6 mm in 6.1.'],
+    figures: [{ src: 'figures/rad-cc-chamberlain.webp', caption: 'Chamberlain’s line (back of hard palate to back of foramen magnum) and the odontoid tip.', credit: MEASURE_FIG('6.20', '117') }]
+  })
+];
+
+/** Slip percentage and Meyerding grade (Measurements ch. 4, Fig. 4.6). */
+export function meyerding(v: Values): CalcResult | null {
+  if (!has(v, 'slip') || !has(v, 'width') || (v.width as number) <= 0 || (v.slip as number) < 0) return null;
+  const pct = Math.round(((v.slip as number) / (v.width as number)) * 1000) / 10;
+  if (pct > 100) return null;
+  const grade = pct <= 25 ? 1 : pct <= 50 ? 2 : pct <= 75 ? 3 : 4;
+  const lines = [`Slip ${pct}% of the vertebral body width: Meyerding grade ${grade}. (Grade 1: 0 to 25%, grade 2: 25 to 50%, grade 3: 50 to 75%, grade 4: 75 to 100%.)`];
+  if ((v.slip as number) < 3) lines.push('Measurements ch. 7 uses a displacement of 3 mm or more as the numerical mark of spondylolisthesis.');
+  if (pct > 30) lines.push('In children and adolescents a slip above 30 to 50% has a high rate of progression and needs surgical fusion (Measurements ch. 7.13). A slip angle above 55° also goes with progressive deformity.');
+  return { value: `Grade ${grade}`, headline: `Meyerding grade ${grade} (${pct}%)`, tone: grade >= 3 ? 'op' : grade === 2 ? 'warn' : 'ok', lines };
+}
+RADIOLOGY_CALCULATORS.push({
+  id: 'rad-meyerding', title: 'Spondylolisthesis: slip percentage and Meyerding grade', sub: 'Slip divided by the width of the vertebral body', group: 'spine', area: 'general', tag: 'Radiology and imaging',
+  fields: [
+    { id: 'slip', kind: 'number', label: 'Amount of forward slip', unit: 'mm', step: 0.5, help: 'Lateral film: distance the upper vertebra has moved forward on the one below.' },
+    { id: 'width', kind: 'number', label: 'Width of the vertebral body (front to back)', unit: 'mm', step: 0.5, help: 'Of the lower vertebra, along the endplate.' }
+  ],
+  compute: meyerding, refs: ['rad-meas-4', 'rad-meas-7'], topic: 'rad-lumbar-spine-guide',
+  caveat: 'Measure on a standing lateral where possible: a supine MRI hides the effect of loading.',
+  check: ['Grade bands are printed in the caption of Fig. 4.6 in Measurements ch. 4 (p. 60): grade 1 is 0 to 25%, grade 2 is 25 to 50%, grade 3 is 50 to 75%, grade 4 is 75 to 100%. The 3 mm mark and the 30 to 50% progression and 55° slip-angle statements are from ch. 7, section 7.13.']
+});

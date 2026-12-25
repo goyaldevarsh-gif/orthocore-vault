@@ -583,6 +583,7 @@ import { JOINT_CALCULATORS } from './calculators-joint';
 import { SPORTS_CALCULATORS } from './calculators-sports';
 import { METABOLIC_CALCULATORS } from './calculators-metabolic';
 import { REHAB_CALCULATORS } from './calculators-rehab';
+import { RADIOLOGY_CALCULATORS } from './calculators-radiology';
 const CORE_CALCULATORS: Calculator[] = [
   {
     id: 'mess', title: 'Mangled Extremity Severity Score (MESS)', sub: 'Salvage or amputation discussion in severe limb trauma', group: 'trauma',
@@ -987,7 +988,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS, ...RADIOLOGY_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));
