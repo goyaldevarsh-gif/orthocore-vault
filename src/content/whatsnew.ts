@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'numcheck-1225c', date: '2026-12-25', kind: 'App', title: 'Knee dislocation and humeral shaft numbers checked', text: 'Knee dislocation artery and nerve injury rates and the humeral shaft angulation and shortening limits now show Rockwood beside the Handbook and McRae.' },
   { id: 'numcheck-1225b', date: '2026-12-25', kind: 'App', title: 'Calcaneus angles checked against Rockwood', text: 'Bohler angle now shows Rockwood 25 to 40 degrees beside McRae over 20. Gissane angle notes that only McRae gives under 105.' },
   { id: 'numcheck-1225', date: '2026-12-25', kind: 'App', title: 'Trauma numbers checked against Rockwood and Koval', text: 'Chest drain thoracotomy limits, wound irrigation volume and tibial cast limits now show both McRae and Rockwood or Handbook values where they differ.' },
   { id: 'terms-1225b', date: '2026-12-25', kind: 'App', title: 'Plain-words meanings for more terms', text: 'Terms such as ligamentotaxis, neurapraxia, tension band, Lachman, pivot shift, Colles and Hill-Sachs are now explained in the Terms box on the pages that use them.' },
