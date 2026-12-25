@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(20, 'Tibia', fig, page);
 
@@ -202,7 +202,26 @@ export const traumaTibialShaft = pack({
         ['Segmental fractures nail well; one level may need exchange nailing later.', 'McRae ch. 20.']
       )
     ] },
-    { id: 'nail', title: 'Nailing step by step', refs: ['mcrae4-c20'], blocks: [
+    { id: 'nail', title: 'Nailing step by step', refs: ['rg10-ch63', 'mcrae4-c20'], blocks: [
+      p('The nail follows the path you reamed. So the three things that decide the result are the start point, the angle of the first wire, and keeping the fracture reduced while you ream. Check each one on a true AP and a true lateral view of the knee.'),
+      table('Before you start: which start?', ['Start', 'Knee position', 'Good for', 'Trouble'], [
+        ['Infrapatellar (below the kneecap): medial parapatellar, tendon split or lateral parapatellar', 'Bent (hyperflexed) over a radiolucent triangle, or semi-extended', 'The usual method. Nothing enters the knee joint.', 'The patella and tendon push the wire too far medially, which gives valgus in a proximal fracture. Tendon split: wire tends to angle backward. Needs knee flexion.'],
+        ['Suprapatellar (above the kneecap): split the quadriceps tendon, use a cannula', 'Semi-extended on a foam ramp', 'Easy start point and easy X-rays, leg supported, reduction easier. Fewer malalignments in reports.', 'Needs a patellofemoral joint with room (not tight or arthritic). Cannula can mark the joint cartilage. The lateral view can be hard.'],
+        ['Parapatellar extra-articular, semi-extended', 'Semi-extended', 'Same benefits as suprapatellar without entering the joint', 'More proximal skin incision, patella has to be moved aside']
+      ], 'Rockwood ch. 63, Surgical Approaches. Surgeon preference and familiarity matter most; studies do not show a consistent difference in function or knee pain.'),
+      how(
+        ['Plan and position', 'Supine on a table that lets you image the knee to the ankle, with a bump under the hip so the leg does not roll outward. Radiolucent triangle (bent knee) or foam ramp (semi-extended). C-arm on either side. No tourniquet if you will ream. Check the canal is clear (no knee replacement or old implants) and that you have a nail small enough (usually 8.5 or 9 mm is the smallest).', 'Tourniquet and reaming: heat injury is reported, though rarely. If a tourniquet is needed for debridement, put it lower on the thigh so you do not forget it is up (Rockwood ch. 63).'],
+        ['Get a true AP of the knee', 'The lateral edge of the tibial plateau should cut the fibula in half. The leg usually lies in outward rotation, which makes the start point look further lateral than it is (a rotated view can mislead by up to 15 mm).', 'Without a true AP you will put the wire too medial or too lateral.'],
+        ['Find the start point', 'Just medial to the lateral tibial spine on the true AP. On the lateral view, just in front of the joint edge, between the joint line and the tibial tubercle, in line with the front cortex. Not too high (menisci) and not too low (the tubercle gets reamed away).', 'Too medial: valgus. Too far back: apex-anterior deformity in a proximal fracture.'],
+        ['Place the starting wire', 'In line with the tibial shaft on AP, and parallel to the front cortex on the lateral view. Suprapatellar: a parallel wire guide ("Gatling gun") helps, or take off the cannula while you aim the wire. Then ream the entry with the opening reamer and protect the patellar tendon or the patellofemoral joint.'],
+        ['Reduce the fracture', 'Traction, large clamps, Schanz pins as joysticks, a femoral distractor or a temporary external fixator. For distal fractures, fix the fibula first if it helps to hold length. Look for a hidden posterior malleolus fracture: clamp or screw it first so the nail does not displace it.', 'Rockwood: up to 43 to 69% of distal quarter fractures have a joint extension on CT, and 14% are missed on X-ray.'],
+        ['Pass the ball-tip guidewire', 'A small bend in the tip of the wire lets you steer it across the fracture by twisting it. A big bend gives more control but stops the reamers from going as far distally. End: centre of the distal tibia on the lateral view, and just lateral of the centre of the plafond on AP (McRae: in line with the centre of the talus). Wire tip at the old growth plate scar.', 'A wire that is off-centre in a distal fracture gives angulation when the nail goes in.'],
+        ['Measure and ream', 'Choose a nail slightly shorter than the measured length. Ream from 9.0 or 9.5 mm in steps of 0.5 or 1 mm, with the fracture held reduced, until cortical chatter. Ream 1 to 1.5 mm more than the nail you plan to use.', 'Eccentric reaming in a loose fracture makes the nail follow a bad path.'],
+        ['Pass the nail', 'Over the wire. Keep the fracture reduced as it crosses. Seat the nail to the right depth and check length, alignment and rotation.'],
+        ['Lock', 'Remove the guidewire first, or the screws will not pass. Proximal: through the jig. Fractures near the knee need several screws (at least three for the most proximal). Distal: freehand using "perfect circles". Anterior-to-posterior distal screws: make a small open cut and protect the tendons, the artery and the deep peroneal nerve. An oblique anteromedial-to-posterolateral proximal screw can reach the common peroneal nerve around the fibula head.'],
+        ['Confirm', 'On the image intensifier check that every screw goes through the nail hole. Then check alignment on the final films.']
+      ),
+      warn('If the first wire is too medial, reaming creates a slanted channel and the nail will push the tibia into valgus. A blocking screw (Poller screw) placed on the side you want the nail not to go, then re-reaming, corrects it (Rockwood ch. 63, Fig. 63-15).'),
       fig('tr-tb-nailxr', 'The fracture of Fig. 20.15 fixed with a locked intramedullary nail.', C('20.19', '463')),
       fig('tr-tb-nailset', 'Set-up: semi-extended (A), traction table (B), radiolucent triangle (C).', C('20.20', '466')),
       fig('tr-tb-nailred', 'Reduction aids: mallet pressure (A) or a percutaneous clamp (B).', C('20.21', '466')),

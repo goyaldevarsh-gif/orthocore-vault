@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(17, 'Hip', fig, page);
 
@@ -94,7 +94,24 @@ export const traumaHipFracture = pack({
         ['Full weight-bearing is allowed after DHS, nail, screws or hemiarthroplasty; toe-touch for 6 weeks after fixation of a displaced neck in the young.', 'McRae ch. 17.']
       )
     ] },
-    { id: 'tech', title: 'Implants and set-up', refs: ['mcrae4-c17'], blocks: [
+    { id: 'tech', title: 'Implants and set-up', refs: ['rg10-ch54', 'rg10-ch53', 'mcrae4-c17'], blocks: [
+      p('Two implants cover almost all trochanteric fractures. The sliding hip screw (SHS, also called DHS) is a big screw into the head, sliding in a barrel on a side plate. The cephalomedullary nail (CMN) is a nail up the shaft with a screw or blade into the head. Both let the fracture collapse a little as the patient walks. The surgeon decides one thing above all: where the screw tip ends up in the head.'),
+      table('Where the lag screw tip should be', ['View', 'Aim', 'Why'], [
+        ['AP (front)', 'Low or in the centre of the head', 'High placement is linked to cut-out'],
+        ['Lateral (side)', 'Centre', 'Front or back placement also cuts out'],
+        ['Depth', 'About 5 mm from the joint line (5 to 7 mm)', 'Further away raises cut-out risk. The tip-apex distance is the sum of the tip to apex distances on both views: aim for under 25 mm (about twice the screw diameter).']
+      ], 'Rockwood ch. 54; McRae ch. 17 (Baumgaertner tip-apex distance).'),
+      how(
+        ['Table and reduction', 'Supine on the fracture table, secure the patient before you apply traction. Reduce under image intensifier on AP and lateral: traction, then internal rotation until the kneecap points up. For a nail in an obese patient, adduct the leg so you can reach the trochanter.', 'Too much traction or rotation can give a bad (varus or valgus) reduction. Check on both views.'],
+        ['Sliding hip screw: incision', '5 to 7 cm lateral cut starting just below the greater trochanter. Split the fascia lata, then lift vastus lateralis forward (or split it) to reach the femur.'],
+        ['Sliding hip screw: guidewire', 'Use the angle guide with a 130 or 135 degree plate. Wire low or central on AP and central on lateral, ending about 5 mm from the joint line. A "marking" wire placed just above the final wire shows the line before you drill.', 'A smaller angle jams the screw. A bigger angle puts the screw high and raises cut-out risk.'],
+        ['Sliding hip screw: screw and plate', 'Read the length from the wire. Insert the lag screw so the tip is 5 to 7 mm from the joint line. Do not let the head turn: put a finger on the front of the neck, tap the head first, or use an anti-rotation wire. Attach a four-hole plate (the usual size) and fix it with cortical screws.', 'The head can spin on the screw in a comminuted or basal fracture because nothing holds it.'],
+        ['Nail: incision and entry', 'About 3 cm cut, about 5 cm above the trochanter. Split the muscle, put the pin in the tip of the trochanter, just lateral to the inner edge of the trochanter on the true AP and in the centre or just behind the centre of the neck on the lateral. Open the femur with the reamer, then insert the nail.'],
+        ['Nail: lag screw', 'Wire low or central on AP and central on lateral, tip about 5 mm from the joint line, then the lag screw or blade. Compress the fracture after you take the traction off.'],
+        ['Nail: length and locking', 'A short nail (about 200 mm) is the usual choice. Use a long nail if the fracture goes below the lesser trochanter. Lock distally in every unstable fracture and with every long nail. A short nail must always be locked.', 'Short nails: no difference in refracture (1.6% vs 0.95%) in one pooled review, and less blood loss and operating time (Rockwood ch. 54).'],
+        ['Close', 'Let vastus fall back (or suture if split). Close the fascia lata, then skin. Pressure dressing. Move the patient to a pressure-relieving mattress.']
+      ),
+      warn('Lateral wall trap: if the lateral wall of the trochanter is broken, a sliding hip screw alone can slide too far and medialise the shaft. Add a trochanteric stabilising plate or use a nail (Rockwood ch. 54).'),
       fig('tr-hp-young', 'Surgery for a displaced intracapsular fracture in the young: reduction, joystick wires, DHS with anti-rotation screw.', C('17.18', '367')),
       fig('tr-hp-dhs', 'Dynamic hip screw on X-ray.', C('17.20', '368')),
       fig('tr-hp-dhsparts', 'DHS: lag screw and barrel plate components.', C('17.21', '369')),

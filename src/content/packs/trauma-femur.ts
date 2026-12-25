@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(18, 'Femur', fig, page);
 
@@ -76,7 +76,28 @@ export const traumaFemoralShaft = pack({
         ['In the polytrauma patient, early external fixation then delayed nailing may lessen the surgical impact in extremis; nailing and reaming is debated.', 'Handbook ch. 32.']
       )
     ] },
-    { id: 'nail', title: 'Nailing technique', refs: ['mcrae4-c18'], blocks: [
+    { id: 'nail', title: 'Nailing technique', refs: ['rg10-ch57', 'mcrae4-c18', 'koval-hof6'], blocks: [
+      p('Aim: restore length, rotation and alignment. A perfect fit of every fragment is not the goal in a shaft fracture. The nail goes down the canal and holds the bone like a rod in a tube. Most errors come from the start point and from losing the reduction while you ream and pass the nail.'),
+      how(
+        ['Get length first', 'Fracture table, manual traction, distal femoral traction or a femoral distractor. If the fracture is comminuted, take a picture of the other femur before you start. For bilateral fractures do the easier side first, then match length and rotation on the other.', 'Length cannot be read from a comminuted fracture, so the good side is your reference (Rockwood ch. 57).'],
+        ['Find the start point on the AP and lateral hip views', 'Piriformis (trochanteric) fossa: in line with the canal, so a straight nail works. Tip of the greater trochanter: use a nail with a 4 to 6 degree bend at the top. Never mix the two: use the point your nail was designed for.', 'Too anterior: the nail bursts the proximal femur or breaks the neck. Too lateral: the fracture falls into varus or the lateral cortex cracks (Rockwood ch. 57).'],
+        ['Make the incision', 'Percutaneous: 1 to 4 cm, usually 10 to 20 cm above the tip of the trochanter, in line with the canal. The fatter the thigh, the higher the cut. Open: from the tip of the trochanter upward.', 'Soft tissue is thicker over the hip in large patients, so the line to the entry point starts higher (Rockwood ch. 57).'],
+        ['Open the entry hole', 'Curved awl, or a 3.0 mm terminally threaded guide pin with a cannulated drill (8 to 10 mm, or a 15 to 17 mm reamer). Check the pin on the AP and lateral views before you go into the canal.', 'A wrong pin is easy to move. A wrong hole is not.'],
+        ['Pass the ball-tip guidewire', 'Down the canal to the fracture. If the end of the wire will not go in the canal, tap it or twist it with a T-handle chuck.'],
+        ['Reduce, then cross the fracture with the wire', 'Use traction, Schanz pins as joysticks (usually one cortex only), a bump under the thigh, or a cannulated finger tool. A small bend at the wire tip steers it. The tip should end in the middle of the distal femur on both views. Tap it into the dense bone of the old growth plate so it does not back out.', 'In a low fracture the nail does not fill the canal, so the wire position decides the alignment.'],
+        ['Measure the nail length', 'Read it off the guidewire, or lay a ruler on the other leg on the image intensifier and compare.'],
+        ['Ream over the wire while the reduction is held', 'Flexible reamers in 0.5 to 1.0 mm steps until you feel and hear cortical chatter. Choose the nail size from the reamer at chatter, and ream 1 to 1.5 mm more (up to 2 mm with blunt reamers). If a reamer sticks, back it out and advance again at full speed. Do not force it.', 'Over-reaming stops the nail from jamming or splitting the femur.'],
+        ['Pass the nail', 'Over the wire, across the fracture. Move the fracture by hand if it will not pass. Seat it to the right depth under the image intensifier.'],
+        ['Check length, alignment and rotation before locking', 'Rotation: kneecap pointing up and the epicondyle line level; check that the cortex on both sides of the fracture is the same thickness.', 'You cannot fix rotation once the screws are in.'],
+        ['Lock', 'Proximal screws through the jig. Distal screws freehand, using the "perfect circle" method: put the image intensifier exactly square to the nail so the hole looks like a round circle, cut over it, drill centred in the circle. To compress a transverse fracture, lock distally first, then back-slap the nail with the slap hammer.'],
+        ['Final check', 'Length, alignment and rotation again. Look for a neck fracture on the hip views. Test the knee ligaments after locking.']
+      ),
+      table('Which entry?', ['Entry', 'Good', 'Watch'], [
+        ['Piriformis (trochanteric) fossa', 'In line with the canal. Straight nail.', 'Hard to find in a big thigh. Too anterior bursts the neck. Hip pain 10 to 40%.'],
+        ['Tip of the trochanter', 'Easier to find, easier in the obese', 'Needs the bent (valgus) nail. Mismatch gives varus or a cracked proximal femur.'],
+        ['Retrograde (through the knee)', 'Easy to find. Good grip in a low fracture. Pregnancy, obesity, ipsilateral neck, acetabulum, patella or tibia fracture, bilateral femur, periprosthetic above a TKR.', 'Not if knee motion is under 60 degrees, or the patella is low (baja).']
+      ], 'Rockwood ch. 57, entry point sections; Handbook of Fractures 6e ch. 32, nailing.'),
+      warn('Weight-bearing: immediate full weight-bearing is allowed after a reamed, statically locked nail with 5.0 mm or larger screws, whatever the comminution (Rockwood ch. 57). In one matched study the non-weight-bearing group healed later (122 vs 85 days).'),
       quickFig('tr-fe-nails', 'Femoral nails: piriformis entry (A), trochanteric tip entry (B), lateral entry (C), lag screw cephalomedullary (D), reconstruction (E), retrograde (F).', C('18.14', '398')),
       fig('tr-fe-adjunct', 'Adjuncts to reduction: reduction device, wire pusher, external pressure, clamps.', C('18.21', '404')),
       fig('tr-fe-rsetup', 'Retrograde nail set-up: knee on a bolster; centre of canal and Blumensaat line.', C('18.23', '407')),
