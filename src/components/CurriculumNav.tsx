@@ -9,7 +9,7 @@ import { Ring } from './ProgressRing';
 
 const OPEN = 'nav.open';
 const LAST = 'nav.last';
-const ALL = CURRICULUM.flatMap((s) => [s.id, ...s.categories.map((c) => c.id)]);
+const GRP = 'nav.group';
 const WORD: Record<Status, string> = { none: 'not started', started: 'in progress', done: 'completed' };
 
 /** Remember the topic being read, and open its section and category in the menu. */
@@ -30,6 +30,8 @@ export function CurriculumNav({ here, onPick, lead }: { here?: string; onPick: (
   const [q, setQ] = useState('');
   const [open, setOpen] = useStored<string[]>(OPEN, []);
   const [last] = useStored<string>(LAST, '');
+  // Only the main headings show at first; one heading opens at a time.
+  const [grp, setGrp] = useStored<string>(GRP, '');
   const saved = useStore((s) => s.saved);
   const { status, tally } = useProgress();
   const active = (here && PLACE_OF_PAGE[here]?.topic.id) || last;
@@ -42,7 +44,7 @@ export function CurriculumNav({ here, onPick, lead }: { here?: string; onPick: (
     const parent = CURRICULUM.find((c) => c.categories.some((k) => k.id === id))!;
     return [...o.filter((x) => !parent.categories.some((k) => k.id === x)), id];
   });
-  const reveal = (sec: string, cat?: string) => { setOpen(cat ? [sec, cat] : [sec]); setQ(''); };
+  const reveal = (sec: string, cat?: string) => { setOpen(cat ? [sec, cat] : [sec]); setGrp(CURRICULUM.find((x) => x.id === sec)?.group ?? ''); setQ(''); };
 
   const topicRow = (t: CurriculumTopic, sub?: string) => {
     const body = <><span className="cn-num">{PLACE_BY_ID[t.id].n}</span><span className="cn-t">{t.title}{sub && <small>{sub}</small>}</span></>;
@@ -93,17 +95,27 @@ export function CurriculumNav({ here, onPick, lead }: { here?: string; onPick: (
           {lead}
           <div className="cn-head">
             <span>{tallyText(tally(PLACES.map((p) => p.topic)))} done</span>
-            <button type="button" onClick={() => setOpen(ALL)}>Expand all</button>
-            <button type="button" onClick={() => setOpen([])}>Collapse all</button>
+            <button type="button" onClick={() => { setOpen([]); setGrp(''); }}>Collapse all</button>
           </div>
-          <ul className="cn-l1">
-            {CURRICULUM.map((s, si) => {
-              const so = open.includes(s.id);
-              const now = PLACE_BY_ID[active]?.section.id === s.id;
-              const g = GROUPS.find((x) => x.id === s.group)!;
+          <ul className="cn-l1 cn-groups">
+            {GROUPS.map((g) => {
+              const secs = CURRICULUM.filter((x) => x.group === g.id);
+              if (!secs.length) return null;
+              const go = grp === g.id;
+              const gt = tally(secs.flatMap(topicsOf));
+              const here2 = PLACE_BY_ID[active]?.section.group === g.id;
               return (
+                <li key={g.id}>
+                  <button type="button" className={`cn-grp${here2 ? ' now' : ''}`} aria-expanded={go} aria-controls={`${uid}-g-${g.id}`} onClick={() => setGrp(go ? '' : g.id)}>
+                    <Icon name={g.icon} size={18} /><span className="cn-t">{g.title}</span><span className="cn-n">{tallyText(gt)}</span><Ring t={gt} size={22} />
+                    <Icon name="ChevronRight" size={16} className="cn-chev" />
+                  </button>
+                  <ul className="cn-l1 cn-secs" id={`${uid}-g-${g.id}`} hidden={!go}>
+                    {go && secs.map((s) => {
+                      const so = open.includes(s.id);
+                      const now = PLACE_BY_ID[active]?.section.id === s.id;
+                      return (
                 <li key={s.id}>
-                  {CURRICULUM[si - 1]?.group !== s.group && <div className="cn-group" role="presentation"><Icon name={g.icon} size={15} />{g.title}<span className="cn-gn">{tallyText(tally(CURRICULUM.filter((x) => x.group === s.group).flatMap(topicsOf)))}</span></div>}
                   <button type="button" className={`cn-sec${now ? ' now' : ''}`} aria-expanded={so} aria-controls={`${uid}-${s.id}`} onClick={() => flip(s.id)}>
                     <span className="cn-no">{s.no}</span><span className="cn-t">{s.title}</span><span className="cn-n">{tallyText(tally(topicsOf(s)))}</span><Ring t={tally(topicsOf(s))} size={22} />
                     <Icon name="ChevronRight" size={16} className="cn-chev" />
@@ -120,6 +132,10 @@ export function CurriculumNav({ here, onPick, lead }: { here?: string; onPick: (
                           </button>
                           <ul className="cn-l3" id={`${uid}-${c.id}`} hidden={!co}>{co && c.topics.map((t) => <li key={t.id}>{topicRow(t)}</li>)}</ul>
                         </li>
+                      );
+                    })}
+                  </ul>
+                </li>
                       );
                     })}
                   </ul>

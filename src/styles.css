@@ -1715,3 +1715,15 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .sr-sugg { flex-wrap: nowrap; overflow-x: auto; margin: 8px 0 4px; padding-bottom: 2px; scrollbar-width: none; }
 .sr-sugg::-webkit-scrollbar { display: none; }
 .sr-sugg .chip { white-space: nowrap; flex: 0 0 auto; }
+
+/* Menu: only the main headings show; one opens at a time. */
+.cn-grp { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 8px 6px 10px; border: 0; border-radius: 10px; background: none; color: var(--text); text-align: left; font-size: 1rem; font-weight: 800; cursor: pointer; }
+.cn-grp:hover { background: var(--surface-2); }
+.cn-grp > svg:first-child { color: var(--teal); flex: 0 0 auto; }
+.cn-grp.now .cn-t { color: var(--teal-d, var(--teal)); }
+.cn-grp .cn-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cn-grp .cn-n { display: none; }
+.cn-grp .cn-chev { transition: transform .15s; }
+.cn-grp[aria-expanded="true"] .cn-chev { transform: rotate(90deg); }
+.cn-groups > li + li { margin-top: 2px; }
+.cn-secs { margin: 2px 0 8px 14px; padding-left: 6px; border-left: 2px solid var(--border, rgba(0,0,0,.1)); }
