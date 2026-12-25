@@ -692,7 +692,13 @@ export const CURRICULUM: CurriculumSection[] = [
   { id: 'rad-hip', group: 'radiology', no: '06', title: 'Pelvis and Hip Imaging', icon: 'ScanLine', categories: [
     cat('rad-hip-core', 'Child hip and adult hip', [
       ['rad-t-child-hip', 'The child’s hip: lines, acetabular index, Graf, migration', 'Hilgenreiner and Perkin, ultrasound alpha angle, Reimers percentage', 'rad-child-hip-guide'],
+      ['rad-t-adult-hip', 'The adult hip film: centre-edge, Tönnis, neck-shaft, leg length', 'Socket cover and leg length on one level AP pelvis', 'rad-adult-hip-guide'],
       ['rad-t-sufe', 'The limping adolescent hip: Klein’s line, Southwick angle', 'Slipped epiphysis, neck-shaft angle, Perthes distance', 'rad-sufe-guide']
+    ])
+  ] },
+  { id: 'rad-knee', group: 'radiology', no: '07', title: 'Knee Imaging', icon: 'ScanLine', categories: [
+    cat('rad-knee-core', 'Knee film and measures', [
+      ['rad-t-knee-xray', 'The knee film: alignment, tibial slope, patellar height', 'Long-leg angles, slope and patella ratios with the printed limits', 'rad-knee-xray-guide']
     ])
   ] },
   { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [
