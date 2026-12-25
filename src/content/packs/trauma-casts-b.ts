@@ -327,7 +327,15 @@ export const traumaTraction = pack({
   refs: ['rg10-ch10', 'koval-hof6', 'mcrae4-c18'],
   verify: ['ATLS is not among our sources.', 'Handbook of Fractures 6e ch. 1; the skin-or-skeletal choice also uses McRae ch. 18 (femur). Check local policy for weights and pin care.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
-    { id: 'skin', title: 'Skin traction (Buck)', refs: ['koval-hof6'], blocks: [
+    { id: 'skin', title: 'Skin traction (Buck)', refs: ['koval-hof6', 'mcrae4-c18'], blocks: [
+      p('Skin traction pulls through tapes stuck to the skin of the leg, so the pull is shared over a large area. That is why it is weak but safe. It is meant for hours to a few days, until the bone is fixed.'),
+      how(
+        ['Pain relief first', 'Give analgesia. Shave the skin if needed so the tapes can stick.'],
+        ['Spreader bar', 'Set the spreader bar about 10 cm below the heel. The cords run toward the foot of the bed.', 'The gap keeps the bar off the heel and the foot.'],
+        ['Tapes', 'Put one tape on the inner side and one on the outer side of the leg, reaching as high up the limb as possible. Peel the backing gradually and press the tape on from below upward.', 'A long tape spreads the load. A short one shears the skin.'],
+        ['Secure', 'Wrap a crepe bandage over the tapes. Attach the weight to the cords. Usually a Thomas splint is added to support the limb.'],
+        ['Check', 'Weight 7 to 10 lb at most. If the traction is needed for longer than a few days, or the skin is damaged, change to skeletal traction (see "Skin or skeletal, and when").']
+      ),
       facts(
         ['Limited force, generally not above 10 lb; a soft dressing around calf and foot attached to a weight at the foot of the bed.', 'Handbook of Fractures ch. 1.'],
         ['Temporary comfort in some femoral fractures and some paediatric fractures. Maximum 7 to 10 lb.', 'Handbook of Fractures ch. 1.'],
@@ -344,7 +352,17 @@ export const traumaTraction = pack({
         ['Pelvic, acetabular or many femoral shaft fractures needing strong pull', 'Skeletal traction through a distal femoral pin (more force, up to 15% to 20% of body weight)', 'Handbook ch. 1']
       ], 'Courtesy: McRae 4e ch. 18 (Femur), Traction; Egol et al., Handbook of Fractures 6e, ch. 1.')
     ] },
-    { id: 'skeletal', title: 'Skeletal traction: pins and sites', refs: ['koval-hof6'], blocks: [
+    { id: 'skeletal', title: 'Skeletal traction: pins and sites', refs: ['koval-hof6', 'mcrae4-c18'], blocks: [
+      p('Skeletal traction is a pin through the bone, so the pull goes directly to the bone and is much stronger. A proximal tibial pin is the usual one for a femoral shaft fracture. A smooth Schanz pin is passed through the bone. A Denholm pin has threads in the middle, which hold better. Do it with aseptic technique, a skin prep and local drapes.'),
+      how(
+        ['Find the point', 'Feel for the proximal tibia. The pin point is 2 cm behind the tibial tuberosity (the pages below give the landmarks for other sites).'],
+        ['Anaesthetise', 'If the patient is not under general anaesthesia, infiltrate local anaesthetic on the outer side from skin to periosteum.'],
+        ['Stab incision', 'A small cut at the point.'],
+        ['Drive the pin', 'Chuck handle, gentle rotation, through the outer cortex and the canal until it meets the inner cortex.', 'Check the line of the pin before you go through the second cortex.'],
+        ['Anaesthetise the exit', 'Infiltrate the inner side where the pin will come out.'],
+        ['Advance through the inner cortex', 'Keep your hand away from the exit point. The pin is very sharp and can jump out suddenly.'],
+        ['Release the skin, dress, attach', 'Make a small stab so the tented skin is free, apply a dressing, put a stirrup or Tulloch Brown loop on the pin, and cap the sharp ends.']
+      ),
       quickFig('tr-tx-sites', 'Skeletal traction sites: olecranon, distal radius area, calcaneus, and skull tongs.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.3.'),
       fig('tr-tx-femoral', 'Inserting a femoral traction pin: A, pin placed medial to lateral at the distal femur. B, padded pin with traction bow attached.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.4.'),
       table('Pin sites', ['Site', 'Landmark and direction', 'Use'], [

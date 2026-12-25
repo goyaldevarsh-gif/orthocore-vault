@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RWC9_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const P = (fig: string, page: string) => MCRAE_FIG(23, 'Principles of paediatric trauma', fig, page);
 const U = (fig: string, page: string) => MCRAE_FIG(24, 'Upper limb paediatric trauma', fig, page);
@@ -230,11 +230,19 @@ export const traumaPaedsSupracondylar = pack({
       fig('tr-pd-scpin', 'K-wiring: lateral divergent wires (A, B) and crossed wires (C).', U('24.7', '582')),
       fig('tr-pd-scspike', 'Irreducible fracture: the proximal spike through brachialis and the bicipital aponeurosis.', U('24.8', '582')),
       fig('tr-pd-scapp', 'Anterior approach to the elbow: transverse incision at the flexor crease.', U('24.9', '582')),
+      p('Gartland type 3 (completely displaced) extension fracture. The goal: bring the distal fragment back with the elbow flexed over your thumb, then hold it with wires. About 90% reduce closed. Ulnar nerve safety decides where the wires go.'),
+      how(
+        ['Set-up', 'Child supine with an arm table. The C-arm must give AP and lateral without moving the arm: in a small child, turn the child 90 degrees to the table, with the legs on an extension, so the arm lies over the foot end. No tourniquet, unless you open the fracture.', 'You turn the image intensifier for the lateral view, never the arm: moving the arm can lose the reduction.'],
+        ['1. Traction', 'An assistant holds the upper arm. Gentle, steady pull on the straight arm for 2 minutes. An AP image now shows restored length and any sideways or rotational shift.'],
+        ['2. Fix the sideways shift', 'Correct medial or lateral shift by hand on the AP view while you keep the traction on. Only go to step 3 when the AP alignment is right.'],
+        ['3. Flex to reduce the extension', 'Hold the wrist with one hand. Put the other hand round the elbow with the thumb on the olecranon. Flex slowly while your thumb pushes the olecranon forward. It should flex beyond 100 degrees. Check the lateral by turning the C-arm 90 degrees.', 'If it will not flex that far, soft tissue is trapped in the fracture. Extend, look at the front of the elbow (puckering, palpable spike), gently milk the tissue free, and start again from step 1.'],
+        ['Decide', 'After two or three failed tries, open the fracture (anterior approach).'],
+        ['Pin', 'Two or three 2 mm wires, with the elbow supported in flexion. Lateral wires: percutaneous through a stab, and spread them apart (divergent) for stability. This is the usual choice because it avoids the ulnar nerve. Crossed wires (one medial, one lateral) for an unstable pattern: the medial wire goes through a small open incision so you see the medial epicondyle, with the nerve retracted so the drill cannot wind the tissue up.', 'A blind medial wire is the way the ulnar nerve is injured.'],
+        ['Test and finish', 'When the wires are in the far cortex, stress the fracture gently in both planes. If it moves, add a third wire or move one. Above-elbow back slab at 80 to 90 degrees of flexion. Check the fingers are well perfused.']
+      ),
       facts(
-        ['Set-up: supine, arm table; C-arm images without moving the arm; no tourniquet unless converting to open.', 'McRae ch. 24, set-up.'],
-        ['Traction two minutes, correct coronal shift, then flex with the thumb on the olecranon; rotate the image intensifier, not the limb, for the lateral view.', 'McRae ch. 24, closed reduction.'],
-        ['Stress the fracture after pinning; add a third wire if unstable.', 'McRae ch. 24, pinning.'],
-        ['Anterior approach exposes the median nerve and brachial artery; the lateral cutaneous nerve of the forearm is at risk at the lateral end.', 'McRae ch. 24, open reduction.']
+        ['Open reduction, anterior approach: transverse cut in the elbow crease, extended along the medial border of biceps or brachioradialis. Find the median nerve and brachial artery, which may be tented over the fracture. The lateral cutaneous nerve of the forearm is at risk at the lateral end.', 'McRae ch. 24, open reduction.'],
+        ['A proximal spike through brachialis and under the bicipital aponeurosis, with puckered skin, warns that the fracture may be irreducible by closed means.', 'McRae ch. 24, Fig. 24.8.']
       )
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch13', 'koval-hof6'], blocks: [
