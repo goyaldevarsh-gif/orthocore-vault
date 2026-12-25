@@ -30,6 +30,14 @@ import { traumaApproachE } from './trauma-approach-e';
 import { traumaApproachF } from './trauma-approach-f';
 import { traumaApproachG } from './trauma-approach-g';
 import { traumaApproachH } from './trauma-approach-h';
+import { traumaApproachI } from './trauma-approach-i';
+import { traumaApproachJ } from './trauma-approach-j';
+import { traumaApproachK } from './trauma-approach-k';
+import { traumaApproachL } from './trauma-approach-l';
+import { traumaApproachM } from './trauma-approach-m';
+import { traumaApproachN } from './trauma-approach-n';
+import { traumaApproachO } from './trauma-approach-o';
+import { traumaApproachP } from './trauma-approach-p';
 import { traumaSoftTissue, traumaNerveInjury } from './trauma-softtissue';
 import { traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar } from './trauma-spine';
 import { traumaPaedsKnee, traumaPaedsTibiaAnkle } from './trauma-paeds-c';
@@ -54,7 +62,7 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar, traumaSoftTissue, traumaNerveInjury, traumaNonunion, traumaInfection, traumaMalunion, traumaCrps, traumaVte, traumaWardMap, traumaClassLib, traumaAfter, traumaAnalgesia, traumaDuty, traumaApproachA, traumaApproachB, traumaApproachC, traumaApproachD, traumaApproachE,
   traumaApproachF,
   traumaApproachG,
-  traumaApproachH, traumaWound, traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails,
+  traumaApproachH, traumaApproachI, traumaApproachJ, traumaApproachK, traumaApproachL, traumaApproachM, traumaApproachN, traumaApproachO, traumaApproachP, traumaWound, traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior,
   traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation,
   traumaForearmRing, traumaBothBones, traumaMonteggia,
