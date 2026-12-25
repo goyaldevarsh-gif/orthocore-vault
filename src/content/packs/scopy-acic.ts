@@ -1,5 +1,5 @@
 import { KIM_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, sequence, table } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table } from './kit';
 
 const K26 = (f: string, pg: string) => KIM_FIG(26, 'Kim SJ, Shetty AA, Kim YS', f, pg);
 
@@ -96,6 +96,16 @@ export const scopyAcic = pack({
         ['3 months', 'Crutches stopped if walking is normal.'],
         ['1 year', 'MRI. Light exercise. Hard exercise after 2 years.']
       ], 'Source: Kim ch. 26, rehabilitation and follow-up.')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Small defect, one stage, back of the condyle, patella not everted', 'ACIC', 'Single under 8 cm² or several under 20 cm², deformity under 5°, no instability. Inventors’ chapter; no results given.'],
+        ['Small lesion, young patient', 'Microfracture', 'Simple and effective; worse for large or several lesions.'],
+        ['Large lesion, you accept a large incision', 'Membrane over microfracture (AMIC)', 'Good short and medium results; cannot reach the back of the condyle.'],
+        ['Under 55, defect 2 to 12 cm², two operations acceptable', 'Cell implant (ACI, MACI)', 'Biopsy, about 6 weeks of culture, then implantation.'],
+        ['Inflammatory arthritis, active inflammation, patellofemoral instability', 'None of the above yet', 'Exclusion for ACIC and cell implants.'],
+        ['ACIC against the others', 'Not settled', 'The chapter gives no outcome numbers, so compare each on its own evidence.']
+      ], 'Kim ch. 25 and 26.')
     ] }
   ]
 });

@@ -1,4 +1,4 @@
-import { cards, dodont, facts, fig, link, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 import { MEASURE_FIG as ME } from '../courtesy';
 
 const DEL = (ch: number, authors: string, f: string, pg: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${f}, p. ${pg}.`;
@@ -644,6 +644,16 @@ export const scopyBoneLoss = pack({
       fig('scopy-sh-so5_13', 'A Hill-Sachs lesion “A” inside the glenoid track is on-track and stable. Lesion “B” extends medially beyond the track and is off-track: a Bankart repair alone is not enough.', SO(5, '5.13')),
       fig('scopy-sh-so5_17', 'How to depict the glenoid track. a Width D of the contralateral glenoid and 0.83D. b The injured glenoid: 0.83D − d. c Posterior view of the humeral head: R is the medial margin of the cuff footprint, G is R shifted by the track width. This Hill-Sachs lesion is on-track.', SO(5, '5.17')),
       fig('scopy-sh-so5_18', 'Peripheral and central track: the most medial quarter of the track (orange zone) is the peripheral track. The remaining three quarters are the central track.', SO(5, '5.18'))
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Repeated or easy dislocations, apprehension below 75° abduction, or bone loss on X-ray', 'CT with 3D reformat', 'DeLee ch. 46. Plain films cannot measure glenoid loss.'],
+        ['Measuring the glenoid', 'Contralateral comparison', 'More reliable than the best-fit circle (Shoulderology ch. 5); say which method you used.'],
+        ['Glenoid loss at about 20% of length (28% of width)', 'Bankart alone is not enough', 'In Itoi’s study a coracoid graft restored the stability.'],
+        ['Hill-Sachs on-track', 'Track does not rule out Bankart alone', 'A small glenoid defect narrows the track, so measure both bones.'],
+        ['Off-track, or peripheral-track in a high-risk athlete', 'Bankart alone is not enough', 'What to add is not decided by the books on this page; see the track section.'],
+        ['Loss of 13.5 to 25% (sub-critical)', 'Not settled', 'Scores were worse, but these sources give no cut-off for changing the operation.']
+      ], 'DeLee ch. 44 and 46; Shoulderology ch. 5 (Itoi).')
     ] }
   ]
 });

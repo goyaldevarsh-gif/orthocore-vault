@@ -139,6 +139,16 @@ export const advNeckFemur = pack({
       otTips('Our summary from Campbell ch. 3 (failed hip surgery and revision).',
         ['Bring the old operation note', 'Head and taper sizes differ from maker to maker.'],
         ['Expect the dislocation risk of a revision', 'Large head or dual mobility ready.'])
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Not displaced', 'Screws or sliding screw', 'In the very frail, a replacement can be the safer single operation.'],
+        ['Displaced, young', 'Reduce exactly and fix, urgently', 'If it cannot be reduced closed, open it.'],
+        ['Displaced, old, walks outside with at most a stick, clear mind, expected to live on independently over 2 years', 'THR', 'NICE criteria; all must be met. The HEALTH trial showed no big gap to a half hip at 2 years.'],
+        ['Displaced, old, anything else', 'Cemented half hip', 'One-piece head is enough; side or front approach.'],
+        ['Worn hip, rheumatoid, or weeks old', 'THR', 'A metal head on bad cartilage hurts.'],
+        ['Dementia and displaced', 'Not settled', 'One small trial (60 patients) favoured dual mobility for dislocation; deaths and re-operations did not differ. Too small to decide.']
+      ], 'NICE CG124; AAOS 2021; Apley ch. 30; Campbell ch. 3; HEALTH 2019. Same as the page, in one place.')
     ] }
   ]
 });
