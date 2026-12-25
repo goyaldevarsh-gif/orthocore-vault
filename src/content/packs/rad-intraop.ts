@@ -166,3 +166,77 @@ export const radRadiationSafety = pack({
     ] }
   ]
 });
+
+export const radPelvisFluoro = pack({
+  id: 'rad-pelvis-fluoro-guide', title: 'Pelvis and Sacrum in Theatre: AP, Inlet, Outlet, Lateral and Rollover Views', place: 'radFluoro', updated: '2026-12-25',
+  summary: 'The five fluoroscopic views for iliosacral screw fixation: what makes each true, what it shows, the safe zone on the sacral lateral, the rollover view, sacral dysmorphism, and positioning and set-up tips',
+  aliases: ['iliosacral screw fluoroscopy', 'inlet outlet pelvis', 'sacral lateral view', 'rollover view pelvis', 'sacral dysmorphism', 'pelvic inlet 25 degrees', 'pelvic outlet 60 degrees', 'safe zone S1', 'pelvic ring fluoroscopy', 'judet views', 'supine or prone pelvis', 'alar slope'],
+  badges: ['Tips and Tricks ch. 12', 'Courtesy: Marecek'],
+  basis: 'Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (2018), chapter 12 (Iliosacral screws; GS Marecek) with chapter 13 for the preoperative views',
+  tagline: 'Four true views and one tangent view. Check each one is true before you trust it, and mark the C-arm position on the floor.',
+  stats: [
+    ['25° / 60°', 'Inlet and outlet tilt that give truer views than the traditional 45° each', 'info', 'Tips and Tricks ch. 12, citing Ricci 2010.'],
+    ['~15°', 'Rollover (rollback) view: tangent to the outer table of the ilium, about 15° from vertical', 'info', 'Tips and Tricks ch. 12.']
+  ],
+  look: [
+    ['True AP: the coccyx tip lines up with the top of the pubic symphysis.', 'Tips and Tricks ch. 12.'],
+    ['True outlet: spinous processes line up with the pubic symphysis. True sacral lateral: both greater sciatic notches overlap.', 'Tips and Tricks ch. 12.'],
+    ['True inlet: the beam is parallel to the front of the sacral segment you want; the sacral promontory and the upper segment lie on one line.', 'Tips and Tricks ch. 12.']
+  ],
+  act: [
+    ['Plan from the CT: its sagittal reformat estimates the inlet and outlet angle. Reformat in the plane of the sacrum, because axial cuts underestimate the safe room.', 'Tips and Tricks ch. 12.'],
+    ['Mark the C-arm beam and its wheels on the floor for the inlet and outlet views, so the views are the same every time.', 'Tips and Tricks ch. 12.'],
+    ['Avoid nitrous oxide: gas in the bowel obscures bone detail.', 'Tips and Tricks ch. 12.']
+  ],
+  flags: [['Sacral dysmorphism (failed segmentation at L5-S1): sacral-style screws cannot be placed safely in S1, but S2 has more room. Check the outlet view and the CT before choosing the screw.', 'Tips and Tricks ch. 12.']],
+  numbers: ['Inlet 25° caudal, outlet 60° cranial (more accurate than 45° each)', 'Rollover about 15° from vertical'],
+  key: [
+    ['Inlet shows front-back displacement and rotation of the hemipelvis, and the alar slope: the indentation is the front limit of a safe S1 screw.', 'Tips and Tricks ch. 12.'],
+    ['Outlet shows up-down displacement (and, from the shape of the obturator foramina, flexion-extension) and puts the sacral tunnel exits en face. Check the lateral borders of the tunnels on it.', 'Tips and Tricks ch. 12.'],
+    ['True sacral lateral shows the safe zone: below the ala, behind the front cortex of the sacrum and above the roof of the S1 tunnel. Take a lateral when the drill reaches the lateral border of the tunnel.', 'Tips and Tricks ch. 12.'],
+    ['Rollover view tells you when a washer or screw head is flush on the ilium, and whether a drill or wire has gone through the far ilium; it is also used to place the depth gauge.', 'Tips and Tricks ch. 12.']
+  ],
+  glance: [
+    cards('Which view, what it answers', ['Ruler', 'AP', 'Overall displacement and symmetry', 'info'], ['Ruler', 'Inlet', 'Front-back, rotation, alar slope', 'info'], ['Ruler', 'Outlet', 'Up-down, tunnel exits', 'info'], ['Target', 'Sacral lateral', 'Safe zone for S1 screw', 'warn']),
+    dodont(['Confirm each view is true before using it', 'Template the angles from the CT', 'Mark the C-arm and wheel position'], ['Trust an AP with the coccyx off the symphysis', 'Use axial CT alone for the safe zone', 'Give nitrous oxide'])
+  ],
+  mistakes: [
+    ['Reading an untrue inlet or outlet as a true one', 'Pelvic tilt and lordosis change the angle needed.', 'Template the angle from the sagittal CT and check the landmarks (Tips and Tricks ch. 12).'],
+    ['Passing the drill before the sacral lateral has been checked', 'The narrowest bone pathway is crossed after the drill tip is judged on the lateral.', 'Take a true lateral before passing the narrow point (Tips and Tricks ch. 12).'],
+    ['Placing an S1 transsacral screw in a dysmorphic sacrum', 'The ala slope is steep and there is little space.', 'Spot it on the outlet and CT, and change the start point or use S2 (Tips and Tricks ch. 12).']
+  ],
+  from: 'Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (Mamczak, Smith, Gardner, 2018), ch. 12 (Marecek GS)',
+  refs: ['tips-imaging-2018'],
+  verify: [
+    'Read: chapter 12 text (anatomy, five views, preoperative imaging, dysmorphism, positioning) and the headings of chapter 13. Chapters 13 to 16 were not read in full, and the figures from them are not used.',
+    'Chapter 13 gives inlet as 40 to 45° caudal and outlet as 15 to 40° cranial, varying with lordosis; chapter 12 gives 25° and 60° as more accurate than the traditional 45° tilts. The page quotes chapter 12 and notes the other.',
+    'Screw choice, trajectory and safety margins in millimetres are not in the pages read and are not given.',
+    'Positioning advice (supine, prone) is summarised only in one line.'
+  ],
+  parts: [
+    { id: 'views', title: 'The five views', blocks: [
+      quickFig('rad-fl-ap', 'AP fluoroscopic view of the pelvis. The coccyx tip is at the top of the pubic symphysis.', TIPS_FIG('12-1', '')),
+      quickFig('rad-fl-inlet', 'Inlet view: the sacral promontory and the upper sacral segment line up.', TIPS_FIG('12-3', '')),
+      quickFig('rad-fl-outlet', 'Outlet view: the lateral borders of the sacral tunnels slope towards the tunnel exits.', TIPS_FIG('12-5', ''))
+    ], more: [
+      quickFig('rad-fl-lateral', 'True sacral lateral: the greater sciatic notches overlap (white arrow); the iliac cortical densities mark the top of the safe zone (black arrows).', TIPS_FIG('12-7', '')),
+      quickFig('rad-fl-rollover', 'Rollover view of the left hemipelvis: the washer is flush with the outer cortex of the ilium.', TIPS_FIG('12-9', ''))
+    ] },
+    { id: 'plan', title: 'Plan before you start', blocks: [
+      facts(
+        ['Preoperative films: AP, inlet and outlet are essential. Judet views add information. All five views can be reformatted from the CT without loss of accuracy.', 'Tips and Tricks ch. 12.'],
+        ['Use a fully radiolucent table without central support (OSI or Jackson type) so the C-arm can move freely.', 'Tips and Tricks ch. 12.'],
+        ['Supine suits anterior ring work, external fixation or a medullary ramus screw and is easier in polytrauma; put a soft support under the sacrum. Prone suits open posterior ring reduction or lumbopelvic fixation; keep the ASIS and crest free of the chest rolls.', 'Tips and Tricks ch. 12.']
+      ),
+      link('/topic/rad-carm-guide', 'The C-arm: parts, centring and movements')
+    ], more: [] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Judging displacement of the hemipelvis', 'Inlet for front-back and rotation; outlet for up-down.', 'Tips and Tricks ch. 12.'],
+        ['Is the wire or drill in the safe zone?', 'True sacral lateral, with outlet for the lateral tunnel border.', 'Tips and Tricks ch. 12.'],
+        ['Is the screw head flush, or has the wire come out the far ilium?', 'Rollover view.', 'Tips and Tricks ch. 12.'],
+        ['Odd sacral shape on the outlet', 'Suspect dysmorphism; check CT before the screw.', 'Tips and Tricks ch. 12.']
+      ], 'Tips and Tricks ch. 12.')
+    ] }
+  ]
+});
