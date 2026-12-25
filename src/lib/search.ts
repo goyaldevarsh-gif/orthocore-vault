@@ -23,6 +23,8 @@ const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\
 
 /** Short forms and everyday names of the tools. The title already counts. */
 export const TOOL_NAMES: Record<string, string[]> = {
+  rcri: ['rcri', 'cardiac risk', 'revised cardiac risk', 'lee index'],
+  compartment: ['delta p', 'compartment pressure', 'perfusion pressure', 'compartment pressure difference'],
   nhfs: ['nhfs', 'nottingham hip fracture score', 'hip fracture mortality', 'nof score'],
   xray: ['xray measure', 'measure xray', 'xray tool', 'angle measure', 'hka', 'mldfa', 'mpta', 'jlca', 'templating tool', 'tibial slope', 'ce angle', 'wiberg', 'tonnis angle', 'neck shaft angle', 'mechanical axis', 'upload xray', 'measure angle'],
   'snyder-slap': ['slap', 'slap lesion', 'slap types', 'superior labrum', 'biceps anchor'], 'kim-posterior-labrum': ['kim lesion', 'posterior labrum', 'back labral tear'], 'neviaser-stages': ['frozen shoulder', 'adhesive capsulitis', 'stiff shoulder stages'], goutallier: ['fatty infiltration', 'cuff fat', 'muscle fat grade'], 'lafosse-subscap': ['subscapularis tear', 'subscap tear', 'lafosse'], 'isis-score': ['isis', 'instability severity index', 'bankart recurrence', 'latarjet or bankart'], 'load-and-shift': ['load shift', 'shoulder translation'], 'laprade-root': ['root tear', 'meniscal root', 'medial root'], 'forkel-petersen-root': ['lateral root tear', 'lateral meniscal root'], 'watanabe-discoid': ['discoid types', 'wrisberg'], 'posterior-drawer-grade': ['pcl grade', 'posterior drawer', 'pcl laxity'],
@@ -231,9 +233,25 @@ Object.assign(SYNONYMS, {
   prophylaxis: ['vte', 'thromboprophylaxis'], thromboprophylaxis: ['vte'], clot: ['vte', 'clots'], clots: ['vte'], 'blood thinner': ['vte'], aspirin: ['vte'], 'uric acid': ['gout'], urate: ['gout'], 'drug holiday': ['osteoporosis', 'bisphosphonate'], bisphosphonate: ['osteoporosis'], zoledronate: ['osteoporosis'], zoledronic: ['osteoporosis', 'zoledronic'], 'zoledronic acid': ['osteoporosis', 'bisphosphonate'], 'periprosthetic joint infection': ['pji', 'prosthetic joint infection'], 'prosthetic joint infection': ['pji'], periprosthetic: ['pji', 'periprosthetic'], denosumab: ['osteoporosis'], dexa: ['dxa'],
   tunnel: ['acl reconstruction', 'tunnels'], graft: ['acl reconstruction', 'graft'], bankart: ['instability', 'bankart'], dislocation: ['instability', 'dislocation'], 'union time': ['union', 'healing'], healing: ['union', 'healing'], duration: ['weeks', 'duration']
 });
+// Symptoms, Hinglish and everyday phrases -> the page that explains them (second regression set).
+Object.assign(SYNONYMS, {
+  locks: ['meniscus', 'locked knee', 'loose body'], locking: ['meniscus', 'locked knee', 'loose body'], locked: ['meniscus', 'locked knee', 'loose body'],
+  'pops out': ['instability', 'dislocation'], 'popped out': ['instability', 'dislocation'], 'pop out': ['instability', 'dislocation'],
+  'behind the heel': ['achilles'], 'back of the heel': ['achilles'], 'outside of the elbow': ['tennis elbow', 'epicondylitis'], 'outer elbow': ['tennis elbow', 'epicondylitis'], 'inside elbow': ['golfer', 'epicondylitis', 'ucl'], 'inner elbow': ['golfer', 'epicondylitis', 'ucl'],
+  'outside elbow': ['tennis elbow', 'epicondylitis'], 'lateral elbow': ['tennis elbow', 'epicondylitis'], 'painful hip child': ['kocher', 'septic hip', 'child hip'], 'fever hip child': ['kocher', 'septic hip'], 'classify open fractures': ['gustilo', 'open fracture'], 'classify open fracture': ['gustilo', 'open fracture'],
+  'numb fingers': ['carpal tunnel', 'nerve injury'], 'tingling fingers': ['carpal tunnel', 'nerve injury'], 'painful hip in child': ['kocher', 'septic hip', 'child hip'], 'wound discharge': ['pji', 'infection', 'periprosthetic'], discharging: ['pji', 'infection'],
+  'wont settle': ['painful knee or hip replacement'], shin: ['stress fracture', 'tibial shaft'], 'big toe': ['gout'], 'pop in the calf': ['achilles tendon rupture'], 'sudden pop': ['achilles tendon rupture', 'acl'],
+  'open fractures': ['open fracture', 'gustilo'], 'type 3 open': ['open fracture', 'gustilo'], pe: ['pulmonary embolism', 'vte'],
+  orif: ['fixation principles', 'plates', 'screws'], mipo: ['plates', 'fixation principles'], 'metal on metal': ['bearings', 'tribology'], tumour: ['bone lesion'], tumor: ['bone lesion'], splint: ['backslab', 'thomas', 'casts'], 'splint technique': ['backslab', 'casts'],
+  'anterior cruciate': ['acl'], 'posterior cruciate': ['pcl'], 'remove sutures': ['after fracture surgery'], 'suture removal': ['after fracture surgery'], stitches: ['after fracture surgery'], discharge: ['ready to go home', 'infection'], 'discharge criteria': ['ready to go home'],
+  dysplastic: ['special hips', 'crowe', 'dysplasia'], dysplasia: ['special hips', 'crowe', 'hartofilakidis'], polytrauma: ['shock', 'lethal triad', 'primary survey', 'secondary and tertiary survey'], 'damage control': ['shock', 'lethal triad'],
+  gathiya: ['gout', 'rheumatoid', 'osteoarthritis'], haddi: ['fracture', 'bone'], judi: ['nonunion'], 'nahi judi': ['nonunion'], moch: ['ankle sprain', 'sprain'], 'ankle twist': ['ankle sprain'], twisted: ['sprain', 'ankle sprain'],
+  jamna: ['vte', 'clots'], jam: ['vte'], thakka: ['vte', 'clots'], tootti: ['fracture'], tooti: ['fracture'], toota: ['fracture'], 'beh raha': ['bleeding', 'shock'], kamzor: ['osteoporosis'], cancer: ['bone lesion', 'mirels', 'sins', 'metastasis'], bistar: ['bedridden'], dekhbhal: ['care'],
+});
+
 
 /** Filler words: dropped when other words are present, so "wrist pain" or "kamar dard" are not blocked by them. */
-const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'timing', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye']);
+const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'timing', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye', 'karte', 'hain', 'lagate', 'lagana', 'lagao', 'lagaye', 'picture', 'pictures', 'image', 'images', 'diagram', 'figure', 'showing', 'photo', 'online', 'viva', 'please', 'wont', 'settle', 'that', 'show', 'tell', 'need', 'want', 'notes', 'note', 'short', 'answer', 'answers', 'chart', 'tool', 'calculate', 'define', 'open', 'page', 'topic']);
 
 /** Edit distance (insert, delete, replace, swap of neighbours) with an early exit once it exceeds `max`. */
 function within(a: string, b: string, max: number): boolean {
@@ -296,6 +314,7 @@ function scoreUnitRaw(d: Doc, unit: string, phrase: boolean): number {
   }
   const near = typoWords(unit);
   if (near) {
+    if ([...near].some((w) => hasWord(d.tn, w))) return 12;
     if (d.pw.some((w) => near.has(w))) return 3;
     if (d.sw.some((w) => near.has(w))) return 1;
   }
@@ -312,7 +331,14 @@ function typoWords(unit: string): Set<string> | null {
   let out: Set<string> | null = null;
   if (budget) {
     allWords ??= new Set(docs!.flatMap((d) => [...d.pw, ...d.sw]));
-    if (!allWords.has(unit)) { const s = new Set<string>(); for (const w of allWords) if (within(w, unit, budget)) s.add(w); out = s.size ? s : null; }
+    if (!allWords.has(unit)) {
+      // spelt as it sounds: scafoid -> scaphoid, cardiak -> cardiac
+      const sounds = [unit.replace(/f/g, 'ph'), unit.replace(/ph/g, 'f'), unit.replace(/k/g, 'c'), unit.replace(/c(?![he])/g, 'k'), unit.replace(/(.)\1/g, '$1'), unit.replace(/ie/g, 'ei'), unit.replace(/ei/g, 'ie')].filter((x) => x !== unit && allWords!.has(x));
+      let s = new Set<string>(sounds);
+      // a typo rarely changes the first letter, and the nearest words are the likely ones
+      if (!s.size) for (let b = 1; b <= budget && !s.size; b++) for (const w of allWords) if (w[0] === unit[0] && within(w, unit, b)) s.add(w);
+      out = s.size ? s : null;
+    }
   }
   if (nearCache.size > 500) nearCache.clear();
   nearCache.set(unit, out);
@@ -335,17 +361,33 @@ function splitCompound(w: string): string[] {
   return [w];
 }
 
-export function queryUnits(q: string): Unit[] {
-  const words = norm(q).split(' ').filter(Boolean).flatMap(splitCompound);
+const GLUE = new Set(['the', 'of', 'a', 'an', 'in', 'on', 'at', 'to', 'and', 'for', 'with']);
+let gluelessKeys: Map<string, string> | undefined;
+function takePhrases(words: string[], find: (key: string) => string | undefined): Unit[] {
   const units: Unit[] = [];
   for (let i = 0; i < words.length;) {
     let took = 0;
     for (const n of [3, 2]) {
-      const key = words.slice(i, i + n).join(' ');
-      if (i + n <= words.length && SYNONYMS[key]) { units.push({ text: key, phrase: true }); took = n; break; }
+      const key = i + n <= words.length ? find(words.slice(i, i + n).join(' ')) : undefined;
+      if (key) { units.push({ text: key, phrase: true }); took = n; break; }
     }
     if (!took) { units.push({ text: words[i], phrase: false }); took = 1; }
     i += took;
+  }
+  return units;
+}
+
+export function queryUnits(q: string): Unit[] {
+  const words = norm(q).replace(/\b(exam|viva) answers?\b/g, ' ').split(' ').filter(Boolean).flatMap(splitCompound);
+  let units = takePhrases(words, (k) => (SYNONYMS[k] ? k : undefined));
+  if (!units.some((u) => u.phrase)) {
+    // "pain on the outside of the elbow": the little words may be in the way of a known phrase
+    const bare = words.filter((w) => !GLUE.has(w));
+    if (bare.length < words.length) {
+      gluelessKeys ??= new Map(Object.keys(SYNONYMS).filter((k) => k.includes(' ')).map((k) => [k.split(' ').filter((w) => !GLUE.has(w)).join(' '), k]));
+      const u2 = takePhrases(bare, (k) => gluelessKeys!.get(k));
+      if (u2.some((u) => u.phrase)) units = u2;
+    }
   }
   const kept = units.filter((u) => u.phrase || !FILLER.has(u.text));
   return kept.length ? kept : units;
