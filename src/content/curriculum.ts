@@ -733,7 +733,9 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('rad-fluoro-core', 'Fluoroscopic views by region', [
       ['rad-t-pelvis-fluoro', 'Pelvis and sacrum: AP, inlet, outlet, lateral, rollover', 'True-view landmarks and the S1 safe zone', 'rad-pelvis-fluoro-guide'],
-      ['rad-t-hip-fluoro', 'Hip and proximal femur: AP, standard and rollover lateral', 'Screw inside the head on every view; positions and trade-offs', 'rad-hip-fluoro-guide']
+      ['rad-t-hip-fluoro', 'Hip and proximal femur: AP, standard and rollover lateral', 'Screw inside the head on every view; positions and trade-offs', 'rad-hip-fluoro-guide'],
+      ['rad-t-plateau-fluoro', 'Tibial plateau: AP, 10° caudal tilt, modified laterals', 'Profile the medial or lateral plateau; keep the beam clear', 'rad-plateau-fluoro-guide'],
+      ['rad-t-calcaneus-fluoro', 'Calcaneus: lateral, Harris axial, AP and Broden views', 'What each view shows and how to set up', 'rad-calcaneus-fluoro-guide']
     ])
   ] },
   { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [
