@@ -57,7 +57,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 9 * 1024 * 1024,
         // App code and all text is precached, so every topic works offline. Figures are NOT part of an
         // update: with hundreds of them, one failed download on a phone blocked the whole new version.
         // They are cached when seen, and lib/offline.ts saves the rest quietly in the background.
