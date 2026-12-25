@@ -1,5 +1,5 @@
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { useEffect, useLayoutEffect } from 'react';
 import { Icon } from './Icon';
 import { MenuButton, MenuDrawer, Sidebar, useSidebarOpen } from './Menu';
 import { updateNow, useUpdateReady } from '../lib/update';
@@ -13,12 +13,28 @@ import { startTeam } from '../lib/team';
  */
 export function Shell() {
   const nav = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
+  const navType = useNavigationType();
   const home = pathname === '/' || pathname === '/old-home' || pathname === '/welcome';
   const ready = useUpdateReady();
   const side = useSidebarOpen() && pathname !== '/welcome';
   useEffect(() => { startTeam(); }, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // Back/forward returns to the same spot on the page; a new page starts at the top.
+  useLayoutEffect(() => {
+    let last = window.scrollY;
+    const track = () => { last = window.scrollY; };
+    const save = () => { try { sessionStorage.setItem(`ocv-scroll:${key}`, String(last)); } catch { /* private mode */ } };
+    addEventListener('scroll', track, { passive: true });
+    const back = navType === 'POP' ? Number(sessionStorage.getItem(`ocv-scroll:${key}`) || 0) : 0;
+    window.scrollTo(0, back);
+    // Content (images, parts) can still be laying out: retry briefly until the page is tall enough.
+    let tries = 0;
+    const t = back > 0 ? setInterval(() => {
+      if (Math.abs(window.scrollY - back) < 4 || ++tries > 12) { clearInterval(t); return; }
+      window.scrollTo(0, back);
+    }, 100) : undefined;
+    return () => { removeEventListener('scroll', track); save(); if (t) clearInterval(t); };
+  }, [key, navType]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); nav('/search'); }
