@@ -67,7 +67,43 @@ export const cervicalRows: Row[] = [
     judge: (x) => (x > 5 ? warn('More than 5 to 6 mm is a high risk of non-union.') : ok('Under 5 mm.')) }
 ];
 
+export const shoulderRows: Row[] = [
+  { id: 'csa', label: 'Critical shoulder angle', unit: '°', step: 0.5, hint: 'True AP film: glenoid margin line, and a line from the lower glenoid rim to the outer edge of the acromion.',
+    judge: (x) => (x > 38.6 ? warn('Above the normal range (26.8 to 38.6°, mean 33.1°). Cuff tears average 38°.') : x < 26.8 ? warn('Below the normal range. Osteoarthritis averages 28.1° (range 18.6 to 35.8°).') : ok('Inside the normal range of 26.8 to 38.6°.')) },
+  { id: 'ai', label: 'Acromial index (GA divided by GH)', unit: '', step: 0.01, hint: 'GA: glenoid line to the lateral acromion. GH: glenoid line to the lateral humerus. True AP film.',
+    judge: (x) => (x > 0.7 ? warn('More than one SD above the normal mean of 0.64 ± 0.06. Full-thickness cuff tears average 0.73 ± 0.06.') : ok('Near the normal mean of 0.64 ± 0.06. In osteoarthritis the value is 0.60 ± 0.08, but a flat head can raise it falsely.')) },
+  { id: 'nsa', label: 'Humeral neck-shaft angle', unit: '°', step: 1, hint: 'True AP of the glenohumeral joint.',
+    judge: (x) => (x < 136 || x > 144 ? warn('Outside the normal range of 136 to 144° (average 140°).') : ok('Inside the normal range of 136 to 144°.')) },
+  { id: 'ver', label: 'Glenoid retroversion on CT (positive = retroverted)', unit: '°', step: 1, hint: 'Mid-glenoid axial cut, scapular axis method.',
+    judge: (x) => (x > 8 ? warn('More than 8° of retroversion. Normal on CT is 0 to 8° of retroversion.') : x < 0 ? warn('Anteverted. Normal on CT is 0 to 8° of retroversion.') : ok('Inside the normal CT range of 0 to 8° retroversion.')) },
+  { id: 'defect', label: 'Glenoid defect, as % of the glenoid length', unit: '%', step: 1, hint: 'En-face oblique sagittal CT, compared with the uninjured side.',
+    judge: (x) => (x >= 20 ? op('At or above the critical size: 20% of the length (25% of the width, about 6 mm). It predicts recurrent dislocation and failure of Bankart repair.') : ok('Below the critical 20% of glenoid length. Read it with the clinical picture.')) }
+];
+
+export const elbowRows: Row[] = [
+  { id: 'baum', label: 'Baumann angle (child, AP film)', unit: '°', step: 1, hint: 'Capitellar physis line against the long axis of the humerus.',
+    judge: (x) => (x < 64 || x > 81 ? warn('Outside the normal range of 64 to 81° (mean 72°, SD 4°).') : x > 75 ? warn('Inside the normal range, but after reduction an angle above 75° denotes varus malposition.') : ok('Inside the normal range (usually 70 to 75° after a good reduction).')) },
+  { id: 'baumdiff', label: 'Baumann angle: difference from the other elbow', unit: '°', step: 1, hint: 'Compare with the uninjured side.',
+    judge: (x) => (Math.abs(x) > 5 ? op('A deviation of more than 5° is regarded as unacceptable after a fracture.') : ok('Within 5° of the other side.')) },
+  { id: 'mee', label: 'Medial epicondylar epiphyseal angle', unit: '°', step: 1, hint: 'Long axis of the humerus against the medial epicondylar physis line. AP film.',
+    judge: (x) => (x < 34 || x > 42 ? warn('Outside 34 to 42°, the range with good results after supracondylar fracture reduction (mean 38.2°).') : ok('Inside 34 to 42°.')) },
+  { id: 'eff', label: 'Joint fluid on ultrasound, front of the extended elbow', unit: 'mm', step: 0.5, hint: 'Space between capsule and bone at trochlea and capitellum.',
+    judge: (x) => (x > 2 ? warn('More than 2 mm in front of the extended elbow is a high probability of effusion or synovitis.') : ok('2 mm or less.')) }
+];
+
 export const RADIOLOGY_CALCULATORS: Calculator[] = [
+  rangeCalc({
+    id: 'rad-shoulder-check', title: 'Shoulder films and CT: measures against the printed limits', sub: 'Critical shoulder angle, acromial index, neck-shaft angle, glenoid version and bone loss', topic: 'rad-shoulder-measures-guide', rows: shoulderRows,
+    refs: ['rad-meas-8'], caveat: 'Rotation of the arm or the scapula changes these numbers. Use a true AP film. Leave a row empty if you did not measure it.',
+    check: ['Read in Measurements ch. 8 (pdf = printed + 8): critical shoulder angle 8.13 (mean 33.1°, 26.8 to 38.6°; cuff tear 38°; osteoarthritis 28.1°), acromial index 8.17 (0.64, cuff tear 0.73, OA 0.60), humeral neck-shaft angle 8.14 (140°, 136 to 144°), CT glenoid version 8.24 (0 to 8° retroversion), glenoid defect 8.27 (critical size 20% of length, 25% of width, about 6 mm).'],
+    figures: [{ src: 'figures/rad-sh-csa.webp', caption: 'Critical shoulder angle.', credit: MEASURE_FIG('8.24', '269') }]
+  }),
+  rangeCalc({
+    id: 'rad-elbow-check', title: 'Elbow films: Baumann, medial epicondylar angle and fluid', sub: 'For a child with a supracondylar fracture and for an effusion', topic: 'rad-elbow-lines-guide', rows: elbowRows,
+    refs: ['rad-meas-9'], caveat: 'Needs a true AP or true lateral film. Compare with the other elbow when you can.',
+    check: ['Read in Measurements ch. 9 (pdf = printed + 8): Baumann angle 9.11 (mean 72°, SD 4°, range 64 to 81°; difference over 5° from the other side unacceptable; over 75° after reduction denotes varus), medial epicondylar epiphyseal angle 9.12 (mean 38.2°, good results between 34 and 42°), effusion 9.17 (over 2 mm in front on ultrasound).'],
+    figures: [{ src: 'figures/rad-el-baumann.webp', caption: 'Baumann angle: capitellar physis against the humeral shaft.', credit: MEASURE_FIG('9.13', '319') }]
+  }),
   rangeCalc({
     id: 'rad-cervical-check', title: 'Cervical spine: craniocervical and trauma measures', sub: 'Type in what you measured; each is checked against the printed limit', topic: 'rad-craniocervical-guide', sex: true, rows: cervicalRows,
     refs: ['rad-meas-6'], caveat: 'A measure you leave blank is not checked. Cut-offs depend on landmark and film type; CT and radiograph values differ.',
