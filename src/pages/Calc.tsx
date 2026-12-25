@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { RefLink } from '../components/Blocks';
 import { Icon } from '../components/Icon';
+import { TermsBox } from '../components/TermsBox';
 import { PageHead } from '../components/ui';
 import { ZoomFigure } from '../components/Interactive';
 import { CALC_MAP, type Field, type Values } from '../content/calculators';
@@ -58,6 +59,7 @@ export function CalcPage() {
   return (
     <div className="page">
       <PageHead eyebrow="Clinical tool" title={c.title} sub={c.sub} />
+      <TermsBox content={c} />
       {c.figures?.map((f) => <ZoomFigure key={f.src} src={f.src} caption={f.caption} credit={f.credit} />)}
       <div className="tool">{shown.map((f) => <FieldView key={f.id} f={f} v={v} set={set} />)}</div>
       <div className={`flow-result tone-${r?.tone ?? 'ok'}${r ? '' : ' pending'}`} aria-live="polite">

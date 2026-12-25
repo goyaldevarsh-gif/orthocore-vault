@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { RefLink } from '../components/Blocks';
+import { TermsBox } from '../components/TermsBox';
 import { PageHead, RowLink } from '../components/ui';
 import { CLASSIFICATIONS, CLASSIFICATION_GROUPS, CLASSIFICATION_MAP, type ClsFigure } from '../content/classifications';
 import { TRAUMA_GROUPS } from '../content/classifications-trauma';
@@ -74,6 +75,7 @@ export function ClassificationPage() {
   return (
     <div className="page">
       <PageHead back eyebrow={`Classification · ${JOINT_LABEL[c.joint]}`} title={c.title} sub={c.sub} />
+      <TermsBox content={c} />
       {c.hook && <p className="cls-hook"><Icon name="Lightbulb" size={18} /><span><b>Remember</b> {c.hook}</span></p>}
       {c.figures?.map((f) => f.panels
         ? <PanelFigure key={f.src} fig={f} panelOf={(g) => panelOf(Math.min(g, n - 1))} sel={sel} onPick={(g) => setSel(Math.min(g, n - 1))} />

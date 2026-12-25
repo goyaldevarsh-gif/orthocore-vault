@@ -24,6 +24,7 @@ import { lastPart, markStarted, savePart } from '../lib/progress';
 import { reveal } from '../lib/reveal';
 import { NotWritten } from './Curriculum';
 import { StarPage, StarPart } from '../components/Stars';
+import { TermsBox } from '../components/TermsBox';
 
 
 const SEC_ICON: Record<string, string> = {
@@ -99,6 +100,7 @@ function QuickView({ topic }: { topic: Topic }) {
         {row('act', 'Do', 'Zap')}
         {row('flags', 'Red flags', 'TriangleAlert')}
       </div>
+      <TermsBox content={[topic.quickCard, pic]} />
       {pic && (pic.t === 'gapgrid' ? <GapGrid closed /> : <BlockView b={pic} />)}
       {card.basis && <p className="qsource"><b>Source:</b> {card.basis}</p>}
     </div>
@@ -240,7 +242,7 @@ export function TopicPage() {
               {!find && at > 0 && resume === here && <p className="resume-note"><span>You stopped here last time.</span><button type="button" className="linkbtn" onClick={() => go(0)}>Start from part 1</button></p>}
               <section key={sectionAnchor(part)} id={`s-${sectionAnchor(part)}`} className="part-body">
                 <h2><Icon name={SEC_ICON[part.kind] ?? 'FileText'} size={20} /> {sectionTitle(part)}<StarPart page={topic.id} anchor={sectionAnchor(part)} title={sectionTitle(part)} /></h2>
-                {part.kind === 'references' ? <References topic={topic} /> : <PartView blocks={visibleBlocks(part, 'detailed', true)} />}
+                {part.kind === 'references' ? <References topic={topic} /> : <><TermsBox content={visibleBlocks(part, 'detailed', true)} /><PartView blocks={visibleBlocks(part, 'detailed', true)} /></>}
                 {(part.kind === 'complications' || (part.kind === 'guide' && at === parts.length - 2)) && <Mistakes topic={topic} />}
               </section>
               {at === 0 && topic.keyPoints && (
