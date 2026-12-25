@@ -16,7 +16,7 @@ import { useStars } from '../lib/stars';
  * three plain links, one Ask AI box, the four groups as a simple list, and a round mic.
  * To swap the logo: change LOGO below.
  */
-const LOGO = './brand/mark-96.webp';
+const LOGO = './brand/mark.webp'; // 256px source: crisp on 3x phones at 44px (the 96px file was upscaled and looked soft)
 
 export default function PreviewHome() {
   const [profile] = useProfile();
