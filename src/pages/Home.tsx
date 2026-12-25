@@ -37,7 +37,7 @@ export function HomePage() {
       </header>
 
       {!typing && <h1 className="h4-brand">
-        <img src="./brand/mark-96.webp" alt="" width={56} height={56} />
+        <img src="./brand/mark.webp" alt="" width={56} height={56} />
         <span>OrthoCore <b>Vault</b></span>
       </h1>}
 
