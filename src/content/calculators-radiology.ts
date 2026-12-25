@@ -155,6 +155,21 @@ export const ankleRows: Row[] = [
     judge: (x) => (x >= 5 ? op('5 mm or more: a deltoid ligament tear widens the medial clear space.') : ok('Under 5 mm.')) }
 ];
 
+export const childFootRows: Row[] = [
+  { id: 'atca', label: 'AP talocalcaneal angle (Kite), weight-bearing', unit: '°', step: 1, hint: 'Midtalar line against midcalcaneal line on the AP view. Normal values change with age (30 to 50° in infancy, 20 to 40° after age 5).',
+    judge: (x) => (x < 15 ? op('Under 15°: in the range printed for clubfoot (CTEV).') : x > 40 ? warn('Over 40°: above the printed normal; hindfoot valgus increases this angle.') : ok('Inside the printed normal 15 to 40°.')) },
+  { id: 'atm1', label: 'AP talus to first metatarsal angle', unit: '°', step: 1, hint: 'Midtalar line against first metatarsal axis. The book gives this as an age-dependent angle.',
+    judge: (x) => (x < 0 ? op('Below 0°: in the range printed for clubfoot (the midtalar line passes lateral to the first metatarsal base).') : x > 20 ? warn('Over 20°: above the printed normal 0 to 20°.') : ok('Inside the printed normal 0 to 20°.')) },
+  { id: 'ltca-c', label: 'Lateral talocalcaneal angle, weight-bearing', unit: '°', step: 1, hint: 'Talar axis against the inferior calcaneal line.',
+    judge: (x) => (x < 25 ? op('Under 25°: in the range printed for clubfoot (the bones lie parallel in hindfoot varus).') : x > 45 ? warn('Over 45°: above the printed normal; seen in the valgus hindfoot of pes planus.') : ok('Inside the printed normal 25 to 45°.')) },
+  { id: 'tibcal', label: 'Lateral tibiocalcaneal angle', unit: '°', step: 1, hint: 'Tibial axis against the calcaneal axis; reads hindfoot equinus.',
+    judge: (x) => (x > 90 ? op('Over 90°: hindfoot equinus, the printed clubfoot range.') : x < 60 ? warn('Under 60°: below the printed normal 60 to 90° (calcaneus position).') : ok('Inside the printed normal 60 to 90°.')) },
+  { id: 'hva-c', label: 'Hallux valgus angle, child or adolescent (weight-bearing AP)', unit: '°', step: 1, hint: 'First metatarsal axis against the proximal phalanx axis.',
+    judge: (x) => (x > 15 ? op('Over 15°: pathological; consistent with hallux valgus in the adolescent.') : ok('15° or under (printed mean in typical children about 8°, SD 3°).')) },
+  { id: 'maa', label: 'Metatarsus adductus angle (weight-bearing AP)', unit: '°', step: 1, hint: 'Second metatarsal axis against the perpendicular to the midfoot line (the book’s method; Engel’s method runs 13 to 23°).',
+    judge: (x) => (x > 20 ? warn('Over 20°: above the printed normal 10 to 20°, suggestive of metatarsus adductus. The book notes the natural history is benign.') : ok('Not above the printed upper limit of 20°.')) }
+];
+
 export const footRows: Row[] = [
   { id: 'boe', label: 'Boehler’s angle (lateral calcaneum)', unit: '°', step: 1, hint: 'Anterior process peak to posterior facet peak, and posterior facet peak to the tuberosity peak.',
     judge: (x) => (x < 20 ? op('Under 20° usually indicates a compression fracture of the posterior facet.') : x < 22 || x > 48 ? warn('Outside the range of 22 to 48° printed for normal feet.') : ok('Inside 22 to 48° (mean about 32 to 33° in men and women).')) },
@@ -186,6 +201,12 @@ export const RADIOLOGY_CALCULATORS: Calculator[] = [
     refs: ['rad-meas-16'], caveat: 'Use weight-bearing films (except for a fresh fracture). The book prints no adult Meary angle; it is not included.',
     check: ['Read in Measurements ch. 16 (printed 642 and 655 to 662; pdf = printed + 4): Boehler 16.5 (under 20° compression; range 22 to 48° on p. 642), calcaneal pitch 16.6 (10 to 20°, under 10° planus, over 20° cavus), lateral talocalcaneal angle (30 to 50°, mean 35°), Philip-Fowler (44 to 69°, over 75° prominent tuberosity), 5th metatarsal base height 2.3 to 3.8 cm, hallux valgus angle 16.8 (under 15°), intermetatarsal angle 16.10 (under 10°, average 9°), DMAA 16.7 (under 10°, average 7°).'],
     figures: [{ src: 'figures/rad-ft-hva.webp', caption: 'Hallux valgus angle (a) and hallux interphalangeal angle (b).', credit: MEASURE_FIG('16.33', '661') }]
+  }),
+  rangeCalc({
+    id: 'rad-child-foot-check', title: 'Child’s foot: clubfoot angles, hallux valgus, metatarsus adductus', sub: 'AP and lateral talocalcaneal, tibiocalcaneal, hallux valgus and metatarsus adductus angles', topic: 'rad-child-foot-guide', rows: childFootRows,
+    refs: ['rad-meas-15'], caveat: 'Weight-bearing or simulated weight-bearing films. The AP talocalcaneal angle is unreliable in treated clubfoot because the talar neck is angled; the book says it is not a valid outcome measure. Judge flexibility of flatfoot clinically.',
+    check: ['Read in Measurements ch. 15 (printed 595 to 611; pdf = printed + 5 here): Table 15.1 normal and clubfoot values (AP talocalcaneal 15 to 40 / under 15, AP talus first metatarsal 0 to 20 / under 0, lateral talocalcaneal 25 to 45 / under 25, lateral tibiocalcaneal 60 to 90 / over 90), hallux valgus over 15 (mean 8° ± 3°), metatarsus adductus 10 to 20°. The text elsewhere gives other age values and a different sign convention for the talus-first metatarsal angle; Table 15.1 was used.'],
+    figures: [{ src: 'figures/rad-ch-ctev.webp', caption: 'Lateral and AP relationships in clubfoot.', credit: MEASURE_FIG('15.10', '611') }]
   }),
   rangeCalc({
     id: 'rad-sufe-check', title: 'Slipped epiphysis: Klein’s line, Southwick angle, neck-shaft angle', sub: 'For a limping adolescent with a suspected slip, and for coxa vara or valga', topic: 'rad-sufe-guide', rows: sufeRows,
