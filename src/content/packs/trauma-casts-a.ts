@@ -1,4 +1,4 @@
-import { MCRAE_FIG } from '../courtesy';
+import { MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, how, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(4, 'Closed management of fractures', fig, page);
@@ -7,8 +7,8 @@ export const traumaReduction = pack({
   id: 'trauma-reduction-guide', title: 'Closed Reduction: Reduce, Hold, Move', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'The four steps of a closed reduction, shown on a Colles fracture: disimpact, unlock, reduce with the hinge, hold',
   aliases: ['closed reduction', 'manipulation', 'reduce hold move', 'Colles reduction', 'disimpaction', 'periosteal hinge', 'cotton loader', 'distal radius reduction', 'fracture manipulation'],
-  badges: ['McRae ch. 4'],
-  basis: 'McRae 4e ch. 4 (Closed management of fractures: closed reduction)',
+  badges: ['Rockwood ch. 10', 'McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Closed management of fractures: closed reduction). Cross-checked against Rockwood and Green 10e ch. 10 (see the Rockwood section)',
   tagline: 'Reduce, hold, move. Know the deformity, undo it in reverse order, and hold it with the hinge.',
   stats: [
     ['Reduce–Hold–Move', 'The sequence for every fracture, open or closed', 'info', 'McRae ch. 4 opening statement.'],
@@ -46,8 +46,8 @@ export const traumaReduction = pack({
     ['Gripping frail skin on the back of the hand', 'Tears and degloving, especially in the elderly.', 'Hold the thumb and fingers as shown in Fig. 4.4A (McRae ch. 4).']
   ],
   from: 'McRae 4e ch. 4.',
-  refs: ['mcrae4-c4'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Only the Colles fracture is described in McRae as the worked example. Other fracture patterns are in their own pages.'],
+  refs: ['rg10-ch10', 'mcrae4-c4'],
+  verify: ['ATLS is not among our sources.', 'Only the Colles fracture is described in McRae as the worked example. Other fracture patterns are in their own pages.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'when', title: 'When to reduce', refs: ['mcrae4-c4'], blocks: [
       p('Many fractures are acceptable as they are. Reduce when the position is not acceptable.'),
@@ -72,6 +72,15 @@ export const traumaReduction = pack({
       fig('tr-red-disimpact', 'Disimpaction with traction, and a successful disimpaction.', C('4.2 and 4.3', '63')),
       warn('A reduction that is not held by this position is unstable and not suitable for closed management (McRae ch. 4).'),
       link('/topic/trauma-slab-upper-guide', 'Backslabs for the arm')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Three ways a cast holds a fracture', 'Three principles: use the intact soft tissue hinge, three-point fixation, and hydrostatic pressure', 'Reduce, hold with the hinge and moulding (McRae). Same idea'],
+        ['When the hinge fails', 'The hinge is likely intact in a transverse low-energy fracture of a younger patient; it is unlikely to be intact after high-energy injury, in older patients with thin periosteum, or with spiral, butterfly, segmental or comminuted patterns, and when the ends overlap', 'Page says an unstable reduction is not suitable for closed management. Rockwood gives the reasons'],
+        ['Holding unstable fractures', 'Cast treatment of unstable fractures is labour intensive; follow up closely until callus forms. If position slips, correct it without delay because soft tissue contracture makes late reduction harder. If the cast cannot hold position, think of surgery', 'Check and correct (step 5). No follow-up interval given'],
+        ['Fixing angulation later', 'Wedging: cut the cast at the fracture level, leave a 2 to 3 cm hinge on the side of the deformity and open the window. Rotation is hard to correct by cutting; often better to remove and reapply', 'Not covered on this page']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Specific reduction manoeuvres for each fracture (Rockwood describes them in the regional chapters, which are compared on the fracture pages).')
     ] }
   ]
 });
@@ -80,8 +89,8 @@ export const traumaSlabUpper = pack({
   id: 'trauma-slab-upper-guide', title: 'Backslabs for the Arm', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'U-slab for the humeral shaft, above-elbow slab, wrist (Colles) slab: what each is for, materials, steps and safety checks',
   aliases: ['U-slab', 'backslab', 'above elbow slab', 'Colles backslab', 'wrist slab', 'plaster of Paris', 'humeral shaft splint', 'coaptation splint', 'thumb spica', 'volar slab', 'how to apply a slab', 'stockinette'],
-  badges: ['McRae ch. 4'],
-  basis: 'McRae 4e ch. 4 (Backslabs, Table 4.1)',
+  badges: ['Rockwood ch. 10', 'McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Backslabs, Table 4.1). Cross-checked against Rockwood and Green 10e ch. 10 (see the Rockwood section)',
   tagline: 'A backslab is quick and safe in the acute phase. Prepare everything first: plaster sets in minutes.',
   stats: [
     ['8 layers', 'Plaster slab thickness for U-slab and above-elbow slab', 'info', 'McRae ch. 4: 15 cm wide, eight layers.'],
@@ -118,8 +127,8 @@ export const traumaSlabUpper = pack({
     ['Not repeating the X-ray', 'You do not know if the reduction held.', 'Repeat radiographs are mandatory after any cast or slab (McRae ch. 4).']
   ],
   from: 'McRae 4e ch. 4.',
-  refs: ['mcrae4-c4'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Hand and finger splints, taping and thumb spica technique are described in McRae ch. 13 and are not copied here.'],
+  refs: ['rg10-ch10', 'mcrae4-c4'],
+  verify: ['ATLS is not among our sources.', 'Hand and finger splints, taping and thumb spica technique are described in McRae ch. 13 and are not copied here.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'which', title: 'Which slab', refs: ['mcrae4-c4'], blocks: [
       table('Which slab for which injury', ['Slab', 'Common indications'], [
@@ -162,6 +171,16 @@ export const traumaSlabUpper = pack({
       ),
       warn('Time matters. The patient tires, the assistant tires, the fracture can slip, and the plaster cures within minutes (McRae ch. 4).'),
       link('/topic/trauma-reduction-guide', 'Closed reduction: reduce, hold, move')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Which slab for which fracture', 'Humeral shaft: lateral U slab. Elbow and forearm: posterior backslab. Distal radius and carpus: dorsal slab', 'Backslab wrist and U-slab described step by step'],
+        ['Padding', 'Stockinette, then synthetic wool applied distal to proximal with 50% overlap, bony prominences padded (Table 10-4)', 'Wool pad at the thumb base, stockinette folded back. Compatible'],
+        ['Stockinette length', 'Measure it to extend about 10 cm beyond the proposed cast length', 'Not stated for the upper limb; the leg slab page says 30 cm longer (McRae)'],
+        ['Swelling', 'If swelling is expected, use a slab, not a full cast; a full cast is rarely applied immediately after injury because of compartment syndrome', 'Slab first, full cast later. Same'],
+        ['After application', 'Check the joints above and below can move; get an X-ray; if there is swelling the cast should be cut; warn the patient of complications', 'Move elbow, fingers and thumb; check colour, refill and sensation; repeat radiographs mandatory. Same']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Rockwood gives no slab widths, layer counts or soaking time, so those numbers on this page rest on McRae only.')
     ] }
   ]
 });
@@ -170,8 +189,8 @@ export const traumaSlabLower = pack({
   id: 'trauma-slab-lower-guide', title: 'Backslabs for the Leg', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'Below-knee and above-knee slabs: stirrup, ankle in neutral, knee at 30 degrees, and why the Z-shape controls rotation',
   aliases: ['below knee backslab', 'above knee backslab', 'stirrup', 'ankle slab', 'tibial shaft splint', 'equinus', 'plantigrade', 'Z shape slab', 'knee 30 degrees', 'ankle fracture splint', 'tibial plateau splint'],
-  badges: ['McRae ch. 4'],
-  basis: 'McRae 4e ch. 4 (below-knee and above-knee backslabs, reinforcement)',
+  badges: ['Rockwood ch. 10', 'McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (below-knee and above-knee backslabs, reinforcement). Cross-checked against Rockwood and Green 10e ch. 10 (see the Rockwood section)',
   tagline: 'Ankle neutral. Knee bent to 30 degrees for tibial injuries. Do not lose the little toe.',
   stats: [
     ['Neutral', 'Ankle at 90 degrees, plantigrade', 'op', 'McRae ch. 4 key point: a neutral ankle shows the ankle is reduced and allows proper X-ray.'],
@@ -207,8 +226,8 @@ export const traumaSlabLower = pack({
     ['Treating a tibial shaft with a below-knee slab alone', 'The foot rotates and the soft tissues are under tension.', 'Above-knee in the Z-position: ankle neutral, knee 30 degrees (McRae ch. 4).']
   ],
   from: 'McRae 4e ch. 4.',
-  refs: ['mcrae4-c4'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Traction splints and skeletal traction are covered on their own pages.'],
+  refs: ['rg10-ch10', 'mcrae4-c4'],
+  verify: ['ATLS is not among our sources.', 'Traction splints and skeletal traction are covered on their own pages.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'bk', title: 'Below-knee slab', refs: ['mcrae4-c4'], blocks: [
       table('Backslab materials, leg', ['Slab', 'Slab width and layers', 'Stirrup', 'Bandage'], [
@@ -236,6 +255,16 @@ export const traumaSlabLower = pack({
       ),
       warn('The most common errors are rough exposed plaster behind the thigh and no support for the metatarsal heads (McRae ch. 4).'),
       link('/topic/trauma-full-cast-guide', 'Full casts and three-point moulding')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Backslab in the leg', 'Lower limb backslabs or dorsal slabs are applied to the posterior leg and calf to support the fracture until a full cast or surgery', 'Backslab to the metatarsal heads. Same'],
+        ['Ankle position', 'Below-knee cast: ankle at 90 degrees, foot plantigrade, from below the fibular neck to the metatarsal heads', 'Ankle neutral or 90 degrees, plantigrade. Same'],
+        ['Knee flexion', 'Long-leg cast: put on a below-knee cast, then flex the knee to about 10 degrees and add the thigh extension', 'Knee bent to 30 degrees for the above-knee slab (McRae), 5 to 20 degrees in the full cast (Handbook). Rockwood is in the lower range'],
+        ['Stockinette length', 'Measure it to extend about 10 cm beyond the proposed cast length', '30 cm longer than the limb (McRae). Differs'],
+        ['Peroneal nerve', 'Avoid pressure over the common peroneal nerve at the fibular neck, especially in a patellar-tendon-bearing cast', 'Do not lose the little toe; check toes. Fibular neck pressure is worth adding when you pad']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Rockwood gives no layer counts for lower limb slabs.')
     ] }
   ]
 });

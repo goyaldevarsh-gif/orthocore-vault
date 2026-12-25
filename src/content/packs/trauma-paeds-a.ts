@@ -8,8 +8,8 @@ export const traumaPaedsPrinciples = pack({
   id: 'trauma-paeds-principles-guide', title: 'Child Fractures: Growth Plate, Remodelling, Abuse', place: 'traumaPaedsPrinc', updated: '2026-12-24',
   summary: 'Paediatric fracture principles: physis, Salter-Harris and Peterson, torus and greenstick, remodelling, reading child X-rays, nerves and vessels, non-accidental injury, toddler fracture',
   aliases: ['paediatric fracture', 'child fracture', 'growth plate', 'physis', 'Salter-Harris', 'Peterson', 'Thurston Holland', 'torus fracture', 'buckle fracture', 'greenstick', 'plastic deformation', 'remodelling', 'Hueter-Volkmann', 'growth arrest', 'bony bar', 'Langenskiold', 'epiphysiodesis', 'non-accidental injury', 'child abuse', 'toddlers fracture', 'limping child', 'three-point moulding'],
-  badges: ['McRae ch. 23', 'Handbook ch. 42'],
-  basis: 'McRae 4e ch. 23 (Principles of paediatric trauma) and Handbook of Fractures 6e ch. 42',
+  badges: ['Rockwood children ch. 2', 'McRae ch. 23', 'Handbook ch. 42'],
+  basis: 'McRae 4e ch. 23 (Principles of paediatric trauma) and Handbook of Fractures 6e ch. 42. Cross-checked against Rockwood and Wilkins children 9e ch. 2 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A child is not a small adult: the growth plate is the weak link, bones bend before they break, and most fractures heal and remodel in a cast.',
   stats: [
     ['About 2%', 'Of physeal fractures end in premature growth arrest', 'info', 'McRae ch. 23, physeal injuries.'],
@@ -49,8 +49,8 @@ export const traumaPaedsPrinciples = pack({
     ['Reading a normal growth line as a fracture', 'Physes and ossific nuclei look like lucent lines.', 'Correlate with tenderness and use a radiograph atlas (McRae ch. 23).']
   ],
   from: 'McRae 4e ch. 23; Handbook of Fractures 6e ch. 42.',
-  refs: ['koval-hof6', 'mcrae4-c23'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 23 and Handbook of Fractures 6e ch. 42 were used. The time limit for manipulating physeal fractures is 5 days in McRae and 5 to 7 days in the Handbook; both are shown. The limping child table of McRae was not copied.'],
+  refs: ['rwc9-ch2', 'koval-hof6', 'mcrae4-c23'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 23 and Handbook of Fractures 6e ch. 42 were used. The time limit for manipulating physeal fractures is 5 days in McRae and 5 to 7 days in the Handbook; both are shown. The limping child table of McRae was not copied.', 'Rockwood and Wilkins children 9e ch. 2 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'physis', title: 'The growth plate', refs: ['mcrae4-c23', 'koval-hof6'], blocks: [
       quickFig('tr-pd-sh', 'Salter-Harris classification of physeal fractures, types I to VI.', P('23.3', '563')),
@@ -131,6 +131,17 @@ export const traumaPaedsPrinciples = pack({
         ['Any suspicion means the child is kept in hospital under supervision while senior and specialist help is sought; metabolic or bone disease should never be assumed without investigation.', 'McRae ch. 23, non-accidental injury.'],
         ['Handbook: a skeletal survey helps in suspected abuse or multiple trauma.', 'Handbook ch. 42.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch2', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Remodelling rate', 'Distal radius can correct about one degree a month. Correction is better if the child is younger, the fracture is close to the physis and the angulation lies in the plane of joint movement', 'About 1 degree a month; poor for rotation. Same'],
+        ['What does not remodel', 'Angulation out of the plane of motion (for example cubitus varus after a supracondylar fracture) and rotational deformity usually do not correct', 'Poor for rotation. Same'],
+        ['Open physis needed', 'Efficient remodelling needs an open growth plate', 'Not stated'],
+        ['Salter-Harris', 'Five types (Poland types I to III, Aitken, Salter and Harris added type V), still the standard classification', 'Salter-Harris with Peterson. Same'],
+        ['Physeal bar and resection', 'Arrests over 25% of the physeal surface are unlikely to resume growth after resection; under 10% have a better outlook. Two years of growth left is not a good enough rule alone; decide on growth remaining and the extent together', 'Excise a bar under 30% with over 2 years of growth left (Handbook and McRae). Rockwood is stricter on extent (25%) and says the 2-year rule alone is inadequate'],
+        ['Which physis', 'Resection works less well in the distal femur and less often in the proximal humerus and femur (hard to expose); the distal tibia does better', 'Not stated']
+      ], RWC9_CH(2, 'The Injured Immature Skeleton', 'Rathjen KE, Kim HKW, Alman BA')),
+      warn('Not compared: Time limit for manipulating a physeal fracture (5 or 5 to 7 days on the page) was not found in this chapter; non-accidental injury (Rockwood children ch. 6) was not compared.')
     ] }
   ]
 });
@@ -256,8 +267,8 @@ export const traumaPaedsElbowOther = pack({
   id: 'trauma-paeds-elbow-guide', title: 'Child Elbow: Condyle, Epicondyle, Radial Neck, Dislocation', place: 'traumaPaedsElbow', updated: '2026-12-24',
   summary: 'Child elbow beyond supracondylar: lateral condyle (Weiss), medial condyle and epicondyle, incarcerated epicondyle and Roberts manoeuvre, elbow dislocation, olecranon, radial head and neck, Metaizeau',
   aliases: ['lateral condyle fracture', 'Weiss', 'medial epicondyle fracture', 'incarcerated medial epicondyle', 'Roberts manoeuvre', 'radial neck fracture', 'Metaizeau', 'radial head child', 'olecranon child', 'elbow dislocation child', 'internal oblique view', 'fish tail', 'lateral bump', 'Monteggia child', 'Galeazzi child'],
-  badges: ['McRae ch. 24', 'Handbook ch. 44'],
-  basis: 'McRae 4e ch. 24 (Elbow, Forearm) and Handbook of Fractures 6e ch. 44',
+  badges: ['Rockwood children ch. 16', 'McRae ch. 24', 'Handbook ch. 44'],
+  basis: 'McRae 4e ch. 24 (Elbow, Forearm) and Handbook of Fractures 6e ch. 44. Cross-checked against Rockwood and Wilkins children 9e ch. 16 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Lateral condyle fractures are easy to miss and cause the trouble: if the gap is over 2 mm, fix it. Count the ossification centres before you call a medial epicondyle absent.',
   stats: [
     ['15%', 'Of child elbow fractures are lateral condyle (Handbook: 17% of distal humerus fractures)', 'info', 'McRae ch. 24; Handbook ch. 44.'],
@@ -296,8 +307,8 @@ export const traumaPaedsElbowOther = pack({
     ['Opening a radial neck fracture too early', 'Open reduction risks osteonecrosis of the head.', 'Try closed, then wire, then Metaizeau before opening (McRae ch. 24).']
   ],
   from: 'McRae 4e ch. 24; Handbook of Fractures 6e ch. 44.',
-  refs: ['koval-hof6', 'mcrae4-c24'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook defines medial epicondyle operative displacement as over 5 mm; McRae does not give a number. Both sources are shown where they differ.'],
+  refs: ['rwc9-ch16', 'rwc9-ch15', 'rwc9-ch10', 'koval-hof6', 'mcrae4-c24'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook defines medial epicondyle operative displacement as over 5 mm; McRae does not give a number. Both sources are shown where they differ.', 'Rockwood and Wilkins children 9e ch. 16 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'lateral', title: 'Lateral condyle', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
       quickFig('tr-pd-weiss', 'Weiss classification of lateral condylar fractures, types 1 to 3.', U('24.11', '584')),
@@ -334,6 +345,19 @@ export const traumaPaedsElbowOther = pack({
         ['A forearm fracture needs elbow and wrist films; a radial head dislocation with plastic deformity of the ulna can hide.', 'McRae ch. 24, forearm.']
       ),
       link('/topic/trauma-paeds-supracondylar-guide', 'Supracondylar fracture in a child')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch16', 'rwc9-ch15', 'rwc9-ch10', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
+        ['Lateral condyle: age', 'Average age about 6 years', 'Peak age 6. Same'],
+        ['Lateral condyle: under 2 mm', 'About 40% are undisplaced. Stable if the fracture line is not seen to the joint; high risk of late displacement if the gap is as wide medially as laterally. Long arm cast or posterior splint, elbow 80 to 90 degrees, neutral rotation. Films in the first week out of the cast and again in 1 to 2 weeks. Keep the cast until union, usually 4 to 6 weeks', 'Above-elbow cast 3 to 4 weeks, weekly films, clinic within 5 days. Rockwood casts longer (4 to 6 weeks) and says watch for late displacement for 3 weeks'],
+        ['Lateral condyle: over 2 mm', 'Types: I under 2 mm; II over 2 mm with an intact cartilage hinge (all under 4 mm); III over 2 mm without a hinge (all over 4 mm). Displaced over 2 mm needs closed or open reduction; 2 to 4 mm can be reduced and pinned percutaneously', 'Weiss 1 under 2 mm, 2 is 2 to 4 mm, 3 over 4 mm. Same'],
+        ['After fixation', 'Posterior splint or bivalved long arm cast, elbow 90 degrees; cast and pins out at 4 to 6 weeks if union is progressing', 'Cast 3 weeks (McRae). Rockwood is longer'],
+        ['Medial epicondyle: when to operate', 'Under 2 mm of displacement: non-operative (cast 2 to 3 weeks or comfort only; start movement early, stiffness is the main problem). The one absolute indication for surgery is a fragment trapped in the joint; relative indications are ulnar nerve dysfunction, elbow instability and wanting to avoid a symptomatic non-union', 'Closed reduction, check epicondyle, mobilise at 1 to 2 weeks, open reduction if tissue trapped. Page gives no millimetre threshold from McRae; Handbook has one'],
+        ['Trapped epicondyle', 'Closed extraction by manipulation succeeds in about 40% at best and needs heavy sedation or anaesthesia', 'Not stated'],
+        ['Radial neck: accept', 'Non-operative if under 30 degrees in a child over 10 years, under 45 degrees if under 10; 30 to 45 degrees can remodel if the head is not dislocated. If there is a block to full rotation, try reduction. Judet types: I under 30, II 30 to 60, III over 60 degrees', 'Over 45 degrees: reduce. Rockwood uses 30 degrees over age 10, 45 under 10'],
+        ['Radial neck: immobilise', 'Immobilise for comfort and soft tissue healing, generally 1 to 3 weeks', 'Cast 3 weeks after reduction (McRae)']
+      ], RWC9_CH(16, 'Lateral Condylar and Capitellar Fractures of the Distal Humerus', 'Kelly DM, Sawyer JR')),
+      warn('Not compared: Capitellum and trochlea fractures, the Patterson and Metaizeau reduction details, and the other uncommon distal humerus fractures (ch. 17) were not compared.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c24'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

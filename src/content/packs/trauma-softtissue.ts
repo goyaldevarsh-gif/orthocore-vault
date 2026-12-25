@@ -1,5 +1,5 @@
-import { MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const S = (fig: string, page: string) => MCRAE_FIG(3, 'Limb-threatening injuries', fig, page);
 const T = (what: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter 3 (Limb-threatening injuries), ${what}, p. ${page}.`;
@@ -8,8 +8,8 @@ export const traumaSoftTissue = pack({
   id: 'trauma-soft-tissue-guide', title: 'Soft Tissue Injury: Blisters, Degloving, Crush, Cover', place: 'traumaSoftTissue', updated: '2026-12-24',
   summary: 'Closed soft tissue injury around a fracture: contusion, swelling, tenting, fracture blisters, degloving and Morel-Lavallee lesion; crush injury, rhabdomyolysis and crush syndrome; wound debridement and the reconstructive ladder',
   aliases: ['fracture blister', 'haemorrhagic blister', 'skin tenting', 'degloving', 'Morel-Lavallee', 'crush syndrome', 'rhabdomyolysis', 'reperfusion syndrome', 'myoglobin', 'soft tissue cover', 'reconstructive ladder', 'skin graft', 'flap', 'wrinkle sign', 'RICE', 'when to operate swollen limb'],
-  badges: ['McRae ch. 3'],
-  basis: 'McRae 4e ch. 3 (Limb-threatening injuries): closed soft tissue injuries, crush injuries, open fracture wound care and reconstruction',
+  badges: ['Rockwood ch. 19', 'McRae ch. 3'],
+  basis: 'McRae 4e ch. 3 (Limb-threatening injuries): closed soft tissue injuries, crush injuries, open fracture wound care and reconstruction. Cross-checked against Rockwood and Green 10e ch. 19 (see the Rockwood section)',
   tagline: 'A fracture is a soft tissue injury with a broken bone inside. Respect the skin: reduce tenting at once, leave blisters alone, operate when the wrinkles return.',
   stats: [
     ['10 to 14 days', 'A fracture blister settles on its own if left undisturbed', 'info', 'McRae ch. 3, blisters.'],
@@ -48,8 +48,8 @@ export const traumaSoftTissue = pack({
     ['Missing crush syndrome in a closed limb', 'Myoglobin and potassium from dead muscle stop the kidneys.', 'Fluids early, catheter, creatine kinase and critical care (McRae ch. 3, crush injuries).']
   ],
   from: 'McRae 4e ch. 3.',
-  refs: ['mcrae4-c3'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 3 only. Rockwood ch. 19 (soft tissue coverage) and the Handbook of Fractures were not read for this page, so the choice of flap is shown only as McRae lists it.', 'McRae gives no time limit for starting fluids in crush injury and no target urine volume; none is stated here.'],
+  refs: ['rg10-ch19', 'mcrae4-c3'],
+  verify: ['ATLS is not among our sources.', 'McRae gives no time limit for starting fluids in crush injury and no target urine volume; none is stated here.', 'Rockwood and Green 10e ch. 19 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'closed', title: 'Closed injury: what the skin tells you', refs: ['mcrae4-c3'], blocks: [
       facts(
@@ -118,10 +118,20 @@ export const traumaSoftTissue = pack({
       ]),
       facts(
         ['Do the soft tissue reconstruction as soon as practicable and within 6 days.', 'McRae ch. 3, soft tissue reconstruction.'],
-        ['Gaps: McRae does not say which muscle flap to use at each level of the leg, or how to choose between a free flap and a local flap. That belongs to the plastic surgeon; Rockwood ch. 19 was not read here.', 'Stated in verify.']
+        ['Gaps: McRae does not say which muscle flap to use at each level of the leg, or how to choose between a free flap and a local flap. That belongs to the plastic surgeon; Rockwood ch. 19 was read for the numbers in the Rockwood section only.', 'Stated in verify.']
       ),
       link('/topic/trauma-tibial-shaft-guide', 'Tibial shaft'),
       link('/topic/trauma-pilon-fracture-guide', 'Pilon fracture')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch19'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Timing of cover', 'Godina suggested a much lower flap failure rate within 72 hours; failure rises steeply after 7 days (delay beyond 7 days raises deep infection in a trauma-centre series). Orthoplastic care with no delay between bone and soft tissue reconstruction gave better flap survival', 'Cover within 6 days (McRae). Both aim for early cover; Rockwood gives 72 hours as the best window and 7 days as the limit'],
+        ['Second look', 'Second look at 24 to 48 hours if skin damage is hard to judge; within 72 hours when muscle is stripped over several planes (ch. 16)', 'Debride again at 48 hours (McRae). Similar'],
+        ['Degloving', 'Extend wounds until healthy tissue is reached proximally and distally', 'Degloving covered. Same'],
+        ['Graft care', 'Splint the graft in the first 3 to 7 days after surgery to reduce shear', 'Not stated'],
+        ['Free flap monitoring', 'Most flap salvage occurs in the first 24 to 48 hours; correctable vascular problems are very rare after 7 days', 'Not covered']
+      ], RG10_CH(19, 'Soft Tissue Coverage for Injuries and Fractures', 'Umraz Khan, Michael B. Kelly, Eva O’Grady, and Khalid Al-Hourani')),
+      warn('Not compared: Blister management (10 to 14 days) and the crush-injury fluid steps are in McRae only; Rockwood ch. 19 text read gave no blister timing.')
     ] }
   ]
 });
@@ -130,8 +140,8 @@ export const traumaNerveInjury = pack({
   id: 'trauma-nerve-injury-guide', title: 'Nerve Injury: Seddon Grades, Exam, When to Operate', place: 'traumaNerve', updated: '2026-12-24',
   summary: 'Nerve injury in trauma: anatomy, Seddon classification (neurapraxia, axonotmesis, neurotmesis), history and examination, nerve root and peripheral nerve tests, MRC power grades, brachial plexus, and the timing of surgery',
   aliases: ['nerve injury', 'nerve palsy', 'neurapraxia', 'axonotmesis', 'neurotmesis', 'Seddon', 'Tinel sign', 'Wallerian degeneration', 'radial nerve palsy', 'brachial plexus', 'dermatome', 'myotome', 'MRC grade', 'nerve root level', 'peroneal nerve', 'Saturday night palsy', 'nerve exploration'],
-  badges: ['McRae ch. 3'],
-  basis: 'McRae 4e ch. 3 (Limb-threatening injuries): nerve injury, tables 3.2 to 3.4, figures 3.9 to 3.22',
+  badges: ['Rockwood ch. 20', 'McRae ch. 3'],
+  basis: 'McRae 4e ch. 3 (Limb-threatening injuries): nerve injury, tables 3.2 to 3.4, figures 3.9 to 3.22. Cross-checked against Rockwood and Green 10e ch. 20 (see the Rockwood section)',
   tagline: 'Document the nerves before and after every reduction. Most nerves in continuity recover; a nerve cut by a sharp blade needs early repair.',
   stats: [
     ['1 mm a day', 'Speed of axon regrowth after axonotmesis', 'info', 'McRae ch. 3, axonotmesis.'],
@@ -170,8 +180,8 @@ export const traumaNerveInjury = pack({
     ['Testing the whole nerve territory', 'Overlap between nerves makes it misleading.', 'Use the single unique sensory area and one unique muscle (McRae ch. 3, Tables 3.2 and 3.3).']
   ],
   from: 'McRae 4e ch. 3.',
-  refs: ['mcrae4-c3'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 3 only. Rockwood ch. 20 (nerve injury) and the Handbook of Fractures were not read for this page.', 'McRae gives no numbers for when to repair a nerve beyond urgent, early planned and delayed; no month limit is stated for delayed repair.'],
+  refs: ['rg10-ch20', 'mcrae4-c3'],
+  verify: ['ATLS is not among our sources.', 'McRae gives no numbers for when to repair a nerve beyond urgent, early planned and delayed; no month limit is stated for delayed repair.', 'Rockwood and Green 10e ch. 20 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'seddon', title: 'Anatomy and Seddon grades', refs: ['mcrae4-c3'], blocks: [
       quickFig('tr-nv-seddon', 'Seddon classification: neurapraxia, axonotmesis, neurotmesis.', S('3.12', '52')),
@@ -238,7 +248,7 @@ export const traumaNerveInjury = pack({
       facts(
         ['Closed reduction first, under procedural sedation, splint and elevate. If it fails, urgent open reduction in theatre, where the nerve should also be explored.', 'McRae ch. 3, fracture displacement or joint dislocation.'],
         ['Specific entrapment syndromes: acute carpal tunnel syndrome after a wrist fracture or carpal dislocation, which needs urgent decompression.', 'McRae ch. 3, indications for urgent senior review.'],
-        ['Gaps: McRae gives no month limit for delayed repair, no repair-timing rule for the plexus, and no nerve-conduction timing. Rockwood ch. 20 was not read here.', 'Stated in verify.']
+        ['Gaps: McRae gives no month limit for delayed repair, no repair-timing rule for the plexus, and no nerve-conduction timing. Rockwood ch. 20 was read for the numbers in the Rockwood section only.', 'Stated in verify.']
       ),
       link('/topic/trauma-humeral-shaft-guide', 'Humeral shaft fracture'),
       link('/topic/trauma-carpal-tunnel-guide', 'Acute carpal tunnel'),
@@ -251,6 +261,17 @@ export const traumaNerveInjury = pack({
         ['Reassess after reduction. A missed vascular injury is a late sign of compartment syndrome and suggests irreparable muscle damage.', 'McRae ch. 3, vascular injury.']
       ),
       link('/topic/trauma-limb-threat-guide', 'Cold limb and mangled limb')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch20'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Axon regrowth rate', '1 to 2 mm per day', '1 mm a day (McRae). Rockwood gives a range'],
+        ['Neurapraxia', 'Conduction block without axonal degeneration; recovers if the cause (compression, stretch) is removed. Sunderland grade 1', 'Seddon grades with neurapraxia first. Same'],
+        ['Axonotmesis', 'Axon degenerates but the connective tissue layers stay intact; the regrowth follows the old path and recovery is good', 'Same'],
+        ['When to explore', 'High-energy injuries more often disrupt the nerve, consider early exploration within 2 weeks; if operating for another reason, explore the nerve at the same time. After lower-energy injury watch first; if no clinical improvement by 2 to 3 months, consider exploration', 'Observe a radial palsy for 3 to 6 months. Rockwood gives 2 to 3 months as the point to think again, for low-energy nerve injuries in general'],
+        ['Grading', 'MRC scale for motor and a separate sensory scale; Sunderland grades 1 to 3 may recover, 4 and 5 need repair', 'MRC 0 to 5. Same'],
+        ['Humeral shaft radial nerve', 'Radial nerve injury with a humeral shaft fracture is the standard example of a good recovery after neurapraxia', 'Radial palsy wait. Rockwood chapter on the humeral shaft (ch. 37) is the place for the detailed rule']
+      ], RG10_CH(20, 'Principles of Nerve Injuries and Their Management', 'Tim E. J. Hems')),
+      warn('Not compared: Nerve-conduction study timing and the plexus repair timing were not compared in detail.')
     ] }
   ]
 });

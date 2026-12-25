@@ -1,4 +1,4 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(4, 'Closed management of fractures', fig, page);
@@ -7,8 +7,8 @@ export const traumaFullCast = pack({
   id: 'trauma-full-cast-guide', title: 'Full Casts, Moulding and Three-Point Fixation', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'When a full cast is used, how to roll it, how to mould it with three points of pressure, and plaster versus synthetic',
   aliases: ['full cast', 'plaster cast', 'three point fixation', 'three-point moulding', 'cast moulding', 'fibreglass cast', 'synthetic cast', 'plaster of Paris', 'cast technique', 'cast padding', 'wrist cast'],
-  badges: ['McRae ch. 4'],
-  basis: 'McRae 4e ch. 4 (Full casts, moulding and three-point fixation, synthetic casts)',
+  badges: ['Rockwood ch. 10', 'McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Full casts, moulding and three-point fixation, synthetic casts). Cross-checked against Rockwood and Green 10e ch. 10 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Not for the first hours. A bent cast holds a straight bone. Use the flat of the hand.',
   stats: [
     ['Not in ED', 'A full cast is not recommended for acute treatment in the emergency department', 'warn', 'McRae ch. 4: swelling makes it hard to remove if circulation is compromised.'],
@@ -45,8 +45,8 @@ export const traumaFullCast = pack({
     ['Leaving a hard plaster edge at the thumb base', 'Abrasion at the thumb web.', 'Trim the bandage and roll the stockinette and wool back over the edge (McRae ch. 4).']
   ],
   from: 'McRae 4e ch. 4.',
-  refs: ['mcrae4-c4'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'The full ankle cast for unstable ankle fractures is described in McRae ch. 21 and is not copied here.'],
+  refs: ['rg10-ch10', 'koval-hof6', 'mcrae4-c4'],
+  verify: ['ATLS is not among our sources.', 'The full ankle cast for unstable ankle fractures is described in McRae ch. 21 and is not copied here.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'technique', title: 'Rolling the cast', refs: ['mcrae4-c4'], blocks: [
       quickFig('tr-fullcast', 'Full-cast technique: stockinette, wool, wet roll, plaster, bandage. Layers: three over the shaft, five over the wrist.', C('4.18', '74')),
@@ -73,6 +73,17 @@ export const traumaFullCast = pack({
         ['Using synthetic', 'Wear gloves, it irritates skin. It moulds less well and the edges are more abrasive', 'McRae ch. 4.']
       ])
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Padding and overlap', 'Two layers of wool, the second with 50% overlap; excess padding allows redisplacement of a reduced fracture, too little causes skin problems and compartment syndrome', '50% overlap, at least two layers (Handbook), extra over prominences. Same'],
+        ['Cast bandage and moulding', 'Keep bandages flat; mould while the cast hardens without indenting it; do not block joint motion; X-ray afterwards', 'Moulding and three-point fixation described. Same'],
+        ['Three-point fixation', 'Works through a soft tissue hinge, for example a transverse tibial fracture or a young patient with a distal radius fracture; in an older patient the periosteum is thin and the hinge unreliable', 'Colles: volar fulcrum at the fracture, dorsal pressure proximal and distal, using the dorsal periosteum. Rockwood adds that this fails in older patients'],
+        ['Long arm cast', 'Elbow 90 degrees, wrist 30 degrees dorsiflexion, from below the axilla to just proximal to the MCP joints with the thumb free', 'Not given in this form'],
+        ['Hand cast position', 'Burkhalter cast: wrist 40 degrees dorsiflexion, MCP joints 70 to 90 degrees flexion. James cast also keeps IP joints in full extension', 'MCP flexed 70 to 90 degrees, IP joints extended (Handbook). Same'],
+        ['Long-leg cast', 'Below-knee cast first, then flex the knee to about 10 degrees; patellar tendon bearing cast after a few weeks for tibial shaft fractures', 'Knee 5 to 20 degrees (Handbook). Same range']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Plaster temperature and widths (Handbook numbers) are not given in Rockwood.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c4'], blocks: [
       table('Casting details', ['Point', 'Handbook of Fractures'], [
         ['Goal', 'Semirigid immobilisation with no pressure or skin complications; use with caution in acute fractures because of swelling'],
@@ -92,8 +103,8 @@ export const traumaSling = pack({
   id: 'trauma-sling-guide', title: 'Slings and Limb Elevation', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'Broad arm sling, elevation sling, collar and cuff and the Bradford sling: which sling for which injury, and why hands must not hang',
   aliases: ['broad arm sling', 'elevation sling', 'collar and cuff', 'Bradford sling', 'triangular bandage', 'arm sling', 'limb elevation', 'Braun frame', 'hand swelling', 'clavicle sling', 'proximal humerus sling'],
-  badges: ['McRae ch. 4'],
-  basis: 'McRae 4e ch. 4 (Limb elevation)',
+  badges: ['Rockwood ch. 10', 'McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Limb elevation). Cross-checked against Rockwood and Green 10e ch. 10 (see the Rockwood section)',
   tagline: 'Swelling follows gravity. Raise the hand above the elbow, and the foot above the heart.',
   stats: [
     ['Broad sling', 'Supports elbow to wrist: clavicle, AC joint, proximal humerus', 'info', 'McRae ch. 4.'],
@@ -128,8 +139,8 @@ export const traumaSling = pack({
     ['A collar and cuff with the hand hanging below the elbow', 'Dependent hand and wrist constriction.', 'Place the cuff so the hand and wrist are above the elbow (McRae ch. 4).']
   ],
   from: 'McRae 4e ch. 4.',
-  refs: ['mcrae4-c4'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.'],
+  refs: ['rg10-ch10', 'mcrae4-c4'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'broad', title: 'Broad arm sling', refs: ['mcrae4-c4'], blocks: [
       quickFig('tr-sling-broad', 'Application of a broad arm sling.', C('4.21', '77')),
@@ -153,6 +164,15 @@ export const traumaSling = pack({
         ['Lower limb: the foot must be above the level of the heart, in bed or chair. Pillows or a Braun frame are enough.', 'McRae ch. 4.']
       ),
       link('/topic/trauma-cast-care-guide', 'Cast care, constriction and removal')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Which fractures', 'Clavicle, scapula, proximal humerus, radial head and neck: a sling until comfort allows motion', 'Sling for the arm at 90 degrees. Same use'],
+        ['How long', 'Sling for about 2 weeks, then physiotherapy and mobilisation. Longer immobilisation does not help', 'Duration not stated on this page'],
+        ['Figure-of-eight bandage', 'Loosens quickly and is no better than a sling; the sling gives less discomfort and fewer complications', 'Not covered'],
+        ['Elevation', 'Not discussed as a numbered recommendation in the chapter text read', 'Foot above the heart on pillows or a Braun frame (McRae)']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Cuff and elevation details, Bradford sling, and Rockwood advice on elevation were not found in the chapter text.')
     ] }
   ]
 });
@@ -161,8 +181,8 @@ export const traumaCastCare = pack({
   id: 'trauma-cast-care-guide', title: 'Cast Care, Constriction and Removal', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'What to tell the patient, how to act on a tight cast, how to remove a slab or saw a cast, ring removal, and when to choose an orthosis',
   aliases: ['cast care', 'cast constriction', 'tight cast', 'cast removal', 'plaster saw', 'bivalve', 'ring removal', 'orthosis', 'moon boot', 'cast checks', 'swelling in cast', 'split the cast', 'plaster shears', 'cast window'],
-  badges: ['McRae ch. 4'],
-  basis: 'McRae 4e ch. 4 (Cast aftercare, constriction, removal, orthoses)',
+  badges: ['Rockwood ch. 10', 'McRae ch. 4'],
+  basis: 'McRae 4e ch. 4 (Cast aftercare, constriction, removal, orthoses). Cross-checked against Rockwood and Green 10e ch. 10 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Pain or numbness under a cast: split it to skin first, think about the fracture second.',
   stats: [
     ['To skin', 'Split the cast and padding from end to end, down to skin', 'warn', 'McRae ch. 4 key point.'],
@@ -199,8 +219,8 @@ export const traumaCastCare = pack({
     ['Leaving a window out', 'Skin swells through the window and is injured on the sawn edge.', 'Replace the window every time (McRae ch. 4).']
   ],
   from: 'McRae 4e ch. 4.',
-  refs: ['mcrae4-c4', 'mcrae4-c3'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Compartment syndrome after a cast is on its own page.'],
+  refs: ['rg10-ch10', 'koval-hof6', 'mcrae4-c4', 'mcrae4-c3'],
+  verify: ['ATLS is not among our sources.', 'Compartment syndrome after a cast is on its own page.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'aftercare', title: 'Aftercare and constriction', refs: ['mcrae4-c4'], blocks: [
       facts(
@@ -239,6 +259,15 @@ export const traumaCastCare = pack({
         ['Orthoses (walker boot, hinged knee brace, wrist splint, mallet splint) let the patient adjust, wash and wean. Preferred to a cast for stable injuries and after surgery, where possible.', 'McRae ch. 4.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Main complication', 'Raised intracompartmental pressure, leading to compartment syndrome, nerve injury, muscle wasting and pressure sores; also blisters and allergy', 'Constriction is the main cause of limb loss in cast care. Same message'],
+        ['If swelling', 'If there is swelling the cast should be cut', 'Split first, position is secondary; cut padding to skin (McRae); univalve about 30%, bivalve about 60% pressure drop (Handbook)'],
+        ['Patient advice', 'Warn about complications, keep the cast dry, put nothing down it', 'Move neighbouring joints; stretch every hour. Same direction'],
+        ['Wedging', 'Hinge of 2 to 3 cm left intact when opening a window to correct angulation', 'Window replaced after use (McRae)']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Saw technique, elevation timing (15 to 20 minutes), and pressure drops on this page are not in the Rockwood chapter text read.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c4'], blocks: [
       table('Complications of casts and splints', ['Problem', 'Handbook of Fractures'], [
         ['Pressure necrosis', 'Can start as early as 2 hours after application'],
@@ -256,8 +285,8 @@ export const traumaTraction = pack({
   id: 'trauma-traction-guide', title: 'Traction: Skin, Skeletal Pins and Tongs', place: 'traumaCasts', updated: '2026-12-24',
   summary: 'Buck skin traction limits, skeletal traction weights, tibial, femoral, calcaneal and olecranon pins, Gardner-Wells tongs, halo, spanning external fixator',
   aliases: ['traction', 'skin traction', 'Buck traction', 'skeletal traction', 'tibial pin', 'femoral pin', 'calcaneal pin', 'Steinmann pin', 'Gardner-Wells tongs', 'halo', 'external fixator', 'Thomas splint', 'traction weight'],
-  badges: ['Handbook of Fractures ch. 1'],
-  basis: 'Handbook of Fractures 6e ch. 1 (Closed reduction, casting and traction)',
+  badges: ['Rockwood ch. 10', 'Handbook of Fractures ch. 1'],
+  basis: 'Handbook of Fractures 6e ch. 1 (Closed reduction, casting and traction). Cross-checked against Rockwood and Green 10e ch. 10 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Skin traction up to 7 to 10 lb. Skeletal traction up to 15% to 20% of body weight.',
   stats: [
     ['7 to 10 lb', 'Skin traction maximum', 'warn', 'Handbook of Fractures ch. 1: limited force; skin problems in the elderly.'],
@@ -295,8 +324,8 @@ export const traumaTraction = pack({
     ['Not spreading to bone at the distal femur', 'Superficial femoral artery injury.', 'Spread through soft tissue to bone (Handbook of Fractures ch. 1).']
   ],
   from: 'Handbook of Fractures 6e ch. 1.',
-  refs: ['koval-hof6', 'mcrae4-c18'],
-  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Handbook of Fractures 6e ch. 1; the skin-or-skeletal choice also uses McRae ch. 18 (femur). Check local policy for weights and pin care.'],
+  refs: ['rg10-ch10', 'koval-hof6', 'mcrae4-c18'],
+  verify: ['ATLS is not among our sources.', 'Handbook of Fractures 6e ch. 1; the skin-or-skeletal choice also uses McRae ch. 18 (femur). Check local policy for weights and pin care.', 'Rockwood and Green 10e ch. 10 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'skin', title: 'Skin traction (Buck)', refs: ['koval-hof6'], blocks: [
       facts(
@@ -335,6 +364,16 @@ export const traumaTraction = pack({
         ['Halo', 'Pin problems and respiratory compromise are the disadvantages. Pins above the eyebrow (avoid supraorbital vessels and nerve) and behind the ear. Tighten to 6 to 8 ft-lb; retighten once at 24 hours'],
         ['Spanning external fixator', 'Damage control: stabilises long bones, allows transfer, avoids raised compartment pressure. Half pins in ilium, femur, tibia, calcaneus, talus or forefoot']
       ], KOVAL_CH(1, 'Closed Reduction, Casting, and Traction'))
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch10', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Femoral traction today', 'Braun skin traction is still used for temporary traction before femoral shaft surgery; Thomas splint or K-splint traction for transfers. Prolonged traction and cast brace have essentially disappeared', 'Skin traction 7 to 10 lb for temporary comfort; skeletal 15% to 20% of body weight. Same use, no Rockwood weights'],
+        ['Tibial traction', 'Not indicated as definitive treatment. Excessive traction raises the risk of compartment syndrome; no indication for prolonged tibial traction unless fixation is unavailable', 'Calcaneal and tibial tubercle pin sites given. Keep it short'],
+        ['Cervical traction weight', 'Start 10 lb; about 5 lb per segment as a guide, for example about 40 lb for C5 to C6, with serial lateral films', 'Gardner-Wells: start 5 lb and add 5 lb with films. Starting weights differ'],
+        ['Pin torque', 'Spring-loaded tong pins: insertion torque 6 to 8 inch-pounds', 'Halo pins 6 to 8 ft-lb. The units differ; check against the device you use'],
+        ['Halo rings', 'Closed or open halo rings are the more popular choice now; they tolerate higher loads than tongs', 'Halo and tongs both covered']
+      ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
+      warn('Not compared: Rockwood gives no skin traction weight limit (7 to 10 lb) and no pin site distances for femur, tibia, calcaneus or olecranon; those stay McRae and Handbook.')
     ] }
   ]
 });
