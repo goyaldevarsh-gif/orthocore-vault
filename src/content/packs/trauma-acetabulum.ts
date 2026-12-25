@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(16, 'Acetabulum', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaAcetabulum = pack({
   id: 'trauma-acetabulum-guide', title: 'Acetabular Fractures: Judet Views, Classification, Approach', place: 'traumaPelvis', updated: '2026-12-24',
   summary: 'Acetabular columns, AP and Judet views, Judet and Letournel classification, spur sign, when to operate, Stoppa, ilioinguinal, Kocher-Langenbeck, percutaneous fixation, complications',
   aliases: ['acetabulum fracture', 'acetabular fracture', 'Judet Letournel', 'Judet view', 'iliac oblique', 'obturator oblique', 'both column', 'spur sign', 'posterior wall', 'transverse fracture', 'Kocher-Langenbeck', 'Stoppa approach', 'ilioinguinal approach', 'roof arc', 'quadrilateral plate', 'heterotopic ossification', 'corona mortis'],
-  badges: ['McRae ch. 16', 'Handbook ch. 26'],
-  basis: 'McRae 4e ch. 16 (Acetabulum) and Handbook of Fractures 6e ch. 26',
+  badges: ['Rockwood ch. 51', 'McRae ch. 16', 'Handbook ch. 26'],
+  basis: 'McRae 4e ch. 16 (Acetabulum) and Handbook of Fractures 6e ch. 26. Cross-checked against Rockwood and Green 10e ch. 51 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'No binder for an isolated acetabular fracture. Read the columns, treat a dislocation urgently, choose the approach by where the fracture displaces.',
   stats: [
     ['2 columns', 'Anterior (iliac spines to pubis) and posterior (sciatic notch to ischium)', 'info', 'McRae ch. 16, anatomy.'],
@@ -47,8 +47,8 @@ export const traumaAcetabulum = pack({
     ['Choosing the approach before the pattern', 'No single approach exposes every fracture.', 'Classify first, then approach from the displaced side (Handbook ch. 26).']
   ],
   from: 'McRae 4e ch. 16; Handbook of Fractures 6e ch. 26.',
-  refs: ['mcrae4-c16', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 16 and Handbook of Fractures 6e ch. 26 were used. The classification text is also on /classifications/judet-letournel.'],
+  refs: ['rg10-ch51', 'koval-hof6', 'mcrae4-c16'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 16 and Handbook of Fractures 6e ch. 26 were used. The classification text is also on /classifications/judet-letournel.', 'Rockwood and Green 10e ch. 51 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'read', title: 'Anatomy and views', refs: ['mcrae4-c16', 'koval-hof6'], blocks: [
       quickFig('tr-ac-columns', 'Columns of the acetabulum: anterior (a), posterior (b), roof (c), posterior wall (d), anterior wall (e), quadrilateral plate (f).', C('16.1', '344')),
@@ -120,6 +120,19 @@ export const traumaAcetabulum = pack({
         ['Post-traumatic osteoarthritis is inevitable after intra-articular injury; posterior wall, transverse and T-type fractures do worst.', 'McRae ch. 16, complications.'],
         ['Avascular necrosis 6.6%, mostly posterior types with dislocation; sciatic palsy after Kocher-Langenbeck with traction 16% to 33% (mostly peroneal).', 'Handbook ch. 26, complications.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch51', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Judet views', 'AP plus two 45° obliques: obturator oblique (hemipelvis rotated 45° toward the beam) and iliac oblique (45° away); views reconstructed from CT are now used routinely', '45° each way. Same'],
+        ['Roof arc', 'Old rule: over 45° on all three views = dome intact. Biomechanical study gave different values: medial over 45°, anterior over 25°, posterior over 70°; for double-leg stance far higher. Roof arcs do not apply to both-column or posterior wall fractures', 'Under 45°: fracture through the dome. Rockwood: the 45° rule is old and the right limits differ by view'],
+        ['Dome displacement', 'Most authors operate if displacement exceeds 2 mm in the dome; CT of the top 10 mm of the articular surface equals the dome', 'CT cut within 2 cm of the dome apex (McRae). Rockwood: top 10 mm'],
+        ['Posterior wall', 'Under 20% was thought stable but instability can exist; there is no reliable imaging method of judging hip stability; a wall fracture can be treated without surgery only if the hip is completely stable', 'Under 20% non-operative, over 50% operative, stress exam in between (Handbook). Rockwood warns the 20% rule is not reliable'],
+        ['Timing', 'Surgery is easier within 2 weeks; after 3 weeks callus makes it harder and results worse; a series found better results with surgery within 10 to 15 days', 'Within 2 weeks. Same; Rockwood adds 3 weeks as the limit'],
+        ['Both-column with secondary congruence', 'Displaced both-column fractures with secondary congruence can be treated without surgery', 'Not on this page'],
+        ['Frequency', 'Posterior wall about 25% of acetabular fractures; transverse with posterior wall about 20%', 'Not given'],
+        ['Step-off', 'A step-off of 2 mm or more on the obturator oblique is the strongest predictor of a poor clinical result and hip survival', 'Anatomic reduction best predicts result (Handbook). Same']
+      ], RG10_CH(51, 'Acetabulum Fractures', 'Joshua L. Gary and Kevin D. Phelps')),
+      warn('Not compared: Approach-specific complication rates and weight-bearing times were not compared.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c16'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

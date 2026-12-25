@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(11, 'Forearm', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaForearmRing = pack({
   id: 'trauma-forearm-ring-guide', title: 'Forearm Injuries: Galeazzi, Essex-Lopresti and the Radius', place: 'traumaForearm', updated: '2026-12-24',
   summary: 'The forearm as a ring, six injury patterns, X-rays that include elbow and wrist, radial shaft fracture, Galeazzi, Essex-Lopresti, Henry approach',
   aliases: ['forearm', 'radial shaft fracture', 'Galeazzi', 'DRUJ', 'distal radio-ulnar joint', 'Essex-Lopresti', 'Henry approach', 'radial bow', 'interosseous membrane', 'TFCC', 'volar approach radius', 'radius plating', 'forearm rotation'],
-  badges: ['McRae ch. 11'],
-  basis: 'McRae 4e ch. 11 (Forearm: general principles, radial shaft)',
+  badges: ['Rockwood ch. 42', 'McRae ch. 11'],
+  basis: 'McRae 4e ch. 11 (Forearm: general principles, radial shaft). Cross-checked against Rockwood and Green 10e ch. 42 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Radius and ulna are one ring. A broken bone means look for a second injury at the elbow or wrist.',
   stats: [
     ['6', 'Injury patterns to exclude: isolated ulna, Monteggia, isolated radius, Galeazzi, Essex-Lopresti, both bones', 'info', 'McRae ch. 11, Fig. 11.3.'],
@@ -46,8 +46,8 @@ export const traumaForearmRing = pack({
     ['Straight plate on a bowed radius with no check', 'Loss of the radial bow limits pronation and supination.', 'Restore the bow; each end of the plate sits radially (McRae ch. 11).']
   ],
   from: 'McRae 4e ch. 11; Handbook of Fractures 6e ch. 21.',
-  refs: ['mcrae4-c11', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 11 was used for Galeazzi. Handbook of Fractures 6e ch. 21 describes the forearm in general and mentions Galeazzi only briefly.'],
+  refs: ['rg10-ch42', 'koval-hof6', 'mcrae4-c11'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 11 was used for Galeazzi. Handbook of Fractures 6e ch. 21 describes the forearm in general and mentions Galeazzi only briefly.', 'Rockwood and Green 10e ch. 42 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'ring', title: 'Anatomy and injury patterns', refs: ['mcrae4-c11'], blocks: [
       quickFig('tr-fa-inj', 'Forearm injuries: isolated ulna, Monteggia, isolated radius, Galeazzi, Essex-Lopresti, both bones.', C('11.3', '216')),
@@ -83,6 +83,15 @@ export const traumaForearmRing = pack({
       ),
       link('/topic/trauma-radial-head-guide', 'Radial head and neck fracture')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch42', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Galeazzi share', '7% to 25% of isolated radial shaft fractures (another count: 23% of forearm fractures). An associated DRUJ injury in 10 of 36 isolated radial shaft fractures', 'Handbook: not detailed in chapter 21'],
+        ['Risk of DRUJ injury', 'Radial shaft fracture within 7.5 cm of the lunate facet, or 5 mm of radial shortening, was linked to DRUJ injury, but a later study found both values unreliable. Rockwood advises an intraoperative DRUJ examination after fixation', 'McRae: test congruity and stability after fixation. Same advice'],
+        ['Compartment syndrome', 'Forearm is the second most frequent site; 3% of forearm fractures, mostly males under 35', 'Check the compartments (McRae). Handbook: 10% of gunshot forearm fractures'],
+        ['Classification', 'AO/OTA; Galeazzi types A2.3 and B2.3 by whether the radial fracture is simple or wedged', 'Not used on this page']
+      ], RG10_CH(42, 'Diaphyseal Fractures of the Radius and Ulna', 'Philipp N. Streubel and Leonid S. Grossman')),
+      warn('Not compared: Essex-Lopresti injury is not covered in Rockwood chapter 42; the radial head rule on this page stays with McRae.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c11'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Forearm as a ring', 'A fracture that shortens one bone causes a fracture or dislocation of the other at a radio-ulnar joint', 'Radius and ulna mechanically linked'],
@@ -99,8 +108,8 @@ export const traumaBothBones = pack({
   id: 'trauma-both-bones-guide', title: 'Both-Bones Forearm Fracture, Night Stick and Forearm Compartment Syndrome', place: 'traumaForearm', updated: '2026-12-24',
   summary: 'Plate both bones, separate incisions, restore the radial bow, check rotation, night stick ulna, forearm fasciotomy, synostosis',
   aliases: ['both bones forearm', 'night stick fracture', 'isolated ulna fracture', 'forearm compartment syndrome', 'fasciotomy forearm', 'synostosis', 'radioulnar synostosis', 'ulna plating', 'forearm malunion', 'dynamic compression plate'],
-  badges: ['McRae ch. 11'],
-  basis: 'McRae 4e ch. 11 (Ulnar shaft, both-bones, compartment syndrome)',
+  badges: ['Rockwood ch. 42', 'McRae ch. 11'],
+  basis: 'McRae 4e ch. 11 (Ulnar shaft, both-bones, compartment syndrome). Cross-checked against Rockwood and Green 10e ch. 42 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Adults need anatomy. Plate both bones through two incisions and check rotation before you leave theatre.',
   stats: [
     ['6 weeks', 'Average union', 'info', 'McRae ch. 11.'],
@@ -138,8 +147,8 @@ export const traumaBothBones = pack({
     ['Waiting weeks for surgery', 'Delay beyond 2 weeks raises synostosis risk.', 'Operate early (Handbook ch. 21).']
   ],
   from: 'McRae 4e ch. 11; Handbook of Fractures 6e ch. 21.',
-  refs: ['mcrae4-c11', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 11 and Handbook of Fractures 6e ch. 21 were used.'],
+  refs: ['rg10-ch42', 'koval-hof6', 'mcrae4-c11'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 11 and Handbook of Fractures 6e ch. 21 were used.', 'Rockwood and Green 10e ch. 42 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'plan', title: 'Plate both bones', refs: ['mcrae4-c11'], blocks: [
       quickFig('tr-fa-both', 'Both-bones forearm fracture after open reduction and plating, AP and lateral.', C('11.18', '229')),
@@ -181,6 +190,16 @@ export const traumaBothBones = pack({
         ['Delayed or non-union', 'Relatively rare', 'McRae ch. 11.']
       ], 'Courtesy: McRae 4e ch. 11, Complications.')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch42', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Isolated ulna (night stick)', 'Stable if under 50% displacement and under 10° angulation; short arm brace about 6 weeks in a minimally displaced case. This is the accepted rule for choosing operation or not', 'Plate if angulation justifies it or over 50% displaced. Handbook: plate if over 10° or over 50%. Same'],
+        ['Compartment syndrome', '3% of forearm fractures; second most frequent site of acute compartment syndrome', '3% to 9% (Handbook). Same range'],
+        ['Stable isolated ulna fracture', 'Below-elbow immobilisation is the treatment of choice (it compares well with a long arm cast); in one series non-union was 8% with a long arm cast against none with under 2 weeks of immobilisation', 'Brace or splint. Same; avoid a long arm cast for an isolated ulna'],
+        ['Both bones', 'Plate and screws are the gold standard of operative treatment; an intramedullary nail may be considered in some patients', 'Radius by the Henry approach, then the ulna by a separate incision. Same'],
+        ['Monteggia and Galeazzi', 'Handled in separate chapters in the book; only mentioned here', 'Treat as Monteggia until the radial head is shown to be normal']
+      ], RG10_CH(42, 'Diaphyseal Fractures of the Radius and Ulna', 'Philipp N. Streubel and Leonid S. Grossman')),
+      warn('Not compared: Radioulnar synostosis rates were not compared (Handbook 3% to 9% on this page).')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c11'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Undisplaced both bones', 'Long arm cast, neutral rotation, 90° elbow, frequent review', 'Only undisplaced fractures non-operative'],
@@ -197,8 +216,8 @@ export const traumaMonteggia = pack({
   id: 'trauma-monteggia-guide', title: 'Monteggia Fracture-Dislocation: Fix the Ulna, Then the Radial Head', place: 'traumaForearm', updated: '2026-12-24',
   summary: 'Bado types 1 to 4, radial head line on every view, ulna compression plate, PUDA, when the head will not reduce',
   aliases: ['Monteggia', 'Bado classification', 'radial head dislocation', 'proximal ulna fracture', 'PUDA', 'proximal ulnar dorsal angulation', 'annular ligament', 'ulna plate', 'posterior interosseous nerve'],
-  badges: ['McRae ch. 11'],
-  basis: 'McRae 4e ch. 11 (Monteggia fracture-dislocation)',
+  badges: ['Rockwood ch. 42', 'McRae ch. 11'],
+  basis: 'McRae 4e ch. 11 (Monteggia fracture-dislocation). Cross-checked against Rockwood and Green 10e ch. 42 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Reduce the ulna exactly and the radial head follows. If it does not, the ulna is not right.',
   stats: [
     ['4', 'Bado types by direction of the radial head', 'info', 'McRae ch. 11.'],
@@ -236,8 +255,8 @@ export const traumaMonteggia = pack({
     ['Ignoring the radial nerve branches', 'PIN injury is more common in type 2.', 'Test and document before surgery (Handbook ch. 21).']
   ],
   from: 'McRae 4e ch. 11; Handbook of Fractures 6e ch. 21.',
-  refs: ['mcrae4-c11', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 11 and Handbook of Fractures 6e ch. 21 were used.'],
+  refs: ['rg10-ch42', 'koval-hof6', 'mcrae4-c11'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 11 and Handbook of Fractures 6e ch. 21 were used.', 'Rockwood and Green 10e ch. 42 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'bado', title: 'Recognise and classify', refs: ['mcrae4-c11'], blocks: [
       quickFig('tr-fa-mont-xr', 'Monteggia fracture-dislocation: ulnar fracture with a dislocated radial head.', C('11.15', '225')),
@@ -257,6 +276,15 @@ export const traumaMonteggia = pack({
       ]),
       fig('tr-fa-puda', 'Proximal ulnar dorsal angulation (PUDA): a natural bow the plate must follow.', C('11.17', '226')),
       p('Ulna approach: 15 cm incision along the subcutaneous border between the olecranon and the ulnar styloid, between extensor and flexor carpi ulnaris. Unrestricted movement afterwards (McRae ch. 11).')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch42', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Bado classification', 'Type I anterior dislocation with anterior angulation of the ulna; II posterior or posterolateral with posterior angulation; III lateral; IV with both-bone fracture. AO: A1.3 and B1.3', 'Bado 1 to 4. Same'],
+        ['Share', 'Monteggia 13% of forearm fractures in one count', 'Not given'],
+        ['What breaks', 'Disruption of the interosseous membrane from the ulnar fracture to the proximal radioulnar joint', 'Fix the ulna, then check the radial head. Same'],
+        ['Treatment detail', 'The chapter describes Monteggia only briefly and refers to the proximal forearm chapter (41) for the rest', 'Compression plate on the tension side (McRae and Handbook)']
+      ], RG10_CH(42, 'Diaphyseal Fractures of the Radius and Ulna', 'Philipp N. Streubel and Leonid S. Grossman')),
+      warn('Not compared: Rockwood chapter 42 does not give a full Monteggia treatment plan, so PUDA, annular ligament and nerve points stay with McRae and the Handbook.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c11'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

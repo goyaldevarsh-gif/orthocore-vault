@@ -47,7 +47,7 @@ export const traumaReduction = pack({
   ],
   from: 'McRae 4e ch. 4.',
   refs: ['mcrae4-c4'],
-  verify: ['ATLS is not among our sources.', 'Only the Colles fracture is described in McRae as the worked example. Other fracture patterns are in their own pages.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Only the Colles fracture is described in McRae as the worked example. Other fracture patterns are in their own pages.'],
   parts: [
     { id: 'when', title: 'When to reduce', refs: ['mcrae4-c4'], blocks: [
       p('Many fractures are acceptable as they are. Reduce when the position is not acceptable.'),
@@ -119,7 +119,7 @@ export const traumaSlabUpper = pack({
   ],
   from: 'McRae 4e ch. 4.',
   refs: ['mcrae4-c4'],
-  verify: ['ATLS is not among our sources.', 'Hand and finger splints, taping and thumb spica technique are described in McRae ch. 13 and are not copied here.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Hand and finger splints, taping and thumb spica technique are described in McRae ch. 13 and are not copied here.'],
   parts: [
     { id: 'which', title: 'Which slab', refs: ['mcrae4-c4'], blocks: [
       table('Which slab for which injury', ['Slab', 'Common indications'], [
@@ -208,7 +208,7 @@ export const traumaSlabLower = pack({
   ],
   from: 'McRae 4e ch. 4.',
   refs: ['mcrae4-c4'],
-  verify: ['ATLS is not among our sources.', 'Traction splints and skeletal traction are covered on their own pages.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Traction splints and skeletal traction are covered on their own pages.'],
   parts: [
     { id: 'bk', title: 'Below-knee slab', refs: ['mcrae4-c4'], blocks: [
       table('Backslab materials, leg', ['Slab', 'Slab width and layers', 'Stirrup', 'Bandage'], [

@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RWC9_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const P = (fig: string, page: string) => MCRAE_FIG(23, 'Principles of paediatric trauma', fig, page);
 const U = (fig: string, page: string) => MCRAE_FIG(24, 'Upper limb paediatric trauma', fig, page);
@@ -49,8 +49,8 @@ export const traumaPaedsPrinciples = pack({
     ['Reading a normal growth line as a fracture', 'Physes and ossific nuclei look like lucent lines.', 'Correlate with tenderness and use a radiograph atlas (McRae ch. 23).']
   ],
   from: 'McRae 4e ch. 23; Handbook of Fractures 6e ch. 42.',
-  refs: ['mcrae4-c23', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 23 and Handbook of Fractures 6e ch. 42 were used. The time limit for manipulating physeal fractures is 5 days in McRae and 5 to 7 days in the Handbook; both are shown. The limping child table of McRae was not copied.'],
+  refs: ['koval-hof6', 'mcrae4-c23'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 23 and Handbook of Fractures 6e ch. 42 were used. The time limit for manipulating physeal fractures is 5 days in McRae and 5 to 7 days in the Handbook; both are shown. The limping child table of McRae was not copied.'],
   parts: [
     { id: 'physis', title: 'The growth plate', refs: ['mcrae4-c23', 'koval-hof6'], blocks: [
       quickFig('tr-pd-sh', 'Salter-Harris classification of physeal fractures, types I to VI.', P('23.3', '563')),
@@ -139,7 +139,7 @@ export const traumaPaedsSupracondylar = pack({
   id: 'trauma-paeds-supracondylar-guide', title: 'Supracondylar Fracture in a Child: Gartland', place: 'traumaPaedsElbow', updated: '2026-12-24',
   summary: 'Supracondylar humerus fracture in a child: Gartland, pink or pale hand, reduction and pinning, open reduction, complications, cubitus varus, CRITOL ossification centres',
   aliases: ['supracondylar', 'Gartland', 'child elbow fracture', 'pulseless hand', 'pink pulseless', 'pucker sign', 'cubitus varus', 'gunstock deformity', 'divergent lateral wires', 'crossed pins', 'ulnar nerve pin', 'anterior interosseous nerve', 'CRITOL', 'anterior humeral line', 'flexion type supracondylar', 'k-wire elbow', 'brachial artery child'],
-  badges: ['McRae ch. 24', 'Handbook ch. 44'],
+  badges: ['Handbook ch. 44', 'Rockwood children ch. 13', 'McRae ch. 24'],
   basis: 'McRae 4e ch. 24 (Elbow: supracondylar fractures) and Handbook of Fractures 6e ch. 44',
   tagline: 'The commonest child elbow fracture. Look at the hand: pink and warm buys time; cold and pale needs reduction now. Type 2 and 3 are pinned.',
   stats: [
@@ -180,8 +180,8 @@ export const traumaPaedsSupracondylar = pack({
     ['Ignoring a skin pucker', 'The spike has pierced brachialis and reduction will be hard.', 'Milk the soft tissue free or open the elbow (McRae ch. 24).']
   ],
   from: 'McRae 4e ch. 24; Handbook of Fractures 6e ch. 44.',
-  refs: ['mcrae4-c24', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook gives 98% for extension type (McRae over 90%) and treats type 2 by closed reduction and casting if stable, while McRae pins all type 2 with the distal humerus behind the anterior humeral line. Both are shown.'],
+  refs: ['koval-hof6', 'rwc9-ch13', 'mcrae4-c24'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e ch. 13 was read for the key numbers in the Rockwood section; not every sentence was compared.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook gives 98% for extension type (McRae over 90%) and treats type 2 by closed reduction and casting if stable, while McRae pins all type 2 with the distal humerus behind the anterior humeral line. Both are shown.'],
   parts: [
     { id: 'classify', title: 'Classify and examine', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
       quickFig('tr-pd-gartland', 'Gartland classification of supracondylar fractures: type 1 undisplaced, 2 angulated, 3 complete.', U('24.4', '579')),
@@ -225,6 +225,19 @@ export const traumaPaedsSupracondylar = pack({
         ['Stress the fracture after pinning; add a third wire if unstable.', 'McRae ch. 24, pinning.'],
         ['Anterior approach exposes the median nerve and brachial artery; the lateral cutaneous nerve of the forearm is at risk at the lateral end.', 'McRae ch. 24, open reduction.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch13', 'koval-hof6'], blocks: [
+      table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins 9e', 'This page (McRae)'], [
+        ['Pulse and perfusion', 'Three groups: well perfused with pulse, well perfused without pulse, poorly perfused without pulse. Up to 20% of displaced fractures arrive with vascular compromise.', 'Judge colour, warmth and refill; the radial pulse alone is unreliable.'],
+        ['Pulseless arm in the splint', 'Splint at 20 to 40 degrees of flexion; gentle traction and flexion alone often bring the pulse back. Too much flexion or extension raises compartment pressure.', 'Not stated in this form.'],
+        ['Timing of surgery', 'Series show no harm from a delay beyond 24 hours, but they were retrospective with experienced surgeons choosing urgent cases. 81% of surveyed surgeons splint a type III seen after hours and fix it next morning. Do not delay if the hand is poorly perfused or pulseless, there is a displaced forearm fracture, firm compartments, skin puckering, antecubital bruising or marked swelling.', 'Pin promptly; see the choice section.'],
+        ['Nerve injury before surgery', '16% in one prospective series (median 12%, radial 8%, ulnar 3%); rises with severity: type II 7%, type III 19%, type IV 36%. A larger series found 11% of extension fractures with a nerve injury, median nerve most common (62%).', '7% to 10% (Handbook); up to 15% of type 3 (McRae).'],
+        ['Crossed against lateral pins', 'Iatrogenic ulnar nerve injury 3.4% with crossed pins against 0.7% with lateral pins (systematic review of 35 articles).', 'Use an open incision or lateral wires for a medial pin.'],
+        ['Type I fracture', 'Long arm cast with about 60 to 90 degrees of elbow flexion. Immobilise for 3 weeks, type I, II or III.', 'Cast at 90 to 100 degrees (McRae); Handbook 60 to 90.'],
+        ['Pin removal', 'Pins left protruding through the skin and removed at 3 weeks after fixation.', 'Pins out at 3 weeks (Handbook).'],
+        ['Acceptable position', 'Anterior humeral line crosses the capitellum, Baumann angle over 10 degrees or equal to the other side, olecranon fossa intact.', 'See the classification part.']
+      ], RWC9_CH(13, 'Supracondylar fractures of the distal humerus', 'Skaggs DL, Flynn JM')),
+      warn('Not compared: closed reduction rate, type II casting against pinning, and pin configuration detail beyond the numbers above.')
     ] },
     { id: 'after', title: 'Complications', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
       fig('tr-pd-cubitus', 'Cubitus varus (gunstock deformity) after a malunited supracondylar fracture.', U('24.10', '583')),
@@ -283,8 +296,8 @@ export const traumaPaedsElbowOther = pack({
     ['Opening a radial neck fracture too early', 'Open reduction risks osteonecrosis of the head.', 'Try closed, then wire, then Metaizeau before opening (McRae ch. 24).']
   ],
   from: 'McRae 4e ch. 24; Handbook of Fractures 6e ch. 44.',
-  refs: ['mcrae4-c24', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook defines medial epicondyle operative displacement as over 5 mm; McRae does not give a number. Both sources are shown where they differ.'],
+  refs: ['koval-hof6', 'mcrae4-c24'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook defines medial epicondyle operative displacement as over 5 mm; McRae does not give a number. Both sources are shown where they differ.'],
   parts: [
     { id: 'lateral', title: 'Lateral condyle', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
       quickFig('tr-pd-weiss', 'Weiss classification of lateral condylar fractures, types 1 to 3.', U('24.11', '584')),

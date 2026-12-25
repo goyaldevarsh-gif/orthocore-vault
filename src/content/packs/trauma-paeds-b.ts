@@ -49,8 +49,8 @@ export const traumaPaedsForearm = pack({
     ['Sending a buckle fracture to repeated clinics', 'It is a stable fracture that heals.', 'Splint 2 to 3 weeks, no formal follow-up (McRae ch. 24).']
   ],
   from: 'McRae 4e ch. 24; Handbook of Fractures 6e ch. 45 and 46.',
-  refs: ['mcrae4-c24', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 45 and 46 were used. McRae gives under 15 degrees for casting a shaft fracture; the Handbook gives bayonet apposition up to 1 cm, 15 degrees of wrist correction and no accepted deformity over 10 years. Both are shown. Hand and scaphoid are kept short here; adult carpus pages are linked.'],
+  refs: ['koval-hof6', 'mcrae4-c24'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 45 and 46 were used. McRae gives under 15 degrees for casting a shaft fracture; the Handbook gives bayonet apposition up to 1 cm, 15 degrees of wrist correction and no accepted deformity over 10 years. Both are shown. Hand and scaphoid are kept short here; adult carpus pages are linked.'],
   parts: [
     { id: 'shaft', title: 'Both bones: cast or nail', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
       quickFig('tr-pd-bothbones', 'Both-bones forearm fracture treated in a cast: initial injury, after manipulation, and at 6 weeks.', U('24.16', '589')),
@@ -178,8 +178,8 @@ export const traumaPaedsHip = pack({
     ['Screw entry too low', 'A low start breaks the femur below the lesser trochanter.', 'Keep the entry above the lesser trochanter (McRae ch. 25, complications).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 47.',
-  refs: ['mcrae4-c25', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 47 were used. The Handbook chapter covers fractures and dislocation but not the slip; slip text is from McRae only. Percentages differ between the two sources and both are shown.'],
+  refs: ['koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 47 were used. The Handbook chapter covers fractures and dislocation but not the slip; slip text is from McRae only. Percentages differ between the two sources and both are shown.'],
   parts: [
     { id: 'fracture', title: 'Hip fracture (Delbet)', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-delbet', 'Delbet classification of child hip fractures: types IA, IB, II, III and IV.', L('25.1', '597')),
@@ -278,8 +278,8 @@ export const traumaPaedsFemur = pack({
     ['Accepting too much shortening in an older child', 'Limits fall with age.', 'Use Table 25.2 limits (McRae ch. 25).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 48.',
-  refs: ['mcrae4-c25', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 48 were used. The two limit tables differ in the sagittal plane at 2 to 5 years (McRae 30 degrees, Handbook 20) and shortening under 2 years (20 mm, Handbook 15 mm); both are shown.'],
+  refs: ['koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 48 were used. The two limit tables differ in the sagittal plane at 2 to 5 years (McRae 30 degrees, Handbook 20) and shortening under 2 years (20 mm, Handbook 15 mm); both are shown.'],
   parts: [
     { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-gallows', 'Gallows traction.', L('25.7', '603')),

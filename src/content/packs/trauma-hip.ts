@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(17, 'Hip', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaHipFracture = pack({
   id: 'trauma-hip-fracture-guide', title: 'Hip Fracture: Neck of Femur, Trochanteric, Subtrochanteric', place: 'traumaHip', updated: '2026-12-24',
   summary: 'Painful hip assessment, Shenton line, occult fracture, Garden and Pauwels, Evans, intracapsular choice (screws, hemiarthroplasty, total hip replacement), DHS versus nail, tip-apex distance',
   aliases: ['neck of femur', 'NOF', 'femoral neck fracture', 'intertrochanteric', 'subtrochanteric', 'Garden classification', 'Pauwels', 'Evans classification', 'dynamic hip screw', 'DHS', 'cephalomedullary nail', 'hemiarthroplasty', 'tip apex distance', 'cannulated screws', 'occult hip fracture', 'Shenton line', 'reverse oblique', 'basicervical', 'hip fracture elderly'],
-  badges: ['McRae ch. 17', 'Handbook ch. 29 to 31'],
-  basis: 'McRae 4e ch. 17 (Hip) and Handbook of Fractures 6e ch. 29 to 31',
+  badges: ['Rockwood ch. 53', 'McRae ch. 17', 'Handbook ch. 29 to 31'],
+  basis: 'McRae 4e ch. 17 (Hip) and Handbook of Fractures 6e ch. 29 to 31. Cross-checked against Rockwood and Green 10e ch. 53 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Displaced neck in the elderly: replace. Trochanteric: sliding screw or nail by stability. Operate within 24 to 48 hours.',
   stats: [
     ['24 to 48 h', 'Single definitive operation, after optimising the patient', 'op', 'McRae ch. 17, orthopaedic management.'],
@@ -47,8 +47,8 @@ export const traumaHipFracture = pack({
     ['Accepting a bad AP film', 'External rotation hides a fracture line.', 'Analgesia, internally rotate the foot and repeat (McRae ch. 17).']
   ],
   from: 'McRae 4e ch. 17; Handbook of Fractures 6e ch. 29 to 31.',
-  refs: ['mcrae4-c17', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 17 and Handbook of Fractures 6e ch. 29 to 31 were used. Garden is also on /classifications. Surgical steps for hemiarthroplasty, DHS and nailing are not copied here; they will go on a technique page. Time to surgery and mortality figures are McRae wording.'],
+  refs: ['rg10-ch53', 'rg10-ch54', 'koval-hof6', 'mcrae4-c17'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 17 and Handbook of Fractures 6e ch. 29 to 31 were used. Garden is also on /classifications. Surgical steps for hemiarthroplasty, DHS and nailing are not copied here; they will go on a technique page. Time to surgery and mortality figures are McRae wording.', 'Rockwood and Green 10e ch. 53 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'read', title: 'Assess and image', refs: ['mcrae4-c17'], blocks: [
       quickFig('tr-hp-exam', 'Clinical signs of a displaced hip fracture: short, externally rotated leg (a), groin tenderness (b), pain on pin-rolling (c).', C('17.8', '358')),
@@ -108,6 +108,19 @@ export const traumaHipFracture = pack({
         ['For nailing, the "banana position" brings the trunk away from the hip to reach the entry point.', 'McRae ch. 17, set-up.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch53', 'rg10-ch54', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Timing of surgery', 'Early surgery reduces complications, delirium above all. Very early surgery is as safe as surgery at 24 hours; delay is linked to worse outcomes and a longer stay; the Association of Anaesthetists advises that 36 hours or less is enough to correct medical problems. Trochanteric chapter: as soon as possible once optimised, preferably within 24 hours', '24 to 48 hours. Rockwood prefers within 24 hours and no later than 36 hours'],
+        ['One-year mortality', '20% to 25% at 1 year (trochanteric chapter)', 'Page: of elderly hip fracture patients die within a year (figure on the page from McRae)'],
+        ['Garden classification', 'Garden I impacted, II complete undisplaced, III partly displaced, IV fully displaced. Agreement is high for undisplaced (I, II) against displaced (III, IV) and low between the four types', 'Same: group as undisplaced or displaced'],
+        ['Pauwels', 'Angle of the fracture line from the horizontal; vertical (Pauwels III) fractures are rare in the elderly and common in younger adults after high-energy trauma', 'Pauwels 3 over 70°: fixed-angle device. Same'],
+        ['Fix or replace?', 'Options: reduction and fixation, cemented hemiarthroplasty, total hip replacement. FAITH (SHS against cannulated screws, 1,108 patients): same non-union, reoperation and infection; AVN 9% with SHS and 5% with screws. Fixation of displaced fractures in older adults has more reoperations than replacement', 'Elderly displaced: replace. Same'],
+        ['After fixation of undisplaced neck', 'Union above 90% but non-union about 7% overall; a definite risk of late AVN', 'Not given'],
+        ['Trochanteric: implant', 'Sliding hip screw is still standard for stable A1; cephalomedullary nail is the modern gold standard for unstable fractures (A2, A3). In reverse oblique A3 fractures a sliding hip screw gave medialisation over 50% in 7% against 1% with nails', 'Cephalomedullary nail (McRae). DHS plus anti-rotation screw for Pauwels 3. Rockwood: nail for A2 and A3'],
+        ['Trochanteric classification', 'OTA/AO 31.A1, A2, A3 is the broad classification and acceptably reliable; detailed older systems (including Evans) were found unreliable', 'Modified Evans 1 to 5 and AO A1 to A3. Rockwood prefers the AO groups']
+      ], RG10_CH(53, 'Femoral Neck Fractures (and ch. 54, Trochanteric Hip Fractures)', 'Xavier L. Griffin, Jennifer C. E. Lane, Iain Moppett, and Hannah Seymour')),
+      warn('Not compared: Mortality and function figures after fixation against replacement come from single studies quoted in Rockwood and were not repeated on the page.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c17'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Classification use', 'Poor reliability: describe as nondisplaced or displaced', 'Same: undisplaced (Garden 1, 2) or displaced (3, 4)'],
@@ -127,8 +140,8 @@ export const traumaHipDislocation = pack({
   id: 'trauma-hip-dislocation-guide', title: 'Hip Dislocation, Femoral Head and Periprosthetic Fractures', place: 'traumaHip', updated: '2026-12-24',
   summary: 'Posterior and anterior hip dislocation, closed reduction, dislocated hip replacement, Pipkin femoral head fractures, Vancouver periprosthetic hip fractures',
   aliases: ['hip dislocation', 'posterior dislocation hip', 'dashboard injury', 'hip reduction', 'Allis', 'Pipkin', 'femoral head fracture', 'dislocated hip replacement', 'dislocated THR', 'Vancouver classification', 'periprosthetic fracture hip', 'sciatic nerve palsy'],
-  badges: ['McRae ch. 17', 'Handbook ch. 27 and 28'],
-  basis: 'McRae 4e ch. 17 (Hip: dislocation, Pipkin, periprosthetic) and Handbook of Fractures 6e ch. 27 and 28',
+  badges: ['Rockwood ch. 52', 'McRae ch. 17', 'Handbook ch. 27 and 28'],
+  basis: 'McRae 4e ch. 17 (Hip: dislocation, Pipkin, periprosthetic) and Handbook of Fractures 6e ch. 27 and 28. Cross-checked against Rockwood and Green 10e ch. 52 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Reduce a native hip as soon as it is recognised, with full relaxation. Then CT, check the nerve, and look for a head fracture.',
   stats: [
     ['6 hours', 'Reduction within 6 hours lowers avascular necrosis', 'warn', 'McRae ch. 17, complications.'],
@@ -167,8 +180,8 @@ export const traumaHipDislocation = pack({
     ['Nailing a Vancouver C fracture', 'The stem is in the canal; two implants close together create a stress riser.', 'Plate it with overlap of the stem (McRae ch. 17).']
   ],
   from: 'McRae 4e ch. 17; Handbook of Fractures 6e ch. 27 and 28.',
-  refs: ['mcrae4-c17', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 17 and Handbook of Fractures 6e ch. 27 and 28 were used. Sedation drugs and doses are not given in either source and are not included. Anterior dislocation reduction is described only briefly in McRae.'],
+  refs: ['rg10-ch52', 'koval-hof6', 'mcrae4-c17'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 17 and Handbook of Fractures 6e ch. 27 and 28 were used. Sedation drugs and doses are not given in either source and are not included. Anterior dislocation reduction is described only briefly in McRae.', 'Rockwood and Green 10e ch. 52 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'native', title: 'Native hip dislocation', refs: ['mcrae4-c17', 'koval-hof6'], blocks: [
       fig('tr-hp-dash', 'Dashboard injury: knee strike can break the patella (a), femur (b), hip (c), posterior wall (d) and injure the sciatic nerve (e).', C('17.33', '378')),
@@ -218,6 +231,17 @@ export const traumaHipDislocation = pack({
         ['Fixation: cerclage wires then a lateral plate; screws through the cement mantle give better grip; if cement or bone is deficient, revision is more appropriate.', 'McRae ch. 17, surgical technique.'],
         ['Aim for one operation that allows full weight-bearing without delay.', 'McRae ch. 17.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch52', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Reduction time and AVN', 'Reduced within 6 hours: AVN 0% to 10%; reduction after 12 hours multiplies the risk of AVN 5.6 times; treat as an emergency', 'Reduction within 6 hours lowers AVN. Same; 12 hours is the second cut-off'],
+        ['Long-term outcome', 'Even without AVN or loose bodies, long-term results are not predictably good; unsatisfactory results as high as 50%, mainly arthritis. In one 6-month to 19-year series 40% developed arthritis', 'AVN 2% to 17% and about 25% arthritis within 8 years (Handbook). Same direction; Rockwood says the arthritis figure can reach 50%'],
+        ['After reduction', 'Toe-touch or foot-flat partial weight bearing puts the least force through the hip; a fixed trochanteric fragment needs 6 weeks foot-flat', 'Flexion limited to 90°, weight-bearing as comfortable for a simple dislocation (McRae). Rockwood is stricter'],
+        ['Pipkin', 'Type I below the fovea: does not affect the weight-bearing surface and can be treated non-operatively if reduced; type II above the fovea needs reduction and fixation; type IV is transchondral', 'Pipkin 1 to 4 as the page. Same, with the anatomic reduction rule'],
+        ['Sciatic nerve', 'The nerve is single in 84% to 85% of people; posterior dislocations can injure it', '10% to 20% (Handbook). Not compared'],
+        ['Sedation', 'Conscious sedation was less effective if the hip was dislocated over 6 hours (58% needed general anaesthesia)', 'Not on this page']
+      ], RG10_CH(52, 'Hip Dislocations and Femoral Head Fractures', 'Michael S. Kain and Paul Tornetta III')),
+      warn('Not compared: Sciatic nerve injury percentage and heterotopic ossification percentages are not given here; check chapter 52 text before quoting.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c17'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

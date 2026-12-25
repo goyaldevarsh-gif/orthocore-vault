@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(18, 'Femur', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaFemoralShaft = pack({
   id: 'trauma-femoral-shaft-guide', title: 'Femoral Shaft Fracture: Traction, Nail, Plate', place: 'traumaFemur', updated: '2026-12-24',
   summary: 'Femoral shaft fracture: blood loss, traction, damage control, antegrade and retrograde nailing, plating, external fixation, ipsilateral neck fracture, follow-up and complications',
   aliases: ['femur shaft', 'femoral nail', 'intramedullary nail femur', 'antegrade nail', 'retrograde nail', 'Thomas splint', 'skin traction', 'skeletal traction', 'ipsilateral neck and shaft', 'Winquist', 'femur plate', 'femur external fixator', 'fat embolism', 'rotation check femur', 'back-slap'],
-  badges: ['McRae ch. 18', 'Handbook ch. 32'],
-  basis: 'McRae 4e ch. 18 (Femur: shaft) and Handbook of Fractures 6e ch. 32',
+  badges: ['Rockwood ch. 57', 'McRae ch. 18', 'Handbook ch. 32'],
+  basis: 'McRae 4e ch. 18 (Femur: shaft) and Handbook of Fractures 6e ch. 32. Cross-checked against Rockwood and Green 10e ch. 57 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A broken femur bleeds a litre or more. Realign and splint, search the neck, then nail it. Check rotation before leaving the table.',
   stats: [
     ['Over 1 litre', 'Blood loss in a closed femoral fracture; more if open', 'warn', 'McRae ch. 18, clinical assessment.'],
@@ -47,8 +47,8 @@ export const traumaFemoralShaft = pack({
     ['Trochanteric nail started too lateral', 'The nail goes into varus.', 'Start at the tip of the greater trochanter in line with the canal (McRae ch. 18).']
   ],
   from: 'McRae 4e ch. 18; Handbook of Fractures 6e ch. 32.',
-  refs: ['mcrae4-c18', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 18 and Handbook of Fractures 6e ch. 32 were used. The traction pages already cover Thomas splints; this page links to them. Reamed or unreamed nailing and timing in polytrauma are discussed in the Handbook as controversial.'],
+  refs: ['rg10-ch57', 'koval-hof6', 'mcrae4-c18'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 18 and Handbook of Fractures 6e ch. 32 were used. The traction pages already cover Thomas splints; this page links to them. Reamed or unreamed nailing and timing in polytrauma are discussed in the Handbook as controversial.', 'Rockwood and Green 10e ch. 57 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'first', title: 'Emergency care and traction', refs: ['mcrae4-c18'], blocks: [
       fig('tr-fe-xr', 'Femur before (A) and after (B) traction.', C('18.4', '390')),
@@ -111,6 +111,17 @@ export const traumaFemoralShaft = pack({
         ['Knee stiffness: manipulation, arthroscopic arthrolysis, quadricepsplasty if physiotherapy fails.', 'McRae ch. 18, complications.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch57', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Timing', 'Stabilise within 24 hours in the multiply injured patient is the usual rule, but the timing of fixation in patients with head or chest injury is still debated; damage control (external fixator or traction first) is for patients who cannot tolerate nailing; one study found no difference between early total care and external fixation', 'Nail within 24 hours if possible. Same; Rockwood adds damage control for the unstable patient'],
+        ['Neck fracture with shaft', 'Ipsilateral femoral neck fracture occurs in 1% to 9% (also given as 1% to 10%) of high-energy shaft fractures, whether occult or obvious; image the neck before and after nailing', '3% to 5% (Handbook). Rockwood range is wider'],
+        ['Rotation check', 'A CT study of 76 nailed femurs found almost half had a rotational deformity of 20° that the clinical rotation examination missed; examine the other hip rotation before starting', 'Check rotation by hip and knee flexion to 90°; over 10° difference needs revision. Same method, but a normal clinical exam can still hide a large error'],
+        ['Non-union', 'Reamed locked nails: 0.9% to 1.1%; reaming 1.7% against 7.5% without reaming; small nails have a 4.5 times higher risk of non-union', 'Under 1% after closed nailing. Same'],
+        ['Antegrade starting point', 'Piriformis fossa or trochanter; a starting point only 6 mm anterior can cause a bursting fracture', 'Tip of the greater trochanter in line with the canal. Same'],
+        ['Traction before surgery', 'Compared 15 lb of Buck traction with skeletal traction in patients operated within 24 hours (in the study cited, no advantage of skeletal)', '11% to 15% of body weight; skin if short term, skeletal if more than a few days (Handbook). Rockwood is less sure traction is needed']
+      ], RG10_CH(57, 'Femoral Shaft Fractures', 'John D. Adams, Jr, and Kyle J. Jeray')),
+      warn('Not compared: Plate fixation and external fixation outcomes (nonunion 2% to 8%, infection 0% to 7%) were not compared.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c18'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Timing', 'Within 24 hours if possible, after resuscitation', 'Single definitive procedure; nail most shafts'],
@@ -128,8 +139,8 @@ export const traumaDistalFemur = pack({
   id: 'trauma-distal-femur-guide', title: 'Distal Femoral (Supracondylar) Fracture', place: 'traumaFemur', updated: '2026-12-24',
   summary: 'Distal femur AO classification, gastrocnemius deformity, retrograde nail, lateral locked plate, double plate, nail plus plate, replacement, locked plating technique',
   aliases: ['supracondylar femur', 'distal femur', 'Hoffa fracture', 'locked plate femur', 'retrograde nail supracondylar', 'broomstick in a bucket', 'periprosthetic distal femur', 'distal femoral replacement', 'AO 33', 'dynamic condylar screw', 'blade plate'],
-  badges: ['McRae ch. 18', 'Handbook ch. 33'],
-  basis: 'McRae 4e ch. 18 (Femur: distal) and Handbook of Fractures 6e ch. 33',
+  badges: ['Rockwood ch. 58', 'McRae ch. 18', 'Handbook ch. 33'],
+  basis: 'McRae 4e ch. 18 (Femur: distal) and Handbook of Fractures 6e ch. 33. Cross-checked against Rockwood and Green 10e ch. 58 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Almost always operative. Fix the joint first, then the metaphysis. Pick nail or plate by the size of the distal fragment.',
   stats: [
     ['10° to 20°', 'Slope of the lateral femoral metaphysis: the plate must sit square on it', 'info', 'McRae ch. 18, locked plating.'],
@@ -168,8 +179,8 @@ export const traumaDistalFemur = pack({
     ['Missing a Hoffa fracture', 'A coronal shear of the posterior condyle looks small on AP.', 'Obtain CT when a fracture reaches the joint (McRae ch. 18).']
   ],
   from: 'McRae 4e ch. 18; Handbook of Fractures 6e ch. 33.',
-  refs: ['mcrae4-c18', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 18 and Handbook of Fractures 6e ch. 33 were used. The two sources agree on the main options; the Handbook gives more detail on non-operative care.'],
+  refs: ['rg10-ch58', 'koval-hof6', 'mcrae4-c18'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 18 and Handbook of Fractures 6e ch. 33 were used. The two sources agree on the main options; the Handbook gives more detail on non-operative care.', 'Rockwood and Green 10e ch. 58 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Look and classify', refs: ['mcrae4-c18'], blocks: [
       fig('tr-fe-dfdeform', 'Gastrocnemius pulls the distal fragment into extension; the proximal spike presses on the quadriceps and skin.', C('18.30', '413')),
@@ -205,6 +216,16 @@ export const traumaDistalFemur = pack({
         ['Lag-lag: plate to bone, then compress simple A fractures for absolute stability; comminuted fractures are bridged.', 'McRae ch. 18, locked plating.'],
         ['Full weight-bearing for stable fixation is permitted, but comminuted fractures need protected weight-bearing until callus (6 to 12 weeks, Handbook).', 'McRae ch. 18; Handbook ch. 33.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch58', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Elderly mortality', 'Elderly frail patients with a low-energy distal femur fracture have mortality like a hip fracture; delay over 2 days raised 30-day, 6-month and 1-year mortality; short delays to optimise do not', 'Not given on this page; treat the elderly patient as a hip fracture patient'],
+        ['Hoffa fracture', 'A coronal plane (Hoffa) fracture accompanies 40% of intercondylar fractures in one series and is often missed on plain films; get a CT', 'Hoffa (B3) posterior condylar shear: lag it. Same; CT when the joint is involved'],
+        ['Non-operative', 'Nondisplaced fracture in a compliant patient, severe comorbidity, non-ambulatory patient, austere setting', 'Brace and partial weight-bearing for the elderly with impacted fractures (Handbook). Same'],
+        ['Implants', 'Condylar fixation with fixed-angle locking plates beats the older 95° angled blade plate and dynamic condylar screw (the blade plate and DCS are still described); modern retrograde nails for extra-articular fractures', '95° blade plate demanding, DCS bulky, locking plate alternative (Handbook). Rockwood treats locking plates and retrograde nails as the modern standard'],
+        ['Periprosthetic', 'Periprosthetic distal femur fracture is the commonest periprosthetic fracture site; if the femoral component is loose, revision with a stem; if stable, fix', 'Not on this page']
+      ], RG10_CH(58, 'Distal Femur Fractures', 'Cory A. Collinge and Lydia G. Roward')),
+      warn('Not compared: AO type thresholds for plate against nail were not compared line by line.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c18'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

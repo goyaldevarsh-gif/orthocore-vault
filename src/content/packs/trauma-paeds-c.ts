@@ -48,8 +48,8 @@ export const traumaPaedsKnee = pack({
     ['Discharging a proximal tibial greenstick without warning', 'Valgus may appear 1 to 2 years later.', 'Tell the family; review (McRae ch. 25).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 49.',
-  refs: ['mcrae4-c25', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 49 were used. Patellar dislocation and tibial spine fracture are only mentioned in McRae (it refers to its other chapters); Handbook figures are quoted for tibial spine casting. Both sources are shown where they differ.'],
+  refs: ['koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 49 were used. Patellar dislocation and tibial spine fracture are only mentioned in McRae (it refers to its other chapters); Handbook figures are quoted for tibial spine casting. Both sources are shown where they differ.'],
   parts: [
     { id: 'femur', title: 'Distal femur', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-dfsh2', 'Salter-Harris II fracture of the distal femur.', L('25.13', '608')),
@@ -151,8 +151,8 @@ export const traumaPaedsTibiaAnkle = pack({
     ['Discharging a swollen ankle with normal films', 'A Salter-Harris I or V injury looks normal.', 'Cast, review at 1 week, and follow up (McRae ch. 25).']
   ],
   from: 'McRae 4e ch. 25; Handbook of Fractures 6e ch. 50, 51 and 52.',
-  refs: ['mcrae4-c25', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 50 were used for the tibia. Ankle and foot are from McRae; the Handbook chapters 51 and 52 were not read in detail and are not quoted. Both sources are shown where they differ.'],
+  refs: ['koval-hof6', 'mcrae4-c25'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Wilkins’ Fractures in Children 9e was not compared on this page; the Handbook of Fractures 6e is the first book used here.', 'McRae ch. 25 and Handbook of Fractures 6e ch. 50 were used for the tibia. Ankle and foot are from McRae; the Handbook chapters 51 and 52 were not read in detail and are not quoted. Both sources are shown where they differ.'],
   parts: [
     { id: 'shaft', title: 'Tibial shaft', refs: ['mcrae4-c25', 'koval-hof6'], blocks: [
       quickFig('tr-pd-tibtens', 'TENS nailing of the tibia: an oblique fracture united with acceptable valgus. A, AP. B, Lateral.', L('25.19', '613')),

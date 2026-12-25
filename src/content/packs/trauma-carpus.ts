@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(12, 'Wrist and carpus', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaPerilunate = pack({
   id: 'trauma-perilunate-guide', title: 'Carpal Instability: Scapholunate, Perilunate and Lunate Dislocation', place: 'traumaWrist', updated: '2026-12-24',
   summary: 'Scapholunate dissociation, lunotriquetral injury, Mayfield perilunate sequence, lunate dislocation, Tavernier reduction, operative steps, SLAC wrist',
   aliases: ['scapholunate dissociation', 'Terry Thomas sign', 'DISI', 'VISI', 'perilunate dislocation', 'lunate dislocation', 'Mayfield', 'Tavernier', 'SLAC wrist', 'Watson shift', 'carpal instability', 'greater arc', 'lesser arc', 'trans-scaphoid perilunate'],
-  badges: ['McRae ch. 12', 'Handbook ch. 23'],
-  basis: 'McRae 4e ch. 12 (Wrist and carpus: carpal instability) and Handbook of Fractures 6e ch. 23',
+  badges: ['Rockwood ch. 44', 'McRae ch. 12', 'Handbook ch. 23'],
+  basis: 'McRae 4e ch. 12 (Wrist and carpus: carpal instability) and Handbook of Fractures 6e ch. 23. Cross-checked against Rockwood and Green 10e ch. 44 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Look at the lateral X-ray. Reduce a dislocated carpus early, then fix it: this injury is easy to miss and does badly if missed.',
   stats: [
     ['>3 mm', 'Scapholunate gap on the PA view (Terry Thomas sign; normal under 2 mm)', 'warn', 'McRae ch. 12, carpal instability, Handbook ch. 23.'],
@@ -47,8 +47,8 @@ export const traumaPerilunate = pack({
     ['Missing the median nerve', 'The lunate sits in the carpal tunnel and the nerve is compressed.', 'Examine the nerve before and after reduction; progressive loss needs decompression (McRae ch. 12).']
   ],
   from: 'McRae 4e ch. 12; Handbook of Fractures 6e ch. 23.',
-  refs: ['mcrae4-c12', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 12 and Handbook of Fractures 6e ch. 23 were used. Mayfield staging is on /classifications/mayfield. Outcome rates were not given in either source.'],
+  refs: ['rg10-ch44', 'koval-hof6', 'mcrae4-c12'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 12 and Handbook of Fractures 6e ch. 23 were used. Mayfield staging is on /classifications/mayfield. Outcome rates were not given in either source.', 'Rockwood and Green 10e ch. 44 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'read', title: 'Reading the X-ray', refs: ['mcrae4-c12', 'koval-hof6'], blocks: [
       quickFig('tr-cp-chain', 'Normal longitudinal chain, perilunate dislocation, lunate dislocation and the full wrist dislocation, lateral views.', C('12.33', '258')),
@@ -93,6 +93,17 @@ export const traumaPerilunate = pack({
       ifthen('Which one, and when', [['Reduces closed and stable on repeat X-ray, patient cannot have open surgery', 'Closed reduction and pinning of the lunate to the radius', 'Handbook ch. 23: limited indication.'], ['Trans-scaphoid perilunate or lunate dislocation, fit for surgery', 'Open volar and dorsal reduction and repair, scaphoid fixed first', 'Handbook ch. 23: best treatment for most.'], ['Presentation delayed 1 to 2 months', 'Reconstruction or salvage (proximal row carpectomy, radiocarpal fusion)', 'Handbook ch. 23.'], ['Median nerve worse', 'Add carpal tunnel release at the same operation', 'McRae ch. 12.']]),
       ifthen('After reduction', [['Median nerve worse', 'Urgent decompression and repair', 'The lunate or swelling is compressing the nerve.'], ['Swelling too great for surgery today', 'Split slab, elevate, recheck, early surgery', 'McRae: repair is early if swelling allows.']])
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch44', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Gilula arcs', 'Three smooth arcs on the neutral PA view; a broken arc suggests fracture or instability, particularly perilunate dislocation; in lunotriquetral dissociation the gap may be absent but the arc breaks', 'Name every carpal bone and check the Gilula lines. Same'],
+        ['Scapholunate angle', 'Normal 45° (range 30° to 60°); over 60° is DISI, under 30° is VISI', 'Page: over 70° DISI, under 30° VISI. Rockwood and the wrist X-ray page use over 60°'],
+        ['Missed', '16% to 25% of perilunate dislocations are missed initially; lesser-arc injuries are often overlooked', 'Always read a true lateral. Same'],
+        ['Reduction', 'Closed reduction by the Tavernier manoeuvre under sedation or block; if not reduced, urgent surgery; fix with open repair and K-wires; K-wires out at about 8 weeks and a scaphoid cast for a total of 12 weeks after reduction', 'Traction 5 to 10 minutes; K-wires out at about 10 weeks. Rockwood gives 8 weeks for pins and 12 weeks of immobilisation'],
+        ['Late presentation', 'Within 3 months still treatable by open reduction if no cartilage degeneration, though results are worse; some advise no ORIF beyond 6 weeks; check traction films; late cases can still do surprisingly well', 'Delayed 1 to 2 months may need salvage. Rockwood gives a longer window for open reduction'],
+        ['Cast alone', 'Closed reduction and cast alone are unpredictable; loss of reduction is common', 'Refer for early open reduction (Handbook). Same']
+      ], RG10_CH(44, 'Carpal Fractures and Dislocations', 'Eric R. Wagner, Sanjeev Kakar, and Michael B. Gottschalk')),
+      warn('Not compared: The 70° SL angle and 3 mm gap quoted on the page come from McRae; Rockwood quotes 60° for DISI.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c12'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Mechanism', 'Axial load on the thenar eminence with the wrist in extension; most common is trans-scaphoid perilunate', 'High-energy fall on the outstretched hand'],
@@ -109,8 +120,8 @@ export const traumaCarpalOther = pack({
   id: 'trauma-carpal-tunnel-guide', title: 'Acute Carpal Tunnel, Hamate and Other Carpal Injuries', place: 'traumaWrist', updated: '2026-12-24',
   summary: 'Acute carpal tunnel syndrome and decompression, hamate fractures, avulsion flake, ulnar styloid, De Quervain, wrist sprain, trapeziometacarpal arthritis',
   aliases: ['acute carpal tunnel', 'carpal tunnel release', 'hook of hamate', 'hamate dorsal rim', 'avulsion flake', 'ulnar styloid', 'De Quervain', 'Finkelstein test', 'wrist sprain', 'trapeziometacarpal arthritis', 'Guyon canal', 'Kaplan cardinal line', 'triquetral fracture'],
-  badges: ['McRae ch. 12', 'Handbook ch. 23'],
-  basis: 'McRae 4e ch. 12 (Wrist and carpus) and Handbook of Fractures 6e ch. 23',
+  badges: ['Rockwood ch. 44', 'McRae ch. 12', 'Handbook ch. 23'],
+  basis: 'McRae 4e ch. 12 (Wrist and carpus) and Handbook of Fractures 6e ch. 23. Cross-checked against Rockwood and Green 10e ch. 44 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A swollen wrist with a numb median nerve is an emergency. Split the cast, elevate, reduce the bones, and decompress if it keeps worsening.',
   stats: [
     ['2 to 4 cm', 'Carpal tunnel incision, in line with the ulnar border of the ring finger', 'op', 'McRae ch. 12, surgical technique.'],
@@ -149,8 +160,8 @@ export const traumaCarpalOther = pack({
     ['Calling a swollen wrist a sprain', 'Sprain is a diagnosis of exclusion; small carpal fractures hide.', 'Localise the tenderness and obtain extra views or CT (McRae ch. 12).']
   ],
   from: 'McRae 4e ch. 12; Handbook of Fractures 6e ch. 23.',
-  refs: ['mcrae4-c12', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 12 and Handbook of Fractures 6e ch. 23 were used. McRae gives no timing for how long to wait before decompression: this is a clinical judgement.'],
+  refs: ['rg10-ch44', 'koval-hof6', 'mcrae4-c12'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 12 and Handbook of Fractures 6e ch. 23 were used. McRae gives no timing for how long to wait before decompression: this is a clinical judgement.', 'Rockwood and Green 10e ch. 44 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'act', title: 'Acute carpal tunnel syndrome', refs: ['mcrae4-c12'], blocks: [
       facts(
@@ -190,6 +201,14 @@ export const traumaCarpalOther = pack({
         ['Wrist sprain', 'Localised tenderness, no deformity, normal X-ray (diagnosis of exclusion)', 'Rest, ice, compression, elevation, splint'],
         ['Trapeziometacarpal arthritis', 'Pain at the thumb base with arthritis on X-ray', 'Reassurance, splint, analgesia, injection or trapeziectomy']
       ], C('12.41 and 12.42', '265'))
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch44', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Hamate and pisiform', 'Hook of hamate and pisiform are listed with the transverse carpal ligament; carpal tunnel views help diagnose them', 'Pisiform: short arm cast 6 weeks. Same direction'],
+        ['Capitate and lunate', 'Capitate 1% to 2% of carpal fractures, usually with a perilunate injury; lunate under 1%, mostly part of a perilunate injury', 'Not given'],
+        ['Scaphoid and triquetrum', 'Scaphoid and triquetrum fractures are over 90% of all carpal fractures', 'Hamate is the second most fractured after the scaphoid (Handbook). Rockwood counts scaphoid plus triquetrum together as over 90%']
+      ], RG10_CH(44, 'Carpal Fractures and Dislocations', 'Eric R. Wagner, Sanjeev Kakar, and Michael B. Gottschalk')),
+      warn('Not compared: Acute carpal tunnel decompression and trapezium step-off figures are not in the Rockwood chapter text we searched; they stay with McRae and the Handbook.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c12'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

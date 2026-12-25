@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(20, 'Tibia', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaTibialPlateau = pack({
   id: 'trauma-tibial-plateau-guide', title: 'Tibial Plateau Fracture', place: 'traumaTibia', updated: '2026-12-24',
   summary: 'Tibial plateau fracture: Schatzker and three-column, lipohaemarthrosis, CT, compartment syndrome, approaches, percutaneous screws, buttress plates, double plating, spanning fixator',
   aliases: ['tibial plateau', 'Schatzker', 'bicondylar plateau', 'split depression', 'lipohaemarthrosis', 'three column', 'posteromedial approach', 'anterolateral approach', 'dead bone sandwich', 'B3.3', 'plateau buttress plate', 'raft screws', 'knee spanning external fixator'],
-  badges: ['McRae ch. 20', 'Handbook ch. 36'],
-  basis: 'McRae 4e ch. 20 (Tibial plateau fractures) and Handbook of Fractures 6e ch. 36',
+  badges: ['Rockwood ch. 62', 'McRae ch. 20', 'Handbook ch. 36'],
+  basis: 'McRae 4e ch. 20 (Tibial plateau fractures) and Handbook of Fractures 6e ch. 36. Cross-checked against Rockwood and Green 10e ch. 62 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Restore the joint surface and the limb axis, and protect the soft tissues. Image with CT, then choose the approach by the fracture column.',
   stats: [
     ['Over 2 mm', 'Articular step or gap widely regarded as the limit (Handbook: over 2 mm to 1 cm is quoted)', 'op', 'McRae ch. 20; Handbook ch. 36.'],
@@ -47,8 +47,8 @@ export const traumaTibialPlateau = pack({
     ['Operating on swollen skin', 'Wound dehiscence and infection follow.', 'Use a spanning fixator and wait for the skin (McRae ch. 20; Handbook ch. 36).']
   ],
   from: 'McRae 4e ch. 20; Handbook of Fractures 6e ch. 36.',
-  refs: ['mcrae4-c20', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 20 and Handbook of Fractures 6e ch. 36 were used. They give different acceptable articular depression (2 mm in McRae; 2 mm to 1 cm in the Handbook) and different weight-bearing times; both are shown.'],
+  refs: ['rg10-ch62', 'koval-hof6', 'mcrae4-c20'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 20 and Handbook of Fractures 6e ch. 36 were used. They give different acceptable articular depression (2 mm in McRae; 2 mm to 1 cm in the Handbook) and different weight-bearing times; both are shown.', 'Rockwood and Green 10e ch. 62 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Classify', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
       quickFig('tr-tb-schatzker', 'Schatzker classification of tibial plateau fractures (I to VI) with radiographs.', C('20.2', '449')),
@@ -103,6 +103,17 @@ export const traumaTibialPlateau = pack({
       ),
       link('/topic/trauma-compartment-guide', 'Compartment syndrome')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch62', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Classification', 'Schatzker (easy to remember, type II most common 48 of 127) and OTA/AO; Schatzker does not cover fracture-dislocations, and pure type III may be rare; the three-column concept is advised for reading the CT', 'Schatzker and AO 41B3.3; three-column CT. Same'],
+        ['How much step is acceptable?', 'Controversial: consensus that over 10 mm is not acceptable; limits quoted are 10, 8, 5 or 2 mm. Under 2.5 mm gave better motion and scores in one series; under 5 mm gave good results in others; 3 mm step and 5 mm widening tolerated in another', 'Over 2 mm step or gap is the widely accepted limit (Handbook: 2 mm to 1 cm). Rockwood says no single value is proven'],
+        ['Operate when', 'One series: more than 2 mm articular incongruence, open fracture, more than 5 mm condylar widening, more than 5° varus-valgus instability', 'Step or gap over 2 mm, instability, open, vascular injury or compartment syndrome. Same; Rockwood adds 5 mm widening and 5° instability'],
+        ['Soft tissue and ligaments', 'Ligament injury in 71% (Stannard); knee dislocation pattern in 46% of Schatzker IV; high-energy patterns (IV, V, VI) carry the compartment syndrome risk, medial condyle fractures especially (67% in one series for fractures extending into the joint)', 'Soft tissue injury about 90%; meniscal tears up to 50% (Handbook). Same; Rockwood gives 71% for ligaments'],
+        ['Weight-bearing', 'Non-weight-bearing or minimal weight bearing; duration depends on the fracture, most surgeons do not progress before about 8 to 12 weeks; the non-operative series kept non-weight-bearing at least 10 weeks, with early motion in a hinged brace', 'Hinged brace; non-weight-bearing to 30 to 50 lb for 8 to 12 weeks (Handbook). Same'],
+        ['Compartment syndrome', 'Serial examinations for the first days; intact arteries do not protect against compartment syndrome', 'Anticipate it. Same']
+      ], RG10_CH(62, 'Tibial Plateau Fractures', 'Hemil Maniar and Daniel S. Horwitz')),
+      warn('Not compared: Surgical approaches and fixation options (plates, circular frames) were not compared in detail.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c20'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Imaging', 'AP, lateral, 40° obliques, 5 to 10° caudal tilt; stress views; traction view; CT and MRI', 'AP, lateral; CT for complex; MRI for ligament or meniscus'],
@@ -120,8 +131,8 @@ export const traumaTibialShaft = pack({
   id: 'trauma-tibial-shaft-guide', title: 'Tibial Shaft Fracture: Cast, Nail, Plate, Fixator', place: 'traumaTibia', updated: '2026-12-24',
   summary: 'Tibial shaft fracture: reduction, above-knee backslab, cast, nailing set-up and steps, proximal and distal fractures, plating, external fixators, compartment syndrome, complications',
   aliases: ['tibia fracture', 'tibial nail', 'intramedullary nail tibia', 'suprapatellar nail', 'blocking screw', 'stitch plate', 'plaster wedging', 'patellar tendon bearing cast', 'PTB cast', 'segmental tibia', 'intact fibula', 'monoaxial fixator', 'A-frame fixator', 'tibia compartment syndrome', 'knee pain after nailing'],
-  badges: ['McRae ch. 20', 'Handbook ch. 37'],
-  basis: 'McRae 4e ch. 20 (Tibial shaft fractures) and Handbook of Fractures 6e ch. 37',
+  badges: ['Rockwood ch. 63', 'McRae ch. 20', 'Handbook ch. 37'],
+  basis: 'McRae 4e ch. 20 (Tibial shaft fractures) and Handbook of Fractures 6e ch. 37. Cross-checked against Rockwood and Green 10e ch. 63 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Check for compartment syndrome and an open wound first. Nail most shafts; for proximal and distal fractures control alignment before you ream.',
   stats: [
     ['16 weeks', 'Average union of a closed tibial shaft fracture', 'info', 'McRae ch. 20; Handbook ch. 37 (16 plus or minus 4).'],
@@ -160,8 +171,8 @@ export const traumaTibialShaft = pack({
     ['Treating a distal tibia with a plain cast and ignoring ankle extension', 'A fracture line may reach the ankle joint.', 'Check ankle films; lag screws first, then nail (McRae ch. 20).']
   ],
   from: 'McRae 4e ch. 20; Handbook of Fractures 6e ch. 37.',
-  refs: ['mcrae4-c20', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 20 and Handbook of Fractures 6e ch. 37 were used. The Handbook gives a fuller reduction-acceptance list (5° varus/valgus, 10° AP, under 1 cm shortening); McRae uses under 10° for all planes. Both are shown.'],
+  refs: ['rg10-ch63', 'koval-hof6', 'mcrae4-c20'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 20 and Handbook of Fractures 6e ch. 37 were used. The Handbook gives a fuller reduction-acceptance list (5° varus/valgus, 10° AP, under 1 cm shortening); McRae uses under 10° for all planes. Both are shown.', 'Rockwood and Green 10e ch. 63 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'first', title: 'First care and cast', refs: ['mcrae4-c20', 'koval-hof6'], blocks: [
       quickFig('tr-tb-shaftxr', 'Tibial shaft fracture: simple transverse fractures of both bones.', C('20.15', '460')),
@@ -231,6 +242,17 @@ export const traumaTibialShaft = pack({
         ['Non-union: rare after closed nailing; exchange nailing succeeds in 95%; Handbook lists intact fibula, open Gustilo III and infection as risks.', 'McRae ch. 20; Handbook ch. 37.'],
         ['Knee pain after nailing is most common; half settle after nail removal. Cast treatment gives malunion and hindfoot stiffness.', 'McRae ch. 20.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch63', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Acceptable alignment (Table 63-3)', 'Varus or valgus under 5°; apex anterior or posterior under 5° to 10°; rotation under 0° to 10°; shortening under 10 to 12 mm (authors prefer 5 to 10 mm as a shoe lift corrects it). There is little proof for any of these numbers', 'Under 10° in all planes and under 10 mm (McRae, Handbook). Handbook: under 5° varus-valgus, under 10° AP, under 10° rotation, under 1 cm. Rockwood is stricter in the coronal plane'],
+        ['Closed treatment results', 'Sarmiento: 1,000 fractures, non-union 1.1%, 2.4% failed from progressive angulation; others could not repeat this (non-union up to 40%, stiff ankle and subtalar joint; a systematic review gave 32% malunion and 4.1% non-union). Overall the tibia has the highest non-union rate of any bone (about 5%)', 'Cast plan above-knee, PTB, below-knee. Rockwood: functional brace or PTB cast after the long leg splint; early weight bearing is encouraged'],
+        ['Compartment syndrome', 'Reported in 1.5% to 11% of tibia fractures', 'Reassess often; fasciotomy of all four compartments. Same'],
+        ['Non-union after nailing', 'Reaming lowers non-union (2% against 10% in a comparison of nailing against plating, union time 18 against 26 weeks in one trial); SPRINT supports reamed nailing; non-union with non-operative treatment 0% to 13%', 'Under 1% after closed nailing on this page (McRae); Rockwood quotes higher rates in comparisons'],
+        ['Open fractures', 'Gustilo grading is the standard; type IIIB and IIIC have the limb-salvage decision', 'Handled on the open fracture page'],
+        ['Nail choice', 'Infrapatellar against suprapatellar, reamed against unreamed and plate against nail discussed at length; the proximal third fracture can displace during nailing and needs clamp or blocking screws', 'Lateral start point, blocking screws, semi-extended nailing. Same']
+      ], RG10_CH(63, 'Tibia and Fibula Shaft Fractures', 'Bennet Butler, Christina L. Boulton, and Robert V. O’Toole')),
+      warn('Not compared: Rotation and exchange nailing (95% success on the page) were not found in the Rockwood text searched.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c20'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

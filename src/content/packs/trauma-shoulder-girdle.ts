@@ -1,4 +1,4 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(8, 'Shoulder girdle', fig, page);
@@ -7,8 +7,8 @@ export const traumaClavicle = pack({
   id: 'trauma-clavicle-guide', title: 'Clavicle Fracture: Sling, Plate or Nothing', place: 'traumaHumerus', updated: '2026-12-24',
   summary: 'Robinson (Edinburgh) types, tenting, who needs a plate, safe drilling, follow-up',
   aliases: ['clavicle fracture', 'collarbone fracture', 'Robinson classification', 'Edinburgh classification', 'midshaft clavicle', 'clavicle plating', 'shoulder ptosis', 'clavicle nonunion', 'tenting skin clavicle'],
-  badges: ['McRae ch. 8'],
-  basis: 'McRae 4e ch. 8 (Shoulder girdle: clavicle)',
+  badges: ['Rockwood ch. 34', 'McRae ch. 8'],
+  basis: 'McRae 4e ch. 8 (Shoulder girdle: clavicle). Cross-checked against Rockwood and Green 10e ch. 34 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most midshaft fractures heal in a sling. Operate for tenting, open, or severe shortening.',
   stats: [
     ['80%', 'Are central three-fifths (type 2)', 'info', 'McRae ch. 8: medial fifth 5%, lateral fifth 15%.'],
@@ -47,8 +47,8 @@ export const traumaClavicle = pack({
     ['Plunging the drill', 'Subclavian artery and vein, plexus and lung apex lie directly beneath.', 'Use a drill stop or underside retractors (McRae ch. 8, Fig. 8.13).']
   ],
   from: 'McRae 4e ch. 8.',
-  refs: ['mcrae4-c8'],
-  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 8 and Handbook of Fractures 6e ch. 11 were used. Surgical indications are contentious; differences are in the last section.'],
+  refs: ['rg10-ch34', 'koval-hof6', 'mcrae4-c8'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 8 and Handbook of Fractures 6e ch. 11 were used. Surgical indications are contentious; differences are in the last section.', 'Rockwood and Green 10e ch. 34 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Classification and X-rays', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-cl-robinson', 'Robinson (Edinburgh) classification of clavicle fractures: location (1, 2, 3), A undisplaced and B displaced, with joint involvement or comminution.', C('8.9', '134')),
@@ -91,6 +91,19 @@ export const traumaClavicle = pack({
         ['Wound problems', 'Poor soft-tissue cover over plates']
       ], 'Courtesy: McRae 4e ch. 8, Complications.')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch34', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Where they occur', 'Midshaft 80% to 85%, distal third 15% to 20%, medial about 5%; 2.6% to 4% of all fractures', 'Central 80%, lateral 15%, medial 5%. Same'],
+        ['Classification', 'Describes Allman (three groups) and Robinson (Edinburgh: location number, displacement letter); notes that "Type II" means different things in the two systems', 'Robinson. Same, but name the system you use'],
+        ['Operate: fracture factors', 'Displacement over 2 cm, shortening over 2 cm, more than 3 fragments, segmental, open, impending open with soft tissue compromise, scapular winging', 'Over 100% displacement, Z comminution, shortening over 1 to 2 cm. Rockwood uses 2 cm as the cut-off'],
+        ['Operate: absolute', 'Open fracture, impending open fracture, vascular injury needing repair, progressive neurological deficit, floating shoulder', 'Open, neurovascular compromise, tenting. Same, floating shoulder added by Rockwood'],
+        ['Non-union without surgery', '14% to 24% for displaced midshaft fractures; one meta-analysis of 24 trials 13.8%. Risk rises with age, comminution, displacement and female sex', 'About 10%, mostly comminuted shaft, smokers, elderly. Rockwood figure is higher for displaced fractures'],
+        ['Sling or figure-of-eight', 'Sling only. Figure-of-eight gives no better result, hurts more on day 1 and can cause a transient lower trunk plexus palsy if too tight. Sling 1 to 2 weeks, then pendulum and active exercise; X-ray at 6 weeks', 'Sling for comfort. Same'],
+        ['Plate or nail', 'Plate (superior or anteroinferior) or intramedullary nail; nail needs closed reduction in the first week or so, and unlocked pins often need removal; locked devices need removal less often', 'Plate or intramedullary; pins eroded skin in old series. Same'],
+        ['Patient satisfaction', 'After surgery 52 of 62 satisfied with appearance against 26 of 49 non-operative; strength deficit up to 30% after malunion', 'Not given; counsel that a bump persists after non-operative healing']
+      ], RG10_CH(34, 'Clavicle Fractures', 'Sarah Woltz and Michael D. McKee')),
+      warn('Not compared: Rockwood does not give one single "operate" threshold; its list is a set of relative indications with shared decision making.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Classification', 'Allman: group I middle 80%, II distal 15% (types I, IIA, IIB, III), III proximal 5%', 'Robinson (Edinburgh) with the same location shares'],
@@ -108,8 +121,8 @@ export const traumaAcJoint = pack({
   id: 'trauma-ac-joint-guide', title: 'AC Joint Injury: Rockwood Grades and What to Do', place: 'traumaHumerus', updated: '2026-12-24',
   summary: 'Rockwood I to VI, which grades heal without surgery, hook plate and suspensory devices, sternoclavicular joint',
   aliases: ['AC joint', 'acromioclavicular dislocation', 'shoulder separation', 'Rockwood classification', 'hook plate', 'suspensory device', 'Weaver-Dunn', 'sternoclavicular dislocation', 'SCJ', 'lateral clavicle fracture'],
-  badges: ['McRae ch. 8'],
-  basis: 'McRae 4e ch. 8 (Acromioclavicular and sternoclavicular joints)',
+  badges: ['Rockwood ch. 32', 'McRae ch. 8'],
+  basis: 'McRae 4e ch. 8 (Acromioclavicular and sternoclavicular joints). Cross-checked against Rockwood and Green 10e ch. 32 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Grades I and II: no surgery. Grade III: controversial. IV to VI: usually surgery.',
   stats: [
     ['I, II', 'Heal without surgery', 'ok', 'McRae ch. 8.'],
@@ -147,8 +160,8 @@ export const traumaAcJoint = pack({
     ['Missing a massive cuff tear', 'Pain is blamed on the ACJ.', 'Check active abduction to 45° (McRae ch. 8).']
   ],
   from: 'McRae 4e ch. 8.',
-  refs: ['mcrae4-c8'],
-  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 8 and Handbook of Fractures 6e ch. 12 were used. Grade III is controversial; the two books differ on grades I and II (last section).'],
+  refs: ['rg10-ch32', 'koval-hof6', 'mcrae4-c8'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 8 and Handbook of Fractures 6e ch. 12 were used. Grade III is controversial; the two books differ on grades I and II (last section).', 'Rockwood and Green 10e ch. 32 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'grades', title: 'Grades', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-ac-fix', 'Acromioclavicular joint stabilisation: A, Rockwood grade V injury. B, fixation with a hook plate. C, suspensory device.', C('8.15', '142')),
@@ -187,6 +200,17 @@ export const traumaAcJoint = pack({
         ['Posterior: closed reduction under anaesthesia with a bolster between the scapulae; reduction forceps through stab incisions; open stabilisation with sutures or tendon allograft if it fails. Avoid wires.', 'McRae ch. 8.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch32', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Grading', 'Rockwood types I to VI by the ligaments torn and the displacement of the clavicle', 'Rockwood grades. Same'],
+        ['Types I and II', 'Consensus for non-operative care. Rest, ice, sling; return to contact sport in 10 to 15 days may be considered. But 52% were still symptomatic at 6 years in one series', 'Rest 7 to 10 days, sling. More than 50% symptomatic long term (Handbook). Same'],
+        ['Type III', 'Initial non-operative care is favoured for most; a small, persistent share stay symptomatic. Hook plate against sling in one trial: sling group had better scores at 6 weeks, 3 and 6 months and went back to work earlier; hook plate removed at about 8 months', 'Sling for 1 to 2 weeks, surgery only for selected cases. Same direction'],
+        ['Types IV, V, VI', 'Operate in most; for select acute type III and most IV and V the authors use hook plate or coracoclavicular reconstruction', 'Open reduction with coracoclavicular repair or reconstruction; no level 1 evidence'],
+        ['Associated injury', 'At arthroscopy of grade III to V injuries, SLAP lesions in 18.2% (77 patients) and intra-articular pathology in 15% (40 patients); unclear whether treating it improves results. A high-grade AC separation can be part of scapulothoracic dissociation in a high-energy patient', 'Not given on this page; check for it in a polytrauma patient'],
+        ['Stress view', 'Weighted stress radiographs are painful and do not change the grade or the treatment', 'Not used on this page. Same']
+      ], RG10_CH(32, 'Acromioclavicular and Sternoclavicular Joint Injuries', 'Jonah Hebert-Davies, Jhase Sniderman, and Aaron Nauth')),
+      warn('Not compared: Rockwood chapter 32 also covers the sternoclavicular joint; this page follows McRae for the SC joint.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Grades I and II', 'I: rest 7 to 10 days; II: sling 1 to 2 weeks, no heavy activity for 6 weeks. More than 50% remain symptomatic long term', 'Invariably heal, usually excellent function; a small number need late surgery'],
@@ -203,8 +227,8 @@ export const traumaShoulderDislocation = pack({
   id: 'trauma-shoulder-dislocation-guide', title: 'Anterior Shoulder Dislocation: Reduce Gently, Then Check', place: 'traumaHumerus', updated: '2026-12-24',
   summary: 'Squared-off shoulder, X-ray, nerve check, Kocher, Hippocratic, Milch and Stimson reductions, after-care, who needs surgery',
   aliases: ['shoulder dislocation', 'anterior dislocation', 'glenohumeral dislocation', 'Bankart', 'Hill-Sachs', 'Kocher', 'Stimson', 'Milch', 'Hippocratic', 'Latarjet', 'axillary nerve', 'regimental badge', 'recurrent dislocation', 'reduction shoulder'],
-  badges: ['McRae ch. 8'],
-  basis: 'McRae 4e ch. 8 (Anterior shoulder dislocation)',
+  badges: ['Rockwood ch. 35', 'McRae ch. 8'],
+  basis: 'McRae 4e ch. 8 (Anterior shoulder dislocation). Cross-checked against Rockwood and Green 10e ch. 35 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Slow, gentle movement reduces it. Force breaks the humerus or the plexus.',
   stats: [
     ['90%', 'Of shoulder dislocations are anterior', 'info', 'McRae ch. 8.'],
@@ -243,8 +267,8 @@ export const traumaShoulderDislocation = pack({
     ['No post-reduction cuff and nerve check', 'Cuff tears over 40 years and nerve deficits are missed.', 'Repeat the full assessment (McRae ch. 8).']
   ],
   from: 'McRae 4e ch. 8; Handbook of Fractures 6e ch. 14.',
-  refs: ['mcrae4-c8', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 8 and Handbook of Fractures 6e ch. 14 were used. Sedation drugs and doses are not included: follow local protocol.'],
+  refs: ['rg10-ch35', 'koval-hof6', 'mcrae4-c8'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 8 and Handbook of Fractures 6e ch. 14 were used. Sedation drugs and doses are not included: follow local protocol.', 'Rockwood and Green 10e ch. 35 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'diagnose', title: 'Recognise it', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-sd-clin', 'Clinical appearance of anterior shoulder dislocation: squared-off shoulder and the regimental badge area (axillary nerve).', C('8.20', '148')),
@@ -295,6 +319,15 @@ export const traumaShoulderDislocation = pack({
       ]),
       p('After about 3 weeks, closed reduction may be impossible and open reduction is needed. In the very elderly and frail a late dislocation without pain and with acceptable function may be left alone (McRae ch. 8).')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch35', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Immobilisation', 'No difference in recurrence between sling and swathe for 3 weeks or not at all; 90% recurrence in one trial whatever the length. External rotation bracing (Itoi) gave 0% against 45% recurrence in a small study but a meta-analysis of 632 patients found no difference', 'Sling 2 weeks then pendular exercises. Handbook says 2 to 5 weeks. Length does not change the recurrence rate'],
+        ['Recurrence', 'Under 20 years: about 66% (one series), athletes 82% against non-athletes 30%; in 252 patients under 35 treated with sling and physiotherapy, 55.7% redislocated by 2 years and 66.8% by 5 years, young men most at risk', 'Age under 35 and contact sport are the risk group. Same'],
+        ['Glenoid bone loss', 'Old figure of 20% to 25% as "critical"; newer studies place the value for failure of arthroscopic Bankart at 13.5% to 17.3%; 25% bone loss gave 67% recurrence after Bankart. Over 17.3% and under 30%: open Latarjet considered', 'Under 20%: soft-tissue repair; over 20%: bony augmentation. Rockwood sets a lower threshold'],
+        ['Immediate reduction method', 'Chapter 35 describes the injury, imaging and outcome more than the reduction manoeuvres. We could not find a step list to compare', 'Kocher, Stimson, Hippocratic as in McRae']
+      ], RG10_CH(35, 'Glenohumeral Instability', 'Xinning Li, Stephen A. Parada, Josef K. Eichinger, and Richard Ma')),
+      warn('Not compared: Rockwood chapter 35 does not give a reduction step list in the text we searched, so the Kocher and Stimson steps stay as McRae and Handbook.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Kocher', 'Not recommended: levering on the glenoid raises fracture risk', 'Described as a slow, gentle method with no traction'],
@@ -313,8 +346,8 @@ export const traumaShoulderPosterior = pack({
   id: 'trauma-shoulder-posterior-guide', title: 'Posterior and Inferior Shoulder Dislocation: Do Not Miss', place: 'traumaHumerus', updated: '2026-12-24',
   summary: 'Light-bulb sign, loss of external rotation, axillary view, reduction, reverse Hill-Sachs, luxatio erecta, scapula fractures',
   aliases: ['posterior shoulder dislocation', 'light bulb sign', 'reverse Hill-Sachs', 'luxatio erecta', 'inferior dislocation', 'seizure shoulder', 'missed dislocation', 'modified axial view', 'scapula fracture', 'glenoid fracture', 'Ideberg', 'scapulothoracic dissociation', 'floating shoulder'],
-  badges: ['McRae ch. 8'],
-  basis: 'McRae 4e ch. 8 (Posterior and inferior shoulder dislocation; scapula)',
+  badges: ['Rockwood ch. 35', 'McRae ch. 8'],
+  basis: 'McRae 4e ch. 8 (Posterior and inferior shoulder dislocation; scapula). Cross-checked against Rockwood and Green 10e ch. 35 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'No external rotation means posterior until proved otherwise. The AP film can look normal.',
   stats: [
     ['Under 10%', 'Of dislocations are posterior', 'info', 'McRae ch. 8. Handbook of Fractures gives 2% to 4%.'],
@@ -352,8 +385,8 @@ export const traumaShoulderPosterior = pack({
     ['Missing an associated scapula injury', 'A floating shoulder needs a plan for the clavicle and neck.', 'CT; discuss with the shoulder team (McRae ch. 8).']
   ],
   from: 'McRae 4e ch. 8; Handbook of Fractures 6e ch. 14.',
-  refs: ['mcrae4-c8', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 8 and Handbook of Fractures 6e ch. 14 were used. The scapula section is short and only from McRae ch. 8.'],
+  refs: ['rg10-ch35', 'rg10-ch33', 'koval-hof6', 'mcrae4-c8'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 8 and Handbook of Fractures 6e ch. 14 were used. The scapula section is short and only from McRae ch. 8.', 'Rockwood and Green 10e ch. 35 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'post', title: 'Posterior dislocation', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-sd-post-xr', 'Posterior dislocation: A, AP radiograph with the light-bulb sign. B, the head lies behind the glenoid.', C('8.27', '153')),
@@ -373,6 +406,14 @@ export const traumaShoulderPosterior = pack({
         ['Surgery is debated. Proposed indications: severely displaced scapular neck, glenoid rim over 25% with instability, humeral head subluxation (type II), incongruent articular fractures, floating shoulder, acromial impingement.', 'McRae ch. 8.'],
         ['Scapulothoracic dissociation: a closed forequarter amputation with plexus and axillary artery injury; the scapula is displaced laterally on the chest X-ray. Check the six Ps.', 'McRae ch. 8.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch35', 'rg10-ch33', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Missed diagnosis', 'A series found the first diagnosis missed in 73% of 150 patients because no axillary, Y view or CT was taken', 'Missed in 60% to 80% (Handbook). Same range; always get an axillary view or CT'],
+        ['Look for', 'Arm in a "sling position" with little visible deformity; reverse Bankart of the glenoid and reverse Hill-Sachs of the head', 'Loss of external rotation; trough sign. Same'],
+        ['Floating shoulder and scapular neck', 'Scapular neck angulation judged on the glenopolar angle; normal 41° (range 35° to 51°); 20° or less is the value usually quoted for surgery, but it is not universally accepted (chapter 33)', 'Page: glenoid rim over 25% with instability, displaced neck. Rockwood adds the angle as a measurement but warns the cut-off is not standardised']
+      ], RG10_CH(35, 'Glenohumeral Instability (posterior)', 'Xinning Li, Stephen A. Parada, Josef K. Eichinger, and Richard Ma')),
+      warn('Not compared: Rockwood chapter 35 posterior instability section describes treatment of recurrent instability; acute reduction steps were not compared.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c8'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
