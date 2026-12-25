@@ -14,7 +14,7 @@ export const traumaClavicle = pack({
     ['80%', 'Are central three-fifths (type 2)', 'info', 'McRae ch. 8: medial fifth 5%, lateral fifth 15%.'],
     ['6 to 8 weeks', 'Average union', 'info', 'McRae ch. 8.'],
     ['10%', 'Non-union with sling treatment', 'warn', 'McRae ch. 8.'],
-    ['8 to 1', 'ORIFs needed to avoid one symptomatic non-union', 'op', 'McRae ch. 8: little current consensus.']
+    ['8', 'Fixations done to prevent one symptomatic non-union (number needed to treat)', 'op', 'McRae ch. 8: little current consensus.']
   ],
   look: [
     ['Fall on the shoulder; patient supports the elbow. Shortening and a drooped lateral fragment.', 'McRae ch. 8.'],
