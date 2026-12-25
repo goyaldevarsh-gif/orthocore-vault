@@ -9,11 +9,11 @@ import { CURRICULUM, PLACE_OF_PAGE, GROUPS } from '../content/curriculum';
 import { MISTAKES } from '../content/mistakes';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
-export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pictures' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
+export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pictures' | 'Related' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
 /** What a result is, shown as a small label on its row. */
 export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Video' | 'Figure' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
 export type Hit = { /** Arthroplasty, Arthroscopy, Trauma, Sports medicine, Rehabilitation or General. */ area?: string; group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
-export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pictures', 'Videos', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
+export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pictures', 'Related', 'Videos', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
 
 /** Spellings that split in two are joined, so that "X-ray", "x ray" and "xray" are one word. */
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -131,7 +131,7 @@ function build(): Doc[] {
         const body = [...blocks.map(blockHeads), ...lines.map((l) => `${l.show} ${l.find}`)].join(' ');
         out.push(mk({
           area: topicArea(t.id), group: 'Inside topics', kind: 'Part', id: `${t.id}#${sectionAnchor(s)}`, title: sectionTitle(s), sub: t.title,
-          to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${body}`), section: { topicNorm, lines: lines.map((l) => ({ ...l, doc: mk({ group: 'Inside topics', kind: 'Part', id: '', title: '', sub: '', to: '', primary: norm(l.show), secondary: '' }) })) }
+          to: `/topic/${t.id}?s=${sectionAnchor(s)}`, primary: norm(sectionTitle(s)), secondary: norm(`${t.title} ${t.crumb} ${(t.aliases ?? []).join(' ')} ${body}`), section: { topicNorm, lines: lines.map((l) => ({ ...l, doc: mk({ group: 'Inside topics', kind: 'Part', id: '', title: '', sub: '', to: '', primary: norm(l.show), secondary: '' }) })) }
         }));
       }
     }
@@ -211,8 +211,17 @@ Object.assign(SYNONYMS, {
   'haddi toot': ['fracture'], 'haddi tootna': ['fracture']
 });
 
+Object.assign(SYNONYMS, {
+  tray: ['tibial component', 'tibial tray', 'baseplate'], baseplate: ['tibial tray', 'tibial component', 'glenoid baseplate'], 'base plate': ['tibial tray', 'baseplate'], 'tibial component': ['tibial tray', 'tibial position'], 'tibial plate': ['tibial tray'],
+  'femoral component': ['femoral rotation', 'distal femur', 'femoral cut'], 'acetabular component': ['cup', 'acetabular'], cup: ['acetabular component', 'cup position'], stem: ['femoral stem'],
+  placement: ['position', 'positioning'], positioning: ['position'], orientation: ['position', 'rotation'], sizing: ['size', 'templating'], size: ['sizing', 'templating'], template: ['templating'], planning: ['templating', 'preoperative'],
+  cuts: ['bone cuts'], cut: ['bone cuts'], resection: ['bone cuts'], balancing: ['gap balancing', 'soft tissue'], release: ['soft tissue release', 'release'], liner: ['polyethylene', 'insert'], insert: ['polyethylene', 'liner'], cemented: ['cement'], reaming: ['reamer', 'reaming'],
+  prophylaxis: ['vte', 'thromboprophylaxis'], thromboprophylaxis: ['vte'], clot: ['vte', 'clots'], clots: ['vte'], 'blood thinner': ['vte'], aspirin: ['vte'], 'uric acid': ['gout'], urate: ['gout'], 'drug holiday': ['osteoporosis', 'bisphosphonate'], bisphosphonate: ['osteoporosis'], zoledronate: ['osteoporosis'], zoledronic: ['osteoporosis', 'zoledronic'], 'zoledronic acid': ['osteoporosis', 'bisphosphonate'], 'periprosthetic joint infection': ['pji', 'prosthetic joint infection'], 'prosthetic joint infection': ['pji'], periprosthetic: ['pji', 'periprosthetic'], denosumab: ['osteoporosis'], dexa: ['dxa'],
+  tunnel: ['acl reconstruction', 'tunnels'], graft: ['acl reconstruction', 'graft'], bankart: ['instability', 'bankart'], dislocation: ['instability', 'dislocation'], 'union time': ['union', 'healing'], healing: ['union', 'healing'], duration: ['weeks', 'duration']
+});
+
 /** Filler words: dropped when other words are present, so "wrist pain" or "kamar dard" are not blocked by them. */
-const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'what', 'is', 'my', 'patient', 'management']);
+const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye']);
 
 /** Edit distance (insert, delete, replace, swap of neighbours) with an early exit once it exceeds `max`. */
 function within(a: string, b: string, max: number): boolean {
@@ -257,6 +266,12 @@ function scoreUnit(d: Doc, unit: string, phrase: boolean): number {
   }
   if (!phrase && best >= 2 && d.tn.includes(unit)) best += 3;
   if (best > 0 || phrase) return best;
+  // positioning / positions -> position: try the word without its ending.
+  const stem = unit.length >= 6 ? unit.replace(/(ing|ion|ment|es|ed|s)$/, '') : '';
+  if (stem.length >= 4 && stem !== unit) {
+    if (hasPrefix(d.primary, stem)) return 5;
+    if (hasPrefix(d.secondary, stem)) return 2;
+  }
   const budget = typoBudget(unit.length);
   if (budget) {
     if (d.pw.some((w) => within(w, unit, budget))) return 3;
@@ -298,7 +313,7 @@ export function queryUnits(q: string): Unit[] {
 }
 
 /** Words to highlight in results: what the person typed, 2+ letters. */
-export const highlightTerms = (q: string) => norm(q).split(' ').filter((w) => w.length >= 2);
+export const highlightTerms = (q: string) => { const w = norm(q).split(' ').filter((x) => x.length >= 2); const keep = w.filter((x) => !FILLER.has(x)); return keep.length ? keep : w; };
 
 /** A rare word (ACL, Lysholm) counts for more than a common one (knee), so "ghutne ka acl" opens ACL pages before general knee pages. */
 function unitWeights(units: Unit[]): number[] {
@@ -346,6 +361,39 @@ function toHit(d: Doc, score: number): Hit {
   return { ...rest, score };
 }
 
+const STOP = new Set(['with', 'from', 'after', 'before', 'that', 'this', 'what', 'when', 'into', 'over', 'part', 'parts', 'guide', 'topic', 'rules', 'check', 'checks', 'common', 'basic', 'basics', 'fracture']);
+const crumbOf = (sub: string) => sub.split(' · ').slice(0, 2).join(' · ');
+
+/**
+ * "Related": things a reader reaches for next, found without a hand-made list. Anchors are the best topics and sections;
+ * topics in the same part of the curriculum, and tools that share their key words, come next.
+ */
+function relatedHits(main: Hit[], units: Unit[]): Hit[] {
+  const anchors = main.filter((h) => h.group === 'Conditions' || h.group === 'Inside topics').slice(0, 3);
+  if (!anchors.length) return [];
+  const topicIds = new Set(anchors.map((a) => a.id.split('#')[0]));
+  const crumbs = new Set(anchors.map((a) => (a.group === 'Conditions' ? crumbOf(a.sub) : docs!.find((d) => d.group === 'Conditions' && d.id === a.id.split('#')[0]) ? crumbOf(docs!.find((d) => d.group === 'Conditions' && d.id === a.id.split('#')[0])!.sub) : '')).filter(Boolean));
+  const areas = new Set(anchors.map((a) => a.area).filter(Boolean));
+  const words = new Set([...units.filter((u) => !u.phrase).map((u) => u.text), ...anchors.flatMap((a) => norm(a.group === 'Conditions' ? a.title : a.sub).split(' '))].filter((w) => w.length >= 4 && !STOP.has(w) && !FILLER.has(w) && !WIDE.split(' ').includes(w)));
+  const shown = new Set(main.map((h) => `${h.group}:${h.id}`));
+  const cand: Hit[] = [];
+  for (const d of docs!) {
+    if (d.section || shown.has(`${d.group}:${d.id}`)) continue;
+    const topic = d.group === 'Conditions' && !d.stub && !topicIds.has(d.id) && (!d.area || areas.has(d.area));
+    const tool = d.group === 'Tools' && (!d.area || areas.has(d.area));
+    if (!topic && !tool) continue;
+    let sc = 0;
+    for (const w of words) { if (hasPrefix(d.primary, w)) sc += 3; else if (hasPrefix(d.secondary, w)) sc += 1; }
+    if (topic && crumbs.has(crumbOf(d.sub))) sc += 3;
+    if (tool ? sc < 3 : sc < 4) continue;
+    cand.push(toHit(d, sc));
+  }
+  cand.sort((a, b) => b.score - a.score);
+  const topics = cand.filter((h) => h.group === 'Conditions').slice(0, 4);
+  const tools = cand.filter((h) => h.group === 'Tools').slice(0, 3);
+  return [...topics, ...tools].map((h) => ({ ...h, group: 'Related' as const, score: 0 }));
+}
+
 /** Results for a query. `partial` is true when nothing matched every word, so these match only some of them. */
 export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean } {
   const units = queryUnits(q);
@@ -365,22 +413,38 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
     const hit = toHit(d, score);
     if (d.section) {
       const b = bestLine(d, units);
-      if (b) { hit.line = b.line.show; hit.find = b.line.find; hit.score += b.score / 4 + (b.all ? 5 : 0); }
+      if (b) { hit.line = b.line.show; hit.find = b.line.find; hit.score += b.score / 4 + (b.all ? 5 + (units.filter((u) => u.phrase || !WIDE.split(' ').includes(u.text)).length > 1 ? 8 : 0) : 0); }
     } else hit.named = units.every((u) => scoreUnit(d, u.text, u.phrase) >= 4);
     hits.push(hit);
   }
   let partial = false;
+  // One weak word ("exercises", "duration") should not hide a topic that matches all the other words.
+  if (units.length > 1 && hits.filter((h) => h.group === 'Conditions').length < 8) {
+    const near: Hit[] = [];
+    for (const d of docs) {
+      if (d.section || d.group !== 'Conditions' || d.stub) continue;
+      let n = 0, score = 0;
+      for (const [i, u] of units.entries()) { const sc = scoreUnit(d, u.text, u.phrase); if (sc) { n++; score += sc * w[i]; } }
+      if (n === units.length - 1 && score >= 12 && !hits.some((h) => h.id === d.id)) near.push(toHit(d, score));
+    }
+    near.sort((x, y) => y.score - x.score);
+    hits.push(...near.slice(0, 3));
+  }
   if (!hits.length && units.length > 1) {
     // Nothing matches every word: show what matches most of them.
     const ranked: { d: Doc; n: number; score: number }[] = [];
     for (const d of docs) {
-      if (d.section || d.group === 'References' || d.group === 'Pictures') continue;
+      if (d.group === 'References' || d.group === 'Pictures') continue;
       let n = 0, score = 0;
       for (const u of units) { const sc = scoreUnit(d, u.text, u.phrase); if (sc) { n++; score += sc; } }
-      if (n >= Math.ceil(units.length / 2) && n < units.length) ranked.push({ d, n, score });
+      if (n >= Math.max(1, Math.ceil(units.length / 3)) && n < units.length) ranked.push({ d, n, score: d.section ? score - 3 : score });
     }
     ranked.sort((a, b) => b.n - a.n || b.score - a.score);
-    hits = ranked.map((r) => toHit(r.d, r.score));
+    hits = ranked.map((r) => {
+      const hit = toHit(r.d, r.score);
+      if (r.d.section) { const b = bestLine(r.d, units); if (b) { hit.line = b.line.show; hit.find = b.line.find; } }
+      return hit;
+    });
     partial = hits.length > 0;
   }
   if (!partial) hits.sort((a, b) => b.score - a.score);
@@ -388,7 +452,8 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   let inside = 0, books = 0, pics = 0;
   const seen = new Set<string>();
   const fresh = (h: Hit) => { const k = h.line ?? h.id; if (seen.has(k)) return false; seen.add(k); return true; };
-  return { hits: hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).filter((h) => h.group !== 'References' || ++books <= 8).filter((h) => h.group !== 'Pictures' || ++pics <= 6).filter((h, i) => i < limit || h.group === 'Browse'), partial };
+  const main = hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).filter((h) => h.group !== 'References' || ++books <= 8).filter((h) => h.group !== 'Pictures' || ++pics <= 6).filter((h, i) => i < limit || h.group === 'Browse'); 
+  return { hits: partial ? main : [...main, ...relatedHits(main, units)], partial };
 }
 
 export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit).hits;
