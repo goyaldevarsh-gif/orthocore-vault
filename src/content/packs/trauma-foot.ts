@@ -11,8 +11,8 @@ export const traumaFootAssess = pack({
   basis: 'McRae 4e ch. 22 (Foot) general principles and Handbook of Fractures 6e ch. 39 to 41. Cross-checked against Rockwood and Green 10e ch. 67 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Three films, three columns, and one sign not to miss: bruising on the sole means a structural injury.',
   stats: [
-    ['20 degrees', 'Normal Bohler angle is more than 20 degrees (Handbook: 20 to 40)', 'info', 'McRae ch. 22, radiographs of the calcaneus; Handbook ch. 39.'],
-    ['105 degrees', 'Gissane angle: McRae calls under 105 normal; the Handbook gives 105 to 135', 'warn', 'McRae ch. 22; Handbook ch. 39.'],
+    ['20 degrees', 'Normal Bohler angle: Rockwood 25 to 40 degrees, Handbook 20 to 40, McRae more than 20', 'info', 'McRae ch. 22, radiographs of the calcaneus; Handbook ch. 39.'],
+    ['105 degrees', 'Gissane angle: the Handbook gives 105 to 135 and Rockwood says it rises with collapse; McRae alone calls under 105 normal', 'warn', 'McRae ch. 22; Handbook ch. 39.'],
     ['3 views', 'Foot series: AP, oblique, lateral', 'info', 'McRae ch. 22, radiological assessment.'],
     ['10%', 'Of calcaneal fractures are bilateral (McRae); Handbook 5 to 10%', 'warn', 'McRae ch. 22; Handbook ch. 39.']
   ],
@@ -30,7 +30,7 @@ export const traumaFootAssess = pack({
     ['A fall from a height can break the heel and the spine: look above.', 'McRae ch. 22, axial compression injury.'],
     ['Handbook: 20% of Lisfranc injuries are missed at first.', 'Handbook ch. 41.']
   ],
-  numbers: ['Bohler over 20 degrees', 'Gissane: McRae under 105, Handbook 105 to 135', 'Foot series: AP, oblique, lateral'],
+  numbers: ['Bohler 25 to 40 (Rockwood), over 20 (McRae)', 'Gissane: Handbook 105 to 135, McRae under 105 (outlier)', 'Foot series: AP, oblique, lateral'],
   key: [
     ['A change in the length of one column disturbs the others: the foot is a stable arch.', 'McRae ch. 22, columns of the foot.'],
     ['The weight-bearing triangle is the calcaneus and the heads of the first and fifth metatarsals.', 'McRae ch. 22, columns.'],
@@ -260,7 +260,7 @@ export const traumaCalcaneus = pack({
     ['Tongue-type and tuberosity avulsion fractures press on the heel skin: operate urgently if the skin blanches.', 'McRae ch. 22, urgent operative management.'],
     ['Pain out of proportion in the foot may be a compartment syndrome.', 'McRae ch. 22; Handbook ch. 39.']
   ],
-  numbers: ['Sanders I to IV by pieces of the posterior facet', 'Bohler over 20, Gissane under 105 (McRae) or 105 to 135 (Handbook)', 'Surgery after skin wrinkles: 5 to 14 days (McRae)'],
+  numbers: ['Sanders I to IV by pieces of the posterior facet', 'Bohler 25 to 40 (Rockwood) or over 20 (McRae), Gissane 105 to 135 (Handbook) or under 105 (McRae)', 'Surgery after skin wrinkles: 5 to 14 days (McRae)'],
   key: [
     ['The anteromedial constant fragment stays attached to the talus; the posterolateral piece shortens and widens.', 'McRae ch. 22, Palmer primary fracture line.'],
     ['The extended lateral incision runs along the junction between plantar and lateral heel skin to protect the flap.', 'McRae ch. 22, angiosome.'],
