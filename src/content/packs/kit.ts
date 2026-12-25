@@ -130,6 +130,7 @@ const PLACE = {
   radArthritis: ['Tumour, Infection and Metabolic Imaging / Arthritis and joint disease', 'Radiology'],
   radChildren: ['Children’s Imaging / Fractures and growth plate', 'Radiology'],
   radChildFoot: ['Children’s Imaging / Foot', 'Radiology'],
+  radImplant: ['Implants and Artefacts / The painful implant', 'Radiology'],
   radBone: ['Tumour, Infection and Metabolic Imaging / Bone lesions', 'Radiology'],
   radKnee: ['Knee Imaging / Knee film and measures', 'Radiology'],
   radFoot: ['Foot and Ankle Imaging / Ankle films and foot angles', 'Radiology'],
