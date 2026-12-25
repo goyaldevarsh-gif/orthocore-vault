@@ -1048,6 +1048,7 @@ td { padding: 8px 10px; border-top: 1px solid var(--line-2); vertical-align: top
 .sr-row .rowlink-body b mark { background: color-mix(in srgb, var(--teal) 28%, transparent); border-radius: 3px; padding: 0 1px; }
 .sr-bestcard { border-color: var(--teal); }
 .sr-label { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-d); padding: 10px 14px 0; }
+.sr-meaning { margin-bottom: 10px; } .sr-meaning p { margin: 4px 14px 12px; font-size: .9375rem; line-height: 1.45; }
 .sr-best { min-height: 68px; }
 .sr-best .rowlink-body b { font-size: 1.0625rem; }
 .sr-best .sr-ico { width: 42px; height: 42px; background: var(--teal); color: #fff; }

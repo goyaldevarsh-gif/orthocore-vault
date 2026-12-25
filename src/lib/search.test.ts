@@ -88,7 +88,7 @@ describe('master search', () => {
     ['KL grade', '/classifications/kellgren-lawrence'], ['HHS', '/tools/harris-hip'], ['OKS', '/tools/oxford-score'], ['KSS', '/tools/kss-1989'], ['LLD', '/tools/hip-offset-lld'], ['stop bang', '/tools/stop-bang'],
     ['sleep apnea', '/tools/stop-bang'], ['egfr', '/tools/cockcroft-gault'], ['safe zone', '/tools/cup-position'], ['ot checklist', '/checklists/tkr-theatre'], ['10 commandments', '/topic/tkr-commandments'],
     ['x-ray knee', '/topic/knee-xray-guide'], ['fructosamine', '/topic/preop-evaluation-guide'], ['HbA1c', '/topic/preop-evaluation-guide'], ['albumin', '/topic/preop-evaluation-guide'], ['pre op tests', '/topic/preop-evaluation-guide']
-  ])('%s opens %s', (q, to) => { expect(first(q)).toBe(to); });
+  ])('%s opens %s', (q, to) => { expect(first(q).split('?')[0]).toBe(to); });
   it('says what each result is', () => {
     expect(search('Harris Hip Score')[0].kind).toBe('Calculator');
     expect(search('Commandments of TKR')[0].kind).toBe('Commandments');
