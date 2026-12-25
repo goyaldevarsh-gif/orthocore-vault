@@ -100,6 +100,7 @@ export const TRAUMA_REFS: Reference[] = [
   MC(15, 'Pelvis'),
   MC(14, 'Spine'),
   MC(5, 'Operative management of fractures'),
+  MC(26, 'Getting the most from your orthopaedic training'),
   MC(8, 'Shoulder girdle'),
   MC(9, 'Humerus'),
   MC(10, 'Elbow'),
@@ -129,5 +130,10 @@ export const TRAUMA_REFS: Reference[] = [
   { id: 'hop4-ch10', short: 'Hoppenfeld, Surgical Exposures, ch. 10', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Knee. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 10.' },
   { id: 'hop4-ch11', short: 'Hoppenfeld, Surgical Exposures, ch. 11', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Tibia and Fibula. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 11.' },
   { id: 'hop4-ch12', short: 'Hoppenfeld, Surgical Exposures, ch. 12', kind: 'textbook', year: 2009, citation: 'Hoppenfeld S, deBoer P, Buckley R. The Foot and Ankle. In: Surgical Exposures in Orthopaedics: The Anatomic Approach. 4th ed. Lippincott Williams & Wilkins; 2009: chapter 12.' },
+  AO('aop3-2-4', 'AO Principles 3e, ch. 2.4', 'Chapter 2.4: Preoperative planning, pp. 105–106'),
+  AO('aop3-3-3-1', 'AO Principles 3e, ch. 3.3.1', 'Chapter 3.3.1: Intramedullary nailing (Hessmann MH), pp. 225 and 234'),
+  AO('aop3-nail-entry', 'AO Principles 3e, nail entry points', 'Section 7.1.2: Entry points for intramedullary nailing (Balogh ZJ), p. 799'),
+  AO('aop3-4-9', 'AO Principles 3e, ch. 4.9', 'Chapter 4.9: Imaging and radiation hazards, pp. 481–488'),
+  AO('aop3-5-3', 'AO Principles 3e, ch. 5.3', 'Chapter 5.3: Acute infection, including Table 5.3-2 (factors related to surgical site infection)'),
   AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
 ];

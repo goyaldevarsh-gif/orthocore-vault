@@ -95,6 +95,8 @@ const PLACE = {
   traumaInfection: ['Complications / Fracture Infection', 'Trauma'],
   traumaNonunion: ['Complications / Nonunion', 'Trauma'],
   traumaNerve: ['Soft Tissue and Nerve / Nerve Injury', 'Trauma'],
+  traumaOtDiscipline: ['Operative Principles / Theatre Ethics and Discipline', 'Trauma'],
+  traumaOtLandmarks: ['Operative Principles / Theatre Ethics and Discipline', 'Trauma'],
   traumaFixStability: ['Operative Principles / Stability and Implant Choice', 'Trauma'],
   traumaFixScrews: ['Operative Principles / Screws and Plates', 'Trauma'],
   traumaFixPlates: ['Operative Principles / Screws and Plates', 'Trauma'],
