@@ -98,7 +98,7 @@ export const traumaPrimarySurvey = pack({
         ['A', 'Airway obstruction', 'Open the airway, suction, adjunct, definitive airway'],
         ['T', 'Tension pneumothorax', 'Needle decompression, then chest drain (needle is temporary)'],
         ['O', 'Open pneumothorax', 'Penetrating neck or chest wound with absent breath sounds: needle decompression or drain'],
-        ['M', 'Massive haemothorax', 'Chest drain. More than 1500 mL drained, or 500 mL an hour, calls for thoracotomy'],
+        ['M', 'Massive haemothorax', 'Chest drain. Thoracotomy if 1500 mL drains at once or 500 mL an hour continues (McRae). Rockwood is stricter: 1000 to 1500 mL at once, or 200 to 300 mL an hour'],
         ['F', 'Flail chest', 'Multiple rib fractures can stop good ventilation: may need intubation'],
         ['C', 'Cardiac tamponade', 'FAST view below the breastbone: fluid around the heart. Surgeon at once']
       ], 'ATOM FC and the drain figures are from McRae ch. 2. Rockwood ch. 14 gives the needle decompression and drain steps.'),
@@ -135,7 +135,7 @@ export const traumaPrimarySurvey = pack({
     ], more: [
       p('Rockwood ch. 14 describes the FAST scan: with the patient flat, look at the area below the breastbone for fluid around the heart, then the space between the liver and kidney (Morrison’s pouch), the spleen and kidney, and the area above the bladder. It must be done before a urinary catheter is passed. It does not look at the retroperitoneum, so a negative FAST does not clear the pelvis. E-FAST adds the front of the lungs for a pneumothorax.'),
       table('What each source of bleeding needs', ['Source', 'Clue', 'What to do'], [
-        ['Chest', 'Absent breath sounds, drain blood', 'Drain. Thoracotomy for 1500 mL, or 500 mL an hour'],
+        ['Chest', 'Absent breath sounds, drain blood', 'Drain. Thoracotomy for 1500 mL, or 500 mL an hour (McRae); Rockwood: 1000 to 1500 mL, or 200 to 300 mL an hour'],
         ['Belly', 'Peritonism, FAST fluid', 'Laparotomy if not responding'],
         ['Pelvis (retroperitoneum)', 'Pelvic fracture on X-ray', 'Binder, then CT or angiography per protocol'],
         ['Thigh', 'Swollen, deformed thigh', 'Traction splint, then surgery'],

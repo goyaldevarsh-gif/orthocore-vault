@@ -235,5 +235,6 @@ export const TERMS: Term[] = [
   T('Colles', 'a distal radius fracture with the wrist fragment tipped backward (dorsal)'), T('Smith fracture', 'a distal radius fracture with the wrist fragment tipped forward (volar)'),
   T('Monteggia', 'a fracture of the upper ulna with a dislocated radial head'), T('Galeazzi', 'a fracture of the radius shaft with a dislocated lower radioulnar joint at the wrist'),
   T('Salter-Harris', 'the system that grades growth plate injuries in children, types I to V'), T('Salter–Harris', 'the system that grades growth plate injuries in children, types I to V'),
-  T('greenstick', 'a child\'s fracture that breaks one side of the bone and bends the other'), T('buckle fracture', 'a child\'s fracture where the cortex crumples, also called a torus fracture')
+  T('greenstick', 'a child\'s fracture that breaks one side of the bone and bends the other'), T('buckle fracture', 'a child\'s fracture where the cortex crumples, also called a torus fracture'),
+  T('TT', 'tibial tubercle (the bump below the kneecap where the patellar tendon attaches)', true), T('CA', 'coracoacromial (the ligament between the coracoid and the acromion)', true), T('SC', 'sternoclavicular (the joint between the collarbone and the breastbone)', true), T('HLA', 'human leucocyte antigen (a gene marker)'),
 ];
