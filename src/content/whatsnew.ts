@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'which-1225', date: '2026-12-25', kind: 'App', title: 'Which one, and when: 8 more pages', text: 'Hip fracture, knee and shoulder positioning, ACL graft, shoulder bone loss, irreparable cuff, cartilage gel and shoulder arthritis, and humeral shaft now have a choice table. Where the books do not decide, it says so.' },
   { id: 'related-1225', date: '2026-12-25', kind: 'App', title: 'More links between related pages', text: '27 pages that had no onward links now point to their neighbours (for example shoulder dislocation to posterior dislocation, proximal humerus and clavicle).' },
   { id: 'audit-1225', date: '2026-12-25', kind: 'App', title: 'Whole-app check', text: 'Seven page links fixed, long words no longer push the page sideways on small phones, and three short forms (PTB, ISIS, SH) are now explained.' },
   { id: 'rad-b20', date: '2026-12-25', kind: 'New topic', title: 'Radiology: imaging tools library', text: 'All the angle and measurement tools in one list, by region and film.', topic: 'rad-tools-guide' },

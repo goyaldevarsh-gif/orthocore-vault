@@ -220,6 +220,16 @@ export const scopyAclGraft = pack({
       )
     ], more: [
       warn('With a low-medial-portal femoral tunnel the total graft path is shorter. Be ready to fix a patellar bone plug outside the tibial tunnel with a staple.')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Contact sport', 'Patellar tendon', 'Bone-to-bone healing and stable knees; more kneeling and anterior knee pain.'],
+        ['Kneeling work', 'Hamstring', 'Least donor pain. Size it on the back table: under 8 mm, add allograft.'],
+        ['Multiligament knee, revision, over 40', 'Fresh-frozen allograft', 'Avoid irradiated grafts. Young active patients fail more with allograft (29.2% against 11.8%).'],
+        ['Fewer than 20 ACLs a year', 'One autograft', 'The authors’ advice.'],
+        ['Quadriceps tendon', 'Not settled', 'AANA authors have little experience with it; Randelli ch. 22 makes it their first choice. Both are author views, not registry data.'],
+        ['Is under 8 mm unsafe?', 'Not settled', 'One study found 7.0% against 0.0% re-rupture, but the Norwegian registry found no link.']
+      ], 'AANA Knee ch. 24; DeLee & Drez ch. 98; Randelli ch. 22. Graft choice is the authors’ choice, not a guideline.')
     ] }
   ]
 });

@@ -144,6 +144,16 @@ export const scopyPositioning = pack({
       pearl('Some surgeons use cerebral oxygen monitoring in the beach chair. It is a practice in one chapter, not a rule (AANA Shoulder ch. 17).'),
       link('/topic/scopy-fluid-guide', 'Fluid, pump and swelling'),
       link('/topic/hypotensive-anaesthesia-guide', 'Hypotensive anaesthesia (arthroplasty page)', 'Different limits apply there: read this page first for the shoulder')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Knee: ACL, patellar realignment, cartilage work needing great flexion', 'Lateral post', 'The AANA author uses it for these. Needs an assistant to press the thigh in valgus.'],
+        ['Knee: most other arthroscopy', 'Leg holder', 'Steady valgus hold, but limits flexion and can strain the MCL.'],
+        ['Knee: tourniquet', 'Decide per patient', 'Two randomised trials did not need one for routine arthroscopy; no source decides for every case.'],
+        ['Knee: anaesthetic for meniscectomy', 'Spinal or general', 'Local only for selected cases; it gives no muscle relaxation.'],
+        ['Shoulder: instability', 'Lateral decubitus', 'McDermott’s authors’ choice.'],
+        ['Shoulder: cuff, biceps, subacromial work', 'Beach chair', 'Also McDermott’s authors’ choice. The literature does not name one winner for every operation.']
+      ], 'AANA Knee ch. 1 and 6; Atlas ch. 1; McDermott 2023; Higgins 2017. Author practice, not a guideline.')
     ] }
   ]
 });

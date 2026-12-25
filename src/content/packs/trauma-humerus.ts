@@ -270,6 +270,17 @@ export const traumaHumeralShaft = pack({
         ['Surgery indications', 'Also floating elbow, bilateral, brachial plexus injury, segmental, pathological, intra-articular, obesity', 'Open, multiple trauma, vascular, severe displacement, segmental, intra-articular'],
         ['Radial nerve', 'Found 14 to 15 cm above the lateral epicondyle; palsy after manipulation is a controversial indication', 'Palsy at presentation: observe 3 to 4 months; evolving or after surgery: explore']
       ], KOVAL_CH(16, 'Humeral Shaft Fractures'))
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Most closed shaft fractures', 'Functional (Sarmiento) brace', 'Preferred for most; may be fitted at presentation. U-slab for the first days. Hanging cast is now rarely used.'],
+        ['Open fracture, multiple trauma, dysvascular limb, expanding haematoma, segmental or intra-articular fracture', 'Surgery', 'McRae ch. 9: about 10% of all.'],
+        ['Most displaced fractures needing surgery', 'Plate and screws', 'Best functional results; the shoulder and elbow are not disturbed.'],
+        ['Considerable comminution', 'Bridge plate; locked plate in osteopenic bone', 'Handbook.'],
+        ['Segmental, very osteopenic or pathological', 'Intramedullary nail', 'Antegrade: cuff irritation. Retrograde: elbow pain, risk of propagation.'],
+        ['Radial palsy present at the start', 'Observe', 'Most recover in 3 to 4 months. Explore if it evolves or appears after surgery.'],
+        ['Plate against nail for ordinary fractures', 'Not settled by these pages', 'McRae and the Handbook favour the plate for most; they give no head-to-head numbers here.']
+      ], 'McRae ch. 9; Handbook of Fractures 6e.')
     ] }
   ]
 });

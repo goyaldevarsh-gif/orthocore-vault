@@ -266,6 +266,17 @@ export const scopyCuffIrreparable = pack({
       ),
       link('/topic/scopy-subscapularis-guide', 'Subscapularis', 'The front part of the cuff'),
       pearl('Superior capsular reconstruction and tendon transfers are not in the books we opened. This page gives no steps for them.')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['No or little pain, silent tear', 'No surgery, or the minimum', 'Loose bodies, biceps, AC joint, impingement can be treated alone (AANA ch. 9).'],
+        ['Under 65, wants better pain and function', 'Releases, then partial or full repair', 'AANA ch. 6: most improve.'],
+        ['Massive tear that cannot be closed', 'Partial repair with subscapularis and part of infraspinatus', 'AANA ch. 19.'],
+        ['Degenerative tear over 2 cm, or high risk of re-tear, younger, forward lift over 130°', 'Graft patch', 'Not in infection, severe stiffness, weak deltoid, severe arthritis, or no stump.'],
+        ['Older, lower demand, arthritis', 'Reverse total shoulder', 'Not if a repairable tear or a good stump is present.'],
+        ['Upward head, worn acromion, tendon not mobile', 'Debridement', 'AANA ch. 6: repair is usually not possible.'],
+        ['Suprascapular nerve release, superior capsule reconstruction, tendon transfer', 'Not settled', 'Release is controversial (AANA ch. 18); the other two are not covered by the books we opened.']
+      ], 'AANA The Shoulder ch. 6, 9, 18, 19; DeLee & Drez ch. 53.')
     ] }
   ]
 });

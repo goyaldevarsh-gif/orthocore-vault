@@ -1,5 +1,5 @@
 import { RANDELLI_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, link, pack, pearl, quickFig, table } from './kit';
+import { cards, dodont, facts, fig, ifthen, link, pack, pearl, quickFig, table } from './kit';
 
 const R51 = (f: string, pg: string) => RANDELLI_FIG(51, 'Kordasiewicz B, Rosso C, Toussaint B', f, pg);
 
@@ -125,6 +125,18 @@ export const scopyGhArthritis = pack({
       ),
       link('/topic/scopy-stiff-shoulder-guide', 'Stiff shoulder: capsular release'),
       link('/topic/scopy-biceps-guide', 'Biceps tenotomy and tenodesis')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Young, active, head still round, joint space 2 mm or more', 'Arthroscopy to buy time', 'Not a cure. In one series 42.4% went on to arthroplasty within 8.8 months.'],
+        ['Joint space under 2 mm, large osteophytes, bipolar grade 4', 'Not arthroscopy', 'Higher failure (Van Thiel); head or glenoid badly deformed needs replacement.'],
+        ['Cuff tear arthropathy, pain only', 'Biceps tenotomy or spacer', 'Pseudoparalysis needs a reverse replacement.'],
+        ['Inflammatory', 'Treat the disease', 'Surgery when drugs fail or the joint is badly destroyed.'],
+        ['Neurological', 'Arthroplasty', 'Survival depends on the nerve lesion.'],
+        ['Capsular release with debridement for OA', 'Not settled', 'AANA lists it as controversial.'],
+        ['Biologic glenoid resurfacing', 'Not settled', 'Failed in 45 to 70% at mid-term in one series; the chapter advises caution.'],
+        ['Age', 'Not settled', 'A theoretical model favoured arthroscopy under 47 and arthroplasty over 66; both reasonable between.']
+      ], 'Randelli ch. 51; AANA Shoulder pancapsular release chapter.')
     ] }
   ]
 });
