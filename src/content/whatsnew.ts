@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b20', date: '2026-12-25', kind: 'New topic', title: 'Radiology: imaging tools library', text: 'All the angle and measurement tools in one list, by region and film.', topic: 'rad-tools-guide' },
   { id: 'rad-b19', date: '2026-12-25', kind: 'New topic', title: 'Radiology: looking at and presenting any film', text: 'The rule of twos and the ABCS order for describing a film, with links to the MRI, arthritis and bone lesion routines.', topic: 'rad-present-film-guide' },
   { id: 'rad-b18', date: '2026-12-25', kind: 'New topic', title: 'Radiology: tibial plateau and calcaneus views in theatre', text: 'The 10° caudal-tilt AP and modified laterals for the plateau; lateral, Harris axial, AP and Broden views for the calcaneus.', topic: 'rad-plateau-fluoro-guide' },
   { id: 'rad-b17', date: '2026-12-25', kind: 'New topic', title: 'Radiology: hip views in theatre', text: 'True AP, standard and rollover lateral, the screw-inside-the-head rule and the positioning trade-offs for proximal femur surgery.', topic: 'rad-hip-fluoro-guide' },
