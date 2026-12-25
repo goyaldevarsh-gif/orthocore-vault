@@ -682,6 +682,14 @@ export const REFERENCES: Reference[] = [
     citation: 'Vail TP, Lang JE. Surgical techniques and instrumentation in total knee arthroplasty. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 150.'
   },
   {
+    id: 'insall-6e-ch156', short: 'Insall & Scott, ch. 156', kind: 'textbook', year: 2018,
+    citation: 'Correction of deformities with total knee arthroplasty (Asian approach). In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 156.'
+  },
+  {
+    id: 'takagi-2018-akagi', short: 'Takagi 2018 (Akagi line)', kind: 'review', year: 2018,
+    citation: 'Takagi T, et al. A proposed new rotating reference axis for the tibial component after proximal tibial resection in total knee arthroplasty. PLoS ONE 2018; 13(12): e0209317 (open access, PMC6301685).'
+  },
+  {
     id: 'campbell-2021-ch7', short: 'Campbell ch. 7 (knee)', kind: 'textbook', year: 2021,
     citation: 'Mihalko WM. Arthroplasty of the knee. In: Campbell’s Operative Orthopaedics. Elsevier; 2021: chapter 7.'
   },
