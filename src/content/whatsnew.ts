@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b4', date: '2026-12-25', kind: 'New topic', title: 'Radiology: wrist films and measures', text: 'Scapholunate gap and angle, DISI and VISI, carpal height ratio, radial inclination, length, palmar tilt and ulnar variance, with a check tool.', topic: 'rad-wrist-measures-guide' },
   { id: 'rad-b3', date: '2026-12-25', kind: 'New topic', title: 'Radiology: shoulder and elbow measures', text: 'Critical shoulder angle, acromial index, glenoid version and the 20% glenoid defect; elbow lines, Baumann angle and effusion. Two new check tools.', topic: 'rad-shoulder-measures-guide' },
   { id: 'rad-b2', date: '2026-12-25', kind: 'New topic', title: 'Radiology: spine imaging, with two measurement tools', text: 'Craniocervical junction lines, the lateral C-spine film in children and adults, and Cobb angle and slip grade. New tools: cervical measurement check and Meyerding slip percentage.', topic: 'rad-craniocervical-guide' },
   { id: 'rad-b1', date: '2026-12-25', kind: 'New topic', title: 'Radiology and Imaging: which test, plain film views, CT, MRI sequences, reading any MRI', text: 'A new track starts. Six foundation pages: which test for which question, X-ray views and stress films, CT and dual-energy CT, MRI sequences in plain words, a five-step MRI routine, and bone scan, SPECT-CT and arthrography.', topic: 'rad-choose-test-guide' },

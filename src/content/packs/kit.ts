@@ -125,6 +125,7 @@ const PLACE = {
   mbdMineral: ['Rickets, Hypercalcaemia and Bone Disease / Mineral and bone disorders', 'Metabolic'],
   mbdJoint: ['Inflammatory and Crystal Joint Disease / Hot joint, gout and rheumatoid arthritis', 'Metabolic'],
   radSpine: ['Spine Imaging / Cervical and thoracolumbar', 'Radiology'],
+  radWrist: ['Wrist and Hand Imaging / Wrist films and measures', 'Radiology'],
   radShoulderElbow: ['Shoulder and Elbow Imaging / Films, CT and lines', 'Radiology'],
   radFound: ['Foundations of Imaging / Which test and how it works', 'Radiology'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
