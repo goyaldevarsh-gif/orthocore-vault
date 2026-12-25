@@ -127,6 +127,7 @@ const PLACE = {
   radSpine: ['Spine Imaging / Cervical and thoracolumbar', 'Radiology'],
   radIntraop: ['Intra-operative Imaging and Safety / C-arm and radiation', 'Radiology'],
   radInfection: ['Tumour, Infection and Metabolic Imaging / Infection', 'Radiology'],
+  radArthritis: ['Tumour, Infection and Metabolic Imaging / Arthritis and joint disease', 'Radiology'],
   radBone: ['Tumour, Infection and Metabolic Imaging / Bone lesions', 'Radiology'],
   radKnee: ['Knee Imaging / Knee film and measures', 'Radiology'],
   radFoot: ['Foot and Ankle Imaging / Ankle films and foot angles', 'Radiology'],
