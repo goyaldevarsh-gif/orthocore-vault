@@ -490,6 +490,30 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-h', 'Ankle and Hindfoot', [
       ['trauma-t-approach-h', 'Approaches: ankle and hindfoot', 'Anterior ankle, medial and lateral malleolus, posterolateral, lateral calcaneus; sural, saphenous, peroneal nerves', 'trauma-approach-ankle-guide']
+    ]),
+    cat('trauma-approach-i', 'Cervical Spine', [
+      ['trauma-t-approach-i', 'Approaches: cervical spine', 'Anterior C3-T1, posterior subaxial, C1-2; vertebral artery, recurrent laryngeal nerve, spinal cord', 'trauma-approach-cervical-guide']
+    ]),
+    cat('trauma-approach-j', 'Thoracic Spine and Ribs', [
+      ['trauma-t-approach-j', 'Approaches: thoracic spine and ribs', 'Costotransversectomy, transthoracic, posterior fusion, rib excision', 'trauma-approach-thoracic-guide']
+    ]),
+    cat('trauma-approach-k', 'Lumbar Spine', [
+      ['trauma-t-approach-k', 'Approaches: lumbar spine', 'Posterior, tube MIS, anterior transperitoneal and retroperitoneal, anterolateral', 'trauma-approach-lumbar-guide']
+    ]),
+    cat('trauma-approach-l', 'Hand and Finger Tendons', [
+      ['trauma-t-approach-l', 'Approaches: hand tendons and ulnar nerve', 'Volar zigzag, midlateral, Guyon canal', 'trauma-approach-hand-guide']
+    ]),
+    cat('trauma-approach-m', 'Hand Infections', [
+      ['trauma-t-approach-m', 'Approaches: draining hand infections', 'Paronychia, felon, web space, sheath, deep palmar spaces, bursae', 'trauma-approach-hand-infection-guide']
+    ]),
+    cat('trauma-approach-n', 'Hindfoot (further)', [
+      ['trauma-t-approach-n', 'Approaches: further hindfoot exposures', 'Medial with osteotomy, posteromedial, anterolateral, lateral hindfoot, subtalar', 'trauma-approach-hindfoot-more-guide']
+    ]),
+    cat('trauma-approach-o', 'Midfoot and Forefoot', [
+      ['trauma-t-approach-o', 'Approaches: midfoot and forefoot', 'Dorsal midfoot, great toe MTP, lesser MTP and web space', 'trauma-approach-foot-guide']
+    ]),
+    cat('trauma-approach-p', 'Hip and Femur (further)', [
+      ['trauma-t-approach-p', 'Approaches: direct lateral and medial hip, further femur', 'Direct lateral, Ludloff, anteromedial and posterior femur, distal femur MIS, retrograde nail', 'trauma-approach-hip-femur-more-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
