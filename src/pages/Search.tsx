@@ -6,7 +6,8 @@ import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
 
-const TRY = ['acl rehab', 'weber', 'lysholm', 'supracondylar', 'crutch height', 'TKA', 'peroneal nerve', 'tibial slope', 'DVT', 'frozen shoulder'];
+const TRY = ['lachman', 'tibial tray', 'pivot shift', 'gustilo', 'acl rehab', 'scaphoid cast', 'cup anteversion', 'frozen shoulder', 'DAS28', 'bohler angle', 'PJI', 'ghutne ka dard'];
+const TYPES: [string, string, Group[]][] = [['topics', 'Topics', ['Conditions', 'Inside topics', 'Related']], ['tools', 'Tools', ['Tools']], ['pictures', 'Pictures', ['Pictures']], ['videos', 'Videos', ['Videos']]];
 const GROUP_ICON: Record<Group, string> = { Conditions: 'Bone', Tools: 'Calculator', 'Inside topics': 'ListTree', Pictures: 'Image', Related: 'Layers', Videos: 'Video', Pathways: 'Route', Guidelines: 'BookOpen', Evidence: 'Microscope', Browse: 'Compass', References: 'FileText' };
 const GROUP_LABEL: Record<Group, string> = { Conditions: 'Topics', Tools: 'Calculators, classifications, checklists', 'Inside topics': 'Answers in topics', Pictures: 'Pictures', Related: 'Related', Videos: 'Videos', Pathways: 'Pathways', Guidelines: 'Guidelines', Evidence: 'Evidence', Browse: 'Go to', References: 'Sources' };
 const RECENT_KEY = 'recent.searches';
@@ -41,6 +42,7 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(0);
   const [area, setArea] = useState<string>('');
+  const [type, setType] = useState<string>('');
   const [recentQ, setRecentQ] = useStored<string[]>(RECENT_KEY, []);
   useEffect(() => { if (!home) { ref.current?.focus(); warmSearch(); } }, [home]);
   const recent = useStore((s) => s.recent).filter((r) => TOPIC_MAP[r.id]).slice(0, 4);
@@ -67,7 +69,10 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const { hits: allHits, partial, meaning } = useMemo(() => searchWithMeta(q), [q]);
   const areaCounts = useMemo(() => AREA_ORDER.map((a) => [a, allHits.filter((h) => h.area === a).length] as const).filter(([, n]) => n > 0), [allHits]);
   const areaOn = areaCounts.some(([a]) => a === area) ? area : '';
-  const hits = areaOn ? allHits.filter((h) => h.area === areaOn || h.group === 'Browse') : allHits;
+  const areaHits = areaOn ? allHits.filter((h) => h.area === areaOn || h.group === 'Browse') : allHits;
+  const typeCounts = useMemo(() => TYPES.map(([id, label, gs]) => [id, label, areaHits.filter((h) => gs.includes(h.group)).length] as const).filter(([, , n]) => n > 0), [areaHits]);
+  const typeOn = typeCounts.some(([id]) => id === type) ? type : '';
+  const hits = typeOn ? areaHits.filter((h) => TYPES.find(([id]) => id === typeOn)![2].includes(h.group) || h.group === 'Browse') : areaHits;
   const terms = useMemo(() => highlightTerms(q), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
@@ -171,6 +176,12 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
             </div>
           )}
           {meaning && <div className="list-card sr-meaning"><div className="sr-label">Meaning</div><p><b>{meaning.key}</b>: {meaning.text}</p></div>}
+          {typeCounts.length > 1 && (
+            <div className="chips sr-areas" role="group" aria-label="Filter by type">
+              <button className={`chip${typeOn ? '' : ' on'}`} aria-pressed={!typeOn} onClick={() => setType('')}>Everything</button>
+              {typeCounts.map(([id, label, n]) => <button key={id} className={`chip${typeOn === id ? ' on' : ''}`} aria-pressed={typeOn === id} onClick={() => setType(id)}>{label} <span className="count">{n}</span></button>)}
+            </div>
+          )}
           {best && (<div className="list-card sr-bestcard"><div className="sr-label">{best.go ? 'Go to' : place ? 'Best place' : 'Top match'}</div>{rowFor(best, true)}</div>)}
           {groups.map(([g, list]) => (
             <div key={g}>
