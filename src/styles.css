@@ -1685,3 +1685,11 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 [data-theme='dark'] .sr-area.a1 { color: #5fd0d0; } [data-theme='dark'] .sr-area.a2 { color: #b79af0; } [data-theme='dark'] .sr-area.a3 { color: #f0917a; } [data-theme='dark'] .sr-area.a4 { color: #7fd281; } [data-theme='dark'] .sr-area.a5 { color: #f0be5c; }
 .sr-areas { flex-wrap: nowrap; overflow-x: auto; margin: 10px 0 2px; padding-bottom: 4px; }
 .sr-areas .chip { flex: none; white-space: nowrap; } .sr-areas .chip .count { opacity: .7; font-size: .75rem; }
+
+/* Terms used here: short forms explained where they appear */
+.terms-box{margin:14px 0 4px;padding:10px 12px;border:1px solid var(--line,#d8e1e8);border-left:3px solid #0d9488;border-radius:10px;background:var(--card,#fff);font-size:.84rem;line-height:1.4}
+.terms-box>b{display:block;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:#0d9488;margin-bottom:6px}
+.terms-box dl{margin:0;display:grid;gap:4px 12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.terms-box dl>div{display:flex;gap:6px}
+.terms-box dt{font-weight:700;flex:none;min-width:2.6em}
+.terms-box dd{margin:0;opacity:.85}

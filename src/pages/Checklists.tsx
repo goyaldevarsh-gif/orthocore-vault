@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { RefLink } from '../components/Blocks';
+import { TermsBox } from '../components/TermsBox';
 import { PageHead, RowLink } from '../components/ui';
 import { CHECKLISTS, CHECKLIST_MAP } from '../content/checklists';
 
@@ -38,6 +39,7 @@ export function ChecklistPage() {
   return (
     <div className="page">
       <PageHead back eyebrow={`Checklist · ${JOINT_LABEL[c.joint]}`} title={c.title} sub={c.sub} />
+      <TermsBox content={c} />
       <div className="cl-progress" role="status"><b>{done}</b> of {total} done<span style={{ width: `${(done / total) * 100}%` }} /></div>
       {c.sections.map((s, si) => (
         <section key={s.title} className="cl-section">
