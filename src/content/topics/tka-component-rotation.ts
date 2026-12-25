@@ -189,7 +189,7 @@ export const tkaComponentRotation: Topic = {
           { title: 'Pin, check, and brace', text: 'Pin the block. Check it against the tibial shaft once more. Hold your arm against the tibia so the saw cannot slip out of hard bone, and put a retractor between the MCL and the bone.' }
         ] },
         { t: 'figure', src: 'figures/scott-2-33-em-guide-medial.webp', caption: 'An extramedullary guide on the tibia. It sits slightly medial of the true centre, as it always does.', credit: SCOTT('2.33') },
-        { t: 'figure', src: 'figures/scott-2-34-ankle-clamp-medial.webp', caption: 'The lower end is shifted medially (up to 6 mm) and centred over the anterior crest of the tibia.', credit: SCOTT('2.34') },
+        { t: 'link', to: '/topic/tka-bone-cuts-alignment', label: 'Bone cuts: the ankle clamp picture and the other cuts', sub: 'Shifting the ankle end medially, seen on the leg' },
         { t: 'figure', src: 'figures/insall-150-45-posterior-slope-mri.webp', caption: 'MRI of a knee. The bone surface slopes back about 5 to 7 degrees, but with the menisci in place the joint surface is close to square to the shaft.', credit: INSALL('150.45', '1686') },
         { t: 'warn', text: 'Slope-cut trap (Insall): if you make a large backward slope with the guide turned outward, you cut a slope that also tilts into varus. Turned inward, it tilts into valgus. Keep the guide in the neutral position when you add slope.' },
         { t: 'ifthen', title: 'When not to add backward slope', items: [

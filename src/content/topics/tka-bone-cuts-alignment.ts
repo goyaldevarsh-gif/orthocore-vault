@@ -140,6 +140,7 @@ export const tkaBoneCutsAlignment: Topic = {
     {
       kind: 'guide', id: 'tibia', title: 'The tibial cut',
       quick: [
+        { t: 'link', to: '/topic/tka-component-rotation', label: 'The tibial tray, start to finish', sub: 'Depth, guide, size, direction of the tray and how to check it' },
         { t: 'figure', src: 'figures/scott-2-34-ankle-clamp-medial.webp', caption: 'Avoiding a varus tibial cut. The ankle clamp is moved medially by up to 6 mm and centred over the tibial crest. This makes up for about 3 mm of error at the knee and 3 mm at the ankle.', credit: SCOTT('2.34') },
         { t: 'warn', text: 'Tibial slope: check the implant’s technique guide first. Many inserts already contain 3 degrees, so adding a full slope with the cutting block gives too much.' },
         { t: 'figure', src: 'figures/scott-2-35-upslope-xray.webp', caption: 'Do not add posterior slope when the tibia slopes upward after a healed osteotomy or fracture.', credit: SCOTT('2.35') },
