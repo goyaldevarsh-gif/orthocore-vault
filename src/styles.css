@@ -1704,3 +1704,10 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 [data-theme='dark'] body::before { background: #08121d; }
 .topbar { top: env(safe-area-inset-top, 0px); padding-top: 10px; }
 @media print { body::before { display: none; } }
+
+/* Mobile tap targets: keep chips and switches at thumb size */
+@media (pointer: coarse) {
+  .chip { min-height: 40px; }
+  .seg button { min-height: 40px; }
+  .mn-link { min-height: 40px; }
+}
