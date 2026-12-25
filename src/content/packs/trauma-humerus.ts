@@ -162,7 +162,7 @@ export const traumaHumeralShaft = pack({
   stats: [
     ['10%', 'Radial nerve injured overall', 'warn', 'McRae ch. 9.'],
     ['25%', 'Radial nerve injured in Holstein-Lewis (distal third)', 'warn', 'McRae ch. 9: the nerve crosses the lateral intermuscular septum and cannot yield.'],
-    ['30° / 3 cm', 'Acceptable angulation / shortening', 'ok', 'McRae ch. 9: rule of thumb.'],
+    ['15° to 20° / 2 to 3 cm', 'Acceptable angulation / shortening: Rockwood 15° to 20° and 2 to 3 cm; McRae allows 30° and 3 cm', 'ok', 'Rockwood ch. 37; McRae ch. 9.'],
     ['9 weeks', 'Average union', 'info', 'McRae ch. 9.']
   ],
   look: [
@@ -179,7 +179,7 @@ export const traumaHumeralShaft = pack({
     ['Open fracture, multiple trauma, dysvascular limb or expanding haematoma: surgery.', 'McRae ch. 9.'],
     ['Radial nerve palsy that develops later or after surgery: usually explore.', 'McRae ch. 9.']
   ],
-  numbers: ['Acceptable: up to 30° angulation and 3 cm shortening', 'Brace at 2 weeks; X-ray at 2, 8 and 12 weeks', 'Radial palsy at presentation: not an indication to explore; most recover in 3 to 4 months'],
+  numbers: ['Acceptable: Rockwood 15° to 20° angulation and 2 to 3 cm shortening (McRae: 30° and 3 cm)', 'Brace at 2 weeks; X-ray at 2, 8 and 12 weeks', 'Radial palsy at presentation: not an indication to explore; most recover in 3 to 4 months'],
   key: [
     ['The humerus is well covered by muscle, not weight-bearing and mostly twisted, so management differs from the femur and tibia.', 'McRae ch. 9.'],
     ['A radial palsy present at the start is not an indication for exploration. Most are lesions in continuity.', 'McRae ch. 9.'],
