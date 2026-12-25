@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'terms-1225b', date: '2026-12-25', kind: 'App', title: 'Plain-words meanings for more terms', text: 'Terms such as ligamentotaxis, neurapraxia, tension band, Lachman, pivot shift, Colles and Hill-Sachs are now explained in the Terms box on the pages that use them.' },
   { id: 'menu-1225', date: '2026-12-25', kind: 'App', title: 'Menu starts with Trauma; more terms explained', text: 'The side menu now lists Trauma first, then Arthroplasty, Arthroscopy, Sports, Rehab, Metabolic and Radiology. About 60 more short forms (OT, MUA, DOAC, CTEV, SUFE and others) are explained in the Terms box.' },
   { id: 'which-1225', date: '2026-12-25', kind: 'App', title: 'Which one, and when: 8 more pages', text: 'Hip fracture, knee and shoulder positioning, ACL graft, shoulder bone loss, irreparable cuff, cartilage gel and shoulder arthritis, and humeral shaft now have a choice table. Where the books do not decide, it says so.' },
   { id: 'related-1225', date: '2026-12-25', kind: 'App', title: 'More links between related pages', text: '27 pages that had no onward links now point to their neighbours (for example shoulder dislocation to posterior dislocation, proximal humerus and clavicle).' },
