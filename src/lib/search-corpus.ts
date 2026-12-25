@@ -4,6 +4,7 @@ import { CLASSIFICATIONS } from '../content/classifications';
 import { CHECKLISTS } from '../content/checklists';
 import { sectionAnchor, sectionTitle } from '../content/types';
 import type { Hit } from './search';
+import { HAND2 } from './search-hand2';
 
 /**
  * A large set of realistic queries with the page (and part) each should open, built from the content itself plus a hand-written sample.
@@ -72,7 +73,9 @@ export function buildCorpus(): Case[] {
   for (const c of LIVE_CALCULATORS) { out.push({ q: c.title, style: 'tool title', to: `/tools/${c.id}`, top: 3 }); if (rnd() < 0.5) out.push({ q: plain(c.title), style: 'tool, phone keyboard', to: `/tools/${c.id}`, top: 3 }); }
   for (const c of CLASSIFICATIONS) { out.push({ q: c.title, style: 'tool title', to: `/classifications/${c.id}`, top: 3 }); if (rnd() < 0.5) out.push({ q: plain(c.title.split(':')[0]), style: 'tool, phone keyboard', to: `/classifications/${c.id}`, top: 3 }); }
   for (const c of CHECKLISTS) { out.push({ q: c.title, style: 'tool title', to: `/checklists/${c.id}`, top: 3 }); }
-  return out;
+  // Adding a page shifts the random stream, so a generated query may now equal a hand-set one of the second set: the hand-set one keeps it.
+  const second = new Set(HAND2.map((h) => plain(h[0])));
+  return out.filter((c) => !second.has(plain(c.q)));
 }
 
 /** Written by hand from what a doctor would type, and checked by eye. Not made from the content. */

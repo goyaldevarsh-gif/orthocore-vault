@@ -420,6 +420,10 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ])
   ] },
   { id: 'trauma-ot', group: 'trauma', no: '08', title: 'Operative Principles', icon: 'Bone', categories: [
+    cat('trauma-ot-discipline', 'Theatre Ethics and Discipline', [
+      ['trauma-t-ot-discipline', 'OT ethics and discipline: before, during, after', 'Know the patient, consent and side, time-out, sterile field, TULIPS, position, radiation, honest notes', 'trauma-ot-discipline-guide'],
+      ['trauma-t-ot-landmarks', 'Mark the landmarks: why, what and how', 'Side and level marking, incision over the bone path, C-arm and cable check, spine level', 'trauma-ot-landmarks-guide']
+    ]),
     cat('trauma-ot-stability', 'Stability and Implant Choice', [
       ['trauma-t-fix-stability', 'Fixation principles: stability, reduction, which implant', 'Absolute and relative stability, moment arm, strain, implant choice table', 'trauma-fixation-stability-guide']
     ]),
