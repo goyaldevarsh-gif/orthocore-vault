@@ -64,14 +64,14 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const loc = useLocation();
   useEffect(() => { if (!home && (loc.state as { mic?: boolean } | null)?.mic && SpeechCtor) speak(); /* eslint-disable-next-line */ }, []);
 
-  const { hits: allHits, partial } = useMemo(() => searchWithMeta(q), [q]);
+  const { hits: allHits, partial, meaning } = useMemo(() => searchWithMeta(q), [q]);
   const areaCounts = useMemo(() => AREA_ORDER.map((a) => [a, allHits.filter((h) => h.area === a).length] as const).filter(([, n]) => n > 0), [allHits]);
   const areaOn = areaCounts.some(([a]) => a === area) ? area : '';
   const hits = areaOn ? allHits.filter((h) => h.area === areaOn || h.group === 'Browse') : allHits;
   const terms = useMemo(() => highlightTerms(q), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
-  const best: Hit | undefined = partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References');
+  const best: Hit | undefined = hits.find((h) => h.go) ?? (partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References'));
   const rest = hits.filter((h) => h !== best);
   const order: Group[] = ['Inside topics', ...GROUP_ORDER.filter((g) => g !== 'Inside topics')];
   const groups = order.map((g) => [g, rest.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
@@ -92,7 +92,9 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
       <Link key={h.group + h.id} id={on ? 'sr-active' : undefined} to={h.to} state={h.find ? { find: h.find } : undefined} onClick={remember} role="option" aria-selected={on}
         className={`rowlink sr-row${big ? ' sr-best' : ''}${on ? ' on' : ''}${h.stub ? ' is-muted' : ''}`}>
         <span className="sr-ico"><Icon name={KIND_ICON[h.kind] ?? GROUP_ICON[h.group]} size={big ? 22 : 18} /></span>
-        {h.line
+        {h.go
+          ? <span className="rowlink-body sr-ans"><b><Mark text={h.title} terms={terms} /></b><small>{h.area && <span className={`sr-area ${AREA_CLS[h.area] ?? ''}`}>{AREA_SHORT[h.area] ?? h.area}</span>}{h.sub}</small>{h.line && <small className="clamp">{h.line}</small>}</span>
+          : h.line
           ? <span className="rowlink-body sr-ans"><b><Mark text={h.line} terms={terms} /></b><small>{h.area && <span className={`sr-area ${AREA_CLS[h.area] ?? ''}`}>{AREA_SHORT[h.area] ?? h.area}</span>}{h.sub} · {h.title}</small></span>
           : <span className="rowlink-body"><b><Mark text={h.title} terms={terms} /></b><small className="clamp"><span className="sr-kind">{h.kind}</span>{h.area && <span className={`sr-area ${AREA_CLS[h.area] ?? ''}`}>{AREA_SHORT[h.area] ?? h.area}</span>} {h.sub}</small></span>}
         <Icon name="ChevronRight" size={18} className="chev" />
@@ -165,10 +167,11 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
               {areaCounts.map(([a, n]) => <button key={a} className={`chip${areaOn === a ? ' on' : ''}`} aria-pressed={areaOn === a} onClick={() => setArea(a)}>{AREA_SHORT[a] ?? a} <span className="count">{n}</span></button>)}
             </div>
           )}
-          {best && (<div className="list-card sr-bestcard"><div className="sr-label">Top match</div>{rowFor(best, true)}</div>)}
+          {meaning && <div className="list-card sr-meaning"><div className="sr-label">Meaning</div><p><b>{meaning.key}</b>: {meaning.text}</p></div>}
+          {best && (<div className="list-card sr-bestcard"><div className="sr-label">{best.go ? 'Go to' : 'Top match'}</div>{rowFor(best, true)}</div>)}
           {groups.map(([g, list]) => (
             <div key={g}>
-              <h2 className="h2">{GROUP_LABEL[g]} <span className="count">{list.length}</span></h2>
+              <h2 className="h2">{g === 'Inside topics' && best?.go ? 'Also mentioned in' : GROUP_LABEL[g]} <span className="count">{list.length}</span></h2>
               <div className="list-card">{list.map((h) => rowFor(h))}</div>
             </div>
           ))}

@@ -7,20 +7,22 @@ import { VIDEOS } from '../content/videos';
 import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFERENCES, LIVE_EVIDENCE as EVIDENCE, CATEGORY_MAP } from '../content';
 import { CURRICULUM, PLACE_OF_PAGE, GROUPS } from '../content/curriculum';
 import { MISTAKES } from '../content/mistakes';
+import { TERMS } from '../content/glossary';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
 export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pictures' | 'Related' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
 /** What a result is, shown as a small label on its row. */
 export type Kind = 'Topic' | 'Part' | 'Commandments' | 'Calculator' | 'Classification' | 'Checklist' | 'Video' | 'Figure' | 'Pathway' | 'Guideline' | 'Evidence' | 'Page' | 'Source';
-export type Hit = { /** Arthroplasty, Arthroscopy, Trauma, Sports medicine, Rehabilitation or General. */ area?: string; group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string };
+export type Hit = { /** Arthroplasty, Arthroscopy, Trauma, Sports medicine, Rehabilitation or General. */ area?: string; group: Group; kind: Kind; id: string; title: string; sub: string; to: string; score: number; stub?: boolean; /** Every word matches the title or its other names, not only the text. */ named?: boolean; /** The statement that answers the search, for results inside a topic. */ line?: string; /** Words to look for on the page, so that it opens at that line. */ find?: string; /** The one place where a named item (Lachman, Böhler, Gustilo) is explained. */ go?: boolean };
 export const GROUP_ORDER: Group[] = ['Conditions', 'Tools', 'Inside topics', 'Pictures', 'Related', 'Videos', 'Pathways', 'Guidelines', 'Evidence', 'Browse', 'References'];
 
 /** Spellings that split in two are joined, so that "X-ray", "x ray" and "xray" are one word. */
-const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
+const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
   .replace(/\bx ray(s?)\b/g, 'xray$1').replace(/\b(pre|post|intra) op(?=[a-z]*\b)/g, '$1op').replace(/\bstop bang\b/g, 'stopbang');
 
 /** Short forms and everyday names of the tools. The title already counts. */
 export const TOOL_NAMES: Record<string, string[]> = {
+  nhfs: ['nhfs', 'nottingham hip fracture score', 'hip fracture mortality', 'nof score'],
   xray: ['xray measure', 'measure xray', 'xray tool', 'angle measure', 'hka', 'mldfa', 'mpta', 'jlca', 'templating tool', 'tibial slope', 'ce angle', 'wiberg', 'tonnis angle', 'neck shaft angle', 'mechanical axis', 'upload xray', 'measure angle'],
   'snyder-slap': ['slap', 'slap lesion', 'slap types', 'superior labrum', 'biceps anchor'], 'kim-posterior-labrum': ['kim lesion', 'posterior labrum', 'back labral tear'], 'neviaser-stages': ['frozen shoulder', 'adhesive capsulitis', 'stiff shoulder stages'], goutallier: ['fatty infiltration', 'cuff fat', 'muscle fat grade'], 'lafosse-subscap': ['subscapularis tear', 'subscap tear', 'lafosse'], 'isis-score': ['isis', 'instability severity index', 'bankart recurrence', 'latarjet or bankart'], 'load-and-shift': ['load shift', 'shoulder translation'], 'laprade-root': ['root tear', 'meniscal root', 'medial root'], 'forkel-petersen-root': ['lateral root tear', 'lateral meniscal root'], 'watanabe-discoid': ['discoid types', 'wrisberg'], 'posterior-drawer-grade': ['pcl grade', 'posterior drawer', 'pcl laxity'],
   'rehab-aid-height': ['crutch height', 'cane height', 'walker height', 'wrist crease', 'axillary crutch size', 'aid height calculator'], 'rehab-bedridden-checklist': ['bedridden checklist', 'bed sore checklist', 'carer checklist', 'turning chart'], 'rehab-weight-bearing': ['weight bearing calculator', 'partial weight bearing kg', 'pwb', 'nwb', 'toe touch'], 'rehab-side-difference': ['girth difference', 'side to side difference', 'rom difference', 'swelling measure'], 'rehab-phase-check': ['rehab phase checklist', 'ready for next phase', 'phase progression'], 'rehab-order-checklist': ['rehab order', 'physio order', 'what to write in rehab order'], 'limb-symmetry': ['lsi', 'limb symmetry index', 'hop test', 'single hop', 'crossover hop', 'symmetry', 'hop test calculator', 'strength deficit', 'return to sport test'], 'sports-rts-knee': ['return to sport checklist', 'rts knee', 'acl return to sport', 'return to play knee'], 'sports-rtp-general': ['return to play checklist', 'rtp', 'creighton'], 'sports-concussion-sideline': ['concussion checklist', 'sideline concussion', 'scat', 'head injury checklist'], 'sports-onfield-spine': ['spine board checklist', 'neck injury on field', 'log roll checklist', 'helmet removal'], 'lysholm-score': ['lysholm', 'knee score', 'lysholm calculator', 'ligament score'], 'score-change': ['mcid', 'minimal clinically important difference', 'mdc', 'score change', 'ikdc change', 'outcome score change'], 'sports-inject-before': ['injection checklist', 'steroid injection checklist', 'before injection'],
@@ -51,29 +53,31 @@ export const AREA_ORDER = ['Arthroplasty', 'Arthroscopy', 'Trauma', 'Sports Medi
 type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string; pw: string[]; sw: string[]; /** Full names. Typing one of these exactly opens this result first. */ names: string[]; section?: { topicNorm: string; lines: (Line & { doc: Doc })[] } };
 
 /** One statement a reader can find on the page: what search shows, and the words to look for in the page. */
-interface Line { show: string; find: string; /** Captions rank a little lower than statements. */ minor?: boolean }
+interface Line { show: string; find: string; /** The name this statement explains, e.g. "Lachman" in "Lachman: 30° flexion". */ lead?: string; /** Captions rank a little lower than statements. */ minor?: boolean }
 const sentences = (text: string): Line[] => {
   const all = text.match(/[^.?!]+(?:[.?!]+(?!\s|$)[^.?!]*)*(?:[.?!]+["”’)]*|$)/g)?.map((x) => x.trim()).filter(Boolean) ?? [];
   // A short sentence often needs the next one to make sense.
   return all.map((x, i) => ({ find: x, show: x.length < 90 && all[i + 1] ? `${x} ${all[i + 1]}` : x }));
 };
+const leadOf = (x: string) => { const i = x.indexOf(':'); return i > 2 && i <= 45 ? x.slice(0, i) : undefined; };
 const joined = (title: string, text = '') => (text ? `${title.replace(/[.:]$/, '')}: ${text}` : title);
 
 /** Every statement in a block, in reading order. */
 function blockLines(b: Block): Line[] {
   switch (b.t) {
     case 'p': case 'warn': case 'pearl': case 'why': case 'rec': return sentences(b.text);
-    case 'list': return b.items.map((x) => ({ show: x, find: x }));
+    case 'list': return b.items.map((x) => ({ show: x, find: x, lead: leadOf(x) }));
     case 'table': return b.rows.map((r) => ({
+      lead: r[0],
       show: b.head.length === 2 ? `${joined(r[0], r[1])}${b.caption ? ` (${b.caption.replace(/[.?]$/, '')})` : ''}` : joined(r[0], r.slice(1).map((c, i) => (b.head[i + 1] ? `${b.head[i + 1]}: ${c}` : c)).join('. ')),
       find: r.join(' ')
     }));
-    case 'steps': return b.items.map((i) => ({ show: joined(i.title, i.text), find: i.title }));
-    case 'figure': return sentences(b.caption).map((l) => ({ ...l, minor: true }));
+    case 'steps': return b.items.map((i) => ({ show: joined(i.title, i.text), find: i.title, lead: i.title }));
+    case 'figure': return sentences(b.caption).map((l, i) => ({ ...l, minor: true, ...(i === 0 ? { lead: l.find.replace(/[.:]+$/, '') } : {}) }));
     case 'link': return [{ show: b.label, find: b.label }];
-    case 'ladder': return b.tabs.flatMap((x) => [{ show: joined(x.label, x.tight), find: x.tight }, ...x.steps.map((s) => ({ show: `${x.label}: ${s.name}. ${s.text}`, find: s.text })), ...(x.note ? [{ show: x.note, find: x.note }] : [])]);
-    case 'remember': return b.items.map((x) => ({ show: joined(x.hook, x.text), find: x.text }));
-    case 'ifthen': return b.items.map((x) => ({ show: `${x.if}: ${x.then}.${x.why ? ` ${x.why}` : ''}`, find: x.if }));
+    case 'ladder': return b.tabs.flatMap((x) => [{ show: joined(x.label, x.tight), find: x.tight }, ...x.steps.map((s) => ({ show: `${x.label}: ${s.name}. ${s.text}`, find: s.text, lead: s.name })), ...(x.note ? [{ show: x.note, find: x.note }] : [])]);
+    case 'remember': return b.items.map((x) => ({ show: joined(x.hook, x.text), find: x.text, lead: x.hook }));
+    case 'ifthen': return b.items.map((x) => ({ show: `${x.if}: ${x.then}.${x.why ? ` ${x.why}` : ''}`, find: x.if, lead: x.if }));
     default: return [];
   }
 }
@@ -394,8 +398,78 @@ function relatedHits(main: Hit[], units: Unit[]): Hit[] {
   return [...topics, ...tools].map((h) => ({ ...h, group: 'Related' as const, score: 0 }));
 }
 
+/* ---- Named items: the one place where each is explained ---- */
+const GENERIC = new Set(['test', 'tests', 'sign', 'signs', 'classification', 'classifications', 'score', 'scores', 'angle', 'angles', 'line', 'lines', 'view', 'views', 'technique', 'method', 'manoeuvre', 'maneuver', 'manoeuvres', 'maneuvers', 'how', 'to', 'do', 'perform', 'the', 'of', 'a', 'an', 'in', 'ka', 'ki', 'ke', 'kaise', 'karte', 'karna', 'kare', 'what', 'is', 'explained', 'definition', 'meaning', 'kya', 'hai', 'ko', 'kaisa']);
+const core = (x: string) => norm(x).split(' ').filter((w) => w && !GENERIC.has(w)).join(' ');
+/** Sound-alike form, so "lakman", "lachmann" and "lachman" meet. */
+const phon = (x: string) => x.replace(/oe/g, 'o').replace(/ph/g, 'f').replace(/ck/g, 'k').replace(/ch(?=m)/g, 'k').replace(/[cqk]+/g, 'k').replace(/w/g, 'v').replace(/z/g, 's').replace(/h/g, '').replace(/(.)\1+/g, '$1');
+interface Def { core: string; ph: string; weight: number; id: string; topic: string; title: string; lead: string; show: string; find?: string; to: string; area?: string; sub: string }
+let defs: Def[] | undefined;
+function buildDefs(): Def[] {
+  docs ??= build();
+  const out: Def[] = [];
+  const add = (c: string, weight: number, d: Doc, lead: string, show: string, find?: string) => { if (c.length >= 3) out.push({ core: c, ph: phon(c), weight, id: d.id, topic: d.id.split('#')[0], title: d.title, lead, show, find, to: d.to, area: d.area, sub: d.sub }); };
+  for (const d of docs) {
+    if (d.group === 'Conditions' && !d.stub) {
+      for (const seg of d.title.split(/[,;:/()]| and /i)) if (seg.trim() !== d.title && core(seg).length >= 4) out.push({ core: core(seg), ph: phon(core(seg)), weight: 15, id: d.id, topic: d.id, title: 'the topic', lead: seg.trim(), show: d.title, to: d.to, area: d.area, sub: d.title });
+      continue;
+    }
+    if (!d.section) continue;
+    add(core(d.title), 35, d, d.title, d.title);
+    for (const seg of d.title.split(/[,;:/()]| and /i)) if (seg.trim() !== d.title) add(core(seg), 30, d, seg.trim(), d.title);
+    for (const l of d.section.lines) {
+      if (!l.lead || l.lead.length > 45) continue;
+      const w = l.minor ? 20 : 40, lead = l.lead.replace(/^\W+|\W+$/g, '');
+      add(core(l.lead), w, d, lead, l.show, l.find);
+      // "FABER (Patrick)", "Thompson / Simmonds": each name opens the same place.
+      const paren = lead.match(/^(.*?)\s*\((.+)\)$/);
+      if (paren) { add(core(paren[1]), w, d, lead, l.show, l.find); add(core(paren[2]), w - 5, d, lead, l.show, l.find); }
+      else for (const part of lead.split(/ \/ | or /i)) if (part !== lead) add(core(part), w - 5, d, lead, l.show, l.find);
+    }
+  }
+  return out;
+}
+/** Other names for the same test or sign. Only pairs that are the same thing. */
+const NAME_ALIAS: Record<string, string> = { slr: 'straight leg raise', lasegue: 'straight leg raise', 'lasegues': 'straight leg raise', simmonds: 'thompson', 'calf squeeze': 'thompson', patrick: 'faber', 'lachmans': 'lachman', 'drawer test': 'anterior drawer', 'pivot': 'pivot shift', 'trendelenberg': 'trendelenburg', 'macmurray': 'mcmurray', 'mc murray': 'mcmurray' };
+const DROPPABLE = new Set(['ghutna', 'ghutne', 'ghutnon', 'kandha', 'kandhe', 'kulha', 'kuhla', 'kulhe', 'kohni', 'kuhni', 'kalai', 'takhna', 'takhne', 'pair', 'paon', 'hath', 'haath', 'kamar', 'gardan', 'peeth', 'my', 'patient', 'dard', 'pain']);
+const matchCore = (q: string, qp: string, d: Def): number => (d.core === q ? 100 : d.ph === qp && q.length >= 4 ? 92 : q.length >= 7 && d.core.length >= 6 && within(q, d.core, 1) ? 85 : d.core.startsWith(`${q} `) && q.length >= 5 ? 75 : 0);
+
+/** The single page and part where a named item is explained, or nothing when the word is not a name (position, cement) or is explained in many places. */
+function findGo(q: string): Hit | undefined {
+  defs ??= buildDefs();
+  const words = core(q).split(' ').filter(Boolean);
+  if (!words.length || words.length > 5) return undefined;
+  // The whole query first, then without Hinglish body words and fillers, so "ghutne ka lachman" still finds "lachman".
+  const tries = [words.join(' '), words.filter((w) => !DROPPABLE.has(w)).join(' ')].filter((x, i, a) => x && a.indexOf(x) === i);
+  for (const t of tries) {
+    const qc = NAME_ALIAS[t] ?? t;
+    if (qc.length < 4) continue;
+    const qp = phon(qc);
+    const m = defs.map((d) => [d, matchCore(qc, qp, d)] as const).filter(([, v]) => v > 0);
+    if (!m.length) continue;
+    // A common word ("position", "cement") is explained in many topics: it is not a name.
+    if (new Set(m.map(([d]) => d.topic)).size > 6) continue;
+    let best: Def | undefined, top = 0;
+    for (const [d, v] of m) {
+      const sc = v + d.weight + Math.min(d.show.length, 300) / 30 + (d.show.length < 25 ? -15 : 0)
+        + (/\b(How|Position|Start|Method|Technique|Steps?):/.test(d.show) ? 10 : 0) + (/exam|test/i.test(d.sub) ? 8 : 0) + (/anatomy/i.test(d.sub) ? -8 : 0) + (/^cross-check/i.test(d.title) ? -25 : 0);
+      if (sc > top) { top = sc; best = d; }
+    }
+    if (!best) continue;
+    return { area: best.area, group: 'Inside topics', kind: 'Part', id: best.id, title: best.lead, sub: best.title === 'the topic' ? `In the topic ${best.sub}` : `Explained in ${best.sub} · ${best.title}`, to: best.to, line: best.show.length > 14 ? best.show : undefined, find: best.find ?? best.lead, score: 1000, go: true };
+  }
+  return undefined;
+}
+
+/** A short form or mnemonic typed on its own ("four Cs", "ABCDE", "STIR"): its plain-words meaning. */
+function meaningOf(q: string): { key: string; text: string } | undefined {
+  const n = norm(q);
+  const t = TERMS.find((x) => norm(x.key) === n);
+  return t && { key: t.key, text: t.meaning };
+}
+
 /** Results for a query. `partial` is true when nothing matched every word, so these match only some of them. */
-export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean } {
+export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean; meaning?: { key: string; text: string } } {
   const units = queryUnits(q);
   if (!units.length) return { hits: [], partial: false };
   docs ??= build();
@@ -453,7 +527,21 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
   const seen = new Set<string>();
   const fresh = (h: Hit) => { const k = h.line ?? h.id; if (seen.has(k)) return false; seen.add(k); return true; };
   const main = hits.filter((h) => h.group !== 'Inside topics' || (fresh(h) && ++inside <= 6)).filter((h) => h.group !== 'References' || ++books <= 8).filter((h) => h.group !== 'Pictures' || ++pics <= 6).filter((h, i) => i < limit || h.group === 'Browse'); 
-  return { hits: partial ? main : [...main, ...relatedHits(main, units)], partial };
+  const qcore = core(q), qph = phon(qcore);
+  // A tool called by a sound-alike or shorter name ("bohler" for "Boehler angle") comes first, like an exact name.
+  const sameName = (d: Doc) => qcore.split(' ').length <= 2 && d.group === 'Tools' && !d.section && d.names.some((n) => { const c = core(n); return c === qcore || (qcore.length >= 4 && phon(c) === qph); });
+  const exactTool = docs.some((d) => d.group === 'Tools' && !d.section && d.names.some((n) => n === whole || n.startsWith(`${whole} `)));
+  const namedTools = exactTool ? [] : docs.filter(sameName);
+  const toolNamed = namedTools.length > 0 || exactTool;
+  if (toolNamed && !partial) for (const d of namedTools) { const h = main.find((x) => x.id === d.id && x.group === 'Tools'); if (h) h.score += 60; else main.unshift(toHit(d, 120)); }
+  if (toolNamed && !partial) main.sort((a, b) => b.score - a.score);
+  const out = partial ? main : [...main, ...relatedHits(main, units)];
+  const go = topicNamed || toolNamed ? undefined : findGo(q);
+  if (go) {
+    const rest = out.filter((h) => h.id !== go.id && !(h.group === 'Pictures' && h.to === go.to && go.find && h.find === go.find));
+    return { hits: [go, ...rest], partial: false, meaning: meaningOf(q) };
+  }
+  return { hits: out, partial, meaning: meaningOf(q) };
 }
 
 export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit).hits;
