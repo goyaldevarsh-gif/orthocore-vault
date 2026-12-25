@@ -730,6 +730,9 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('rad-intraop-core', 'C-arm and radiation', [
       ['rad-t-carm', 'The C-arm: parts, brightness control, movements', 'Centring, accuracy of fluoroscopy and the levers you call out', 'rad-carm-guide'],
       ['rad-t-radiation', 'Radiation safety in the operating room', 'Printed doses, limits, distance, shielding', 'rad-radiation-safety-guide']
+    ]),
+    cat('rad-fluoro-core', 'Fluoroscopic views by region', [
+      ['rad-t-pelvis-fluoro', 'Pelvis and sacrum: AP, inlet, outlet, lateral, rollover', 'True-view landmarks and the S1 safe zone', 'rad-pelvis-fluoro-guide']
     ])
   ] },
   { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [

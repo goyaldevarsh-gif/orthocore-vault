@@ -41,4 +41,9 @@ export const MRI_ORTHO_FIG = (ch: number, authors: string, fig: string, page: st
 export const HOPPENFELD_GAIT_FIG = (fig: string, page: string) => `Courtesy: Hoppenfeld S. Physical Examination of the Spine and Extremities (1976), Examination of Gait, Fig. ${fig}, p. ${page}.`;
 /** Rehabilitation track: a table from DeLee & Drez 4th ed. */
 export const DELEE_TABLE = (ch: number, authors: string, table: string, page: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Table ${table}, p. ${page}.`;
-export const TIPS_FIG = (fig: string, page: string) => `Courtesy: Mamczak CN, Smith CS, Gardner MJ (eds). Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (Wolters Kluwer, 2018), ${fig.startsWith('A') ? 'Appendix 1 (Fluoroscope Movements)' : 'chapter 1 (WM Ricci)'}, Figure ${fig}${page ? `, p. ${page}` : ''}.`;
+const TIPS_AUTHORS: Record<string, string> = { '1': 'WM Ricci', '12': 'GS Marecek', '13': 'RD Wright Jr', '15': 'AN Miller', '18': 'AG Cota', '19': 'TS Achor', '20': 'J-CG D’Alleyrand', '21': 'AJ Sheean', '22': 'MTM Little', '23': 'B Sampathi', '24': 'A Johannsen', '25': 'WM Pullen', '26': 'JW Munz', '27': 'T Snoap', '28': 'BJ Yoo' };
+export const TIPS_FIG = (fig: string, page: string) => {
+  const ch = fig.split('-')[0];
+  const where = fig.startsWith('A') ? 'Appendix 1 (Fluoroscope Movements)' : `chapter ${ch}${TIPS_AUTHORS[ch] ? ` (${TIPS_AUTHORS[ch]})` : ''}`;
+  return `Courtesy: Mamczak CN, Smith CS, Gardner MJ (eds). Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (Wolters Kluwer, 2018), ${where}, Figure ${fig}${page ? `, p. ${page}` : ''}.`;
+};
