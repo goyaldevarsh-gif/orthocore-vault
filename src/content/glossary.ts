@@ -134,6 +134,13 @@ export const TERMS: Term[] = [
   T('Lisfranc', 'the tarsometatarsal joint line of the midfoot; a Lisfranc injury is a fracture or dislocation there'),
   T('Maisonneuve', 'a high fibular fracture with tearing of the syndesmosis and often the deltoid ligament at the ankle'),
   T('Volkmann', 'ischaemic contracture of the forearm flexors after a compartment syndrome or arterial injury'),
+  T('vertical mattress', 'a suture that goes in and out twice, in a loop across the tear, so it presses the two edges together'),
+  T('horizontal mattress', 'a suture loop that runs along the tear, side to side, so it lies flat on the surface'),
+  T('Mulberry knot', 'a knot tied on the outer end of a stay suture so it cannot be pulled through the tissue'),
+  T('Prolene', 'a blue non-absorbable thread, here used as a shuttle to pull a stronger suture through tissue'),
+  T('saphenous nerve', 'skin nerve on the inner side of the knee and leg; at risk in medial knee incisions'),
+  T('popliteus', 'small muscle at the back of the knee that unlocks it; lies at the outer back corner'),
+  T('skid', 'a smooth guard slid into the joint to protect the cartilage while a device is used'),
   // Anatomy
   T('ACL', 'anterior cruciate ligament'), T('PCL', 'posterior cruciate ligament'), T('MCL', 'medial collateral ligament'), T('LCL', 'lateral collateral ligament'),
   T('MPFL', 'medial patellofemoral ligament'), T('PLC', 'posterolateral corner of the knee'), T('AM bundle', 'anteromedial bundle of the ACL'), T('PL bundle', 'posterolateral bundle of the ACL'),
