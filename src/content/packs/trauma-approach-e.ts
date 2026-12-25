@@ -52,7 +52,7 @@ export const traumaApproachE = pack({
   verify: [
     'ATLS is not among our sources.',
     'Single source: one anatomical atlas of approaches; the outcome of one approach compared with another (dislocation rates, abductor function) is only stated qualitatively there.',
-    'The direct lateral (Hardinge) and medial hip approaches, the anteromedial and anterolateral femoral shaft approaches, and the distal femur minimal-access approach were not opened in detail.',
+    'The direct lateral and medial hip approaches, the anteromedial femoral approach and the distal femur minimal-access approach are on the further hip and femur page. The anterolateral femoral shaft approach was not opened in detail.',
     'Nail entry details beyond the incision and landmark steps (piriform versus trochanteric entry, locking) belong on the femoral shaft page.',
     'Approaches were not cross-checked against Rockwood or AO surgical reference chapters.'
   ],
@@ -81,7 +81,8 @@ export const traumaApproachE = pack({
       link('/topic/trauma-hip-dislocation-guide', 'Hip dislocation'),
       link('/topic/trauma-femoral-shaft-guide', 'Femoral shaft fracture'),
       link('/topic/trauma-acetabulum-guide', 'Acetabular fracture'),
-      link('/topic/trauma-approach-pelvis-acetabulum-guide', 'Approaches: pelvis and acetabulum')
+      link('/topic/trauma-approach-pelvis-acetabulum-guide', 'Approaches: pelvis and acetabulum'),
+      link('/topic/trauma-approach-hip-femur-more-guide', 'Approaches: direct lateral and medial hip, further femur')
     ] },
     { id: 'posterior', title: 'Hip: posterior approach', refs: ['hop4-ch8'], blocks: [
       quickFig('tr-ap-hp-po-rot', 'Short external rotators on stretch with the hip internally rotated; piriformis and obturator internus tendons detached near the femur and laid over the sciatic nerve.', HOP('8-48', '446')),

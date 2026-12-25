@@ -74,6 +74,8 @@ const PLACE = {
   traumaApproachM: ['Surgical Approaches / Hand Infections','Trauma'],
   traumaApproachN: ['Surgical Approaches / Hindfoot (further)','Trauma'],
   traumaApproachO: ['Surgical Approaches / Midfoot and Forefoot','Trauma'],
+  traumaApproachQ: ['Surgical Approaches / Knee (further)','Trauma'],
+  traumaApproachR: ['Surgical Approaches / Shoulder and Humerus (further)','Trauma'],
   traumaApproachP: ['Surgical Approaches / Hip and Femur (further)','Trauma'],
   traumaApproachG: ['Surgical Approaches / Knee','Trauma'],
   traumaApproachF: ['Surgical Approaches / Tibia and Fibula','Trauma'],

@@ -82,7 +82,8 @@ export const traumaApproachA = pack({
       p('Where these sources agree or disagree: this page rests on one atlas, so there is nothing to compare. The fracture pages hold fixation choice; this page holds the exposure.'),
       link('/topic/trauma-humeral-shaft-guide', 'Humeral shaft fracture', 'Treatment choice, plate or nail'),
       link('/topic/trauma-prox-humerus-guide', 'Proximal humerus fracture', 'Treatment choice'),
-      link('/topic/trauma-clavicle-guide', 'Clavicle fracture', 'Plate or conservative')
+      link('/topic/trauma-clavicle-guide', 'Clavicle fracture', 'Plate or conservative'),
+      link('/topic/trauma-approach-shoulder-more-guide', 'Approaches: AC joint, posterior shoulder, portals, distal humerus')
     ] },
     { id: 'clavicle', title: 'Clavicle: anterior approach', refs: ['hop4-ch1'], blocks: [
       quickFig('tr-ap-clav-skin', 'The incision is deepened through the platysma to the subcutaneous surface of the clavicle.', HOP('1-2', '3')),

@@ -161,7 +161,8 @@ export const traumaSpineCervical = pack({
         ['4 Spinolaminar line', 'Back of the canal'],
         ['5 Tips of spinous processes', 'Avulsion; C2 process is longer']
       ], T('Box 14.3', '302')),
-      link('/tools/c-spine', 'Cervical spine calculator')
+      link('/tools/c-spine', 'Cervical spine calculator'),
+      link('/topic/trauma-approach-cervical-guide', 'Approaches: cervical spine')
     ] },
     { id: 'upper', title: 'Skull base, atlas and axis', refs: ['mcrae4-c14', 'koval-hof6'], blocks: [
       quickFig('tr-sp-c1c2', 'Injuries to the atlas and axis: Jefferson fracture, transverse ligament injury, odontoid types I to III, hangman fracture.', S('14.17', '308')),
@@ -309,7 +310,9 @@ export const traumaSpineThoracolumbar = pack({
       ),
       link('/tools/tlics', 'TLICS calculator'),
       link('/tools/asia', 'ASIA calculator'),
-      link('/topic/trauma-spine-first-guide', 'First care and cord injury')
+      link('/topic/trauma-spine-first-guide', 'First care and cord injury'),
+      link('/topic/trauma-approach-thoracic-guide', 'Approaches: thoracic spine and ribs'),
+      link('/topic/trauma-approach-lumbar-guide', 'Approaches: lumbar spine')
     ] },
     { id: 'minor', title: 'Minor injuries and sacrum', refs: ['mcrae4-c14'], blocks: [
       ifthen('What to do', [

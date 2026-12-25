@@ -50,7 +50,7 @@ export const traumaApproachG = pack({
   verify: [
     'ATLS is not among our sources.',
     'Single source: one anatomical atlas of approaches; no comparison of outcomes.',
-    'The arthroscopic approaches, the medial approach, the lateral meniscectomy approach, and the lateral approach to the distal femur for ACL surgery in this chapter were not used here.',
+    'The arthroscopic portals, the medial approach, the meniscectomy approaches and the lateral approach to the distal femur for ACL surgery are on the further knee page.',
     'The posterior approach text was read only up to the deep dissection of the capsule; details of closure and of vascular repair are not included.',
     'Not cross-checked against Rockwood or AO surgical reference chapters.'
   ],
@@ -72,7 +72,8 @@ export const traumaApproachG = pack({
       link('/topic/trauma-tibial-plateau-guide', 'Tibial plateau fractures'),
       link('/topic/trauma-knee-dislocation-guide', 'Knee dislocation'),
       link('/topic/trauma-approach-tibia-guide', 'Approaches: tibia and fibula'),
-      link('/topic/trauma-approach-hip-femur-guide', 'Approaches: hip and femur')
+      link('/topic/trauma-approach-hip-femur-guide', 'Approaches: hip and femur'),
+      link('/topic/trauma-approach-knee-more-guide', 'Approaches: knee portals, meniscectomy, medial approach, ACL window')
     ] },
     { id: 'medial', title: 'Medial parapatellar approach', refs: ['hop4-ch10'], blocks: [
       quickFig('tr-ap-kn-mp-evert', 'Patella dislocated laterally with the knee flexed: the widest possible exposure of the entire knee joint.', HOP('10-13', '525')),

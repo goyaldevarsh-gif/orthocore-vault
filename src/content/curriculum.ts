@@ -514,6 +514,12 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-approach-p', 'Hip and Femur (further)', [
       ['trauma-t-approach-p', 'Approaches: direct lateral and medial hip, further femur', 'Direct lateral, Ludloff, anteromedial and posterior femur, distal femur MIS, retrograde nail', 'trauma-approach-hip-femur-more-guide']
+    ]),
+    cat('trauma-approach-q', 'Knee (further)', [
+      ['trauma-t-approach-q', 'Approaches: knee portals, meniscectomy, medial approach, ACL window', 'Anterolateral and anteromedial portals, open meniscectomy, medial approach, over-the-top femoral window', 'trauma-approach-knee-more-guide']
+    ]),
+    cat('trauma-approach-r', 'Shoulder and Humerus (further)', [
+      ['trauma-t-approach-r', 'Approaches: AC and subacromial, posterior shoulder, portals, distal humerus', 'Anterolateral AC, minimal-access lateral window, posterior shoulder, portals, anterolateral and lateral distal humerus', 'trauma-approach-shoulder-more-guide']
     ])
   ] },
   { id: 'sports-core', group: 'sports', no: '01', title: 'Injury Core', icon: 'Activity', categories: [
