@@ -74,5 +74,17 @@ export default defineConfig({
     })
   ],
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
-  build: { target: 'es2020' }
+  build: {
+    target: 'es2020',
+    rollupOptions: {
+      output: {
+        // Parallel downloads and better caching: the big topic text is separate from app code and libraries.
+        manualChunks(id) {
+          if (id.includes('node_modules')) return /react|scheduler|react-router/.test(id) ? 'vendor' : undefined;
+          if (id.includes('/src/content/packs/') || id.includes('/src/content/topics/')) return 'topics';
+          return undefined;
+        }
+      }
+    }
+  }
 });
