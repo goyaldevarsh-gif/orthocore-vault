@@ -46,6 +46,13 @@ export const TERMS: Term[] = [
   T('DISI', 'dorsal intercalated segment instability (wrist: lunate tilted backwards)'), T('VISI', 'volar intercalated segment instability (wrist: lunate tilted forwards)'),
   T('SLAC', 'scapholunate advanced collapse (wrist arthritis after scapholunate injury)'), T('SNAC', 'scaphoid nonunion advanced collapse'),
   T('ADI', 'atlanto-dens interval'), T('ASIS', 'anterior superior iliac spine'), T('AIIS', 'anterior inferior iliac spine'),
+  T('Akagi line', 'tibial rotation reference: from the middle of the PCL attachment to the medial edge of the patellar tendon attachment on the tibial tubercle'),
+  T('tibial tray', 'the metal plate fixed to the cut top of the tibia in a knee replacement; the plastic insert sits on it (also called the baseplate or tibial component)'),
+  T('baseplate', 'the metal plate fixed to the cut tibia (the tibial tray)'),
+  T('extramedullary', 'outside the bone canal (a guide rod held outside the leg, lined up with the ankle)'), T('intramedullary', 'inside the bone canal (a guide rod passed into the medullary canal)'),
+  T('overhang', 'part of an implant that sticks out beyond the edge of the cut bone'), T('stylus', 'a small feeler arm on the cutting block that touches the cartilage so the cut depth can be read'),
+  T('posterior tibial slope', 'the backward tilt of the top of the tibia seen from the side'),
+  T('midcoronal plane', 'the imaginary flat plane that divides the front half of a bone from the back half'),
   // Anatomy
   T('ACL', 'anterior cruciate ligament'), T('PCL', 'posterior cruciate ligament'), T('MCL', 'medial collateral ligament'), T('LCL', 'lateral collateral ligament'),
   T('MPFL', 'medial patellofemoral ligament'), T('PLC', 'posterolateral corner of the knee'), T('AM bundle', 'anteromedial bundle of the ACL'), T('PL bundle', 'posterolateral bundle of the ACL'),
