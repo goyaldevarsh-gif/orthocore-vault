@@ -240,3 +240,83 @@ export const radPelvisFluoro = pack({
     ] }
   ]
 });
+
+export const radHipFluoro = pack({
+  id: 'rad-hip-fluoro-guide', title: 'Hip and Proximal Femur in Theatre: AP, Standard Lateral and Rollover Lateral', place: 'radFluoro', updated: '2026-12-25',
+  summary: 'Intra-operative views of the proximal femur: the true AP pelvis and hip, the standard and rollover laterals and what each is good for, the rule that a screw is safe only if it is inside the head on every view, and the positioning options with their imaging pros and cons',
+  aliases: ['femoral neck fracture fluoroscopy', 'rollover lateral hip', 'inline lateral hip', 'cannulated screw fluoroscopy', 'neck shaft angle 129', 'calcar femorale', 'fracture table imaging hip', 'lateral decubitus hip imaging', 'two c-arm technique', 'femoral head appears smaller', 'proximal femur varus'],
+  badges: ['Tips and Tricks ch. 17'],
+  basis: 'Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (2018), chapter 17 (Intraoperative imaging of proximal femur fractures; WW Cross III, IP McAlister)',
+  tagline: 'The femoral head is a sphere. One view can lie to you, so check the screw on every view.',
+  stats: [
+    ['129° ± 6°', 'Average adult neck-shaft angle, regardless of sex', 'info', 'Tips and Tricks ch. 17.'],
+    ['7° / 8°', 'Mean neck anteversion in men (± 6.8°) and women (± 10°)', 'info', 'Tips and Tricks ch. 17.']
+  ],
+  look: [
+    ['True AP pelvis: symmetric obturator foramina; coccyx tip about 1 to 3 cm above the symphysis; spinous processes in the midline.', 'Tips and Tricks ch. 17.'],
+    ['AP hip view should include the lesser trochanter; the outline of the piriformis fossa can often be seen.', 'Tips and Tricks ch. 17.'],
+    ['In theatre, the femoral head nearest the image intensifier looks smaller. The operative hip looks smaller than the other when the intensifier is above the patient.', 'Tips and Tricks ch. 17.']
+  ],
+  act: [
+    ['Use at least two orthogonal views. A screw is safe only if it lies within the head on every image; if it seems to break the head on any view, shorten or redirect it.', 'Tips and Tricks ch. 17.'],
+    ['Take both laterals: the standard lateral for the calcar region, the rollover lateral for subtle sagittal malreduction and for placing the implant into the head.', 'Tips and Tricks ch. 17.'],
+    ['Compare with an AP pelvis of the other side, which also helps with version when a direct anterior hemiarthroplasty or replacement is planned.', 'Tips and Tricks ch. 17.']
+  ],
+  flags: [['The proximal femur does not tolerate varus. Poor imaging gives malreduction and implants in the wrong place, and early failure.', 'Tips and Tricks ch. 17.']],
+  numbers: ['Neck-shaft angle 129° ± 6°', 'Anteversion about 7 to 8°', 'Coccyx tip 1 to 3 cm above the symphysis'],
+  key: [
+    ['Standard (parallel to floor) lateral: best for the calcar. Hard to judge perfect position of an implant in the head, and may miss subtle sagittal deformity.', 'Tips and Tricks ch. 17.'],
+    ['Rollover (inline) lateral: shaft, neck and head are collinear, which shows subtle malreduction and the implant in the head. It does not show the calcar well, so use it with the standard lateral.', 'Tips and Tricks ch. 17.'],
+    ['The calcar femorale is a dense vertical plate from the posteromedial shaft under the lesser trochanter to the greater trochanter. It resists medial compression, and its involvement separates stable from unstable patterns.', 'Tips and Tricks ch. 17.'],
+    ['Deforming forces to address in the surgery: short external rotators (posterior trochanteric ridge), abductors (greater trochanter), psoas (lesser trochanter).', 'Tips and Tricks ch. 17.']
+  ],
+  glance: [
+    cards('Which view, what it answers', ['Ruler', 'AP hip', 'Neck-shaft angle, varus', 'info'], ['Ruler', 'Standard lateral', 'Calcar, posterior wall', 'info'], ['Target', 'Rollover lateral', 'Head position, sagittal step', 'warn'], ['Compass', 'Two views', 'Screw inside the head', 'ok']),
+    dodont(['Check the screw in the head on both views', 'Match leg rotation to a straight pelvis', 'Add the rollover view'], ['Accept a screw seen on one view only', 'Judge the calcar on a rollover', 'Ignore magnification differences'])
+  ],
+  mistakes: [
+    ['Calling a screw safe after one good view', 'A sphere can hide a perforation on the other view.', 'It is safe only if inside the head on every image (Tips and Tricks ch. 17).'],
+    ['Trusting a standard lateral for a subtle sagittal malreduction', 'It may miss the deformity.', 'Add the rollover lateral (Tips and Tricks ch. 17).'],
+    ['Reading the larger hip as the operative side in lateral decubitus', 'The hip closer to the beam source is magnified; the one nearer the intensifier is smaller.', 'Check head size and implants before judging (Tips and Tricks ch. 17).']
+  ],
+  from: 'Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (Mamczak, Smith, Gardner, 2018), ch. 17 (Cross WW III, McAlister IP)',
+  refs: ['tips-imaging-2018'],
+  verify: [
+    'Read: chapter 17 text up to lateral decubitus on a fracture table. The two-C-arm technique, extensile approach imaging, and the remaining case examples were not read.',
+    'Chapter 18 (intertrochanteric fractures) was not read; its figures are not used.',
+    'No measures such as tip-apex distance are given in the pages read.',
+    'Authors’ preferences (lateral decubitus for plates) are personal choices; the page labels them.'
+  ],
+  parts: [
+    { id: 'ap', title: 'The true AP', blocks: [
+      quickFig('rad-fl-aphip', 'AP fluoroscopic view of the right hip including the lesser trochanter, with the outline of the piriformis fossa marked.', TIPS_FIG('17-5', '')),
+      facts(
+        ['A true AP pelvis has symmetric obturator foramina, the coccyx tip 1 to 3 cm above the symphysis, and midline spinous processes.', 'Tips and Tricks ch. 17.'],
+        ['On a radiolucent table the tilt from the wedge under the thorax and gluteal region must be allowed for. Internal and external rotation views can show minimally displaced fracture lines.', 'Tips and Tricks ch. 17.']
+      )
+    ], more: [] },
+    { id: 'lateral', title: 'Two laterals, two jobs', blocks: [
+      quickFig('rad-fl-stdlat', 'Standard lateral (parallel to the floor): (A) positioning, (B) image.', TIPS_FIG('17-6', '')),
+      quickFig('rad-fl-rolllat', 'Rollover (inline) lateral: shaft, neck and head collinear. (A) positioning, (B) image.', TIPS_FIG('17-7', ''))
+    ], more: [
+      quickFig('rad-fl-neck3', 'Case: valgus-impacted femoral neck fracture imaged in AP, true lateral and rollover lateral; no sagittal step-off.', TIPS_FIG('17-8', ''))
+    ] },
+    { id: 'position', title: 'Positioning and imaging trade-offs', blocks: [
+      facts(
+        ['Supine on a fracture table: imaging is easiest and the rollover lateral is simple.', 'Tips and Tricks ch. 17.'],
+        ['Supine free-legged on a radiolucent table: lateral imaging is harder (girth, the other thigh, poor tilt) and there is a risk of displacing a tenuous reduction. A semi-frog-leg lateral gives better pictures if the reduction is stable.', 'Tips and Tricks ch. 17.'],
+        ['Lateral decubitus (the authors prefer it for plate fixation and extensile approaches): the other hip overlies the operative side on the lateral, so use head size to tell them apart.', 'Tips and Tricks ch. 17.'],
+        ['Lateral decubitus on a fracture table suits obese patients and subtrochanteric fractures with flexion deformity; slide the patient over from the lateral position on a trolley raised to table height.', 'Tips and Tricks ch. 17.']
+      ),
+      link('/topic/rad-carm-guide', 'The C-arm: parts, centring and movements')
+    ], more: [] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Is the neck-shaft angle restored?', 'True AP hip; compare with the other side.', 'Tips and Tricks ch. 17.'],
+        ['Is the calcar reduced?', 'Standard lateral.', 'Tips and Tricks ch. 17.'],
+        ['Is the implant centred in the head, is there sagittal malreduction?', 'Rollover lateral, with AP.', 'Tips and Tricks ch. 17.'],
+        ['Hard lateral in an obese patient or a flexed subtrochanteric fracture', 'Consider lateral decubitus on a fracture table.', 'Tips and Tricks ch. 17.']
+      ], 'Tips and Tricks ch. 17.')
+    ] }
+  ]
+});
