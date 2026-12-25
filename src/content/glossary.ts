@@ -35,7 +35,7 @@ export const TERMS: Term[] = [
   T('OVIVA', 'Trial of oral against intravenous antibiotics for bone and joint infection'),
   // Imaging
   T('MRI', 'magnetic resonance imaging'), T('MR', 'magnetic resonance', true), T('CT', 'computed tomography'),
-  T('T1', 'T1-weighted MRI image: fat is bright, fluid dark; shows anatomy'), T('T2', 'T2-weighted MRI image: fluid is bright; shows fluid and oedema'),
+  
   T('PD', 'proton density (a middle-weighted MRI image)', true), T('STIR', 'short tau inversion recovery: MRI image where fat is dark and fluid or oedema is bright'),
   T('SPECT', 'single photon emission computed tomography'),
   T('DXA', 'dual-energy X-ray absorptiometry, the bone density scan'), T('US', 'ultrasound', true), T('AP', 'anteroposterior (front to back)'),
@@ -188,5 +188,52 @@ export const TERMS: Term[] = [
   T('TIA', 'transient ischaemic attack'), T('TSH', 'thyroid-stimulating hormone'),
   T('ECRL', 'extensor carpi radialis longus'), T('PHILOS', 'proximal humerus internal locking system (a locking plate)'),
   T('DASH', 'Disabilities of the Arm, Shoulder and Hand score'), T('MI', 'myocardial infarction (heart attack)', true),
-  T('TEG', 'thromboelastography (a clotting test)'), T('DISH', 'diffuse idiopathic skeletal hyperostosis')
+  T('TEG', 'thromboelastography (a clotting test)'), T('DISH', 'diffuse idiopathic skeletal hyperostosis'),
+  // Plain-words meanings of everyday orthopaedic terms
+  T('ligamentotaxis', 'pulling on a joint so the attached soft tissue drags the bone fragments into place'), T('die-punch', 'a small piece of joint surface pushed down like a stamped coin; it is not attached to ligament, so traction cannot lift it'),
+  T('Wolff law', 'bone grows stronger where it is loaded and weaker where it is not'), T('tension band', 'a wire or plate that turns the pulling force of a muscle into compression across the fracture'),
+  T('micromotion', 'tiny movement at a fracture or implant, too small to see'), T('lag screw', 'a screw that squeezes two fragments together as it is tightened'),
+  T('thenar', 'the muscle pad at the base of the thumb'), T('stockinette', 'a stretchy tube of cotton put on the skin under a cast'),
+  T('periosteum', 'the thin living skin that covers bone and carries its blood supply'), T('neurapraxia', 'a nerve that is bruised and stops working but is not torn; it usually recovers in weeks to months'),
+  T('axonotmesis', 'the nerve fibres are torn inside an intact nerve sleeve; recovery is slow, about 1 mm a day'), T('neurotmesis', 'the whole nerve is cut; it will not recover without repair'),
+  T('bridge plate', 'a plate that spans a badly broken area and is screwed only above and below it'), T('locking plate', 'a plate whose screws lock into the plate, so it holds without pressing on the bone'),
+  T('reaming', 'widening the inside of a long bone with a rotating cutter so a thicker nail fits'), T('dynamisation', 'making a locked nail free to slide along the bone so the fracture is loaded and heals'),
+  T('Ilizarov', 'a ring external fixator with thin tensioned wires; it can correct deformity and lengthen bone'), T('Kirschner wire', 'a smooth thin steel wire (K-wire) used to hold fragments or as a guide'),
+  T('Steinmann pin', 'a thick smooth pin pushed through bone, for example for skeletal traction'),
+  T('fasciotomy', 'cutting open the tight sheath around muscles to relieve pressure'),
+  T('compartment syndrome', 'pressure inside a closed muscle compartment rises until blood cannot flow in; the muscle and nerves die unless it is released'), 
+  
+  
+  T('segmental fracture', 'a fracture with a separate floating piece of shaft between two break lines'),
+  
+  
+  
+  
+  
+  
+  T('hemiarthroplasty', 'replacing only one side of a joint, usually the ball (half hip)'),
+  
+  T('arthrodesis', 'fusing a joint so that it no longer moves'), 
+  T('haemarthrosis', 'blood inside a joint'),
+  T('crepitus', 'a grating feeling or sound when a joint or fracture moves'), T('apprehension', 'the patient resists or looks worried when the joint is moved into the position where it dislocates'),
+  T('Lachman', 'a test for the ACL: pull the shin forward with the knee bent about 20 degrees'), T('pivot shift', 'a test for ACL deficiency: the shin jumps forward then back when the knee is bent from straight with a twisting force'),
+  T('McMurray', 'a test for a meniscal tear: rotate the shin while bending and straightening the knee and feel for a click or pain'), T('Trendelenburg', 'when standing on one leg the pelvis drops on the other side, because the hip abductors of the standing leg are weak'),
+  T('Tinel', 'tapping over a nerve causes tingling in its area'), T('Phalen', 'wrist held bent for a minute brings on tingling in the fingers (carpal tunnel)'),
+  T('Allen test', 'checks that the hand has blood supply from both the radial and ulnar arteries'), T('capillary refill', 'pressing a nail or skin until it blanches; colour should return in under 2 seconds'),
+  T('log roll', 'turning the patient as one piece, keeping the spine straight'), 
+  
+  T('osteolysis', 'bone dissolved by the body\'s reaction to wear particles'),
+  T('subsidence', 'an implant sinking down into the bone'),
+  T('cement mantle', 'the layer of bone cement between the implant and the bone'), T('offset', 'the sideways distance from the centre of the hip ball to the middle of the femur shaft; it sets the tension of the hip muscles'),
+  T('anteversion', 'the neck or cup is turned forward'), T('retroversion', 'the neck or cup is turned backward'),
+  T('Hounsfield', 'the CT scale of tissue density'), 
+  T('marrow oedema', 'fluid in the bone marrow, bright on a fluid-sensitive MRI; it means stress, injury or inflammation'),
+  
+  T('Bankart', 'a tear of the labrum at the front-lower edge of the shoulder socket after a dislocation'), T('Hill-Sachs', 'a dent in the back of the humeral head, made when it hits the socket edge during dislocation'),
+  
+  T('syndesmosis', 'the strong ligament joint that holds the two lower leg bones together above the ankle'),
+  T('Colles', 'a distal radius fracture with the wrist fragment tipped backward (dorsal)'), T('Smith fracture', 'a distal radius fracture with the wrist fragment tipped forward (volar)'),
+  T('Monteggia', 'a fracture of the upper ulna with a dislocated radial head'), T('Galeazzi', 'a fracture of the radius shaft with a dislocated lower radioulnar joint at the wrist'),
+  T('Salter-Harris', 'the system that grades growth plate injuries in children, types I to V'), T('Salter–Harris', 'the system that grades growth plate injuries in children, types I to V'),
+  T('greenstick', 'a child\'s fracture that breaks one side of the bone and bends the other'), T('buckle fracture', 'a child\'s fracture where the cortex crumples, also called a torus fracture')
 ];
