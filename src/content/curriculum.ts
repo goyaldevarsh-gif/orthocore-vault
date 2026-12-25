@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'radiology';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -659,6 +659,16 @@ export const CURRICULUM: CurriculumSection[] = [
     ]),
     cat('mbd-jia-core', 'Juvenile arthritis and lupus', [
       ['mbd-t-jia', 'Juvenile arthritis and lupus', 'Four JIA types, eyes, airway, splints and surgery; SLE and avascular necrosis', 'mbd-jia-ctd-guide']
+    ])
+  ] },
+  { id: 'rad-found', group: 'radiology', no: '01', title: 'Foundations of Imaging', icon: 'ScanLine', categories: [
+    cat('rad-found-core', 'Which test and how it works', [
+      ['rad-t-choose', 'Which test for which question', 'X-ray, ultrasound, CT, MRI, bone scan: strengths, limits, first choice', 'rad-choose-test-guide'],
+      ['rad-t-xray', 'The plain film: views, stress views, weight-bearing, dose', 'Two views, avulsions, fat pads, stress and loaded films', 'rad-xray-views-guide'],
+      ['rad-t-ct', 'CT, dual-energy CT and metal artefact', 'Fracture and implant CT, gout, artefact reduction', 'rad-ct-guide'],
+      ['rad-t-mri-seq', 'MRI sequences in plain words', 'T1 or T2, STIR, gadolinium, gradient echo, metal', 'rad-mri-sequences-guide'],
+      ['rad-t-mri-routine', 'Reading any MRI in five steps', 'A fixed routine, plane by plane', 'rad-mri-routine-guide'],
+      ['rad-t-nuc', 'Bone scan, SPECT-CT and arthrography', 'What function and joint-link tests add', 'rad-bone-scan-arthro-guide']
     ])
   ] }
 ];

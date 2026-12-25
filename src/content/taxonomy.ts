@@ -20,6 +20,7 @@ export const CATEGORIES: Category[] = [
   { id: 'trauma-track', area: 'cold', title: 'Trauma', subtitle: 'Casualty · Splints · Fractures · Children · Spine', icon: 'Siren', regions: ['Trauma'] },
   { id: 'sports-medicine-track', area: 'cold', title: 'Sports Medicine', subtitle: 'Muscle · Tendon · Ligament · Bone stress · Return to play', icon: 'Medal', regions: ['Sports'] },
   { id: 'metabolic-track', area: 'cold', title: 'Metabolic Bone and Rheumatology', subtitle: 'Osteoporosis · Rickets · Gout · RA · Spondyloarthropathy', icon: 'Bone', regions: ['Metabolic'] },
+  { id: 'radiology-track', area: 'cold', title: 'Radiology and Imaging', subtitle: 'X-ray · CT · MRI · Ultrasound · Measurements', icon: 'ScanLine', regions: ['Radiology'] },
   { id: 'rehab-track', area: 'cold', title: 'Rehabilitation', subtitle: 'Phases · Orders · Gait · Exercises', icon: 'Accessibility', regions: ['Rehab'] },
   { id: 'arthroscopy', area: 'cold', title: 'Arthroscopy', subtitle: 'Knee and shoulder scopy · Equipment · Techniques', icon: 'Microscope', regions: ['Arthroscopy', 'Knee', 'Shoulder'] },
   { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee'] },
