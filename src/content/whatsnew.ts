@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b7', date: '2026-12-25', kind: 'New topic', title: 'Radiology: ankle film and foot angles', text: 'Clear spaces, overlap and talocrural angle on the ankle; Boehler, calcaneal pitch, hallux valgus, IMA and DMAA for the foot. Two new check tools.', topic: 'rad-foot-angles-guide' },
   { id: 'rad-b6', date: '2026-12-25', kind: 'New topic', title: 'Radiology: slipped epiphysis and neck-shaft angle', text: 'Klein’s line (modified), Southwick slip angle and grade, neck-shaft angle, Perthes distance, with a check tool.', topic: 'rad-sufe-guide' },
   { id: 'rad-b5', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the child’s hip', text: 'Hilgenreiner and Perkin lines, acetabular index by age, Graf alpha angle, Reimers migration percentage, with a check tool.', topic: 'rad-child-hip-guide' },
   { id: 'rad-b4', date: '2026-12-25', kind: 'New topic', title: 'Radiology: wrist films and measures', text: 'Scapholunate gap and angle, DISI and VISI, carpal height ratio, radial inclination, length, palmar tilt and ulnar variance, with a check tool.', topic: 'rad-wrist-measures-guide' },

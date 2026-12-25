@@ -1,9 +1,10 @@
 import type { Pack } from './kit';
 import { radCraniocervical, radCspineTrauma, radLumbarSpine } from './rad-spine';
+import { radAnkleLines, radFootAngles } from './rad-foot';
 import { radChildHip, radSufe } from './rad-hip';
 import { radWristMeasures } from './rad-wrist';
 import { radShoulderMeasures, radElbowLines } from './rad-upper';
 import { radChooseTest, radXrayViews, radCtDect, radMriSequences, radMriRoutine, radNuclearArthro } from './rad-found';
 
 /** Radiology and Imaging pages. Add new packs here. */
-export const RADIOLOGY_PACKS: Pack[] = [radChooseTest, radXrayViews, radCtDect, radMriSequences, radMriRoutine, radNuclearArthro, radCraniocervical, radCspineTrauma, radLumbarSpine, radShoulderMeasures, radElbowLines, radWristMeasures, radChildHip, radSufe];
+export const RADIOLOGY_PACKS: Pack[] = [radChooseTest, radXrayViews, radCtDect, radMriSequences, radMriRoutine, radNuclearArthro, radCraniocervical, radCspineTrauma, radLumbarSpine, radShoulderMeasures, radElbowLines, radWristMeasures, radChildHip, radSufe, radAnkleLines, radFootAngles];

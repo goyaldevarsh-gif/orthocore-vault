@@ -694,6 +694,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-child-hip', 'The child’s hip: lines, acetabular index, Graf, migration', 'Hilgenreiner and Perkin, ultrasound alpha angle, Reimers percentage', 'rad-child-hip-guide'],
       ['rad-t-sufe', 'The limping adolescent hip: Klein’s line, Southwick angle', 'Slipped epiphysis, neck-shaft angle, Perthes distance', 'rad-sufe-guide']
     ])
+  ] },
+  { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [
+    cat('rad-foot-core', 'Ankle films and foot angles', [
+      ['rad-t-ankle-lines', 'The ankle film: clear spaces, overlap, talocrural angle, stress', 'Syndesmosis, deltoid and lateral ligament numbers', 'rad-ankle-lines-guide'],
+      ['rad-t-foot-angles', 'Foot angles: Boehler, pitch, hallux valgus, IMA, DMAA', 'Calcaneus, arch and forefoot angles in one place', 'rad-foot-angles-guide']
+    ])
   ] }
 ];
 

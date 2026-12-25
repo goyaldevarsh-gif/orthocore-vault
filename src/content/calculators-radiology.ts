@@ -134,7 +134,59 @@ export const sufeRows: Row[] = [
     judge: (x) => (x > 10 ? warn('More than 10 mm is abnormal in a child: look for a cause of widening.') : ok('10 mm or less is normal.')) }
 ];
 
+export const ankleRows: Row[] = [
+  { id: 'tfcs', label: 'Tibiofibular clear space (AP or mortise, 1 cm above the plafond)', unit: 'mm', step: 0.5, hint: 'Lateral border of posterior tibia to medial border of the fibula.',
+    judge: (x) => (x > 6 ? op('Above 6 mm is abnormal (syndesmotic and deltoid ligament rupture). A rise of 1 mm cuts tibiotalar contact area by 42%.') : x >= 5 ? warn('Between 5 and 6 mm: above the normal limit of under 5 mm. Look for syndesmotic injury.') : ok('Under 5 mm is normal.')) },
+  { id: 'tfo', label: 'Tibiofibular overlap on the AP film', unit: 'mm', step: 0.5, hint: 'Lateral tibia border to medial fibula border, 1 cm above the plafond.',
+    judge: (x) => (x < 6 ? warn('Normally more than 6 mm (or 42% of the fibular width). Less suggests syndesmotic injury.') : ok('More than 6 mm.')) },
+  { id: 'tfom', label: 'Tibiofibular overlap on the mortise view', unit: 'mm', step: 0.5, hint: 'Normally more than 1 mm.',
+    judge: (x) => (x < 1 ? warn('Under 1 mm on the mortise view suggests syndesmotic disruption.') : ok('More than 1 mm.')) },
+  { id: 'mcs', label: 'Medial clear space (mortise view, 0.5 cm below the plafond)', unit: 'mm', step: 0.5, hint: 'Medial talar dome to the lateral border of the medial malleolus.',
+    judge: (x) => (x > 4 ? op('Above 4 mm indicates lateral talar shift.') : ok('Under 4 mm is normal. On the AP view it should be under 3 mm and equal to the superior clear space.')) },
+  { id: 'tca', label: 'Talocrural angle (mortise: intermalleolar line against the plafond)', unit: '°', step: 1, hint: 'Normal 8 to 15°. The alternative definition uses the perpendicular to the plafond: normal 75 to 87°.',
+    judge: (x) => (x >= 75 ? (x > 87 ? op('Above 87° (perpendicular definition) suggests syndesmotic injury.') : ok('Inside 75 to 87° (perpendicular definition).')) : x < 8 || x > 15 ? warn('Outside the usual 8 to 15°. Compare with the other ankle.') : ok('Inside 8 to 15°.')) },
+  { id: 'tilt', label: 'Talar tilt on a standing mortise film', unit: '°', step: 0.5, hint: 'Talar dome line against the tibial plafond line. Normally parallel.',
+    judge: (x) => (Math.abs(x) > 1.5 ? warn('Normal is 0° (range -1.5 to +1.5°). More than 2° compared with the other side may mean medial or lateral disruption.') : ok('Inside -1.5 to +1.5°.')) },
+  { id: 'stress', label: 'Stress talar tilt: difference from the normal ankle', unit: '°', step: 0.5, hint: 'Stress radiograph, injured minus uninjured.',
+    judge: (x) => (x >= 10 ? op('10° or more than the other side is abnormal.') : x > 5 ? warn('More than 5° difference is read as unstable (under 5° stable).') : ok('5° or less: stable.')) },
+  { id: 'stressmm', label: 'Stress lateral joint space opening: difference from the normal ankle', unit: 'mm', step: 0.5, hint: 'Most lateral aspect of the talar dome to the tibial surface.',
+    judge: (x) => (x >= 3 ? op('3 mm or more difference is abnormal.') : ok('Under 3 mm.')) },
+  { id: 'valgus', label: 'Medial clear space on valgus stress (dorsiflexed, externally rotated)', unit: 'mm', step: 0.5, hint: 'Tests the deltoid ligament.',
+    judge: (x) => (x >= 5 ? op('5 mm or more: a deltoid ligament tear widens the medial clear space.') : ok('Under 5 mm.')) }
+];
+
+export const footRows: Row[] = [
+  { id: 'boe', label: 'Boehler’s angle (lateral calcaneum)', unit: '°', step: 1, hint: 'Anterior process peak to posterior facet peak, and posterior facet peak to the tuberosity peak.',
+    judge: (x) => (x < 20 ? op('Under 20° usually indicates a compression fracture of the posterior facet.') : x < 22 || x > 48 ? warn('Outside the range of 22 to 48° printed for normal feet.') : ok('Inside 22 to 48° (mean about 32 to 33° in men and women).')) },
+  { id: 'cpa', label: 'Calcaneal pitch angle (weight-bearing lateral)', unit: '°', step: 1, hint: 'Plantar calcaneal line against the horizontal.',
+    judge: (x) => (x < 10 ? warn('Under 10°: pes planus (flat foot).') : x > 20 ? warn('Over 20°: pes cavus.') : ok('Inside the normal 10 to 20°.')) },
+  { id: 'ltca', label: 'Lateral talocalcaneal angle (adult)', unit: '°', step: 1, hint: 'Weight-bearing lateral.',
+    judge: (x) => (x < 30 ? warn('Under 30°: varus hindfoot.') : x > 50 ? warn('Over 50°: valgus hindfoot.') : ok('Inside the normal 30 to 50° (mean 35°).')) },
+  { id: 'pf', label: 'Philip-Fowler angle', unit: '°', step: 1, hint: 'Lateral view of the foot.',
+    judge: (x) => (x > 75 ? warn('Over 75° produces a prominent superior calcaneal tuberosity (Haglund deformity).') : x < 44 || x > 69 ? warn('Outside the normal 44 to 69°.') : ok('Inside the normal 44 to 69°.')) },
+  { id: 'mt5', label: '5th metatarsal base height', unit: 'cm', step: 0.1, hint: 'Lateral column height.',
+    judge: (x) => (x < 2.3 || x > 3.8 ? warn('Outside the normal range of 2.3 to 3.8 cm.') : ok('Inside 2.3 to 3.8 cm.')) },
+  { id: 'hva', label: 'Hallux valgus angle (weight-bearing AP)', unit: '°', step: 1, hint: 'First metatarsal axis against the proximal phalanx axis.',
+    judge: (x) => (x > 15 ? op('Above 15° is hallux valgus (normal is under 15°; some texts allow up to 15 to 18°).') : ok('Under 15°.')) },
+  { id: 'ima', label: 'Intermetatarsal angle 1-2 (weight-bearing AP)', unit: '°', step: 1, hint: 'First against second metatarsal axis.',
+    judge: (x) => (x > 10 ? op('Above 10° is abnormal (normal under 8 to 11°, average about 9°).') : ok('10° or under.')) },
+  { id: 'dmaa', label: 'Distal metatarsal articular angle (weight-bearing AP)', unit: '°', step: 1, hint: 'Articular surface line against the perpendicular to the first metatarsal axis.',
+    judge: (x) => (x >= 10 ? warn('10° or more is abnormal (normal under 10°, average 7°): consider a distal osteotomy for excessive valgus tilt.') : ok('Under 10°.')) }
+];
+
 export const RADIOLOGY_CALCULATORS: Calculator[] = [
+  rangeCalc({
+    id: 'rad-ankle-check', title: 'Ankle films: syndesmosis, mortise and stress views', sub: 'Clear spaces, overlap, talocrural angle, talar tilt', topic: 'rad-ankle-lines-guide', rows: ankleRows,
+    refs: ['rad-meas-16'], caveat: 'Needs true AP and mortise views (and weight-bearing where stated). Compare with the other ankle: radiographic criteria for syndesmotic injury have a low sensitivity.',
+    check: ['Read in Measurements ch. 16 (printed 632 to 635; pdf = printed + 4 here): tibiofibular clear space under 5 mm, above 6 mm abnormal; overlap over 6 mm or 42% on AP and over 1 mm on mortise; medial clear space under 4 mm on mortise (under 3 mm on AP); talocrural angle 8 to 15° (alternative 75 to 87°, over 87° suggests syndesmotic injury); talar tilt 0° (-1.5 to 1.5°); stress views: 10° more than the other side or 3 mm discrepancy abnormal, difference under 5° stable, medial clear space 5 mm on valgus stress.'],
+    figures: [{ src: 'figures/rad-ank-mortise.webp', caption: 'Mortise view: medial clear space and tibiofibular overlap.', credit: MEASURE_FIG('16.3', '635') }]
+  }),
+  rangeCalc({
+    id: 'rad-foot-check', title: 'Foot angles: calcaneus, hindfoot, hallux valgus', sub: 'Boehler, pitch, talocalcaneal, hallux valgus, intermetatarsal and DMAA', topic: 'rad-foot-angles-guide', rows: footRows,
+    refs: ['rad-meas-16'], caveat: 'Use weight-bearing films (except for a fresh fracture). The book prints no adult Meary angle; it is not included.',
+    check: ['Read in Measurements ch. 16 (printed 642 and 655 to 662; pdf = printed + 4): Boehler 16.5 (under 20° compression; range 22 to 48° on p. 642), calcaneal pitch 16.6 (10 to 20°, under 10° planus, over 20° cavus), lateral talocalcaneal angle (30 to 50°, mean 35°), Philip-Fowler (44 to 69°, over 75° prominent tuberosity), 5th metatarsal base height 2.3 to 3.8 cm, hallux valgus angle 16.8 (under 15°), intermetatarsal angle 16.10 (under 10°, average 9°), DMAA 16.7 (under 10°, average 7°).'],
+    figures: [{ src: 'figures/rad-ft-hva.webp', caption: 'Hallux valgus angle (a) and hallux interphalangeal angle (b).', credit: MEASURE_FIG('16.33', '661') }]
+  }),
   rangeCalc({
     id: 'rad-sufe-check', title: 'Slipped epiphysis: Klein’s line, Southwick angle, neck-shaft angle', sub: 'For a limping adolescent with a suspected slip, and for coxa vara or valga', topic: 'rad-sufe-guide', rows: sufeRows,
     refs: ['rad-meas-11'], caveat: 'Needs a true AP pelvis (patellae forward) and a frog lateral. The classical Klein’s line misses many early slips; the epiphyseal-shaft angle on both hips is more reliable.',
