@@ -47,7 +47,7 @@ export function Shell() {
       {side && <Sidebar />}
       {home ? null : (
         <header className="topbar">
-          <MenuButton />
+          <MenuButton label />
           <button className="icon-btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back"><Icon name="ChevronLeft" /></button>
           <Link to="/" className="brand" aria-label="OrthoCore Vault home">
             <img src="./brand/mark.webp" alt="" width={28} height={28} />

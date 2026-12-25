@@ -34,7 +34,7 @@ export default function PreviewHome() {
     <div className="pv">
       <header className="pv-head">
         <div className="pv-top">
-          <MenuButton />
+          <MenuButton label />
           <span className="pv-hi">{name ? <>Welcome back<b>{name}</b></> : <b>Welcome</b>}</span>
         </div>
         <div className="pv-logo"><img src={LOGO} alt="" width={44} height={44} /><span>OrthoCore <b>Vault</b></span></div>

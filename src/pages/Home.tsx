@@ -29,7 +29,7 @@ export function HomePage() {
   return (
     <div className="home home4">
       <header className="h4-bar">
-        <MenuButton />
+        <MenuButton label />
         <span className="spacer" />
         <Link to="/whats-new" className="icon-btn h3-bell" aria-label={unread ? `What's new, ${unread} unread` : "What's new"}>
           <Icon name="Bell" size={22} />{unread > 0 && <span className="news-dot" />}
