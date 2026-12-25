@@ -136,7 +136,9 @@ export const thrApproaches = pack({
       remember(['TURN IN, then cut', 'Posterior approach: internal rotation protects the sciatic nerve.'], ['FIVE and stop', 'Never split the medius higher than 5 cm.'], ['OPEN it, CLOSE it', 'Each approach has one layer that must be repaired: capsule behind, medius at the side.']),
       link('/topic/hip-anatomy-guide', 'Hip anatomy', 'The layers in pictures'),
       link('/topic/ot-setup-guide', 'OT setup', 'Position, drape and retractors'),
-      link('/topic/thr-commandments', 'Commandments of THR')
+      link('/topic/thr-commandments', 'Commandments of THR'),
+      link('/topic/trauma-approach-hip-femur-guide', 'Approaches: hip and femur (Hoppenfeld figures)'),
+      link('/topic/trauma-approach-hip-femur-more-guide', 'Approaches: direct lateral and medial hip')
     ] }
   ]
 });

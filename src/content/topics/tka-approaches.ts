@@ -179,7 +179,9 @@ export const tkaApproaches: Topic = {
           ['Haematoma', 'Muscle bleeding after midvastus or subvastus', 'Careful haemostasis'],
           ['Tubercle does not heal', 'Osteotomy too short or poorly fixed', 'Long block, lateral soft tissue left on, firm fixation'],
           ['Patella loses its blood supply', 'Medial arthrotomy plus lateral release', 'Preserve the lateral superior genicular artery']
-        ], credit: 'Campbell ch. 7, pp. 436–438 and 453; Insall & Scott ch. 149; Scott ch. 5.' }
+        ], credit: 'Campbell ch. 7, pp. 436–438 and 453; Insall & Scott ch. 149; Scott ch. 5.' },
+        { t: 'link', to: '/topic/trauma-approach-knee-guide', label: 'Approaches: knee (Hoppenfeld figures)', sub: 'Medial parapatellar, lateral and posterior approach in pictures', always: true },
+        { t: 'link', to: '/topic/trauma-approach-knee-more-guide', label: 'Approaches: knee, further exposures', sub: 'Portals, medial approach, meniscectomy, ACL window', always: true }
       ]
     },
     { kind: 'references', quick: [], refs: ['campbell-2021-ch7', 'insall-6e-ch149', 'insall-6e-ch170', 'insall-6e-ch171', 'scott-tka-3e-ch2', 'scott-tka-3e-ch5'] }

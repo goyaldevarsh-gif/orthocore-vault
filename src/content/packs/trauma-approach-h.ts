@@ -51,7 +51,7 @@ export const traumaApproachH = pack({
   verify: [
     'ATLS is not among our sources.',
     'Single source: one anatomical atlas of approaches; no comparison of outcomes between approaches.',
-    'The midfoot and forefoot approaches, the posteromedial approach, the approach to the medial side of the ankle with osteotomy, the anterolateral approach and the lateral and posterior talocalcaneal approaches were not used here beyond one line.',
+    'The midfoot and forefoot approaches, the posteromedial approach, the medial approach with osteotomy, the anterolateral approach and the lateral and posterior talocalcaneal approaches are on their own pages (further hindfoot, midfoot and forefoot).',
     'Not cross-checked against Rockwood or AO surgical reference chapters.'
   ],
   parts: [
@@ -76,7 +76,9 @@ export const traumaApproachH = pack({
       link('/topic/trauma-calcaneus-guide', 'Calcaneus fractures'),
       link('/topic/trauma-talus-guide', 'Talus fractures'),
       link('/topic/trauma-pilon-fracture-guide', 'Pilon fractures'),
-      link('/topic/trauma-approach-tibia-guide', 'Approaches: tibia and fibula')
+      link('/topic/trauma-approach-tibia-guide', 'Approaches: tibia and fibula'),
+      link('/topic/trauma-approach-hindfoot-more-guide', 'Approaches: further hindfoot exposures'),
+      link('/topic/trauma-approach-foot-guide', 'Approaches: midfoot and forefoot')
     ] },
     { id: 'anterior', title: 'Anterior approach to the ankle', refs: ['hop4-ch12'], blocks: [
       quickFig('tr-ap-an-ant-deep', 'Tibialis anterior retracted laterally to expose the anterior surface of the ankle joint when the retinaculum is opened on its medial side.', HOP('12-4', '628')),
