@@ -1696,3 +1696,11 @@ a.cn-topic:hover, button.cn-topic:hover, .cn-sec:hover, .cn-cat:hover { backgrou
 .terms-box dl>div{display:flex;gap:6px}
 .terms-box dt{font-weight:700;flex:none;min-width:2.6em}
 .terms-box dd{margin:0;opacity:.85}
+
+/* ---------- Status bar band (iPhone home-screen app) ----------
+   With viewport-fit=cover the page runs under the clock/battery. Without this, a light fade showed there on every page.
+   A solid navy band fills exactly the safe area, and the status bar text is white (black-translucent in index.html). */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #102c43; z-index: 2000; pointer-events: none; }
+[data-theme='dark'] body::before { background: #08121d; }
+.topbar { top: env(safe-area-inset-top, 0px); padding-top: 10px; }
+@media print { body::before { display: none; } }
