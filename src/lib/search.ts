@@ -8,6 +8,7 @@ import { TOPICS, LIVE_GUIDELINES as GUIDELINES, LIVE_PATHWAYS as PATHWAYS, REFER
 import { CURRICULUM, PLACE_OF_PAGE, GROUPS } from '../content/curriculum';
 import { MISTAKES } from '../content/mistakes';
 import { TERMS } from '../content/glossary';
+import { readableText } from './terms';
 import { sectionAnchor, sectionTitle, type Block, type Topic } from '../content/types';
 
 export type Group = 'Conditions' | 'Tools' | 'Inside topics' | 'Pictures' | 'Related' | 'Videos' | 'Pathways' | 'Guidelines' | 'Evidence' | 'Browse' | 'References';
@@ -54,10 +55,14 @@ type Doc = Omit<Hit, 'score'> & { tn: string; primary: string; secondary: string
 
 /** One statement a reader can find on the page: what search shows, and the words to look for in the page. */
 interface Line { show: string; find: string; /** The name this statement explains, e.g. "Lachman" in "Lachman: 30° flexion". */ lead?: string; /** Captions rank a little lower than statements. */ minor?: boolean }
+/** "Kaplan line is ...", "Merchant view shows ...": a sentence that opens with a named item explains it. */
+const NAMED_KIND = 'test|sign|view|line|angle|classification|score|grade|index|manoeuvre|maneuver|syndrome|lesion|rule|criteria|triad|procedure|method|technique|approach|osteotomy|fracture|tear|stage|type|scale';
+const START_NAME = new RegExp(`^((?:[A-Z][\\wà-ÿ'’-]+ ){1,3}(?:${NAMED_KIND}))\\b(?= (?:is|are|was|shows?|measures?|tests?|checks?|looks?|means|uses|gives|helps|tells|needs|compares|divides|describes|grades|rates|asks)\\b)`);
+const nameAtStart = (x: string) => x.match(START_NAME)?.[1];
 const sentences = (text: string): Line[] => {
   const all = text.match(/[^.?!]+(?:[.?!]+(?!\s|$)[^.?!]*)*(?:[.?!]+["”’)]*|$)/g)?.map((x) => x.trim()).filter(Boolean) ?? [];
   // A short sentence often needs the next one to make sense.
-  return all.map((x, i) => ({ find: x, show: x.length < 90 && all[i + 1] ? `${x} ${all[i + 1]}` : x }));
+  return all.map((x, i) => ({ find: x, show: x.length < 90 && all[i + 1] ? `${x} ${all[i + 1]}` : x, lead: nameAtStart(x) }));
 };
 const leadOf = (x: string) => { const i = x.indexOf(':'); return i > 2 && i <= 45 ? x.slice(0, i) : undefined; };
 const joined = (title: string, text = '') => (text ? `${title.replace(/[.:]$/, '')}: ${text}` : title);
@@ -400,7 +405,18 @@ function relatedHits(main: Hit[], units: Unit[]): Hit[] {
 
 /* ---- Named items: the one place where each is explained ---- */
 const GENERIC = new Set(['test', 'tests', 'sign', 'signs', 'classification', 'classifications', 'score', 'scores', 'angle', 'angles', 'line', 'lines', 'view', 'views', 'technique', 'method', 'manoeuvre', 'maneuver', 'manoeuvres', 'maneuvers', 'how', 'to', 'do', 'perform', 'the', 'of', 'a', 'an', 'in', 'ka', 'ki', 'ke', 'kaise', 'karte', 'karna', 'kare', 'what', 'is', 'explained', 'definition', 'meaning', 'kya', 'hai', 'ko', 'kaisa']);
-const core = (x: string) => norm(x).split(' ').filter((w) => w && !GENERIC.has(w)).join(' ');
+/** Words that are always written with a capital letter in the content: the names of people ("Bennett", "Kaplan"). */
+let lowerSeen: Set<string> | undefined;
+const isPersonName = (w: string) => {
+  lowerSeen ??= new Set(readableText(TOPICS).join(' ').match(/(?<![A-Za-zÀ-ÿ])[a-zà-ÿ]{3,}/g)?.map(norm));
+  return w.length >= 4 && !lowerSeen.has(w);
+};
+const KIND_WORDS = new Set(NAMED_KIND.split('|'));
+/** "Bennett fracture", "Kaplan line", "Kocher approach" and "Bennett" are the same item; "femoral fracture" is not. */
+const core = (x: string) => {
+  const w = norm(x).split(' ').filter((t) => t && !GENERIC.has(t));
+  return (w.length >= 2 && KIND_WORDS.has(w[w.length - 1]) && w.slice(0, -1).some(isPersonName) ? w.slice(0, -1) : w).join(' ');
+};
 /** Sound-alike form, so "lakman", "lachmann" and "lachman" meet. */
 const phon = (x: string) => x.replace(/oe/g, 'o').replace(/ph/g, 'f').replace(/ck/g, 'k').replace(/ch(?=m)/g, 'k').replace(/[cqk]+/g, 'k').replace(/w/g, 'v').replace(/z/g, 's').replace(/h/g, '').replace(/(.)\1+/g, '$1');
 interface Def { core: string; ph: string; weight: number; id: string; topic: string; title: string; lead: string; show: string; find?: string; to: string; area?: string; sub: string }
@@ -429,6 +445,14 @@ function buildDefs(): Def[] {
   }
   return out;
 }
+/** How much the search can point to. Used by tests and the audit. */
+export function indexStats() {
+  defs ??= buildDefs();
+  const names = new Set(defs.map((d) => d.core));
+  return { places: docs!.filter((d) => d.section).length, entries: defs.length, names: names.size, glossary: TERMS.length };
+}
+export const hasTarget = (name: string) => { const r = searchWithMeta(name), c = core(name); return !!r.hits[0]?.go || r.hits.some((h) => h.group === 'Tools' && core(h.title).includes(c)) || !!r.meaning; };
+
 /** Other names for the same test or sign. Only pairs that are the same thing. */
 const NAME_ALIAS: Record<string, string> = { slr: 'straight leg raise', lasegue: 'straight leg raise', 'lasegues': 'straight leg raise', simmonds: 'thompson', 'calf squeeze': 'thompson', patrick: 'faber', 'lachmans': 'lachman', 'drawer test': 'anterior drawer', 'pivot': 'pivot shift', 'trendelenberg': 'trendelenburg', 'macmurray': 'mcmurray', 'mc murray': 'mcmurray' };
 const DROPPABLE = new Set(['ghutna', 'ghutne', 'ghutnon', 'kandha', 'kandhe', 'kulha', 'kuhla', 'kulhe', 'kohni', 'kuhni', 'kalai', 'takhna', 'takhne', 'pair', 'paon', 'hath', 'haath', 'kamar', 'gardan', 'peeth', 'my', 'patient', 'dard', 'pain']);

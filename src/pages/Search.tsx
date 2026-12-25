@@ -71,7 +71,10 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const terms = useMemo(() => highlightTerms(q), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
-  const best: Hit | undefined = hits.find((h) => h.go) ?? (partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References'));
+  const named: Hit | undefined = hits.find((h) => h.go) ?? (partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References'));
+  // No page carries this name: the part of a topic that answers best is the place to go.
+  const place: Hit | undefined = named || partial ? undefined : hits.find((h) => h.group === 'Inside topics' && h.line && h.score >= 28);
+  const best = named ?? place;
   const rest = hits.filter((h) => h !== best);
   const order: Group[] = ['Inside topics', ...GROUP_ORDER.filter((g) => g !== 'Inside topics')];
   const groups = order.map((g) => [g, rest.filter((h) => h.group === g)] as const).filter(([, l]) => l.length);
@@ -168,7 +171,7 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
             </div>
           )}
           {meaning && <div className="list-card sr-meaning"><div className="sr-label">Meaning</div><p><b>{meaning.key}</b>: {meaning.text}</p></div>}
-          {best && (<div className="list-card sr-bestcard"><div className="sr-label">{best.go ? 'Go to' : 'Top match'}</div>{rowFor(best, true)}</div>)}
+          {best && (<div className="list-card sr-bestcard"><div className="sr-label">{best.go ? 'Go to' : place ? 'Best place' : 'Top match'}</div>{rowFor(best, true)}</div>)}
           {groups.map(([g, list]) => (
             <div key={g}>
               <h2 className="h2">{g === 'Inside topics' && best?.go ? 'Also mentioned in' : GROUP_LABEL[g]} <span className="count">{list.length}</span></h2>
