@@ -308,7 +308,7 @@ export const traumaTraction = pack({
     ['Skin traction in elderly or rheumatoid skin: watch for breakdown.', 'Handbook of Fractures ch. 1.'],
     ['Distal femoral pin: spread down to bone to protect the superficial femoral artery.', 'Handbook of Fractures ch. 1.']
   ],
-  numbers: ['Skin 7 to 10 lb; never over 10 lb', 'Skeletal 15% to 20% of body weight', 'Halo pins 6 to 8 ft-lb; retighten once at 24 hours'],
+  numbers: ['Skin 7 to 10 lb; never over 10 lb', 'Skeletal 15% to 20% of body weight', 'Halo pins 6 to 8 inch-pounds (about 0.7 to 0.9 N·m); retighten once at 24 hours'],
   key: [
     ['Femoral skeletal traction is the method of choice for pelvic, acetabular and many femoral shaft fractures, especially with ligament-injured knees.', 'Handbook of Fractures ch. 1.'],
     ['A smooth pin is stronger but can slide; a threaded pin does not slide but bends more. Choose the largest pin (5 to 6 mm) if threaded.', 'Handbook of Fractures ch. 1.'],
@@ -361,7 +361,7 @@ export const traumaTraction = pack({
     { id: 'neck', title: 'Neck traction and external fixation', refs: ['koval-hof6'], blocks: [
       table('Spine and fixator', ['Device', 'Key points'], [
         ['Gardner-Wells tongs', 'Unicortical screws one fingerbreadth above the pinna, slightly behind the external auditory meatus. Start 5 lb, add 5 lb with serial films and examination'],
-        ['Halo', 'Pin problems and respiratory compromise are the disadvantages. Pins above the eyebrow (avoid supraorbital vessels and nerve) and behind the ear. Tighten to 6 to 8 ft-lb; retighten once at 24 hours'],
+        ['Halo', 'Pin problems and respiratory compromise are the disadvantages. Pins above the eyebrow (avoid supraorbital vessels and nerve) and behind the ear. Tighten to 6 to 8 inch-pounds (about 0.7 to 0.9 N·m); retighten once at 24 hours'],
         ['Spanning external fixator', 'Damage control: stabilises long bones, allows transfer, avoids raised compartment pressure. Half pins in ilium, femur, tibia, calcaneus, talus or forefoot']
       ], KOVAL_CH(1, 'Closed Reduction, Casting, and Traction'))
     ] },
@@ -370,7 +370,7 @@ export const traumaTraction = pack({
         ['Femoral traction today', 'Braun skin traction is still used for temporary traction before femoral shaft surgery; Thomas splint or K-splint traction for transfers. Prolonged traction and cast brace have essentially disappeared', 'Skin traction 7 to 10 lb for temporary comfort; skeletal 15% to 20% of body weight. Same use, no Rockwood weights'],
         ['Tibial traction', 'Not indicated as definitive treatment. Excessive traction raises the risk of compartment syndrome; no indication for prolonged tibial traction unless fixation is unavailable', 'Calcaneal and tibial tubercle pin sites given. Keep it short'],
         ['Cervical traction weight', 'Start 10 lb; about 5 lb per segment as a guide, for example about 40 lb for C5 to C6, with serial lateral films', 'Gardner-Wells: start 5 lb and add 5 lb with films. Starting weights differ'],
-        ['Pin torque', 'Spring-loaded tong pins: insertion torque 6 to 8 inch-pounds', 'Halo pins 6 to 8 ft-lb. The units differ; check against the device you use'],
+        ['Pin torque', 'Spring-loaded tong pins: insertion torque 6 to 8 inch-pounds', 'Halo pins 6 to 8 inch-pounds too. Our source prints “ft-lb”, which would be about 12 times more and is not possible for skull pins: use the torque driver supplied with the device'],
         ['Halo rings', 'Closed or open halo rings are the more popular choice now; they tolerate higher loads than tongs', 'Halo and tongs both covered']
       ], RG10_CH(10, 'Principles of Nonoperative Management of Fractures', 'Benjamin J. Ollivere and Andrew D. Duckworth')),
       warn('Not compared: Rockwood gives no skin traction weight limit (7 to 10 lb) and no pin site distances for femur, tibia, calcaneus or olecranon; those stay McRae and Handbook.')
