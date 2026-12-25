@@ -683,6 +683,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-shoulder-measures', 'Shoulder measures: critical angle, acromial index, version, bone loss', 'True AP and CT numbers linked to cuff tear, arthritis and instability', 'rad-shoulder-measures-guide'],
       ['rad-t-elbow-lines', 'The elbow film: lines, Baumann angle, effusion', 'Radiocapitellar and anterior humeral lines, reduction of supracondylar fracture', 'rad-elbow-lines-guide']
     ])
+  ] },
+  { id: 'rad-wrist', group: 'radiology', no: '05', title: 'Wrist and Hand Imaging', icon: 'ScanLine', categories: [
+    cat('rad-wrist-core', 'Wrist films and measures', [
+      ['rad-t-wrist-measures', 'Wrist films: carpal angles, gap, radius, ulnar variance', 'Scapholunate gap and angle, DISI and VISI, inclination, length, tilt', 'rad-wrist-measures-guide']
+    ])
   ] }
 ];
 

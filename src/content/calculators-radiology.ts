@@ -91,7 +91,34 @@ export const elbowRows: Row[] = [
     judge: (x) => (x > 2 ? warn('More than 2 mm in front of the extended elbow is a high probability of effusion or synovitis.') : ok('2 mm or less.')) }
 ];
 
+export const wristRows: Row[] = [
+  { id: 'sld', label: 'Scapholunate gap at the joint midpoint (PA, neutral)', unit: 'mm', step: 0.5, hint: 'Measure at the middle of the joint, wrist truly neutral, not at the proximal corners.',
+    judge: (x) => (x > 4 ? op('More than 4 mm is abnormal (Gilula and Weeks). Adult gaps above 3 mm are suggestive of scapholunate dissociation: add a clenched-fist view.') : x > 2 ? warn('Between 2 and 4 mm is of uncertain significance. Above 3 mm in an adult is suggestive of dissociation.') : ok('Up to 2 mm is normal at the midpoint.')) },
+  { id: 'sla', label: 'Scapholunate angle (lateral)', unit: '°', step: 1, hint: 'Scaphoid axis against lunate axis. Neutral lateral.',
+    judge: (x) => (x > 60 ? op('Above 60°: suggests DISI (dorsal intercalated segment instability) with scapholunate dissociation.') : x < 30 ? op('Below 30°: suggests VISI (volar instability), for example lunotriquetral tear.') : ok('Inside the normal 30 to 60° (mean about 46 to 50°).')) },
+  { id: 'cla', label: 'Capitolunate angle (lateral)', unit: '°', step: 1, hint: 'Lunate axis against capitate axis. Negative = volar tilt of the lunate.',
+    judge: (x) => (x > 15 ? op('Above +15°: suggests DISI.') : x < -15 ? op('Below -15°: suggests VISI.') : ok('Inside the normal range of -15 to +15°.')) },
+  { id: 'rla', label: 'Radiolunate angle (lateral)', unit: '°', step: 1, hint: 'Radius axis against lunate axis. Negative = volar tilt of the lunate.',
+    judge: (x) => (x > 15 || x < -15 ? op('Outside the normal range of -15 to +15°.') : ok('Inside the normal range of -15 to +15°.')) },
+  { id: 'chr', label: 'Carpal height ratio (carpal height divided by third metacarpal length)', unit: '', step: 0.01, hint: 'Both measured on the third metacarpal axis, PA neutral.',
+    judge: (x) => (x < 0.46 ? warn('Below the normal limit of 0.46: carpal collapse (Kienböck, SLAC, SNAC, rheumatoid).') : x > 0.6 ? warn('Above the normal limit of 0.60.') : ok('Inside the normal limits of 0.46 to 0.60 (mean 0.53).')) },
+  { id: 'ri', label: 'Radial inclination (PA)', unit: '°', step: 1, hint: 'Compare with the other wrist after a fracture.',
+    judge: (x) => (x < 13 || x > 30 ? warn('Outside the range of 13 to 30° (mean about 22 to 25°). Compare with the other side.') : x < 18.8 || x > 29.3 ? ok('Inside the range 13 to 30°, but outside the 18.8 to 29.3° limits of one study.') : ok('Inside the normal limits.')) },
+  { id: 'rl', label: 'Radial length (PA)', unit: 'mm', step: 0.5, hint: 'Radial styloid tip to the line through the sigmoid notch.',
+    judge: (x) => (x < 9 ? op('Below 9 mm in an adult suggests an impacted distal radius fracture. Compare with the other side.') : x < 8 || x > 17 ? warn('Outside the range of 8 to 17 mm (mean 12 mm).') : ok('Inside the normal range (8 to 17 mm, mean 12 mm).')) },
+  { id: 'pt', label: 'Palmar (volar) tilt (lateral)', unit: '°', step: 1, hint: 'Negative = dorsal tilt. Strict lateral view.',
+    judge: (x) => (x < 4 || x > 23 ? warn('Outside the range of 4 to 23° (mean 12°). Compare with the other side.') : ok('Inside the range of 4 to 23° (mean 12°).')) },
+  { id: 'uv', label: 'Ulnar variance (PA, neutral rotation)', unit: 'mm', step: 0.5, hint: 'Positive = ulna longer than the radius. Use neutral rotation, elbow 90°.',
+    judge: (x) => (x > 2 ? warn('Positive by more than 2 mm: ulnar impaction syndrome and TFCC tears are associated.') : x < -2 ? warn('Negative by more than 2 mm: Kienböck disease and scapholunate injury are associated.') : ok('Within 2 mm of neutral (mean about +0.3 to +0.7 mm).')) }
+];
+
 export const RADIOLOGY_CALCULATORS: Calculator[] = [
+  rangeCalc({
+    id: 'rad-wrist-check', title: 'Wrist films: carpal angles, gap, radius and ulnar variance', sub: 'Scapholunate gap and angle, carpal height ratio, radial inclination, radial length, palmar tilt, ulnar variance', topic: 'rad-wrist-measures-guide', rows: wristRows,
+    refs: ['rad-meas-10'], caveat: 'Needs a true neutral PA and a true lateral. Rotation and flexion change every number. Compare with the other wrist when you can.',
+    check: ['Read in Measurements ch. 10 (pdf = printed + 8): scapholunate gap 10.2 (Gilula and Weeks: normal to 2 mm, abnormal over 4 mm; over 3 mm suggestive), scapholunate angle 30 to 60° and DISI above 60°, VISI below 30°, capitolunate and radiolunate -15 to +15°, carpal height ratio normal limits 0.46 to 0.60, radial inclination 22° (13 to 30), radial length 12 mm (8 to 17; under 9 mm impacted), palmar tilt 12° (4 to 23), ulnar variance (more than 2 mm positive or negative).'],
+    figures: [{ src: 'figures/rad-wr-sl-angle.webp', caption: 'Scapholunate angle: scaphoid axis (SA) against lunate axis (L).', credit: MEASURE_FIG('10.16', '350') }]
+  }),
   rangeCalc({
     id: 'rad-shoulder-check', title: 'Shoulder films and CT: measures against the printed limits', sub: 'Critical shoulder angle, acromial index, neck-shaft angle, glenoid version and bone loss', topic: 'rad-shoulder-measures-guide', rows: shoulderRows,
     refs: ['rad-meas-8'], caveat: 'Rotation of the arm or the scapula changes these numbers. Use a true AP film. Leave a row empty if you did not measure it.',
