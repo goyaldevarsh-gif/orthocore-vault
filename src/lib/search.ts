@@ -221,6 +221,7 @@ Object.assign(SYNONYMS, {
 });
 
 Object.assign(SYNONYMS, {
+  loose: ['loosening', 'aseptic loosening'], 'gives way': ['instability', 'giving way'], 'giving way': ['instability'], 'gave way': ['instability'], discrepancy: ['leg length', 'offset'],
   examine: ['examination'], examining: ['examination'], exam: ['examination'], limping: ['limp', 'child hip', 'perthes', 'irritable hip'], 'red flags': ['red flag', 'cauda equina', 'infection', 'tumour'], 'red flag': ['cauda equina', 'infection', 'tumour'],
   infected: ['infection', 'pji', 'septic'], infection: ['infection'], numb: ['numbness', 'nerve injury', 'sensation'], xray: ['film', 'radiograph', 'xray'], film: ['xray'], radiograph: ['xray', 'film'], radiographs: ['xray', 'film'],
   tray: ['tibial component', 'tibial tray', 'baseplate'], baseplate: ['tibial tray', 'tibial component', 'glenoid baseplate'], 'base plate': ['tibial tray', 'baseplate'], 'tibial component': ['tibial tray', 'tibial position'], 'tibial plate': ['tibial tray'],
@@ -232,7 +233,7 @@ Object.assign(SYNONYMS, {
 });
 
 /** Filler words: dropped when other words are present, so "wrist pain" or "kamar dard" are not blocked by them. */
-const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye']);
+const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'timing', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye']);
 
 /** Edit distance (insert, delete, replace, swap of neighbours) with an early exit once it exceeds `max`. */
 function within(a: string, b: string, max: number): boolean {
@@ -525,6 +526,38 @@ function meaningOf(q: string): { key: string; text: string } | undefined {
   return t && { key: t.key, text: t.meaning };
 }
 
+/** What the person may be about to type: names of topics, tools, tests and everyday words, matched from the start of each word. */
+let suggestPool: { text: string; n: string; rank: number }[] | undefined;
+export function suggest(q: string, limit = 5): string[] {
+  const nq = norm(q);
+  if (nq.length < 2) return [];
+  docs ??= build();
+  if (!suggestPool) {
+    const seen = new Set<string>(), pool: { text: string; n: string; rank: number }[] = [];
+    const add = (text: string, rank: number) => { const t = text.replace(/\s+/g, ' ').trim(), n = norm(t); if (t.length < 3 || t.length > 60 || seen.has(n)) return; seen.add(n); pool.push({ text: t, n, rank }); };
+    for (const d of docs) {
+      if (d.group === 'Tools') { add(d.title.split(':')[0], 1); for (const a of d.names.slice(1, 4)) add(a, 3); }
+      else if (d.group === 'Conditions' && !d.stub) { add(d.title.split(':')[0], 0); for (const a of d.names.slice(1)) add(a, 2); }
+    }
+    defs ??= buildDefs();
+    for (const d of defs) if (d.named && d.lead.length <= 30 && d.weight >= 30) add(d.lead, 2);
+    for (const t of TERMS) if (!t.ambiguous) add(t.key, 2);
+    suggestPool = pool;
+  }
+  const words = nq.split(' ');
+  const out: { text: string; score: number }[] = [];
+  for (const c of suggestPool) {
+    if (c.n === nq) continue;
+    const cw = c.n.split(' ');
+    // every typed word starts some word of the suggestion, in order
+    let at = 0, ok = true;
+    for (const w of words) { const j = cw.findIndex((x, i) => i >= at && x.startsWith(w)); if (j < 0) { ok = false; break; } at = j + 1; }
+    if (!ok) continue;
+    out.push({ text: c.text, score: (c.n.startsWith(nq) ? 0 : 10) + c.rank + c.n.length / 40 });
+  }
+  return out.sort((a, b) => a.score - b.score).slice(0, limit).map((x) => x.text);
+}
+
 /** Results for a query. `partial` is true when nothing matched every word, so these match only some of them. */
 export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean; meaning?: { key: string; text: string } } {
   const units = queryUnits(q);
@@ -563,7 +596,8 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
       if (n === units.length - 1 && score >= 12 && !hits.some((h) => h.id === d.id)) near.push(toHit(d, score * (missW < 1 ? 2 : 1)));
     }
     // A page that lacks one weak word can come close to the pages that have every word, but never above them.
-    const ceiling = 0.9 * Math.max(0, ...hits.filter((h) => h.group === 'Conditions').map((h) => h.score));
+    const topScore = Math.max(0, ...hits.filter((h) => h.group === 'Conditions').map((h) => h.score));
+    const ceiling = 0.9 * topScore;
     for (const h of near) if (ceiling > 0) h.score = Math.min(h.score, ceiling);
     near.sort((x, y) => y.score - x.score);
     hits.push(...near.slice(0, 3));

@@ -1712,3 +1712,6 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
   .seg button { min-height: 40px; }
   .mn-link { min-height: 40px; }
 }
+.sr-sugg { flex-wrap: nowrap; overflow-x: auto; margin: 8px 0 4px; padding-bottom: 2px; scrollbar-width: none; }
+.sr-sugg::-webkit-scrollbar { display: none; }
+.sr-sugg .chip { white-space: nowrap; flex: 0 0 auto; }

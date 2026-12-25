@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { AREA_ORDER, GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
+import { AREA_ORDER, GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, suggest, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
 import { TOPIC_MAP } from '../content';
 import { useStore } from '../lib/store';
 import { useStored } from '../lib/storage';
@@ -74,6 +74,7 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const typeOn = typeCounts.some(([id]) => id === type) ? type : '';
   const hits = typeOn ? areaHits.filter((h) => TYPES.find(([id]) => id === typeOn)![2].includes(h.group) || h.group === 'Browse') : areaHits;
   const terms = useMemo(() => highlightTerms(q), [q]);
+  const sugg = useMemo(() => (q.trim().length >= 2 ? suggest(q) : []), [q]);
   const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
   const named: Hit | undefined = hits.find((h) => h.go) ?? (partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References'));
@@ -151,6 +152,7 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
         </>
       )}
 
+      {sugg.length > 0 && <div className="chips sr-sugg" role="group" aria-label="Suggestions">{sugg.map((x) => <button key={x} className="chip" onClick={() => setQ(x)}>{x}</button>)}</div>}
       {q && dym && <p className="sr-dym">Did you mean <button className="linkbtn" onClick={() => setQ(dym)}>{dym}</button>?</p>}
 
       {q && !hits.length && (
