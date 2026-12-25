@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(8, 'Shoulder girdle', fig, page);
 
@@ -90,6 +90,14 @@ export const traumaClavicle = pack({
         ['Symptomatic malunion', 'Bone spike (rucksack users): excise the spike. Ptosis ache: unclear indication'],
         ['Wound problems', 'Poor soft-tissue cover over plates']
       ], 'Courtesy: McRae 4e ch. 8, Complications.')
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch34'], blocks: [
+      p('Intramedullary Fixation of Clavicle Fractures. Key surgical steps from Rockwood and Green 10e, ch. 34.'),
+      how([ 'Ensure complete radiographic visualization of the clavicle prior to preparing and draping' ],[ 'Preoperative planning should include selection of an intramedullary (IM) device consistent with the canal size' ],[ 'A small incision is made posterolaterally (for retrograde insertion) or anteromedially (for antegrade insertion) to access the entry site' ],[ 'An entry portal is made with a drill or awl' ],[ 'The IM device is then passed through the near-fragment' ],[ 'Depending on the size of IM device selected, reaming of the IM canal may then be required' ],[ 'The fracture is reduced either percutaneously or through a small open incision' ],[ 'Under radiographic control, the IM device is passed across the fracture site and seated in the far fragment' ],[ 'The fracture is checked clinically and radiographically to ensure correct alignment, length, and rotation' ],[ 'If an unlocked device is chosen, then the IM device is cut flush with the insertion site surface and the incisions closed' ],[ 'If a locking IM device has been chosen, locking is then performed and the incisions closed' ]),
+      p('Open Reduction and Plate Fixation of Clavicle Fractures. Key surgical steps from Rockwood and Green 10e, ch. 34.'),
+      how([ 'Preoperative planning should include selection of a few most likely to-be-used plates consistent with fracture morphology' ],[ 'Create a skin/subcutaneous layer and a separate fascial/muscle layer' ],[ 'Preserve branches of supraclavicular nerves if possible' ],[ 'Identify and mobilize fracture fragments, maintaining soft tissue attachments' ],[ 'Lag screw fixation of larger fragments with small/mini-fragment screws' ],[ 'Reduce main proximal and distal fragments and provisionally fix with K-wires or reduction clamp' ],[ 'Apply precontoured plate to superior or anterior surface' ],[ 'If fracture pattern permits, apply plate in compression mode' ],[ 'Intraoperative radiographs to confirm reduction and plate position if deemed necessary' ],[ 'If radiographs are favorable, finalize fixation' ],[ 'Nonlocking screws are typically sufficient, locking screws can be used in lower-quality bone' ],[ 'Two-layer closure with absorbable suture for deep muscle/fascia layer, and sutures for skin' ]),
+      p('Plate Fixation of Displaced Fractures of the Lateral Clavicle. Key surgical steps from Rockwood and Green 10e, ch. 34.'),
+      how([ 'Exposure of the fracture site' ],[ 'Reduction of the fracture with forceps and manipulation of distal fragment' ],[ 'Provisional K-wire stabilization of the fracture' ],[ 'Application of precontoured lateral plate to superior surface' ],[ 'Use of locking screws in distal fragment' ],[ 'Assessment of stability' ],[ 'If inadequate due to bone quality or comminution, conversion to hook plate fixation or CC augmentation according to surgeons preference' ],[ 'Final radiograph prior to closure to ensure reduction and plate position' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch34', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
@@ -199,6 +207,14 @@ export const traumaAcJoint = pack({
         ['Anterior: reassurance, collar and cuff, early active movement.', 'McRae ch. 8.'],
         ['Posterior: closed reduction under anaesthesia with a bolster between the scapulae; reduction forceps through stab incisions; open stabilisation with sutures or tendon allograft if it fails. Avoid wires.', 'McRae ch. 8.']
       )
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch32'], blocks: [
+      p('Anatomic Coracoclavicular Ligament Reconstruction With Hook Plate Fixation. Key surgical steps from Rockwood and Green 10e, ch. 32.'),
+      how([ 'Wide exposure, expose from midclavicle to AC joint' ],[ 'Expose coracoid through a deltoid split, pass graft around coracoid with large Lauer and Hewson suture passer' ],[ 'Clear the medial and lateral margins of the coracoid to assist passage of suture and graft under it' ],[ 'Use a Lauer clamp with or without a Hewson suture passes to pass the shuttle suture under the coracoid from medial to lateral' ],[ 'Drill tunnels in clavicle' ],[ 'Reduce AC joint and trial appropriate depth of hook plate' ],[ 'Pass graft around coracoid and through clavicle tunnels' ],[ 'Place interference screws with graft tensioned and AC joint reduced' ],[ 'Contour and place hook plate' ],[ 'Layered closure—trap/pec fascia separate and complete coverage over clavicle' ]),
+      p('Acute Repair of Posterior Dislocation of the Sternoclavicular Joint. Key surgical steps from Rockwood and Green 10e, ch. 32.'),
+      how([ 'Prep and drape of entire chest and arm' ],[ 'Wide exposure of SC joint' ],[ 'Reduction of clavicle' ],[ 'Assess for SC joint stability and absence of any vascular injury' ],[ 'Fixation with construct of choice' ]),
+      p('Reconstruction With Figure-of-Eight Tendon Graft Reconstruction With Figure-of-Eight Tendon Graft. Key surgical steps from Rockwood and Green 10e, ch. 32.'),
+      how([ 'Expose SC joint' ],[ 'Drill holes through clavicle and manubrium' ],[ 'Weave graft through the tunnels and tension' ],[ 'Tie tendon ends and secure with suture' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch32', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [

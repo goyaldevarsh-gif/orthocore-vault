@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(11, 'Forearm', fig, page);
 
@@ -190,6 +190,12 @@ export const traumaBothBones = pack({
         ['Delayed or non-union', 'Relatively rare', 'McRae ch. 11.']
       ], 'Courtesy: McRae 4e ch. 11, Complications.')
     ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch42'], blocks: [
+      p('Open Reduction With Plate and Screw Fixation of Forearm Fractures. Key surgical steps from Rockwood and Green 10e, ch. 42.'),
+      how([ 'Exsanguinate upper extremity' ],[ 'Insufflate tourniquet' ],[ 'Approach less comminuted fracture first' ],[ 'Debridement, reduction, and fixation of the less comminuted fracture with minimal soft tissue disruption' ],[ 'Determine fixation method: compression plate, lag screw with neutralization, or bridge plating' ],[ 'Apply plate(s)' ],[ 'Obtain orthogonal x-ray to check alignment' ],[ 'Irrigation' ],[ 'Release of tourniquet, control of hemostasis' ],[ 'Closure subcutaneous and cutaneous tissue' ],[ 'Application of soft dressing' ]),
+      p('IM Nailing of Forearm Fractures. Key surgical steps from Rockwood and Green 10e, ch. 42.'),
+      how([ 'If closed reduction is planned, start with obtaining starting point for the ulna and radius' ],[ 'If open reduction is planned, the fracture is exposed first and reduction obtained, followed by reaming and obtaining starting points' ],[ 'The starting point is created proximally for the ulna and distally for the radius' ],[ 'The surgical approach to the radius is dorsal for proximal half and volar for distal half. The ulna is approached with an ulnar approach' ],[ 'Shaft segments are reamed to 0.5 to 1 mm above final nail diameter' ],[ 'Nail advancement is performed for the more simple fracture first to allow secondary alignment of the other fracture' ],[ 'Ensure adequate apposition of the fracture surfaces, avoiding fracture gapping' ],[ 'Perform near interlocking using aiming jig followed by far interlocking if required using perfect circle technique' ],[ 'Confirm full pronosupination of the forearm and flexion–extension of the elbow and wrist' ],[ 'Confirm adequate reduction and implant placement under fluoroscopic vision' ],[ 'Wound irrigation, closure, and immobilization in a long-arm splint' ])
+    ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch42', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
         ['Isolated ulna (night stick)', 'Stable if under 50% displacement and under 10° angulation; short arm brace about 6 weeks in a minimally displaced case. This is the accepted rule for choosing operation or not', 'Plate if angulation justifies it or over 50% displaced. Handbook: plate if over 10° or over 50%. Same'],
@@ -276,6 +282,12 @@ export const traumaMonteggia = pack({
       ]),
       fig('tr-fa-puda', 'Proximal ulnar dorsal angulation (PUDA): a natural bow the plate must follow.', C('11.17', '226')),
       p('Ulna approach: 15 cm incision along the subcutaneous border between the olecranon and the ulnar styloid, between extensor and flexor carpi ulnaris. Unrestricted movement afterwards (McRae ch. 11).')
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch41'], blocks: [
+      p('ORIF for Monteggia Fracture-Dislocation. Key surgical steps from Rockwood and Green 10e, ch. 41.'),
+      how([ 'Posterior approach with thick subcutaneous flaps' ],[ 'Interval between ECU and FCU' ],[ 'Repair or replace the radial head if a radial head fracture is present' ],[ 'Repair the ulnar shaft with provisional fixation of mini-fragment plates or screws' ],[ 'Repair the coronoid fracture (if present) with mini-fragment plates, screws, or sutures' ],[ 'Plate fixation of the proximal ulna' ],[ 'Evaluate the LCL and repair as needed' ]),
+      p('ORIF for Transolecranon Fracture-Dislocation. Key surgical steps from Rockwood and Green 10e, ch. 41.'),
+      how([ 'Posterior approach with thick subcutaneous flaps' ],[ 'Interval between ECU and FCU' ],[ 'Temporary fixation with K-wires, mini fragment plates, or lag screws' ],[ 'Visualize articular surface with each step of reduction' ],[ 'Apply a posterior precontoured proximal ulna locking plate' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch42', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [

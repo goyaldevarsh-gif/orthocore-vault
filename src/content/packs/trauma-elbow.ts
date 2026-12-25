@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(10, 'Elbow', fig, page);
 
@@ -89,6 +89,10 @@ export const traumaDistalHumerus = pack({
         ['6', 'Range of movement, X-ray; physiotherapy'],
         ['12', 'Clinical and radiological union: lift restrictions']
       ], 'Courtesy: McRae 4e ch. 10, Outpatient management (average union 8 weeks).')
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch39'], blocks: [
+      p('ORIF of Extra-Articular and Complete Articular Distal Humerus Fractures (OTA/AO Types A and C Fractures). Key surgical steps from Rockwood and Green 10e, ch. 39.'),
+      how([ 'Posterior skin incision' ],[ 'Elevation of full-thickness medial and lateral fasciocutaneous flaps' ],[ 'Prepare the ulnar nerve for anterior subcutaneous transposition' ],[ 'Chevron-shaped olecranon osteotomy in patients with comminuted intra-articular OTA/AO type C3 fractures' ],[ 'Paratricipital approach in patients with simple articular fractures (OTA/AO type C1 and C2) and extra-articular fractures (OTA/AO type A2 and' ],[ 'A3)' ],[ 'The origins of the common flexor and extensor tendons are preserved on the epicondyles as are the collateral ligament origins.' ],[ 'Fracture hematoma is evacuated and the raw fracture surfaces are cleaned of loose debris.' ],[ 'Utilized K-wires for manipulation and provisional reduction of fracture fragments.' ],[ 'Achieve provisional fixation of the articular segment with K-wires.' ],[ 'Definitive fixation of the articular segment can be done with one or two centrally placed screws along the capitellar–trochlear axis or by screws placed through plates that are applied in a parallel fashion.' ],[ 'Longitudinal K-wires are used to temporarily fix the reconstructed articular segment to the shaft to allow columnar plate application.' ],[ 'The articular segment is then attachment to the medial and lateral columns or distal humerus shaft via orthogonal, parallel, or triple plating.' ],[ 'Many well-positioned screws are inserted through the plates into the articular segment.' ],[ 'Ideally, the screws should be as long as possible and engage as many articular fragments as possible.' ],[ 'The plates are then fixated to the humeral shaft with the first diaphyseal screws inserted in an eccentric fashion to provide supracondylar fracture compression.' ],[ 'Ideally, the plates should end at different levels on the humeral shaft to minimize the stress riser effect.' ],[ 'The elbow is placed through a range of motion to ensure there is no impingement or instability.' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch39', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
@@ -184,6 +188,14 @@ export const traumaRadialHead = pack({
         ['Incise the lateral ligament complex at its mid-axial point; a more posterior cut can cause posterolateral rotatory instability.', 'McRae ch. 10.'],
         ['After surgery: wound check at 1 week and movement; at 6 weeks, a prosthesis needs no restriction, a fixation waits for union.', 'McRae ch. 10.']
       )
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch41'], blocks: [
+      p('Open Surgical Excision of Radial Head Fragment or Radial Head Excision. Key surgical steps from Rockwood and Green 10e, ch. 41.'),
+      how([ 'Perform elbow and forearm stability examination with fluoroscopy' ],[ 'Lateral skin incision' ],[ 'Exposure through either the extensor splitting, Kaplan, or Kocher intervals' ],[ 'Removal of fragments of the radial head' ],[ 'Reevaluate elbow and forearm stability with fluoroscopy (axial, valgus, posterolateral stability)' ],[ 'Repair the annular ligament or LCL if needed' ]),
+      p('Open Reduction and Internal Fixation. Key surgical steps from Rockwood and Green 10e, ch. 41.'),
+      how([ 'Lateral or posterior incision' ],[ 'Expose radial head/neck with preservation of periosteal attachment' ],[ 'Divide the annular ligament' ],[ 'Provisionally reduce with K-wires' ],[ 'Address articular impaction if needed' ],[ 'Fixation with headless/countersunk screws or with plate as needed' ],[ 'Address any ligamentous injury if needed with primary repair or suture anchor repair' ]),
+      p('Radial Head Arthroplasty. Key surgical steps from Rockwood and Green 10e, ch. 41.'),
+      how([ 'Lateral or posterior-based incision' ],[ 'Expose radial head and neck with sectioning of the annular ligament' ],[ 'Use microsagittal saw at the head and neck junction or at level of fracture' ],[ 'Reassemble the radial head to measure diameter and thickness' ],[ 'Typically use an implant one size smaller than measured diameter and thickness' ],[ 'Deliver radial neck with assistance of bump under elbow and also with gentle retraction with Hohmann retractors' ],[ 'Rasp the radial canal and trial stem implant that is one size smaller than the tightly fitting rasp' ],[ 'Trial reduction with implant' ],[ 'Check the following under fluoroscopy: size of the implant, radial head congruency with capitellum during range of motion, medial-sided gapping, radial length' ],[ 'Insert final prosthesis' ],[ 'Repair annular ligament and any concomitant ligament injury' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch41', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
@@ -357,6 +369,17 @@ export const traumaElbowDislocation = pack({
       quickFig('tr-el-disl', 'Simple elbow dislocation: lateral and AP views.', C('10.31', '209')),
       fig('tr-el-red1', 'Closed reduction technique 1: A counter-traction and traction in line, B centre the olecranon, C flex to 90°.', C('10.33', '210')),
       fig('tr-el-red2', 'Closed reduction technique 2: push the olecranon distally, anteriorly and medially while an assistant gives traction and flexion.', C('10.34', '210')),
+      p('Landmark to judge the result: the tip of the olecranon and the two epicondyles form an equilateral triangle when the elbow is bent to 90 degrees. If the triangle is gone, the elbow is still out.'),
+      how(
+        ['Prepare', 'Patient supine on the trolley, with sedation and pain relief. A muscular patient may need a lot of force. Check the pulse and the nerves first.'],
+        ['Counter-traction', 'An assistant holds the upper arm.'],
+        ['Take hold', 'One hand grips the wrist. The other hand cradles the back of the elbow.'],
+        ['Centre the olecranon', 'With the cradling hand, correct any sideways shift so the olecranon sits between the two epicondyles.'],
+        ['Pull in line', 'Steady traction along the forearm with both hands. A clunk means it is reduced.'],
+        ['Flex to 90 degrees', 'Check the triangle again and that the elbow flexes, extends and rotates.'],
+        ['Second method, if the first fails', 'Hold the upper arm and push the olecranon down, forward and inward with your thumbs while an assistant pulls and bends the elbow a little.'],
+        ['Splint and re-check', 'Above-elbow back slab at 90 degrees, wrist to upper arm. Repeat X-rays: the joint must be congruent, with no loose bone in it, and any triangular fragment in front of the elbow is a coronoid fracture until proved otherwise. Re-check the pulse and the nerves, the ulnar nerve especially.']
+      ),
       facts(
         ['Supine on the trolley with sedation and analgesia; a muscular patient may need considerable force.', 'McRae ch. 10.'],
         ['After reduction: above-elbow backslab at 90°, repeat X-ray, check that the joint is congruent with no loose body, repeat nerve and pulse check, especially the ulnar nerve.', 'McRae ch. 10.'],
@@ -384,6 +407,14 @@ export const traumaElbowDislocation = pack({
         ['Elbow utility incision, longitudinal posterior; Kocher approach between anconeus and extensor carpi ulnaris; pronate the forearm to protect the PIN.', 'McRae ch. 10.'],
         ['Check stability and congruity clinically and with the image intensifier.', 'McRae ch. 10.']
       )
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch40'], blocks: [
+      p('ORIF of Simple Elbow Dislocation. Key surgical steps from Rockwood and Green 10e, ch. 40.'),
+      how([ 'Posterior midline incision' ],[ 'Approach lateral side first' ],[ 'Inspect and clean joint' ],[ 'Repair LCL and extensor muscle origin to the lateral epicondyle of the humerus and repair fascia' ],[ 'Test for stability using gravity extension in supination to assess LCL repair and pronation to assess for posteromedial instability' ],[ 'If still unstable, repair MCL and flexor–pronator origin' ],[ 'If still unstable, apply a static external fixator or an internal joint stabilizer' ],[ 'Consider cross-pin or cross-screw as a salvage' ],[ 'Temporary bridge plating can also be employed' ]),
+      p('ORIF of Terrible Triad Injuries. Key surgical steps from Rockwood and Green 10e, ch. 40.'),
+      how([ 'Fluoroscopic examination of elbow under anesthesia' ],[ 'Lateral surgical approach to elbow through posterior midline or lateral skin incision' ],[ 'Deep Kocher approach' ],[ 'Fix coronoid from lateral surgical approach if possible using posterior-to-anterior screws if larger fragment or suture fixation of anterior capsule if smaller fragment(s)' ],[ 'Fix or replace radial head' ],[ 'Repair LCL and common extensor muscles using transosseous sutures or suture anchors' ],[ 'Reevaluate elbow stability using fluoroscopy' ],[ 'Perform medial surgical approach if unable to fix coronoid fracture from lateral surgical approach or if residual instability is present following repair of coronoid, radial head, and LCL' ],[ 'Use floor of ulnar nerve approach to access coronoid and MCL' ],[ 'Perform in situ release or transpose ulnar nerve' ],[ 'Fix coronoid with posterior-to-anterior screws or buttress plate' ],[ 'Repair MCL and common flexor muscles using transosseous sutures or suture anchors' ],[ 'Reevaluate elbow stability using fluoroscopy' ],[ 'If the elbow is still unstable, apply external fixator, internal fixator or temporary bridge plate' ]),
+      p('ORIF of PMRI of the Elbow. Key surgical steps from Rockwood and Green 10e, ch. 40.'),
+      how([ 'Fluoroscopic examination of elbow under anesthesia' ],[ 'Medial surgical approach to elbow through posterior midline or medial skin incision' ],[ 'Split FCU and perform an in situ release of ulnar nerve; transpose if needed' ],[ 'Use floor of ulnar nerve approach to coronoid' ],[ 'Elevate flexor–pronator muscles off ulna from distal to proximal, preserving the MCL insertion on the sublime tubercle' ],[ 'Fix anteromedial coronoid fracture with a buttress plate' ],[ 'Use small screws or threaded K-wires for fixation of smaller fragment(s)' ],[ 'Repair MCL if injured and reattach flexor–pronator mass' ],[ 'Reevaluate elbow stability using fluoroscopy' ],[ 'Perform lateral Kocher approach and repair LCL if required using transosseous sutures or suture anchors' ],[ 'Reevaluate elbow stability using fluoroscopy' ],[ 'If elbow still unstable or coronoid fixation is tenuous, apply external fixator or temporary bridge plate' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch40', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
