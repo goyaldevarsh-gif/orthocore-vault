@@ -28,7 +28,7 @@ export const traumaOpenFracture = pack({
     ['Gross contamination, dysvascular limb, or compartment syndrome: emergency surgery.', 'McRae ch. 3: these three need surgery at once, not within 24 hours.'],
     ['Tibia grade III: high complication risk.', 'McRae ch. 3: tibial fractures are at greater risk than other open fractures.']
   ],
-  numbers: ['Antibiotics within 1 hour (Rockwood)', 'Debridement under 24 hours; emergency if contaminated, dysvascular or compartment syndrome (McRae)', 'Irrigation about 6 L, low pressure; cover within 6 days (McRae)'],
+  numbers: ['Antibiotics within 1 hour (Rockwood)', 'Debridement under 24 hours; emergency if contaminated, dysvascular or compartment syndrome (McRae)', 'Irrigation about 6 L, low pressure; cover within 6 days (McRae). Rockwood: at least 3 L, and 9 L or more in type IIIB'],
   key: [
     ['Early antibiotics, careful debridement, stabilisation and early soft tissue cover are the established principles of care.', 'Rockwood ch. 16.'],
     ['The expertise of the team matters more than the exact hour of surgery. Transfer rather than operate without the right team.', 'McRae ch. 3.'],

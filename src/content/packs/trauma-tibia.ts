@@ -138,7 +138,7 @@ export const traumaTibialShaft = pack({
     ['16 weeks', 'Average union of a closed tibial shaft fracture', 'info', 'McRae ch. 20; Handbook ch. 37 (16 plus or minus 4).'],
     ['Under 1%', 'Non-union after closed nailing; exchange nailing works in 95%', 'info', 'McRae ch. 20, complications.'],
     ['About 40%', 'Of patients have knee pain after tibial fracture; nailing most', 'warn', 'McRae ch. 20, complications.'],
-    ['Under 10°', 'Acceptable angulation or rotation, and under 10 mm shortening (cast)', 'op', 'McRae ch. 20; Handbook ch. 37 (5° varus/valgus).']
+    ['Under 5° / 10°', 'Cast limits: under 5° varus or valgus, under 10° front-to-back and rotation, under 10 mm shortening, over 50% cortical contact (Handbook). McRae allows up to 10° in any plane.', 'op', 'Handbook ch. 37; McRae ch. 20. Where they differ, use the stricter Handbook limit for varus and valgus.']
   ],
   look: [
     ['Direct blow, fall, twist; deformity, skin wounds. Mark pulses with ink.', 'McRae ch. 20, clinical features.'],
