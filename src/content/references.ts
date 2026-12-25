@@ -121,6 +121,10 @@ export const REFERENCES: Reference[] = [
   },
   // ---------- Practical essentials ----------
   {
+    id: 'mcrae4-ch1', short: 'McRae 4e, ch. 1', kind: 'textbook', year: 2024,
+    citation: 'Fractures and fracture management (assessment of a fracture, radiological assessment, how to present a radiograph). In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 1, pp. 13–19.'
+  },
+  {
     id: 'mcrae4-ch3', short: 'McRae 4e, ch. 3', kind: 'textbook', year: 2024,
     citation: 'Limb-threatening injuries: open fractures. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 3, pp. 41–42.'
   },

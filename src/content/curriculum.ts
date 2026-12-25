@@ -671,6 +671,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-nuc', 'Bone scan, SPECT-CT and arthrography', 'What function and joint-link tests add', 'rad-bone-scan-arthro-guide']
     ])
   ] },
+  { id: 'rad-system', group: 'radiology', no: '02', title: 'Systematic Approach', icon: 'ScanLine', categories: [
+    cat('rad-sys-core', 'Reading and describing a film', [
+      ['rad-t-present', 'Looking at and presenting any film: rule of twos and ABCS', 'A fixed order, and where the other routines are', 'rad-present-film-guide']
+    ])
+  ] },
   { id: 'rad-spine', group: 'radiology', no: '03', title: 'Spine Imaging', icon: 'ScanLine', categories: [
     cat('rad-spine-core', 'Cervical and thoracolumbar', [
       ['rad-t-craniocervical', 'Craniocervical junction on X-ray', 'Basilar invagination lines, atlanto-occipital dissociation, atlantoaxial interval', 'rad-craniocervical-guide'],
