@@ -1,5 +1,5 @@
 import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(19, 'Knee', fig, page);
 
@@ -213,6 +213,10 @@ export const traumaExtensorMechanism = pack({
         ['Handbook: repair close to the articular surface to avoid tilting; suture anchors or bone tunnels; complications are rerupture, quadriceps weakness, loss of flexion and infection.', 'Handbook ch. 35.']
       )
     ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch60'], blocks: [
+      p('Repair of Acute Extensor Tendon Rupture. Key surgical steps from Rockwood and Green 10e, ch. 60.'),
+      how([ 'Anterior longitudinal midline incision' ],[ 'Expose tendon rupture' ],[ 'Remove nonviable tendon edges' ],[ 'Place grasping stitches in tendon with no. 5 nonabsorbable suture' ],[ 'Reattach patellar or quadriceps tendon through parallel longitudinal drill holes in the patella' ],[ 'Secure sutures over bone bridges in full extension' ],[ 'Secure sutures with suture anchors at bony avulsion site (alternative)' ],[ 'Assess strength of repair with controlled flexion' ],[ 'Consider adding a cerclage wire from quadriceps tendon to tibial tubercle for patellar tendon injury' ],[ 'Perform multilayer closure' ])
+    ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch60', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
         ['Insall-Salvati ratio', 'Rockwood compares the height of the patella to the length of the patellar tendon: normal 1.02 ± 0.13; under 1 suggests patella alta and disruption of the patellar tendon; over 1 patella baja and quadriceps tendon disruption', 'Page now follows Rockwood and McRae: patella length divided by tendon length; McRae uses 0.8 to 1.2 with under 0.8 alta. The classic Insall-Salvati method divides tendon length by patella length, which turns the thresholds round'],
@@ -315,6 +319,20 @@ export const traumaPatella = pack({
         ['MPFL reconstruction is now favoured over repair because repair fails more often; reconstruction is indicated after a second dislocation.', 'Handbook ch. 35.'],
         ['Redislocation is more likely under age 20.', 'Handbook ch. 35, complications.']
       )
+    ] },
+    { id: 'rg-steps', title: 'The operation, step by step (Rockwood)', refs: ['rg10-ch60'], blocks: [
+      p('Modified Anterior Tension Band. Key surgical steps from Rockwood and Green 10e, ch. 60.'),
+      how([ 'Anterior longitudinal midline incision' ],[ 'Avoid unnecessary undermining of tissue' ],[ 'Expose fracture and clear of debris' ],[ 'Assess degree of injury and define fracture pattern' ],[ 'Simplify fracture pattern with K-wires or screws when able' ],[ 'Reduce fracture' ],[ 'Place two 1.6-mm K-wires perpendicularly across fracture, 5 mm below anterior cortical surface' ],[ 'Pass 18-gauge wire beneath patellar tendon posterior to K-wires' ],[ 'Cross limbs of wire over anterior patella' ],[ 'Pass wire through quadriceps tendon directly adjacent and posterior to K-wire ends proximally and distally' ],[ 'Tighten wire by twisting both limbs of the wire simultaneously' ],[ 'Acutely bend proximal K-wire ends with a heavy needle driver and direct tip posteriorly' ],[ 'Impact bent ends of proximal K-wires toward patella using a bone tamp' ],[ 'Acutely bend distal K-wire ends posteriorly or cut just beyond cerclage wire to avoid prominence' ],[ 'Thorough suture repair of any medial and lateral retinacular injury' ]),
+      p('Cannulated Screw Tension Band. Key surgical steps from Rockwood and Green 10e, ch. 60.'),
+      how([ 'Same exposure and reduction as for modified anterior tension band technique' ],[ 'Place two cannulated screw guidewires perpendicularly across fracture 5 mm below anterior cortical surface' ],[ 'Drill with cannulated drill over guidewires' ],[ 'Use depth gauge for screw lengths' ],[ 'Insert screws' ],[ 'Pass a single wire (18-gauge minimum size) through each cannulated screw' ],[ 'Cross proximal and distal limbs of the two wires over anterior patella to form figure of eight' ],[ 'Tighten wires simultaneously' ],[ 'Bend wire twists posteriorly into deep soft tissue' ]),
+      p('Longitudinal Anterior Banding and Cerclage Wiring. Key surgical steps from Rockwood and Green 10e, ch. 60.'),
+      how([ 'Same positioning, exposure, and reduction as for modified anterior tension band technique' ],[ 'Cerclage wire placement with use of angiocatheter or hemostat, followed by tightening for articular surface reduction' ],[ 'Longitudinal anterior banding via drilled tunnels and wire passage and tightening' ]),
+      p('Plate Fixation. Key surgical steps from Rockwood and Green 10e, ch. 60.'),
+      how([ 'Same exposure and reduction as for modified anterior tension band technique' ],[ 'K-wire provisional fixation' ],[ 'Locking or nonlocking plate fixation' ],[ 'Suture fixation of retinacular or tendinous tissue' ]),
+      p('Partial Patellectomy. Key surgical steps from Rockwood and Green 10e.'),
+      how([ 'Anterior longitudinal midline incision' ],[ 'Expose fracture' ],[ 'Assess degree of injury and determine which fragments are salvageable' ],[ 'Remove nonviable patellar fragments' ],[ 'Reduce and internally fix retained fragments' ],[ 'Place grasping stitch in tendon' ],[ 'Reattach patellar or quadriceps tendon through three parallel drill holes' ],[ 'Secure suture over bone bridges in full extension' ],[ 'Assess strength of repair with controlled flexion' ],[ 'Consider adding cerclage wire from quadriceps tendon to tibial tubercle' ],[ 'Perform multilayer closure' ]),
+      p('Total Patellectomy. Key surgical steps from Rockwood and Green 10e.'),
+      how([ 'Anterior longitudinal midline incision' ],[ 'Expose fracture' ],[ 'Assess degree of injury and determine if patellar salvage is possible' ],[ 'Remove patellar fragments' ],[ 'Imbricate redundant extensor mechanism tissue with heavy braided nonabsorbable suture' ],[ 'Check extensor mechanism tension at 90 degrees of flexion' ],[ 'Perform multilayer closure' ],[ 'Advance VMO' ])
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch60', 'koval-hof6'], blocks: [
       table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
