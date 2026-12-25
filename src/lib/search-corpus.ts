@@ -17,16 +17,17 @@ let seed = 12345;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const pick = <T,>(a: T[], n: number): T[] => a.map((x) => [rnd(), x] as const).sort((x, y) => x[0] - y[0]).slice(0, n).map((x) => x[1]);
 
-const plain = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-const head = (t: string) => t.split(':')[0];
+export const plain = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+export const head = (t: string) => t.split(':')[0];
 const STOP = new Set(['the', 'a', 'an', 'and', 'of', 'in', 'on', 'for', 'to', 'with', 'or', 'by', 'after', 'at', 'is']);
-const sig = (s: string) => plain(s).split(' ').filter((w) => !STOP.has(w));
+export const sig = (s: string) => plain(s).split(' ').filter((w) => !STOP.has(w));
 const dropLetter = (w: string) => { const i = 1 + Math.floor(rnd() * (w.length - 2)); return w.slice(0, i) + w.slice(i + 1); };
 const swapLetters = (w: string) => { const i = 1 + Math.floor(rnd() * (w.length - 3)); return w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2); };
 const longest = (w: string[]) => w.reduce((a, b) => (b.length > a.length ? b : a), '');
 const US: [RegExp, string][] = [[/paediatric/g, 'pediatric'], [/orthopaedic/g, 'orthopedic'], [/anaesthe/g, 'anesthe'], [/haemo/g, 'hemo'], [/oedema/g, 'edema'], [/oesteo/g, 'osteo'], [/foetal/g, 'fetal'], [/diarrhoea/g, 'diarrhea'], [/leucocyt/g, 'leukocyt'], [/anaemia/g, 'anemia'], [/tumour/g, 'tumor'], [/centre/g, 'center'], [/colour/g, 'color'], [/ischaemi/g, 'ischemi'], [/manoeuvre/g, 'maneuver'], [/apnoea/g, 'apnea'], [/haem/g, 'hem']];
 
 export function buildCorpus(): Case[] {
+  seed = 12345; // the same set every time it is built
   const out: Case[] = [];
   const full = TOPICS.filter((t) => t.status === 'full');
   const topicPath = (id: string) => `/topic/${id}`;
@@ -260,9 +261,9 @@ export const HAND: [string, string, string][] = [
 ];
 
 /** The path a result opens, without the part anchor. */
-const pathOf = (h: Hit) => h.to.split('?')[0];
-const okCase = (hits: Hit[], c: Case) => hits.filter((h) => h.group !== 'Browse').slice(0, c.top).some((h) => pathOf(h) === c.to && (!c.s || h.to.includes(`s=${c.s}`)));
-const okHand = (hits: Hit[], re: RegExp) => hits.filter((h) => h.group !== 'Browse' && h.group !== 'Related').slice(0, 6).some((h) => re.test(`${h.title} ${h.sub}`));
+export const pathOf = (h: Hit) => h.to.split('?')[0];
+export const okCase = (hits: Hit[], c: Case) => hits.filter((h) => h.group !== 'Browse').slice(0, c.top).some((h) => pathOf(h) === c.to && (!c.s || h.to.includes(`s=${c.s}`)));
+export const okHand = (hits: Hit[], re: RegExp) => hits.filter((h) => h.group !== 'Browse' && h.group !== 'Related').slice(0, 6).some((h) => re.test(`${h.title} ${h.sub}`));
 
 export function runCorpus(search: (q: string) => { hits: Hit[] }) {
   const cases = buildCorpus();
