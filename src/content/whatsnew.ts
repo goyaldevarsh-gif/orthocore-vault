@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b14', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the child’s foot film and a clubfoot angle checker', text: 'The two reference lines, the printed normal and clubfoot angles, flatfoot, adolescent hallux valgus and metatarsus adductus, with a tool to check each angle.', topic: 'rad-child-foot-guide' },
   { id: 'rad-b13', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the child’s injury film', text: 'Growth plate, buckle and greenstick fractures, classic metaphyseal lesions, and the pattern that raises suspicion of abuse, with normal mimics.', topic: 'rad-child-fracture-guide' },
   { id: 'rad-b12', date: '2026-12-25', kind: 'New topic', title: 'Radiology: reading an arthritic joint', text: 'Seven-point film routine, even against uneven joint space loss, and the erosion pattern of rheumatoid, seronegative disease and gout.', topic: 'rad-arthritis-film-guide' },
   { id: 'rad-b11', date: '2026-12-25', kind: 'New topic', title: 'Radiology: imaging bone and joint infection', text: 'Osteomyelitis in the child, chronic disease and the diabetic foot, septic joint, spondylodiscitis, TB against pyogenic, and the painful implant.', topic: 'rad-osteomyelitis-guide' },

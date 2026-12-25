@@ -716,6 +716,9 @@ export const CURRICULUM: CurriculumSection[] = [
   { id: 'rad-children', group: 'radiology', no: '09', title: 'Children’s Imaging', icon: 'ScanLine', categories: [
     cat('rad-ch-core', 'Fractures and growth plate', [
       ['rad-t-child-fracture', 'The child’s injury film: growth plate and suspected abuse', 'Incomplete fractures, Salter-Harris, metaphyseal lesions, normal mimics', 'rad-child-fracture-guide']
+    ]),
+    cat('rad-ch-foot', 'Foot', [
+      ['rad-t-child-foot', 'The child’s foot film: clubfoot, flatfoot, metatarsus adductus', 'Two lines, Table 15.1 values and the checker', 'rad-child-foot-guide']
     ])
   ] },
   { id: 'rad-intraop', group: 'radiology', no: '12', title: 'Intra-operative Imaging and Safety', icon: 'ScanLine', categories: [
