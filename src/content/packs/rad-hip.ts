@@ -87,3 +87,88 @@ export const radChildHip = pack({
     ] }
   ]
 });
+
+export const radSufe = pack({
+  id: 'rad-sufe-guide', title: 'The Limping Adolescent Hip: Klein’s Line, Southwick Angle, Neck-Shaft Angle and Perthes Distance', place: 'radHip', updated: '2026-12-25',
+  summary: 'Reading the AP and frog lateral for a slipped upper femoral epiphysis: modified Klein’s line, Southwick slip angle and grade, neck-shaft angle, articulo-trochanteric distance in Perthes',
+  aliases: ['klein line', 'sufe xray', 'scfe xray', 'southwick angle', 'slip angle', 'epiphyseal shaft angle', 'neck shaft angle', 'coxa vara', 'coxa valga', 'articulotrochanteric distance', 'perthes xray', 'symphysis width', 'slipped capital femoral epiphysis'],
+  badges: ['Measurements ch. 11', 'Tool'],
+  basis: 'Measurements in Musculoskeletal Radiology ch. 11 (Tyrrell et al.): sections 11.16 to 11.20',
+  tagline: 'A normal Klein’s line does not rule out a slip. Take the frog lateral and measure the angle on both hips.',
+  stats: [
+    ['2 mm', 'Difference in epiphysis lateral to Klein’s line that indicates a slip (sensitivity 79%; classical rule 40%)', 'op', 'Measurements 11.17: Green et al. 2009.'],
+    ['30° / 50°', 'Southwick slip angle: mild under 30°, moderate 30 to 50°, severe over 50°', 'op', 'Measurements 11.19.'],
+    ['125 to 135°', 'Adult femoral neck-shaft angle (mean 128°; 145° at 3 years)', 'info', 'Measurements 11.18.']
+  ],
+  look: [
+    ['AP pelvis centred 1 cm above the symphysis with the patellae pointing straight up. Raise the affected side if the leg will not rotate.', 'Measurements 11.17.'],
+    ['Then the frog lateral of both hips: that is the film for the slip angle.', 'Measurements 11.19.']
+  ],
+  act: [
+    ['Draw a line along the top of the femoral neck. The epiphysis should project above it. Flush or below it is a slip.', 'Measurements 11.17.'],
+    ['Klein’s line looks normal but the story fits a slip: measure the epiphyseal-shaft angle on both hips.', 'Measurements 11.17 and 11.19.'],
+    ['Perthes follow-up: articulo-trochanteric distance together with the centre-edge angle and head coverage.', 'Measurements 11.20.']
+  ],
+  flags: [['The classical Klein’s line picked up only 40.3% of slips in one study. Mild slips are easy to overlook.', 'Measurements 11.17.']],
+  numbers: ['Klein’s line: 2 mm difference between the hips = slip', 'Southwick angle: mild under 30°, moderate 30 to 50°, severe over 50°; control 12° if both hips are slipped', 'Neck-shaft angle: 145° at 3 years; adult 125 to 135° (coxa vara under 125°, valga over 135°)', 'Symphysis width under 10 mm in children'],
+  key: [
+    ['Klein’s line runs along the superior surface of the femoral neck. The epiphysis should project superior to it; the line cuts off about 15% of the lateral epiphysis.', 'Measurements 11.17.'],
+    ['Modified Klein’s line: measure the width of epiphysis lateral to the line on each side. A difference of 2 mm indicates a slip, with a sensitivity of 79%.', 'Measurements 11.17: Green et al. 2009.'],
+    ['Southwick’s angle is measured on the frog lateral. The slip is the angle of the affected hip minus the normal hip: mild under 30°, moderate 30 to 50°, severe over 50°.', 'Measurements 11.19.'],
+    ['Articulo-trochanteric distance is a Perthes follow-up number. It is reduced when the head collapses; use it with the centre-edge angle and head coverage.', 'Measurements 11.20.']
+  ],
+  glance: [
+    cards('Which film, which question', ['Ruler', 'Klein’s line (AP)', 'Early or obvious slip', 'op'], ['Compass', 'Southwick angle (frog lateral)', 'Severity of slip', 'op'], ['Ruler', 'Neck-shaft angle', 'Coxa vara or valga', 'info'], ['Ruler', 'Articulo-trochanteric distance', 'Perthes follow-up', 'info']),
+    dodont(['Take AP and frog lateral of both hips', 'Measure the angle on both sides', 'Compare the epiphysis width across the hips'], ['Trust a normal Klein’s line alone', 'Measure the angle on one hip only', 'Use an AP with a rotated leg'])
+  ],
+  mistakes: [
+    ['Excluding a slip because Klein’s line looks normal', 'The classical line found only 40.3% of slips.', 'Compare the epiphysis width lateral to the line across both hips, and measure the Southwick angle (Measurements 11.17).'],
+    ['Grading severity on the AP film', 'The Southwick angle is measured on the frog lateral.', 'Take the frog lateral of both hips (Measurements 11.19).'],
+    ['Calling an adolescent neck-shaft angle abnormal with an adult limit', 'The angle falls from 145° at 3 years to 125 to 135° in the adult.', 'Judge against the child’s age (Measurements 11.18).']
+  ],
+  from: 'Measurements in Musculoskeletal Radiology ch. 11 (Tyrrell PNM et al.), pp. 448 to 455',
+  refs: ['rad-meas-11'],
+  verify: [
+    'Read in chapter 11: 11.16 to 11.20. The Wilson percent epiphyseal displacement and 11.14 to 11.15 (teardrop, medial joint space) were not read here.',
+    'Management of SUFE and Perthes is on the Children pages when written; classification of Perthes is in the app’s classification list.'
+  ],
+  parts: [
+    { id: 'slip', title: 'Reading a slip', blocks: [
+      quickFig('rad-hip-klein', 'Klein’s line along the top of the femoral neck: the epiphysis should project above it.', MEASURE_FIG('11.23', '459')),
+      facts(
+        ['In an early slip the epiphysis lies flush with the line; as the slip continues it moves below and behind it.', 'Measurements 11.17.'],
+        ['A difference of 2 mm in the epiphysis lateral to the line between the two hips indicates a slip.', 'Measurements 11.17.'],
+        ['The AP must be accurate: patellae forward, parallel to the table.', 'Measurements 11.17.']
+      )
+    ], more: [
+      quickFig('rad-hip-southwick', 'Epiphyseal-shaft angle of Southwick on the frog lateral, both sides. The slip is the difference.', MEASURE_FIG('11.25', '461')),
+      facts(
+        ['Draw the epiphyseal line, a perpendicular through the neck and the mid-shaft line. The angle between perpendicular and shaft is measured on both hips.', 'Measurements 11.19.'],
+        ['If both hips are slipped use a control angle of 12°.', 'Measurements 11.19: Loder et al. 1999.']
+      ),
+      link('/tools/rad-sufe-check', 'Check your numbers: slip tool')
+    ] },
+    { id: 'other', title: 'Neck-shaft angle and Perthes distance', blocks: [
+      quickFig('rad-hip-neckshaft', 'Femoral neck-shaft angle on an AP pelvis with the hips neutral.', MEASURE_FIG('11.24', '460')),
+      facts(
+        ['Neck-shaft angle: about 145° at 3 years; 125 to 135° in the adult (mean 128°). Under 125° is coxa vara; over 135° coxa valga.', 'Measurements 11.18.'],
+        ['The angle has wide individual variation: compare with the other hip.', 'Measurements 11.18.']
+      )
+    ], more: [
+      quickFig('rad-hip-atd', 'Articulo-trochanteric distance: between lines perpendicular to Perkin’s line at the trochanter tip and the top of the head.', MEASURE_FIG('11.26', '463')),
+      facts(
+        ['Articulo-trochanteric distance is used to monitor Perthes disease; it is best combined with centre-edge angle and head coverage.', 'Measurements 11.20.'],
+        ['Symphysis pubis width under 10 mm is normal in children; wider is a clue to a congenital or acquired condition.', 'Measurements 11.16.']
+      ),
+      link('/topic/rad-child-hip-guide', 'The child’s hip: lines, acetabular index, migration')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Limping adolescent, slip suspected', 'AP pelvis plus frog lateral of both hips. Klein’s line, then the Southwick angle.', 'Measurements 11.17, 11.19.'],
+        ['Klein’s line normal but the story fits a slip', 'Measure the epiphyseal-shaft angle on both hips.', 'Measurements 11.17.'],
+        ['Established slip', 'Grade it by the Southwick angle (mild, moderate, severe).', 'Measurements 11.19.'],
+        ['Perthes follow-up', 'Articulo-trochanteric distance, centre-edge angle and head coverage.', 'Measurements 11.20.']
+      ], 'Measurements in Musculoskeletal Radiology ch. 11.')
+    ] }
+  ]
+});

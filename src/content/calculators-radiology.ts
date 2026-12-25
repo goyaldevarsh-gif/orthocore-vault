@@ -123,7 +123,24 @@ export const childHipRows: Row[] = [
     judge: (x) => (x < 70 ? op('Below 70% is abnormal.') : x < 80 ? warn('70 to 80%: normal in older series, below the 80% lower limit of Wiig 2002.') : ok('80% or more.')) }
 ];
 
+export const sufeRows: Row[] = [
+  { id: 'klein', label: 'Klein’s line: epiphysis lateral to the line, difference from the other hip', unit: 'mm', step: 0.5, hint: 'Width of epiphysis lateral to Klein’s line, normal hip minus affected hip. AP pelvis, patellae forward.',
+    judge: (x) => (x >= 2 ? op('A difference of 2 mm or more between the hips indicates a slip (modified Klein’s line, sensitivity 79%; the classical line found only 40.3%).') : ok('Under 2 mm difference. A normal Klein’s line does not exclude an early slip: measure the epiphyseal-shaft angle on the frog lateral.')) },
+  { id: 'south', label: 'Epiphyseal-shaft (Southwick) angle: affected hip minus normal hip', unit: '°', step: 1, hint: 'Frog lateral. If both hips are slipped, subtract a control angle of 12° from the affected side instead.',
+    judge: (x) => (x > 50 ? op('Severe slip (more than 50°).') : x >= 30 ? op('Moderate slip (30 to 50°).') : x > 0 ? warn('Mild slip (under 30°).') : ok('No slip angle: the difference is not above 0°.')) },
+  { id: 'nsa', label: 'Femoral neck-shaft angle (AP pelvis, hips neutral)', unit: '°', step: 1, hint: 'Normal 145° at 3 years, 125 to 135° in the adult (mean 128°).',
+    judge: (x) => (x < 125 ? warn('Below 125°: coxa vara in an adult (a child of 3 years normally has about 145°).') : x > 135 ? warn('Above 135°: coxa valga in an adult. Compare with the age: a young child normally has a higher angle.') : ok('Inside the adult range of 125 to 135°.')) },
+  { id: 'sym', label: 'Symphysis pubis width (child)', unit: 'mm', step: 0.5, hint: 'Narrowest transverse width on an AP pelvis.',
+    judge: (x) => (x > 10 ? warn('More than 10 mm is abnormal in a child: look for a cause of widening.') : ok('10 mm or less is normal.')) }
+];
+
 export const RADIOLOGY_CALCULATORS: Calculator[] = [
+  rangeCalc({
+    id: 'rad-sufe-check', title: 'Slipped epiphysis: Klein’s line, Southwick angle, neck-shaft angle', sub: 'For a limping adolescent with a suspected slip, and for coxa vara or valga', topic: 'rad-sufe-guide', rows: sufeRows,
+    refs: ['rad-meas-11'], caveat: 'Needs a true AP pelvis (patellae forward) and a frog lateral. The classical Klein’s line misses many early slips; the epiphyseal-shaft angle on both hips is more reliable.',
+    check: ['Read in Measurements ch. 11 (pdf = printed + 8): Klein’s line 11.17 (2 mm difference with the other side indicates a slip; classical definition found 40.3%, modified 79% sensitivity), epiphyseal-shaft angle of Southwick 11.19 (mild under 30°, moderate 30 to 50°, severe over 50°; control angle 12° in bilateral slips), neck-shaft angle 11.18 (145° at 3 years; adult 125 to 135°, mean 128°), symphysis width 11.16 (under 10 mm normal).'],
+    figures: [{ src: 'figures/rad-hip-southwick.webp', caption: 'Epiphyseal-shaft angle of Southwick on the frog lateral.', credit: MEASURE_FIG('11.25', '461') }]
+  }),
   rangeCalc({
     id: 'rad-child-hip-check', title: 'Child hip: acetabular index, alpha angle, migration and coverage', sub: 'For developmental dysplasia and the spastic or Perthes hip', topic: 'rad-child-hip-guide', rows: childHipRows,
     refs: ['rad-meas-11'], caveat: 'Needs an AP pelvis with no rotation or tilt, or a correct Graf scan. Normal values change with age, and the acetabular index and centre-edge angle need an age table.',
