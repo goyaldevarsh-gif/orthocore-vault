@@ -96,7 +96,7 @@ export const pjiDiagnosis = pack({
         ['Histology', '5 neutrophils in one field', '5 neutrophils in 5 fields'],
         ['Alpha-defensin', '', 'Positive']
       ], 'Our summary of McNally et al., Bone Joint J 2021. Fields are high-power (400x).'),
-      link('/tools/icm-2018', 'ICM 2018 score', 'Count the points'), link('/classifications/msis-2011', 'MSIS criteria'),
+      link('/tools/icm-2018', 'ICM 2018 score', 'Count the points'), link('/tools/msis-2011', 'MSIS criteria'),
       fig('pji-5-4', 'High suspicion: the AAOS road. Follow the arrows from ESR and CRP.', PJI('5.4', '73')),
       ifthen('Doubt left?', [
         ['High CRP, dry tap', 'Repeat with ultrasound, or biopsy'],

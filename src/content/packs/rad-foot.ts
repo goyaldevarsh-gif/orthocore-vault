@@ -75,7 +75,7 @@ export const radAnkleLines = pack({
         ['Valgus stress: do it in dorsiflexion and external rotation. A deltoid tear widens the medial clear space to 5 mm or more.', 'Measurements 16.1: Park et al. 2006.'],
         ['Talar tilt stress radiography is mainly a research tool: normal values still need to be established.', 'Measurements 16.15.']
       ),
-      link('/topic/trauma-ankle-guide', 'Ankle fractures: management')
+      link('/topic/trauma-ankle-fracture-guide', 'Ankle fractures: management')
     ] },
     { id: 'which', title: 'Which one, and when', blocks: [
       ifthen('Which one, and when', [

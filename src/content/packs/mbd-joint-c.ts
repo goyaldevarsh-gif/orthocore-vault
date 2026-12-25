@@ -175,7 +175,7 @@ export const mbdPeriopDrugs = pack({
         ['Low-dose steroids (under 5 mg a day) with a high cumulative dose may affect wound healing.', 'ACR/AAHKS 2022 summary.'],
         ['Apley: keep steroid doses as low as possible, continue methotrexate, stop TNF inhibitors where possible.', 'Apley ch. 3.']
       ),
-      link('/tools/mbd-ra-preop', 'Rheumatoid patient before joint replacement: checklist', 'Drugs, neck, hands, skin and steroids')
+      link('/checklists/mbd-ra-preop', 'Rheumatoid patient before joint replacement: checklist', 'Drugs, neck, hands, skin and steroids')
     ] }
   ]
 });

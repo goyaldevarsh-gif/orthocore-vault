@@ -78,7 +78,7 @@ export const radWristMeasures = pack({
         ['Ulnar variance averages +0.27 mm (Gelberman) to +0.7 mm (Friberg). More than 2 mm positive or negative is significant.', 'Measurements 10.2, ulnar variance.'],
         ['Pronated grip increases ulnar variance; measure in neutral rotation first and add a pronated grip film if ulnocarpal impaction is the question.', 'Measurements 10.2: Jung et al. 2001, Tomiano 2000.']
       ),
-      link('/topic/trauma-distal-radius-guide', 'Distal radius fracture: management')
+      link('/topic/trauma-dr-fracture-guide', 'Distal radius fracture: management')
     ] },
     { id: 'which', title: 'Which one, and when', blocks: [
       ifthen('Which one, and when', [
