@@ -704,6 +704,10 @@ export const CURRICULUM: CurriculumSection[] = [
   { id: 'rad-tumour', group: 'radiology', no: '10', title: 'Tumour, Infection and Metabolic Imaging', icon: 'ScanLine', categories: [
     cat('rad-bone-core', 'Bone lesions', [
       ['rad-t-bone-lesion', 'Reading a bone lesion: age, margin, periosteal reaction, matrix', 'Aggressive against slow lesions, cartilage cap, fracture risk', 'rad-bone-lesion-guide']
+    ]),
+    cat('rad-inf-core', 'Infection', [
+      ['rad-t-osteomyelitis', 'Imaging osteomyelitis: what each test shows and when', 'Child, chronic bone infection, diabetic foot against neuropathic joint', 'rad-osteomyelitis-guide'],
+      ['rad-t-septic-spine', 'Septic joint, infected spine, infected implant', 'Spondylodiscitis, TB against pyogenic, leucocyte scan', 'rad-septic-spine-guide']
     ])
   ] },
   { id: 'rad-intraop', group: 'radiology', no: '12', title: 'Intra-operative Imaging and Safety', icon: 'ScanLine', categories: [
