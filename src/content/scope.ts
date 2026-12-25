@@ -22,6 +22,8 @@ export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 
   // sports medicine tools
   'limb-symmetry', 'lysholm-score', 'score-change',
   // rehabilitation tools
-  'rehab-weight-bearing', 'mbd-tscore', 'ra-classification-2010', 'ra-cdai-sdai', 'gout-classification-2015', 'ra-craniocervical', 'mbd-ca-phosphate', 'axspa-asas', 'psa-caspar', 'rehab-side-difference', 'rehab-aid-height']);
+  'rehab-weight-bearing', 'mbd-tscore', 'ra-classification-2010', 'ra-cdai-sdai', 'gout-classification-2015', 'ra-craniocervical', 'mbd-ca-phosphate', 'axspa-asas', 'psa-caspar', 'rehab-side-difference', 'rehab-aid-height',
+  // radiology and imaging tools
+  'rad-cervical-check', 'rad-meyerding']);
 export const LIVE_PATHWAY_IDS: ReadonlySet<string> = new Set(['knee-surgery-pathway', 'hip-pain-pathway', 'hip-oa-treatment', 'avn-pathway']);
 export const LIVE_GUIDELINE_IDS: ReadonlySet<string> = new Set(['g-nice-ng226', 'g-nice-ng89', 'g-nice-ng125']);
