@@ -71,7 +71,7 @@ export const rehabOrders = pack({
     { id: 'write', title: 'What to write in the order', blocks: [
       how(['Joint and side'], ['Motion type: active, active-assisted, passive or resisted'], ['Range as an arc, for example 0\u201390\u00b0, and the brace that enforces it'], ['Weight-bearing term, with aid and for how many weeks'], ['Who to call if pain, swelling or fever']),
       pearl('If the patient cannot repeat the order back to you, they will not follow it. Say it, write it, and show it once.'),
-      link('/tools/rehab-order-checklist', 'Checklist: what to state in a rehab order', 'Tick off each item'),
+      link('/checklists/rehab-order-checklist', 'Checklist: what to state in a rehab order', 'Tick off each item'),
       link('/tools/rehab-weight-bearing', 'Weight-bearing helper', 'Kilograms from a percentage you choose')
     ] }
   ]

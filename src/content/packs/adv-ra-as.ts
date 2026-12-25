@@ -121,7 +121,7 @@ export const advRaAs = pack({
       fig('as-7-protrusio', 'Protrusio on both sides. Graft from the head on the floor, cup on the rim. Right: healed at 1 year.', OOMMEN(7)),
       fig('as-9-ho', 'Extra bone (Brooker 3) on the left side at follow-up. The hip still works well.', OOMMEN(9)),
       facts(['Extra bone: plan prevention before surgery.', 'Spondylitis is a high-risk group in Campbell. An NSAID or a single low dose of radiation are the two ways.']),
-      link('/tools/brooker', 'Brooker grade')
+      link('/classifications/brooker', 'Brooker grade')
     ] },
     { id: 'spine', title: 'Cup in a fused spine', refs: ['as-tha-2021', 'as-pso-2021'], blocks: [
       p('Normally the pelvis rolls back when you sit, and the cup opens to make room for the thigh. In spondylitis the pelvis and spine are one block. The cup stays as you put it, standing and sitting.'),

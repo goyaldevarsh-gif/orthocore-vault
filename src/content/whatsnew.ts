@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'audit-1225', date: '2026-12-25', kind: 'App', title: 'Whole-app check', text: 'Seven page links fixed, long words no longer push the page sideways on small phones, and three short forms (PTB, ISIS, SH) are now explained.' },
   { id: 'rad-b20', date: '2026-12-25', kind: 'New topic', title: 'Radiology: imaging tools library', text: 'All the angle and measurement tools in one list, by region and film.', topic: 'rad-tools-guide' },
   { id: 'rad-b19', date: '2026-12-25', kind: 'New topic', title: 'Radiology: looking at and presenting any film', text: 'The rule of twos and the ABCS order for describing a film, with links to the MRI, arthritis and bone lesion routines.', topic: 'rad-present-film-guide' },
   { id: 'rad-b18', date: '2026-12-25', kind: 'New topic', title: 'Radiology: tibial plateau and calcaneus views in theatre', text: 'The 10° caudal-tilt AP and modified laterals for the plateau; lateral, Harris axial, AP and Broden views for the calcaneus.', topic: 'rad-plateau-fluoro-guide' },

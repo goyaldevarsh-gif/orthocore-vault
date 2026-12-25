@@ -159,4 +159,5 @@ export const TERMS: Term[] = [
   T('RCN', 'Royal College of Nursing'), T('RCP', 'Royal College of Physicians'), T('AAGBI', 'Association of Anaesthetists of Great Britain and Ireland'), T('ASRA', 'American Society of Regional Anesthesia and Pain Medicine'),
   T('NPIAP', 'National Pressure Injury Advisory Panel'), T('BAPRAS', 'British Association of Plastic, Reconstructive and Aesthetic Surgeons'), T('ESAIC', 'European Society of Anaesthesiology and Intensive Care'),
   T('CPG', 'clinical practice guideline'), T('JBJS', 'Journal of Bone and Joint Surgery'), T('BMJ', 'British Medical Journal'), T('NEJM', 'New England Journal of Medicine'), T('JAMA', 'Journal of the American Medical Association'),
+  T('PTB', 'patellar tendon bearing: a below-knee cast moulded to bear weight through the tendon below the kneecap'), T('ISIS', 'Instability Severity Index Score: points from age, sport, hyperlaxity and X-ray bone loss that predict failure of soft-tissue shoulder stabilisation'), T('SH', 'Salter–Harris (growth plate injury types I to V)', true),
 ];

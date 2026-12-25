@@ -101,7 +101,7 @@ export const kneeXray = pack({
         ['Bowed femur or tibia', 'Plan a different entry point, or an extramedullary guide or navigation'],
         ['Low patella (baja)', 'Exposure will be hard']
       ], 'Campbell ch. 7, pp. 434 and 439; Scott ch. 3 and 7.'),
-      link('/tools/classifications', 'Kellgren–Lawrence and Ahlbäck grades', 'In Tools, Classifications'),
+      link('/classifications', 'Kellgren–Lawrence and Ahlbäck grades', 'In Tools, Classifications'),
       link('/topic/knee-osteoarthritis', 'How the deformity grows'),
     ] },
     { id: 'axis', title: 'Measure: alignment', blocks: [
