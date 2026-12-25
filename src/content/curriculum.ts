@@ -713,6 +713,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-arthritis', 'Reading an arthritic joint: OA, rheumatoid, seronegative, gout', 'Seven-point routine and the erosion that tells the disease', 'rad-arthritis-film-guide']
     ])
   ] },
+  { id: 'rad-children', group: 'radiology', no: '09', title: 'Children’s Imaging', icon: 'ScanLine', categories: [
+    cat('rad-ch-core', 'Fractures and growth plate', [
+      ['rad-t-child-fracture', 'The child’s injury film: growth plate and suspected abuse', 'Incomplete fractures, Salter-Harris, metaphyseal lesions, normal mimics', 'rad-child-fracture-guide']
+    ])
+  ] },
   { id: 'rad-intraop', group: 'radiology', no: '12', title: 'Intra-operative Imaging and Safety', icon: 'ScanLine', categories: [
     cat('rad-intraop-core', 'C-arm and radiation', [
       ['rad-t-carm', 'The C-arm: parts, brightness control, movements', 'Centring, accuracy of fluoroscopy and the levers you call out', 'rad-carm-guide'],
