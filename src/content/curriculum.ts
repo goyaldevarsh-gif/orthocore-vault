@@ -13,13 +13,13 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
 export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'radiology';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }];
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
 const cat = (id: string, title: string, rows: Row[]): CurriculumCategory => ({ id, title, topics: rows.map(([tid, t, note, ...pages]) => ({ id: tid, title: t, ...(note ? { note } : {}), ...(pages.length ? { pages } : {}) })) });
 
-export const CURRICULUM: CurriculumSection[] = [
+const RAW_CURRICULUM: CurriculumSection[] = [
   { id: 'knee', group: 'arthroplasty', no: '01', title: 'Knee Arthroplasty', icon: 'Disc', rules: { page: 'tkr-commandments', title: 'Commandments of TKR' }, categories: [
     cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
       ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy', 'knee-anatomy-guide'],
@@ -785,6 +785,10 @@ export const CURRICULUM: CurriculumSection[] = [
     ])
   ] }
 ];
+
+/** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
+const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, radiology: 6 };
+export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
 /** All topics in order. `n` is the topic's number inside its menu category (Arthroplasty or Arthroscopy). */
