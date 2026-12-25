@@ -5,7 +5,7 @@ import { setTourDone, useTourDone } from '../lib/daily';
 const STEPS = [
   { sel: '[data-tour="search"]', title: 'Search first', text: 'Type a topic, a short form like TKA or THA, or a word like “ghutna”. Results appear as you type. The mic works too.' },
   { sel: '[data-tour="areas"]', title: 'The curriculum', text: 'Three sections cover knee, hip, and what is common to both. Open one to see its topics.' },
-  { sel: '[data-tour="menu"]', title: 'The menu', text: 'Everything else is here: Guidelines, Pathways, Evidence, Tools, My Library, Settings and What’s new. You can replay this tour from Settings.' },
+  { sel: '[data-tour="menu"]', title: 'The Menu button', text: 'Tap “Menu” (the three bars, top left) for: Guidelines, Pathways, Evidence, Tools, My Library, Settings and What’s new. You can replay this tour from Settings.' },
   { sel: '[data-tour="ai"]', title: 'Ask AI', text: 'Stuck on a question? Ask Expert AI. It answers from the topics in this app, with sources.' }
 ] as const;
 

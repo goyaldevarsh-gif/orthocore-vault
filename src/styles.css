@@ -518,7 +518,7 @@ a.badge { text-decoration: none; cursor: pointer; }
 .home-brand h1 { margin-top: 8px; }
 .home-brand p { font-size: 0.9em; margin: 2px 0 0; }
 .menu-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--navy); font: inherit; font-weight: 700; font-size: 0.92em; cursor: pointer; }
-.menu-pill .news-dot { top: 4px; right: 4px; }
+.menu-pill .news-dot { top: -1px; right: -1px; }
 .ai-slim { padding: 10px 16px; min-height: 48px; box-shadow: none; animation: none; border-color: var(--line); background: var(--surface); }
 .bedside.slim { gap: 10px; margin-top: 10px; }
 .bedside.slim .bs { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; min-height: 56px; }
@@ -1727,3 +1727,12 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .cn-grp[aria-expanded="true"] .cn-chev { transform: rotate(90deg); }
 .cn-groups > li + li { margin-top: 2px; }
 .cn-secs { margin: 2px 0 8px 14px; padding-left: 6px; border-left: 2px solid var(--border, rgba(0,0,0,.1)); }
+
+/* Labelled menu button: a plain "Menu" word next to the three bars so new users know what it is. */
+.topbar .menu-pill, .h4-bar .menu-pill { min-height: 38px; padding: 0 12px 0 10px; gap: 6px; margin-left: 4px; background: transparent; }
+.menu-pill svg { width: 22px; height: 22px; flex: none; }
+@media (max-width: 359px) {
+  .topbar .menu-pill { padding: 0 8px; gap: 4px; font-size: 0.85em; }
+  .topbar .brand span { display: none; }
+}
+/* dot sits on the pill corner */ .topbar .menu-pill .news-dot, .h4-bar .menu-pill .news-dot { top: -1px; right: -1px; }
