@@ -688,6 +688,11 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('rad-wrist-core', 'Wrist films and measures', [
       ['rad-t-wrist-measures', 'Wrist films: carpal angles, gap, radius, ulnar variance', 'Scapholunate gap and angle, DISI and VISI, inclination, length, tilt', 'rad-wrist-measures-guide']
     ])
+  ] },
+  { id: 'rad-hip', group: 'radiology', no: '06', title: 'Pelvis and Hip Imaging', icon: 'ScanLine', categories: [
+    cat('rad-hip-core', 'Child hip and adult hip', [
+      ['rad-t-child-hip', 'The child’s hip: lines, acetabular index, Graf, migration', 'Hilgenreiner and Perkin, ultrasound alpha angle, Reimers percentage', 'rad-child-hip-guide']
+    ])
   ] }
 ];
 
