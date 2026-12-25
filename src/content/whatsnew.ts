@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b12', date: '2026-12-25', kind: 'New topic', title: 'Radiology: reading an arthritic joint', text: 'Seven-point film routine, even against uneven joint space loss, and the erosion pattern of rheumatoid, seronegative disease and gout.', topic: 'rad-arthritis-film-guide' },
   { id: 'rad-b11', date: '2026-12-25', kind: 'New topic', title: 'Radiology: imaging bone and joint infection', text: 'Osteomyelitis in the child, chronic disease and the diabetic foot, septic joint, spondylodiscitis, TB against pyogenic, and the painful implant.', topic: 'rad-osteomyelitis-guide' },
   { id: 'rad-b10', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the C-arm and radiation safety', text: 'Parts and brightness control, centring, how reliable fluoroscopy is, the levers (roll, tilt, swivel, obturator outlet) and the printed doses and limits.', topic: 'rad-carm-guide' },
   { id: 'rad-b9', date: '2026-12-25', kind: 'New topic', title: 'Radiology: reading a bone lesion', text: 'Age and site, margin types, periosteal reactions, matrix, cartilage cap over 2 cm and fracture-risk numbers, with Grainger figures.', topic: 'rad-bone-lesion-guide' },

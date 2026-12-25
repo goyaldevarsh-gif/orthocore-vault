@@ -185,3 +185,92 @@ export const radJointSpineInfection = pack({
     ] }
   ]
 });
+
+export const radArthritisFilm = pack({
+  id: 'rad-arthritis-film-guide', title: 'Reading an Arthritic Joint on the Film: OA, Inflammatory, Seronegative, Gout', place: 'radArthritis', updated: '2026-12-25',
+  summary: 'A seven-point radiograph routine for arthritis (swelling, joint space, bone density, erosion, enthesis, alignment, distribution) and the pattern that points to osteoarthritis, rheumatoid, psoriatic, spondyloarthritis or gout',
+  aliases: ['arthritis xray', 'rheumatoid versus osteoarthritis xray', 'marginal erosion', 'punched out erosion gout', 'pencil in cup psoriatic', 'enthesitis xray', 'syndesmophyte', 'uniform joint space loss', 'periarticular osteopenia', 'sausage digit dactylitis', 'heberden bouchard', 'hip osteoarthritis xray superior migration', 'ankylosing spondylitis xray'],
+  badges: ['Grainger ch. 44'],
+  basis: 'Grainger & Allison’s Diagnostic Radiology, ch. 44 (Arthritis; Rowbotham, Grainger, O’Connor)',
+  tagline: 'Do not name the disease from one erosion. Run the same seven points every time, then let the distribution decide.',
+  stats: [
+    ['Uniform', 'Joint space loss in inflammatory arthritis is even across the joint; OA loses space unevenly, in the stressed part', 'info', 'Grainger ch. 44.'],
+    ['Preserved', 'Joint space stays normal until late in gout and psoriatic arthritis', 'warn', 'Grainger ch. 44.']
+  ],
+  look: [
+    ['Soft-tissue swelling is usually the first film sign of inflammatory arthritis, and may be subtle. In gout it is lumpy and asymmetrical; in seronegative disease a whole digit swells (dactylitis).', 'Grainger ch. 44.'],
+    ['Use a weight-bearing film at the knee: joint space loss shows better than non-weight-bearing. A semi-flexed view helps more.', 'Grainger ch. 44.']
+  ],
+  act: [
+    ['Write the seven points: soft tissue, joint space, bone density, erosion, enthesis, alignment, distribution.', 'Grainger ch. 44, plain radiographic interpretation.'],
+    ['Joint fluid with infection in the differential: aspirate for microscopy and culture, because an acute gouty joint can look like sepsis.', 'Grainger ch. 44.']
+  ],
+  flags: [['Periarticular osteopenia is hard to judge reliably. Seronegative disease, OA and gout usually keep or raise bone density.', 'Grainger ch. 44.']],
+  numbers: ['Marginal erosion = RA; central = erosive OA; juxta-articular = gout', 'Shoulder involved in up to 30% of AS', 'Hand and foot involved in 15% of AS'],
+  key: [
+    ['Erosion is the hallmark of inflammatory arthritis. Marginal (at the bare area inside the capsule) is classic for RA; central is typical of erosive OA; juxta-articular, overhanging and punched-out is gout.', 'Grainger ch. 44.'],
+    ['An untreated rheumatoid erosion has no new bone around it. A seronegative erosion has proliferative bone in or around it.', 'Grainger ch. 44.'],
+    ['Osteoarthritis: uneven space loss, osteophytes, subchondral sclerosis and cysts, loose bodies, and subluxation. The hip classically loses space superiorly with superior migration, medial buttressing of the neck and cysts.', 'Grainger ch. 44.'],
+    ['Distribution: RA is symmetrical and proximal (carpus and MCP joints). IP joints at the distal end are seronegative disease or OA. Thumb base and scapho-trapezio-trapezoid joint point to OA.', 'Grainger ch. 44.'],
+    ['Psoriatic arthritis: no periarticular osteopenia, erosions at the margin with new bone next to them, pencil-in-cup in the digits, acro-osteolysis. In the spine, asymmetrical sacroiliac disease and coarse horizontal syndesmophytes; costovertebral disease is rare.', 'Grainger ch. 44.']
+  ],
+  glance: [
+    cards('Pattern, then likely disease', ['Ruler', 'Even space loss, marginal erosion, no new bone', 'Rheumatoid', 'info'], ['Ruler', 'Uneven space loss, osteophytes, sclerosis', 'Osteoarthritis', 'ok'], ['Layers', 'Erosion with new bone, enthesitis', 'Seronegative', 'warn'], ['Target', 'Punched-out overhanging erosion, space kept', 'Gout', 'warn']),
+    dodont(['Compare both hands or both feet', 'Note which joints and which side', 'Aspirate a hot joint before calling it gout'], ['Name the disease from one erosion', 'Expect osteopenia in gout or psoriatic arthritis', 'Read an ankylosed joint as normal space'])
+  ],
+  mistakes: [
+    ['Calling a joint inflammatory because the space is narrow', 'Narrowing is a feature of many diseases.', 'Look at whether it is uniform or uneven, and at the distribution (Grainger ch. 44).'],
+    ['Reading the sclerotic line over the femoral neck in hip OA as a fracture', 'Anterior and posterior osteophytes at the head-neck junction project over the neck as a sclerotic line.', 'Check for the osteophyte rim and the joint pattern (Grainger ch. 44).'],
+    ['Reading flat femoral heads in ankylosing spondylitis as cam deformity', 'Entheseal new bone around the head can flatten its outline.', 'Look at the sacroiliac joints and spine (Grainger ch. 44).']
+  ],
+  from: 'Grainger & Allison’s Diagnostic Radiology ch. 44 (Arthritis)',
+  refs: ['rad-gr-44'],
+  verify: [
+    'Read: Grainger ch. 44 general principles, osteoarthritis section and radiographic changes at specific joints, parts of the seronegative and crystal sections. The rheumatoid, CPPD and juvenile sections and the MRI and ultrasound features of inflammatory arthritis were not read in full.',
+    'The chapter’s Summary Box says psoriatic spondylitis shows “symmetrical” sacroiliac disease, but its text says asymmetrical. The page follows the text and the usual teaching; check the original.',
+    'No scoring system for erosions (Sharp, van der Heijde) was opened.',
+    'Diagnostic criteria (ACR, EULAR, ASAS, CASPAR) are in the app’s rheumatology tools, not repeated here.'
+  ],
+  parts: [
+    { id: 'space', title: 'Joint space: even or uneven', blocks: [
+      quickFig('rad-ar-oa-ra', 'Knee: (A) rheumatoid arthritis with even, panarticular loss of joint space; (B) osteoarthritis with loss confined to the medial compartment, osteophytes and sclerosis.', GRAINGER_FIG('44.2', '1117')),
+      facts(
+        ['Inflammatory arthritis loses cartilage evenly. OA loses it where the joint is stressed. In small joints either can look uniform.', 'Grainger ch. 44.'],
+        ['Gout and psoriatic arthritis keep the space until late; bony ankylosis is end-stage disease, most seen in seronegative and juvenile arthritis.', 'Grainger ch. 44.']
+      )
+    ], more: [
+      facts(
+        ['Knee OA: medial compartment commonest, leading to varus; lateral or patellofemoral can dominate. Use the skyline view for patellar facets.', 'Grainger ch. 44.'],
+        ['Hand OA: DIP and PIP joints, asymmetrical, nodes of Heberden (distal) and Bouchard (proximal); thumb carpometacarpal and STT joints at the wrist; MCP joints less often.', 'Grainger ch. 44.']
+      ),
+      link('/tools/xray', 'X-ray measure tool')
+    ] },
+    { id: 'erosion', title: 'The erosion tells the disease', blocks: [
+      quickFig('rad-ar-erosions', '(A) Rheumatoid marginal erosions of the metacarpal heads with no new bone, (B) seronegative erosions with new bone, (C) gout: punched-out erosions with overhanging margins and lumpy soft-tissue swelling.', GRAINGER_FIG('44.4', '1118')),
+      facts(
+        ['Enthesitis (seronegative disease): erosion plus coarse enthesophyte, for example at the Achilles insertion.', 'Grainger ch. 44.'],
+        ['Malalignment is a late result of tendon and ligament failure; in lupus it can occur early without erosion or cartilage loss.', 'Grainger ch. 44.']
+      )
+    ], more: [
+      link('/topic/mbd-ra-guide', 'Rheumatoid arthritis: recognise, assess and plan'),
+      link('/topic/mbd-gout-guide', 'Gout'),
+      link('/topic/mbd-psoriatic-reactive-guide', 'Psoriatic, reactive and bowel-related arthritis'),
+      link('/topic/mbd-spondyloarthritis-guide', 'Ankylosing spondylitis and axial spondyloarthritis')
+    ] },
+    { id: 'spine', title: 'Spondyloarthritis in the spine and pelvis', blocks: [
+      facts(
+        ['Ankylosing spondylitis: bilateral symmetrical sacroiliac disease with enthesitis is the hallmark; a bridging syndesmophyte spine can fracture, and the fracture is catastrophic.', 'Grainger ch. 44.'],
+        ['AS in the hip: diffuse space loss, bone density kept; the entheseal new bone around the head can look like a cam deformity.', 'Grainger ch. 44.'],
+        ['Enteropathic arthritis: sacroiliac disease more asymmetric, peripheral arthritis transient and not destructive.', 'Grainger ch. 44.']
+      )
+    ], more: [] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Painful stiff joint in an older patient', 'Weight-bearing radiograph for OA; the pattern is often enough.', 'Grainger ch. 44.'],
+        ['Symmetrical small-joint pain, film still normal', 'Ultrasound or MRI shows synovitis and early erosion before the film does.', 'Grainger ch. 44: cross-sectional imaging adds value in inflammatory disease.'],
+        ['Hot joint, crystals or infection in doubt', 'Aspirate and examine the fluid.', 'Grainger ch. 44.'],
+        ['Back pain in a young patient with sacroiliac suspicion', 'See the spondyloarthritis page for criteria and MRI.', 'Grainger ch. 44.']
+      ], 'Grainger ch. 44.')
+    ] }
+  ]
+});

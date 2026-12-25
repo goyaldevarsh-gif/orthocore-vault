@@ -708,6 +708,9 @@ export const CURRICULUM: CurriculumSection[] = [
     cat('rad-inf-core', 'Infection', [
       ['rad-t-osteomyelitis', 'Imaging osteomyelitis: what each test shows and when', 'Child, chronic bone infection, diabetic foot against neuropathic joint', 'rad-osteomyelitis-guide'],
       ['rad-t-septic-spine', 'Septic joint, infected spine, infected implant', 'Spondylodiscitis, TB against pyogenic, leucocyte scan', 'rad-septic-spine-guide']
+    ]),
+    cat('rad-arth-core', 'Arthritis and joint disease', [
+      ['rad-t-arthritis', 'Reading an arthritic joint: OA, rheumatoid, seronegative, gout', 'Seven-point routine and the erosion that tells the disease', 'rad-arthritis-film-guide']
     ])
   ] },
   { id: 'rad-intraop', group: 'radiology', no: '12', title: 'Intra-operative Imaging and Safety', icon: 'ScanLine', categories: [
