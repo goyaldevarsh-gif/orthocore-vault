@@ -706,6 +706,12 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-bone-lesion', 'Reading a bone lesion: age, margin, periosteal reaction, matrix', 'Aggressive against slow lesions, cartilage cap, fracture risk', 'rad-bone-lesion-guide']
     ])
   ] },
+  { id: 'rad-intraop', group: 'radiology', no: '12', title: 'Intra-operative Imaging and Safety', icon: 'ScanLine', categories: [
+    cat('rad-intraop-core', 'C-arm and radiation', [
+      ['rad-t-carm', 'The C-arm: parts, brightness control, movements', 'Centring, accuracy of fluoroscopy and the levers you call out', 'rad-carm-guide'],
+      ['rad-t-radiation', 'Radiation safety in the operating room', 'Printed doses, limits, distance, shielding', 'rad-radiation-safety-guide']
+    ])
+  ] },
   { id: 'rad-foot', group: 'radiology', no: '08', title: 'Foot and Ankle Imaging', icon: 'ScanLine', categories: [
     cat('rad-foot-core', 'Ankle films and foot angles', [
       ['rad-t-ankle-lines', 'The ankle film: clear spaces, overlap, talocrural angle, stress', 'Syndesmosis, deltoid and lateral ligament numbers', 'rad-ankle-lines-guide'],

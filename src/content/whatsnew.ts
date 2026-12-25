@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'rad-b10', date: '2026-12-25', kind: 'New topic', title: 'Radiology: the C-arm and radiation safety', text: 'Parts and brightness control, centring, how reliable fluoroscopy is, the levers (roll, tilt, swivel, obturator outlet) and the printed doses and limits.', topic: 'rad-carm-guide' },
   { id: 'rad-b9', date: '2026-12-25', kind: 'New topic', title: 'Radiology: reading a bone lesion', text: 'Age and site, margin types, periosteal reactions, matrix, cartilage cap over 2 cm and fracture-risk numbers, with Grainger figures.', topic: 'rad-bone-lesion-guide' },
   { id: 'rad-b8', date: '2026-12-25', kind: 'New topic', title: 'Radiology: knee film and adult hip film', text: 'Alignment, tibial slope and patellar height for the knee; centre-edge, Tönnis, neck-shaft and leg length for the adult hip, all linked to the X-ray tool.', topic: 'rad-knee-xray-guide' },
   { id: 'rad-b7', date: '2026-12-25', kind: 'New topic', title: 'Radiology: ankle film and foot angles', text: 'Clear spaces, overlap and talocrural angle on the ankle; Boehler, calcaneal pitch, hallux valgus, IMA and DMAA for the foot. Two new check tools.', topic: 'rad-foot-angles-guide' },
