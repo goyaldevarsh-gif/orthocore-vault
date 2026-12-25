@@ -30,7 +30,7 @@ export const traumaKneeDislocation = pack({
     ['A diminished pulse, slow capillary return or ABPI under 0.9 may be an intimal tear that progresses to a dead leg.', 'McRae ch. 19, closed reduction.'],
     ['An irreducible knee (femoral condyle button-holed through the capsule, dimple sign) needs open reduction.', 'McRae ch. 19; Handbook ch. 34.']
   ],
-  numbers: ['Popliteal artery injured in 20% to 60% (Handbook)', 'Common peroneal nerve injured in 10% to 35%', 'Early surgery within 1 to 2 weeks, or staged'],
+  numbers: ['Popliteal artery injured: Rockwood 7% to 15% (recent), Handbook 20% to 60%', 'Common peroneal nerve injured: Handbook 10% to 35%, Rockwood about 25%', 'Early surgery within 1 to 2 weeks, or staged'],
   key: [
     ['Spasm is never an acceptable explanation for a missing pulse: treat it as an arterial injury.', 'Handbook ch. 34, vascular principles.'],
     ['Arthroscopy with torn capsule can leak fluid and cause compartment syndrome: cruciate reconstruction is done open early.', 'McRae ch. 19, orthopaedic management.'],
