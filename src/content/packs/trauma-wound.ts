@@ -18,7 +18,7 @@ export const traumaWound = pack({
     ['72 h', 'Rockwood: definitive cover should not be delayed beyond this if possible', 'op', 'Rockwood ch. 16 degloving.']
   ],
   look: [
-    ['Dead muscle: dark, no twitch to diathermy, soft, does not bleed (colour, contractility, consistency, capacity to bleed).', 'McRae ch. 3; Rockwood ch. 16.'],
+    ['Dead muscle fails the four Cs: Colour (dark, not pink), Contractility (no twitch to diathermy or forceps), Consistency (soft, mushy, falls apart), Capacity to bleed (no bright bleeding when cut).', 'McRae ch. 3; Rockwood ch. 16.'],
     ['Bone fragments with no soft tissue attachment: gentle pull. If they come away, they are dead.', 'McRae ch. 3 tug test; Rockwood ch. 16.'],
     'Skin that does not bleed from its edge or does not blanch on pressure'
   ],
@@ -38,7 +38,7 @@ export const traumaWound = pack({
     ['Where there is doubt about muscle, excise; where there is doubt about a skin flap, keep it for the second look.', 'Rockwood ch. 16, muscle and superficial excision.']
   ],
   glance: [
-    cards('Tissue by tissue', ['Skin', 'Trim to bleeding dermis; keep viable flaps', 'No tourniquet for the skin decision', 'info'], ['Muscle', 'Four Cs; excise if doubtful', 'Retained dead muscle = anaerobic infection', 'warn'], ['Bone', 'Tug test; deliver the ends; clean the canal', 'Keep large articular fragments, clean them well', 'op']),
+    cards('Tissue by tissue', ['Skin', 'Trim to bleeding dermis; keep viable flaps', 'No tourniquet for the skin decision', 'info'], ['Muscle', 'Four Cs (colour, contractility, consistency, capacity to bleed); excise if doubtful', 'Retained dead muscle = anaerobic infection', 'warn'], ['Bone', 'Tug test; deliver the ends; clean the canal', 'Keep large articular fragments, clean them well', 'op']),
     sequence('Debridement', 'Photograph', 'Extend', 'Excise layer by layer', 'Wash low pressure', 'Re-prep and fix', 'Cover'),
     dodont(['Use warm or tepid normal saline', 'Judge skin without a tourniquet', 'Plan cover with the plastic surgeon'], ['Use pulsatile lavage', 'Add soap, antiseptic or antibiotic to the wash', 'Wash before excising (drives dirt deeper)'])
   ],
@@ -69,10 +69,16 @@ export const traumaWound = pack({
       table('Layer by layer', ['Layer', 'What to do', 'Viable or dead'], [
         ['Skin', 'Trim edges to bleeding dermis; no tourniquet for this decision', 'Dead: no bleeding, no blanching on pressure, thrombosed dermal veins'],
         ['Fascia and fat', 'Excise all avascular or shredded fascia; fat with thrombosis', 'Dead fascia causes infection'],
-        ['Muscle', 'Check every compartment, especially the deep posterior one', 'Four Cs; dead muscle detaches easily on rongeur pull; dark under tourniquet'],
+        ['Muscle', 'Check every compartment, especially the deep posterior one', 'Fails the four Cs (table below); dead muscle detaches easily on rongeur pull; dark under tourniquet'],
         ['Bone', 'Deliver the ends (shotgun manoeuvre); curette the canal; tug test fragments', 'Dead: detached fragments, no punctate bleeding; keep large articular fragments after cleaning'],
         ['Nerves and vessels', 'Identify and protect', '-']
       ], R('text on tissue excision')),
+      table('The four Cs: is this muscle alive?', ['C', 'Healthy muscle', 'Dead muscle'], [
+        ['Colour', 'Pink to red', 'Dark, purple or pale; stays dark red under a tourniquet and does not blush when it is released'],
+        ['Contractility', 'Twitches when touched with diathermy or pinched with forceps; pulls away from the rongeur tips', 'No response; detaches easily when pulled with a rongeur'],
+        ['Consistency', 'Firm, springs back', 'Soft and mushy; can be scooped out with a curette'],
+        ['Capacity to bleed', 'Cut surface oozes bright red blood', 'Cut surface does not bleed']
+      ], 'McRae 4e ch. 3 (colour, contractility, consistency, capacity to bleed; dead muscle scooped out with a curette). Rockwood and Green 10e ch. 16, muscle excision (diathermy, rongeur and tourniquet tests).'),
       facts(
         ['After excision: deflate the tourniquet to assess bleeding, classify, photograph, re-prep, re-drape, new instruments before fixation.', 'McRae ch. 3; Rockwood ch. 16.'],
         ['Orthoplastic decision on closure. If closure is not possible, plan the method and timing now.', 'Rockwood ch. 16, completion.']
