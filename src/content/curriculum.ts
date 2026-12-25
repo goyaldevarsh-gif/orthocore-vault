@@ -731,6 +731,11 @@ export const CURRICULUM: CurriculumSection[] = [
       ['rad-t-painful-implant', 'The painful implant: which image, in what order', 'Serial films, aspirate, metal-safe MRI and CT, leucocyte scan', 'rad-painful-implant-guide']
     ])
   ] },
+  { id: 'rad-tools', group: 'radiology', no: '13', title: 'Tools Library', icon: 'ScanLine', categories: [
+    cat('rad-tools-core', 'Measuring tools', [
+      ['rad-t-tools', 'Which measuring tool for which film', 'Every imaging tool in one list, by region', 'rad-tools-guide']
+    ])
+  ] },
   { id: 'rad-intraop', group: 'radiology', no: '12', title: 'Intra-operative Imaging and Safety', icon: 'ScanLine', categories: [
     cat('rad-intraop-core', 'C-arm and radiation', [
       ['rad-t-carm', 'The C-arm: parts, brightness control, movements', 'Centring, accuracy of fluoroscopy and the levers you call out', 'rad-carm-guide'],
