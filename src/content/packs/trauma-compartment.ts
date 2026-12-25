@@ -44,7 +44,7 @@ export const traumaCompartment = pack({
     ['Splitting only the cast and leaving padding', 'Compression stays.', 'Split every circumferential layer down to skin (McRae ch. 3).']
   ],
   from: 'McRae 4e ch. 3; Rockwood and Green 10e ch. 17.',
-  refs: ['mcrae4-c3', 'rg10-ch17'],
+  refs: ['rg10-ch17', 'koval-hof6', 'mcrae4-c3'],
   verify: [
     'ATLS is not among our sources.',
     'The ΔP threshold (over 30 mmHg) and the technique of monitoring follow McRae ch. 3. Other pressure thresholds are in Rockwood ch. 17 and not shown here; use unit protocol.'

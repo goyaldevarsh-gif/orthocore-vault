@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(21, 'Ankle', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaAnkleFracture = pack({
   id: 'trauma-ankle-fracture-guide', title: 'Ankle Fracture: Weber, Lauge-Hansen, Cast or Fix', place: 'traumaAnkle', updated: '2026-12-24',
   summary: 'Ankle fracture: stable or unstable, Weber, Lauge-Hansen and Pott, reduction and backslab, plating of fibula, medial and posterior malleolus, syndesmosis, fibular nail, follow-up',
   aliases: ['ankle fracture', 'malleolus', 'bimalleolar', 'trimalleolar', 'Weber', 'Lauge-Hansen', 'Pott', 'Maisonneuve', 'Dupuytren', 'Volkmann', 'Tillaux', 'Chaput', 'posterior malleolus', 'Bartonicek', 'syndesmosis', 'syndesmotic screw', 'suture button', 'fibular nail', 'antiglide plate', 'talar shift', 'SER IV', 'moon boot'],
-  badges: ['McRae ch. 21', 'Handbook ch. 38'],
-  basis: 'McRae 4e ch. 21 (Ankle) and Handbook of Fractures 6e ch. 38',
+  badges: ['Rockwood ch. 65', 'McRae ch. 21', 'Handbook ch. 38'],
+  basis: 'McRae 4e ch. 21 (Ankle) and Handbook of Fractures 6e ch. 38. Cross-checked against Rockwood and Green 10e ch. 65 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Ask one question first: is the talus sitting congruent in the mortise? If yes and the ligaments are sound, treat in a boot. If not, reduce, splint and fix.',
   stats: [
     ['75%', 'Of ankle fractures are supination-external rotation (SER); PAB 10%, SAD 10%, PER 5%', 'info', 'McRae ch. 21, Lauge-Hansen. The Handbook gives wider ranges (SER 40% to 75%).'],
@@ -48,8 +48,8 @@ export const traumaAnkleFracture = pack({
     ['Overlooking the posterior malleolus', 'A subluxed talus or a fragment over 25% stays unstable.', 'Read the lateral film and fix it (McRae ch. 21; Handbook ch. 38).']
   ],
   from: 'McRae 4e ch. 21; Handbook of Fractures 6e ch. 38.',
-  refs: ['mcrae4-c21', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 21 and Handbook of Fractures 6e ch. 38 were used. Lauge-Hansen frequencies differ (McRae 75, 10, 10, 5; Handbook SER 40 to 75, SAD 10 to 20, PAB 5 to 20, PER 5 to 20). The Handbook talocrural angle range was not copied; only the 83 degrees value is shown. Both sources are shown where they differ.'],
+  refs: ['rg10-ch65', 'koval-hof6', 'mcrae4-c21'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 21 and Handbook of Fractures 6e ch. 38 were used. Lauge-Hansen frequencies differ (McRae 75, 10, 10, 5; Handbook SER 40 to 75, SAD 10 to 20, PAB 5 to 20, PER 5 to 20). The Handbook talocrural angle range was not copied; only the 83 degrees value is shown. Both sources are shown where they differ.', 'Rockwood and Green 10e ch. 65 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Classify', refs: ['mcrae4-c21', 'koval-hof6'], blocks: [
       quickFig('tr-an-weber', 'Weber classification: A below, B at, C above the syndesmosis.', C('21.12', '484')),
@@ -166,6 +166,18 @@ export const traumaAnkleFracture = pack({
         ['Post-traumatic arthritis follows an incongruent or unstable ankle.', 'McRae ch. 21, complications.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch65', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Frequency by Lauge-Hansen', 'SER about 60%, SAD 20%, pronation injuries 20% (PAB 8%, PER 12%)', 'SER 75%, PAB 10%, SAD 10%, PER 5% (McRae). The books differ; Rockwood is a later and larger count'],
+        ['Weber (Danis-Weber)', 'A below, B at the level of, C above the syndesmosis; high inter- and intra-observer reliability; Lauge-Hansen needs a mechanism and is used to plan closed reduction', 'Weber and Lauge-Hansen both on the page. Same'],
+        ['Medial clear space and stress', 'Medial clear space normal under 5 mm and no more than 2 mm more than the superior clear space. Stress views: no proven cut-off; 4 or 5 mm both used; false positives common; the position of the foot changes the space', 'Handbook: clear space over 5 mm abnormal. Rockwood says stress views give uncertain information and the authors do not use them routinely'],
+        ['Syndesmosis on X-ray', 'Tibiofibular clear space over 5 mm is abnormal (the most reliable parameter); overlap under 5 mm on AP or under 1 mm on mortise', 'Clear space over 5 mm or overlap under 10 mm abnormal (Handbook). Rockwood gives 5 mm and 1 mm for overlap'],
+        ['Posterior malleolus', 'Old size rules (25%, 33%, 50% of the plafond) have become dogma, but morphology matters more; the posterior malleolus adds little to stability (resections up to 50% stable with medial and lateral fixed); fix it if medial and lateral fixation have not restored stability; Bartonicek types: no surgery for type 1, surgery for type 4', 'Fix if talus subluxes or fragment over 25%. Rockwood is less rigid and uses stability after the other fixation'],
+        ['Isolated Weber B lateral malleolus, congruent', 'Functional brace and full weight bearing; review at 1 and 6 weeks; operate on the fibula if talar shift appears', 'Stable pattern: moon boot, full weight-bearing, X-ray at 1 week. Same'],
+        ['After syndesmosis fixation', 'Authors: non-weight-bearing 8 weeks; some studies allowed early weight bearing; recurrence of diastasis when instructions were ignored with 3-cortex fixation; "on-demand" screw removal', 'Non-weight-bearing 8 weeks (page). Same']
+      ], RG10_CH(65, 'Ankle Fractures', 'Timothy O. White and Tom Carter')),
+      warn('Not compared: Fixation techniques (plate types, fibular nail) were not compared.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c21'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Frequency', 'SER 40% to 75%, SAD 10% to 20%, PAB 5% to 20%, PER 5% to 20%', 'SER 75%, SAD 10%, PAB 10%, PER 5%'],
@@ -182,8 +194,8 @@ export const traumaPilon = pack({
   id: 'trauma-pilon-fracture-guide', title: 'Pilon Fracture: Span, Scan, Plan', place: 'traumaAnkle', updated: '2026-12-24',
   summary: 'Pilon fracture (distal tibia articular): Ruedi-Allgower and AO 43, span scan and plan, timing, approaches, B and C fixation, die-punch fragment, fusion, follow-up',
   aliases: ['pilon', 'plafond', 'distal tibia intra-articular', 'Ruedi Allgower', 'AO 43', 'C3 pilon', 'die-punch fragment', 'Chaput fragment', 'spanning external fixator', 'A-frame', 'span scan plan', 'primary ankle fusion', 'hindfoot nail', 'blade plate', 'posterolateral approach', 'anterolateral approach'],
-  badges: ['McRae ch. 21', 'Handbook ch. 38'],
-  basis: 'McRae 4e ch. 21 (Pilon fractures) and Handbook of Fractures 6e ch. 38',
+  badges: ['Rockwood ch. 64', 'McRae ch. 21', 'Handbook ch. 38'],
+  basis: 'McRae 4e ch. 21 (Pilon fractures) and Handbook of Fractures 6e ch. 38. Cross-checked against Rockwood and Green 10e ch. 64 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'An axial blow breaks the tibial roof. The skin decides the timing: span first, scan with CT, plan the fixation.',
   stats: [
     ['5 to 14 days', 'Definitive fixation once soft tissue allows (Handbook: 7 to 21 days)', 'op', 'McRae ch. 21; Handbook ch. 38.'],
@@ -222,8 +234,8 @@ export const traumaPilon = pack({
     ['Using a direct medial incision', 'The skin over the medial tibia is thin.', 'Use the anteromedial, anterolateral, posterolateral or posteromedial approach; small medial incisions only for percutaneous fixation (McRae ch. 21).']
   ],
   from: 'McRae 4e ch. 21; Handbook of Fractures 6e ch. 38.',
-  refs: ['mcrae4-c21', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 21 and Handbook of Fractures 6e ch. 38 were used. Timing differs (McRae 5 to 14 days, Handbook 7 to 21 days). Handbook non-operative long leg cast for 6 weeks is for undisplaced fractures only. Both sources are shown.'],
+  refs: ['rg10-ch64', 'koval-hof6', 'mcrae4-c21'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 21 and Handbook of Fractures 6e ch. 38 were used. Timing differs (McRae 5 to 14 days, Handbook 7 to 21 days). Handbook non-operative long leg cast for 6 weeks is for undisplaced fractures only. Both sources are shown.', 'Rockwood and Green 10e ch. 64 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Classify', refs: ['mcrae4-c21'], blocks: [
       quickFig('tr-pl-ao', 'AO 43 classification of distal tibia fractures: A extra-articular, B partial, C complete articular.', C('21.50', '514')),
@@ -280,6 +292,16 @@ export const traumaPilon = pack({
         ['Week 26', 'Final review'],
         ['About 12 weeks', 'Usual union']
       ], C('Text', '520 to 522'))
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch64', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Timing of definitive fixation', 'Early internal fixation (1 to 5 days) became common in the 1990s, followed by high wound complications in high-energy injuries; definitive surgery after temporary fixation, often delayed at least 10 days until the wrinkles return and blisters heal (older advice 7 to 10 days)', 'Fix at 5 to 14 days when the skin wrinkles (McRae); 7 to 21 days (Handbook). Rockwood is later (at least 10 days)'],
+        ['Staged protocol', 'Spanning external fixator and fibular plating first, then CT, then definitive articular reconstruction; fibula fixation was delayed about 3 weeks in a case with bad skin', 'Span first, wait for the skin, CT after spanning. Same'],
+        ['CT', 'Do not obtain the CT until the limb has been stabilised (preferably with a spanning fixator), because the anatomy will be distorted', 'CT after spanning (McRae). Same'],
+        ['Rockwood and Ruedi', 'Ruedi and Allgower I to III; high-energy injuries are the rule in modern practice, poor results in about 50% in one early series (Teeny and Wiss)', 'Ruedi-Allgower I to III; AO 43 A, B, C. Same'],
+        ['Suture removal', 'Sutures can come out as early as 2 to 3 weeks but there is no rush; leave them if the wound opens', 'Not on this page']
+      ], RG10_CH(64, 'Tibial Pilon Fractures', 'Roy W. Sanders and Christopher D. Flanagan')),
+      warn('Not compared: Fixation details (fibula first or last, approaches) and union times were not compared line by line.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c21'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

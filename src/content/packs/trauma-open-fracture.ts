@@ -45,7 +45,7 @@ export const traumaOpenFracture = pack({
     ['Primary bone grafting of a defect at the first procedure', 'Infection risk in a contaminated bed.', 'Span the defect (fixator or cement spacer) and graft later (McRae ch. 3).']
   ],
   from: 'McRae 4e ch. 3; Rockwood and Green 10e ch. 16.',
-  refs: ['mcrae4-c3', 'rg10-ch16', 'rg10-ch17'],
+  refs: ['rg10-ch16', 'rg10-ch17', 'koval-hof6', 'mcrae4-c3'],
   verify: [
     'ATLS is not among our sources.',
     'Antibiotic choice and dose follow local protocol. McRae gives cefuroxime 1.5 g or co-amoxiclav 1.2 g three times a day, clindamycin 600 mg four times a day for penicillin allergy, gentamicin 1.5 mg/kg three times a day for heavy contamination. Rockwood ch. 16 (Table 16-4) names cefazolin, adds gentamicin for type III and penicillin for faecal or clostridial contamination, and favours once-daily aminoglycoside. Both are shown; check your hospital policy.',

@@ -43,7 +43,7 @@ export const traumaLimbThreat = pack({
     ['Deciding amputation from a score', 'Scores such as MESS do not predict outcome.', 'Use two experienced surgeons and consider the whole picture (McRae ch. 3).']
   ],
   from: 'McRae 4e ch. 3; Rockwood and Green 10e ch. 14.',
-  refs: ['mcrae4-c3', 'rg10-ch14', 'rg10-ch18'],
+  refs: ['rg10-ch18', 'rg10-ch14', 'mcrae4-c3'],
   verify: [
     'ATLS is not among our sources.',
     'McRae ch. 3 writes the ABI as arm pressure over ankle pressure, with normal above 0.9. The usual convention is ankle over arm with normal 0.9 or above. Check the convention in your hospital. Rockwood ch. 14 uses ABI under 0.9 to prompt vascular consultation.',

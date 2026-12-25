@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(22, 'Foot', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaFootAssess = pack({
   id: 'trauma-foot-assess-guide', title: 'Painful Foot: Examine and X-ray', place: 'traumaFoot', updated: '2026-12-24',
   summary: 'Painful foot after injury: anatomy, three columns, mechanism, examination, foot series, Bohler and Gissane angles, Harris view, alignment lines',
   aliases: ['foot injury', 'foot x-ray', 'foot series', 'Bohler angle', 'Gissane angle', 'crucial angle', 'Harris view', 'Chopart', 'Lisfranc line', 'columns of the foot', 'os trigonum', 'os naviculare', 'plantar bruising', 'foot anatomy'],
-  badges: ['McRae ch. 22', 'Handbook ch. 39 to 41'],
-  basis: 'McRae 4e ch. 22 (Foot) general principles and Handbook of Fractures 6e ch. 39 to 41',
+  badges: ['Rockwood ch. 67', 'McRae ch. 22', 'Handbook ch. 39 to 41'],
+  basis: 'McRae 4e ch. 22 (Foot) general principles and Handbook of Fractures 6e ch. 39 to 41. Cross-checked against Rockwood and Green 10e ch. 67 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Three films, three columns, and one sign not to miss: bruising on the sole means a structural injury.',
   stats: [
     ['20 degrees', 'Normal Bohler angle is more than 20 degrees (Handbook: 20 to 40)', 'info', 'McRae ch. 22, radiographs of the calcaneus; Handbook ch. 39.'],
@@ -48,8 +48,8 @@ export const traumaFootAssess = pack({
     ['Taking an os trigonum or os naviculare for a fracture', 'These have smooth, rounded, corticated edges.', 'Compare edges and sides before treating (McRae ch. 22).']
   ],
   from: 'McRae 4e ch. 22; Handbook of Fractures 6e ch. 39 to 41.',
-  refs: ['mcrae4-c22', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 39 to 41 were used. The Gissane angle normal is under 105 degrees in McRae and 105 to 135 in the Handbook; both are shown. McRae gives Bohler as over 20 degrees, the Handbook as 20 to 40.'],
+  refs: ['rg10-ch67', 'rg10-ch68', 'koval-hof6', 'mcrae4-c22'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 39 to 41 were used. The Gissane angle normal is under 105 degrees in McRae and 105 to 135 in the Handbook; both are shown. McRae gives Bohler as over 20 degrees, the Handbook as 20 to 40.', 'Rockwood and Green 10e ch. 67 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'anatomy', title: 'Anatomy: bones and columns', refs: ['mcrae4-c22'], blocks: [
       quickFig('tr-ft-columns', 'Columns of the foot: medial and lateral; the weight-bearing triangle sits on the heel and the first and fifth metatarsal heads.', C('22.6', '529')),
@@ -79,6 +79,16 @@ export const traumaFootAssess = pack({
       link('/topic/trauma-calcaneus-guide', 'Calcaneus fracture'),
       link('/topic/trauma-midfoot-lisfranc-guide', 'Midfoot and Lisfranc')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch67', 'rg10-ch68', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Bohler angle', 'Normal 25° to 40° and similar to the other side; falls with depression of the posterior facet', 'Over 20° (Handbook 20° to 40°). Rockwood gives 25° to 40°'],
+        ['Gissane angle', 'The critical angle of Gissane increases when the posterior facet is depressed (normal range not given in the text searched)', 'McRae under 105°, Handbook 105° to 135°. Rockwood gives no range'],
+        ['Bilateral calcaneus fractures', '3% to 7.9% bilateral, up to 10% open; up to 50% have other injuries', 'About 10% bilateral (McRae); 5% to 10% (Handbook). Rockwood is lower'],
+        ['Midfoot injuries missed', 'Up to 30% of midfoot injuries are missed or treated late', '20% (Handbook). Rockwood is higher'],
+        ['Lisfranc alignment', 'Weight-bearing X-ray and CT; stable if under 2 mm', 'Alignment lines on the page. Same']
+      ], RG10_CH(67, 'Calcaneus Fractures (and ch. 68, Midfoot and Forefoot)', 'Roy W. Sanders and Christopher D. Flanagan')),
+      warn('Not compared: Gissane range stays unresolved: McRae and the Handbook disagree and Rockwood gives no range.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c22'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Bohler angle', '20 to 40 degrees', 'Over 20 degrees'],
@@ -94,8 +104,8 @@ export const traumaTalus = pack({
   id: 'trauma-talus-guide', title: 'Talus Fracture and Dislocation: Hawkins', place: 'traumaFoot', updated: '2026-12-24',
   summary: 'Talus: lateral and posterior process, body, dome, neck (Hawkins 1 to 4), reduction, screws and plates, Hawkins sign, avascular necrosis, subtalar and total talar dislocation',
   aliases: ['talus', 'talar neck', 'Hawkins', 'aviators astragalus', 'avascular necrosis talus', 'talar body', 'talar dome', 'lateral process snowboarder', 'posterior process', 'subtalar dislocation', 'peritalar', 'extruded talus', 'Hawkins sign', 'Canale view'],
-  badges: ['McRae ch. 22', 'Handbook ch. 40'],
-  basis: 'McRae 4e ch. 22 (Talar fractures, subtalar and talar dislocation) and Handbook of Fractures 6e ch. 40',
+  badges: ['Rockwood ch. 66', 'McRae ch. 22', 'Handbook ch. 40'],
+  basis: 'McRae 4e ch. 22 (Talar fractures, subtalar and talar dislocation) and Handbook of Fractures 6e ch. 40. Cross-checked against Rockwood and Green 10e ch. 66 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Hawkins 3 or 4 is a skin emergency: reduce it now. Everything else: scan, fix the neck anatomically, and watch for avascular necrosis.',
   stats: [
     ['0 to 15%', 'Avascular necrosis in Hawkins 1; 15 to 50% in type 2; 50 to 100% in type 3; up to 100% in type 4', 'warn', 'McRae ch. 22, complications.'],
@@ -134,8 +144,8 @@ export const traumaTalus = pack({
     ['Allowing weight-bearing before union', 'It increases collapse if the body is avascular.', 'Non-weight-bearing until union; check for Hawkins sign (McRae ch. 22).']
   ],
   from: 'McRae 4e ch. 22; Handbook of Fractures 6e ch. 40.',
-  refs: ['mcrae4-c22', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 40 were used. They disagree on closed reduction of Hawkins 2 (McRae: not in the ED; Handbook: immediate closed reduction for types 2 to 4) and give different AVN rates (McRae type 1 0 to 15%; Handbook 0 to 50%). Both are shown.'],
+  refs: ['rg10-ch66', 'koval-hof6', 'mcrae4-c22'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 40 were used. They disagree on closed reduction of Hawkins 2 (McRae: not in the ED; Handbook: immediate closed reduction for types 2 to 4) and give different AVN rates (McRae type 1 0 to 15%; Handbook 0 to 50%). Both are shown.', 'Rockwood and Green 10e ch. 66 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Classify', refs: ['mcrae4-c22', 'koval-hof6'], blocks: [
       quickFig('tr-ft-hawkins', 'Hawkins classification of talar neck fractures with the avascular necrosis risk of each type.', C('22.14', '534')),
@@ -209,6 +219,16 @@ export const traumaTalus = pack({
         ['Other: wound breakdown, foot compartment syndrome, post-traumatic arthritis, delayed union, and varus malunion with loss of medial column length.', 'McRae ch. 22, complications.'],
         ['Handbook: delayed union over 6 months in up to 15%; arthritis in the subtalar joint 50%, ankle 30%, both 25%.', 'Handbook ch. 40.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch66', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Hawkins and AVN', 'Hawkins I: AVN up to 13%; II: 42% (Hawkins) and 50% (Canale), 0% to 20% with modern fixation, IIa none and IIb 25%; III: 51% to 75% (27% in one modern ORIF series). Vallier subdivided Hawkins II into IIA and IIB', 'Type 1 0% to 15%, type 2 15% to 50%, type 3 50% to 100%. Same ranges, Rockwood gives the modern fixation figures'],
+        ['Hawkins I treatment', 'Only Hawkins I can be treated without surgery; non-weight-bearing cast 6 weeks then progressive weight bearing from 10 to 12 weeks; any displacement or subluxation makes it Hawkins II and operative', 'Orthosis, non-weight-bearing 6 weeks (Handbook: boot or cast 8 to 12 weeks)'],
+        ['Displaced neck, Hawkins II to IV', 'Displaced talar neck fractures are operative fractures; reduce urgently; dislocated body (IIB, III) needs emergency reduction, then fixation when the skin allows', 'Hawkins 3 or 4: urgent closed reduction. Hawkins 2: do not manipulate in the ED. Rockwood also reduces IIB urgently'],
+        ['Hawkins sign and MRI', 'Hawkins sign on X-ray appears at 6 to 8 weeks; MRI can show osteonecrosis from the second week', 'Hawkins sign at 6 to 8 weeks. Same; MRI is an earlier option'],
+        ['Lateral process', 'Treated by size, displacement and comminution; posterior and lateral tuberosity fractures: non-weight-bearing 6 weeks then protected weight bearing', 'Under 2 mm cast 6 weeks (Handbook). Same direction']
+      ], RG10_CH(66, 'Fractures and Dislocations of the Talus', 'David W. Sanders and Clayton I. Inculet')),
+      warn('Not compared: Reduction technique and screw placement were not compared.')
     ] }
   ]
 });
@@ -217,8 +237,8 @@ export const traumaCalcaneus = pack({
   id: 'trauma-calcaneus-guide', title: 'Calcaneus Fracture: Sanders, Cast or Fix', place: 'traumaFoot', updated: '2026-12-24',
   summary: 'Calcaneus: Essex-Lopresti, Sanders, Palmer lines, Bohler and Gissane, CT, urgent tongue-type, extended lateral and sinus tarsi approach, fusion, rehabilitation, complications',
   aliases: ['calcaneus', 'calcaneal fracture', 'os calcis', 'heel fracture', 'Sanders', 'Essex-Lopresti', 'tongue type', 'joint depression', 'Bohler angle', 'extended lateral approach', 'sinus tarsi approach', 'sural nerve', 'constant fragment', 'subtalar fusion', 'anterior process calcaneus', 'sustentaculum fracture', 'heel widening'],
-  badges: ['McRae ch. 22', 'Handbook ch. 39'],
-  basis: 'McRae 4e ch. 22 (Calcaneal fractures) and Handbook of Fractures 6e ch. 39',
+  badges: ['Rockwood ch. 67', 'McRae ch. 22', 'Handbook ch. 39'],
+  basis: 'McRae 4e ch. 22 (Calcaneal fractures) and Handbook of Fractures 6e ch. 39. Cross-checked against Rockwood and Green 10e ch. 67 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A fall breaks the heel. CT and Sanders decide the plan; the skin decides the day; tongue-type fractures that tent the skin cannot wait.',
   stats: [
     ['5 to 14 days', 'Wait for skin wrinkles before surgery (Handbook: within 3 weeks)', 'op', 'McRae ch. 22; Handbook ch. 39.'],
@@ -257,8 +277,8 @@ export const traumaCalcaneus = pack({
     ['Forgetting urgency for a tongue-type fracture', 'Heel skin necrosis is very hard to reconstruct.', 'Operate urgently, percutaneously (McRae ch. 22).']
   ],
   from: 'McRae 4e ch. 22; Handbook of Fractures 6e ch. 39.',
-  refs: ['mcrae4-c22', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 39 were used. They differ on surgical timing (5 to 14 days against within 3 weeks), non-weight-bearing time (6 to 10 weeks against 10 to 12), and the Gissane angle. Both are shown.'],
+  refs: ['rg10-ch67', 'koval-hof6', 'mcrae4-c22'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 39 were used. They differ on surgical timing (5 to 14 days against within 3 weeks), non-weight-bearing time (6 to 10 weeks against 10 to 12), and the Gissane angle. Both are shown.', 'Rockwood and Green 10e ch. 67 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'classify', title: 'Classify', refs: ['mcrae4-c22', 'koval-hof6'], blocks: [
       quickFig('tr-ft-sanders', 'Sanders classification of calcaneal fractures (types I to IV, lines A, B, C).', C('22.24', '543')),
@@ -309,6 +329,16 @@ export const traumaCalcaneus = pack({
         ['Late: subtalar arthritis (fusion), lateral subfibular impingement of the peroneal tendons, a wider heel.', 'McRae ch. 22.'],
         ['Handbook adds sural nerve injury up to 15% and chronic heel pain; many cannot return to work.', 'Handbook ch. 39.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch67', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Angles', 'Böhler normal 25° to 40° (similar to the other side); Gissane critical angle increases with a depressed posterior facet; Böhler only falls if the whole posterior facet is depressed, so a normal angle does not exclude a fracture', 'Böhler over 20° (Handbook 20° to 40°). Rockwood gives 25° to 40°'],
+        ['Associated injury', 'Up to 50% have other injuries, including lumbar spine fractures; 3% to 7.9% bilateral; up to 10% open', 'About 10% bilateral (McRae); Handbook 5% to 10%. Rockwood gives a lower bilateral rate'],
+        ['Timing of surgery', 'Wait for the wrinkle sign; soft tissue recovery takes 7 to 21 days', 'Wait for wrinkles, 5 to 14 days (McRae); within 3 weeks (Handbook). Rockwood says 7 to 21 days'],
+        ['Classification', 'Sanders (CT, based on the posterior facet) and Essex-Lopresti (tongue type or joint depression); Essex-Lopresti showed higher reliability in one study (kappa 0.85 and 0.78); plain film classifications have poor reliability', 'Sanders on the page. Same, with Essex-Lopresti as an alternative'],
+        ['Open fractures', 'Open calcaneus fractures are more complex and have higher complication rates', 'Not on this page']
+      ], RG10_CH(67, 'Calcaneus Fractures', 'Roy W. Sanders and Christopher D. Flanagan')),
+      warn('Not compared: Fixation approach (extensile lateral, sinus tarsi) and the non-operative weight-bearing time were not compared.')
     ] }
   ]
 });
@@ -317,8 +347,8 @@ export const traumaMidfootLisfranc = pack({
   id: 'trauma-midfoot-lisfranc-guide', title: 'Midfoot and Lisfranc Injury', place: 'traumaFoot', updated: '2026-12-24',
   summary: 'Midfoot: navicular, cuboid, nutcracker, Lisfranc ligament, Quenu and Kuss, stress films, piano key sign, screws and fusion, weight-bearing times',
   aliases: ['midfoot', 'Lisfranc', 'tarsometatarsal', 'TMT', 'nutcracker fracture', 'navicular fracture', 'cuboid fracture', 'Chopart', 'Quenu Kuss', 'Myerson', 'piano key sign', 'flake sign', 'second metatarsal base', 'midfoot sprain', 'dorsalis pedis', 'intermetatarsal ligament'],
-  badges: ['McRae ch. 22', 'Handbook ch. 41'],
-  basis: 'McRae 4e ch. 22 (Midfoot fractures, Tarsometatarsal injuries) and Handbook of Fractures 6e ch. 41',
+  badges: ['Rockwood ch. 68', 'McRae ch. 22', 'Handbook ch. 41'],
+  basis: 'McRae 4e ch. 22 (Midfoot fractures, Tarsometatarsal injuries) and Handbook of Fractures 6e ch. 41. Cross-checked against Rockwood and Green 10e ch. 68 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A midfoot sprain with bruising on the sole is a Lisfranc injury until proved otherwise. Look for the flake at the base of the second metatarsal.',
   stats: [
     ['20%', 'Of Lisfranc injuries are missed at first (Handbook); 40% have no treatment in the first week', 'warn', 'Handbook ch. 41.'],
@@ -357,8 +387,8 @@ export const traumaMidfootLisfranc = pack({
     ['Treating nutcracker injuries as simple avulsions', 'The column length is lost.', 'Restore length with graft and bridge (McRae ch. 22).']
   ],
   from: 'McRae 4e ch. 22; Handbook of Fractures 6e ch. 41.',
-  refs: ['mcrae4-c22', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 41 were used. Hardware removal times differ (McRae leaves medial fixation undisturbed; Handbook not before 4 to 6 months). Both are shown.'],
+  refs: ['rg10-ch68', 'koval-hof6', 'mcrae4-c22'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 41 were used. Hardware removal times differ (McRae leaves medial fixation undisturbed; Handbook not before 4 to 6 months). Both are shown.', 'Rockwood and Green 10e ch. 68 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'midfoot', title: 'Midfoot fractures', refs: ['mcrae4-c22', 'koval-hof6'], blocks: [
       quickFig('tr-ft-nutcr', 'Nutcracker fracture: a cuboid compression fracture with a Lisfranc dislocation in the medial column; lateral column lengthened, medial column screwed.', C('22.34', '549')),
@@ -399,6 +429,17 @@ export const traumaMidfootLisfranc = pack({
         ['Late post-traumatic arthritis is salvaged with fusion.', 'McRae ch. 22; Handbook ch. 41.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch68', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Missed injuries', 'Up to 30% of midfoot injuries are missed or treated late; isolated pure ligamentous TMT instability misdiagnosed in up to 20%; Lisfranc injuries 0.1% to 0.4% of all fractures and dislocations', '20% missed; 40% untreated in the first week (Handbook). Rockwood gives 20% for ligamentous injury and 30% for all midfoot injuries'],
+        ['Stable or unstable', 'Stable if displacement under 2 mm, no subluxation and medial column intact; confirm with weight-bearing films at 1 to 2 weeks or fluoroscopic stress', 'Stable if under 2 mm. Same'],
+        ['Non-operative', 'Short leg cast, no or toe-touch weight bearing for 6 to 8 weeks', 'Non-weight-bearing 6 to 8 weeks. Same'],
+        ['Operative', 'Open or displaced fractures, displacement 2 mm or more, or incongruity over 1 mm; screws at least 5 mm from the joint line; K-wires can stay 6 weeks; implants removed in some cases', 'Displaced over 2 mm: fix. Same'],
+        ['Navicular stress fracture', '14% of all stress fractures; non-weight-bearing cast 6 to 8 weeks gives results equal to surgery; MRI or CT if suspected', 'Not on this page'],
+        ['Lisfranc late', 'Delayed ORIF of missed injuries is possible; arthrodesis for chronic pain 6 weeks or more after injury; primary arthrodesis is an option for ligamentous injuries', 'Not on this page']
+      ], RG10_CH(68, 'Fractures and Dislocations of the Midfoot and Forefoot', 'Kaan Irgit, Thomas A. Schildhauer, Martin F. Hoffmann, and Robert F. Ostrum')),
+      warn('Not compared: Navicular and cuboid fracture details were not compared.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c22'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Missed injuries', '20% missed; 40% untreated in the first week', 'Famously easy to miss'],
@@ -414,8 +455,8 @@ export const traumaForefoot = pack({
   id: 'trauma-forefoot-guide', title: 'Metatarsal, Toe, Foot Compartment and Sprain', place: 'traumaFoot', updated: '2026-12-24',
   summary: 'Forefoot: metatarsal fractures, fifth metatarsal base zones (Jones), stress fractures, toe and MTP injuries, foot compartment syndrome and fasciotomy, foot sprains and turf toe',
   aliases: ['metatarsal fracture', 'fifth metatarsal', 'Jones fracture', 'pseudo-Jones', 'march fracture', 'stress fracture foot', 'toe fracture', 'MTP dislocation', 'turf toe', 'sesamoid', 'foot compartment syndrome', 'foot fasciotomy', 'buddy strapping', 'foot sprain', 'os peroneum'],
-  badges: ['McRae ch. 22', 'Handbook ch. 41'],
-  basis: 'McRae 4e ch. 22 (Metatarsal fractures, toe and MTP injuries, foot compartment syndrome, foot sprains) and Handbook of Fractures 6e ch. 41',
+  badges: ['Rockwood ch. 68', 'McRae ch. 22', 'Handbook ch. 41'],
+  basis: 'McRae 4e ch. 22 (Metatarsal fractures, toe and MTP injuries, foot compartment syndrome, foot sprains) and Handbook of Fractures 6e ch. 41. Cross-checked against Rockwood and Green 10e ch. 68 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most metatarsal and toe injuries heal with a boot and early walking. Know the fifth metatarsal zones and do not forget foot compartment syndrome after a crush.',
   stats: [
     ['93%', 'Of fifth metatarsal base fractures are zone 1 (Handbook); zone 2 4%, zone 3 3%', 'info', 'Handbook ch. 41.'],
@@ -454,8 +495,8 @@ export const traumaForefoot = pack({
     ['Over-treating isolated metatarsal fractures', 'No evidence that non-weight-bearing helps.', 'Progressive mobilisation and stop the orthosis when pain allows (McRae ch. 22).']
   ],
   from: 'McRae 4e ch. 22; Handbook of Fractures 6e ch. 41.',
-  refs: ['mcrae4-c22', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 41 were used. McRae says surgery for fifth base fractures is only for painful non-union (high-demand athletes may be fixed early); the Handbook says zone 3 treatment is between casted non-weight-bearing for up to 3 months and surgery. Both are shown.'],
+  refs: ['rg10-ch68', 'koval-hof6', 'mcrae4-c22'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 22 and Handbook of Fractures 6e ch. 41 were used. McRae says surgery for fifth base fractures is only for painful non-union (high-demand athletes may be fixed early); the Handbook says zone 3 treatment is between casted non-weight-bearing for up to 3 months and surgery. Both are shown.', 'Rockwood and Green 10e ch. 68 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'metatarsal', title: 'Metatarsal fractures', refs: ['mcrae4-c22', 'koval-hof6'], blocks: [
       quickFig('tr-ft-m5zones', 'Fifth metatarsal base zones: zone 1 avulsion, zone 2 Jones, zone 3 proximal shaft stress.', C('22.42', '555')),
@@ -492,6 +533,14 @@ export const traumaForefoot = pack({
         ['Handbook: foot compartment syndrome complicates up to 10% of calcaneus fractures and may cause clawing of the lesser toes.', 'Handbook ch. 39.']
       ),
       link('/topic/trauma-compartment-guide', 'Compartment syndrome of the limb')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch68', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Fifth metatarsal zone frequencies', 'Zone 1: 46% to 73%; zone 2: 14% to 39%; zone 3: 8% to 15%; a 2022 series of 834: zone 1 61.2%, zone 2 18.8%, zone 3 20.0%', 'Zone 1 93%, zone 2 4%, zone 3 3% (Handbook). The two books disagree strongly; Rockwood gives more zone 2 and 3 fractures'],
+        ['Non-union', 'Blood supply of the metaphyseal-diaphyseal junction explains the delayed union and non-union of zone 2 and 3 fractures', 'Zone 2 and 3 prone to non-union. Same'],
+        ['Zones', 'Zone 1 avulsion, zone 2 metaphyseal-diaphyseal junction, zone 3 proximal diaphysis', 'Same']
+      ], RG10_CH(68, 'Fractures and Dislocations of the Midfoot and Forefoot', 'Kaan Irgit, Thomas A. Schildhauer, Martin F. Hoffmann, and Robert F. Ostrum')),
+      warn('Not compared: Treatment (casting or screw) for the fifth metatarsal and metatarsal shaft fractures were not compared; compartment syndrome of the foot is in chapter 68 text not searched.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c22'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

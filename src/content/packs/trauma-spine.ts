@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const S = (fig: string, page: string) => MCRAE_FIG(14, 'Spine', fig, page);
 const T = (what: string, page: string) => `Courtesy: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management, 4th ed. (Elsevier, 2024), chapter 14 (Spine), ${what}, p. ${page}.`;
@@ -8,8 +8,8 @@ export const traumaSpineFirst = pack({
   id: 'trauma-spine-first-guide', title: 'Spine Injury: First Care, Clearing the Neck, Cord Injury', place: 'traumaSpineFirst', updated: '2026-12-24',
   summary: 'Spinal injury first care: immobilisation, log roll, clearing the cervical spine in the alert patient, imaging, neurogenic and spinal shock, ASIA grade, incomplete cord syndromes, complications, children and SCIWORA',
   aliases: ['spinal injury', 'spine immobilisation', 'log roll', 'clear the cervical spine', 'C-spine clearance', 'spinal cord injury', 'ASIA', 'neurogenic shock', 'spinal shock', 'central cord syndrome', 'Brown-Sequard', 'anterior cord syndrome', 'autonomic dysreflexia', 'SCIWORA', 'halo', 'cervical collar'],
-  badges: ['McRae ch. 14'],
-  basis: 'McRae 4e ch. 14 (Spine): general principles and spinal cord injuries',
+  badges: ['Rockwood ch. 47', 'McRae ch. 14'],
+  basis: 'McRae 4e ch. 14 (Spine): general principles and spinal cord injuries. Cross-checked against Rockwood and Green 10e ch. 47 (see the Rockwood section)',
   tagline: 'Assume the spine is unstable until proved otherwise. Move it as a unit, examine it fully, clear it only in an alert patient with a normal neurology.',
   stats: [
     ['5 people', 'Minimum for a log roll: one for the head, three on the side, one to examine', 'info', 'McRae ch. 14, Box 14.1.'],
@@ -48,8 +48,8 @@ export const traumaSpineFirst = pack({
     ['Leaving the patient on the board', 'Pressure sores form within hours.', 'Remove the board as soon as safely possible (McRae ch. 14).']
   ],
   from: 'McRae 4e ch. 14.',
-  refs: ['mcrae4-c14'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 14 only. The Handbook of Fractures chapters on the general spine were not read for this page.'],
+  refs: ['rg10-ch47', 'mcrae4-c14'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 14 only. The Handbook of Fractures chapters on the general spine were not read for this page.', 'Rockwood and Green 10e ch. 47 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'first', title: 'First care and log roll', refs: ['mcrae4-c14'], blocks: [
       quickFig('tr-sp-logroll', 'Log roll: six hands, with the fifth person examining the back.', S('14.6', '300')),
@@ -85,6 +85,16 @@ export const traumaSpineFirst = pack({
         ['Child with cord signs after trauma: exclude instability and advise no contact sport for 3 months (SCIWORA).', 'McRae ch. 14.']
       ),
       link('/tools/asia', 'ASIA calculator')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch47'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Backboard and collar', 'Long backboards are for transport only, and not for a patient with a GCS of 15 and no spine tenderness, neurological complaint, distracting injury or intoxication. Field collars are linked to aspiration and delirium; weak recommendation against a rigid collar before hospital, preferring manual in-line stabilisation, head blocks or a vacuum mattress. Do not apply a collar without a reason', 'Keep the collar and remove the board as soon as safe. Rockwood questions routine collar use in the field'],
+        ['Blood pressure after cord injury', 'Keep systolic above 100 mm Hg and mean arterial pressure above 85 mm Hg; evidence for MAP over 85 for 1 week after injury; neurogenic shock is bradycardia plus systolic under 90 mm Hg', 'Look for bleeding first (McRae). Not given as a target'],
+        ['Neck clearance', 'Every blunt trauma patient needs evaluation; four groups: alert and asymptomatic, short-term cognitive impairment, symptomatic, long-term cognitive impairment; mental status is the cornerstone', 'Clearing the neck in the alert patient and CT in the obtunded patient (McRae). Rockwood sets out the same four-pathway approach'],
+        ['Other spinal levels', 'Once an injury is found in one spinal zone, examine all other regions clinically and radiographically', 'About 10% have another spinal fracture. Same advice'],
+        ['Older patients', 'Mortality for age 65 and over with a cervical fracture is high and rises to 39% over 85 years', 'Not given']
+      ], RG10_CH(47, 'Principles of Spine Trauma Care', 'Harry M. Lightsey, Mitchel B. Harris, and Daniel G. Tobert')),
+      warn('Not compared: ASIA grading text is in chapter 49 and was not compared line by line. Paediatric spine (SCIWORA, children under 7) is not in Rockwood chapter 47 text searched.')
     ] }
   ]
 });
@@ -93,8 +103,8 @@ export const traumaSpineCervical = pack({
   id: 'trauma-spine-cervical-guide', title: 'Cervical Spine Injury: Atlas, Axis, Facet Dislocation', place: 'traumaSpineCervical', updated: '2026-12-24',
   summary: 'Cervical spine fractures: reading the lateral film, atlas (Levine), odontoid (Anderson-D Alonzo), hangman (Effendi), transverse ligament, subaxial injuries (Allen-Ferguson), facet dislocation, collar, halo, traction, surgery',
   aliases: ['cervical spine fracture', 'odontoid fracture', 'dens fracture', 'Jefferson fracture', 'hangman fracture', 'C2', 'C1 fracture', 'atlas fracture', 'facet dislocation', 'locked facet', 'Allen Ferguson', 'halo vest', 'transverse ligament', 'atlantoaxial instability', 'atlas dens interval', 'Powers ratio', 'lateral cervical spine X-ray', 'swimmers view'],
-  badges: ['McRae ch. 14', 'Handbook ch. 9'],
-  basis: 'McRae 4e ch. 14 (Spine) and Handbook of Fractures 6e ch. 9',
+  badges: ['Rockwood ch. 48', 'McRae ch. 14', 'Handbook ch. 9'],
+  basis: 'McRae 4e ch. 14 (Spine) and Handbook of Fractures 6e ch. 9. Cross-checked against Rockwood and Green 10e ch. 48 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Read the lateral film line by line, count to T1, and treat a type II odontoid or a facet dislocation as an emergency for the spinal team.',
   stats: [
     ['Under 3 mm', 'Normal atlanto-dens interval in an adult (under 5 mm in a child); the space for the cord is over 14 mm', 'info', 'McRae ch. 14, Box 14.3.'],
@@ -133,8 +143,8 @@ export const traumaSpineCervical = pack({
     ['Missing a facet dislocation', 'It looks subtle on the lateral film.', 'Check the rhomboid of every facet and the spinous process on AP (McRae ch. 14).']
   ],
   from: 'McRae 4e ch. 14; Handbook of Fractures 6e ch. 9.',
-  refs: ['mcrae4-c14', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 14 and Handbook of Fractures 6e ch. 9 were used. The two give slightly different numbers for the transverse ligament: McRae lateral mass displacement over 7 mm or ADI over 3 mm; Handbook offset over 6.9 mm and ADI over 3 mm. Both are shown.'],
+  refs: ['rg10-ch48', 'koval-hof6', 'mcrae4-c14'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 14 and Handbook of Fractures 6e ch. 9 were used. The two give slightly different numbers for the transverse ligament: McRae lateral mass displacement over 7 mm or ADI over 3 mm; Handbook offset over 6.9 mm and ADI over 3 mm. Both are shown.', 'Rockwood and Green 10e ch. 48 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'read', title: 'Reading the neck film', refs: ['mcrae4-c14'], blocks: [
       quickFig('tr-sp-lat', 'Lateral cervical spine: overall alignment and the prevertebral soft tissue.', S('14.7', '303')),
@@ -196,6 +206,17 @@ export const traumaSpineCervical = pack({
         ['Halo vests give stability at the skull base where a collar allows pivoting; avoid them in the elderly.', 'McRae ch. 14, non-operative.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch48', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Atlanto-dens interval', 'Normal ADI under 3 mm in adults; widening means transverse ligament disruption and predicts the need for surgery in a C1 burst fracture', 'ADI under 3 mm (adult). Same'],
+        ['Space available for the cord', 'PADI (SAC): under 13 mm suggests significant canal compromise; PADI was the most reproducible measurement', 'SAC over 14 mm normal. The two books differ by 1 mm'],
+        ['Occipitocervical dislocation', 'Power ratio; the Spine Trauma Study Group prefers the Harris rule; basion-dens interval threshold revised to 8.5 mm on CT', 'Power ratio above or below 1 on CT. Rockwood adds the Harris rule'],
+        ['Odontoid', 'Type II healing 50% to 90% in historical halo series; type III up to about 95%; halo pin loosening and infection 6% to 60%; halo is no longer the usual treatment and cannot hold an irreducible fracture', 'Stable atlas or axis fracture: collar or halo vest about 12 weeks. Rockwood is more cautious about halo'],
+        ['Imaging', 'AP, lateral and open-mouth views as a minimum; start at the occipitocervical junction and go distally; CT when needed; MRI role in clearing the neck covered in the chapter', 'Lateral to T1, open mouth, AP; swimmer view or CT. Same'],
+        ['Facet dislocation', 'Unilateral facet dislocation: rotation of the spinous processes on the AP; double-lumen sign on axial CT for bilateral; the chapter gives authors\' preferred treatment for facet dislocation by neurological status', 'Facet dislocation is an emergency for the spinal team. Same']
+      ], RG10_CH(48, 'Cervical Spine Fractures and Dislocations', 'Hai V. Le, Andrew J. Schoenfeld, Wyatt D. Vander Voort, and Christopher M. Bono')),
+      warn('Not compared: Reduction technique for facet dislocation (awake traction against open reduction) was not compared.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c14'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Transverse ligament tear', 'Atlantoaxial offset over 6.9 mm; ADI over 3 mm; ADI over 5 mm means alar rupture too', 'Lateral mass displacement over 7 mm; ADI over 3 mm'],
@@ -211,8 +232,8 @@ export const traumaSpineThoracolumbar = pack({
   id: 'trauma-spine-thoracolumbar-guide', title: 'Thoracolumbar Fracture: AO Types, TLICS, Brace or Surgery', place: 'traumaSpineTL', updated: '2026-12-24',
   summary: 'Thoracolumbar spine fractures: AO Spine types A0 to A4, B1 to B3, C, neurological score N0 to NX, TLICS score, wedge and burst, stable and unstable, brace or posterior fusion, follow-up',
   aliases: ['thoracolumbar fracture', 'burst fracture', 'compression fracture', 'wedge fracture', 'Chance fracture', 'AO Spine classification', 'TLICS', 'Denis three column', 'T12 L1 fracture', 'kyphosis angle', 'pedicle screw fixation', 'Jewett brace', 'spinous process fracture', 'clay-shoveler', 'coccyx fracture', 'sacral fracture', 'retropulsion'],
-  badges: ['McRae ch. 14', 'Handbook ch. 10'],
-  basis: 'McRae 4e ch. 14 (Spine) and Handbook of Fractures 6e ch. 10',
+  badges: ['Rockwood ch. 49', 'McRae ch. 14', 'Handbook ch. 10'],
+  basis: 'McRae 4e ch. 14 (Spine) and Handbook of Fractures 6e ch. 10. Cross-checked against Rockwood and Green 10e ch. 49 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Score it, do not guess: AO type for the shape, N grade for the nerves, TLICS for surgery. A score of 3 or less is usually a brace; 5 or more usually surgery.',
   stats: [
     ['3 or less', 'TLICS score usually treated without surgery', 'op', 'McRae ch. 14, TLICS.'],
@@ -251,8 +272,8 @@ export const traumaSpineThoracolumbar = pack({
     ['Missing a second injury', 'About 10% of spinal fractures have another.', 'Image the whole spine (McRae ch. 14).']
   ],
   from: 'McRae 4e ch. 14; Handbook of Fractures 6e ch. 10.',
-  refs: ['mcrae4-c14', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 14 and Handbook of Fractures 6e ch. 10 were used. The Handbook describes the White and Punjabi stability scale and TLICS; McRae gives the TLICS table used here. Both sources are shown where they differ.'],
+  refs: ['rg10-ch49', 'koval-hof6', 'mcrae4-c14'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 14 and Handbook of Fractures 6e ch. 10 were used. The Handbook describes the White and Punjabi stability scale and TLICS; McRae gives the TLICS table used here. Both sources are shown where they differ.', 'Rockwood and Green 10e ch. 49 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'ao', title: 'AO classification', refs: ['mcrae4-c14'], blocks: [
       quickFig('tr-sp-aoa', 'AO thoracolumbar classification: C displacement, B3 hyperextension, B2 osseoligamentous flexion, B1 Chance fracture.', S('14.24', '313')),
@@ -298,6 +319,17 @@ export const traumaSpineThoracolumbar = pack({
         ['Sacral fracture', 'Often missed and part of the pelvic ring: see the pelvis page', 'McRae ch. 14.']
       ]),
       link('/topic/trauma-pelvic-ring-guide', 'Pelvic ring')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch49', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['TLICS', '3 or less stable and non-operative; 4 indeterminate, surgeon decides; 5 or more unstable, operate. TLICS depends on a reliable neurological exam, which is often not possible, and was built on a North American approach', '3 or less brace, 5 or more surgery. Same; 4 is a judgement call'],
+        ['Signs of instability', 'Vertebral height loss over 50%, kyphosis over 30° and 2.5 mm of translation together mean unstable; upright films help judge stability', 'Kyphosis over 30° or over 50% height loss: markers of possible instability. Rockwood says all three together and adds translation'],
+        ['Missed injury', 'A delayed or missed thoracolumbar diagnosis occurs in 5% to 24%; whole-spine CT with reconstructions, MRI in patients with altered neurology', 'About 10% have another spine fracture. Same advice'],
+        ['Burst fracture signs', 'Interpedicular widening on the AP; increased interspinous distance suggests posterior tension failure', 'Wide pedicles on AP. Same'],
+        ['Brace', 'Traditional brace and early mobilisation; hyperextension (Jewett) or clamshell TLSO; for T6 and above a cervicothoracic brace is needed; take an upright film in the brace', 'Brace for comfort if wanted (McRae). Rockwood: check alignment standing in the brace'],
+        ['ASIA grades', 'A complete, B sensory only, C motor useful less than half, D more than half, E normal', 'Motor incomplete grades given on the first-care page. Same']
+      ], RG10_CH(49, 'Thoracolumbar Spine Fractures and Dislocations', 'Alex Kitto, Owen Edwards, and Chadi Tannoury')),
+      warn('Not compared: AO Spine type detail was not compared line by line.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c14'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

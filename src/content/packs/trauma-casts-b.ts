@@ -46,7 +46,7 @@ export const traumaFullCast = pack({
   ],
   from: 'McRae 4e ch. 4.',
   refs: ['mcrae4-c4'],
-  verify: ['ATLS is not among our sources.', 'The full ankle cast for unstable ankle fractures is described in McRae ch. 21 and is not copied here.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'The full ankle cast for unstable ankle fractures is described in McRae ch. 21 and is not copied here.'],
   parts: [
     { id: 'technique', title: 'Rolling the cast', refs: ['mcrae4-c4'], blocks: [
       quickFig('tr-fullcast', 'Full-cast technique: stockinette, wool, wet roll, plaster, bandage. Layers: three over the shaft, five over the wrist.', C('4.18', '74')),
@@ -129,7 +129,7 @@ export const traumaSling = pack({
   ],
   from: 'McRae 4e ch. 4.',
   refs: ['mcrae4-c4'],
-  verify: ['ATLS is not among our sources.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.'],
   parts: [
     { id: 'broad', title: 'Broad arm sling', refs: ['mcrae4-c4'], blocks: [
       quickFig('tr-sling-broad', 'Application of a broad arm sling.', C('4.21', '77')),
@@ -200,7 +200,7 @@ export const traumaCastCare = pack({
   ],
   from: 'McRae 4e ch. 4.',
   refs: ['mcrae4-c4', 'mcrae4-c3'],
-  verify: ['ATLS is not among our sources.', 'Compartment syndrome after a cast is on its own page.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Compartment syndrome after a cast is on its own page.'],
   parts: [
     { id: 'aftercare', title: 'Aftercare and constriction', refs: ['mcrae4-c4'], blocks: [
       facts(
@@ -296,7 +296,7 @@ export const traumaTraction = pack({
   ],
   from: 'Handbook of Fractures 6e ch. 1.',
   refs: ['koval-hof6', 'mcrae4-c18'],
-  verify: ['ATLS is not among our sources.', 'Handbook of Fractures 6e ch. 1; the skin-or-skeletal choice also uses McRae ch. 18 (femur). Check local policy for weights and pin care.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'Handbook of Fractures 6e ch. 1; the skin-or-skeletal choice also uses McRae ch. 18 (femur). Check local policy for weights and pin care.'],
   parts: [
     { id: 'skin', title: 'Skin traction (Buck)', refs: ['koval-hof6'], blocks: [
       facts(

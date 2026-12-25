@@ -49,7 +49,7 @@ export const traumaSoftTissue = pack({
   ],
   from: 'McRae 4e ch. 3.',
   refs: ['mcrae4-c3'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 3 only. Rockwood ch. 19 (soft tissue coverage) and the Handbook of Fractures were not read for this page, so the choice of flap is shown only as McRae lists it.', 'McRae gives no time limit for starting fluids in crush injury and no target urine volume; none is stated here.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 3 only. Rockwood ch. 19 (soft tissue coverage) and the Handbook of Fractures were not read for this page, so the choice of flap is shown only as McRae lists it.', 'McRae gives no time limit for starting fluids in crush injury and no target urine volume; none is stated here.'],
   parts: [
     { id: 'closed', title: 'Closed injury: what the skin tells you', refs: ['mcrae4-c3'], blocks: [
       facts(
@@ -171,7 +171,7 @@ export const traumaNerveInjury = pack({
   ],
   from: 'McRae 4e ch. 3.',
   refs: ['mcrae4-c3'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 3 only. Rockwood ch. 20 (nerve injury) and the Handbook of Fractures were not read for this page.', 'McRae gives no numbers for when to repair a nerve beyond urgent, early planned and delayed; no month limit is stated for delayed repair.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 3 only. Rockwood ch. 20 (nerve injury) and the Handbook of Fractures were not read for this page.', 'McRae gives no numbers for when to repair a nerve beyond urgent, early planned and delayed; no month limit is stated for delayed repair.'],
   parts: [
     { id: 'seddon', title: 'Anatomy and Seddon grades', refs: ['mcrae4-c3'], blocks: [
       quickFig('tr-nv-seddon', 'Seddon classification: neurapraxia, axonotmesis, neurotmesis.', S('3.12', '52')),

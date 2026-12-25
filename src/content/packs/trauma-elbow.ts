@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(10, 'Elbow', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaDistalHumerus = pack({
   id: 'trauma-distal-humerus-guide', title: 'Distal Humerus Fracture: Two Plates and Early Motion', place: 'traumaElbow', updated: '2026-12-24',
   summary: 'Elbow examination, X-ray lines and sail sign, AO and Bryan-Morrey, plating by the trans-olecranon approach, stiffness and ulnar nerve',
   aliases: ['distal humerus', 'supracondylar fracture adult', 'intercondylar fracture', 'capitellum fracture', 'bicolumn', 'parallel plates', '90/90 plating', 'olecranon osteotomy', 'elbow stiffness', 'sail sign', 'anterior humeral line', 'radiocapitellar line', 'bag of bones', 'elbow arthroplasty', 'ulnar nerve'],
-  badges: ['McRae ch. 10'],
-  basis: 'McRae 4e ch. 10 (Distal humeral fractures)',
+  badges: ['Rockwood ch. 39', 'McRae ch. 10'],
+  basis: 'McRae 4e ch. 10 (Distal humeral fractures). Cross-checked against Rockwood and Green 10e ch. 39 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Fix both columns with strong plates, then move early. A stiff elbow is the usual price of waiting.',
   stats: [
     ['Under 1%', 'Of adult fractures; two peaks (young high energy, older women falls)', 'info', 'McRae ch. 10.'],
@@ -47,8 +47,8 @@ export const traumaDistalHumerus = pack({
     ['Waiting for the swelling to settle before movement', 'Stiffness follows.', 'Early gentle active movement after stable fixation (McRae ch. 10).']
   ],
   from: 'McRae 4e ch. 10; Handbook of Fractures 6e ch. 17.',
-  refs: ['mcrae4-c10', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 17 were used. Implant sizes are as printed in McRae; confirm against your own set.'],
+  refs: ['rg10-ch39', 'koval-hof6', 'mcrae4-c10'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 17 were used. Implant sizes are as printed in McRae; confirm against your own set.', 'Rockwood and Green 10e ch. 39 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'assess', title: 'Examine and read the X-ray', refs: ['mcrae4-c10'], blocks: [
       quickFig('tr-el-exam', 'Elbow examination. Feel the triangle of epicondyles and olecranon, and move: 0° to 150° flexion, 80° pronation and 80° supination.', C('10.3 and 10.4', '185')),
@@ -90,6 +90,17 @@ export const traumaDistalHumerus = pack({
         ['12', 'Clinical and radiological union: lift restrictions']
       ], 'Courtesy: McRae 4e ch. 10, Outpatient management (average union 8 weeks).')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch39', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Classification', 'OTA/AO (13), Mehne and Matta (single-column, bicolumn, articular), Jupiter; capitellum and trochlea shear fractures have Dubberley and Ring subtypes', 'AO type (A, B, C) with the Milch note in the Handbook section'],
+        ['Pattern frequency', 'Extra-articular about 40% and bicolumn or complete articular fractures about 37% in one series', 'Not given'],
+        ['Fixation', 'Bicolumn fixation with orthogonal or parallel plating; as many screws as possible into the articular segment; plates as distal as possible for low transcolumn fractures. No study shows one plate arrangement is better; know both', 'Two plates, parallel or orthogonal. Same'],
+        ['Approach', 'Olecranon osteotomy, or a triceps-sparing paratricipital approach, chosen using the CT; in a small series (28 patients) the triceps-tongue approach gave a larger flexion-extension arc (108° against 93°) and ulnar neuritis in 0% against 33% with olecranon osteotomy', 'Olecranon osteotomy; osteotomy non-union 5% to 15% (Handbook)'],
+        ['Ulnar nerve', 'Incomplete ulnar neuropathy at presentation in some; whether you transpose the nerve at fixation made no difference to postoperative neuropathy in one study; another found four times more with transposition. Either strategy is acceptable', 'Ulnar nerve injury up to 15% (Handbook). No rule on transposition'],
+        ['Total elbow replacement', 'Option for elderly patients with articular fragmentation and comminution', 'Not on this page']
+      ], RG10_CH(39, 'Distal Humerus Fractures', 'George S. Athwal and Ryan Gao')),
+      warn('Not compared: Rockwood also gives results by pattern (Ring classification of articular fractures): worse outcome as the pattern gets more complex. Not reproduced here.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c10'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Non-operative supracondylar', 'Posterior long arm splint at 90° or more for 1 to 2 weeks, then hinged brace; stop at about 6 weeks', 'Cast or splint; plate if displaced over 20°'],
@@ -106,8 +117,8 @@ export const traumaRadialHead = pack({
   id: 'trauma-radial-head-guide', title: 'Radial Head and Neck Fracture: Mason and the Wrist Check', place: 'traumaElbow', updated: '2026-12-24',
   summary: 'Mason I to IV, who is sent home, when to fix or replace, the safe zone, Essex-Lopresti and why you never excise alone',
   aliases: ['radial head', 'radial neck', 'Mason classification', 'Essex-Lopresti', 'radial head replacement', 'overstuffing', 'safe zone', 'Kocher approach', 'Kaplan approach', 'PIN', 'occult elbow fracture', 'sail sign'],
-  badges: ['McRae ch. 10'],
-  basis: 'McRae 4e ch. 10 (Radial head and neck fractures)',
+  badges: ['Rockwood ch. 41', 'McRae ch. 10'],
+  basis: 'McRae 4e ch. 10 (Radial head and neck fractures). Cross-checked against Rockwood and Green 10e ch. 41 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most are Mason I and need only movement. Look for the unstable ones: wrist pain, dislocation, ulna fracture.',
   stats: [
     ['One third', 'Of elbow fractures are radial head', 'info', 'Handbook of Fractures ch. 20.'],
@@ -145,8 +156,8 @@ export const traumaRadialHead = pack({
     ['Oversizing the prosthesis', 'Overstuffing damages the capitellum.', 'Check parallel ulnohumeral joint lines on the X-ray (McRae ch. 10).']
   ],
   from: 'McRae 4e ch. 10; Handbook of Fractures 6e ch. 20.',
-  refs: ['mcrae4-c10', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 20 were used.'],
+  refs: ['rg10-ch41', 'koval-hof6', 'mcrae4-c10'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 20 were used.', 'Rockwood and Green 10e ch. 41 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'class', title: 'Mason classification', refs: ['mcrae4-c10'], blocks: [
       quickFig('tr-el-mason', 'Mason classification of radial head and neck fractures: I minimally displaced, II simple displaced, III comminuted, IV with elbow dislocation.', C('10.17', '197')),
@@ -173,6 +184,16 @@ export const traumaRadialHead = pack({
         ['Incise the lateral ligament complex at its mid-axial point; a more posterior cut can cause posterolateral rotatory instability.', 'McRae ch. 10.'],
         ['After surgery: wound check at 1 week and movement; at 6 weeks, a prosthesis needs no restriction, a fixation waits for union.', 'McRae ch. 10.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch41', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Classification', 'Mason as modified by Broberg and Morrey: type II is at least 30% of the articular surface and displaced over 2 mm; reliability is only moderate even for the best classification', 'Mason with Broberg-Morrey added. Handbook: relative over 2 mm and over 25% of the head'],
+        ['Mason I', 'Early motion; immobilisation over 2 weeks loses extension (randomised trial)', 'Sling, motion at 24 to 48 hours. Same'],
+        ['Mason II', 'Controversial. 22-year follow-up: operated stable Mason II had a 31% complication rate and no appreciable long-term benefit over non-operative care; fixation is advised for over 2 mm and over 30% of the surface or a block to rotation, but this remains controversial', 'Fix if block to motion; relative over 2 mm and over 25%. Same direction'],
+        ['Fix or replace', 'Fix when a few fragments can be held; plate in the safe zone (Hotchkiss 110°; Caputo: between the radial styloid and Lister tubercle); headless screws avoid the safe zone problem; arthroplasty for an irreconstructable head and neck; excision only for isolated multifragmentary heads not amenable to fixation', 'Fix with 2 or 3 fragments, replace if more; safe zone 90° between radial styloid and Lister tubercle. Same'],
+        ['Excision', 'Complete excision can be considered for isolated, multifragmentary fractures without instability', 'Rarely used acutely; late excision good in 80% (Handbook)']
+      ], RG10_CH(41, 'Fractures of the Proximal Forearm: Olecranon, Proximal Radius, and Radial Head', 'Abhishek Ganta and Nirmal C. Tejwani')),
+      warn('Not compared: The chapter also contains the olecranon section, which sits on the olecranon page.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c10'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
@@ -230,8 +251,8 @@ export const traumaOlecranon = pack({
     ['Operating on every displaced olecranon fracture in the elderly', 'Results without surgery are surprisingly good.', 'Consider non-operative management over 70 (McRae ch. 10).']
   ],
   from: 'McRae 4e ch. 10; Handbook of Fractures 6e ch. 19.',
-  refs: ['mcrae4-c10', 'koval-hof6', 'rg10-prox-ulna'],
-  verify: ['ATLS is not among our sources.', 'Rockwood and Green 10e (proximal ulna chapter) added to the choice block; chapter number not checked.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 19 were used. Wire sizes are as printed in McRae.'],
+  refs: ['rg10-ch41', 'koval-hof6', 'mcrae4-c10'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Green 10e chapter 41 (Ganta and Tejwani) is used in the choice block; the olecranon part of the chapter was not compared line by line with McRae.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 19 were used. Wire sizes are as printed in McRae.'],
   parts: [
     { id: 'class', title: 'Mayo classification', refs: ['mcrae4-c10'], blocks: [
       quickFig('tr-el-mayo', 'Mayo classification: I undisplaced, II displaced and stable, III unstable; A non-comminuted, B comminuted.', C('10.24', '202')),
@@ -241,7 +262,7 @@ export const traumaOlecranon = pack({
         ['Reduction in ED is only for type 3 and aims to restore the joint with the trochlea; reducing the proximal fragment is not possible.', 'McRae ch. 10.']
       )
     ] },
-    { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c10', 'rg10-prox-ulna', 'koval-hof6'], blocks: [
+    { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c10', 'rg10-ch41', 'koval-hof6'], blocks: [
       table('Choose the treatment', ['Situation', 'Choice', 'Source'], [
         ['Mayo 1, undisplaced, or displaced but stable in an older low-demand patient', 'No surgery: collar and cuff or splint 1 to 2 weeks, then movement. Check X-ray at about 2 weeks', 'McRae; Rockwood'],
         ['Mayo 2A, simple transverse fracture, stable elbow, joint intact, proximal to the coronoid', 'Tension band wire. A plate is equally acceptable', 'McRae; Rockwood; Handbook'],
@@ -289,8 +310,8 @@ export const traumaElbowDislocation = pack({
   id: 'trauma-elbow-dislocation-guide', title: 'Elbow Dislocation and Terrible Triad', place: 'traumaElbow', updated: '2026-12-24',
   summary: 'Reduce, backslab, repeat X-ray; simple versus complex; coronoid, Regan-Morrey and Wrightington; terrible triad steps',
   aliases: ['elbow dislocation', 'terrible triad', 'coronoid fracture', 'Regan Morrey', 'Wrightington', 'posteromedial rotatory instability', 'lateral ligament complex', 'LCL', 'elbow reduction', 'posterolateral rotatory instability', 'fracture dislocation elbow', 'external fixator elbow'],
-  badges: ['McRae ch. 10'],
-  basis: 'McRae 4e ch. 10 (Elbow dislocation)',
+  badges: ['Rockwood ch. 40', 'McRae ch. 10'],
+  basis: 'McRae 4e ch. 10 (Elbow dislocation). Cross-checked against Rockwood and Green 10e ch. 40 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A simple dislocation is benign. Any bone injury, even a tiny coronoid chip, changes the plan.',
   stats: [
     ['90%', 'Are posterior', 'info', 'McRae ch. 10.'],
@@ -329,8 +350,8 @@ export const traumaElbowDislocation = pack({
     ['Long immobilisation', 'Stiffness is the rule after elbow injury.', 'Early movement once stable (McRae ch. 10, Handbook ch. 18).']
   ],
   from: 'McRae 4e ch. 10; Handbook of Fractures 6e ch. 18.',
-  refs: ['mcrae4-c10', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 18 were used. Sedation drugs and doses are not included: follow local protocol.'],
+  refs: ['rg10-ch40', 'koval-hof6', 'mcrae4-c10'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 18 were used. Sedation drugs and doses are not included: follow local protocol.', 'Rockwood and Green 10e ch. 40 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'reduce', title: 'Reduce it', refs: ['mcrae4-c10'], blocks: [
       quickFig('tr-el-disl', 'Simple elbow dislocation: lateral and AP views.', C('10.31', '209')),
@@ -363,6 +384,16 @@ export const traumaElbowDislocation = pack({
         ['Elbow utility incision, longitudinal posterior; Kocher approach between anconeus and extensor carpi ulnaris; pronate the forearm to protect the PIN.', 'McRae ch. 10.'],
         ['Check stability and congruity clinically and with the image intensifier.', 'McRae ch. 10.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch40', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['After reduction', 'Take the elbow through flexion and extension in pronation, neutral and supination; pronation often improves stability. If it redislocates at more than 30° of flexion consider surgery; varus-valgus laxity alone is not an indication', 'Unstable under 30°: pronate and reassess; over 30°: consider surgery (Handbook). Same'],
+        ['Immobilisation', 'Light plaster splint at 90°; remove at 1 week and test stability; active motion within the stable arc, an overhead protocol; residual extension block reduced by 10° a week', 'Backslab 1 to 2 weeks (McRae); Handbook splint then hinged brace after 3 to 5 days. Rockwood: about 1 week'],
+        ['Outcome', 'Most have some stiffness or pain; under 10% report residual instability; recurrent dislocation is uncommon', 'Stiffness usual. Same'],
+        ['Coronoid fracture', 'Occurs in 2% to 15% of ulnohumeral dislocations; Regan and Morrey types I to III by height (II under 50%); anteromedial facet fractures go with posteromedial rotatory instability', 'Regan and Morrey I tip, II under 50%, III over 50%. Same'],
+        ['Terrible triad', 'Dislocation with radial head and coronoid fracture; treated by fixing or replacing the radial head, fixing the coronoid, and repairing the lateral ligament, with the medial side added only if still unstable', 'Repair MCL and hinged fixator if unstable (McRae)']
+      ], RG10_CH(40, 'Elbow Dislocations and Terrible Triad Injuries', 'Graham J. W. King, Daphne M. Beingessner, and J. Whitcomb Pollock')),
+      warn('Not compared: Rockwood describes the steps of coronoid and ligament repair in detail; this page does not teach the operation.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c10'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

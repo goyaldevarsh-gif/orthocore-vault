@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(13, 'Hand', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaHandAssess = pack({
   id: 'trauma-hand-assess-guide', title: 'Hand Injury: Examine, X-ray and Splint in the Position of Safety', place: 'traumaHand', updated: '2026-12-24',
   summary: 'Hand cascade, rotation, FDS and FDP tests, hand and finger X-rays, position of safety, mallet splint, buddy strapping, hand and thumb slabs',
   aliases: ['hand examination', 'position of safety', 'rotation finger', 'cascade', 'FDP FDS test', 'malleable splint', 'Zimmer splint', 'buddy strapping', 'volar slab hand', 'thumb slab', 'mallet splint', 'hand X-ray', 'fight bite', 'glass wound', 'intrinsic plus'],
-  badges: ['McRae ch. 13'],
-  basis: 'McRae 4e ch. 13 (Hand: general principles and immobilization)',
+  badges: ['Rockwood ch. 45', 'McRae ch. 13'],
+  basis: 'McRae 4e ch. 13 (Hand: general principles and immobilization). Cross-checked against Rockwood and Green 10e ch. 45 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Check rotation and tendons first. Splint with the knuckles at 90° and the finger joints straight.',
   stats: [
     ['90°', 'MCP flexion in the position of safety (fingers straight)', 'op', 'McRae ch. 13.'],
@@ -47,8 +47,8 @@ export const traumaHandAssess = pack({
     ['Letting the hand hang in a collar and cuff', 'The hand swells and the wrist is constricted.', 'High-elevation sling or hold the hand on the opposite shoulder (McRae ch. 13).']
   ],
   from: 'McRae 4e ch. 13; Handbook of Fractures 6e ch. 24.',
-  refs: ['mcrae4-c13', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 13 and Handbook of Fractures 6e ch. 24 were used. Antibiotic choice for bite wounds follows local protocol.'],
+  refs: ['rg10-ch45', 'koval-hof6', 'mcrae4-c13'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 13 and Handbook of Fractures 6e ch. 24 were used. Antibiotic choice for bite wounds follows local protocol.', 'Rockwood and Green 10e ch. 45 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'exam', title: 'Examine the hand', refs: ['mcrae4-c13'], blocks: [
       quickFig('tr-ha-casc', 'The hand cascade: at rest, with wrist extension and wrist flexion. A flexor tendon injury leaves a finger straight.', C('13.4', '269')),
@@ -80,6 +80,13 @@ export const traumaHandAssess = pack({
       ),
       link('/topic/trauma-slab-upper-guide', 'Upper limb slabs: arm backslab and more')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch45', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Rotation', 'A spiral fracture of a digit often needs surgery because of malrotation; malrotation over 10° is not tolerated by any digit', 'Check rotation and tendons first. Same'],
+        ['X-ray views', 'A 30° pronated lateral view is needed for the ring and small finger metacarpals; a semi-pronated PA shows the ulnar side of the hand', 'Specific finger views and a hand series. Same']
+      ], RG10_CH(45, 'Hand Fractures and Dislocations', 'Michael B. Gottschalk, Philipp N. Streubel, Marco Rizzo, and John T. Capo')),
+      warn('Not compared: The splint position of safety (MCP 90°, IP straight) was not found in the Rockwood chapter text we searched; it stays with McRae and the Handbook.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c13'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Protected position', 'MCP flexion over 70°', 'MCP 90°, IPJ straight, wrist slightly extended'],
@@ -97,8 +104,8 @@ export const traumaMetacarpal = pack({
   id: 'trauma-metacarpal-guide', title: 'Metacarpal Fractures: Boxer, Shaft, Bennett and Rolando', place: 'traumaHand', updated: '2026-12-24',
   summary: 'Neck, shaft, base and thumb metacarpal fractures: what angulation is acceptable, rotation, wires and plates',
   aliases: ['metacarpal', 'boxer fracture', 'metacarpal neck', 'metacarpal shaft', 'Bennett fracture', 'Rolando fracture', 'thumb metacarpal', 'transverse wiring', 'intramedullary wire', 'mini plate', 'carpometacarpal', 'hand fracture', 'metacarpal head'],
-  badges: ['McRae ch. 13'],
-  basis: 'McRae 4e ch. 13 (Metacarpal fractures)',
+  badges: ['Rockwood ch. 45', 'McRae ch. 13'],
+  basis: 'McRae 4e ch. 13 (Metacarpal fractures). Cross-checked against Rockwood and Green 10e ch. 45 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Angulation is forgiven in the ring and little fingers. Rotation is not forgiven anywhere.',
   stats: [
     ['20°', 'Accepted angulation, index and middle metacarpal neck', 'info', 'McRae ch. 13.'],
@@ -136,8 +143,8 @@ export const traumaMetacarpal = pack({
     ['Treating a Bennett as a minor thumb injury', 'The shaft pulls away from the volar lip fragment.', 'Reduce with traction and pressure; wire (McRae ch. 13).']
   ],
   from: 'McRae 4e ch. 13; Handbook of Fractures 6e ch. 24.',
-  refs: ['mcrae4-c13', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 13 and Handbook of Fractures 6e ch. 24 were used. The two books give different acceptable angles (both shown).'],
+  refs: ['rg10-ch45', 'koval-hof6', 'mcrae4-c13'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 13 and Handbook of Fractures 6e ch. 24 were used. The two books give different acceptable angles (both shown).', 'Rockwood and Green 10e ch. 45 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'neck', title: 'Neck and shaft', refs: ['mcrae4-c13'], blocks: [
       quickFig('tr-ha-boxer', 'Boxer fracture: fifth metacarpal neck fracture.', C('13.15', '275')),
@@ -171,6 +178,17 @@ export const traumaMetacarpal = pack({
         ['Displaced Bennett or Rolando', 'Closed reduction and K-wire; thumb immobilised 3 weeks, wires out in clinic', 'McRae ch. 13.']
       ])
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch45', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Neck fractures', 'Fifth metacarpal neck most common; the index tolerates the least angulation, the small finger up to 50°; treat without surgery if within tolerance; fix if angulation exceeds it or there is shortening or malrotation (percutaneous pins or intramedullary screw)', '20° index and middle, 45° ring and little (McRae). Handbook: 30° and 40° for 4th and 5th. Rockwood: up to 50° in the small finger'],
+        ['Shaft fractures', 'Sagittal angulation tolerated less moving from ulnar to radial: index and middle about 10°, ring about 25°, small finger up to 45°; more proximal fractures tolerate less', 'Up to 20° accepted, more in ring and little (McRae). Handbook: operate over 10° (2nd, 3rd) or over 20° (4th, 5th). Rockwood agrees with the Handbook'],
+        ['Rotation', 'Least tolerated deformity: over 10° (a finger crossing or impinging on its neighbour) needs surgery; no digit tolerates it', 'Any rotational deformity: review. Handbook: about 10° is the upper limit'],
+        ['Extensor lag', 'Extensor lag becomes a problem with more than 6 mm of shortening', 'Not stated'],
+        ['Thumb base', 'Bennett: intra-articular base fracture with a volar piece held by the palmar oblique ligament; Rolando: Y-type split, higher energy', 'Bennett and Rolando described. Same'],
+        ['View', 'A 30° pronated lateral is needed for the ring and small finger metacarpals', 'Handbook: true lateral and 30° pronated lateral. Same']
+      ], RG10_CH(45, 'Hand Fractures and Dislocations', 'Michael B. Gottschalk, Philipp N. Streubel, Marco Rizzo, and John T. Capo')),
+      warn('Not compared: Thumb base treatment (wires against screws) was not compared line by line.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c13'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Neck angulation', 'Under 10° for 2nd and 3rd; under 30° and 40° for 4th and 5th', '20° index and middle; 45° ring and little'],
@@ -189,8 +207,8 @@ export const traumaPhalanxDislocation = pack({
   id: 'trauma-phalanx-dislocation-guide', title: 'Phalanx Fractures, Mallet, Gamekeeper and Finger Dislocations', place: 'traumaHand', updated: '2026-12-24',
   summary: 'Phalangeal fractures, mallet and rugger jersey finger, tuft fracture, thumb ulnar collateral ligament, MCP, PIP and DIP dislocations, central slip',
   aliases: ['phalanx fracture', 'mallet finger', 'rugger jersey finger', 'tuft fracture', 'gamekeeper thumb', 'skier thumb', 'Stener lesion', 'MCP dislocation', 'PIP dislocation', 'DIP dislocation', 'boutonniere', 'central slip', 'swan neck', 'volar plate', 'finger sprain', 'Brunner cast', 'stepladder'],
-  badges: ['McRae ch. 13'],
-  basis: 'McRae 4e ch. 13 (Phalangeal fractures; mallet, rugger jersey, dislocations)',
+  badges: ['Rockwood ch. 45', 'McRae ch. 13'],
+  basis: 'McRae 4e ch. 13 (Phalangeal fractures; mallet, rugger jersey, dislocations). Cross-checked against Rockwood and Green 10e ch. 45 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most are managed with a splint. Look for the finger that cannot bend its tip, the unstable thumb, and the PIP joint "sprain".',
   stats: [
     ['6 weeks', 'Continuous mallet splint, then 2 weeks of night and sport splinting', 'op', 'McRae ch. 13.'],
@@ -228,8 +246,8 @@ export const traumaPhalanxDislocation = pack({
     ['Stressing the injured thumb first', 'There is normal laxity; you will misjudge it.', 'Compare with the uninjured side (McRae ch. 13).']
   ],
   from: 'McRae 4e ch. 13; Handbook of Fractures 6e ch. 24.',
-  refs: ['mcrae4-c13', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 13 and Handbook of Fractures 6e ch. 24 were used.'],
+  refs: ['rg10-ch45', 'koval-hof6', 'mcrae4-c13'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 13 and Handbook of Fractures 6e ch. 24 were used.', 'Rockwood and Green 10e ch. 45 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'frac', title: 'Phalanx fractures and the fingertip', refs: ['mcrae4-c13'], blocks: [
       quickFig('tr-ha-mallet', 'Mallet finger: soft tissue mallet and bony mallet (fracture of the distal phalanx).', C('13.29', '282')),
@@ -264,6 +282,17 @@ export const traumaPhalanxDislocation = pack({
         ['CMC dislocation', 'Often with hamate or metacarpal base fracture; K-wire if displaced']
       ], 'Courtesy: McRae 4e ch. 13, Dislocations.')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch45', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Mallet fracture', 'Splint with the DIP fully extended for 6 weeks; no splint is shown to be better; check X-ray after splinting; transarticular K-wire if the joint subluxates or the patient cannot do 6 weeks of splinting', 'Continuous splint 6 weeks, then night and sport 2 weeks (McRae). Handbook: 3 weeks. Rockwood agrees with 6 weeks'],
+        ['PIP volar base fracture', 'Over 40% of the articular surface: increasing risk of dorsal instability and operation; 30% to 50% is tenuous, over 50% unstable. Stable in under 30° of flexion: dorsal extension-blocking splint; volar base 3 weeks in a dorsal blocking splint', 'Blocking K-wire if the volar lip is over 40%. Same threshold'],
+        ['Dorsal PIP dislocation', 'Reduce, then buddy strap or splint for a short period; closed injuries seen beyond 1 to 3 weeks are less likely to reduce; chronic after about 3 weeks', 'Buddy strap 2 weeks. Handbook: chronic after 3 weeks. Same'],
+        ['DIP dislocation', 'Reduced; volar gutter splint in 20° flexion for dorsal dislocations or straight for volar for 2 weeks, then 2 weeks of an extension splint in 20° flexion; pins out at 4 weeks', 'Closed reduction, splint 3 weeks (Handbook). Similar'],
+        ['Gamekeeper thumb', 'Complete tear has no end point; test in 30° to 40° of flexion; 15° more laxity than the other side is significant; a Stener lesion needs surgery and MRI or ultrasound when suspected', 'Complete if opens over 30° or 15° more than the other side (Handbook); Brunner cast 3 weeks if sprain. Same 15° rule'],
+        ['Distal and middle phalanx fractures', 'Tuft, shaft and dorsal base fractures: volar splint for 4 weeks; middle phalanx neck and condyle: closed or pinned, pins out 4 to 5 weeks; mild shortening or angulation of the shaft in a buddy tape is accepted; malrotation is not', 'Buddy strap 3 to 4 weeks. Same direction']
+      ], RG10_CH(45, 'Hand Fractures and Dislocations', 'Michael B. Gottschalk, Philipp N. Streubel, Marco Rizzo, and John T. Capo')),
+      warn('Not compared: Sling and position for individual injuries are not repeated in Rockwood.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c13'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Thumb MCP collateral', 'Complete injury if it opens over 30°, or over 15° more than the other side, at 30° flexion: surgery; partial: spica 6 weeks', 'Brunner cast 3 weeks; surgery for fragment or persistent laxity'],
@@ -280,8 +309,8 @@ export const traumaHandSoft = pack({
   id: 'trauma-hand-soft-tissue-guide', title: 'Hand Tendons, Fingertips and Infections', place: 'traumaHand', updated: '2026-12-24',
   summary: 'Extensor and flexor tendon injury, nailbed repair, paronychia and felon, Kanavel signs and flexor sheath infection, septic joint, trigger finger',
   aliases: ['flexor tendon injury', 'extensor tendon injury', 'zones of injury', 'Brunner incision', 'Adelaide suture', 'nailbed', 'subungual haematoma', 'paronychia', 'felon', 'Kanavel signs', 'flexor sheath infection', 'fight bite', 'septic arthritis hand', 'trigger finger'],
-  badges: ['McRae ch. 13'],
-  basis: 'McRae 4e ch. 13 (Soft tissue injuries and infections of the hand)',
+  badges: ['Rockwood ch. 45', 'McRae ch. 13'],
+  basis: 'McRae 4e ch. 13 (Soft tissue injuries and infections of the hand). Cross-checked against Rockwood and Green 10e ch. 45 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Flexor sheath infection and flexor tendon division are not for the ED. Refer early.',
   stats: [
     ['50%', 'Extensor tendon division above which you refer', 'warn', 'McRae ch. 13.'],
@@ -319,8 +348,8 @@ export const traumaHandSoft = pack({
     ['Discarding the nail after nailbed repair', 'The nail is a useful dressing and spacer.', 'Clean it and replace it under the nail fold (McRae ch. 13).']
   ],
   from: 'McRae 4e ch. 13; Handbook of Fractures 6e ch. 24 (open injuries, bites).',
-  refs: ['mcrae4-c13', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 13 was the main source. Handbook of Fractures 6e ch. 24 covers open fractures and bites only. Antibiotic regimens follow local protocol.'],
+  refs: ['rg10-ch45', 'koval-hof6', 'mcrae4-c13'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 13 was the main source. Handbook of Fractures 6e ch. 24 covers open fractures and bites only. Antibiotic regimens follow local protocol.', 'Rockwood and Green 10e ch. 45 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'tendon', title: 'Tendon injuries', refs: ['mcrae4-c13'], blocks: [
       quickFig('tr-ha-zones', 'Flexor tendon injury zones and the Brunner incision.', C('13.37', '287')),
@@ -350,6 +379,12 @@ export const traumaHandSoft = pack({
         ['Septic arthritis of a small hand joint cannot be aspirated; arthrotomy and lavage are usual.', 'McRae ch. 13.'],
         ['Trigger finger: swelling of the flexor tendon at the A1 pulley; non-urgent hand clinic referral.', 'McRae ch. 13.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch45', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Fingertip with fracture', 'Disruption of the pulp and nail bed is frequent with distal phalanx fractures; a nail bed laceration gives direct access to the fracture; the nail plate often dislocates over the nail fold and the nail bed is repaired', 'Nailbed repair in four steps: remove the nail, wire the fracture if needed, repair the nailbed with 6/0 absorbable, replace the nail. Same idea']
+      ], RG10_CH(45, 'Hand Fractures and Dislocations', 'Michael B. Gottschalk, Philipp N. Streubel, Marco Rizzo, and John T. Capo')),
+      warn('Not compared: Tendon repair strands, felon and paronychia steps and the Swanson infection rates are not in Rockwood chapter 45 text we searched, so they stay with McRae and the Handbook.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c13'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

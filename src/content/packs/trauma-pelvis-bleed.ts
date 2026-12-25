@@ -1,12 +1,12 @@
-import { MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, sequence, warn } from './kit';
+import { MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 export const traumaPelvisBleed = pack({
   id: 'trauma-pelvic-binder-guide', title: 'Pelvic Binder and Pelvic Bleeding', place: 'traumaCasualty', updated: '2026-12-23',
   summary: 'Unstable patient with a possible pelvic fracture: put the binder on at the trochanters, then decide between packing and embolisation',
   aliases: ['pelvic binder', 'pelvic bleeding', 'sheet binder', 'pelvic packing', 'embolisation', 'angiography', 'C-clamp', 'Ganz clamp', 'vertical shear', 'open book pelvis', 'APC', 'pelvic fracture haemorrhage', 'binder at trochanters'],
-  badges: ['McRae ch. 15', 'Rockwood & Green ch. 14'],
-  basis: 'McRae 4e ch. 15 (Pelvis: emergency department management, algorithm) · Rockwood and Green 10e ch. 14',
+  badges: ['Rockwood ch. 50', 'McRae ch. 15', 'Rockwood & Green ch. 14'],
+  basis: 'McRae 4e ch. 15 (Pelvis: emergency department management, algorithm) · Rockwood and Green 10e ch. 14. Cross-checked against Rockwood and Green 10e ch. 50 (see the Rockwood section)',
   tagline: 'Trauma plus shock: binder on first, X-ray later. Stable bone, stable clot.',
   stats: [
     ['Trochanters', 'Level for the binder, not the iliac crest', 'op', 'McRae ch. 15: circumferential compression is applied at the level of the trochanters.'],
@@ -43,11 +43,9 @@ export const traumaPelvisBleed = pack({
     ['Binder alone in vertical shear without traction', 'The shortened hemipelvis is left displaced.', 'Apply traction to the lower limb to correct shortening, then the binder (McRae ch. 15).']
   ],
   from: 'McRae 4e ch. 15; Rockwood and Green 10e ch. 14.',
-  refs: ['mcrae4-c15', 'rg10-ch14'],
-  verify: [
-    'ATLS is not among our sources. Content follows McRae ch. 15 and Rockwood ch. 14.',
-    'Choice between packing and embolisation depends on local protocol, availability and expertise (McRae ch. 15).'
-  ],
+  refs: ['rg10-ch50', 'rg10-ch14', 'mcrae4-c15'],
+  verify: ['ATLS is not among our sources. Content follows McRae ch. 15 and Rockwood ch. 14.',
+    'Choice between packing and embolisation depends on local protocol, availability and expertise (McRae ch. 15).', 'Rockwood and Green 10e ch. 50 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'binder', title: 'Binder first', refs: ['mcrae4-c15'], blocks: [
       p('A hypotensive patient after high-energy trauma has a pelvic fracture until proved otherwise.'),
@@ -71,6 +69,16 @@ export const traumaPelvisBleed = pack({
       ]),
       pearl('Venous bleeding is best packed. Arterial branches of the internal iliac artery show on contrast CT and can be embolised (McRae ch. 15).'),
       link('/topic/trauma-shock-resuscitation-guide', 'Shock, blood and the lethal triad')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch50', 'rg10-ch14'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Where to put it', 'A binder or sheet at the level of the greater trochanters gives the best reduction of an APC injury; internal rotation of the legs helps', 'Centre it on the greater trochanters (McRae). Same'],
+        ['What it does', 'Closes the open book, reduces pelvic volume for tamponade, stabilises the ring for clotting, allows autotransfusion', 'Same purpose'],
+        ['Old garments', 'MAST and pneumatic anti-shock garments caused compartment syndrome and skin necrosis and blocked the abdomen; they have fallen out of favour; binders and external fixators both do the job with less morbidity', 'Not on this page'],
+        ['After the binder', 'If the CT is done in a binder or sheet, the displacement may be masked or exaggerated; remove it, when safe, for planning', 'Reserve for shock (McRae)'],
+        ['Next step', 'If bleeding goes on after a binder and other sources are excluded: angiographic embolisation or pelvic packing, depending on the centre', 'Same ladder as McRae']
+      ], RG10_CH(50, 'Pelvic Ring Injuries', 'Reza Firoozabadi')),
+      warn('Not compared: Volume replacement and transfusion ratios are on the shock page, taken from Rockwood chapter 14.')
     ] }
   ]
 });

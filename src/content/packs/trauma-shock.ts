@@ -55,7 +55,7 @@ export const traumaShock = pack({
     ['Taking the patient to theatre for definitive fixation while cold, acidotic and oozing', 'The long operation worsens the shock and clotting.', 'Do only life-saving surgery. Reverse the triad in ICU first (McRae ch. 2).']
   ],
   from: 'McRae 4e ch. 2; Rockwood and Green 10e ch. 14.',
-  refs: ['mcrae4-c2', 'rg10-ch14'],
+  refs: ['rg10-ch14', 'koval-hof6', 'mcrae4-c2'],
   verify: [
     'The ATLS manual is not among our sources. Fluid and blood product advice follows McRae ch. 2 and Rockwood ch. 14. Local protocols and doses of tranexamic acid are not given here: follow your hospital protocol.',
     'The two books differ in detail: McRae gives pack A and pack B and the lethal-triad numbers; Rockwood gives the 1:1:1 ratio, TEG and REBOA. Both are shown with their source.',
@@ -80,7 +80,7 @@ export const traumaShock = pack({
         ['Screen outside ICU', 'qSOFA: altered mind, low systolic pressure, fast breathing']
       ], 'Rockwood ch. 14.')
     ] },
-    { id: 'fluids-blood', title: 'Fluids, blood and tranexamic acid', refs: ['mcrae4-c2', 'rg10-ch14'], blocks: [
+    { id: 'fluids-blood', title: 'Fluids, blood and tranexamic acid', refs: ['rg10-ch14', 'koval-hof6', 'mcrae4-c2'], blocks: [
       p('First a litre of warm crystalloid. Then blood. A radial pulse you can feel (systolic about 90) is enough while the bleeding is not controlled.'),
       quickFig('tr-mhp-pack', 'The major haemorrhage pack: red cells, plasma and platelets in a 1 : 1 : 1 ratio.', MC('2.5', '26')),
       table('Which blood, how fast', ['Blood', 'Ready in', 'Note'], [
@@ -109,7 +109,7 @@ export const traumaShock = pack({
         ['Amplitude falls at 30 minutes', 'Excess fibrinolysis', 'Tranexamic acid or aminocaproic acid']
       ], 'Rockwood ch. 14. Viscoelastic tests improve the use of blood products and speed haemostasis.')
     ] },
-    { id: 'lethal-triad', title: 'The lethal triad and the response to resuscitation', refs: ['mcrae4-c2', 'rg10-ch14'], blocks: [
+    { id: 'lethal-triad', title: 'The lethal triad and the response to resuscitation', refs: ['rg10-ch14', 'koval-hof6', 'mcrae4-c2'], blocks: [
       p('Cold, acid and failing clotting each cause the others. Once the circle is running, bleeding gets worse. The aim is to break it early.'),
       quickFig('tr-lethal-triad', 'The lethal triad: acidosis, hypothermia and coagulopathy, with the values that define each.', MC('2.6', '27')),
       table('Where the lethal triad starts', ['Part', 'Value'], [

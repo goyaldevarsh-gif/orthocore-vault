@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(15, 'Pelvis', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaPelvisRing = pack({
   id: 'trauma-pelvic-ring-guide', title: 'Pelvic Ring Fractures: Classify, Stabilise, Fix', place: 'traumaPelvis', updated: '2026-12-24',
   summary: 'Pelvic ring anatomy, AP pelvis, inlet and outlet views, Young and Burgess, Tile, Denis sacral zones, avulsions, pubic rami, binder, packing, embolisation, external and internal fixation',
   aliases: ['pelvic fracture', 'pelvic ring', 'pubic rami', 'open book', 'APC', 'lateral compression', 'vertical shear', 'Young Burgess', 'Tile classification', 'Denis sacral', 'jumper fracture', 'spinopelvic dissociation', 'pelvic packing', 'iliosacral screw', 'anterior ring plate', 'pelvic external fixator', 'inlet outlet view'],
-  badges: ['McRae ch. 15', 'Handbook ch. 25'],
-  basis: 'McRae 4e ch. 15 (Pelvis) and Handbook of Fractures 6e ch. 25',
+  badges: ['Rockwood ch. 50', 'McRae ch. 15', 'Handbook ch. 25'],
+  basis: 'McRae 4e ch. 15 (Pelvis) and Handbook of Fractures 6e ch. 25. Cross-checked against Rockwood and Green 10e ch. 50 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'High energy and low blood pressure: bind first, image second. Then decide ring stability from the posterior injury.',
   stats: [
     ['2 points', 'A pelvic ring breaks at a minimum of two places, bony or ligamentous', 'info', 'McRae ch. 15, general principles.'],
@@ -47,8 +47,8 @@ export const traumaPelvisRing = pack({
     ['Forcing a catheter', 'A partial urethral tear becomes complete.', 'One careful attempt, then retrograde urethrogram or suprapubic catheter (McRae ch. 15).']
   ],
   from: 'McRae 4e ch. 15; Handbook of Fractures 6e ch. 25.',
-  refs: ['mcrae4-c15', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 15 and Handbook of Fractures 6e ch. 25 were used. Binder application is also on the binder page. The McRae and Handbook rules for when to fix differ in detail (see cross-check).'],
+  refs: ['rg10-ch50', 'koval-hof6', 'mcrae4-c15'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 15 and Handbook of Fractures 6e ch. 25 were used. Binder application is also on the binder page. The McRae and Handbook rules for when to fix differ in detail (see cross-check).', 'Rockwood and Green 10e ch. 50 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'anatomy', title: 'Examine and image', refs: ['mcrae4-c15'], blocks: [
       quickFig('tr-pv-xr', 'Pelvic radiograph series: AP, inlet (60° caudal) and outlet (45° cephalad).', C('15.6', '332')),
@@ -128,6 +128,18 @@ export const traumaPelvisRing = pack({
         ['Postoperatively: thromboprophylaxis, extended until fully weight-bearing; consider a caval filter if chemoprophylaxis is impossible.', 'McRae ch. 15, postoperative management.'],
         ['Most patients have long-term problems: urogenital dysfunction, back and pelvic pain, psychological disturbance.', 'McRae ch. 15, complications.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch50', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Young-Burgess', 'APC I to III, LC I to III, vertical shear (VS) and combined mechanism (CM); the mechanism predicts the bleeding and the associated injuries', 'APC, LC, VS (and Tile on the page). Same, Rockwood adds CM'],
+        ['Danger of each pattern', 'APC injuries have 2 to 3 times the mortality of LC; APC III shock 67%; unstable patients: ARDS 18.5%, sepsis 59%, death 37%; VS shock 63%, mortality 25%, head injury 56%; LC III 20% bowel injury, 40% lower limb fracture, 60% retroperitoneal haematoma; LC injuries head injury 50%', 'Not given as percentages'],
+        ['APC I and II cut-off', 'Symphysis over 2.5 cm classically means the anterior sacroiliac ligaments are torn (APC II). A cadaver study found they failed at about 2.2 cm on average, and in some cases not until 4.5 cm, so the line is a guide, not a rule', 'APC 2 opens over 2.5 cm. Same, but it is a guide'],
+        ['Inlet and outlet views', 'Beam caudal for inlet, cephalad for outlet; historically 45° each; a CT study gave "ideal" angles 25° for the inlet and 60° for the outlet; CT "ghost" images can replace them', 'Inlet 60° caudal, outlet 45° cephalad (McRae). Rockwood gives 25° and 60° the other way round'],
+        ['Non-operative', 'Stable ring injuries, stable sacral injuries, frail patients; LC I and APC I; but a complete sacral fracture with bilateral rami displaced in 68% (15 of 22) and with a unilateral ramus in 33%; surgeons disagree on LC I management', 'LC 1 stable. Rockwood warns it can displace'],
+        ['Stress examination', 'Examination under anaesthesia with stress views is used for LC injuries; agreement between 19 surgeons on its use was none', 'Not on this page'],
+        ['Binder mask', 'A binder or sheet can make an LC injury look worse or hide an APC on a CT; take it off for the plan if safe', 'See binder page']
+      ], RG10_CH(50, 'Pelvic Ring Injuries', 'Reza Firoozabadi')),
+      warn('Not compared: Fixation techniques and weight-bearing after fixation (6 to 12 weeks on this page) were not compared line by line.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c15'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

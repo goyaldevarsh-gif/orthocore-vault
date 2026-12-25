@@ -1,4 +1,4 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(9, 'Humerus', fig, page);
@@ -7,8 +7,8 @@ export const traumaProxHumerus = pack({
   id: 'trauma-prox-humerus-guide', title: 'Proximal Humerus Fracture: Neer, Sling or Surgery', place: 'traumaHumerus', updated: '2026-12-24',
   summary: 'Neer parts, who needs a collar and cuff, who needs a plate or replacement, the deltopectoral and deltoid-split approaches, calcar screw, follow-up',
   aliases: ['proximal humerus fracture', 'shoulder fracture', 'Neer classification', 'surgical neck fracture', 'greater tuberosity fracture', 'collar and cuff', 'PHILOS plate', 'reverse shoulder arthroplasty fracture', 'hemiarthroplasty', 'deltopectoral approach', 'deltoid split', 'axillary nerve', 'calcar screw', 'four-part fracture', 'head split'],
-  badges: ['McRae ch. 9'],
-  basis: 'McRae 4e ch. 9 (Humerus: proximal humeral fractures)',
+  badges: ['Rockwood ch. 36', 'McRae ch. 9'],
+  basis: 'McRae 4e ch. 9 (Humerus: proximal humeral fractures). Cross-checked against Rockwood and Green 10e ch. 36 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most (about 90%) need only a sling. Count displaced parts: more than 1 cm or 45°.',
   stats: [
     ['5%', 'Of adult fractures', 'info', 'McRae ch. 9: usually stable fractures after low-energy falls in osteoporotic bone.'],
@@ -47,8 +47,8 @@ export const traumaProxHumerus = pack({
     ['Stopping movement for weeks in a sling', 'Stiffness and a frozen shoulder follow.', 'Pendular exercises from day 1; elbow, wrist and hand free (McRae ch. 9).']
   ],
   from: 'McRae 4e ch. 9.',
-  refs: ['mcrae4-c9'],
-  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 9 and Handbook of Fractures 6e ch. 15 were used. Rockwood and AO chapters were not yet read. Differences are in the last section.'],
+  refs: ['rg10-ch36', 'koval-hof6', 'mcrae4-c9'],
+  verify: ['ATLS is not among our sources.', 'Rockwood and Green 10e ch. 36 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'anatomy', title: 'Anatomy and blood supply', refs: ['mcrae4-c9'], blocks: [
       fig('tr-ph-osteo', 'Osteology of the proximal humerus: head, anatomical neck, greater and lesser tuberosities, bicipital groove, surgical neck, deltoid tuberosity. The four parts: 1 head, 2 greater tuberosity, 3 lesser tuberosity, 4 shaft.', C('9.1', '160')),
@@ -124,6 +124,19 @@ export const traumaProxHumerus = pack({
         ['Stiff shoulder', 'Common; early movement; stretching or distension arthrogram if it persists']
       ], 'Courtesy: McRae 4e ch. 9, Complications.')
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch36', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Neer 1 cm and 45°', 'Keeps the Neer four-segment system. The 1 cm and 45° limits were set arbitrarily and are NOT meant to dictate treatment; reliability between surgeons is poor and CT improves it', 'Neer, 1 cm or 45°. Same, but they define a "part", not an operation'],
+        ['Non-operative is right for', 'Surgical neck fracture with contact and no gross instability; tuberosity displacement under 1 cm and overlap with the head under 20%; varus under 45°; valgus with the head not pointing up or out; frail elderly (Charlson over 5)', 'About 90% non-operative; under 30° articular angulation with good contact. Similar'],
+        ['Operate (fit, active patient)', 'Fracture-dislocation, head-split, head depression over 20% of the surface, dislocated neck (no contact), open, vascular injury, floating shoulder; tuberosity displacement over 1 cm', 'Open, articular surface displaced over 30°, tuberosity over 1 cm. Similar; Rockwood adds head depression over 20% and head-split'],
+        ['Greater tuberosity', 'Over 1 cm impinges and weakens. Authors do not consider surgery unless the tuberosity sits 10 to 15 mm above the head level; one series used under 5 mm for nonoperative', 'Over 1 cm. Handbook uses 5 to 10 mm (5 mm if displaced up)'],
+        ['Does surgery beat a sling?', 'PROFHER (250 patients, displaced surgical neck fractures): no clinically relevant difference at 2 and 5 years. The trial excluded fracture-dislocations, isolated tuberosity fractures and fractures the surgeon wanted to operate. Cochrane review: surgery gives no better outcome at 1 and 2 years', 'Most can be treated without surgery. Same'],
+        ['Plate position', 'Plate flat on the lateral humerus, top at least 5 mm below the greater tuberosity; low locking screws support the calcar', '5 to 8 mm below the tip; calcar screw. Same'],
+        ['Nail', 'Indicated mainly for displaced surgical neck fractures without tuberosity involvement; seat the nail 5 to 10 mm below the articular surface and use head screws 5 mm shorter than measured', 'Not on this page'],
+        ['Elderly displaced', 'Hemiarthroplasty limited by tuberosity failure in the elderly; reverse shoulder replacement increasingly used', 'Hemiarthroplasty or reverse. Rockwood leans to reverse']
+      ], RG10_CH(36, 'Proximal Humeral Fractures', 'Antonio M. Foruria, Natalia Martinez-Catalan, and Joaquin Sanchez-Sotelo')),
+      warn('Not compared: Rockwood tabulates the Hertel and Mayo FJD systems as well; this page uses Neer only.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c9'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Share of fractures', '4% to 5% of all fractures; 85% nondisplaced; 2:1 female', '5% of adult fractures; most stable'],
@@ -143,8 +156,8 @@ export const traumaHumeralShaft = pack({
   id: 'trauma-humeral-shaft-guide', title: 'Humeral Shaft Fracture: Brace First, Check the Radial Nerve', place: 'traumaHumerus', updated: '2026-12-24',
   summary: 'Radial nerve and Holstein-Lewis, U-slab, hanging cast, Sarmiento brace, when to plate or nail, posterior and anterolateral approaches, follow-up',
   aliases: ['humeral shaft fracture', 'humerus shaft', 'Holstein-Lewis', 'radial nerve palsy', 'functional brace', 'Sarmiento brace', 'hanging cast', 'U-slab', 'humerus plating', 'humerus nail', 'spiral groove', 'wrist drop', 'long head of biceps rupture', 'Popeye sign'],
-  badges: ['McRae ch. 9'],
-  basis: 'McRae 4e ch. 9 (Humerus: humeral shaft fractures)',
+  badges: ['Rockwood ch. 37', 'McRae ch. 9'],
+  basis: 'McRae 4e ch. 9 (Humerus: humeral shaft fractures). Cross-checked against Rockwood and Green 10e ch. 37 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Most heal in a brace in about 9 weeks. Test the radial nerve before anything else.',
   stats: [
     ['10%', 'Radial nerve injured overall', 'warn', 'McRae ch. 9.'],
@@ -182,8 +195,8 @@ export const traumaHumeralShaft = pack({
     ['Posterior approach without finding the radial nerve', 'It runs with the profunda artery in the spiral groove.', 'Identify and protect it before splitting the medial head (McRae ch. 9).']
   ],
   from: 'McRae 4e ch. 9.',
-  refs: ['mcrae4-c9'],
-  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 9 and Handbook of Fractures 6e ch. 16 were used; differences are in the last section.'],
+  refs: ['rg10-ch37', 'koval-hof6', 'mcrae4-c9'],
+  verify: ['ATLS is not among our sources.', 'McRae 4e ch. 9 and Handbook of Fractures 6e ch. 16 were used; differences are in the last section.', 'Rockwood and Green 10e ch. 37 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'first', title: 'Emergency department and immobilisation', refs: ['mcrae4-c9'], blocks: [
       quickFig('tr-hs-immob', 'Humeral shaft immobilisation: A, U-slab. B, hanging cast. C, functional brace.', C('9.19', '175')),
@@ -236,6 +249,17 @@ export const traumaHumeralShaft = pack({
         ['Malunion', 'Usually functionally irrelevant']
       ], 'Courtesy: McRae 4e ch. 9, Complications.'),
       p('Long head of biceps rupture: attritional in the elderly (often relieves pain) or traumatic in weight-lifters. The Popeye sign is a bulging muscle belly in the mid-arm. Check the distal biceps insertion and test for a subscapularis tear (belly press). Collar and cuff for comfort (McRae ch. 9).')
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch37', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Radial nerve', 'Palsy in 10% to 12% of closed shaft fractures. Expectant treatment is preferred to early exploration; a primary palsy in a closed fracture is not on its own an indication for surgery. EMG at about 6 weeks if still present', '10% overall, most recover in 3 to 4 months. Same'],
+        ['Acceptable alignment', 'Angulation 20° or less, malrotation 30° or less, shortening 3 cm or less, some bone contact; Rockwood says all these numbers are "highly debatable"', 'Up to 30° in any direction and 3 cm. Rockwood gives 20°, Handbook 10° anterior, 25° varus, 10° valgus'],
+        ['Strong indication for brace', 'Acute, closed, isolated fracture in a cooperative, walking patient with acceptable alignment', 'Most heal in a brace. Same'],
+        ['Contraindications to brace', 'Open fracture, significant vascular injury, pathological or ununited fracture; relative: multiple injuries, other injury to the same arm, nerve deficit that is increasing, bilateral fractures, need for early weight bearing', 'Surgery for open, multiple trauma, vascular, severe displacement, segmental, intra-articular. Similar'],
+        ['Union', 'Overall union 94.5% with a brace; non-union 15.4% in AO type A (transverse) fractures; risk factors: proximal third, wide gap, no bridging callus at 6 weeks', 'About 90%, union about 9 weeks. Rockwood warns of higher non-union in transverse fractures'],
+        ['Temporary splint', 'Velpeau, U-slab, hanging cast; replace the U-slab with a functional brace as soon as possible; sling meanwhile to stop elbow movement', 'U-slab, hanging cast, then brace at 2 weeks. Same']
+      ], RG10_CH(37, 'Humeral Shaft Fractures', 'Dominique M. Rouleau, Claire Bastard, Rocio Branes, and Julien Chapleau')),
+      warn('Not compared: Plate against nail choice: Rockwood chapter 37 discusses it at length; the numbers were not compared here.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c9'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [

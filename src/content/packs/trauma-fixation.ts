@@ -49,7 +49,7 @@ export const traumaFixStability = pack({
   ],
   from: 'McRae 4e ch. 5.',
   refs: ['mcrae4-c5'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. AO Principles 3e and Rockwood ch. 10 to 12 were not read for this page, so no second opinion is shown.', 'McRae gives no fracture gap size in millimetres and no fixed rule for choosing between a nail and a plate; the choice table below only restates its text.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. AO Principles 3e and Rockwood ch. 10 to 12 were not read for this page, so no second opinion is shown.', 'McRae gives no fracture gap size in millimetres and no fixed rule for choosing between a nail and a plate; the choice table below only restates its text.'],
   parts: [
     { id: 'reduce', title: 'Reduce: open or closed', refs: ['mcrae4-c5'], blocks: [
       facts(
@@ -153,7 +153,7 @@ export const traumaFixScrews = pack({
   ],
   from: 'McRae 4e ch. 5.',
   refs: ['mcrae4-c5'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. Table 5.1 shows common AO set sizes; other manufacturers may differ and the pilot hole values for the compact and small sets were read from the table image, which is shown on the page.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. Table 5.1 shows common AO set sizes; other manufacturers may differ and the pilot hole values for the compact and small sets were read from the table image, which is shown on the page.'],
   parts: [
     { id: 'anatomy', title: 'Anatomy and types', refs: ['mcrae4-c5'], blocks: [
       quickFig('tr-fx-cortscrew', 'Cortical screw: head (hexagon or star socket), shaft, thread, pitch, core and outer diameter, tip, region of purchase.', S('5.5', '87')),
@@ -235,7 +235,7 @@ export const traumaFixPlates = pack({
   ],
   from: 'McRae 4e ch. 5.',
   refs: ['mcrae4-c5'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. The 1 to 2 mm pre-bend and the cortex counts (six upper limb, eight lower limb) are the text values; other sources may differ.', 'Locking plates: McRae gives no screw spacing or working length numbers.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. The 1 to 2 mm pre-bend and the cortex counts (six upper limb, eight lower limb) are the text values; other sources may differ.', 'Locking plates: McRae gives no screw spacing or working length numbers.'],
   parts: [
     { id: 'functions', title: 'The four jobs of a plate', refs: ['mcrae4-c5'], blocks: [
       quickFig('tr-fx-platefunc', 'Four plate functions: neutralisation (fibula), compression (radius and ulna), buttress (tibial plateau), bridging (femur).', S('5.9', '90')),
@@ -346,7 +346,7 @@ export const traumaFixNails = pack({
   ],
   from: 'McRae 4e ch. 5.',
   refs: ['mcrae4-c5'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 5 only. Nail entry points and nail technique for each bone are on the bone pages, not here.', 'McRae gives no wire gauge and no pin sizes for external fixators.'],
+  verify: ['This page was not cross-checked against Rockwood and Green 10e (relevant chapters 10 to 12); McRae is the main source here and no Rockwood number was compared.', 'ATLS is not among our sources.', 'McRae ch. 5 only. Nail entry points and nail technique for each bone are on the bone pages, not here.', 'McRae gives no wire gauge and no pin sizes for external fixators.'],
   parts: [
     { id: 'nails', title: 'Intramedullary nails', refs: ['mcrae4-c5'], blocks: [
       quickFig('tr-fx-nailrigid', 'Factors affecting nail rigidity: solid, thick walled, contoured, thin wall.', S('5.25', '100')),

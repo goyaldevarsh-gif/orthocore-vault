@@ -1,5 +1,5 @@
-import { KOVAL_CH, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table } from './kit';
+import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(19, 'Knee', fig, page);
 
@@ -7,8 +7,8 @@ export const traumaKneeDislocation = pack({
   id: 'trauma-knee-dislocation-guide', title: 'Knee Dislocation and Ligament Injuries', place: 'traumaKnee', updated: '2026-12-24',
   summary: 'Knee dislocation: reduce first, check the popliteal artery, Schenck classification, timing of surgery; isolated collateral, ACL and PCL injuries, tibial spine avulsion, acute meniscal tears and the locked knee',
   aliases: ['knee dislocation', 'tibiofemoral dislocation', 'popliteal artery injury', 'ABPI knee', 'Schenck', 'KD III', 'multiligament knee', 'MCL', 'LCL', 'posterolateral corner', 'ACL tear', 'PCL tear', 'Segond fracture', 'tibial spine fracture', 'Meyers McKeever', 'bucket handle', 'locked knee', 'meniscus tear', 'Pellegrini-Stieda', 'dimple sign', 'irreducible knee'],
-  badges: ['McRae ch. 19', 'Handbook ch. 34'],
-  basis: 'McRae 4e ch. 19 (Knee) and Handbook of Fractures 6e ch. 34',
+  badges: ['Rockwood ch. 61', 'McRae ch. 19', 'Handbook ch. 34'],
+  basis: 'McRae 4e ch. 19 (Knee) and Handbook of Fractures 6e ch. 34. Cross-checked against Rockwood and Green 10e ch. 61 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'A knee that was dislocated is a limb-threatening injury until the popliteal artery is cleared. Reduce, splint, check pulses again and again.',
   stats: [
     ['Up to two-thirds', 'Of complete knee dislocations have already reduced before arrival (Handbook: 20% to 50%)', 'warn', 'McRae ch. 19; Handbook ch. 34.'],
@@ -47,8 +47,8 @@ export const traumaKneeDislocation = pack({
     ['Calling a normal-looking ligament exam "sprain"', 'A knee that was dislocated can be stable in a brace and lose the diagnosis.', 'Document laxity and pulses, and review at 7 to 14 days (McRae ch. 19).']
   ],
   from: 'McRae 4e ch. 19; Handbook of Fractures 6e ch. 34.',
-  refs: ['mcrae4-c19', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 34 were used. The two sources differ on classification (McRae KD IV = fracture dislocation; Handbook has KD IV both collaterals and KD V fracture) and on timing of surgery; both are shown.'],
+  refs: ['rg10-ch61', 'koval-hof6', 'mcrae4-c19'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 34 were used. The two sources differ on classification (McRae KD IV = fracture dislocation; Handbook has KD IV both collaterals and KD V fracture) and on timing of surgery; both are shown.', 'Rockwood and Green 10e ch. 61 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'anatomy', title: 'Anatomy and examination', refs: ['mcrae4-c19'], blocks: [
       fig('tr-kn-anat', 'Knee anatomy: cruciates, collaterals, menisci and extensor mechanism.', C('19.1', '421')),
@@ -113,6 +113,18 @@ export const traumaKneeDislocation = pack({
         ['Young patient with joint-line tenderness but full extension: spontaneous recovery over 2 or 3 weeks is usual; MRI if uncertain.', 'McRae ch. 19, non-operative.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch61', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Popliteal artery injury', 'Historically thought 7% to 40%; more recent studies 7% to 15%', '20% to 60% (Handbook). Rockwood gives a lower, more recent figure'],
+        ['Screening', 'Ankle-brachial index in every presumed or documented knee dislocation: normal 0.91 to 1.3; under 0.90 needs further imaging; ABI over 0.9 has 100% negative predictive value for a major arterial lesion. If over 0.9, serial pulse checks at admission, 4 to 6 hours, 24 and 48 hours; if under 0.9, CT angiogram (near 100% sensitivity and specificity). Compare with the other leg in older patients', 'ABPI under 0.9 abnormal; admit for review. Same cut-off; Rockwood adds the serial exam schedule'],
+        ['Peroneal nerve', 'Complete palsy: only 38% recovered antigravity dorsiflexion against 83% for partial palsy; 38.4% of complete palsies recovered function in a systematic review', '10% to 35% injured (Handbook); recovery not given'],
+        ['Open dislocation', 'Between 5% and 17% of knee dislocations are open; irrigate and debride as well as stabilise', 'Not stated'],
+        ['Classification', 'Schenck (KD I to V by which ligaments are torn, with MRI); some doubt its reliability', 'Not used on this page'],
+        ['Immobilisation if non-operative', 'Full extension in a long-leg cylinder cast or splint for at least 3 weeks, up to 6 weeks; not longer than 6 weeks; the older 8 to 12 weeks is historical', 'Splint in 30° flexion (McRae). Handbook: extension for 6 weeks only for unsuitable patients'],
+        ['Timing of surgery', 'Controversial: one review favours early surgery, another found more arthrofibrosis; a 2022 meta-analysis found no difference in motion or function, but more chondral and meniscal injury when delayed. PLC injuries reconstructed within 2 to 3 weeks (consensus)', 'Within 1 to 2 weeks or staged at 8 to 12 weeks. Same range']
+      ], RG10_CH(61, 'Knee Dislocations', 'James P. Stannard and Jarod A. Richards')),
+      warn('Not compared: MCL, ACL and PCL isolated injury pages are in the sports and arthroscopy tracks; this page keeps the dislocation only.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c19'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Spontaneous reduction', '20% to 50%', 'Up to two thirds'],
@@ -130,8 +142,8 @@ export const traumaExtensorMechanism = pack({
   id: 'trauma-extensor-mechanism-guide', title: 'Quadriceps and Patellar Tendon Rupture', place: 'traumaKnee', updated: '2026-12-24',
   summary: 'Extensor mechanism rupture: quadriceps tendon over 40, patellar tendon under 40, straight leg raise, Insall-Salvati ratio, ultrasound, repair through patellar tunnels, brace and weight-bearing',
   aliases: ['quadriceps tendon rupture', 'patellar tendon rupture', 'extensor mechanism', 'cannot straight leg raise', 'patella alta', 'patella baja', 'Insall Salvati', 'Krackow', 'Hughson', 'protection wire', 'tibial tuberosity avulsion', 'Osgood Schlatter', 'ciprofloxacin tendon'],
-  badges: ['McRae ch. 19', 'Handbook ch. 35'],
-  basis: 'McRae 4e ch. 19 (Quadriceps and patellar tendon ruptures) and Handbook of Fractures 6e ch. 35',
+  badges: ['Rockwood ch. 60', 'McRae ch. 19', 'Handbook ch. 35'],
+  basis: 'McRae 4e ch. 19 (Quadriceps and patellar tendon ruptures) and Handbook of Fractures 6e ch. 35. Cross-checked against Rockwood and Green 10e ch. 60 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Cannot straight-leg raise after a stumble means a ruptured extensor mechanism until proved otherwise. Repair complete tears, and do not over-tighten.',
   stats: [
     ['Over 40', 'Quadriceps tendon age group, rupture about 2 cm above the patella', 'info', 'McRae ch. 19, Fig. 19.18.'],
@@ -170,15 +182,15 @@ export const traumaExtensorMechanism = pack({
     ['Skipping ultrasound when plain films are normal', 'Radiographs miss soft-tissue ruptures.', 'Ultrasound is more sensitive (McRae ch. 19).']
   ],
   from: 'McRae 4e ch. 19; Handbook of Fractures 6e ch. 35.',
-  refs: ['mcrae4-c19', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 35 were used. They disagree on hinged braces: McRae uses a hinged brace limited to 30°, the Handbook says hinged braces are not indicated for extensor injuries. Both are shown.'],
+  refs: ['rg10-ch60', 'koval-hof6', 'mcrae4-c19'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 35 were used. They disagree on hinged braces: McRae uses a hinged brace limited to 30°, the Handbook says hinged braces are not indicated for extensor injuries. Both are shown.', 'Rockwood and Green 10e ch. 60 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'assess', title: 'Assess', refs: ['mcrae4-c19'], blocks: [
       quickFig('tr-kn-extensor', 'Extensor mechanism injuries by site and age.', C('19.18', '438')),
       fig('tr-kn-screen', 'Screening movements: straight leg raise, extension to 0°, flexion to 140°.', C('19.4', '424')),
       facts(
         ['Quadriceps tendon ruptures about 2 cm above the patella in degenerative tendon in people over 40; the patellar tendon ruptures in under-forties.', 'McRae ch. 19.'],
-        ['Insall-Salvati ratio: patellar tendon length divided by patellar length; normal 0.8 to 1.2. Under 0.8 is patella alta (suggests patellar tendon rupture); over 1.2 patella baja (late after tendon injury or surgery).', 'McRae ch. 19; Handbook ch. 35 (Handbook defines the ratio the other way round for patella alta).'],
+        ['Ratio as McRae gives it: patellar length divided by patellar tendon length; normal 0.8 to 1.2. Under 0.8 is patella alta (suggests patellar tendon rupture); over 1.2 patella baja. Rockwood gives normal 1.02 with under 1 as alta, the same direction. The classic Insall-Salvati ratio is tendon length divided by patellar length, which turns these cut-offs round, so check which definition a source uses.', 'McRae ch. 19; Rockwood and Green 10e ch. 60; Handbook ch. 35.'],
         ['If a defect is present but extension is possible, the retinacula are intact; no extension means both tendon and retinacula torn.', 'Handbook ch. 35, quadriceps tendon.']
       )
     ] },
@@ -201,6 +213,15 @@ export const traumaExtensorMechanism = pack({
         ['Handbook: repair close to the articular surface to avoid tilting; suture anchors or bone tunnels; complications are rerupture, quadriceps weakness, loss of flexion and infection.', 'Handbook ch. 35.']
       )
     ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch60', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Insall-Salvati ratio', 'Rockwood compares the height of the patella to the length of the patellar tendon: normal 1.02 ± 0.13; under 1 suggests patella alta and disruption of the patellar tendon; over 1 patella baja and quadriceps tendon disruption', 'Page now follows Rockwood and McRae: patella length divided by tendon length; McRae uses 0.8 to 1.2 with under 0.8 alta. The classic Insall-Salvati method divides tendon length by patella length, which turns the thresholds round'],
+        ['Screening', 'Straight leg raise and active extension; MRI is the usual imaging for suspected extensor injury', 'Straight leg raise and ultrasound. Same'],
+        ['Age', 'Not given in the part searched', 'Quadriceps over 40, patellar under 40 (McRae and Handbook)'],
+        ['Brace after repair', 'Rockwood chapter 60 does not give a specific protocol in the text we searched', 'Hinged brace 0 to 30° for 8 weeks (McRae); knee immobiliser 5 to 6 weeks (Handbook)']
+      ], RG10_CH(60, 'Patellar Fractures and Dislocations and Extensor Mechanism Injuries', 'Philip K. Lim, Christen E. Chalmers, and John A. Scolaro')),
+      warn('Not compared: Repair technique and brace protocol stay with McRae and the Handbook; they are not set out in the Rockwood chapter text we searched. The Insall-Salvati wording on the page was corrected to match the sources.')
+    ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c19'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
         ['Age', 'Quadriceps over 40; patellar under 40', 'Same'],
@@ -217,8 +238,8 @@ export const traumaPatella = pack({
   id: 'trauma-patella-guide', title: 'Patellar Fracture and Patellar Dislocation', place: 'traumaKnee', updated: '2026-12-24',
   summary: 'Patellar fracture: classification, tension band wire, screws, plate, partial or total patellectomy; patellar dislocation: reduction, bracing, MPFL, Q angle, Insall-Salvati',
   aliases: ['patella fracture', 'patellar fracture', 'tension band patella', 'patellectomy', 'bipartite patella', 'patellar dislocation', 'MPFL', 'Q angle', 'skyline view', 'Merchant', 'osteochondral fragment', 'recurrent patellar instability', 'TT-TG', 'apprehension test', 'knee extension splint'],
-  badges: ['McRae ch. 19', 'Handbook ch. 35'],
-  basis: 'McRae 4e ch. 19 (Patellar fractures, Patellar dislocation) and Handbook of Fractures 6e ch. 35',
+  badges: ['Rockwood ch. 60', 'McRae ch. 19', 'Handbook ch. 35'],
+  basis: 'McRae 4e ch. 19 (Patellar fractures, Patellar dislocation) and Handbook of Fractures 6e ch. 35. Cross-checked against Rockwood and Green 10e ch. 60 and the Handbook of Fractures 6e (see the cross-check sections)',
   tagline: 'Fix a displaced patella to restore the joint surface and the extensor lever. Treat a first dislocation without surgery unless there is a loose body.',
   stats: [
     ['Over 2 mm', 'Articular step: operate (Handbook; displacement over 3 mm)', 'op', 'Handbook ch. 35, operative.'],
@@ -257,8 +278,8 @@ export const traumaPatella = pack({
     ['Treating an extension lag as a sprain', 'Loss of active extension means the extensor mechanism or the fracture needs repair.', 'Test the straight leg raise and aspirate if painful (McRae ch. 19; Handbook ch. 35).']
   ],
   from: 'McRae 4e ch. 19; Handbook of Fractures 6e ch. 35.',
-  refs: ['mcrae4-c19', 'koval-hof6'],
-  verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 35 were used. They differ on hinged bracing and on how long to protect a dislocated patella; both are shown.'],
+  refs: ['rg10-ch60', 'koval-hof6', 'mcrae4-c19'],
+  verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 35 were used. They differ on hinged bracing and on how long to protect a dislocated patella; both are shown.', 'Rockwood and Green 10e ch. 60 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'fracture', title: 'Patellar fracture', refs: ['mcrae4-c19', 'koval-hof6'], blocks: [
       quickFig('tr-kn-ptypes', 'Patellar fracture types: undisplaced, transverse, lower pole, stellate, vertical, osteochondral.', C('19.21', '440')),
@@ -294,6 +315,17 @@ export const traumaPatella = pack({
         ['MPFL reconstruction is now favoured over repair because repair fails more often; reconstruction is indicated after a second dislocation.', 'Handbook ch. 35.'],
         ['Redislocation is more likely under age 20.', 'Handbook ch. 35, complications.']
       )
+    ] },
+    { id: 'rockwood', title: 'Cross-check: Rockwood and Green 10e', refs: ['rg10-ch60', 'koval-hof6'], blocks: [
+      table('Rockwood and Green against this page', ['Point', 'Rockwood and Green 10e', 'This page (McRae)'], [
+        ['Displaced fracture', 'Fragment separation over 3 mm or articular incongruity over 2 mm defines displaced; the degree of comminution is usually underestimated on plain films, so CT can help', 'Operate if gap over 3 mm or step over 2 mm (Handbook). Same'],
+        ['Non-operative', 'Intact extensor mechanism, vertical fractures, minimal articular displacement (under 3 mm), or patients unfit for anaesthesia', 'Undisplaced, intact extension. Same'],
+        ['Operative options', 'ORIF (tension band wire, cannulated-screw tension band, or plates and screws), partial patellectomy with soft-tissue repair, or total patellectomy. Plate and screw constructs are supported for comminuted patterns; tension band wiring has a high success rate', 'Tension band wire, screws, plate, partial or total patellectomy. Same'],
+        ['Total patellectomy', 'High patient dissatisfaction, reduced quadriceps strength, residual pain and functional disability; partial patellectomy remains an option in some circumstances', 'Quadriceps peak torque falls by 50% (Handbook). Same direction'],
+        ['Vertical fracture', 'About 20% of patellar fractures; usually lateral facet; a bipartite patella is smooth-edged and superolateral', 'Bipartite about 8% bilateral. Same pattern'],
+        ['Occult open fracture', 'A laceration over the patella may communicate with the joint: 150 mL saline load test', 'Not on this page']
+      ], RG10_CH(60, 'Patellar Fractures and Dislocations and Extensor Mechanism Injuries', 'Philip K. Lim, Christen E. Chalmers, and John A. Scolaro')),
+      warn('Not compared: Patellar dislocation (MPFL, brace, rehabilitation) is covered in the second half of chapter 60 and was not compared line by line.')
     ] },
     { id: 'koval', title: 'Cross-check: Handbook of Fractures 6e', refs: ['koval-hof6', 'mcrae4-c19'], blocks: [
       table('Handbook of Fractures against McRae', ['Point', 'Handbook of Fractures', 'McRae'], [
