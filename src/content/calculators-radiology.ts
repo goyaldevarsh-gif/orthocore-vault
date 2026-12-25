@@ -112,7 +112,24 @@ export const wristRows: Row[] = [
     judge: (x) => (x > 2 ? warn('Positive by more than 2 mm: ulnar impaction syndrome and TFCC tears are associated.') : x < -2 ? warn('Negative by more than 2 mm: Kienböck disease and scapholunate injury are associated.') : ok('Within 2 mm of neutral (mean about +0.3 to +0.7 mm).')) }
 ];
 
+export const childHipRows: Row[] = [
+  { id: 'ai', label: 'Acetabular index (AP pelvis, child)', unit: '°', step: 1, hint: 'Angle between Hilgenreiner’s line and the line from the triradiate cartilage to the lateral edge of the bony roof.',
+    judge: (x) => (x > 35 ? op('Above 35° suggests acetabular dysplasia.') : ok('Not above 35°. Normal falls with age: 27.5° newborn, 20.8° at 1 year, 14.5° at 3 to 7 years, 10° at 7 to 15 years, so judge it against the child’s age.')) },
+  { id: 'alpha', label: 'Alpha angle (Graf ultrasound)', unit: '°', step: 1, hint: 'Iliac line against the line tangent to the bony acetabular roof.',
+    judge: (x) => (x < 50 ? op('Below 50° implies deficient acetabular development at any age.') : x < 60 ? warn('Between 50 and 60°: a shallow acetabulum. In a baby under 3 months it may be immaturity: repeat the scan.') : ok('60° or more is normal.')) },
+  { id: 'mp', label: 'Migration percentage (Reimers)', unit: '%', step: 1, hint: 'Femoral head lateral to Perkin’s line as a percentage of head width. AP pelvis.',
+    judge: (x) => (x >= 33 ? op('33% or more is subluxation (33 to 100%).') : x > 20 ? op('Above 20% is considered abnormal.') : ok('Up to 20% is within the normal range (12% average at 3 to 14 years; 0% under 3 years).')) },
+  { id: 'fhc', label: 'Femoral head coverage (AP pelvis)', unit: '%', step: 1, hint: 'Width of the femoral head medial to Perkin’s line divided by the head width.',
+    judge: (x) => (x < 70 ? op('Below 70% is abnormal.') : x < 80 ? warn('70 to 80%: normal in older series, below the 80% lower limit of Wiig 2002.') : ok('80% or more.')) }
+];
+
 export const RADIOLOGY_CALCULATORS: Calculator[] = [
+  rangeCalc({
+    id: 'rad-child-hip-check', title: 'Child hip: acetabular index, alpha angle, migration and coverage', sub: 'For developmental dysplasia and the spastic or Perthes hip', topic: 'rad-child-hip-guide', rows: childHipRows,
+    refs: ['rad-meas-11'], caveat: 'Needs an AP pelvis with no rotation or tilt, or a correct Graf scan. Normal values change with age, and the acetabular index and centre-edge angle need an age table.',
+    check: ['Read in Measurements ch. 11 (pdf = printed + 8): acetabular index 11.4 (27.5° newborn to 10° at 7 to 15 years; over 35° suggests dysplasia), alpha angle 11.7 (60° or more normal, under 50° abnormal), migration percentage 11.11 (normal 0% under 3 years, 12% [0 to 20%] at 3 to 14 years; over 20% abnormal; 33 to 100% subluxation), femoral head coverage 11.12 (70 to 80% normal, under 70% abnormal; lower limit 80% in Wiig).'],
+    figures: [{ src: 'figures/rad-hip-ai.webp', caption: 'Acetabular index: Hilgenreiner’s line (H) and the line along the acetabular roof.', credit: MEASURE_FIG('11.8', '436') }]
+  }),
   rangeCalc({
     id: 'rad-wrist-check', title: 'Wrist films: carpal angles, gap, radius and ulnar variance', sub: 'Scapholunate gap and angle, carpal height ratio, radial inclination, radial length, palmar tilt, ulnar variance', topic: 'rad-wrist-measures-guide', rows: wristRows,
     refs: ['rad-meas-10'], caveat: 'Needs a true neutral PA and a true lateral. Rotation and flexion change every number. Compare with the other wrist when you can.',
