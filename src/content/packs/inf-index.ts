@@ -1,0 +1,8 @@
+import type { Pack } from './kit';
+import { infPrinciples, infSampling } from './inf-found';
+import { infAho, infSubacute, infChronicOm } from './inf-osteomyelitis';
+import { infPaedsSa, infAdultSa } from './inf-joint';
+import { infTbJoint } from './inf-tb';
+
+/** Infection pages. Add new packs here (kept apart from index.ts so parallel threads do not collide). */
+export const INFECTION_PACKS: Pack[] = [infPrinciples, infSampling, infAho, infSubacute, infChronicOm, infPaedsSa, infAdultSa, infTbJoint];

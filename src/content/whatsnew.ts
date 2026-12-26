@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'inf-b1', date: '2026-12-26', kind: 'New topic', title: 'New track: Infection', text: 'How bone and joint infection starts, samples and markers before antibiotics, acute, subacute and chronic osteomyelitis, septic arthritis in children and adults, and TB of bone and joint. Includes Cierny staging and a samples-before-antibiotics checklist. From Apley ch. 2, the paediatric infection chapters and the ICMR TB workflow.', topic: 'inf-principles-guide' },
   { id: 'learner-1225', date: '2026-12-25', kind: 'App', title: 'Operations now step by step', text: 'The tibial tray page is rewritten for a first-time learner (cut depth, slope, size, direction, order). Trauma and arthroscopy technique pages now have a numbered step list from Rockwood and AANA, and adductor strain has examine, rehab and return-to-play steps.', topic: 'tka-component-rotation' },
   { id: 'numcheck-1225d', date: '2026-12-25', kind: 'App', title: 'Acetabulum and scaphoid numbers checked', text: 'Posterior wall size and roof arc limits now carry the Rockwood caution, and scaphoid union times show the Handbook range beside McRae.' },
   { id: 'numcheck-1225c', date: '2026-12-25', kind: 'App', title: 'Knee dislocation and humeral shaft numbers checked', text: 'Knee dislocation artery and nerve injury rates and the humeral shaft angulation and shortening limits now show Rockwood beside the Handbook and McRae.' },

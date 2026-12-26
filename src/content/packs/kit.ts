@@ -130,6 +130,11 @@ const PLACE = {
   sportsOnfield: ['Concussion and On-Field Emergencies / Recognise and act', 'Sports'],
   sportsInject: ['Injections and Medicines / Choose and evidence', 'Sports'],
   sportsRehab: ['Return to Play and Rehab / Joint-wise rehab and criteria', 'Sports'],
+  infFound: ['Foundations / Principles and sampling', 'Infection'],
+  infChildren: ['Children / Bone and joint infection in children', 'Infection'],
+  infAdult: ['Septic Arthritis in Adults / Native joint', 'Infection'],
+  infOm: ['Osteomyelitis / Acute, subacute and chronic', 'Infection'],
+  infTb: ['TB of Bone and Joint / Joint tuberculosis', 'Infection'],
   mbdBasics: ['Bone Biology and Investigation / Regulation and tests', 'Metabolic'],
   mbdOsteoporosis: ['Osteoporosis and Fragility Fracture / Osteoporosis', 'Metabolic'],
   mbdSpa: ['Spondyloarthritis, Juvenile and Connective Tissue Disease / Spondyloarthritis and psoriatic arthritis', 'Metabolic'],
@@ -201,7 +206,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Radiology' ? 'radiology-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections
