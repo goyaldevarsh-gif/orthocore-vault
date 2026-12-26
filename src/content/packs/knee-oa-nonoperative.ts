@@ -46,6 +46,7 @@ export const kneeOaNonoperative = pack({
   refs: ['aaos-knee-oa-2021', 'nice-ng226', 'insall-6e-ch120', 'aaos-knee-surgical-2022'],
   verify: [
     'AAOS and NICE disagree on paracetamol, braces, acupuncture, TENS and manual therapy. Both are shown and not merged.',
+    'The two injection photographs are from an open-access trial (Chavez-Chiang 2011, 83 knees). It compared the bent-knee anterolateral approach with the lateral mid-patellar approach and found equivalent outcomes. It was a single-centre study of non-effusive knees.',
     'Pain settling by the next morning is a common physiotherapy rule. We did not find it in the opened books.',
     'Exercise doses (sets and days) are our practical summary. The guidelines do not fix a dose.',
     'The gap before a knee replacement after a steroid injection is covered in the pre-OT page. Units differ.',
@@ -59,7 +60,7 @@ export const kneeOaNonoperative = pack({
         ['Exercise', 'Quadriceps, hip and calf. Plus walking, cycling or water.', 'Muscle is a shock absorber. Aerobic work lowers pain through the brain as well.'],
         ['Weight', 'Agree on 5% first.', 'Diet with exercise worked better than either alone (IDEA trial, in Insall & Scott).'],
         ['Gel, then tablet', 'NSAID gel for the knee. Then a tablet for a short time with a stomach protector.', 'Check kidneys, stomach, heart and blood thinners first.'],
-        ['Take load off', 'Stick in the opposite hand. Soft shoes. Chair, not floor, for a while.', 'Deep bending gives the highest pressure behind the patella.'],
+        ['Take load off', 'Stick in the opposite hand. Soft shoes. Chair, not floor, for a while.', 'Deep bending gives the highest pressure posterior to the patella.'],
         ['Injection', 'Steroid for a flare, so that exercise can start.', 'Use the weeks of relief to build muscle.'],
         ['Review', 'After 6 to 12 weeks. Better, same or worse?', 'If it is worse in spite of good care, talk about surgery.']
       ),
@@ -129,6 +130,8 @@ export const kneeOaNonoperative = pack({
         ['Inject slowly', 'It must flow without force.', 'Resistance means that the needle is in fat or tendon.'],
         ['Warn', 'More pain for a day is possible. Sugar may rise. Fever or a hot knee: come back at once.']
       ),
+      fig('pmc-injection-knee-landmarks', 'Mark the landmarks first: patella (P), patellar tendon (PT), lateral femoral condyle (LF), lateral tibial plateau (LTP) and vastus lateralis (VL). T is the target for the bent-knee anterolateral approach.', 'Courtesy: Chavez-Chiang CE et al., Sports Med Arthrosc Rehabil Ther Technol 2011;3:6 (BMC, CC BY), Figure 1.'),
+      fig('pmc-injection-knee-bent-anterolateral', 'Bent-knee anterolateral approach on a model: the needle passes beside the patellar tendon towards the medial femoral condyle. In the trial it gave the same pain relief as the standard lateral mid-patellar approach, which is done with the knee straight like the steps above.', 'Courtesy: Chavez-Chiang CE et al., Sports Med Arthrosc Rehabil Ther Technol 2011;3:6 (BMC, CC BY), Figure 3.'),
       warn('A knee replacement is planned soon? No steroid injection now. Ask first.')
     ], more: [facts(['The injection steps are routine clinical teaching.', 'The books that we opened discuss the effect, not each step of the needle.']), link('/topic/preop-evaluation-guide', 'Pre-OT evaluation', 'How long to wait after an injection')] },
     { id: 'next', title: 'When to move on', refs: ['aaos-knee-oa-2021', 'aaos-knee-surgical-2022'], blocks: [

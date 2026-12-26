@@ -52,3 +52,11 @@ Search checked with about 100 real queries; 27 are now regression tests in `src/
 Known weak spots, not fixed: "pie crusting" still ranks the Commandments page first; "recurvatum" lands on Instability and Dislocation first (it does cover it). Gap balancing and non-operative OA pages have few figures (5 and 2): look for sourced figures when time allows.
 
 Next: topic 16 (Tourniquet, cementing, fixation and closure), then 17 to 30 on the 10 AM IST run.
+
+
+## Day 1 closure (topics 1 to 15), 2026-12-26
+- Figures added: Insall 151.4/151.5 on Gap balancing; two open-access (CC BY) injection photos on Knee OA without surgery (Chavez-Chiang 2011).
+- Point 11: front/back replaced by anterior/posterior (and posteromedial/posterolateral) in the 15 pages; why.ts key updated with the sentence.
+- Point 10: search rows added (pie crusting, recurvatum, extensor lag); all in top 4.
+- Accuracy pre-check for topic 16 (cementing/closure) already matched. For 17 to 20 unmatched numbers to examine first: tkr-robotics (10.5 min, 3.2 mm), tkr-complications (wet 5 to 7 days, skin under 4 cm), tkr-postop-xray (26 to 28 mm, 2 mm).
+- NEXT RUN: topic 16 (tkr-cementing-closure).

@@ -17,7 +17,7 @@ export const kneeXray = pack({
   look: ['Joint space, osteophytes, sclerosis, cysts, then alignment.', 'Bone loss, old metal, bowing of the shafts.'],
   act: [
     ['Before a TKR ask for four films: standing AP, lateral, skyline, and a long-leg film.', 'Each one answers a different question: cartilage, slope and patellar height, patellofemoral joint, and the axis of the whole limb.'],
-    ['AP looks better than the pain? Ask for a standing view with the knee bent 45 degrees.', 'Cartilage often wears first at the back of the condyle. That part touches the tibia only when the knee is bent.'],
+    ['AP looks better than the pain? Ask for a standing view with the knee bent 45 degrees.', 'Cartilage often wears first at the posterior condyle. That part touches the tibia only when the knee is bent.'],
     ['Compare the film with the finger of the patient.', 'Pain on the medial side with a lateral problem on the film means that you have not found the cause yet.']
   ],
   flags: [
@@ -27,14 +27,14 @@ export const kneeXray = pack({
   numbers: ['Normal tibiofemoral angle: 6 to 7 degrees of valgus.', 'Sulcus angle: normal under 145 degrees. A larger angle means a shallow groove.'],
   key: [
     ['A supine film can hide severe arthritis.', 'Without load, the bones separate and the lost cartilage does not show.'],
-    ['On a lateral film the medial plateau is square at the back. The lateral plateau is round.', 'It tells you which side is worn, broken or tilted.'],
+    ['On a lateral film the medial plateau is square posteriorly. The lateral plateau is round.', 'It tells you which side is worn, broken or tilted.'],
     ['The long-leg film shows what the short film cannot: bowing, old fractures, and the hip.', 'A bowed femur changes the valgus angle of the cut. A stiff or worn hip changes the whole plan.'],
     ['Patellar height is a ratio, not a distance.', 'A ratio cancels out the magnification of the film and the size of the patient.'],
     ['Rotation of the leg can fake a deformity.', 'If the patella does not point forward, a bent knee looks like varus or valgus. Repeat the film.'],
     ['MRI is not needed to diagnose osteoarthritis or to plan a routine knee replacement.', 'It shows many changes that are common at that age and do not change the plan.']
   ],
   glance: [
-    cards('Four films, four questions', ['ScanLine', 'Standing AP', 'How much cartilage is left?', 'op'], ['ScanLine', 'Lateral', 'Slope, patellar height, osteophytes at the back.', 'info'], ['ScanLine', 'Skyline', 'Is the patella central?', 'info'], ['Ruler', 'Long leg', 'Where does the weight go?', 'warn']),
+    cards('Four films, four questions', ['ScanLine', 'Standing AP', 'How much cartilage is left?', 'op'], ['ScanLine', 'Lateral', 'Slope, patellar height, osteophytes posteriorly.', 'info'], ['ScanLine', 'Skyline', 'Is the patella central?', 'info'], ['Ruler', 'Long leg', 'Where does the weight go?', 'warn']),
     sequence('Read in this order', 'Name, side, standing or not', 'Patella pointing forward?', 'Joint space', 'Osteophytes, sclerosis, cysts', 'Alignment', 'Bone loss', 'Soft tissues'),
     dodont(['Ask for weight-bearing films', 'Check the rotation first', 'Look at the whole limb'], ['Judge cartilage on a supine film', 'Order an MRI for routine OA', 'Operate on the X-ray alone'])
   ],
@@ -57,7 +57,7 @@ export const kneeXray = pack({
       p('Choose the view for the question. One good standing film is worth more than five films lying down.'),
       table('The views', ['View', 'How', 'Best for'], [
         ['Standing AP', 'Weight on both legs, knees straight', 'Joint space, alignment'],
-        ['Rosenberg (standing PA)', 'Knees bent 45 degrees, beam 10 degrees downward', 'Early wear at the back of the condyles'],
+        ['Rosenberg (standing PA)', 'Knees bent 45 degrees, beam 10 degrees downward', 'Early wear at the posterior condyles'],
         ['Lateral', 'Knee bent 30 degrees', 'Slope, patellar height, effusion'],
         ['Skyline (Merchant)', 'Knees bent 45 degrees, beam 30 degrees', 'Patellofemoral joint'],
         ['Tunnel', 'Knee bent 60 degrees', 'Notch, loose bodies'],
@@ -67,7 +67,7 @@ export const kneeXray = pack({
       fig('insall-5-1', 'Standing (A) and lying down (B). Only the standing film shows the narrow medial space.', INSALL('5.1', '87')),
       fig('insall-5-6', 'Standing straight (A) shows moderate wear. Standing with the knees bent (B) shows more.', INSALL('5.6', '89')),
       fig('insall-5-4', 'Merchant view: how it is taken, and a normal result.', INSALL('5.4', '88')),
-      fig('insall-5-5', 'Tunnel view. It opens the notch and the back of the condyles.', INSALL('5.5', '89'))
+      fig('insall-5-5', 'Tunnel view. It opens the notch and the posterior condyles.', INSALL('5.5', '89'))
     ] },
     { id: 'normal', title: 'A normal knee, and normal things that fool you', blocks: [
       fig('insall-5-2', 'Normal knee. The lateral space is slightly wider than the medial one.', INSALL('5.2', '87')),
@@ -77,7 +77,7 @@ export const kneeXray = pack({
         ['The roof of the notch is a straight line on the lateral film: Blumensaat’s line.', 'With the knee bent 30 degrees, the lower tip of the patella should lie near it. A patella far above it is high.']
       ),
       table('Normal, not disease', ['Finding', 'How you know'], [
-        ['Fabella', 'Smooth round bone behind the lateral condyle'],
+        ['Fabella', 'Smooth round bone posterior to the lateral condyle'],
         ['Bipartite patella', 'Upper outer corner, smooth edges, in about 1% of people'],
         ['Dorsal defect of the patella', 'Round clear spot at the upper outer part, on the back surface'],
         ['Cyamella', 'Small bone in the popliteus tendon']
@@ -96,7 +96,7 @@ export const kneeXray = pack({
       fig('apley-20-33', 'Osteonecrosis of the medial condyle. The joint space is still there, but the bone under it has collapsed.', APLEY('20.33', '597')),
       ifthen('What the film tells the surgeon', [
         ['Tibia has moved laterally under the femur', 'Expect medial osteophytes and a stretched lateral side'],
-        ['Osteophytes at the back of the condyles', 'Remove them before you cut more distal femur'],
+        ['Osteophytes at the posterior condyles', 'Remove them before you cut more distal femur'],
         ['Deep medial defect', 'Measure it. Order an augment if needed'],
         ['Bowed femur or tibia', 'Plan a different entry point, or an extramedullary guide or navigation'],
         ['Low patella (baja)', 'Exposure will be hard']
@@ -128,11 +128,11 @@ export const kneeXray = pack({
       fig('measure-13-6', 'Joint space, measured in the middle of each side.', MEASURE('13.6', '530')),
       how(
         ['Slope: draw the axis of the tibia on the lateral film', 'Midpoints of the shaft.'],
-        ['Slope: draw a line along the medial plateau', 'Front edge to back edge.'],
-        ['Slope: measure the angle between them', 'Its difference from 90 degrees is the slope. Usually 5 to 6 degrees backward.', 'Always use the same axis. A line along the front of the bone gives a different number from a line down the middle.']
+        ['Slope: draw a line along the medial plateau', 'Anterior edge to posterior edge.'],
+        ['Slope: measure the angle between them', 'Its difference from 90 degrees is the slope. Usually 5 to 6 degrees backward.', 'Always use the same axis. A line along the anterior bone gives a different number from a line down the middle.']
       ),
       fig('measure-13-9-tibial-slope', 'Posterior tibial slope: shaft axis (a) and plateau line (b).', MEASURE('13.9', '534')),
-      facts(['More slope loosens the flexion gap.', 'The back of the tibia is cut lower, and in flexion the femur sits there.'])
+      facts(['More slope loosens the flexion gap.', 'The posterior tibia is cut lower, and in flexion the femur sits there.'])
     ] },
     { id: 'patella', title: 'Measure: patella', blocks: [
       p('Two questions. Is the patella too high or too low? Is it in the centre of its groove?'),

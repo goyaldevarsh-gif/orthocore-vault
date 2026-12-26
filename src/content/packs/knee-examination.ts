@@ -32,7 +32,7 @@ export const kneeExamination = pack({
     ['Watch the patient walk before the patient lies down.', 'A thrust appears only under body weight. It shows that the ligament on the open side is stretched.'],
     ['Opening at 30 degrees only: collateral. Opening at 0 degrees too: collateral and capsule.', 'In full extension the tight posterior capsule can hide a torn collateral ligament.'],
     ['Flexion contracture: passive loss. Extensor lag: active loss.', 'A contracture is treated by bone, capsule and osteophytes. A lag is a muscle or tendon problem.'],
-    ['The Lachman test is more sensitive than the anterior drawer test.', 'At 90 degrees the hamstrings and the back of the medial meniscus can hold the tibia, and hide a torn ACL.'],
+    ['The Lachman test is more sensitive than the anterior drawer test.', 'At 90 degrees the hamstrings and the posterior medial meniscus can hold the tibia, and hide a torn ACL.'],
     ['Check for posterior sag before you test the ACL.', 'If the PCL is torn, the tibia starts too far back. You then pull it to normal and call it a positive anterior drawer.'],
     ['Never finish a knee examination without the hip.', 'Hip arthritis can hurt only at the knee.']
   ],
@@ -108,14 +108,14 @@ export const kneeExamination = pack({
     { id: 'stress', title: 'Stress the ligaments', blocks: [
       p('For a TKR, the collaterals and the PCL matter most. The ACL is usually removed anyway, but it decides whether a partial replacement is possible.'),
       quickFig('insall-3-16', 'Valgus stress. In full extension the MCL and the capsule hold together. At 30 degrees the MCL is alone.', INSALL('3.16', '73', TRIA)),
-      fig('insall-3-17', 'Varus stress. The same idea for the LCL and the back outer corner.', INSALL('3.17', '73', TRIA)),
+      fig('insall-3-17', 'Varus stress. The same idea for the LCL and the posterolateral corner.', INSALL('3.17', '73', TRIA)),
       table('Read the result', ['Opens at', 'What has failed'], [['30 degrees only', 'Collateral ligament'], ['0 and 30 degrees', 'Collateral, capsule, and perhaps a cruciate'], ['Opens, then stops hard at neutral', 'Lost cartilage and bone, not a torn ligament']], 'Insall & Scott ch. 3, pp. 72–73; Apley ch. 20, p. 574.'),
       facts(['In arthritis, a knee can open only because cartilage is missing.', 'This is pseudolaxity. The ligament has its normal length. Fill the space, and the knee is stable again.']),
       fig('insall-3-18', 'Lachman test. Hold the thigh, pull the tibia forward, and feel the stop.', INSALL('3.18', '74', TRIA)),
       fig('insall-3-26', 'Posterior drawer test at 90 degrees. Look for a sag before you push.', INSALL('3.26', '77', TRIA)),
       table('Cruciates in one table', ['Test', 'Position', 'Tests'], [
         ['Lachman', '20 to 30 degrees', 'ACL'], ['Anterior drawer', '90 degrees', 'ACL, anteromedial bundle'], ['Pivot shift', 'Extension to flexion, valgus and internal rotation', 'ACL and rotation'],
-        ['Posterior sag and drawer', '90 degrees', 'PCL'], ['External rotation (dial)', '30 and 90 degrees', '30 only: back outer corner. Both: PCL too']
+        ['Posterior sag and drawer', '90 degrees', 'PCL'], ['External rotation (dial)', '30 and 90 degrees', '30 only: posterolateral corner. Both: PCL too']
       ], 'Insall & Scott ch. 3, pp. 72–78.'),
       fig('insall-3-22', 'Pivot shift. The tibia is out of place in extension, and jumps back at 20 to 30 degrees.', INSALL('3.22', '76', TRIA)),
       fig('apley-20-8-stability', 'The collateral and cruciate tests on a patient.', APLEY('20.8', '574'))
