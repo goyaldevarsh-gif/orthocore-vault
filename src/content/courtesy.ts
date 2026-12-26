@@ -51,3 +51,5 @@ export const TIPS_FIG = (fig: string, page: string) => {
   const where = fig.startsWith('A') ? 'Appendix 1 (Fluoroscope Movements)' : `chapter ${ch}${TIPS_AUTHORS[ch] ? ` (${TIPS_AUTHORS[ch]})` : ''}`;
   return `Courtesy: Mamczak CN, Smith CS, Gardner MJ (eds). Illustrated Tips and Tricks for Intraoperative Imaging in Fracture Surgery (Wolters Kluwer, 2018), ${where}, Figure ${fig}${page ? `, p. ${page}` : ''}.`;
 };
+
+export const EO_FIG = (ch: number, fig: string, page: string) => `Courtesy: Varshney MK (ed). Essential Orthopedics (Principles and Practice), 2 vols (Jaypee, 2016), chapter ${ch}, Figure ${fig}, p. ${page}.`;

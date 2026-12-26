@@ -724,9 +724,20 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['inf-t-chronic', 'Chronic osteomyelitis: dead bone, staging and surgery', 'Cierny staging, debridement, dead space, cover', 'inf-chronic-om-guide']
     ])
   ] },
+  { id: 'inf-spine', group: 'infection', no: '06', title: 'Spine Infection', icon: 'Bug', categories: [
+    cat('inf-spine-core', 'Pyogenic spine', [
+      ['inf-t-spine-pyo', 'Spondylodiscitis and epidural abscess: diagnose early, biopsy, decide on surgery', 'Markers, MRI against TB and tumour, antibiotics, brace or operation', 'inf-spine-pyogenic-guide']
+    ])
+  ] },
   { id: 'inf-tb', group: 'infection', no: '07', title: 'TB of Bone and Joint', icon: 'Bug', categories: [
     cat('inf-tb-core', 'Joint tuberculosis', [
       ['inf-t-tb-joint', 'Tuberculosis of bone and joint: recognise, prove and treat', 'Picture, biopsy, national regimen, follow-up', 'inf-tb-joint-guide']
+    ]),
+    cat('inf-tb-spine-core', 'Spinal tuberculosis', [
+      ['inf-t-tb-spine', 'Spinal TB (Pott disease): classify, treat, decide on surgery', 'Tuli, Kumar, Mehta-Bhojraj, GATA, spine-at-risk, middle-path regimen', 'inf-spine-tb-guide']
+    ]),
+    cat('inf-tb-dx-core', 'Proof and drug resistance', [
+      ['inf-t-tb-dx', 'Proving skeletal TB: which test, and drug-resistant TB terms', 'Smear, culture, Xpert, PCR, histology, MDR and XDR', 'inf-tb-diagnosis-guide']
     ])
   ] },
   { id: 'rad-found', group: 'radiology', no: '01', title: 'Foundations of Imaging', icon: 'ScanLine', categories: [

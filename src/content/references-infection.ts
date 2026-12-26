@@ -14,5 +14,9 @@ export const INFECTION_REFS: Reference[] = [
   { id: 'pji-ch9-soriano', short: 'Soriano, Antibiotics in treatment of PJI (Springer & Parvizi 2014, ch. 9)', kind: 'textbook', year: 2014,
     citation: 'Soriano A. Antibiotics in treatment of periprosthetic joint infections. In: Springer BD, Parvizi J, eds. Periprosthetic Joint Infection of the Hip and Knee. New York: Springer; 2014: chapter 9, pp. 107\u2013121.' },
   { id: 'pji-ch10-mclaren', short: 'McLaren et al., PMMA and antimicrobial delivery (Springer & Parvizi 2014, ch. 10)', kind: 'textbook', year: 2014,
-    citation: 'McLaren AC, Estes CS, McLemore R. PMMA and antimicrobial delivery. In: Springer BD, Parvizi J, eds. Periprosthetic Joint Infection of the Hip and Knee. New York: Springer; 2014: chapter 10, pp. 125\u2013140.' }
+    citation: 'McLaren AC, Estes CS, McLemore R. PMMA and antimicrobial delivery. In: Springer BD, Parvizi J, eds. Periprosthetic Joint Infection of the Hip and Knee. New York: Springer; 2014: chapter 10, pp. 125\u2013140.' },
+  { id: 'eo-ch94-spine', short: 'Varshney, Essential Orthopedics (2016), ch. 94 (spinal infections)', kind: 'textbook', year: 2016,
+    citation: 'Varshney MK. Vertebral discitis and osteomyelitis and other spinal infections. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 94, pp. 1491\u20131525.' },
+  { id: 'eo-ch11-tb', short: 'Varshney, Essential Orthopedics (2016), ch. 11 (mycobacterial arthritis)', kind: 'textbook', year: 2016,
+    citation: 'Varshney MK, Sharma S. Joint disorders including inflammatory and noninflammatory arthritis and infection (mycobacterial arthritis). In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 11, pp. 439\u2013443.' }
 ];
