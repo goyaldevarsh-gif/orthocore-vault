@@ -18,5 +18,9 @@ export const INFECTION_REFS: Reference[] = [
   { id: 'eo-ch94-spine', short: 'Varshney, Essential Orthopedics (2016), ch. 94 (spinal infections)', kind: 'textbook', year: 2016,
     citation: 'Varshney MK. Vertebral discitis and osteomyelitis and other spinal infections. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 94, pp. 1491\u20131525.' },
   { id: 'eo-ch11-tb', short: 'Varshney, Essential Orthopedics (2016), ch. 11 (mycobacterial arthritis)', kind: 'textbook', year: 2016,
-    citation: 'Varshney MK, Sharma S. Joint disorders including inflammatory and noninflammatory arthritis and infection (mycobacterial arthritis). In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 11, pp. 439\u2013443.' }
+    citation: 'Varshney MK, Sharma S. Joint disorders including inflammatory and noninflammatory arthritis and infection (mycobacterial arthritis). In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 11, pp. 439\u2013443.' },
+  { id: 'eo-ch115-nf', short: 'Pavan, Essential Orthopedics (2016), ch. 115 (necrotizing fasciitis)', kind: 'textbook', year: 2016,
+    citation: 'Pavan S. Necrotizing fasciitis. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 115, pp. 1864\u20131866.' },
+  { id: 'eo-ch4-om', short: 'Varshney and Sharma, Essential Orthopedics (2016), ch. 4 (infections of bone)', kind: 'textbook', year: 2016,
+    citation: 'Varshney MK, Sharma S. Infections of bone. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 4, pp. 114\u2013158.' }
 ];

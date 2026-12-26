@@ -740,6 +740,18 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['inf-t-tb-dx', 'Proving skeletal TB: which test, and drug-resistant TB terms', 'Smear, culture, Xpert, PCR, histology, MDR and XDR', 'inf-tb-diagnosis-guide']
     ])
   ] },
+  { id: 'inf-special', group: 'infection', no: '08', title: 'Soft Tissue and Special Infections', icon: 'Bug', categories: [
+    cat('inf-special-emerg', 'Emergencies', [
+      ['inf-t-nf', 'Necrotising fasciitis: recognise early, debride wide', 'Signs, LRINEC, organisms, finger test, daily debridement', 'inf-nf-guide']
+    ]),
+    cat('inf-special-hosts', 'Special hosts and sites', [
+      ['inf-t-special-hosts', 'Newborn, sickle cell, pyomyositis and foot puncture', 'Infarct against infection, muscle abscess against septic hip, Pseudomonas', 'inf-special-hosts-guide']
+    ]),
+    cat('inf-special-rare', 'Rare and look-alike conditions', [
+      ['inf-t-sterile', 'CRMO, SAPHO, Garré and Caffey: bone inflammation without infection', 'Culture-negative multifocal lesions', 'inf-sterile-osteitis-guide'],
+      ['inf-t-rare', 'Brucella, actinomyces, mycetoma, syphilis, yaws, leprosy', 'The clue for each rare infection', 'inf-rare-guide']
+    ])
+  ] },
   { id: 'rad-found', group: 'radiology', no: '01', title: 'Foundations of Imaging', icon: 'ScanLine', categories: [
     cat('rad-found-core', 'Which test and how it works', [
       ['rad-t-choose', 'Which test for which question', 'X-ray, ultrasound, CT, MRI, bone scan: strengths, limits, first choice', 'rad-choose-test-guide'],
