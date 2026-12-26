@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, rememb
 export const tkrPostopXray = pack({
   id: 'tkr-postop-xray-guide', title: 'X-ray After TKR: How to Read It', place: 'kneeAfter', updated: '2026-12-23',
   summary: 'Seven steps for every X-ray after a knee replacement: view, axis, femur, tibia, patella, lines and bone',
-  aliases: ['postoperative X-ray TKR', 'component position', 'tibial slope', 'notching', 'joint line', 'patella baja', 'radiolucent line', 'Knee Society zones', 'patellar tilt', 'overhang', 'loosening X-ray', 'follow-up X-ray knee replacement'],
+  aliases: ['patellar thickness', 'overstuffed patella', 'radiolucent lines 2 mm', 'tibial component loosening X-ray', 'postoperative X-ray TKR', 'component position', 'tibial slope', 'notching', 'joint line', 'patella baja', 'radiolucent line', 'Knee Society zones', 'patellar tilt', 'overhang', 'loosening X-ray', 'follow-up X-ray knee replacement'],
   badges: ['Insall & Scott', 'Campbell'],
   basis: 'Insall & Scott 6th ed. ch. 13 and 169 · Campbell (2021) ch. 7',
   tagline: 'Same seven steps, every film, every visit.',
@@ -17,7 +17,7 @@ export const tkrPostopXray = pack({
   look: ['Right patient, right side, date, standing?', 'Old film beside the new one.', ['Whole stem and all cement on the film.', 'The first sign of loosening is often at the tip.']],
   act: [['Compare with the first good standing film.', 'Change over time says more than one picture.'], ['Line seen? Turn the beam exactly along the tray (fluoroscopy).', 'Four degrees of bend can hide a line under the tray.']],
   flags: [['Component has moved.', 'Movement is loosening, even without pain.'], ['Line around the whole implant, or a hole in the bone.', 'Think of infection first, then of wear.']],
-  numbers: ['Tray: 90 degrees to the tibia from the front.', 'Femur: 5 to 8 degrees valgus to its shaft.'],
+  numbers: ['Tray: 90 degrees to the tibia on the AP view.', 'Femur: 5 to 8 degrees valgus to its shaft.'],
   key: [
     ['Look at the axis first, then at the parts.', 'Each part can look good, and the leg can still be crooked.'],
     ['The first film on the bed is only for emergencies.', 'Fracture, dislocation, wrong size. Judge alignment later, on a standing film.'],
@@ -60,9 +60,9 @@ export const tkrPostopXray = pack({
       quickFig('insall-13-1', 'A, femur against its shaft. B, tray at 90 degrees. C, femur in line on the side view. D, slope of the tray.', INSALL('13.1', '244')),
       table('Read each part', ['Part', 'Good', 'Bad'], [
         ['Femur, front', '5 to 8 degrees valgus', 'Varus, or edge over the bone'],
-        ['Femur, side', 'In line with the shaft, no step in front', 'Notch. Bent up or down. Too big at the back'],
+        ['Femur, side', 'In line with the shaft, no step anteriorly', 'Notch. Bent up or down. Too big posteriorly'],
         ['Tray, front', '90 degrees, covers the bone', 'Varus, overhang on the inner side'],
-        ['Tray, side', '90 degrees or a small back slope', 'Front slope. Too much back slope'],
+        ['Tray, side', '90 degrees or a small posterior slope', 'Anterior slope. Too much posterior slope'],
         ['Patella, tangent view', 'In the groove, flat', 'Tilt over 5 degrees, sliding out'],
         ['Patella, side', '10 to 30 mm above the joint line', 'Low patella (baja)'],
         ['Thickness', 'Not more than the old patella', 'Over 26 to 28 mm: too thick']
@@ -73,8 +73,8 @@ export const tkrPostopXray = pack({
     ], more: [
       facts(
         ['Joint line: within 4 mm (from the adductor tubercle) or 8 mm (from the tibial tubercle).', 'A high line makes a low patella, less bend and a knee that is loose half way.'],
-        ['Rotation is not seen on an X-ray.', 'Front pain or a sliding patella: ask for a CT to measure femur and tray rotation.'],
-        ['Too much back slope: loose in flexion in a CR knee.', 'The tibia slides forward on its own ramp.']
+        ['Rotation is not seen on an X-ray.', 'Anterior knee pain or a sliding patella: ask for a CT to measure femur and tray rotation.'],
+        ['Too much posterior slope: loose in flexion in a CR knee.', 'The tibia slides forward on its own ramp.']
       ),
       fig('hkb-tka-cr-vs-ps-lateral', 'Which knee is it, on the side view? Cruciate-retaining: no box in the femur, only pegs. Posterior-stabilised: a box in the femur makes room for the post.', HKB('https://hipandkneebook.com/tka-implants/2017/3/15/tka-primary-design', 'TKA implants, Primary designs')),
       fig('insall-169-27', 'CT: the femoral component is turned 3 degrees inwards compared with the epicondyles.', INSALL('169.27', '1881')),
@@ -91,19 +91,19 @@ export const tkrPostopXray = pack({
       ], 'Insall & Scott ch. 13, pp. 245–251, and ch. 169, p. 1872; Campbell ch. 7, p. 470.'),
       fig('insall-169-15', 'Thin line under the inner tray at 1 year. Ten years later it is hardly seen. Harmless.', INSALL('169.15', '1872')),
       fig('insall-13-12', 'A, lines along the femur: it was loose. B, wide lines under the tray, and it has sunk.', INSALL('13.12', '251')),
-      facts(['Loose tray: sinks into varus. Loose femur: bends into flexion.', 'The inner tibia and the back of the femur are the first bone to give way.'])
+      facts(['Loose tray: sinks into varus. Loose femur: bends into flexion.', 'The inner tibia and the posterior femur are the first bone to give way.'])
     ] },
     { id: 'bone', title: 'Step 7: bone, plastic, fracture', refs: ['insall-6e-ch13', 'insall-6e-ch169'], blocks: [
       p('Plastic is not white on the film. The gap between femur and tray is the plastic. If the gap gets smaller, the plastic is worn.'),
       quickFig('insall-13-10', 'Same knee, 3 years apart, standing. The inner gap is smaller: the plastic has worn.', INSALL('13.10', '250')),
       table('What the bone shows', ['You see', 'It is', 'So'], [
-        ['Even grey bone behind the front flange', 'Stress shielding', 'Bone rests there. Leave it'],
+        ['Even grey bone posterior to the anterior flange', 'Stress shielding', 'Bone rests there. Leave it'],
         ['Hole with a clear edge', 'Osteolysis from plastic dust', 'CT, then plan'],
         ['White line around a swollen joint', 'Metal dust. Metal rubs on metal', 'Revision soon'],
         ['Patella in pieces', 'Fracture', 'Can the patient lift the leg?'],
         ['Swelling in soft tissue, new bone on the surface', 'Infection possible', 'Aspirate']
       ], 'Insall & Scott ch. 13, pp. 246–253.'),
-      fig('insall-13-11', 'White line behind the joint: metal dust in a cyst. Black arrow: hole in the tibia.', INSALL('13.11', '250')),
+      fig('insall-13-11', 'White line posterior to the joint: metal dust in a cyst. Black arrow: hole in the tibia.', INSALL('13.11', '250')),
       fig('insall-13-9', 'A, the plastic button has come off. B, fracture of the patella.', INSALL('13.9', '249'))
     ], more: [
       fig('insall-13-13', 'A bone hole looks small on X-ray (A, B). CT and MRI show its true size (C to F).', INSALL('13.13', '252')),
@@ -113,10 +113,10 @@ export const tkrPostopXray = pack({
     { id: 'followup', title: 'Say it in one minute', refs: ['insall-6e-ch13'], blocks: [
       p('This is a full report. Learn it once and use it in every follow-up.'),
       how(
-        ['Film', '“Standing front, side and patella views, compared with the first film.”'],
+        ['Film', '“Standing AP, lateral and patella views, compared with the first film.”'],
         ['Axis', '“Hip to ankle line crosses the centre.”'],
         ['Femur', '“5 degrees valgus, no notch.”'],
-        ['Tibia', '“Tray at 90 degrees, covers the bone, small back slope.”'],
+        ['Tibia', '“Tray at 90 degrees, covers the bone, small posterior slope.”'],
         ['Patella', '“Central, no tilt, normal height.”'],
         ['Lines and bone', '“No line over 2 mm, no hole, plastic height unchanged.”'],
         ['Answer', '“Well fixed, well placed. See again as planned.”']

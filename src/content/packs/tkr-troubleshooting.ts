@@ -9,7 +9,7 @@ export const tkrTroubleshooting = pack({
   basis: 'Scott, 3rd ed. ch. 2 and 13 · Insall & Scott 6th ed. ch. 150 · Campbell (2021) ch. 7',
   tagline: 'Stop. Say it aloud. Find the cause. Then fix that.',
   stats: [
-    ['4 moments', 'when the MCL gets cut', 'danger', 'Opening the inner side, taking out the meniscus, the back femoral cut and the tibial cut (Scott). A retractor protects it in all four.'],
+    ['4 moments', 'when the MCL gets cut', 'danger', 'Opening the inner side, taking out the meniscus, the posterior femoral cut and the tibial cut (Scott). A retractor protects it in all four.'],
     ['5 and 10 mm', 'Depth of a bone hole that changes the plan', 'warn', 'Under 5 mm cement. Between 5 and 10 graft. Over 10 a metal wedge.'],
     ['4 weeks', 'Protection after a tendon repair, at least', 'info', 'The tendon heals to bone slowly. Lifting the straight leg pulls it off again.'],
     ['Pulse', 'before you close', 'ok', 'An arterial injury found now can be repaired. Found tomorrow, the leg may be lost.']
@@ -20,7 +20,7 @@ export const tkrTroubleshooting = pack({
     ['Call for help early: vascular surgeon, second surgeon, implant store.', 'Ten minutes of waiting is better than a wrong step.']
   ],
   flags: [
-    ['Bright blood from the back of the knee: pack it, cuff up, call the vascular surgeon.', 'Blind clamping hurts the nerve beside the artery.'],
+    ['Bright blood from the posterior knee: pack it, cuff up, call the vascular surgeon.', 'Blind clamping hurts the nerve beside the artery.'],
     ['Knee opens on the inner side with no end point: the MCL is gone.', 'If you close like this, the knee falls into valgus.']
   ],
   numbers: ['Tibial cut: not deeper than about 10 mm from the good side.', 'Notch of the femur deeper than 3 mm: think of a stem.'],
@@ -52,10 +52,10 @@ export const tkrTroubleshooting = pack({
     { id: 'gaps', title: 'The trial does not feel right', refs: ['insall-6e-ch150', 'scott-tka-3e-ch2', 'campbell-2021-ch7'], blocks: [
       table('Other surprises', ['You see', 'Think of', 'Do'], [
         ['Final knee tighter than the trial', 'Femur sits proud or bent, cement under the tray', 'Look at the chamfers. Take it off while it is soft'],
-        ['Tray has turned', 'Soft bone, no mark', 'Mark the front with blue dye before cement'],
-        ['Clunk at the outer back, 40 to 90 degrees', 'Popliteus rubs on bone or metal', 'Clear osteophytes, smaller femur. Release it from the femur last'],
+        ['Tray has turned', 'Soft bone, no mark', 'Mark the anterior side with blue dye before cement'],
+        ['Clunk posterolaterally, 40 to 90 degrees', 'Popliteus rubs on bone or metal', 'Clear osteophytes, smaller femur. Release it from the femur last'],
         ['Patella tilts', 'Femur or tray turned in, thick patella', 'Correct the cause. Lateral release last'],
-        ['Knee springs back from full extension', 'Tight back capsule, or a thick insert', 'Clear the back']
+        ['Knee springs back from full extension', 'Tight posterior capsule, or a thick insert', 'Clear the back']
       ], 'Insall & Scott ch. 150, pp. 1717–1719; Scott ch. 13.'),
       link('/topic/tka-gap-balancing', 'Tight or loose? The nine-box gap grid', 'Every pattern in flexion and extension, and its fix')
     ] },
@@ -87,7 +87,7 @@ export const tkrTroubleshooting = pack({
         ['Back cut of the inner condyle', 'Retractor between saw and ligament'],
         ['Inner part of the tibial cut', 'Retractor at least 1.5 cm wide, exactly at the cut']
       ], 'Scott ch. 13.'),
-      quickFig('scott-13-4-meniscus-mcl', 'Removing the inner meniscus. The deep MCL is just behind the knife.', SCOTT('13.4')),
+      quickFig('scott-13-4-meniscus-mcl', 'Removing the inner meniscus. The deep MCL is just posterior to the knife.', SCOTT('13.4')),
       fig('scott-13-6-tibial-mcl-retractor', 'Retractor exactly at the level of the tibial cut.', SCOTT('13.6')),
       how(
         ['Stop and look', 'Torn in the middle, or pulled off the bone?'],
@@ -120,13 +120,13 @@ export const tkrTroubleshooting = pack({
       ifthen('What now?', [
         ['Inner tibial edge has come off', 'Screw with washer', 'Usually it holds the MCL.'],
         ['Condyle cracks in the box cut', 'Two screws, and a stem across it', 'More common in small, soft femurs with a PS box.'],
-        ['Front of the femur is notched', 'Deep: stem. Shallow: be careful with force', 'A step in the cortex starts a fracture.'],
+        ['Anterior femur is notched', 'Deep: stem. Shallow: be careful with force', 'A step in the cortex starts a fracture.'],
         ['Small crack of the patella', 'Leave or stitch. Protect the bend', 'A screw may split it further.'],
         ['Rod made a hole in the shaft', 'Stem beyond the hole', 'At least two shaft widths past it.'],
-        ['Bright bleeding behind', 'Pack, cuff up, vascular surgeon', 'Artery lies just behind the capsule, slightly to the outer side.'],
+        ['Bright posterior bleeding', 'Pack, cuff up, vascular surgeon', 'Artery lies just posterior to the capsule, slightly to the outer side.'],
         ['Foot does not lift after waking', 'Bend the knee, open the dressing', 'Takes the pull off the peroneal nerve.']
       ], 'Scott ch. 13; Campbell ch. 7; Insall & Scott ch. 150. “Two shaft widths” is general fracture teaching.'),
-      warn('Keep the knee bent and the tibia pulled forward when the saw or knife goes near the back. This moves the artery only a little, so a retractor stays essential.'),
+      warn('Keep the knee bent and the tibia pulled forward when the saw or knife goes near the posterior capsule. This moves the artery only a little, so a retractor stays essential.'),
       remember(['STOP', 'Say it. Trials in. One cause. Plan before the next cut.']),
       link('/topic/tkr-implant-designs-guide', 'When constraint is the answer')
     ] }
