@@ -60,3 +60,21 @@ Next: topic 16 (Tourniquet, cementing, fixation and closure), then 17 to 30 on t
 - Point 10: search rows added (pie crusting, recurvatum, extensor lag); all in top 4.
 - Accuracy pre-check for topic 16 (cementing/closure) already matched. For 17 to 20 unmatched numbers to examine first: tkr-robotics (10.5 min, 3.2 mm), tkr-complications (wet 5 to 7 days, skin under 4 cm), tkr-postop-xray (26 to 28 mm, 2 mm).
 - NEXT RUN: topic 16 (tkr-cementing-closure).
+
+## Day 1 per-topic report (standing rule: every day, per topic: checked / changed / fine / open)
+Common to all 15: accuracy by flat-text search (point 1), anterior/posterior and official terms (11), aliases and search (10). Phone check at 320/375 was done visually only on topics 5 and 12; the rest passed structure tests only. Jargon box (3) and links (7) were read only where changes touched them: OPEN for a second look.
+1 Knee anatomy: numbers vs Insall ch.1. Changed: front/back to anterior/posterior, posteromedial/posterolateral. Open: none known.
+2 Biomechanics: vs Campbell, Insall Table 25.1, ch.130. Changed: wording. Open: none known.
+3 Examination: vs Insall ch.3. Changed: aliases (extensor lag, J sign, bulge test, dial test). Open: extensor lag search lands on Stiff Knee first.
+4 Knee X-ray: vs Measurements 13.8. Changed: aliases, wording. Open: none known.
+5 Knee OA: matched. Changed: Apley Fig 5.9 added. Open: none.
+6 TKR indications: vs ACR/AAHKS 2023. Changed: Apley Fig 5.8 added, aliases. Open: none.
+7 Non-op OA: 3%/day (Insall), 3-4x load, cane 50% matched. Changed: 2 CC BY injection photos (Chavez-Chiang 2011), verify line, aliases; earlier wrong removal reverted. Open: injection technique from one single-centre trial.
+8 Alternatives: 62.5% point and 94% matched. Changed: wording. Open: none.
+9 Approaches: 13-15 cm, cuff 3-4/2-3 mm, 4.5 cm matched. Changed: aliases. Open: none.
+10 Bone cuts: 8-10 mm Campbell, 9-10 mm Insall (books differ, both shown). Changed: wording. Open: none.
+11 Rotation: Berger figures matched. Changed: aliases, wording. Open: none.
+12 Gap balancing: Fehring, Dennis, 75% PCL, 50-70 deg matched. Changed: peroneal line now Campbell 1.5 cm plus Insall cadaver 6-12 mm; Insall Figs 151.4/151.5 added; aliases. Open: pie crusting ranks in top 4 but not first.
+13 Patella: 22-24, 24-26 mm, 25.1/5.3%, 2.5 mm, 48%, 9/4815 matched. Changed: wording. Open: none.
+14 Implant designs: PCL 5-10 mm, 8 mm, 70 deg, LCS 98-100% matched; BCR numbers only from the two cited reviews. Changed: wording. Open: BCR second source.
+15 Deformity: 1.5 cm, 6-12 mm, one-third rule, 24% vs 6% matched. Changed: aliases (recurvatum, peroneal palsy, Krackow), wording. Open: recurvatum lands on Instability first.
