@@ -752,6 +752,12 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['inf-t-rare', 'Brucella, actinomyces, mycetoma, syphilis, yaws, leprosy', 'The clue for each rare infection', 'inf-rare-guide']
     ])
   ] },
+  { id: 'inf-prevent', group: 'infection', no: '09', title: 'Prevention and Map', icon: 'Bug', categories: [
+    cat('inf-prevent-pointers', 'Prevention and pointers', [
+      ['inf-t-ssi', 'Surgical site infection: prevention and risk factors', 'Glucose, smoking, carriage, rheumatology drugs, skin preparation', 'inf-ssi-prevention-guide'],
+      ['inf-t-hub', 'Which infection page, for which question', 'Where PJI, fracture-related and diabetic foot infection live', 'inf-hub-guide']
+    ])
+  ] },
   { id: 'rad-found', group: 'radiology', no: '01', title: 'Foundations of Imaging', icon: 'ScanLine', categories: [
     cat('rad-found-core', 'Which test and how it works', [
       ['rad-t-choose', 'Which test for which question', 'X-ray, ultrasound, CT, MRI, bone scan: strengths, limits, first choice', 'rad-choose-test-guide'],
