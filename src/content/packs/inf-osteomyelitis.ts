@@ -42,8 +42,9 @@ export const infAho = pack({
     ['Treating a cellulitis-like limb as soft tissue only', 'MRI may be needed to separate bone infection from soft tissue; necrotising myositis is rare but deadly.', 'Mark the margin, repeat the exam, and image (Apley ch. 2; SOT ch. 18).']
   ],
   from: 'Apley & Solomon 10e ch. 2; Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 18.',
-  refs: ['apley10-ch2', 'sot2-ch18'],
+  refs: ['apley10-ch2', 'sot2-ch18', 'swiss-ims-2016'],
   verify: [
+    'The Swiss guideline (ch. 14, Hefti) is a second source for children. It favours short antibiotic courses when treated early (about 5 to 14 days, until CRP, fever and pain normalise), with surgery if no clear improvement by day 5. Apley gives longer IV and oral courses. Both are shown in the last part; which one to follow is local policy.',
     'Antibiotic choices are the “classical recommendations” in Apley, from UK practice, as classes with no doses. Use your local antibiogram and infectious disease team.',
     'Apley says IV antibiotics until the child improves and CRP is normal, usually 2 to 4 weeks, then oral for 3 to 6 weeks. The paediatric book says most centres now find oral antibiotics equally effective and use less IV. Both are shown. No doses are given.',
     'Apley says drain if no improvement in 36 hours; the paediatric book quotes 24 to 36 hours as a common rule. Both are shown.'
@@ -123,6 +124,33 @@ export const infAho = pack({
       warn('No antibiotic doses are given in this app unless an opened guideline table gives them. Doses are for the infectious disease team and the local protocol.'),
       link('/topic/inf-paeds-sa-guide', 'Septic arthritis in children', 'Often coexists in infants; the hip is an emergency'),
       link('/topic/inf-chronic-om-guide', 'Chronic osteomyelitis', 'When acute infection does not resolve')
+    ] },
+    { id: 'swiss', title: 'Second source: Swiss guideline (children)', blocks: [
+      table('Swiss guideline against Apley', ['Point', 'Swiss guideline ch. 14 (Hefti)', 'Apley ch. 2'], [
+        ['Definition', 'Acute: under 2 weeks with signs of infection', 'Acute haematogenous osteomyelitis'],
+        ['Blood cultures', 'Three sets, 30 minutes apart, before antibiotics: diagnosis in more than 50%', 'Cultures before antibiotics'],
+        ['Aspiration', 'Mandatory from a subperiosteal abscess or hip effusion, aerobic and anaerobic', 'Aspirate pus from the subperiosteal space or joint'],
+        ['Antibiotics alone', 'Only before abscess forms; more than 90% recover without surgery if started early', 'Early cases may settle on antibiotics'],
+        ['Surgery', 'No clear improvement in fever, pain and CRP by day 5, or abscess, or septic arthritis', 'Drain pus; early surgery when pus is found'],
+        ['Duration', 'If early, stop when fever, pain and CRP normalise, about 5 to 14 days, with no oral follow-on; if operated, IV until CRP normal; chronic stage 6 weeks IV', 'IV until CRP normal, usually 2 to 4 weeks, then oral 3 to 6 weeks'],
+        ['Washout', 'Extensive lavage; no closed irrigation, no gentamicin beads', 'Closed suction-irrigation used in some settings']
+      ], 'Sources: Swiss guideline ch. 14; Apley ch. 2.'),
+      table('Typical organisms by age (Swiss)', ['Age', 'Organisms'], [
+        ['Under 2 months', 'S. aureus, Streptococcus agalactiae, Gram-negative enterobacteria, Candida albicans'],
+        ['Under 3 years', 'S. aureus, S. pyogenes, S. pneumoniae; recently Kingella kingae and Haemophilus influenzae'],
+        ['Older children', 'S. aureus and S. pyogenes mainly; more MRSA recently']
+      ], 'Source: Swiss guideline ch. 14.2.3.'),
+      table('Empirical antibiotics by age (Swiss)', ['Age', 'Class'], [
+        ['Under 2 months', 'Cefuroxime-group cephalosporin or a penicillinase-resistant penicillin, with clindamycin'],
+        ['Up to 5 years', 'Penicillinase-resistant penicillin and a cefuroxime-group cephalosporin'],
+        ['Older children', 'Penicillinase-resistant penicillin; vancomycin if MRSA']
+      ], 'Source: Swiss guideline ch. 14.2.4. Dose as high as possible; no doses printed.'),
+      facts(
+        ['Infants under 1 year are treated as sepsis from the start. Check CRP on day 2.', 'Swiss guideline ch. 14.2.4.'],
+        ['In neonates fever and a raised ESR are often absent. Look for pseudoparalysis, pain on touch and a poor general state; swelling and redness mean pus is already in the joint.', 'Swiss guideline ch. 14.3.2.'],
+        ['After treatment: review at 3 months, then 6-monthly for up to 2 years. The bone hole should fill after 6 months. Overgrowth of the limb is the commonest growth change.', 'Swiss guideline ch. 14.2.5.'],
+        ['Do not immobilise for long. Mobilise early without weight-bearing on the leg until pain settles.', 'Swiss guideline ch. 14.2.4.']
+      )
     ] }
   ]
 });
@@ -251,8 +279,9 @@ export const infChronicOm = pack({
     ['Swabbing the sinus and treating what grows', 'A superficial swab may not reflect the deep infection.', 'Send deep tissue and repeat sensitivity (Apley ch. 2).']
   ],
   from: 'Apley & Solomon 10e ch. 2, post-traumatic osteomyelitis and chronic osteomyelitis; Table 2.1; Figure 2.5.',
-  refs: ['apley10-ch2'],
+  refs: ['apley10-ch2', 'swiss-ims-2016'],
   verify: [
+    'The Swiss guideline (ch. 8) adds timing categories, proof-of-infection criteria and defect-reconstruction options for infected nonunion. It is a second source, not a conflict. It notes that Cierny-Mader is used mainly in Anglo-American literature. No grafting or flap technique is described step by step; the fracture-related infection page in the trauma track is the home for fracture infection.',
     'Apley’s Table 2.1 names the anatomical stages (medullary, superficial, localised, diffuse) and host types (A, B, C) but does not define them further. The original Cierny–Mader paper was not opened, so the definitions of each stage are not added.',
     'Antibiotic names and treatment timing are as in Apley (UK practice, classes with no doses). Apley’s advice on antibiotics for open fractures is not repeated here; use the Trauma pages for open fractures.',
     'Vacuum-assisted closure (VAC) is described by Apley as helpful when the deep infection is solved, not before.'
@@ -314,6 +343,33 @@ export const infChronicOm = pack({
       ),
       link('/topic/pji-treatment-guide', 'Prosthetic joint infection', 'DAIR, one-stage and two-stage exchange in arthroplasty'),
       warn('Serum antibiotic levels should be measured at regular intervals to keep them several times above the minimal bactericidal concentration, with microbiology collaboration (Apley).')
+    ] },
+    { id: 'swiss', title: 'Second source: Swiss guideline (after fracture surgery)', blocks: [
+      table('When it shows up decides the plan', ['Presentation', 'Time after surgery', 'What the Swiss guideline says'], [
+        ['Early: infected osteosynthesis', 'Up to 2 weeks', 'With stable fixation, debridement and targeted antibiotics usually cure it. Examine the joint after an articular fracture.'],
+        ['Delayed: infected nonunion', '3 to 10 weeks', 'Impairs healing; treatment is demanding and long.'],
+        ['Late: chronic post-traumatic osteomyelitis', 'More than 10 weeks', 'Bridging is usually well advanced; treatment can be standardised and is often successful.']
+      ], 'Source: Swiss guideline ch. 8.1.3.'),
+      facts(
+        ['An acute infection or infected nonunion is expected in 2 to 4% of osteosyntheses and can exceed 30% in Gustilo 3B open fractures.', 'Swiss guideline ch. 8.1.2.'],
+        ['Proof of infection needs one of: pus on incision, a fistula, the same organism in at least two samples (tissue or sonication fluid), or more than 20 to 25 granulocytes in 10 high-power fields. Fistula swabs often grow contaminants and must not guide treatment.', 'Swiss guideline ch. 8.3.'],
+        ['Antibiotics: curative therapy after debridement with stable implants if the organism is sensitive to a drug that works on biofilm (rifampicin for staphylococci, a quinolone for Gram-negatives); suppressive therapy until union if infection lasts more than 3 weeks with stable implants, then remove metal, debride again and treat for several weeks. Curative courses usually last 6 weeks. With implants the first 2 weeks are intravenous. Never start empirical therapy before taking tissue.', 'Swiss guideline ch. 8.5.'],
+        ['Inflammatory markers in nonunion and chronic osteomyelitis are often normal or only mildly raised. Plain films in four views are the key test; CT is the most sensitive for sequestra; MRI shows oedema but not sequestra; fistulography with methylene blue and contrast is useful in theatre.', 'Swiss guideline ch. 8.7 and 8.8.']
+      ),
+      ifthen('Which one, and when', [
+        ['Infected nonunion', 'Resect fistulas after staining, remove all metal and sequestra, resect bone that does not bleed, release the tourniquet to check.', 'Swiss guideline ch. 8.7.3.'],
+        ['Stabilise', 'External fixator at once, or a two-stage plan with a temporary orthosis, then a locked nail at stage two.', 'Swiss guideline ch. 8.7.3.'],
+        ['Defect with little shortening', 'Autologous cancellous graft, preferably posterior iliac crest, or bone milled from the reamed femur.', 'Swiss guideline ch. 8.7.3.'],
+        ['Defect of about 4 to over 15 cm', 'Segment transport with an Ilizarov fixator: wait 10 days, then 1 mm a day; consolidation about 5 months after distraction.', 'Swiss guideline ch. 8.7.3.'],
+        ['Large defect needing bone and soft tissue', 'Free vascularised bone graft, with a flap and cancellous graft.', 'Swiss guideline ch. 8.7.3.'],
+        ['Localised chronic osteomyelitis', 'Window the bone using CT; drill round holes of 10 to 12 mm at each end to prevent fatigue fracture.', 'Swiss guideline ch. 8.8.3.']
+      ]),
+      facts(
+        ['Bone allografts are not suitable for defects in infection. BMP use gave disappointing results for its cost.', 'Swiss guideline ch. 8.7.3.'],
+        ['Favouring limb preservation: sensate sole, no uncorrectable equinus, a pain-free ankle, a mobile knee without severe arthritis. A fistula that has run for decades rarely gives a locally aggressive carcinoma.', 'Swiss guideline ch. 8.7.1 and 8.8.1.']
+      ),
+      link('/topic/trauma-fracture-infection-guide', 'Fracture-related infection', 'Where fracture-related infection lives in the app'),
+      link('/classifications/cierny-mader', 'Cierny-Mader', 'The anatomic types; the Swiss book notes it is little used in German-speaking countries')
     ] }
   ]
 });
