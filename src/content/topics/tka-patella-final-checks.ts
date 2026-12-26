@@ -71,7 +71,7 @@ export const tkaPatellaFinalChecks: Topic = {
       kind: 'guide', id: 'resurface', title: 'Resurface or leave it?',
       quick: [
         { t: 'list', items: [
-          'Ask about pain at the front of the knee, dislocation and inflammatory arthritis.',
+          'Ask about pain at the anterior knee, dislocation and inflammatory arthritis.',
           'Look at tracking before surgery. A patella that is already lateral will need more care.',
           'Large long-standing swelling: the medial side is stretched, and the patella may slip later even if it tracks well in theatre (Scott).',
           'At surgery: look for bare bone, thickness, and shape.'
@@ -101,7 +101,7 @@ export const tkaPatellaFinalChecks: Topic = {
         { t: 'steps', items: [
           { title: 'Clear the edges', text: 'Remove synovium from the back of the quadriceps tendon, just above the patella. This prevents crepitus and clunk.' },
           { title: 'Measure', text: 'Use a caliper. Original thickness minus button thickness is the bone to leave.' },
-          { title: 'Cut', text: 'Parallel to the front of the patella, from medial edge to lateral edge. More bone comes off medially.' },
+          { title: 'Cut', text: 'Parallel to the anterior patella, from medial edge to lateral edge. More bone comes off medially.' },
           { title: 'Feel and measure again', text: 'Pinch the remnant between finger and thumb. It should be even all round, with at least 12 mm of bone.' },
           { title: 'Place the button', text: 'Medial, not central. Do not overhang.' },
           { title: 'Trim the lateral rim', text: 'Bevel the uncovered lateral bone so that it does not rub on the metal.' },
@@ -142,7 +142,7 @@ export const tkaPatellaFinalChecks: Topic = {
           ['Patellar fracture', 'Sudden pain, or found on X-ray', 'Brace for several weeks if the extensor works and the button is fixed. Otherwise operate'],
           ['Clunk', 'Catch as the knee straightens, posterior-stabilised knee', 'Prevent it: clear the synovium above the patella'],
           ['Loosening or wear', 'Late pain, swelling', 'Avoid metal-backed buttons. Three small pegs hold best'],
-          ['Pain, patella not resurfaced', 'Pain at the front of the knee', 'Exclude infection, malrotation and instability before you add a button']
+          ['Pain, patella not resurfaced', 'Pain at the anterior knee', 'Exclude infection, malrotation and instability before you add a button']
         ], credit: 'Scott ch. 5; Insall & Scott ch. 145.' }
       ]
     },
@@ -158,7 +158,7 @@ export const tkaPatellaFinalChecks: Topic = {
         { t: 'steps', items: [
           { title: 'Take the trials out', text: 'Do not hyperextend the empty knee. The vessels are just behind it.' },
           { title: 'Prepare the bone', text: 'Plug the rod holes. Drill hard bone. Wash with pulsed lavage, then dry.' },
-          { title: 'Cement the tibia, then the femur', text: 'Press cement into the bone. Use only a thin layer at the back of the femur, where you cannot remove the excess.' },
+          { title: 'Cement the tibia, then the femur', text: 'Press cement into the bone. Use only a thin layer at the posterior femur, where you cannot remove the excess.' },
           { title: 'Hold the knee straight', text: 'With a trial insert that is thick enough. If the knee was in varus, add a gentle valgus push (Scott).' },
           { title: 'Search for loose cement and bone', text: 'Then lock in the final insert.' },
           { title: 'Close', text: 'Tourniquet down, stop the bleeding, match the marks on the capsule.' },

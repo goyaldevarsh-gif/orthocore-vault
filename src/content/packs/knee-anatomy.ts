@@ -9,7 +9,7 @@ export const kneeAnatomy = pack({
   basis: 'Insall & Scott 6th ed. ch. 1 · Campbell ch. 7',
   tagline: 'Flat and fixed on the medial side, round and mobile on the lateral side. Most of knee surgery follows from this.',
   stats: [
-    ['4.6 cm', 'Superficial MCL insertion, below the joint line', 'op', 'It inserts low, just behind the pes anserinus. That is why you can lift the deep MCL and the upper sleeve and still keep the main ligament.'],
+    ['4.6 cm', 'Superficial MCL insertion, below the joint line', 'op', 'It inserts low, just posterior to the pes anserinus. That is why you can lift the deep MCL and the upper sleeve and still keep the main ligament.'],
     ['95%', 'Of the restraint to backward slide comes from the PCL', 'info', 'It is the thickest and strongest cruciate. If you remove it, the implant must do its work.'],
     ['50–60%', 'Of the restraint to lateral patellar shift comes from the MPFL', 'info', 'It works in the first 20 to 30 degrees of flexion, before the patella has entered the groove.'],
     ['2–3 cm', 'Gerdy’s tubercle, lateral to the tibial tubercle', 'warn', 'The iliotibial band inserts here. It is the landmark for a lateral approach and for a lateral release.']
@@ -17,12 +17,12 @@ export const kneeAnatomy = pack({
   look: ['Medial side: wide flat plateau, fixed C-shaped meniscus.', 'Lateral side: convex plateau, mobile round meniscus, popliteus behind it.'],
   act: [
     ['Protect the superficial MCL. It is the main restraint to valgus.', 'The deep MCL is a weak second restraint. If the superficial part is lost, a standard implant cannot hold the medial side.'],
-    ['Keep the knee bent and stay on bone when you work at the back.', 'The popliteal artery is the deepest structure in the fossa. At the joint line it rests on the posterior capsule, in front of the vein and the nerve.'],
+    ['Keep the knee bent and stay on bone when you work posteriorly.', 'The popliteal artery is the deepest structure in the fossa. At the joint line it rests on the posterior capsule, anterior to the vein and the nerve.'],
     ['Look for the lateral superior genicular artery during a lateral release.', 'It is one of the vessels that feed the patella. A medial arthrotomy has already cut the medial supply.']
   ],
   flags: [
     ['Biceps tendon: the common peroneal nerve runs along it and then around the neck of the fibula.', 'It is superficial and tethered there, so a retractor, a tight dressing or a corrected valgus knee can injure it.'],
-    ['Expect a numb patch lateral to the front incision. Tell the patient before surgery.', 'The infrapatellar branch of the saphenous nerve crosses from medial to lateral, so a midline cut divides it.']
+    ['Expect a numb patch lateral to the anterior incision. Tell the patient before surgery.', 'The infrapatellar branch of the saphenous nerve crosses from medial to lateral, so a midline cut divides it.']
   ],
   numbers: ['Epicondylar axis: about 3.5 degrees externally rotated to the posterior condyles in men, 1 degree in women. Up to 10 degrees in valgus arthritis.', 'Meniscus: only the outer 30% has a blood supply.'],
   key: [
@@ -36,12 +36,12 @@ export const kneeAnatomy = pack({
   glance: [
     cards('Three compartments', ['Disc', 'Medial', 'Carries most of the load. Usually the first to wear.', 'warn'], ['CircleDot', 'Lateral', 'Convex plateau, mobile meniscus. The side that rolls back.', 'info'], ['Triangle', 'Patellofemoral', 'The thickest cartilage in the body, up to 6.5 mm.', 'info']),
     sequence('Medial side, outside to inside', 'Sartorius and its fascia', 'Gracilis and semitendinosus', 'Superficial MCL', 'Deep MCL and capsule', 'Medial meniscus'),
-    dodont(['Know which bone you are standing on', 'Mark the epicondyles by touch', 'Keep the knee bent at the back'], ['Strip the whole medial sleeve by habit', 'Cut the biceps tendon', 'Force a retractor behind the tibia'])
+    dodont(['Know which bone you are standing on', 'Mark the epicondyles by touch', 'Keep the knee bent when working posteriorly'], ['Strip the whole medial sleeve by habit', 'Cut the biceps tendon', 'Force a retractor posterior to the tibia'])
   ],
   mistakes: [
     ['Taking the ridge of the medial epicondyle as the landmark', 'The epicondylar axis is drawn in the wrong place.', 'Feel for the groove inside the C-shaped ridge. The MCL starts there.'],
     ['Thinking that all of the MCL inserts at the joint line', 'You believe that it is safe, and cut it lower down.', 'Its main insertion is 4.6 cm below the joint line, behind the pes.'],
-    ['Pushing a retractor blindly behind the tibia', 'It can injure the popliteal vessels.', 'Stay on bone, near the midline and next to the PCL, with the knee bent.']
+    ['Pushing a retractor blindly posterior to the tibia', 'It can injure the popliteal vessels.', 'Stay on bone, near the midline and next to the PCL, with the knee bent.']
   ],
   from: 'Insall & Scott ch. 1, pp. 2–48; Campbell ch. 7, p. 436.',
   refs: ['insall-6e-ch1', 'insall-6e-ch25', 'campbell-2021-ch7'],
@@ -58,7 +58,7 @@ export const kneeAnatomy = pack({
         ['Femoral condyle', 'Larger, more symmetrical', 'Slightly shorter, wider in front'],
         ['Tibial plateau', 'Larger, almost flat', 'Smaller, convex'],
         ['Meniscus', 'C-shaped, fixed', 'Almost a circle, mobile'],
-        ['On a lateral X-ray', 'Square at the back', 'Rounded at the back'],
+        ['On a lateral X-ray', 'Square posteriorly', 'Rounded posteriorly'],
         ['Main ligament', 'MCL: broad and flat', 'LCL: a round cord'],
         ['In flexion', 'Stays in place', 'Rolls back']
       ], 'Insall & Scott ch. 1, pp. 5–23 and 45.'),
@@ -67,7 +67,7 @@ export const kneeAnatomy = pack({
       facts(
         ['The groove of the trochlea is slightly lateral to the midline.', 'The quadriceps pulls the patella laterally. The groove sits where the patella wants to go, and the high lateral edge stops it from slipping out.'],
         ['The ACL starts on the lateral wall of the notch. The PCL starts on the medial wall.', 'They cross like an X. This lets one or the other stay tight through the whole range.'],
-        ['The adductor tubercle lies just above and behind the medial epicondyle.', 'It is easy to feel. Use it to find the epicondyle, which lies in front of it and lower.'],
+        ['The adductor tubercle lies just above and posterior to the medial epicondyle.', 'It is easy to feel. Use it to find the epicondyle, which lies in front of it and lower.'],
         ['Popliteus lies in a groove below the lateral epicondyle.', 'The LCL starts at the epicondyle itself. Two structures close together, two different jobs: LCL for varus, popliteus for rotation.']
       ),
       fig('insall-1-11-epicondylar-axis', 'The epicondylar axis is turned slightly outward compared with the posterior condyles. This small angle is the basis of femoral rotation in knee replacement.', INSALL('1.11', '6')),
@@ -111,8 +111,8 @@ export const kneeAnatomy = pack({
         ['A tear of the posterior root behaves almost like a total meniscectomy.', 'The meniscus works as a hoop. Once the hoop is cut at its root, it slides out and carries no load. The cartilage wears fast.']
       ),
       fig('insall-1-86-meniscal-blood', 'Vessels enter only from the outer edge. The inner part cannot heal.', INSALL('1.86', '45')),
-      fig('insall-1-35-meniscofemoral', 'The back of the knee. Humphry passes in front of the PCL, Wrisberg behind it.', INSALL('1.35', '18')),
-      pearl('Alphabetical order works: Humphry in front, then the PCL, then Wrisberg.')
+      fig('insall-1-35-meniscofemoral', 'Posterior view of the knee. Humphry passes anterior to the PCL, Wrisberg posterior to it.', INSALL('1.35', '18')),
+      pearl('Alphabetical order works: Humphry anterior, then the PCL, then Wrisberg posterior.')
     ] },
     { id: 'medial', title: 'Medial side: three layers', blocks: [
       p('Think of three sheets of cloth, one under the other. The middle sheet holds the knee. In a varus knee you work on the deepest sheet first and keep the middle one.'),
@@ -125,21 +125,21 @@ export const kneeAnatomy = pack({
       fig('insall-1-62-medial-layer1', 'Layer 1: sartorius and the fascia over it.', INSALL('1.62', '31')),
       fig('insall-1-64-medial-layer2', 'Layer 2: the superficial MCL, seen when the pes tendons are pulled away.', INSALL('1.64', '32')),
       fig('insall-1-66-medial-layer3', 'Layer 3: the capsule and the deep MCL, under the superficial ligament.', INSALL('1.66', '34')),
-      fig('insall-1-91-mcl-flexion', 'The front fibres of the superficial MCL tighten in flexion. The back fibres tighten in extension. You can release one group and keep the other.', INSALL('1.91', '47')),
-      facts(['Semimembranosus has five insertions at the back inner corner.', 'It is a strong stabiliser of this corner. In a severe varus knee with a flexion contracture it is part of what is tight.'])
+      fig('insall-1-91-mcl-flexion', 'The anterior fibres of the superficial MCL tighten in flexion. The posterior fibres tighten in extension. You can release one group and keep the other.', INSALL('1.91', '47')),
+      facts(['Semimembranosus has five insertions at the posteromedial corner.', 'It is a strong stabiliser of this corner. In a severe varus knee with a flexion contracture it is part of what is tight.'])
     ] },
-    { id: 'lateral', title: 'Lateral side and the back outer corner', blocks: [
+    { id: 'lateral', title: 'Lateral side and the posterolateral corner', blocks: [
       table('Lateral layers (Seebacher)', ['Layer', 'What is in it', 'Why you care'], [
-        ['1, superficial', 'Iliotibial band and biceps', 'The peroneal nerve lies behind the biceps'],
+        ['1, superficial', 'Iliotibial band and biceps', 'The peroneal nerve lies posterior to the biceps'],
         ['2, middle', 'Patellar retinaculum', 'Cut in a lateral release'],
-        ['3, deep', 'Capsule, LCL, arcuate and popliteus', 'Holds the back outer corner']
+        ['3, deep', 'Capsule, LCL, arcuate and popliteus', 'Holds the posterolateral corner']
       ], 'Insall & Scott ch. 1, pp. 35–39.'),
       fig('insall-1-70-lateral-layer1', 'Layer 1: iliotibial band in front, biceps behind, and the common peroneal nerve beside the biceps.', INSALL('1.70', '36')),
       fig('insall-1-73-lateral-retinaculum', 'The lateral retinaculum, which holds the patella to the iliotibial band.', INSALL('1.73', '38')),
       fig('insall-1-71-lateral-layer3', 'Layer 3 and the anterolateral ligament, with MRI views.', INSALL('1.71', '37')),
       facts(
         ['Popliteus unlocks the straight knee.', 'With the foot on the ground it turns the femur outward. This undoes the last twist of extension, and the knee can bend.'],
-        ['The iliotibial band is tight mainly in extension.', 'In extension it lies in front of the axis of the knee and holds the lateral side. So a knee that is tight laterally only when straight often needs an iliotibial band release.']
+        ['The iliotibial band is tight mainly in extension.', 'In extension it lies anterior to the axis of the knee and holds the lateral side. So a knee that is tight laterally only when straight often needs an iliotibial band release.']
       ),
       ifthen('Lateral side tight in a valgus knee', [
         ['Tight only in extension', 'Think of the iliotibial band and the posterolateral capsule', 'Both are stretched when the knee is straight.'],
@@ -149,19 +149,19 @@ export const kneeAnatomy = pack({
     ] },
     { id: 'danger', title: 'Nerves and vessels: what you must not hit', blocks: [
       table('Four structures, four moments of danger', ['Structure', 'Where it is', 'When it is at risk'], [
-        ['Popliteal artery', 'On the posterior capsule, near the midline', 'Tibial cut, posterior release, retractor behind the tibia'],
+        ['Popliteal artery', 'On the posterior capsule, near the midline', 'Tibial cut, posterior release, retractor posterior to the tibia'],
         ['Common peroneal nerve', 'Beside the biceps, then around the fibular neck', 'Lateral release, and correction of valgus with a contracture'],
-        ['Infrapatellar branch', 'Crosses below the patella', 'Every front incision: a numb patch'],
+        ['Infrapatellar branch', 'Crosses below the patella', 'Every anterior incision: a numb patch'],
         ['Lateral superior genicular artery', 'At the upper outer edge of the patella', 'Lateral release']
       ], 'Insall & Scott ch. 1, pp. 40–45; Campbell ch. 7, p. 436.'),
       fig('insall-1-81-popliteal-fossa', 'The popliteal fossa. Nerve, vein and artery lie on top of each other, and the artery is the deepest.', INSALL('1.81', '43')),
       fig('insall-1-83-popliteal-artery', 'Branches of the popliteal artery. At the joint line the artery rests directly on the posterior capsule.', INSALL('1.83', '44')),
-      fig('insall-1-79-anterior-nerves', 'Front of the knee. The infrapatellar branch crosses the midline below the patella.', INSALL('1.79', '42')),
+      fig('insall-1-79-anterior-nerves', 'Anterior knee. The infrapatellar branch crosses the midline below the patella.', INSALL('1.79', '42')),
       fig('insall-1-87-genicular-anastomosis', 'The ring of vessels around the patella: four genicular arteries, joined from above and below.', INSALL('1.87', '46')),
       how(
         ['Use the more lateral of two old scars', 'The skin gets most of its blood from the medial side.', 'A cut on the medial side leaves the strip between the scars without its supply.'],
         ['Keep the skin flaps thick', 'Lift skin and fascia together.', 'The vessels to the skin run just above the fascia. A thin flap leaves them behind.'],
-        ['Bend the knee before you work at the back', 'The vessels move away a little, and the capsule relaxes.', 'It helps, but it is not a guarantee. Stay on bone.']
+        ['Bend the knee before you work posteriorly', 'The vessels move away a little, and the capsule relaxes.', 'It helps, but it is not a guarantee. Stay on bone.']
       ),
       warn('The inferior medial genicular artery passes under the MCL, about two fingerbreadths below the joint line. A long medial release often meets it. Coagulate it.')
     ] }

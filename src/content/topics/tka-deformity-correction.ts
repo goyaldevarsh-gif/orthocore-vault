@@ -54,7 +54,7 @@ export const tkaDeformityCorrection: Topic = {
     'Release the tight side. Protect the stretched side.',
     'In a varus knee, balance extension first. In a valgus knee, flexion can be set on its own by rotating the femur.',
     'In a valgus knee, a trial that will not go straight needs more lateral release, not more distal femur.',
-    'In osteoarthritis, a flexion contracture is mostly bone: osteophytes at the back and in the notch.',
+    'In osteoarthritis, a flexion contracture is mostly bone: osteophytes posteriorly and in the notch.',
     'A knee left 5 degrees bent is better than a knee that hyperextends by 5 degrees.'
   ],
   refs: REFS,
@@ -63,7 +63,7 @@ export const tkaDeformityCorrection: Topic = {
       kind: 'guide', id: 'tight-side', title: 'Which side is tight?',
       quick: [
         { t: 'table', caption: 'Varus and valgus are opposites', head: ['', 'Varus', 'Valgus'], rows: [
-          ['Comes from', 'Tibia: worn medial plateau', 'Femur: small lateral condyle, at the end and at the back'],
+          ['Comes from', 'Tibia: worn medial plateau', 'Femur: small lateral condyle, at the end and posteriorly'],
           ['Tight side', 'Medial', 'Lateral'],
           ['Stretched side', 'Lateral', 'Medial (MCL)'],
           ['First move', 'Osteophytes and deep MCL', 'Conservative cuts, then lateral release'],
@@ -115,7 +115,7 @@ export const tkaDeformityCorrection: Topic = {
         { t: 'figure', src: 'figures/scott-3-6-shift-and-resect.webp', caption: 'Varus: shift and resect. A, a smaller tray is moved laterally. B, the uncovered medial tibia is removed, which relaxes the medial side without cutting the MCL.', credit: SCOTT('3.6').replace(/\.$/, '') + ' (from Dixon MC et al., J Arthroplasty 2004;19:19–22).' },
         { t: 'figure', src: 'figures/insall-150-82-varus-release.webp', caption: 'Full varus release. E, deep and superficial MCL and semimembranosus. F, the MCL and pes anserinus lifted as one sleeve.', credit: INSALL('150.82', '1703') },
         { t: 'list', items: [
-          'If the superficial MCL must be released, Scott pie-crusts it: back fibres for extension, front fibres for flexion.',
+          'If the superficial MCL must be released, Scott pie-crusts it: posterior fibres for extension, anterior fibres for flexion.',
           'With the PCL removed, a varus knee needs less medial release. Do not strip the whole sleeve by habit (Campbell).',
           'Varus with flexion contracture: free the medial half of the posterior capsule from the femur and the tibia (Insall).'
         ] }
@@ -145,7 +145,7 @@ export const tkaDeformityCorrection: Topic = {
         { t: 'steps', items: [
           { title: 'Valgus: enter the femur more medially', text: 'Plan the entry point on the long film, because the femur often bows into valgus above the condyles.' },
           { title: 'Valgus: cut the distal femur in 5 degrees of valgus or less', text: 'Scott uses 4 to 5 degrees. Set the depth from the medial condyle. The lateral cut may be zero.' },
-          { title: 'Valgus: do not trust the posterior condyles', text: 'The lateral one is small at the back too. Use the AP line and the tensioned flexion gap. Scott may need 7 to 8 degrees of external rotation.' },
+          { title: 'Valgus: do not trust the posterior condyles', text: 'The lateral one is small posteriorly too. Use the AP line and the tensioned flexion gap. Scott may need 7 to 8 degrees of external rotation.' },
           { title: 'Valgus: choose the insert that steadies the medial side', text: 'Apply valgus stress and find the thickness that fills the medial gap.' },
           { title: 'Valgus: release the lateral side until the knee is straight', text: 'Iliotibial band and posterolateral capsule by pie-crusting (Insall), or the inverted cross (Scott). Keep the LCL and popliteus if you can.' }
         ] },
@@ -153,7 +153,7 @@ export const tkaDeformityCorrection: Topic = {
         { t: 'figure', src: 'figures/scott-4-8-do-not-resect-to-deficiency.webp', caption: 'Severe valgus. The dashed line reaches up to the small lateral condyle. This cut is too deep: avoid it.', credit: SCOTT('4.8') },
         { t: 'figure', src: 'figures/campbell-7-49-pie-crusting.webp', caption: 'Pie-crusting in a valgus knee. A, the extension gap is a trapezoid. B, after release of the posterolateral capsule and iliotibial band, it is a rectangle. C, the small stab cuts.', credit: CAMPBELL('7.49', '447') },
         { t: 'figure', src: 'figures/insall-150-84-itb-release.webp', caption: 'First stage of a lateral release: the iliotibial band is freed from Gerdy’s tubercle.', credit: INSALL('150.84', '1704') },
-        { t: 'warn', text: 'At the back outer corner, the peroneal nerve lies within 1.5 cm of your blade (Campbell). In a cadaver study it was 6 to 12 mm away with the knee straight, and a No. 11 blade is 16 mm long. Keep the knee bent.' },
+        { t: 'warn', text: 'Posteriorly outer corner, the peroneal nerve lies within 1.5 cm of your blade (Campbell). In a cadaver study it was 6 to 12 mm away with the knee straight, and a No. 11 blade is 16 mm long. Keep the knee bent.' },
         { t: 'steps', items: [
           { title: 'Inverted cross (Scott): find the lateral superior genicular vessels', text: 'Keep them. They feed the patella and the skin flap.' },
           { title: 'Inverted cross: vertical cut', text: 'Through the retinaculum just below the vessels, down to the level of the tibial cut.' },
@@ -162,7 +162,7 @@ export const tkaDeformityCorrection: Topic = {
         { t: 'list', items: [
           'Never release the biceps tendon in a valgus knee: it shields the peroneal nerve from stretch (Scott).',
           'Valgus after an overcorrected tibial osteotomy: Scott accepts up to 5 degrees of internal rotation of the femur. This is the exception.',
-          'Extensive stripping of the lateral condyle is no longer advised: it can leave the knee unstable at the back outer corner, and the condyle can lose its blood supply (Insall).'
+          'Extensive stripping of the lateral condyle is no longer advised: it can leave the knee unstable posteriorly outer corner, and the condyle can lose its blood supply (Insall).'
         ] },
         { t: 'table', caption: 'Valgus knee: the rest of the operation', head: ['Step', 'Do', 'Because'], rows: [
           ['Approach', 'Medial parapatellar for most. Lateral only if you are trained in it', 'You know the way, and it can be extended. The lateral way goes through the tight side but is harder'],
@@ -170,13 +170,13 @@ export const tkaDeformityCorrection: Topic = {
           ['Patella', 'Check with no thumb. Rotation first, lateral release last', 'It has lived on the outer side for years'],
           ['Recovery', 'Knee slightly bent, test the foot at once and for 2 days', 'The peroneal nerve has been stretched']
         ], credit: 'Alesi 2022; Scott ch. 4; Insall & Scott ch. 150. Our summary.' },
-        { t: 'p', text: 'Smaller cuts are safer. In the series quoted in Insall & Scott, wide stripping of the lateral condyle left 24% of valgus knees unstable at the back outer corner. With small stab cuts it was 6%.' }
+        { t: 'p', text: 'Smaller cuts are safer. In the series quoted in Insall & Scott, wide stripping of the lateral condyle left 24% of valgus knees unstable posteriorly outer corner. With small stab cuts it was 6%.' }
       ]
     },
     {
       kind: 'guide', id: 'contracture', title: 'Flexion contracture',
       quick: [
-        { t: 'figure', src: 'figures/scott-7-1-posterior-osteophytes.webp', caption: 'Osteophytes at the back of the knee and in the notch (arrows). They block extension.', credit: SCOTT('7.1') },
+        { t: 'figure', src: 'figures/scott-7-1-posterior-osteophytes.webp', caption: 'Osteophytes at the posterior knee and in the notch (arrows). They block extension.', credit: SCOTT('7.1') },
         { t: 'steps', items: [
           { title: 'Contracture: standard first cuts', text: 'Then clear the notch.' },
           { title: 'Contracture: clear the back', text: 'Put in the trial femur, bend the knee and lift the thigh. Run a curved osteotome along the back of the metal condyles. This removes the hidden osteophytes and strips the capsule.' },
@@ -222,7 +222,7 @@ export const tkaDeformityCorrection: Topic = {
           ['Varus comes back, tray sinks', 'Medial side left tight', 'Balance before you cement'],
           ['MCL lost at surgery', 'Aggressive release or saw injury', 'Osteophytes and shift-and-resect first. Retractor by the MCL'],
           ['Foot drop', 'Nerve stretched by the correction', 'Knee bent during release. Watch for 48 hours'],
-          ['Knee slips at the back outer corner in flexion', 'LCL and popliteus released', 'Use small cuts. Keep the popliteus'],
+          ['Knee slips posteriorly outer corner in flexion', 'LCL and popliteus released', 'Use small cuts. Keep the popliteus'],
           ['Patella tracks laterally', 'Tight lateral side, or an internally rotated femur', 'Set rotation from two landmarks'],
           ['Wobble in mid-flexion', 'Too much distal femur removed', 'Free the capsule before you recut']
         ], credit: 'Insall & Scott ch. 150, pp. 1700–1710; Scott ch. 3, 4 and 7; Campbell ch. 7, pp. 444–448.' },

@@ -16,7 +16,7 @@ export const kneeBiomechanics = pack({
   ],
   look: ['Mechanical axis: hip centre to ankle centre. It should pass close to the centre of the knee.', 'Ask what the patient needs to do on the floor: squat, kneel, sit cross-legged.'],
   act: [
-    ['Give back flexion in both ways: bend and rollback.', 'If the femur does not move back as the knee bends, the back of the tibia hits the femur early, and flexion stops.'],
+    ['Give back flexion in both ways: bend and rollback.', 'If the femur does not move back as the knee bends, the posterior tibia hits the femur early, and flexion stops.'],
     ['Restore the joint line and the posterior condyles.', 'The ligaments are set for one centre of rotation. Move the joint line, and they become too tight or too loose at some angle.'],
     ['Tell the patient what movement to expect before surgery.', 'Squatting needs about 157 degrees. Most knee replacements do not reach that.']
   ],
@@ -53,14 +53,14 @@ export const kneeBiomechanics = pack({
   ],
   parts: [
     { id: 'motion', title: 'How the knee moves', blocks: [
-      p('Imagine a car door. It turns around one fixed hinge. The knee is different. Its hinge moves as the knee bends, because the condyle is not a circle. The curve is wide in front and tight at the back.'),
+      p('Imagine a car door. It turns around one fixed hinge. The knee is different. Its hinge moves as the knee bends, because the condyle is not a circle. The curve is wide in front and tight posteriorly.'),
       fig('campbell-7-13', 'The centre of rotation is not fixed. It follows a J-shaped curve as the knee bends from 0 to 120 degrees.', CAMPBELL('7.13', '414')),
       fig('campbell-7-12', 'Three planes: bend and straighten, rotate, and tilt.', CAMPBELL('7.12', '413')),
       table('Movement while walking', ['Plane', 'How much'], [
         ['Flexion, swing phase', 'About 70 degrees'], ['Flexion, stance phase', 'About 20 degrees'], ['Tilt (abduction and adduction)', 'About 10 degrees'], ['Rotation', '10 to 15 degrees']
       ], 'Campbell ch. 7, p. 414–415.'),
       facts(
-        ['The condyle rolls and slides at the same time.', 'With rolling alone, the femur would fall off the back of the tibia. With sliding alone, it would hit the back edge early. The cruciates mix the two.'],
+        ['The condyle rolls and slides at the same time.', 'With rolling alone, the femur would fall off the posterior tibia. With sliding alone, it would hit the back edge early. The cruciates mix the two.'],
         ['After an ACL tear the medial side is no longer a steady pivot: 5 mm instead of 2 mm.', 'The ACL also guides rotation. Standard knee replacements remove it, and this is one reason why they do not move like a normal knee.']
       )
     ] },
@@ -72,7 +72,7 @@ export const kneeBiomechanics = pack({
       quickFig('insall-1-89-screw-home', 'Screw-home. As the knee straightens, the tibia turns outward, so the tubercle ends lateral to the centre of the patella.', INSALL('1.89', '47')),
       remember(['Straight = screwed home. Bent = unscrewed.', 'Extension: tibia turns outward. Flexion: tibia turns inward.'], ['“Medial stays, lateral strays.”', '2 mm against 21 mm.']),
       fig('campbell-7-6', 'After a cruciate-retaining replacement, the medial condyle often slides forward (red) instead of back.', CAMPBELL('7.6', '409')),
-      fig('campbell-7-3', 'Why it matters. If the femur moves forward or the posterior condyles are cut too short, the back of the tibia hits the femur, and flexion stops.', CAMPBELL('7.3', '408')),
+      fig('campbell-7-3', 'Why it matters. If the femur moves forward or the posterior condyles are cut too short, the posterior tibia hits the femur, and flexion stops.', CAMPBELL('7.3', '408')),
       ifthen('What each implant does about it', [
         ['PCL kept (CR)', 'The ligament has to pull the femur back', 'It works only if it is balanced. Too tight limits flexion, too loose gives no rollback.'],
         ['PCL removed (PS)', 'A cam hits a post and pushes the femur back', 'It acts only after the cam meets the post, at about 70 degrees in the original design.'],

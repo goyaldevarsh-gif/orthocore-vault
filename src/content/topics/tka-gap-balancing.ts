@@ -126,12 +126,14 @@ export const tkaGapBalancing: Topic = {
         { t: 'p', text: 'One reliable workflow is extension first, then flexion.' },
         { t: 'steps', items: [
           { title: 'Distal femur and tibia', text: 'Make both cuts, close to the thickness of the implant. Measure the pieces with a caliper.' },
-          { title: 'Osteophytes', text: 'Remove them all, including those at the back. A thin first cut of the posterior condyles gives access.' },
+          { title: 'Osteophytes', text: 'Remove them all, including those posteriorly. A thin first cut of the posterior condyles gives access.' },
           { title: 'Extension gap', text: 'Insert a spacer block. Release the tight side in order until the gap is a rectangle and the limb is straight.' },
           { title: 'Flexion gap', text: 'Bend to 90 degrees and tension both sides. Set the femoral block parallel to the tibial cut.' },
           { title: 'Match', text: 'Use the same spacer block in flexion. If it does not fit, adjust the block before you cut.' },
           { title: 'Finish and trial', text: 'Make the remaining cuts, and test again in both positions.' }
         ] },
+        { t: 'figure', src: 'figures/insall-151-4-laminar-spreaders.webp', caption: 'Laminar spreaders tension both collateral ligaments equally. The transepicondylar axis (horizontal line) is parallel to the tibial cut, so the femoral block can be set to it.', credit: INSALL('151.4', '1723') },
+        { t: 'figure', src: 'figures/insall-151-5-rectangular-flexion-gap.webp', caption: 'The anteroposterior femoral cutting block is placed parallel to the tibial cut while each collateral is tensioned. This creates a rectangular flexion gap.', credit: INSALL('151.5', '1723') },
         { t: 'table', caption: 'Two philosophies', head: ['', 'Measured resection', 'Gap balancing'], rows: [
           ['Idea', 'Replace what you remove', 'Make the space, then fit the femur into it'],
           ['Femoral rotation comes from', 'Bony landmarks', 'Ligament tension'],

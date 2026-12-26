@@ -144,7 +144,7 @@ export const tkrImplantDesigns = pack({
     ], more: [pearl('A good surgeon with an average system beats an average surgeon with the newest system.')] },
     { id: 'seat', title: 'Seat the femur and the tray', refs: ['campbell-2021-ch7', 'scott-tka-3e-ch2', 'insall-6e-ch150'], blocks: [
       table('Two parts, five questions', ['', 'Femoral component', 'Tibial tray'], [
-        ['Rotation', 'About 3 degrees out from the back of the condyles. Check the AP line and the epicondyles', 'Centre on the inner third of the tubercle'],
+        ['Rotation', 'About 3 degrees out from the posterior condyles. Check the AP line and the epicondyles', 'Centre on the inner third of the tubercle'],
         ['Side to side', 'Towards the outer side, no overhang', 'Best cover, no overhang. The front inner edge is the painful one'],
         ['Angle', '5 to 7 degrees of valgus to the shaft', 'Square to the shaft. Slope as the system asks'],
         ['Size', 'Between sizes: the nearer one, smaller if it overhangs. Do not notch', 'Between sizes: smaller'],
@@ -160,7 +160,7 @@ export const tkrImplantDesigns = pack({
       ),
       otTips('Scott ch. 2; Campbell ch. 7.',
         ['Cover or rotation?', 'If you cannot have both, choose rotation. Then take a smaller tray.'],
-        ['Look at the back outer corner', 'Overhang here rubs the popliteus.'],
+        ['Look posteriorly outer corner', 'Overhang here rubs the popliteus.'],
         ['Final differs from trial?', 'Bone left at a chamfer, or the femur was hit into flexion.']
       ),
       link('/topic/tka-component-rotation', 'Rotation, in detail', 'Landmarks with pictures'),

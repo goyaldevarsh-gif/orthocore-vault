@@ -122,11 +122,11 @@ export const tkaBoneCutsAlignment: Topic = {
           { title: 'Set tibial rotation', text: 'Line the tray up with the junction of the medial third and lateral two thirds of the tubercle, or let it settle under the femoral trial as the knee moves.' },
           { title: 'Trial and balance', text: 'Check flexion first, then extension. Match the gaps before you cement.' }
         ] },
-        { t: 'figure', src: 'figures/hkb-tka-cuts-overview.webp', caption: 'All the cuts, seen with the knee bent: the front and back of the femur, the two angled (chamfer) cuts, the distal femoral cut, the tibial cut and the patellar cut.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
+        { t: 'figure', src: 'figures/hkb-tka-cuts-overview.webp', caption: 'All the cuts, seen with the knee bent: the anterior and posterior aspects of the femur, the two angled (chamfer) cuts, the distal femoral cut, the tibial cut and the patellar cut.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
         { t: 'figure', src: 'figures/campbell-7-44-chamfer-and-box-cuts.webp', caption: 'Finishing the femur. A, chamfer cuts for a cruciate-retaining knee. B, the notch (box) cut for a cruciate-substituting knee.', credit: CAMPBELL('7.44', '441') },
         { t: 'table', caption: 'Why each cut?', head: ['Cut', 'What it sets', 'If it is wrong'], rows: [
           ['Distal femur', 'Extension gap, joint line, varus or valgus of the femur', 'Too much: joint line goes up, loose when straight. Too little: the knee stays bent'],
-          ['Front of the femur', 'Seat of the front flange, height of the groove', 'Too deep: notch. Too shallow: the patella is pushed forward, stiff bend'],
+          ['Anterior femur', 'Seat of the front flange, height of the groove', 'Too deep: notch. Too shallow: the patella is pushed forward, stiff bend'],
           ['Back of the femur', 'Flexion gap and rotation', 'Too much: loose in flexion. Turned in: the patella tilts'],
           ['Chamfers', 'Let the component sit fully', 'Uneven: the component stands proud, and the cement is thick on one side'],
           ['Box (PS only)', 'Room for the cam and post', 'Too narrow or off centre: a condyle can crack'],
@@ -134,7 +134,7 @@ export const tkaBoneCutsAlignment: Topic = {
           ['Patella', 'Total thickness and tracking', 'Too thick: tight bend. Too thin: fracture']
         ], credit: 'Campbell ch. 7, pp. 417–418 and 438–453; Scott ch. 2 and 5. Short wording is ours.' },
         { t: 'figure', src: 'figures/hkb-tka-joint-line-9-vs-11.webp', caption: 'The distal femoral cut and the joint line. Remove the same thickness of bone as the implant puts back (9 mm in this author’s example) and the joint line stays where it was. Remove 2 mm more and the joint line rises 2 mm, so the patella sits relatively low (baja).', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
-        { t: 'figure', src: 'figures/hkb-tka-posterior-reference.webp', caption: 'Posterior referencing: the guide rests under the back of the condyles and takes a fixed 9 mm there. The front cut then depends on the size you pick. A femur bigger than the guide notches the front cortex. A femur smaller than the guide leaves too much bone in front and overstuffs the patellofemoral joint.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
+        { t: 'figure', src: 'figures/hkb-tka-posterior-reference.webp', caption: 'Posterior referencing: the guide rests under the posterior condyles and takes a fixed 9 mm there. The front cut then depends on the size you pick. A femur bigger than the guide notches the front cortex. A femur smaller than the guide leaves too much bone in front and overstuffs the patellofemoral joint.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
         { t: 'figure', src: 'figures/hkb-tka-anterior-reference.webp', caption: 'Anterior referencing: a boom rests on the front cortex, so the front cut is always right and cannot notch. The back cut now depends on the size you pick. A femur bigger than the guide loses too much bone behind, which reduces the posterior offset. Consider going up a size.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') }
       ]
     },
@@ -142,7 +142,7 @@ export const tkaBoneCutsAlignment: Topic = {
       kind: 'guide', id: 'referencing', title: 'Anterior or posterior referencing?',
       quick: [
         { t: 'table', caption: 'Anterior vs posterior referencing (femoral sizing)', head: ['', 'Posterior referencing (from the back)', 'Anterior referencing (from the front)'], rows: [
-          ['How it measures', 'Guide rests under the back of the condyles. Bone removed behind equals the implant’s back thickness', 'Boom rests on the front cortex. The size is read from the front cut to the back of the condyles'],
+          ['How it measures', 'Guide rests under the posterior condyles. Bone removed behind equals the implant’s back thickness', 'Boom rests on the front cortex. The size is read from the front cut to the posterior condyles'],
           ['What stays right', 'The back cut, so the flexion gap and joint line in flexion', 'The front cut: the front flange sits on the bone and cannot notch'],
           ['What depends on size', 'The front cut. Femur bigger than the guide: notch. Smaller: too much bone left in front (overstuffed patellofemoral joint)', 'The back cut. Femur bigger than the guide: too much bone off behind. Smaller: less bone off behind, tighter flexion'],
           ['Main risk', 'Notching the front cortex', 'Changing the flexion gap with the size chosen'],
@@ -212,7 +212,7 @@ export const tkaBoneCutsAlignment: Topic = {
           ['Femoral component internally rotated', 'Patellar tilt or instability', 'Check more than one landmark, especially in valgus knees'],
           ['Too much external rotation', 'Medial flexion gap opens; unstable in flexion', 'Check for a rectangular gap'],
           ['Tibia cut in varus (over 5 degrees)', 'Component subsides further into varus', 'Move the ankle clamp medially'],
-          ['Front of the femur notched', 'Damages the anterior cortex', 'Check the cut level; recut in slight flexion if needed'],
+          ['Anterior femur notched', 'Damages the anterior cortex', 'Check the cut level; recut in slight flexion if needed'],
           ['Too much distal femur removed', 'Joint line raised; loose in extension', 'Clear osteophytes first; recut 2 mm at a time'],
           ['Tray overhangs at the front or side', 'Painful soft tissues', 'If between tibial sizes, choose the smaller (Scott)']
         ], credit: 'Campbell ch. 7, pp. 417 and 439–442; Scott ch. 2.' },

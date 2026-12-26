@@ -210,7 +210,7 @@ export const tkaComponentRotation: Topic = {
           ['Back-lateral corner', 'A few mm are well tolerated', 'The lateral plateau is shorter front-to-back than the medial plateau, so a symmetrical tray usually overhangs here. More than a few mm may touch the popliteus tendon (Scott).'],
           ['Medial and lateral edges', 'None', 'Capsule stretching and stiffness (Insall)']
         ], credit: 'Scott ch. 2 (sizing the tibia); Insall & Scott ch. 150, p. 1688.' },
-        { t: 'figure', src: 'figures/insall-150-49-symmetrical-tray-overhang.webp', caption: 'A, the cut top of the tibia. B, a symmetrical tray on it. Some overhang at the back and lateral corner (shaded) is expected, because the medial plateau is larger than the lateral.', credit: INSALL('150.49', '1689') },
+        { t: 'figure', src: 'figures/insall-150-49-symmetrical-tray-overhang.webp', caption: 'A, the cut top of the tibia. B, a symmetrical tray on it. Some overhang at the posterolateral corner (shaded) is expected, because the medial plateau is larger than the lateral.', credit: INSALL('150.49', '1689') },
         { t: 'ifthen', title: 'Between two sizes?', items: [
           { if: 'Doubt between two sizes', then: 'Take the smaller one', why: 'Scott: avoid symptomatic overhang. A small gap at the edge is better than a tray that sticks out.' },
           { if: 'Severe varus with a medial release planned', then: 'Choose a smaller tray and shift it laterally', why: 'The uncovered medial bone is trimmed off. This shortens the distance between the MCL origin and insertion, so it works as a medial release (Scott). Insall: the same for cruciate-substituting designs, with the bone that overhangs excised vertically.' },

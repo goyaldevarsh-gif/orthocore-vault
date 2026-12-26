@@ -11,7 +11,7 @@ export const tkrAlternatives = pack({
   stats: [
     ['62.5%', 'Where the new load line passes after an HTO', 'info', 'Measured from the inner edge of the tibia. A little outside the middle, so that the worn inner side rests.'],
     ['15°', 'A bend that will not straighten beyond this rules out a half knee', 'danger', 'A fixed contracture of this size means that the whole joint is sick, and a half knee cannot correct it.'],
-    ['ACL', 'Must work for a mobile half knee', 'warn', 'Without it the femur slides backwards and wears the back of the tibia. The implant loosens.'],
+    ['ACL', 'Must work for a mobile half knee', 'warn', 'Without it the femur slides backwards and wears the posterior tibia. The implant loosens.'],
     ['60 years', 'Rough line between osteotomy and half knee', 'info', 'Cost studies quoted in Insall & Scott favour osteotomy below 60 and a half knee above. It is a guide, not a wall.']
   ],
   look: ['Where is the pain? One finger or the whole hand?', ['Stress X-rays: does the bow correct, and is the other side thick?', 'This one film tells you if a half knee can work.']],
@@ -133,9 +133,9 @@ export const tkrAlternatives = pack({
     ] },
     { id: 'pfa', title: 'Patellofemoral replacement', refs: ['insall-6e-ch126', 'campbell-2021-ch7'], blocks: [
       p('Only the groove and the patella are worn, and the rest of the knee is clean. This is often a woman in her fifties with a shallow groove.'),
-      quickFig('insall-126-1', 'Top: advanced wear behind the patella, with a healthy joint line. Bottom: after replacement of the groove and patella only.', INSALL('126.1', '1411')),
+      quickFig('insall-126-1', 'Top: advanced wear posterior to the patella, with a healthy joint line. Bottom: after replacement of the groove and patella only.', INSALL('126.1', '1411')),
       table('Fits or not?', ['Good', 'Bad'], [
-        ['Wear only behind the patella, or a shallow groove', 'Wear in the main joint'],
+        ['Wear only posterior to the patella, or a shallow groove', 'Wear in the main joint'],
         ['Pain on stairs, squatting, getting up', 'Pain along the joint line'],
         ['Straight leg', 'Valgus over 8 or varus over 5 degrees'],
         ['Bends to 120 degrees or more', 'Missing 10 degrees of extension or more'],
