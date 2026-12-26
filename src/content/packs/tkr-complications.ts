@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, quickFig
 export const tkrComplications = pack({
   id: 'tkr-complications-guide', title: 'TKR Complications', place: 'kneeAfter', updated: '2026-12-23',
   summary: 'What can go wrong after a knee replacement, when it shows, how to pick it up early and the first thing to do',
-  aliases: ['complications after knee replacement', 'wound drainage', 'wound leak', 'skin necrosis', 'haematoma', 'hematoma', 'foot drop', 'peroneal nerve palsy', 'popliteal artery', 'fat embolism', 'DVT after TKR', 'early complications', 'late complications', 'stiff knee', 'patellar clunk'],
+  aliases: ['gastrocnemius flap', 'medial gastrocnemius flap', 'skin graft knee', 'prolonged wound drainage', 'wet wound after TKR', 'skin necrosis over patella', 'complications after knee replacement', 'wound drainage', 'wound leak', 'skin necrosis', 'haematoma', 'hematoma', 'foot drop', 'peroneal nerve palsy', 'popliteal artery', 'fat embolism', 'DVT after TKR', 'early complications', 'late complications', 'stiff knee', 'patellar clunk'],
   badges: ['Insall & Scott', 'Campbell'],
   basis: 'Insall & Scott 6th ed. ch. 169 · Campbell (2021) ch. 7',
   tagline: 'Know the calendar. Each complication has its own week.',
@@ -51,7 +51,7 @@ export const tkrComplications = pack({
   parts: [
     { id: 'wound', title: 'The wound', refs: ['insall-6e-ch169', 'campbell-2021-ch7'], blocks: [
       p('The implant lies just under the skin. So a small wound problem is a big problem. The rule is simple: dry within a week, or go back to theatre.'),
-      quickFig('insall-169-2', 'Dead skin over the front of the knee. The metal is only a few millimetres below.', INSALL('169.2', '1861')),
+      quickFig('insall-169-2', 'Dead skin over the anterior knee. The metal is only a few millimetres below.', INSALL('169.2', '1861')),
       ifthen('What do you see?', [
         ['A few spots in the first days', 'Press, rest the knee, look again tomorrow', 'Thin blood-stained fluid is common early.'],
         ['Still wet after 5 to 7 days', 'Theatre: open, wash, deep samples', 'After 7 days, reoperation is very likely anyway. Early washing gives less infection.'],
@@ -76,7 +76,7 @@ export const tkrComplications = pack({
       otTips('Insall & Scott ch. 169, p. 1862.',
         ['Find the lateral genicular artery', 'It is the usual source of a big bleed. Burn it before you close.'],
         ['Plug the femoral canal', 'Bone plug in the rod hole. Less blood in the knee.'],
-        ['Check the back capsule', 'With the trial out, look for small vessels.'])
+        ['Check the posterior capsule', 'With the trial out, look for small vessels.'])
     ] },
     { id: 'clot', title: 'Clots and fat embolism', refs: ['insall-6e-ch169'], blocks: [
       p('Both make the patient breathless. Time and skin tell them apart.'),
@@ -107,7 +107,7 @@ export const tkrComplications = pack({
         ['Tourniquet over 90 minutes', 'Earlier bypass'],
         ['Epidural after surgery, high BMI', 'Force used to straighten the knee']
       ], 'Campbell ch. 7, p. 468; Insall & Scott ch. 169, pp. 1863–1864.'),
-      quickFig('insall-169-4', 'White lines behind the knee are hard arteries. Ask a vascular surgeon before you operate, and think of no tourniquet.', INSALL('169.4', '1863')),
+      quickFig('insall-169-4', 'White lines posterior to the knee are hard arteries. Ask a vascular surgeon before you operate, and think of no tourniquet.', INSALL('169.4', '1863')),
       warn('Do not operate when there is rest pain, an ulcer from poor blood flow, or dead toes. Blood flow comes first.')
     ], more: [facts(
       ['Peroneal palsy: 0.12% in 383,000 knees. Older series: up to 2%.', 'Small palsies recover and are not reported.'],
@@ -120,7 +120,7 @@ export const tkrComplications = pack({
         ['Infection', 'Pain at rest, never pain free, high CRP', 'PJI checklist below'],
         ['Unstable', 'Swelling, stairs are difficult, bends very well', 'Instability page'],
         ['Stiff', 'Under 90 degrees at 6 weeks', 'Stiffness page'],
-        ['Patella and tendon', 'Front pain, clunk, cannot lift the leg', 'Stiffness page'],
+        ['Patella and tendon', 'Anterior knee pain, clunk, cannot lift the leg', 'Stiffness page'],
         ['Loose or worn', 'Pain with the first steps, change on X-ray', 'Wear page'],
         ['Fracture', 'A fall, and cannot stand', 'Fracture page']
       ], 'Insall & Scott ch. 169 and 171; Campbell ch. 7, pp. 465–471.'),

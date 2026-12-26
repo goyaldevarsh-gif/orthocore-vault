@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, quickFig
 export const tkrRobotics = pack({
   id: 'tkr-robotics-navigation-guide', title: 'Robots and Navigation in TKR', place: 'kneeSurgery', updated: '2026-12-23',
   summary: 'How the computer sees the knee, how a navigated or robotic TKR runs, and what the trials really show',
-  aliases: ['robotic TKR', 'robotic knee replacement', 'navigation knee', 'computer assisted surgery', 'CAS', 'MAKO', 'ROSA', 'VELYS', 'CORI', 'NAVIO', 'ROBODOC', 'haptic', 'trackers', 'pin tract fracture', 'PSI', 'patient specific instruments', 'RACER-Knee', 'functional alignment robot'],
+  aliases: ['robot knee accuracy', 'pin site fracture robotic', 'robotic TKR', 'robotic knee replacement', 'navigation knee', 'computer assisted surgery', 'CAS', 'MAKO', 'ROSA', 'VELYS', 'CORI', 'NAVIO', 'ROBODOC', 'haptic', 'trackers', 'pin tract fracture', 'PSI', 'patient specific instruments', 'RACER-Knee', 'functional alignment robot'],
   badges: ['RACER-Knee 2026', 'AAOS 2022', 'Insall & Scott'],
   basis: 'AAOS 2022 · RACER-Knee trial (Lancet, August 2026) · Insall & Scott 6th ed. ch. 159, 161, 162 · Campbell (2021) ch. 7',
   tagline: 'More exact cuts. Same happy patients. You still decide.',

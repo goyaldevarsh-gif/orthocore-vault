@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const tkrCementingClosure = pack({
   id: 'tkr-cementing-closure-guide', title: 'TKR: Tourniquet, Cement, Closure', place: 'kneeSurgery', updated: '2026-12-23',
   summary: 'The last third of the knee: tourniquet or not, tranexamic acid, cementing step by step, choice of fixation, and a dry closure',
-  aliases: ['tourniquet', 'tourniquet pressure', 'tourniquet time', 'TKR cementing', 'tibial cementing', 'cement knee', 'cemented TKR', 'cementless TKR', 'fixation TKR', 'closure', 'wound closure', 'capsule closure', 'drain', 'tranexamic acid knee', 'TXA', 'wound drainage'],
+  aliases: ['tourniquet release', 'bleeding after tourniquet release', 'cement depth', 'cement penetration', 'tourniquet 250 mmHg', 'tourniquet', 'tourniquet pressure', 'tourniquet time', 'TKR cementing', 'tibial cementing', 'cement knee', 'cemented TKR', 'cementless TKR', 'fixation TKR', 'closure', 'wound closure', 'capsule closure', 'drain', 'tranexamic acid knee', 'TXA', 'wound drainage'],
   badges: ['AAOS 2022', 'Scott', 'Campbell', 'Insall & Scott'],
   basis: 'AAOS 2022 · Scott, 3rd ed. ch. 2 and 13 · Campbell (2021) ch. 7 · Insall & Scott 6th ed. ch. 143, 144, 150',
   tagline: 'Dry bone, straight knee, steady hand, sealed wound.',
@@ -20,7 +20,7 @@ export const tkrCementingClosure = pack({
     ['Search behind the condyles for loose cement before the real insert goes in.', 'With the insert in, you cannot see the back any more.']
   ],
   flags: [
-    ['Bright bleeding at the back after deflation: vascular injury until proven otherwise.', 'Always feel the foot pulse before you close.'],
+    ['Bright bleeding posteriorly after deflation: vascular injury until proven otherwise.', 'Always feel the foot pulse before you close.'],
     ['Wound still leaking after a few days: act, do not only change the dressing.', 'Each day of drainage raises the risk of deep infection.']
   ],
   numbers: ['Tourniquet: 250 mmHg, up to 325 (Scott).', 'Nerve palsy risk rises after 90 minutes.'],
@@ -33,11 +33,11 @@ export const tkrCementingClosure = pack({
   glance: [
     sequence('The last third', 'Trial', 'Lavage', 'Dry', 'Tibia', 'Femur', 'Extend', 'Patella', 'Clear', 'Insert', 'Deflate', 'Close'),
     cards('Three ways to use a tourniquet', ['Timer', 'Whole case', 'Dry field. More thigh pain, longer pressure', 'warn'], ['TimerReset', 'Twice, short', 'Exposure and cement only (Scott)', 'ok'], ['Ban', 'None', 'Bad arteries, bypass graft, very short thigh', 'info']),
-    dodont(['Say aloud when cement mixing starts', 'Mark the capsule before you open it', 'Bend the knee after closing the capsule'], ['Lean on the leg while cement sets', 'Leave cement behind the femur', 'Accept a wound that oozes'])
+    dodont(['Say aloud when cement mixing starts', 'Mark the capsule before you open it', 'Bend the knee after closing the capsule'], ['Lean on the leg while cement sets', 'Leave cement posterior to the femur', 'Accept a wound that oozes'])
   ],
   mistakes: [
-    ['Tray pushed down at the back or on one side', 'Thick cement on the other side. The tray is tilted for life.', 'Push straight down in the middle. Look at the edge all round.'],
-    ['Thick cement on the posterior condyles', 'It is pushed into the back of the knee, where nobody sees it.', 'Thin film only (Scott). Then look and feel behind.'],
+    ['Tray pushed down posteriorly or on one side', 'Thick cement on the other side. The tray is tilted for life.', 'Push straight down in the middle. Look at the edge all round.'],
+    ['Thick cement on the posterior condyles', 'It is pushed into the posterior knee, where nobody sees it.', 'Thin film only (Scott). Then look and feel behind.'],
     ['Judging the patella with the tourniquet up', 'The cuff ties down the quadriceps. The patella looks tight, and you release for nothing.', 'Deflate first, then judge.']
   ],
   from: 'Scott ch. 2 and 13; Campbell ch. 7, pp. 435, 453–454 and 468; Insall & Scott ch. 143, 144 and 150.',
@@ -62,7 +62,7 @@ export const tkrCementingClosure = pack({
         ['Lift the leg for 30 seconds', 'No tight rubber bandage (Scott).', 'Gravity empties the veins. A tight bandage can push clots or infected material upwards.'],
         ['Inflate to 250 mmHg', 'Up to 325 in high blood pressure or a big thigh.'],
         ['Use it twice', 'Up to 5 minutes for exposure. About 15 minutes for cementing (Scott).'],
-        ['Let it down before you close', 'Find bleeders: lateral genicular, middle genicular, behind the knee.', 'Under the cuff you cannot see what will bleed tonight.']
+        ['Let it down before you close', 'Find bleeders: lateral genicular, middle genicular, posterior to the knee.', 'Under the cuff you cannot see what will bleed tonight.']
       ),
       link('/topic/blood-management-guide', 'Tranexamic acid: ways and doses', 'By vein for a TKR: 20 minutes before the cuff, again 15 minutes before release (Campbell)'),
       fig('insall-85-1', 'A thigh is a cone, not a pipe. A straight cuff (green) presses hard at one edge. A curved cuff (blue) spreads the pressure, so less of it is needed.', INSALL('85.1', '1064')),
@@ -76,14 +76,14 @@ export const tkrCementingClosure = pack({
     ] },
     { id: 'cement', title: 'Cement, step by step', refs: ['scott-tka-3e-ch2', 'campbell-2021-ch7', 'insall-6e-ch150', 'refsum-2019-cement', 'dimaria-2024-lavage'], blocks: [
       how(
-        ['Final check with trials', 'Gaps, tracking, tray rotation. Mark the front of the tibia.', 'After this point nothing can be changed.'],
+        ['Final check with trials', 'Gaps, tracking, tray rotation. Mark the anterior tibia.', 'After this point nothing can be changed.'],
         ['Drill the hard bone', '2 mm drill, 3 to 4 mm deep, in the white, hard areas.', 'Cement cannot enter hard bone. The worn side of a varus knee needs it most.'],
         ['Plug the femoral canal', 'With bone from the cuts.', 'It lowers blood loss by 20 to 25% (Campbell).'],
         ['Pulse lavage, then dry', 'Sponges, and suction in a pin hole of the tibia.', 'The suction pulls blood down and cement in.'],
         ['New gloves', 'Before anybody touches metal or cement.', 'Fat on the metal weakens the bond.'],
         ['Tibia', 'Cement on bone and on the tray. Press with the finger or gun. Tray straight down.', 'Cement on both surfaces gives the best depth.'],
         ['Clear round the tray', 'Back edge first.'],
-        ['Femur', 'Cement on the cut bone. A thin film on the posterior condyles.', 'What is pushed out in front you can reach. What is pushed out behind you cannot.'],
+        ['Femur', 'Cement on the cut bone. A thin film on the posterior condyles.', 'What is pushed out anteriorly you can reach. What is pushed out behind you cannot.'],
         ['Trial insert, straight leg', 'Full extension, no side push. A knee that was in varus: gentle valgus (Scott).'],
         ['Bend once to 30 to 45 degrees', 'Remove cement. Then straight again until hard.', 'Early, while it is still soft. Later the movement breaks the lock.'],
         ['Patella', 'Clamp on.'],
@@ -96,7 +96,7 @@ export const tkrCementingClosure = pack({
         ['Apply early', 'About 2 to 3 minutes, in the soft dough phase.'],
         ['No spatula', 'Gun or finger packing goes deeper.']
       ),
-      warn('The lateral genicular vessels and the back capsule are the usual bleeders. Look once more after the cuff is down.')
+      warn('The lateral genicular vessels and the posterior capsule are the usual bleeders. Look once more after the cuff is down.')
     ], more: [
       table('How deep is right?', ['Source', 'Depth'], [
         ['Campbell', '2 to 5 mm'], ['Insall & Scott', '3 to 4 mm'], ['Refsum 2019', '3 to 5 mm. Under 1.5 mm is poor']

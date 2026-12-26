@@ -78,3 +78,12 @@ Common to all 15: accuracy by flat-text search (point 1), anterior/posterior and
 13 Patella: 22-24, 24-26 mm, 25.1/5.3%, 2.5 mm, 48%, 9/4815 matched. Changed: wording. Open: none.
 14 Implant designs: PCL 5-10 mm, 8 mm, 70 deg, LCS 98-100% matched; BCR numbers only from the two cited reviews. Changed: wording. Open: BCR second source.
 15 Deformity: 1.5 cm, 6-12 mm, one-third rule, 24% vs 6% matched. Changed: aliases (recurvatum, peroneal palsy, Krackow), wording. Open: recurvatum lands on Instability first.
+
+## Day 1 evening slot (7 PM IST): topics 16 to 20
+Phone check (320 and 375, Quick and every Detailed part, overflow and broken images) now done for topics 1 to 20: 0 problems.
+16 Tourniquet, cement, closure: 250/325 mmHg (Scott), 30-45 deg, 0.5 mm gap, 94-96% at 10 y matched earlier; cement depth table (Campbell 2-5, Insall 3-4, Refsum 3-5, under 1.5 poor) kept with all three sources. Changed: anterior/posterior wording, aliases (tourniquet release, cement depth, cement penetration). Fine: 5 figures. Open: none.
+17 Robots and navigation: aliases checked (RACER-Knee already there). Numbers 10.5 min and 3.2 mm are from the cited trial, not in the three books: left as cited. Added aliases. Open: second source for 10.5 min / 3.2 mm.
+18 Intraop troubleshooting: 17 of 17 numbers matched. Changed: anterior/posterior wording. Fine: 8 figures. Open: none.
+19 TKR complications: skin under 4 cm (Insall "small areas <4 cm"), wound still wet 5 to 7 days (Insall 5 days for debridement; over 7 days predicts reoperation) matched. Changed: wording, aliases (gastrocnemius flap, wet wound). Open: only 4 figures; add sourced figures when found.
+20 Postop X-ray: patellar thickness over 26-28 mm (Insall), lucent line 2 mm (Insall and Campbell) matched. Changed: wording (AP view, posterior slope), aliases. Fine: 17 figures. Open: none.
+NEXT RUN: topic 21 (knee implant wear, loosening, osteolysis and failure).
