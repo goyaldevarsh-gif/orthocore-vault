@@ -271,17 +271,17 @@ export const scopyInstabilityRepair = pack({
     ] },
     { id: 'after', title: 'After surgery and risks', blocks: [
       table('Bankart rehab (authors’ plan, AANA ch. 2)', ['Time', 'What'], [
-        ['Week 1', 'Sling. Elbow, wrist, grip, shoulder blade posture'],
+        ['Week 1', 'Sling. Elbow, wrist, grip, scapula posture'],
         ['Weeks 2 to 5', 'Pendulum. Outward turn helped to 20° with the elbow at the side'],
-        ['Weeks 5 to 8', 'Forward lift to 150°. Outward turn to 40°. Shoulder blade exercises. Wean from the sling'],
-        ['Weeks 8 to 12', 'Nearly full lift. Outward turn to 50°. Start cuff and shoulder blade strength'],
+        ['Weeks 5 to 8', 'Forward lift to 150°. Outward turn to 40°. Scapula exercises. Wean from the sling'],
+        ['Weeks 8 to 12', 'Nearly full lift. Outward turn to 50°. Start cuff and scapula strength'],
         ['Weeks 12 to 16', 'Sport motion. Closed chain work. Throwing motion without the ball'],
         ['16 weeks to 6 months', 'Gradual weights. No contact until the shoulder is symptom free'],
         ['Months 4 to 8', 'Return to sport if symptom free']
       ], 'Source: AANA The Shoulder ch. 2 (Song, Abrams).'),
       table('HAGL repair rehab (AANA ch. 3)', ['Time', 'What'], [
         ['4 weeks', 'Sling. Lift to 90° by the other hand. Outward turn at the side to 30°. Grip and hand motion'],
-        ['4 to 6 weeks', 'Active and helped lift to 140°. Outward turn to 40°. Shoulder blade exercises'],
+        ['4 to 6 weeks', 'Active and helped lift to 140°. Outward turn to 40°. Scapula exercises'],
         ['8 weeks', 'Full motion, gentle stretches, light resistance'],
         ['10 to 12 weeks', 'Outward turn in 45° abduction'],
         ['After 3 months', 'Strengthening. Return to sport usually 5 to 6 months']

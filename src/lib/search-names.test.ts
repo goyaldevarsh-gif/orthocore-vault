@@ -9,7 +9,7 @@ const GO: [string, RegExp][] = [
   ['lachmen', /Knee Examination/],
   ['anterior drawer', /Knee Examination/],
   ['pivot shift', /Pivot shift, jerk and Losee/],
-  ['mcmurray', /Meniscus and Kneecap Examination/],
+  ['mcmurray', /Meniscus and Patella Examination/],
   ['thompson test', /Achilles Tendon Rupture/],
   ['thomson test', /Achilles Tendon Rupture/],
   ['simmonds', /Achilles Tendon Rupture/],

@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig,
 export const kneeXray = pack({
   id: 'knee-xray-guide', title: 'Knee X-ray', place: 'kneeBasics', updated: '2026-12-22',
   summary: 'Which views to ask for, how to read them in one minute, and how to draw each measurement',
-  aliases: ['knee radiograph', 'standing AP', 'Rosenberg view', 'skyline view', 'Merchant view', 'tunnel view', 'long leg film', 'scanogram', 'Insall-Salvati ratio', 'Caton-Deschamps', 'Blackburne-Peel', 'patella alta', 'patella baja', 'sulcus angle', 'congruence angle', 'tibial slope', 'joint space width', 'TT-TG', 'mechanical axis', 'fabella', 'bipartite patella', 'lipohaemarthrosis', 'Blumensaat line'],
+  aliases: ['knee radiograph', 'standing AP', 'Rosenberg view', 'skyline view', 'Merchant view', 'tunnel view', 'long leg film', 'scanogram', 'Insall-Salvati ratio', 'Caton-Deschamps', 'Blackburne-Peel', 'patella alta', 'patella baja', 'sulcus angle', 'congruence angle', 'tibial slope', 'joint space width', 'TT-TG', 'mechanical axis', 'fabella', 'bipartite patella', 'lipohaemarthrosis', 'Blumensaat line', 'weight bearing film', 'standing film', 'PA flexion view', 'Rosenberg', 'Merchant', 'Blumensaat', 'fat fluid level', 'posterior tibial slope', 'joint space narrowing', 'osteophyte', 'sclerosis', 'subchondral cyst'],
   badges: ['Insall & Scott', 'Measurements in MSK Radiology', 'Apley'],
   basis: 'Insall & Scott 6th ed. ch. 5 · Measurements in Musculoskeletal Radiology ch. 13 and 14',
   tagline: 'An X-ray lying down shows the bones. An X-ray standing up shows the disease.',

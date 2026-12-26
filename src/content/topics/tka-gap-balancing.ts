@@ -10,7 +10,7 @@ export const tkaGapBalancing: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Test the gaps, read the grid, release in order, and balance the PCL',
-  aliases: ['TKA', 'TKR', 'soft tissue balancing', 'ligament balancing', 'flexion gap', 'extension gap', 'medial release', 'lateral release', 'pie crusting', 'varus knee', 'valgus knee', 'flexion contracture', 'PCL balancing', 'POLO test', 'lift off', 'mid-flexion instability', 'recurvatum', 'constrained implant', 'spacer block'],
+  aliases: ['TKA', 'TKR', 'soft tissue balancing', 'ligament balancing', 'flexion gap', 'extension gap', 'medial release', 'lateral release', 'pie crusting', 'varus knee', 'valgus knee', 'flexion contracture', 'PCL balancing', 'POLO test', 'lift off', 'mid-flexion instability', 'recurvatum', 'constrained implant', 'spacer block', 'pie-crust', 'pie crust release', 'lamina spreader', 'laminar spreader', 'tensioner', 'ligament tensioner', 'balancing', 'tight flexion gap', 'loose flexion gap', 'trapezoidal gap', 'lift-off', 'flexion gap tight'],
   format: 'guide',
   status: 'full',
   review: { status: 'draft' },
@@ -102,7 +102,7 @@ export const tkaGapBalancing: Topic = {
           { hook: 'AF: Anterior fibres, Flexion', text: 'Releasing the front of the superficial MCL opens the flexion gap.' },
           { hook: 'PE: Posterior fibres, Extension', text: 'Releasing the back opens the extension gap. Scott’s hook: atrial fibrillation, pulmonary embolus.' }
         ], credit: 'Scott ch. 3.' },
-        { t: 'warn', text: 'At the posterolateral corner, the peroneal nerve is within 1.5 cm of your blade. Keep the knee bent when you pie-crust there: the nerve moves away.' },
+        { t: 'warn', text: 'At the posterolateral corner, the peroneal nerve is within 1.5 cm of your blade (Campbell). A cadaver study quoted in Insall & Scott found it only 6 to 12 mm from the surface with the knee straight, less than the 16 mm depth of a No. 11 blade. Keep the knee bent when you pie-crust there: the nerve is farther away.' },
         { t: 'link', to: '/topic/tka-deformity-correction', label: 'Varus, valgus and flexion contracture', sub: 'Each deformity in detail, with Scott’s table for distal femoral depth' }
       ]
     },

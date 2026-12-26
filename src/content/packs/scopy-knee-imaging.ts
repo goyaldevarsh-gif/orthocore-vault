@@ -425,12 +425,12 @@ export const scopyMriCartilage = pack({
 
 /* ------------------------------------------------------------------ K12 */
 export const scopyMriPatella = pack({
-  id: 'scopy-mri-patella-guide', title: 'The Kneecap on Imaging: Dislocation, MPFL and Measurements', place: 'scopyKneeImaging', updated: '2026-12-23',
+  id: 'scopy-mri-patella-guide', title: 'The Patella on Imaging: Dislocation, MPFL and Measurements', place: 'scopyKneeImaging', updated: '2026-12-23',
   summary: 'MRI after a lateral patellar dislocation, MPFL and retinaculum, plus trochlear depth and TT-TG with their normal values',
   aliases: ['patellar dislocation MRI', 'MPFL tear MRI', 'medial patellofemoral ligament', 'patellar bone bruise', 'trochlear dysplasia', 'trochlear depth', 'trochlear groove depth', 'TT-TG', 'tibial tubercle trochlear groove', 'patellar instability imaging', 'lateral trochlea hypoplasia', 'patellar tendon rupture', 'quadriceps tendon rupture'],
   badges: ['MRI for Orthopaedic Surgeons ch. 8', 'Measurements in MSK Radiology ch. 14'],
   basis: 'MRI for Orthopaedic Surgeons ch. 8 (The Knee) · Cassar-Pullicino & Davies, Measurements in Musculoskeletal Radiology (2020), ch. 14 (Patellofemoral joint) · Insall & Scott ch. 1 (MPFL)',
-  tagline: 'After a kneecap dislocation, look for the two bruises and the torn medial restraint. Then measure the trochlea and the tubercle.',
+  tagline: 'After a patellar dislocation, look for the two bruises and the torn medial restraint. Then measure the trochlea and the tubercle.',
   stats: [
     ['>5 mm', 'Normal trochlear groove depth (3 to 5 mm hypoplasia, under 3 mm dysplasia)', 'ok', 'Measurements in MSK Radiology ch. 14, section 14.4.'],
     ['<15 mm', 'Normal TT-TG (15 to 20 borderline, over 20 abnormal)', 'op', 'Measurements in MSK Radiology ch. 14, section 14.14.'],
@@ -476,7 +476,7 @@ export const scopyMriPatella = pack({
   ],
   parts: [
     { id: 'dislocation', title: 'After a lateral dislocation', blocks: [
-      fig('freitas-knee-axial-patellofemoral', 'A normal axial slice through the kneecap. Medial and lateral patellofemoral retinaculum, the cartilage of both patellar facets and of the trochlea. The medial retinaculum is where the MPFL tears.', FRK(34)),
+      fig('freitas-knee-axial-patellofemoral', 'A normal axial slice through the patella. Medial and lateral patellofemoral retinaculum, the cartilage of both patellar facets and of the trochlea. The medial retinaculum is where the MPFL tears.', FRK(34)),
       p('The usual picture is a bruise on the lateral femoral condyle, a bruise or fracture of the medial patella, and a torn medial retinaculum or MPFL.'),
       quickFig('scopy-mri-patellar-dislocation', 'Lateral patellar dislocation. (A) Axial T2: lateral patellar subluxation and chondral injury of the medial facet. (B) Sagittal fat-suppressed T2: a patellar fracture and bone bruise (arrow).', MRI('8.30 (A, B)', '183')),
       fig('scopy-mri-patellar-bone-bruise', 'The same series, sagittal fat-suppressed T2: impaction bone bruise of the anterolateral lateral femoral condyle (arrow).', MRI('8.30 (C)', '183')),

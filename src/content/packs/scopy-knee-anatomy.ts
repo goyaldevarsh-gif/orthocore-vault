@@ -19,7 +19,7 @@ export const scopyKneeView = pack({
     ['~50%', 'Popliteal bursa that communicates with the joint', 'warn', 'Insall & Scott ch. 1: the popliteal bursa communicates with the joint in about half of knees.']
   ],
   look: [
-    ['Pouch, gutters and kneecap first. Normal synovium is a thin translucent layer.', 'Insall & Scott ch. 1, Fig. 1.40.'],
+    ['Pouch, gutters and patella first. Normal synovium is a thin translucent layer.', 'Insall & Scott ch. 1, Fig. 1.40.'],
     'Each meniscus on its top and under surface, and the back of the medial meniscus with the probe'
   ],
   act: [
@@ -40,7 +40,7 @@ export const scopyKneeView = pack({
   ],
   glance: [
     cards('What normal looks like', ['Droplet', 'Synovium', 'Thin and translucent', 'ok'], ['Layers', 'Cartilage', 'White, smooth, no softening under the probe', 'ok'], ['Link', 'ACL', 'Fibres fan out to the tibia. The PCL origin lies behind it', 'info'], ['AlertTriangle', 'Not disease', 'Plica, popliteal hiatus, discoid rim', 'warn']),
-    sequence('Look, then probe', 'Pouch and gutters', 'Kneecap and trochlea', 'Medial compartment', 'Notch', 'Lateral compartment', 'Probe menisci and ACL', 'Name cartilage grade'),
+    sequence('Look, then probe', 'Pouch and gutters', 'Patella and trochlea', 'Medial compartment', 'Notch', 'Lateral compartment', 'Probe menisci and ACL', 'Name cartilage grade'),
     dodont(['Probe both surfaces of each meniscus', 'Check the popliteal tendon before calling a lateral tear', 'Pull the ACL with a probe'], ['Call a plica a tear', 'Grade cartilage by colour alone', 'Judge the notch in one position only'])
   ],
   mistakes: [
@@ -55,11 +55,11 @@ export const scopyKneeView = pack({
     'This page shows the normal picture only. Tear patterns on the monitor are on the meniscus and ACL pages that follow.'
   ],
   parts: [
-    { id: 'pouch-gutters', title: 'Pouch, gutters and kneecap', blocks: [
-      p('The first look inside is the suprapatellar pouch. Then the gutters and the joint between the kneecap and the femur. This order is on the portals page. This page tells you what each place looks like when it is normal.'),
+    { id: 'pouch-gutters', title: 'Pouch, gutters and patella', blocks: [
+      p('The first look inside is the suprapatellar pouch. Then the gutters and the joint between the patella and the femur. This order is on the portals page. This page tells you what each place looks like when it is normal.'),
       quickFig('scopy-atlas-normal-medial-meniscus', 'Arthroscopic views of a normal medial meniscus, through the anteromedial and the anterolateral portal.', AT('1.7', '9')),
       fig('scopy-ins-suprapatellar-pouch', 'Arthroscopic view of the suprapatellar pouch. A thin layer of translucent synovium covers the inside surfaces.', INS('1.40', '21')),
-      fig('scopy-atlas-medial-gutter-pf', 'The medial gutter through the anteromedial portal, and the patellofemoral joint. Check for chondral damage and for how the kneecap tracks.', AT('1.13', '15')),
+      fig('scopy-atlas-medial-gutter-pf', 'The medial gutter through the anteromedial portal, and the patellofemoral joint. Check for chondral damage and for how the patella tracks.', AT('1.13', '15')),
       fig('scopy-ins-plicae', 'Plicae. (A) Infrapatellar plica (ligamentum mucosum) between the notch and the fat pad. (B) Large medial patellar plica between the medial femoral condyle and the patella. (C) Thick edge of a large medial patellar plica, from irritation on the condyle. (D) A suprapatellar plica can close off the pouch.', INS('1.41', '22')),
       link('/topic/scopy-portals-guide', 'Portals and the order of looking')
     ] },

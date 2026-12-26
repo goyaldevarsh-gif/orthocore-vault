@@ -160,14 +160,14 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('scopy-knee-assess', 'Assessment', [
       ['scopy-k-sports', 'Approach to the sports knee', 'History, locked or giving way, and who needs what', 'scopy-sports-approach-guide'],
       ['scopy-k-ligament-exam', 'Ligament examination, test by test', 'Lachman, drawer, pivot, posterior and corner tests, with accuracy', 'scopy-ligament-exam-guide'],
-      ['scopy-k-meniscus-exam', 'Meniscus and kneecap examination', 'Palpation, rotation tests, patellar tests', 'scopy-meniscus-pf-exam-guide']
+      ['scopy-k-meniscus-exam', 'Meniscus and patella examination', 'Palpation, rotation tests, patellar tests', 'scopy-meniscus-pf-exam-guide']
     ]),
     cat('scopy-knee-imaging', 'Imaging', [
       ['scopy-k-mri-read', 'Reading a knee MRI in order', 'A fixed routine, sequences and what to check', 'scopy-mri-read-guide'],
       ['scopy-k-mri-meniscus', 'Meniscus on MRI', 'Tear patterns, roots, bucket-handle and pitfalls', 'scopy-mri-meniscus-guide'],
       ['scopy-k-mri-ligament', 'Ligaments on MRI', 'ACL, PCL, collaterals, corners and dislocation', 'scopy-mri-ligament-guide'],
       ['scopy-k-mri-cartilage', 'Cartilage and OCD on MRI', 'Grading, unstable fragments, and sequences', 'scopy-mri-cartilage-guide'],
-      ['scopy-k-mri-patella', 'The kneecap on imaging', 'Dislocation, MPFL and the measurements', 'scopy-mri-patella-guide'],
+      ['scopy-k-mri-patella', 'The patella on imaging', 'Dislocation, MPFL and the measurements', 'scopy-mri-patella-guide'],
       ['scopy-k-mri-learn', 'Learn the knee MRI: normal next to abnormal', 'A short routine, then normal beside torn for each structure, and the mimics', 'scopy-mri-learn-knee-guide']
     ]),
     cat('scopy-knee-meniscus', 'Meniscus surgery', [
@@ -204,7 +204,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ])
     ,cat('scopy-knee-patella', 'Patella and synovium', [
       ['scopy-k-patella-surgery', 'Patellar instability surgery', 'Lateral release limits, MPFL reefing and reconstruction, tubercle transfer, rehab', 'scopy-patella-surgery-guide'],
-      ['scopy-k-patella-classify', 'Kneecap instability: classify, measure, then choose', 'Dejour groups, trochlear dysplasia A to D, height, TT-TG, tilt, and the algorithm', 'scopy-patella-classify-guide'],
+      ['scopy-k-patella-classify', 'Patella instability: classify, measure, then choose', 'Dejour groups, trochlear dysplasia A to D, height, TT-TG, tilt, and the algorithm', 'scopy-patella-classify-guide'],
       ['scopy-k-synovium', 'Synovium, plica, fat pad, loose bodies', 'Plica, synovectomy and PVNS, Hoffa fat pad, loose body removal', 'scopy-synovium-guide']
     ])
     ,cat('scopy-knee-fracture', 'Fractures around the knee', [
@@ -275,7 +275,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('scopy-shoulder-after', 'Complications and rehab', [
       ['scopy-s-complications', 'Shoulder arthroscopy: what can go wrong', 'Overall risks, position, heat and chondrolysis, nerve danger map, problems by operation', 'scopy-shoulder-complications-guide'],
       ['scopy-s-rehab', 'Shoulder rehab by operation', 'Cuff, subscapularis, patch, Bankart, Latarjet, posterior, biceps, SLAP, release and more in tables', 'scopy-rehab-shoulder-guide'],
-      ['scopy-s-throwing', 'The thrower: conditioning and return to throwing', 'Four phases, motion, shoulder blade, cuff, position sense, stepped throwing programme', 'scopy-throwing-guide']
+      ['scopy-s-throwing', 'The thrower: conditioning and return to throwing', 'Four phases, motion, scapula, cuff, position sense, stepped throwing programme', 'scopy-throwing-guide']
     ])
   ] }
   ,/* ---------- Trauma ---------- */

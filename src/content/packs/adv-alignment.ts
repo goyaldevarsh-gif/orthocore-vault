@@ -53,7 +53,7 @@ export const advAlignment = pack({
       facts(
         ['About one man in three and one woman in six grew up with 3 degrees or more of varus.', 'More load on the inner growth plate slows it, so sport during the last growth years makes the leg bow (Hueter-Volkmann law).'],
         ['The normal joint line is tilted about 3 degrees.', 'The tibia leans in by 3 and the femur leans out by 3. Both together make a straight leg with an oblique line.'],
-        ['Two square cuts push the outer joint line down.', 'The metal is thicker than the bone removed there. The kneecap side can feel tight in bending.']
+        ['Two square cuts push the outer joint line down.', 'The metal is thicker than the bone removed there. The patella side can feel tight in bending.']
       ),
       quickFig('pas-align-1-ma', 'Mechanical: both cuts at 90 degrees, leg at 180. The dial at the bottom shows “same for all”.', PAS(1)),
       fig('pas-align-4-ka', 'Kinematic: equal cuts after adding the lost cartilage. No limit for the leg. The dial points to “personal”.', PAS(4)),

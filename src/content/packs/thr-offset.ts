@@ -81,7 +81,7 @@ export const thrOffset = pack({
     ], more: [
       otTips('Campbell ch. 3, pp. 208–217 and 257–259. The third tip is ours.',
         ['Trochanter tip and head centre', 'On the trial they should have the same relation as on your plan.'],
-        ['Supine patient', 'Compare the inner ankle bones directly. This is an advantage of the anterior approach.'],
+        ['Supine patient', 'Compare the medial malleoli directly. This is an advantage of the anterior approach.'],
         ['Pin in the way?', 'Leave the hole and put the pin back for each measurement.'],
         ['Both hips are bad', 'Make the first one stable and good. Match the second one to it.'])
     ] },
@@ -101,7 +101,7 @@ export const thrOffset = pack({
     { id: 'long', title: 'Patient says: my leg is long', blocks: [
       p('First believe the patient. Then find out which kind it is.'),
       table('Two kinds', ['', 'True', 'Feels long'], [
-        ['Tape from the front hip spine', 'Different', 'Equal'],
+        ['Tape from the anterior superior iliac spine', 'Different', 'Equal'],
         ['Pelvis', 'Level on a block', 'Tilted, tight muscles or a stiff spine'],
         ['What to do', 'Shoe raise. Revision only for severe trouble', 'Stretching, time. Most settle']
       ], 'Campbell ch. 3, pp. 257–259. Stimolo 2024 for the last row.'),

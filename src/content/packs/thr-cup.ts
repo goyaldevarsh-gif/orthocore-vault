@@ -97,7 +97,7 @@ export const thrCup = pack({
     { id: 'angle', title: 'Angle: inclination and anteversion', blocks: [
       fig('camp-hip-3-47-cup-position', '40 to 45 degrees of inclination (A) and 10 to 20 degrees of anteversion (B). C: parallel to the opening of the socket.', CAMPBELL('3.47', '211')),
       how(
-        ['Check the patient', 'Both front hip spines in one vertical line?', 'Pulling the femur forward rolls the pelvis. In the side position the pelvis also bends forward by up to 35 degrees.'],
+        ['Check the patient', 'Both anterior superior iliac spine in one vertical line?', 'Pulling the femur forward rolls the pelvis. In the side position the pelvis also bends forward by up to 35 degrees.'],
         ['Look at the ligament', 'Face of the cup parallel to it and just inside it.', 'It moves with the pelvis, so it is right even when the patient is not.'],
         ['Look at the walls', 'The cup is covered at the top and back. A little metal may show at the top.', 'If the front edge stands out over the bone, the psoas will rub on it.'],
         ['Look at the guide', '40 to 45 degrees to the floor, 10 to 20 degrees forward.', 'The guide is the last check, not the first.'],
@@ -136,7 +136,7 @@ export const thrCup = pack({
         ['Take off the osteophytes, front and bottom', 'Walk around the rim like a clock.', 'This is what the neck hits.'],
         ['Liner: dry, clean and seated all around', 'Test it with an instrument.', 'A thread or a piece of tissue under the edge makes it come out later.']
       ),
-      fig('camp-hip-3-46-quadrants', 'The four quadrants. Line A runs from the front hip spine through the centre. Line B crosses it at a right angle.', CAMPBELL('3.46', '210')),
+      fig('camp-hip-3-46-quadrants', 'The four quadrants. Line A runs from the anterior superior iliac spine through the centre. Line B crosses it at a right angle.', CAMPBELL('3.46', '210')),
       ifthen('The cup does not hold', [
         ['It rocks', 'Look for soft tissue or a high spot. Ream again in line', 'Most often the bed is not a clean half ball.'],
         ['Bone is soft', '1 to 2 mm bigger, with screws', 'Soft bone needs more help.'],

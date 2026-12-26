@@ -9,7 +9,7 @@ const AT8 = (f: string, pg: string) => ATLAS_KNEE_FIG(8, 'Ramadani F, Haragus H'
 /* ------------------------------------------------------------------ K34 */
 export const scopyPatella = pack({
   id: 'scopy-patella-surgery-guide', title: 'Patellar Instability Surgery', place: 'scopyKneePatella', updated: '2026-12-23',
-  summary: 'Who needs surgery after a kneecap dislocation, the limits of lateral release, MPFL repair, reefing and reconstruction, tibial tubercle transfer, and rehabilitation',
+  summary: 'Who needs surgery after a patellar dislocation, the limits of lateral release, MPFL repair, reefing and reconstruction, tibial tubercle transfer, and rehabilitation',
   aliases: ['patellar dislocation', 'MPFL reconstruction', 'MPFL reefing', 'arthroscopic patellar realignment', 'medial retinaculum plication', 'lateral release', 'lateral retinacular lengthening', 'tibial tubercle osteotomy', 'tibial tubercle transfer', 'anteromedialization', 'TT-TG', 'trochlear dysplasia', 'trochleoplasty', 'patella alta', 'J sign', 'apprehension test', 'Schottle point', 'recurrent patellar instability', 'osteochondral fracture patella', 'Caton-Deschamps'],
   badges: ['AANA Knee ch. 11, 12, 13', 'Atlas ch. 8', 'DeLee & Drez ch. 104, 105'],
   basis: 'AANA Knee ch. 11 (Halbrecht), ch. 12 (Carney, Pifer, Suzuki, Fithian), ch. 13 (Spang, Parker, Fulkerson) · Atlas ch. 8 (Ramadani, Haragus) · DeLee & Drez ch. 104 (Tan, Cosgarea) and ch. 105',
@@ -29,11 +29,11 @@ export const scopyPatella = pack({
     ['Do not treat instability with a lateral release alone.', 'DeLee ch. 104; Atlas ch. 8.']
   ],
   flags: [
-    ['Overtightening the graft gives a painful, overconstrained kneecap.', 'AANA Knee ch. 12.'],
+    ['Overtightening the graft gives a painful, overconstrained patella.', 'AANA Knee ch. 12.'],
     ['Severe trochlear dysplasia or a severe J sign: reefing is likely to fail.', 'AANA Knee ch. 11.'],
     ['Wrong femoral point: the graft behaves wrongly in flexion.', 'AANA Knee ch. 12: it is one of the most critical steps.']
   ],
-  numbers: ['Graft set so the kneecap still glides 7–9 mm at 30° (AANA Knee ch. 12), and less than 10 mm in extension (Atlas ch. 8).', 'Femoral point: 1 mm in front of the back cortex line, 2.5 mm below the back of the medial condyle (AANA Knee ch. 12; Atlas ch. 8).', 'After non-operative care of a first dislocation, 15–44% dislocate again; after reconstruction 10–20% (Atlas ch. 8).'],
+  numbers: ['Graft set so the patella still glides 7–9 mm at 30° (AANA Knee ch. 12), and less than 10 mm in extension (Atlas ch. 8).', 'Femoral point: 1 mm in front of the back cortex line, 2.5 mm below the back of the medial condyle (AANA Knee ch. 12; Atlas ch. 8).', 'After non-operative care of a first dislocation, 15–44% dislocate again; after reconstruction 10–20% (Atlas ch. 8).'],
   key: [
     ['The MPFL is the main passive restraint to lateral glide. It gives about 50–60% of the medial soft tissue resistance.', 'AANA Knee ch. 12 and Atlas ch. 8.'],
     ['Check the bone before the soft tissue: height, TT-TG and the trochlea.', 'AANA Knee ch. 11, 12, 13. A soft tissue repair alone does not fix a bone problem.'],
@@ -42,11 +42,11 @@ export const scopyPatella = pack({
   glance: [
     cards('Match the fix to the problem', ['Link', 'Lax MPFL, good tissue', 'Arthroscopic reefing or repair', 'op'], ['Anchor', 'Poor tissue or dysplasia', 'MPFL graft reconstruction', 'info'], ['ArrowDown', 'High patella (1.2 or more)', 'Consider tubercle distalization', 'warn'], ['Ruler', 'TT-TG over 20 mm', 'Consider tubercle medialization', 'warn']),
     sequence('Recurrent dislocation', 'Exam under anaesthesia and diagnostic scope', 'Treat the cartilage and loose bodies', 'Bone factors: tubercle transfer first', 'MPFL: reef or graft', 'Check tracking and tension on the scope'),
-    dodont(['Check height, TT-TG and trochlea', 'Leave a lax graft with a checkrein'], ['Do a lateral release alone for instability', 'Pull the graft tight to "fix" the kneecap'])
+    dodont(['Check height, TT-TG and trochlea', 'Leave a lax graft with a checkrein'], ['Do a lateral release alone for instability', 'Pull the graft tight to "fix" the patella'])
   ],
   mistakes: [
     ['Lateral release alone for instability', 'It lowers tilt but not instability, and too much release raises recurrence.', 'Use it only for a tight retinaculum, with a medial stabilisation.'],
-    ['Overtightening the MPFL graft', 'The kneecap becomes overconstrained and painful (AANA Knee ch. 12).', 'Leave the graft lax through the range of motion. Check with the knee at 30°.'],
+    ['Overtightening the MPFL graft', 'The patella becomes overconstrained and painful (AANA Knee ch. 12).', 'Leave the graft lax through the range of motion. Check with the knee at 30°.'],
     ['Treating only the soft tissue', 'A high patella, a big TT-TG or a bad trochlea overloads the new ligament.', 'Measure all three before you plan, and add the bone fix when needed.']
   ],
   from: 'Halbrecht J, AANA Knee ch. 11; Carney J et al, ch. 12; Spang JT et al, ch. 13; Ramadani F, Haragus H, Atlas ch. 8; Tan EW, Cosgarea AJ, DeLee & Drez ch. 104.',

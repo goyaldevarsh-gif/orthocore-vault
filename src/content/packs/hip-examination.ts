@@ -11,7 +11,7 @@ export const hipExamination = pack({
   stats: [
     ['1st sign', 'Loss of internal rotation', 'danger', 'It is the earliest and most reliable sign that the trouble is inside the joint. The capsule tightens and the head is no longer round.'],
     ['Groin', 'Where true hip pain sits', 'op', 'It can go to the outer side, the front of the thigh and the knee. Pain only in the buttock usually comes from the spine.'],
-    ['ASIS → ankle', 'True leg length', 'info', 'Two fixed bony points. The tape must start just below the front hip spine, with both legs in the same position.'],
+    ['ASIS → ankle', 'True leg length', 'info', 'Two fixed bony points. The tape must start just below the anterior superior iliac spine, with both legs in the same position.'],
     ['Navel → ankle', 'Apparent leg length', 'warn', 'The navel is not fixed to the leg. So this shows tilt of the pelvis and contracture, not bone length.']
   ],
   look: ['Walk: limp, lurch, dip, stiff swing.', 'Stand: scars, wasting, level of the pelvis, Trendelenburg.'],
@@ -46,7 +46,7 @@ export const hipExamination = pack({
   from: 'Hoppenfeld ch. 5 and 6, pp. 137–169; Apley ch. 19, pp. 547–549; Campbell ch. 3, p. 202.',
   refs: ['hoppenfeld-exam-hip', 'apley10-ch19', 'campbell-2021-ch3'],
   verify: [
-    'Apley page 549 exchanges the definitions of true and apparent leg length in one sentence. We use the standard definition, as in Hoppenfeld: true length is from the front hip spine to the ankle.',
+    'Apley page 549 exchanges the definitions of true and apparent leg length in one sentence. We use the standard definition, as in Hoppenfeld: true length is from the anterior superior iliac spine to the ankle.',
     'Apley says that in a Trendelenburg gait the patient lurches to the unaffected side. Hoppenfeld and the mechanics say that the trunk moves over the weak hip. We use the second one.',
     'Hoppenfeld gives hip flexion as 120 degrees in the text and as about 135 degrees in a figure.',
     'The red flags and the order of the examination are common clinical teaching, arranged by us.'
@@ -85,8 +85,8 @@ export const hipExamination = pack({
     ] },
     { id: 'length', title: 'Leg length: true and apparent', blocks: [
       p('This is the measurement that patients remember after a hip replacement. Do it well before the operation, and write it down.'),
-      fig('hoppexam-6-57-true-length', 'True length. From just below the front hip spine to the inner ankle bone, on both sides.', HEXAM('57 and 58', '165')),
-      fig('hoppexam-6-61-obliquity', 'Apparent length. From the navel to the inner ankle bone. Here the tilted pelvis makes one leg look short.', HEXAM('61', '166')),
+      fig('hoppexam-6-57-true-length', 'True length. From just below the anterior superior iliac spine to the medial malleolus, on both sides.', HEXAM('57 and 58', '165')),
+      fig('hoppexam-6-61-obliquity', 'Apparent length. From the navel to the medial malleolus. Here the tilted pelvis makes one leg look short.', HEXAM('61', '166')),
       ifthen('What did you find?', [
         ['True short', 'Bone or joint is short', 'Worn head, collapsed head, dysplasia, old fracture.'],
         ['True equal, apparent short', 'Fixed adduction or a tilted pelvis', 'The contracture pulls the pelvis up. Releasing it corrects the length.'],
@@ -108,7 +108,7 @@ export const hipExamination = pack({
         ['Flexion', '120°', 'Late']
       ], 'Normal values: Hoppenfeld ch. 6. Order of loss: Apley ch. 19 for rotation. The rest is common clinical teaching.'),
       fig('apley-19-22-internal-rotation', 'Internal rotation with the hip bent. The foot goes out, the thigh turns in. This hip turns 40 degrees, which is normal.', APLEY('19.22', '549')),
-      fig('hoppexam-6-39-rotation', 'Rotation with the hip straight. Watch the kneecaps. Left: external, 45 degrees. Right: internal, 35 degrees.', HEXAM('39 and 40', '158')),
+      fig('hoppexam-6-39-rotation', 'Rotation with the hip straight. Watch the patellae. Left: external, 45 degrees. Right: internal, 35 degrees.', HEXAM('39 and 40', '158')),
       fig('hoppexam-6-36-abduction-adduction', 'Hold the pelvis with one hand. Stop when it starts to move.', HEXAM('36 and 37', '157')),
       facts(
         ['When you bend an arthritic hip, the leg turns outward by itself.', 'The head slides out of the tight spot. It is an early sign.'],

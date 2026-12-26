@@ -38,7 +38,7 @@ export const scopyPortals = pack({
     ['In the shoulder, look at the glenoid side first, then the humeral side, then the subacromial space.', 'Crimmins 2019: a fixed order so nothing is missed.']
   ],
   glance: [
-    cards('Knee portals at a glance', ['Search', 'High anterolateral', 'First portal. Look from here', 'op'], ['Scissors', 'Anteromedial', 'Working portal made by needle', 'info'], ['ArrowUp', 'Superior', 'Inflow or viewing the kneecap', 'ok'], ['AlertTriangle', 'Posterior', 'Knee bent to 90°. Mind the nerves.', 'warn']),
+    cards('Knee portals at a glance', ['Search', 'High anterolateral', 'First portal. Look from here', 'op'], ['Scissors', 'Anteromedial', 'Working portal made by needle', 'info'], ['ArrowUp', 'Superior', 'Inflow or viewing the patella', 'ok'], ['AlertTriangle', 'Posterior', 'Knee bent to 90°. Mind the nerves.', 'warn']),
     sequence('Knee survey (AANA author)', 'Suprapatellar pouch, lateral gutter, patellofemoral joint, medial gutter', 'Medial compartment with valgus stress', 'Notch: ACL and PCL', 'Figure-4: lateral compartment', 'Working portal, probe', 'Look behind the cruciates', 'Check again for loose bodies'),
     dodont(['Probe every structure', 'Look from more than one portal', 'Inspect all compartments before treating'], ['Treat the lesion you expected and stop', 'Cut a posterior portal with the knee straight', 'Use a skin knife without a spinal needle first'])
   ],

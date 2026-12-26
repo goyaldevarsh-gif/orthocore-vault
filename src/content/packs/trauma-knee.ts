@@ -18,7 +18,7 @@ export const traumaKneeDislocation = pack({
   ],
   look: [
     ['High-energy injury, or low energy in the very obese; many present with a knee that looks normal because it reduced itself.', 'McRae ch. 19; Handbook ch. 34.'],
-    ['Ask what happened to the patella: many patients say "dislocation" when they mean the kneecap.', 'McRae ch. 19, clinical features.'],
+    ['Ask what happened to the patella: many patients say "dislocation" when they mean the patella.', 'McRae ch. 19, clinical features.'],
     'Examine every ligament, then pulses and the common peroneal nerve'
   ],
   act: [

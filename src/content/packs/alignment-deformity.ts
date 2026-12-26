@@ -14,7 +14,7 @@ export const alignmentDeformity = pack({
     ['20° / 30°', 'Limit in femur / tibia for correcting inside the joint', 'warn', 'Below this the bend can usually be hidden in the bone cuts, if it is not close to the joint. Some authors stop at 15 degrees.'],
     ['1 thing', 'you must not cut: the seat of a side ligament', 'danger', 'If the corrected cut would remove the epicondyle, the ligament goes with it. Then the bone needs its own osteotomy.']
   ],
-  look: ['Full-length standing film, hip to ankle, kneecap facing forward.', 'Is the bend in the joint, in the femur, in the tibia, or in two places?'],
+  look: ['Full-length standing film, hip to ankle, patella facing forward.', 'Is the bend in the joint, in the femur, in the tibia, or in two places?'],
   act: [
     ['Draw the line of load from hip centre to ankle centre.', 'Where it crosses the knee tells you how bad it is. It does not tell you where the bend is.'],
     ['Measure femur and tibia apart.', 'Each bone has its own angle to the joint line. The abnormal one is the culprit.']
@@ -36,7 +36,7 @@ export const alignmentDeformity = pack({
     dodont(['Compare with the other leg', 'Check for flexion contracture before you believe the film'], ['Measure on a short knee film', 'Correct a femoral bend in the tibia'])
   ],
   mistakes: [
-    ['Film with the foot turned out', 'A bent, turned knee looks like varus. You plan a correction that nobody needs.', 'Kneecap forward, both hips and ankles on the film.'],
+    ['Film with the foot turned out', 'A bent, turned knee looks like varus. You plan a correction that nobody needs.', 'Patella forward, both hips and ankles on the film.'],
     ['Looking only at the line of load', 'You correct the leg in the wrong bone. The leg is straight, the joint line is oblique.', 'Always measure both bones.'],
     ['A very large wedge cut to hide a malunion', 'The side ligament is cut from its seat and the knee needs a constrained implant.', 'Draw the planned cut on the film. If it reaches the epicondyle: osteotomy.']
   ],
@@ -67,7 +67,7 @@ export const alignmentDeformity = pack({
     ] },
     { id: 'find', title: 'Find the bend', blocks: [
       how(
-        ['Check the film', 'Kneecap forward, knee straight, hip and ankle visible.', 'A bent or turned knee gives a false bow.'],
+        ['Check the film', 'Patella forward, knee straight, hip and ankle visible.', 'A bent or turned knee gives a false bow.'],
         ['Line of load', 'Inside the middle: varus. Outside: valgus.', 'It screens. It does not locate.'],
         ['Angle of the femur', 'Compare with the other leg and with normal.'],
         ['Angle of the tibia', 'The same.'],
@@ -115,7 +115,7 @@ export const alignmentDeformity = pack({
       ], 'All from Insall & Scott ch. 148, pp. 1650–1651.'),
       facts(
         ['A little varus of the leg can be accepted. Varus of the tray is the risky part.', 'The tray sits on soft bone. If it leans inward, the inner bone is crushed.'],
-        ['Mechanical cuts move the outer joint line down.', 'The metal is thicker than the bone that was removed there. This can tighten the kneecap in bending.']
+        ['Mechanical cuts move the outer joint line down.', 'The metal is thicker than the bone that was removed there. This can tighten the patella in bending.']
       ),
       fig('insall-148-7', 'Left on purpose in the patient’s own 3 degrees of varus.', INSALL('148.7', '1650')),
       pearl('If you are still learning: aim for straight with an even gap. It is forgiving and best proven. The finer philosophies need precise tools.'),

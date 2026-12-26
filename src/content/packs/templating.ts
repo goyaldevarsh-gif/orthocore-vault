@@ -58,8 +58,8 @@ export const templating = pack({
       table('Order these', ['', 'Hip', 'Knee'], [
         ['Main film', 'AP pelvis, centred on the pubis, with upper femurs', 'Standing AP'],
         ['Second', 'Lateral of the hip with upper femur', 'True lateral and skyline'],
-        ['Long film', 'If femur is bent, old fracture, knee disease', 'Hip to ankle, standing, kneecaps forward'],
-        ['Rotation', 'Legs turned in 15 degrees', 'Kneecap in the middle'],
+        ['Long film', 'If femur is bent, old fracture, knee disease', 'Hip to ankle, standing, patellae forward'],
+        ['Rotation', 'Legs turned in 15 degrees', 'Patella in the middle'],
         ['Marker', 'Known size, at bone level', 'Known size, at bone level']
       ], 'Campbell ch. 3, p. 203, and ch. 7, p. 434.'),
       how(

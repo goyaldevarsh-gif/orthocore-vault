@@ -80,7 +80,7 @@ export const traumaApproachI = pack({
         ['The left recurrent laryngeal nerve ascends between trachea and oesophagus; the right hooks round the subclavian artery and crosses to the midline low in the neck, so it is slightly more vulnerable; some surgeons therefore operate from the left.', 'Hoppenfeld ch. 6.']
       ),
       fig('tr-ap-cx-an-land', 'Palpable landmarks of the neck in front: hyoid C3, thyroid cartilage C4-5, cricoid and carotid tubercle at C6.', HOP('6-82', '328')),
-      fig('tr-ap-cx-an-pos', 'Supine with a small sandbag between the shoulder blades; head turned away from the incision.', HOP('6-70', '316')),
+      fig('tr-ap-cx-an-pos', 'Supine with a small sandbag between the scapulae; head turned away from the incision.', HOP('6-70', '316')),
       fig('tr-ap-cx-an-inc', 'Oblique skin-crease incision at the level, from the midline to the back edge of sternocleidomastoid.', HOP('6-71', '317')),
       fig('tr-ap-cx-an-plat', 'Platysma split along its fibres.', HOP('6-72', '318')),
       fig('tr-ap-cx-an-scm', 'Fascia incised just in front of the sternocleidomastoid.', HOP('6-73', '318')),

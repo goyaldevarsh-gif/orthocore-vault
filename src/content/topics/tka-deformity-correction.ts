@@ -11,7 +11,7 @@ export const tkaDeformityCorrection: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Where each deformity comes from, what to cut, what to release, and what to leave alone',
-  aliases: ['TKA', 'TKR', 'deformity correction', 'varus knee', 'bow leg', 'genu varum', 'valgus knee', 'knock knee', 'genu valgum', 'fixed flexion deformity', 'FFD', 'flexion contracture', 'shift and resect', 'inverted cruciform', 'Krackow classification', 'Ranawat classification', 'valgus knee TKR steps', 'lateral parapatellar approach', 'peroneal nerve palsy', 'hypoplastic lateral condyle', 'peroneal nerve palsy', 'foot drop', 'posterior capsule release', 'windblown knees', 'recurvatum', 'augment'],
+  aliases: ['TKA', 'TKR', 'deformity correction', 'varus knee', 'bow leg', 'genu varum', 'valgus knee', 'knock knee', 'genu valgum', 'fixed flexion deformity', 'FFD', 'flexion contracture', 'shift and resect', 'inverted cruciform', 'Krackow classification', 'Ranawat classification', 'valgus knee TKR steps', 'lateral parapatellar approach', 'peroneal nerve palsy', 'hypoplastic lateral condyle', 'peroneal nerve palsy', 'foot drop', 'posterior capsule release', 'windblown knees', 'recurvatum', 'augment', 'genu recurvatum', 'hyperextension knee', 'pie crusting', 'pie-crust', 'peroneal palsy', 'foot drop after knee replacement', 'rule of one third', 'rule of one-third', 'Krackow', 'Ranawat valgus', 'Keblish', 'MCL release', 'semimembranosus release', 'flexion contracture TKR'],
   format: 'guide',
   status: 'full',
   review: { status: 'draft' },

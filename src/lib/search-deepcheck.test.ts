@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { search } from './search';
+
+/**
+ * Daily deep check (docs/DEEP_CHECK_LOG.md, point 10): named tests, scores, angles, short forms and Hinglish
+ * for each checked topic must reach the right topic or part within the first results. Add new rows every day.
+ */
+const CASES: [string, RegExp][] = [
+  // Day 1: Arthroplasty, knee topics 1 to 15
+  ['warren and marshall layers', /Knee Anatomy|Medial, Posteromedial/],
+  ['humphry wrisberg', /Knee Anatomy|Cruciate Ligaments/],
+  ['screw home mechanism', /Knee Biomechanics/],
+  ['paradoxical motion', /Knee Biomechanics/],
+  ['bulge test', /Knee Examination/],
+  ['rosenberg view', /Knee X-ray/],
+  ['caton deschamps', /Patellar height|Knee X-ray/],
+  ['kellgren lawrence', /Kellgren–Lawrence/],
+  ['HbA1c before TKR', /Pre-OT Evaluation|When to Operate/],
+  ['smoking before knee replacement', /When to Operate and When to Wait/],
+  ['ghutna badalna kab', /When to Operate and When to Wait/],
+  ['steroid injection interval', /Knee OA Without Surgery/],
+  ['cane which hand', /Knee OA Without Surgery/],
+  ['fujisawa point', /Alternatives to TKR/],
+  ['quadriceps snip', /Surgical Approaches for TKA/],
+  ['v-y turndown', /Surgical Approaches for TKA/],
+  ['whiteside line', /Femoral Rotation and Tibial Position/],
+  ['posterior condylar angle', /Femoral Rotation and Tibial Position/],
+  ['akagi line', /Femoral Rotation and Tibial Position|Akagi/],
+  ['lamina spreader', /Gap Balancing/],
+  ['spacer block', /Gap Balancing/],
+  ['tensioner', /Gap Balancing/],
+  ['trapezoidal flexion gap', /Gap Balancing/],
+  ['ultracongruent', /TKR Implants/],
+  ['bicruciate retaining', /TKR Implants/],
+  ['ranawat valgus classification', /Ranawat valgus|Varus, Valgus and Flexion Contracture/],
+  ['rule of one third', /Flexion contracture|Varus, Valgus and Flexion Contracture/],
+  // Lay words still find the page that now uses the official term
+  ['kneecap dislocation', /Patell/],
+  ['knee cap', /Patell/],
+  ['collar bone fracture', /Clavic/],
+  ['shoulder blade fracture', /scapula/i],
+  ['heel bone fracture', /Calcane/]
+];
+
+describe('deep-check search cases', () => {
+  for (const [q, want] of CASES) {
+    it(q, () => {
+      const top = search(q).filter((h) => h.group !== 'Related').slice(0, 4).map((h) => `${h.title} ${h.sub ?? ''}`);
+      expect(top.some((t) => want.test(t)), `${q} -> ${top.join(' | ')}`).toBe(true);
+    });
+  }
+});

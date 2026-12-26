@@ -9,7 +9,7 @@ export const tkaComponentRotation: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'Four ways to set femoral rotation, then the tibial tray: cut, guide, size, direction and checks',
-  aliases: ['TKA', 'TKR', 'femoral component rotation', 'tibial component rotation', 'malrotation', 'Whiteside line', 'AP axis', 'transepicondylar axis', 'TEA', 'posterior condylar axis', 'PCA', 'external rotation', 'tibial tubercle', 'Berger', 'flexion gap'],
+  aliases: ['TKA', 'TKR', 'femoral component rotation', 'tibial component rotation', 'malrotation', 'Whiteside line', 'AP axis', 'transepicondylar axis', 'TEA', 'posterior condylar axis', 'PCA', 'external rotation', 'tibial tubercle', 'Berger', 'flexion gap', 'posterior condylar angle', 'Akagi line', 'internal rotation femoral component', 'tibial tubercle rotation', '3 degrees external rotation', 'tray rotation', 'CT rotation TKR'],
   format: 'guide',
   status: 'full',
   review: { status: 'draft' },
