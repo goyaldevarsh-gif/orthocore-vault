@@ -7,6 +7,7 @@ import { CLASSIFICATIONS, CLASSIFICATION_GROUPS, CLASSIFICATION_MAP, type ClsFig
 import { TRAUMA_GROUPS } from '../content/classifications-trauma';
 import { SCOPY_GROUPS } from '../content/classifications-scopy';
 import { METABOLIC_GROUPS } from '../content/classifications-metabolic';
+import { INFECTION_GROUPS } from '../content/classifications-infection';
 import { ZoomFigure } from '../components/Interactive';
 import { Icon } from '../components/Icon';
 import { TOPIC_MAP, isVisibleTopic } from '../content';
@@ -28,7 +29,7 @@ export function ClassificationsPage() {
           <button key={k} className={f === k ? 'on' : ''} aria-pressed={f === k} onClick={() => setF(k)}>{k === 'all' ? 'All' : k === 'knee' ? 'Knee' : k === 'hip' ? 'Hip' : k === 'scopy' ? 'Scopy' : 'Trauma'}</button>
         ))}
       </div>
-      {[...CLASSIFICATION_GROUPS, ...TRAUMA_GROUPS, ...SCOPY_GROUPS, ...METABOLIC_GROUPS].map((g) => {
+      {[...CLASSIFICATION_GROUPS, ...TRAUMA_GROUPS, ...SCOPY_GROUPS, ...METABOLIC_GROUPS, ...INFECTION_GROUPS].map((g) => {
         const list = CLASSIFICATIONS.filter((c) => c.group === g && show(c.joint));
         if (!list.length) return null;
         return (

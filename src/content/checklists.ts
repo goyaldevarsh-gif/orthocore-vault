@@ -8,7 +8,7 @@ export interface Checklist {
   id: string;
   title: string;
   sub: string;
-  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports' | 'rehab' | 'metabolic';
+  joint: 'knee' | 'hip' | 'both' | 'scopy' | 'sports' | 'rehab' | 'metabolic' | 'infection';
   /** Optional filing override in the Tools page (see docs/TOOLS.md). */
   area?: 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'general';
   tag?: string;
@@ -371,6 +371,16 @@ export const CHECKLISTS: Checklist[] = [
       { title: 'Plan', items: ['Fracture risk worked out with a tool such as FRAX or QFracture', 'Lifestyle advice: diet, weight-bearing exercise, no smoking, little alcohol', 'Calcium and vitamin D filled if intake is low', 'A fracture-risk drug if above the local threshold', 'Review of the need for treatment at 3 to 5 years'] }
     ],
     refs: ['apley10-ch7'], check: ['Items restate Apley & Solomon 10e ch. 7 (history, biochemical tests, DXA, secondary causes, prevention). No drug doses. The book gives no standard FRAX threshold, so none is listed.']
+  },
+  {
+    id: 'inf-sampling-checklist', title: 'Suspected bone or joint infection: samples before antibiotics', sub: 'What to send, from where, and what must not wait; from Apley ch. 2 and the paediatric infection chapter', joint: 'infection',
+    sections: [
+      { title: 'Examine and decide', items: ['Fever, pulse, toxicity; any sign of sepsis', 'Site of maximum tenderness marked', 'Other joints, bones, back and skin looked at (several sites are common in infants)', 'Host noted: diabetes, steroids, sickle-cell disease, injecting drugs, implants, MRSA history'] },
+      { title: 'Blood', items: ['Blood cultures if the temperature is above 38 °C', 'CRP and ESR (repeat in 24 to 48 hours if the first are normal)', 'White cell count; a blood smear if leukaemia is possible', 'Kidney and liver function; HIV if risk'] },
+      { title: 'From the site', items: ['Pus or fluid aspirated (bone: metaphysis near the physis, with the C-arm if needed; joint: aspirate)', 'Gram stain on a smear, at once', 'Culture and sensitivity; joint fluid of a child in a blood culture bottle', 'Joint fluid: cell count, and polarised light for crystals', 'At operation: several deep tissue samples with clean instruments, not a swab of the sinus or wound surface', 'Every biopsy cultured as well as sent for histology'] },
+      { title: 'Then', items: ['Antibiotics started without waiting for the result, once samples are taken', 'Imaging chosen: X-ray (normal early), ultrasound, MRI', 'Pus or a septic hip: operating theatre booked now', 'Microbiology and infectious disease team told', 'Markers repeated and followed as the trend'] }
+    ],
+    refs: ['apley10-ch2', 'sot2-ch18'], check: ['Items restate Apley & Solomon 10e ch. 2 (aspirate, blood cultures above 38 °C, Gram stain, deep tissue samples) and Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 18 (blood culture bottle for Kingella, repeat markers, culture every biopsy). “Operating theatre booked now” for pus or a septic hip follows both books. No doses.']
   },
 ];
 

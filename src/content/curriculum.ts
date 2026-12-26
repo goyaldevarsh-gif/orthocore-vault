@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'radiology';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -695,6 +695,34 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['mbd-t-jia', 'Juvenile arthritis and lupus', 'Four JIA types, eyes, airway, splints and surgery; SLE and avascular necrosis', 'mbd-jia-ctd-guide']
     ])
   ] },
+  { id: 'inf-found', group: 'infection', no: '01', title: 'Foundations', icon: 'Bug', categories: [
+    cat('inf-found-core', 'Principles and sampling', [
+      ['inf-t-principles', 'How bone and joint infection starts and the six steps of treatment', 'Routes, host, biofilm, pus, dead bone, cover', 'inf-principles-guide'],
+      ['inf-t-sampling', 'Before the first antibiotic: samples, markers, organisms', 'Aspirate, cultures, CRP and ESR, synovial counts, organism by situation', 'inf-sampling-guide']
+    ])
+  ] },
+  { id: 'inf-children', group: 'infection', no: '03', title: 'Children', icon: 'Bug', categories: [
+    cat('inf-children-core', 'Bone and joint infection in children', [
+      ['inf-t-paeds-sa', 'Septic arthritis in children: the hip is an emergency', 'Septic hip against transient synovitis, washout, follow-up', 'inf-paeds-sa-guide']
+    ])
+  ] },
+  { id: 'inf-adult-sa', group: 'infection', no: '04', title: 'Septic Arthritis in Adults', icon: 'Bug', categories: [
+    cat('inf-adult-sa-core', 'Native joint', [
+      ['inf-t-adult-sa', 'Septic arthritis in adults and gonococcal arthritis', 'Aspirate, crystals and mimics, drainage, antibiotics', 'inf-adult-sa-guide']
+    ])
+  ] },
+  { id: 'inf-om', group: 'infection', no: '05', title: 'Osteomyelitis', icon: 'Bug', categories: [
+    cat('inf-om-core', 'Acute, subacute and chronic', [
+      ['inf-t-aho', 'Acute osteomyelitis in children and adults', 'Why the metaphysis, imaging timeline, antibiotics by group, when to drain', 'inf-aho-guide'],
+      ['inf-t-subacute', 'Subacute osteomyelitis and Brodie abscess', 'Cavity, tumour mimics, biopsy and culture', 'inf-subacute-guide'],
+      ['inf-t-chronic', 'Chronic osteomyelitis: dead bone, staging and surgery', 'Cierny staging, debridement, dead space, cover', 'inf-chronic-om-guide']
+    ])
+  ] },
+  { id: 'inf-tb', group: 'infection', no: '07', title: 'TB of Bone and Joint', icon: 'Bug', categories: [
+    cat('inf-tb-core', 'Joint tuberculosis', [
+      ['inf-t-tb-joint', 'Tuberculosis of bone and joint: recognise, prove and treat', 'Picture, biopsy, national regimen, follow-up', 'inf-tb-joint-guide']
+    ])
+  ] },
   { id: 'rad-found', group: 'radiology', no: '01', title: 'Foundations of Imaging', icon: 'ScanLine', categories: [
     cat('rad-found-core', 'Which test and how it works', [
       ['rad-t-choose', 'Which test for which question', 'X-ray, ultrasound, CT, MRI, bone scan: strengths, limits, first choice', 'rad-choose-test-guide'],
@@ -791,7 +819,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, radiology: 6 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
