@@ -10,5 +10,9 @@ export const INFECTION_REFS: Reference[] = [
   { id: 'sot2-ch18', short: 'Staying Out of Trouble in Paediatric Orthopaedics 2e, ch. 18 (orthopaedic infections)', kind: 'textbook', year: 2021,
     citation: `Vitale MG. Orthopaedic infections. ${SOT}: chapter 18.` },
   { id: 'sot2-ch13', short: 'Staying Out of Trouble in Paediatric Orthopaedics 2e, ch. 13 (the limping child)', kind: 'textbook', year: 2021,
-    citation: `The limping child (Table 13.2, laboratory tests and joint aspirate). ${SOT}: chapter 13.` }
+    citation: `The limping child (Table 13.2, laboratory tests and joint aspirate). ${SOT}: chapter 13.` },
+  { id: 'pji-ch9-soriano', short: 'Soriano, Antibiotics in treatment of PJI (Springer & Parvizi 2014, ch. 9)', kind: 'textbook', year: 2014,
+    citation: 'Soriano A. Antibiotics in treatment of periprosthetic joint infections. In: Springer BD, Parvizi J, eds. Periprosthetic Joint Infection of the Hip and Knee. New York: Springer; 2014: chapter 9, pp. 107\u2013121.' },
+  { id: 'pji-ch10-mclaren', short: 'McLaren et al., PMMA and antimicrobial delivery (Springer & Parvizi 2014, ch. 10)', kind: 'textbook', year: 2014,
+    citation: 'McLaren AC, Estes CS, McLemore R. PMMA and antimicrobial delivery. In: Springer BD, Parvizi J, eds. Periprosthetic Joint Infection of the Hip and Knee. New York: Springer; 2014: chapter 10, pp. 125\u2013140.' }
 ];
