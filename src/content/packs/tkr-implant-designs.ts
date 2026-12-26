@@ -134,7 +134,7 @@ export const tkrImplantDesigns = pack({
       facts(
         ['Single radius or many? No difference in trials.', 'Nine randomised trials with 938 patients: same scores, same bend, same complications (Kim 2020).'],
         ['Learn the four numbers of your own system.', 'Built-in rotation of the cutting block, slope built into the insert, thickness of the distal femur, thinnest insert. These change your cuts.'],
-        ['Front or back referencing?', 'Front: no notch, but the flexion gap changes with the size. Back: the flexion gap stays, but a smaller size can notch in front (Campbell p. 441). Find out which one your set uses.']
+        ['Anterior or posterior referencing?', 'Anterior (from the front): no notch, but the flexion gap changes with the size. Posterior (from the back): the flexion gap stays, but a smaller size can notch in front (Campbell p. 441). Find out which one your set uses.']
       ),
       table('Same thing, other name', ['You want', 'Names in the sources'], [
         ['Dished insert without a box', 'Stryker: CS. Zimmer Biomet: Medial Congruent'],
