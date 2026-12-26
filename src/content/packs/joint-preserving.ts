@@ -102,7 +102,7 @@ export const jointPreserving = pack({
       ], 'Insall & Scott ch. 121, pp. 1340–1341, and ch. 125.'),
       quickFig('insall-121-29', 'Donor graft: the hole on the outer condyle is filled with bone and real cartilage.', INSALL('121.29', '1340')),
       facts(['First straight, then stable, then smooth.', 'Correct the axis, repair the ligament, and only then fill the cartilage.']),
-      link('/topic/tkr-alternatives-guide', 'HTO and half knee step by step')
+      link('/topic/tkr-alternatives-guide', 'HTO and UKA step by step')
     ] },
     { id: 'fusion', title: 'Fusion: the forgotten option', refs: ['campbell-2021-ch5', 'insall-6e-ch125', 'apley10-ch20'], blocks: [
       p('A stiff, painless leg can work in a field for 30 years. Fusion is rare today. But you must know when it is right, because sometimes it is the only thing left.'),

@@ -157,7 +157,7 @@ export const HAND2: [string, string, string][] = [
   ["plc", "short", "Posterolateral"],
   ["tkr", "short", "TKR"],
   ["tha", "short", "THR|Hip"],
-  ["uka", "short", "Half Knee|UKA"],
+  ["uka", "short", "Unicompartmental|UKA"],
   ["hto", "short", "Save the Joint|Alignment|Osteotomy"],
   ["dair", "short", "DAIR|PJI"],
   ["fai", "short", "Hip Arthroscopy|Hip and Groin|FAI|Hip"],

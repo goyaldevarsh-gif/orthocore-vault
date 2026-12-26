@@ -138,7 +138,7 @@ export const kneeOaNonoperative = pack({
       ifthen('What next?', [
         ['Better', 'Keep the exercises for life. Review once a year'],
         ['No better after a proper trial, X-ray with real loss of space', 'Talk about surgery', 'Months of good care have failed.'],
-        ['Young, one side worn, bow leg', 'Think of an osteotomy or half knee', 'See the page on alternatives.'],
+        ['Young, one side worn, bow leg', 'Think of an osteotomy or UKA', 'See the page on alternatives.'],
         ['Pain much worse than the X-ray', 'Look again: hip, spine, nerve, mood', 'Surgery on such a knee disappoints.']
       ], 'AAOS 2021 and 2022; the wording is ours.'),
       link('/topic/tkr-alternatives-guide', 'Alternatives to TKR'), link('/topic/tkr-indications-guide', 'TKR: when to operate')
