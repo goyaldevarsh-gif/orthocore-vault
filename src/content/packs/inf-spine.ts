@@ -44,10 +44,11 @@ export const infSpinePyogenic = pack({
     ['Missing an epidural abscess', 'It can progress from pain to radiculopathy to paralysis, and the deficit comes late but can come suddenly.', 'Image early and treat deficit as an emergency (Varshney ch. 94).']
   ],
   from: 'Varshney MK. Vertebral discitis and osteomyelitis and other spinal infections. Essential Orthopedics (2016), ch. 94; SOT 2e ch. 18.',
-  refs: ['eo-ch94-spine', 'sot2-ch18'],
+  refs: ['eo-ch94-spine', 'sot2-ch18', 'swiss-ims-2016'],
   verify: [
     'This is a single-textbook page (one Indian edited text). No spine infection guideline (for example IDSA vertebral osteomyelitis) was opened, so its drug choice, route and duration are not reproduced. Durations quoted here are those the textbook gives and no doses are shown.',
     'The book gives antibiotic duration as IV for about 6 weeks, then oral for 6 weeks to 3 months, and immobilisation for at least 3 months without surgery. Treat these as one textbook’s practice.',
+    'Two sources now: Varshney ch. 94 and the Swiss guideline (ch. 10). They agree on diagnosis and surgical indications. They differ on antibiotic length: Swiss says 6 weeks in total for uncomplicated disease, Varshney says about 6 weeks IV then 6 weeks to 3 months oral. Both are shown; neither is a vertebral osteomyelitis guideline from IDSA.',
     'The Pola classification of spondylodiscitis was not opened, so it is not shown.',
     'The book’s management algorithm (Fig. 28) is reproduced as drawn.'
   ],
@@ -117,6 +118,25 @@ export const infSpinePyogenic = pack({
       pearl('Neurological recovery is better after anterior than after posterior decompression, and residual deformity is commoner in the thoracic and thoracolumbar spine and when more than half of the body is destroyed (Varshney ch. 94).'),
       link('/topic/inf-antibiotics-guide', 'Antibiotics for bone infection', 'Reach, biofilm and rifampin rules'),
       link('/topic/inf-spine-tb-guide', 'Tuberculosis of the spine', 'When MRI shows large abscess and skip lesions')
+    ] },
+    { id: 'swiss', title: 'Second source: Swiss guideline', blocks: [
+      table('Where the two books agree or differ', ['Point', 'Swiss guideline (ch. 10)', 'Essential Orthopedics (ch. 94)'], [
+        ['Back pain and fever', 'Back pain in 98%; fever in 60 to 70%; white cells high in only two thirds', 'Fever in about 60 to 70%; pain may be absent in up to 15%'],
+        ['Plain X-ray', 'Changes at the end plates after 2 to 8 weeks; use for follow-up at 6 and 12 weeks', 'Lags by at least 2 weeks'],
+        ['MRI', 'With gadolinium, best test; abscess often looks too large; not for follow-up except epidural abscess', 'MRI with contrast is the test; not for follow-up'],
+        ['Biopsy', 'No antibiotics first, or a pause of at least 48 hours. Blood cultures positive in at most 50%, CT-guided biopsy in up to 70%; if negative, transpedicular or open biopsy, then broad-range PCR and think of TB and brucellosis', 'CT-guided biopsy, then directed antibiotics'],
+        ['Antibiotic length', 'Uncomplicated: 6 weeks IV or oral in total; longer with an implant, psoas or epidural abscess; TB at least 12 months', 'IV for about 6 weeks, then oral for 6 weeks to 3 months'],
+        ['Follow-up', 'Weekly CRP; X-ray every 6 weeks; brace for pain', 'Immobilise for at least 3 months without surgery']
+      ], 'Sources: Swiss guideline ch. 10; Varshney ch. 94.'),
+      table('Swiss indications for surgery', ['Indication'], [
+        ['Relevant neurological deficit'], ['Epidural abscess'], ['Large paraspinal abscess'], ['No response to conservative therapy'], ['Persistent severe pain'], ['Progressive vertebral destruction or instability'], ['Progressive deformity']
+      ], 'Source: Swiss guideline ch. 10.3.2.'),
+      facts(
+        ['Surgical approach by level: transoral for the craniocervical junction; anterolateral for the cervical spine; costotransversectomy for the upper thoracic; transthoracic for the middle thoracic; transdiaphragmatic or retroperitoneal for the thoracolumbar junction; retroperitoneal or transperitoneal for the lower lumbar spine.', 'Swiss guideline ch. 10.3.2.'],
+        ['Posterior epidural abscess: laminectomy and drainage, with fusion if the posterior elements are involved. Anterior destruction: radical debridement and a bone graft or titanium cage, with posterior pedicle screws.', 'Swiss guideline ch. 10.3.2.'],
+        ['Metal implants after radical debridement are now widely accepted, with high healing rates.', 'Swiss guideline ch. 10.4.'],
+        ['Do not treat without a positive biopsy, blood culture or broad-range PCR. Do not trust a negative Gram stain. Do not continue conservative care with severe destruction, malalignment or a large abscess.', 'Swiss guideline ch. 10.5.']
+      )
     ] }
   ]
 });

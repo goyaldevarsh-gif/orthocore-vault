@@ -1,4 +1,4 @@
-import { APLEY_FIG } from '../courtesy';
+import { SWISS_FIG, APLEY_FIG } from '../courtesy';
 import { cards, dodont, facts, how, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 export const infPaedsSa = pack({
@@ -42,8 +42,9 @@ export const infPaedsSa = pack({
     ['Draining the hip posteriorly in a young child', 'The posterior blood supply to the femoral epiphysis is at risk.', 'Drain anteriorly with a definitive capsulotomy (SOT ch. 18).']
   ],
   from: 'Apley & Solomon 10e ch. 2; Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 13 and 18.',
-  refs: ['apley10-ch2', 'sot2-ch18', 'sot2-ch13'],
+  refs: ['apley10-ch2', 'sot2-ch18', 'sot2-ch13', 'swiss-ims-2016'],
   verify: [
+    'The Swiss guideline (ch. 14.6) adds that joint infection lasting more than 4 days damages cartilage permanently and sets out the emergency aspiration steps; it agrees with the paediatric book on lavage. No doses are given for children.',
     'Apley says older children with early septic arthritis (symptoms under 3 days) in a joint other than the hip can often be treated by repeated closed aspiration, with open drainage if there is no improvement in 48 hours. The paediatric book recommends irrigation and debridement for most joints, noting some literature supports repeat aspiration for joints other than the hip. Both are shown.',
     'Apley says ultrasound can tell an echo-free effusion (perhaps transient synovitis) from an echogenic one (more likely septic). The paediatric book says ultrasound cannot absolutely distinguish transient synovitis, pyomyositis and septic arthritis. Both are shown.',
     'The Kocher criteria are in the calculator (existing, checked earlier). The Caird predictors were not opened and are not given.',
@@ -100,6 +101,23 @@ export const infPaedsSa = pack({
       ),
       warn('Neonates: markers may be absent, several sites are common (70% or more in preterm infants), and you need a paediatrician or infectious disease specialist.'),
       link('/topic/scopy-septic-washout-guide', 'Arthroscopic washout of a septic joint', 'Knee and shoulder technique')
+    ] },
+    { id: 'swiss', title: 'Second source: Swiss guideline (children)', blocks: [
+      facts(
+        ['Almost always blood-borne, either into the joint or through the metaphysis. Up to about 3 years, vessels cross the growth plate, so metaphyseal infection reaches the joint more easily.', 'Swiss guideline ch. 14.6.1.'],
+        ['S. aureus in nearly 50%; the hip in 50%, then knee and ankle.', 'Swiss guideline ch. 14.6.1.'],
+        ['A joint infection lasting more than 4 days causes irreversible cartilage damage, mostly from leukocytes rather than bacteria.', 'Swiss guideline ch. 14.6.2.'],
+        ['Fever in 85 to 90% of older children. Infants may have no fever: they stop moving the limb, resist movement and look septic.', 'Swiss guideline ch. 14.6.3.'],
+        ['Emergency aspiration in every febrile child with an effusion. Before it take 3 blood cultures at 30-minute intervals, ESR, CRP, a differential count and an X-ray of nearby bone. Use ultrasound for the hip. Clear fluid: wait for culture. Cloudy or purulent fluid: arthroscopic lavage under the same anaesthetic and start antibiotics.', 'Swiss guideline ch. 14.6.4.'],
+        ['Do not accept a stiff joint too soon: repeated manipulation under anaesthesia and long physiotherapy can restore function.', 'Swiss guideline ch. 14.6.5.']
+      ),
+      table('Swiss “don’ts” in children', ['Do not'], [
+        ['Start antibiotics before the organism is sought (try repeatedly if needed)'],
+        ['Immobilise for long periods'],
+        ['Skip exploration when there is an abscess or sequestrum in acute osteomyelitis'],
+        ['Treat primary chronic osteomyelitis with antibiotics without surgical debridement'],
+        ['Skip joint lavage when septic arthritis is present']
+      ], 'Source: Swiss guideline ch. 14.7.')
     ] }
   ]
 });
@@ -145,8 +163,9 @@ export const infAdultSa = pack({
     ['Treating gonococcal arthritis with a single agent', 'Chlamydia often coexists and is resistant to cephalosporins.', 'Treat both and test other mucosal sites (Apley ch. 2).']
   ],
   from: 'Apley & Solomon 10e ch. 2: acute suppurative arthritis, gonococcal arthritis; Figure 2.8.',
-  refs: ['apley10-ch2'],
+  refs: ['apley10-ch2', 'swiss-ims-2016'],
   verify: [
+    'Two sources for adults: Apley and the Swiss guideline. The Swiss table gives doses; they are the book’s adult doses with normal kidney and liver function, not a local protocol. They differ from Apley on course length (Swiss 3 to 6 weeks in total by organism; Apley 4 to 7 days IV then about 3 weeks oral) and Swiss advises against synovectomy in stages 1 and 2.',
     'Antibiotic names and durations are Apley’s (UK practice). Prosthetic joint infection and infection after arthroplasty are on the PJI pages, not here. No doses are given.',
     'The thresholds of 300, 10 000 and 50 000 white cells per mL are Apley’s. The paediatric book argues there is no magic number; in adults they are a guide, not a rule.'
   ],
@@ -202,6 +221,36 @@ export const infAdultSa = pack({
       ])
     ], more: [
       warn('A gonococcal joint is often a diagnosis of exclusion: bacteriological tests are often disappointing.')
+    ] },
+    { id: 'swiss', title: 'Second source: Swiss guideline (adults)', blocks: [
+      quickFig('swiss-gachter-arthroscopy', 'Arthroscopic views of septic arthritis, stages 1 to 3, and an open view of stage 4 after synovectomy.', SWISS_FIG('9-1', '152')),
+      table('Gächter staging and what to do', ['Stage', 'Findings', 'Surgery'], [
+        ['1', 'Synovitis, cloudy fluid, perhaps petechiae; film normal', 'Aspiration or lavage; no synovectomy (it lowers antibiotic penetration)'],
+        ['2', 'Marked synovitis, fibrin clumps, pus; film normal', 'Lavage; no synovectomy'],
+        ['3', 'Thick synovium, adhesions and pouches; film normal', 'Arthroscopic shaving, or arthrotomy if the synovium is thick'],
+        ['4', 'Pannus, aggressive synovitis, subchondral erosions; film changed', 'Open synovectomy']
+      ], 'Source: Swiss guideline ch. 9, Tab. 9-1.'),
+      table('Targeted antibiotics for native septic arthritis (Swiss Tab. 9-2)', ['Organism', 'Drug and daily dose', 'Route'], [
+        ['Methicillin-sensitive staphylococci', 'Flucloxacillin 4 × 2 g, or ciprofloxacin 2 × 750 mg, or levofloxacin 1 × 750 mg; the oral drugs with rifampicin 2 × 300 mg', 'IV or oral'],
+        ['Methicillin-resistant staphylococci', 'Vancomycin 2 × 1 g, or teicoplanin 1 × 400 mg, or co-trimoxazole 2 to 3 forte tablets, or fusidic acid 3 × 500 mg, or minocycline 2 × 100 mg; oral drugs with rifampicin 2 × 300 mg', 'IV or oral'],
+        ['Streptococci', 'Penicillin G 4 × 5 million units, or ceftriaxone 1 × 2 g', 'IV'],
+        ['Enterobacteria, gonococci, meningococci (quinolone-sensitive)', 'Ciprofloxacin 2 × 750 mg', 'Oral'],
+        ['Pseudomonas and other non-fermenters', '2 weeks of ceftazidime or cefepime 3 × 2 g with an aminoglycoside, then 2 to 4 weeks of ciprofloxacin 2 × 750 mg', 'IV then oral']
+      ], 'Source: Swiss guideline ch. 9, Tab. 9-2. Adult dose with normal kidney and liver function. Total course 3 to 6 weeks by organism, response and any osteomyelitis. For delayed penicillin reaction use cefazolin 3 × 2 g; for immediate reaction use vancomycin.'),
+      facts(
+        ['Before the organism is known: cefazolin 3 to 4 × 2 g or cefuroxime 3 to 4 × 1.5 g a day IV if no organism on Gram stain or Gram-positive cocci; amoxicillin with clavulanic acid 3 × 2.2 g if Gram-positive cocci in chains; ceftriaxone 2 g if Gram-negative cocci; cefepime 2 to 3 × 2 g if Gram-negative rods.', 'Swiss guideline ch. 9.3.5.'],
+        ['Never inject antibiotics or antiseptics into the joint: it can cause chemical synovitis or kill cartilage cells. Parenteral and well-absorbed oral drugs reach the joint through the well-perfused synovium.', 'Swiss guideline ch. 9.3.5 and 9.4.'],
+        ['Physiotherapy matters because cartilage is fed by diffusion: passive motion (a motion brace for hip and knee), no weight-bearing at first, the joint in a functional position, then isometrics.', 'Swiss guideline ch. 9.3.6.']
+      ),
+      table('Swiss “don’ts” in adults', ['Do not'], [
+        ['Give antibiotics before arthrocentesis and blood cultures'],
+        ['Use antibiotics without local treatment (aspiration, arthroscopy, arthrotomy)'],
+        ['Inject antibiotic or antiseptic into the joint'],
+        ['Use needle-aspiration drainage (superinfection risk)'],
+        ['Immobilise in a fixator or plaster instead of gentle physiotherapy'],
+        ['Switch to oral therapy after a few days with a drug of poor bioavailability'],
+        ['Allow full weight-bearing in the acute phase']
+      ], 'Source: Swiss guideline ch. 9.4.')
     ] }
   ]
 });
