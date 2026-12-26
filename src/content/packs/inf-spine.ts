@@ -145,8 +145,7 @@ export const infSpineTb = pack({
   ],
   flags: [
     ['Calcification in an abscess on CT is almost diagnostic of spinal TB.', 'Varshney ch. 94.'],
-    ['Skip lesions and long segments are common and can be missed without a whole-spine MRI.', 'Varshney ch. 94.'],
-    ['Paraplegia of healed disease is mechanical (fibrosis, internal gibbus) and does not respond to drugs.', 'Varshney ch. 94.']
+    ['Skip lesions and long segments are common and can be missed without a whole-spine MRI.', 'Varshney ch. 94.']
   ],
   numbers: ['Surgery if no neuro recovery in 4 weeks', 'Vertebral body loss: more than 1 in dorsal, more than 1.5 in lumbar', 'Kyphosis over 30° in a child'],
   key: [
