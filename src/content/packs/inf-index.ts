@@ -7,6 +7,7 @@ import { infAntibiotics } from './inf-antibiotics';
 import { infLocalDelivery } from './inf-local';
 import { infSpinePyogenic, infSpineTb } from './inf-spine';
 import { infTbDiagnosis } from './inf-tb-dx';
+import { infNecrotisingFasciitis, infSpecialHosts, infLookAlikes, infRareInfections } from './inf-soft';
 
 /** Infection pages. Add new packs here (kept apart from index.ts so parallel threads do not collide). */
-export const INFECTION_PACKS: Pack[] = [infPrinciples, infSampling, infAho, infSubacute, infChronicOm, infPaedsSa, infAdultSa, infTbJoint, infAntibiotics, infLocalDelivery, infSpinePyogenic, infSpineTb, infTbDiagnosis];
+export const INFECTION_PACKS: Pack[] = [infPrinciples, infSampling, infAho, infSubacute, infChronicOm, infPaedsSa, infAdultSa, infTbJoint, infAntibiotics, infLocalDelivery, infSpinePyogenic, infSpineTb, infTbDiagnosis, infNecrotisingFasciitis, infSpecialHosts, infLookAlikes, infRareInfections];
