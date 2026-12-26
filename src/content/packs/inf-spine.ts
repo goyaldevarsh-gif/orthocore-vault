@@ -15,7 +15,6 @@ export const infSpinePyogenic = pack({
   ],
   look: [
     ['Back or neck pain that is worse at night, often for weeks to months before diagnosis. Fever in about 60 to 70%. Pain may be absent in up to 15%. A neurological deficit in about 17%.', 'Varshney ch. 94, clinical findings.'],
-    ['In young children: refuses to walk or limps, fever is often absent, and loss of lumbar lordosis is the commonest sign.', 'Varshney ch. 94; SOT ch. 18 (discitis).'],
     ['Look for the source: urinary tract, skin, mouth, lungs, previous spine surgery, injections, IV drug use. Examine the heart. Spinal infection and infective endocarditis often coexist with Gram-positive infection.', 'Varshney ch. 94.']
   ],
   act: [
@@ -67,6 +66,7 @@ export const infSpinePyogenic = pack({
         ['Risk factors: previous spine surgery, distant infection, diabetes, advanced age, IV drug use, HIV, immunosuppression, cancer, kidney failure, rheumatological disease, cirrhosis.', 'Varshney ch. 94.'],
         ['Age: a peak under 20 and another at 50 to 70 years; men more than women (2:1 to 5:1).', 'Varshney ch. 94.'],
         ['Organisms: S. aureus (30 to 80%), streptococci, coagulase-negative staphylococci, Gram-negatives such as E. coli (up to 25%, especially with isolated epidural abscess), Pseudomonas in IV drug users, Salmonella with sickle cell disease. Of cultures, 51% grow one organism, 18% two, 8% more.', 'Varshney ch. 94.'],
+        ['In young children the picture is a limp or refusal to walk, often without fever, with loss of lumbar lordosis.', 'Varshney ch. 94; SOT ch. 18 (discitis).'],
         ['In children the disc has a rich blood supply, so infection stays in the disc and the bone is not infarcted.', 'Varshney ch. 94.']
       ),
       link('/topic/inf-sampling-guide', 'Sampling before antibiotics', 'What to send and from where')
