@@ -22,5 +22,7 @@ export const INFECTION_REFS: Reference[] = [
   { id: 'eo-ch115-nf', short: 'Pavan, Essential Orthopedics (2016), ch. 115 (necrotizing fasciitis)', kind: 'textbook', year: 2016,
     citation: 'Pavan S. Necrotizing fasciitis. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 115, pp. 1864\u20131866.' },
   { id: 'eo-ch4-om', short: 'Varshney and Sharma, Essential Orthopedics (2016), ch. 4 (infections of bone)', kind: 'textbook', year: 2016,
-    citation: 'Varshney MK, Sharma S. Infections of bone. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 4, pp. 114\u2013158.' }
+    citation: 'Varshney MK, Sharma S. Infections of bone. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 4, pp. 114\u2013158.' },
+  { id: 'swiss-ims-2016', short: 'Swiss guideline: Infections of the musculoskeletal system (swiss orthopaedics and SSI, 2016)', kind: 'guideline', year: 2016,
+    citation: 'Ochsner PE, Borens O, Bodler PM, Broger I, Eich G, Hefti F, et al. Infections of the musculoskeletal system: basic principles, prevention, diagnosis and treatment. 1st electronic English edition. Grandvaux: swiss orthopaedics and the Swiss Society for Infectious Diseases expert group; 2016.' }
 ];

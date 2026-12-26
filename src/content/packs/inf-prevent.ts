@@ -117,7 +117,7 @@ export const infHub = pack({
   ],
   flags: [
     ['Pointer page: it gives no figures of its own.', 'This app.'],
-    ['Diabetic foot infection has no page of its own yet.', 'This app.']
+    ['Diabetic foot has its own page in this track.', 'This app.']
   ],
   numbers: ['Four situations', 'Two pointer homes (PJI, FRI)', 'One sampling page for all'],
   key: [
@@ -131,12 +131,12 @@ export const infHub = pack({
   mistakes: [
     ['Applying native-joint rules to an implant', 'Biofilm on metal changes diagnosis and treatment.', 'Use the PJI pages for prostheses.'],
     ['Searching this track for fracture infection', 'It lives in the trauma complications page.', 'Open the fracture-related infection page.'],
-    ['Looking for a diabetic foot page', 'None exists yet.', 'See the imaging page for diabetic foot against neuropathic joint.']
+    ['Looking for the diabetic foot in the foot track', 'The infection side lives in this track.', 'Open the diabetic foot page; imaging has its own page.']
   ],
   from: 'Index of pages in this app.',
   refs: ['apley10-ch2'],
   verify: [
-    'Diabetic foot infection has no dedicated page in the app. It is a planned part of the foot and ankle track; no source for it was opened in this track.',
+    'Diabetic foot infection now has a page here, from the Swiss guideline only.',
     'This is a pointer page: it cites no figures of its own.'
   ],
   parts: [
@@ -149,6 +149,8 @@ export const infHub = pack({
         ['Chronic sinus, dead bone', 'Chronic osteomyelitis page, with Cierny-Mader staging.', 'This app.'],
         ['Painful or draining joint replacement', 'PJI diagnosis and PJI treatment pages.', 'This app.'],
         ['Infection after fracture fixation', 'Fracture-related infection page.', 'This app.'],
+        ['Diabetic foot ulcer', 'Diabetic foot page.', 'This app.'],
+        ['Red, hot skin or soft tissue', 'Skin and soft tissue infection page; necrotising fasciitis if toxic.', 'This app.'],
         ['Back pain, fever, disc or vertebra', 'Pyogenic spine or spinal TB pages.', 'This app.']
       ])
     ] },
@@ -156,6 +158,10 @@ export const infHub = pack({
       link('/topic/pji-diagnosis-guide', 'PJI: prove it', 'Prosthetic joint infection diagnosis'),
       link('/topic/pji-treatment-guide', 'PJI: keep it, change it, or two steps', 'Prosthetic joint infection treatment'),
       link('/topic/trauma-fracture-infection-guide', 'Fracture-related infection', 'After fixation; infected nonunion'),
+      link('/topic/inf-diabetic-foot-guide', 'Diabetic foot', 'Ulcer, Wagner grade, infection, Charcot'),
+      link('/topic/inf-soft-tissue-guide', 'Skin and soft tissue infection', 'Which needs surgery'),
+      link('/topic/inf-open-wounds-guide', 'Open wounds', 'Closure timing and vacuum rules'),
+      link('/topic/inf-prophylaxis-guide', 'Antibiotic prophylaxis', 'Timing and drugs'),
       link('/topic/rad-osteomyelitis-guide', 'Imaging osteomyelitis', 'Includes diabetic foot against neuropathic joint'),
       link('/topic/rad-septic-spine-guide', 'Imaging the septic spine', 'MRI of disc and vertebra'),
       link('/topic/inf-principles-guide', 'Infection principles', 'Start here'),
