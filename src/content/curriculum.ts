@@ -701,6 +701,12 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['inf-t-sampling', 'Before the first antibiotic: samples, markers, organisms', 'Aspirate, cultures, CRP and ESR, synovial counts, organism by situation', 'inf-sampling-guide']
     ])
   ] },
+  { id: 'inf-abx', group: 'infection', no: '02', title: 'Antibiotics and Local Delivery', icon: 'Bug', categories: [
+    cat('inf-abx-core', 'Systemic and local', [
+      ['inf-t-antibiotics', 'Antibiotics for bone and joint infection: reach, biofilm, rifampin rules', 'MIC, three patterns, bone and abscess penetration, classes, side effects (no doses)', 'inf-antibiotics-guide'],
+      ['inf-t-local', 'Local antibiotic delivery: cement, beads and spacers', 'Low and high dose, release, drugs, mixing, kidney safety', 'inf-local-antibiotics-guide']
+    ])
+  ] },
   { id: 'inf-children', group: 'infection', no: '03', title: 'Children', icon: 'Bug', categories: [
     cat('inf-children-core', 'Bone and joint infection in children', [
       ['inf-t-paeds-sa', 'Septic arthritis in children: the hip is an emergency', 'Septic hip against transient synovitis, washout, follow-up', 'inf-paeds-sa-guide']

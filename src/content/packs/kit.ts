@@ -131,6 +131,7 @@ const PLACE = {
   sportsInject: ['Injections and Medicines / Choose and evidence', 'Sports'],
   sportsRehab: ['Return to Play and Rehab / Joint-wise rehab and criteria', 'Sports'],
   infFound: ['Foundations / Principles and sampling', 'Infection'],
+  infAbx: ['Antibiotics and Local Delivery / Systemic and local', 'Infection'],
   infChildren: ['Children / Bone and joint infection in children', 'Infection'],
   infAdult: ['Septic Arthritis in Adults / Native joint', 'Infection'],
   infOm: ['Osteomyelitis / Acute, subacute and chronic', 'Infection'],
