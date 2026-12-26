@@ -59,7 +59,7 @@ export const mriCt = pack({
         ['Dysplasia, old fracture, much bone lost', 'CT with 3D', 'Room for the cup, size of the canal'],
         ['Twisted femur', 'CT', 'Measures version'],
         ['Robot or patient-specific guide', 'CT or MRI, as the system asks', 'It builds the plan from it'],
-        ['Half knee planned', 'Stress film first', 'MRI only if the ACL is in doubt']
+        ['UKA planned', 'Stress film first', 'MRI only if the ACL is in doubt']
       ], 'Our own summary of ACR 2026, Apley ch. 19 and Campbell ch. 3.'),
       quickFig('apley-6-6-avn-mri', 'The film was still normal. MRI shows the dark band of necrosis.', APLEY('6.6', '111')),
       rec('ACR 2026', 'Chronic knee pain, first image: X-ray of the knee is usually appropriate. When it shows osteoarthritis, no further scan is rated usually appropriate (MRI and CT: may be appropriate).', 'acr-knee-pain-2026'),

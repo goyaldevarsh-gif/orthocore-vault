@@ -25,7 +25,7 @@ export const consentCounselling = pack({
   ],
   numbers: ['Second operation after TKR: about 0.5 to 1% per year (Scott).', 'Average bend one year after TKR: about 115 degrees.'],
   key: [
-    ['Name the operation, the side and the possible extras.', 'Half knee may become a whole knee. A cementless stem may need cement or a wire. If you say it before, you may do it.'],
+    ['Name the operation, the side and the possible extras.', 'UKA may become a whole knee. A cementless stem may need cement or a wire. If you say it before, you may do it.'],
     ['Say what will not get better.', 'Back pain, the other knee, sitting on the floor. Unspoken hopes become complaints.'],
     ['Explain the choice of doing nothing.', 'This operation is not an emergency. Nobody dies of arthritis.'],
     ['After a complication: go to the bed, explain, write.', 'Patients sue silence more than error. This is general teaching, not a number from a trial.']

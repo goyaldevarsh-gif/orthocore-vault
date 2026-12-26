@@ -2,17 +2,17 @@ import { HKB_FIG as HKB, SCOTT_FIG as SCOTT } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const advUka = pack({
-  id: 'adv-uka-guide', title: 'Half Knee (UKA): From Selection to Conversion', place: 'kneeAdvanced', updated: '2026-12-23',
-  summary: 'Old and new selection rules, the operation step by step, how to balance two small gaps, why half knees fail, and how to change one to a TKR',
-  aliases: ['UKA technique', 'UKR technique', 'unicompartmental knee steps', 'partial knee', 'Oxford knee technique', 'Kozinn and Scott criteria', 'TOPKAT', 'lateral UKA', 'anteromedial osteoarthritis', 'UKA failure', 'UKA to TKA', 'bearing dislocation', 'tibial plateau fracture after UKA', 'UKA in obese', 'UKA ACL deficient', 'cementless UKA'],
+  id: 'adv-uka-guide', title: 'Unicompartmental Knee Arthroplasty (UKA): From Selection to Conversion', place: 'kneeAdvanced', updated: '2026-12-23',
+  summary: 'Old and new selection rules, the operation step by step, how to balance two small gaps, why UKAs fail, and how to change one to a TKR',
+  aliases: ['half knee', 'half knee replacement', 'UKA technique', 'UKR technique', 'unicompartmental knee steps', 'partial knee', 'Oxford knee technique', 'Kozinn and Scott criteria', 'TOPKAT', 'lateral UKA', 'anteromedial osteoarthritis', 'UKA failure', 'UKA to TKA', 'bearing dislocation', 'tibial plateau fracture after UKA', 'UKA in obese', 'UKA ACL deficient', 'cementless UKA'],
   badges: ['Scott', 'TOPKAT trial', 'NJR data', 'AAOS 2022'],
   basis: 'Scott TKA manual ch. 16 and 17 · TOPKAT, Lancet 2019 · Mohammad 2019 (National Joint Registry) · Mittal 2020',
   tagline: 'You are not correcting the leg. You are filling the space that arthritis has made. Do it in the right knee, often enough, and never overcorrect.',
   stats: [
-    ['Equal', 'Oxford score at 5 years, half against full knee', 'ok', 'TOPKAT: 528 patients in 27 hospitals, by lot. The half knee also cost less.'],
-    ['93% / 90%', 'Cementless / cemented half knee in place at 10 years', 'info', '14,814 matched Oxford knees in the National Joint Registry.'],
-    ['20%', 'Share of half knees among your knees for good results', 'warn', 'Below 5% the revision rate is high. The share counts more than the total number.'],
-    ['2–5°', 'Valgus (anatomic) you aim for in an inner half knee', 'op', 'Scott. This leaves the leg slightly under the full correction. Over it, the outer side wears out.']
+    ['Equal', 'Oxford score at 5 years, half against full knee', 'ok', 'TOPKAT: 528 patients in 27 hospitals, by lot. The UKA also cost less.'],
+    ['93% / 90%', 'Cementless / cemented UKA in place at 10 years', 'info', '14,814 matched Oxford knees in the National Joint Registry.'],
+    ['20%', 'Share of UKAs among your knees for good results', 'warn', 'Below 5% the revision rate is high. The share counts more than the total number.'],
+    ['2–5°', 'Valgus (anatomic) you aim for in an medial UKA', 'op', 'Scott. This leaves the leg slightly under the full correction. Over it, the outer side wears out.']
   ],
   look: ['Pain at one place, on the joint line?', ['Stress film: inner side bone on bone, outer side thick, bow corrects?', 'It answers three questions in one picture.']],
   act: [
@@ -22,12 +22,12 @@ export const advUka = pack({
   ],
   flags: [
     ['One pin only, away from the inner edge.', 'Pin holes near the inner cortex have caused plateau fractures.'],
-    ['Eburnated bone on the outer facet of the patella, with grooves: no half knee.', 'This is the one patella finding that all groups still respect.']
+    ['Eburnated bone on the outer facet of the patella, with grooves: no UKA.', 'This is the one patella finding that all groups still respect.']
   ],
-  numbers: ['Each millimetre of lift corrects about 1 degree.', 'Slope 3 to 5 degrees. Outer half knee or weak ACL: 0 to 3.'],
+  numbers: ['Each millimetre of lift corrects about 1 degree.', 'Slope 3 to 5 degrees. lateral UKA or weak ACL: 0 to 3.'],
   key: [
-    ['A half knee is revised more often, but not always because it is worse.', 'With the same bad score, 63% of half knees were revised and only 12% of full knees. The operation is easier, so the threshold is lower.'],
-    ['The old limits of weight and age have softened.', 'In a cementless mobile half knee, 10-year results were the same in all BMI groups.'],
+    ['An UKA is revised more often, but not always because it is worse.', 'With the same bad score, 63% of UKAs were revised and only 12% of full knees. The operation is easier, so the threshold is lower.'],
+    ['The old limits of weight and age have softened.', 'In a cementless mobile-bearing UKA, 10-year results were the same in all BMI groups.'],
     ['Wear in a bowed knee is in front and inside.', 'If it is at the back, the ACL is not working. That is a warning.']
   ],
   glance: [
@@ -36,7 +36,7 @@ export const advUka = pack({
     dodont(['Leave 1 to 2 mm of play', 'Shift the femur outward on the condyle', 'Have a TKR set ready'], ['Overcorrect', 'Release the MCL', 'Turn the femur inward'])
   ],
   mistakes: [
-    ['Half knee because the knee is “not so bad yet”', 'Half-thickness cartilage loss gives unreliable relief and early revision.', 'Inner side must be bone on bone.'],
+    ['UKA because the knee is “not so bad yet”', 'Half-thickness cartilage loss gives unreliable relief and early revision.', 'Inner side must be bone on bone.'],
     ['Thick insert to make the leg straight', 'The healthy outer side takes the load and wears out.', 'Fill the gap only until the ligament is as it was. A little bow stays.'],
     ['Checking component match in bending', 'Bent, with the patella held aside, the tibia is turned outward and the match looks right when it is not.', 'Judge it with the knee straight.']
   ],
@@ -64,7 +64,7 @@ export const advUka = pack({
       quickFig('scott-17-9-wear', 'The cut inner plateau of a good candidate. The worn bowl is in front and on the inner side. The back still has cartilage.', SCOTT('17.9')),
       fig('hkb-uka-fixed-vs-mobile', 'Two bearing types. Fixed: the insert is locked to the tray and all movement is between the femur and the plastic, on a small area. Mobile: the insert also slides on the tray, so the femoral contact is larger and the plastic wears less, but the insert can spin out.', HKB('https://hipandkneebook.com/tka-implants/2017/3/15/uka-unicondylar-implant', 'TKA implants, Unicondylar implant')),
       facts(['Wear in the back of the plateau: do not go on.', 'The femur slides back because the ACL is gone. The implant would be loaded on its edge.']),
-      link('/topic/tkr-alternatives-guide', 'Osteotomy, half knee or full knee?', 'With the simple yes and no table')
+      link('/topic/tkr-alternatives-guide', 'Osteotomy, UKA or full knee?', 'With the simple yes and no table')
     ] },
     { id: 'steps', title: 'The operation, step by step', refs: ['scott-tka-3e-ch17'], blocks: [
       how(
@@ -86,7 +86,7 @@ export const advUka = pack({
       fig('kim-uka-3-views', 'How the result is measured. Left: mechanical axis. Middle: leg angle. Right: angle of the tibial component.', 'Courtesy: Mittal A, Meshram P, Kim WH, Kim TK. J Orthop Traumatol 2020;21:15, Figure 3. CC BY 4.0.'),
       facts(
         ['Keep the tibial component within 3 degrees of the old line from the front and 2 degrees from the side.', 'Larger changes were linked with earlier failure.'],
-        ['Outer half knee: smaller femur, placed outward, countersunk in front.', 'The patella runs on the outer side and would hit the edge.']
+        ['lateral UKA: smaller femur, placed outward, countersunk in front.', 'The patella runs on the outer side and would hit the edge.']
       )
     ] },
     { id: 'gaps', title: 'Balance two small gaps', refs: ['scott-tka-3e-ch17'], blocks: [
@@ -105,16 +105,16 @@ export const advUka = pack({
     { id: 'results', title: 'Half or full: the numbers', refs: ['topkat-2019', 'mohammad-2020-uka', 'mohammad-2021-uka-bmi', 'mittal-2020-uka', 'aaos-knee-surgical-2022'], blocks: [
       table('Best evidence', ['Question', 'Answer', 'Source'], [
         ['Function at 5 years', 'No difference (1 point on a 48-point score)', 'TOPKAT, randomised'],
-        ['Cost', 'Half knee cheaper by 910 pounds and slightly more healthy years', 'TOPKAT'],
+        ['Cost', 'UKA cheaper by 910 pounds and slightly more healthy years', 'TOPKAT'],
         ['Cement or not', '10 years: 93% cementless, 90% cemented', 'National Joint Registry'],
         ['Price of no cement', 'More fractures: 0.26% against 0.09%', 'National Joint Registry'],
         ['Revision risk against TKR', 'About 3 times in registry data', 'Mittal 2020'],
         ['Heavy patients', 'Same 10-year revision in all BMI groups', 'Mohammad 2021']
       ]),
-      rec('AAOS 2022', 'In mainly medial knee arthritis, a half knee may be used in place of a full knee replacement.', 'aaos-knee-surgical-2022', 'Moderate'),
+      rec('AAOS 2022', 'In mainly medial knee arthritis, an UKA may be used in place of a full knee replacement.', 'aaos-knee-surgical-2022', 'Moderate'),
       facts(
-        ['If fewer than 1 in 20 of your knees are half knees, results are poor. At 1 in 5 they are acceptable.', 'It is a learned skill, and the wrong cases are chosen when it is done rarely.'],
-        ['A thin dark line under the tibial component is common.', 'Seen in more than half of cemented Oxford knees. It is fibrocartilage, not loosening. Do not revise a painful half knee because of this line alone.']
+        ['If fewer than 1 in 20 of your knees are UKAs, results are poor. At 1 in 5 they are acceptable.', 'It is a learned skill, and the wrong cases are chosen when it is done rarely.'],
+        ['A thin dark line under the tibial component is common.', 'Seen in more than half of cemented Oxford knees. It is fibrocartilage, not loosening. Do not revise a painful UKA because of this line alone.']
       )
     ] },
     { id: 'fail', title: 'Why it fails and what next', refs: ['scott-tka-3e-ch16', 'scott-tka-3e-ch17', 'mittal-2020-uka', 'rodriguez-merchan-2018-uka'], blocks: [
@@ -128,19 +128,19 @@ export const advUka = pack({
         ['Warm, swollen', 'Infection', 'Aspirate first, as in every replaced joint'],
         ['Pain, all films fine', 'Often wrong indication', 'Look for hip, back, patella. Do not hurry to revise']
       ], 'Scott ch. 16 and 17; Mittal 2020; Rodríguez-Merchán 2018. Last column partly our own summary.'),
-      ifthen('Changing a half knee to a TKR', [
+      ifthen('Changing an UKA to a TKR', [
         ['Thin first cut, no subsidence', 'Normal primary TKR', 'Results were like a first TKR when the first operation spared bone (Levine, quoted by Scott).'],
         ['Inner plateau sunk or broken', 'Metal wedge or graft, and a stem', 'The hole is on the inner tibia. This is usually the only missing bone.'],
         ['Rotation unclear', 'Use the epicondyles and the trochlear line', 'The inner back condyle is metal now, so the back line lies.']
       ], 'Scott ch. 16.'),
-      pearl('Tell the patient before surgery: a half knee is a real operation for years, not a test. But if it fails, the next step is easier than after a TKR.'),
+      pearl('Tell the patient before surgery: an UKA is a real operation for years, not a test. But if it fails, the next step is easier than after a TKR.'),
       fig('scott-16-2-subsidence', 'Heavy patient. The narrow femoral component has sunk into the bone. Modern components are wider.', SCOTT('16.2')),
       otTips('Scott ch. 17.',
         ['Narrow saw blade', 'A wide one undercuts the spine or the inner ligament.'],
         ['Clear the back of the condyle', 'A small curved osteotome along the metal edge. Bone left there hits the plastic in deep bending.'],
         ['Take the guide off before you bend the knee', 'The block can lever the knee open and pull off the ACL.']
       ),
-      link('/topic/revision-tkr-guide', 'Revision TKR'), link('/videos', 'Videos: half knee')
+      link('/topic/revision-tkr-guide', 'Revision TKR'), link('/videos', 'Videos: UKA')
     ] }
   ]
 });

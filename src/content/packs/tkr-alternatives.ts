@@ -3,55 +3,55 @@ import { cards, dodont, facts, fig, ifthen, link, otTips, p, pack, quickFig, rec
 
 export const tkrAlternatives = pack({
   id: 'tkr-alternatives-guide', title: 'Alternatives to TKR', place: 'kneeBasics', updated: '2026-12-23',
-  summary: 'Osteotomy, half knee and patellofemoral replacement: who fits, who does not, and what to expect',
-  aliases: ['HTO', 'high tibial osteotomy', 'UKA', 'UKR', 'unicompartmental knee', 'unicondylar knee', 'half knee replacement', 'partial knee replacement', 'Oxford knee', 'patellofemoral arthroplasty', 'PFA', 'distal femoral osteotomy', 'DFO', 'opening wedge', 'closing wedge', 'arthrodesis knee', 'knee fusion', 'joint preservation knee', 'Kozinn Scott', 'Fujisawa point'],
+  summary: 'Osteotomy, UKA and patellofemoral replacement: who fits, who does not, and what to expect',
+  aliases: ['half knee', 'HTO', 'high tibial osteotomy', 'UKA', 'UKR', 'unicompartmental knee', 'unicondylar knee', 'partial knee replacement', 'Oxford knee', 'patellofemoral arthroplasty', 'PFA', 'distal femoral osteotomy', 'DFO', 'opening wedge', 'closing wedge', 'arthrodesis knee', 'knee fusion', 'joint preservation knee', 'Kozinn Scott', 'Fujisawa point'],
   badges: ['AAOS 2022', 'Insall & Scott', 'Campbell'],
   basis: 'AAOS 2022 · Insall & Scott 6th ed. ch. 121, 126, 127, 129, 130 · Campbell (2021) ch. 7 · Apley 10th ed.',
   tagline: 'One compartment worn? Do not replace three.',
   stats: [
     ['62.5%', 'Where the new load line passes after an HTO', 'info', 'Measured from the inner edge of the tibia. A little outside the middle, so that the worn inner side rests.'],
-    ['15°', 'A bend that will not straighten beyond this rules out a half knee', 'danger', 'A fixed contracture of this size means that the whole joint is sick, and a half knee cannot correct it.'],
-    ['ACL', 'Must work for a mobile half knee', 'warn', 'Without it the femur slides backwards and wears the posterior tibia. The implant loosens.'],
-    ['60 years', 'Rough line between osteotomy and half knee', 'info', 'Cost studies quoted in Insall & Scott favour osteotomy below 60 and a half knee above. It is a guide, not a wall.']
+    ['15°', 'A bend that will not straighten beyond this rules out an UKA', 'danger', 'A fixed contracture of this size means that the whole joint is sick, and an UKA cannot correct it.'],
+    ['ACL', 'Must work for a mobile-bearing UKA', 'warn', 'Without it the femur slides backwards and wears the posterior tibia. The implant loosens.'],
+    ['60 years', 'Rough line between osteotomy and UKA', 'info', 'Cost studies quoted in Insall & Scott favour osteotomy below 60 and an UKA above. It is a guide, not a wall.']
   ],
-  look: ['Where is the pain? One finger or the whole hand?', ['Stress X-rays: does the bow correct, and is the other side thick?', 'This one film tells you if a half knee can work.']],
+  look: ['Where is the pain? One finger or the whole hand?', ['Stress X-rays: does the bow correct, and is the other side thick?', 'This one film tells you if an UKA can work.']],
   act: [
-    ['Leave a half knee slightly undercorrected.', 'If you push the leg into valgus, the healthy side takes the load and wears out.'],
+    ['Leave an UKA slightly undercorrected.', 'If you push the leg into valgus, the healthy side takes the load and wears out.'],
     ['Active, under 60, bow leg, good range: think of an osteotomy.', 'It keeps the joint and allows heavy work.']
   ],
   flags: [
-    ['Inflammatory arthritis: no osteotomy, no half knee.', 'The disease affects the whole lining, so the other compartments will follow.'],
-    ['No bone-on-bone on the inner side: do not do a half knee.', 'With partial loss, pain relief is unreliable, and early revision is more common.']
+    ['Inflammatory arthritis: no osteotomy, no UKA.', 'The disease affects the whole lining, so the other compartments will follow.'],
+    ['No bone-on-bone on the inner side: do not do an UKA.', 'With partial loss, pain relief is unreliable, and early revision is more common.']
   ],
-  numbers: ['Half knee at 10 years: about 94% in expert hands.', 'Recovery after osteotomy: about 6 months.'],
+  numbers: ['UKA at 10 years: about 94% in expert hands.', 'Recovery after osteotomy: about 6 months.'],
   key: [
     ['Three questions decide: which compartment, is the ACL alive, does the bow correct?', 'Age and weight matter less than we used to think.'],
-    ['Osteotomy moves the load. A half knee replaces the surface.', 'So the osteotomy needs some cartilage left, and the half knee needs none left on that side.'],
-    ['A half knee is revised more often than a full knee in registries.', 'It is easier to revise, so surgeons do it earlier. Results are better in high-volume hands.'],
+    ['Osteotomy moves the load. An UKA replaces the surface.', 'So the osteotomy needs some cartilage left, and the UKA needs none left on that side.'],
+    ['An UKA is revised more often than a full knee in registries.', 'It is easier to revise, so surgeons do it earlier. Results are better in high-volume hands.'],
     ['Opening wedge raises the slope and lowers the patella.', 'This can make a later knee replacement harder.']
   ],
   glance: [
-    cards('Four ways to avoid a full knee', ['Ruler', 'Osteotomy', 'Move the load to the good side', 'info'], ['CircleDashed', 'Half knee', 'Replace one side only', 'ok'], ['Circle', 'Patellofemoral', 'Replace the groove and the patella', 'ok'], ['Lock', 'Fusion', 'Stiff but strong. Last resort', 'danger']),
+    cards('Four ways to avoid a full knee', ['Ruler', 'Osteotomy', 'Move the load to the good side', 'info'], ['CircleDashed', 'UKA', 'Replace one side only', 'ok'], ['Circle', 'Patellofemoral', 'Replace the groove and the patella', 'ok'], ['Lock', 'Fusion', 'Stiff but strong. Last resort', 'danger']),
     sequence('How to choose', 'Point to the pain', 'Standing film', 'Stress film', 'ACL', 'Age and work', 'Decide'),
-    dodont(['Take a long standing film', 'Correct to the plan, not more', 'Talk about a later TKR'], ['Do a half knee without an ACL', 'Overcorrect a half knee', 'Offer an osteotomy to a smoker without a talk'])
+    dodont(['Take a long standing film', 'Correct to the plan, not more', 'Talk about a later TKR'], ['Do an UKA without an ACL', 'Overcorrect an UKA', 'Offer an osteotomy to a smoker without a talk'])
   ],
   mistakes: [
-    ['Half knee for a painful knee with cartilage left', 'Pain stays, and revision comes early.', 'Wait until it is bone on bone. Treat without surgery first.'],
-    ['Correcting a half knee to neutral or valgus', 'Arthritis on the other side.', 'Leave 2 to 3 mm of play. Do not release the MCL.'],
+    ['UKA for a painful knee with cartilage left', 'Pain stays, and revision comes early.', 'Wait until it is bone on bone. Treat without surgery first.'],
+    ['Correcting an UKA to neutral or valgus', 'Arthritis on the other side.', 'Leave 2 to 3 mm of play. Do not release the MCL.'],
     ['Osteotomy with too little correction', 'The bow comes back, and so does the pain.', 'Plan the line on a long film. Check it in theatre.']
   ],
   from: 'Insall & Scott ch. 121, 126, 127, 129 and 130; Campbell ch. 7, pp. 411 and 426–427; AAOS 2022.',
   refs: ['aaos-knee-surgical-2022', 'aaos-knee-oa-2021', 'insall-6e-ch121', 'insall-6e-ch126', 'insall-6e-ch127', 'insall-6e-ch129', 'insall-6e-ch130', 'campbell-2021-ch7', 'apley10-knee-oa', 'lhf-2023'],
   verify: [
     'Age limits differ: Insall & Scott about 60 years for osteotomy, Apley about 55. Both are guides.',
-    'Limits for a half knee differ: Campbell lists a bend of 90 degrees or more, the Oxford group 100 degrees under anaesthesia.',
+    'Limits for an UKA differ: Campbell lists a bend of 90 degrees or more, the Oxford group 100 degrees under anaesthesia.',
     'Weight above 82 kg, age below 60 and heavy work were limits in 1989 (Kozinn and Scott). The Oxford group calls them unnecessary. Units still differ.',
     'Survival numbers come from the series quoted in the books. Expert centres do better than registries.',
     'Valgus target after osteotomy (3 to 6 degrees) is the classic teaching. Many surgeons now aim for less.'
   ],
   parts: [
     { id: 'choose', title: 'Which one fits?', refs: ['insall-6e-ch121', 'insall-6e-ch130', 'campbell-2021-ch7', 'aaos-knee-surgical-2022', 'apley10-knee-oa'], blocks: [
-      table('Side by side', ['', 'Osteotomy', 'Half knee'], [
+      table('Side by side', ['', 'Osteotomy', 'UKA'], [
         ['Best patient', 'Under 60, active, non-smoker', 'Older, wants quick recovery'],
         ['Worn side', 'Inner, some cartilage left', 'Inner, bone on bone'],
         ['Bow', 'Comes from the bone', 'Comes from lost cartilage, and corrects on stress'],
@@ -61,10 +61,10 @@ export const tkrAlternatives = pack({
         ['10 years', '67 to 90%', '89 to 98%'],
         ['Later TKR', 'Harder: slope, scar, plate', 'Usually simple, sometimes a wedge']
       ], 'Insall & Scott ch. 121, 129 and 130; Campbell ch. 7, pp. 411 and 426.'),
-      rec('AAOS 2022', 'In mainly medial knee arthritis, a half knee may be used in place of a full knee replacement.', 'aaos-knee-surgical-2022', 'Moderate'),
-      rec('AAOS 2022', 'Either a half knee or an osteotomy may be used for medial compartment arthritis.', 'aaos-knee-surgical-2022', 'Limited'),
+      rec('AAOS 2022', 'In mainly medial knee arthritis, an UKA may be used in place of a full knee replacement.', 'aaos-knee-surgical-2022', 'Moderate'),
+      rec('AAOS 2022', 'Either an UKA or an osteotomy may be used for medial compartment arthritis.', 'aaos-knee-surgical-2022', 'Limited'),
       ifthen('Read the patient', [
-        ['One finger on the inner joint line', 'Osteotomy or half knee', 'One compartment.'],
+        ['One finger on the inner joint line', 'Osteotomy or UKA', 'One compartment.'],
         ['Pain in front, stairs and squatting', 'Look at the patella', 'Patellofemoral arthritis.'],
         ['Whole hand over the knee', 'Full knee replacement', 'More than one compartment.'],
         ['Young, infection, no extensor, no muscle power', 'Fusion stays possible', 'Rare today, but strong.']
@@ -97,7 +97,7 @@ export const tkrAlternatives = pack({
         ['The hinge on the other side must not break.', 'It keeps the correction stable. Keep 5 to 10 mm of bone between the cut and the far cortex (Franulic 2023).']
       )
     ] },
-    { id: 'uka', title: 'Half knee (UKA)', refs: ['insall-6e-ch127', 'insall-6e-ch129', 'insall-6e-ch130', 'campbell-2021-ch7'], blocks: [
+    { id: 'uka', title: 'Unicompartmental knee arthroplasty (UKA)', refs: ['insall-6e-ch127', 'insall-6e-ch129', 'insall-6e-ch130', 'campbell-2021-ch7'], blocks: [
       p('You replace only the worn inner side. Both cruciates stay. So the knee feels more like a knee.'),
       quickFig('insall-130-3', 'Stress films. A, the inner side is bone on bone. B, with valgus stress the bow corrects and the outer side stays thick. This knee fits.', INSALL('130.3', '1450')),
       table('Check before you say yes', ['Must have', 'Rules it out'], [
@@ -108,7 +108,7 @@ export const tkrAlternatives = pack({
         ['Straight, or less than 15 degrees missing', '15 degrees or more missing'],
         ['Bends to 100 degrees or more', 'Inflammatory arthritis, old osteotomy']
       ], 'Insall & Scott ch. 130, pp. 1449–1450; Campbell ch. 7, p. 426.'),
-      fig('insall-130-1', 'Mobile-bearing half knee. The insert slides on a flat, polished tray.', INSALL('130.1', '1447')),
+      fig('insall-130-1', 'Mobile-bearing UKA. The insert slides on a flat, polished tray.', INSALL('130.1', '1447')),
       fig('campbell-7-10', 'Fixed bearing (A) and mobile bearing (B).', CAMPBELL('7.10', '412')),
       table('Fixed or mobile insert?', ['', 'Fixed', 'Mobile'], [
         ['Contact', 'Small area, more pressure', 'Large area, little wear'],
@@ -124,12 +124,12 @@ export const tkrAlternatives = pack({
         ['Take out osteophytes in the notch', 'They cut the ACL later.']
       )
     ], more: [
-      fig('insall-129-1', 'Before (A to C) and after (D, E) a fixed-bearing half knee.', INSALL('129.1', '1438')),
+      fig('insall-129-1', 'Before (A to C) and after (D, E) a fixed-bearing UKA.', INSALL('129.1', '1438')),
       fig('insall-127-8', 'Leave the axis just inside the middle: a small undercorrection.', INSALL('127.8', '1426')),
       fig('insall-130-19', 'What it should look like from the front.', INSALL('130.19', '1459')),
       fig('insall-130-20', 'And from the side.', INSALL('130.20', '1459')),
       fig('insall-130-26', 'The insert has jumped into the upper pouch. Gaps were not equal, or the MCL was hurt.', INSALL('130.26', '1466')),
-      facts(['After a failed osteotomy a half knee does badly: 66% at 10 years against 96%.', 'The bone is already turned. The half knee then overcorrects the leg.'])
+      facts(['After a failed osteotomy an UKA does badly: 66% at 10 years against 96%.', 'The bone is already turned. The UKA then overcorrects the leg.'])
     ] },
     { id: 'pfa', title: 'Patellofemoral replacement', refs: ['insall-6e-ch126', 'campbell-2021-ch7'], blocks: [
       p('Only the groove and the patella are worn, and the rest of the knee is clean. This is often a woman in her fifties with a shallow groove.'),
@@ -146,12 +146,12 @@ export const tkrAlternatives = pack({
     ] },
     { id: 'talk', title: 'What to tell the patient', refs: ['aaos-knee-surgical-2022', 'insall-6e-ch121', 'insall-6e-ch130'], blocks: [
       table('In plain words', ['They ask', 'You say'], [
-        ['Will it last?', 'Osteotomy: often 10 years. Half knee: most last 10 to 15 years'],
-        ['Can I sit on the floor?', 'Osteotomy: usually yes. Half knee: often, but deep squatting wears it'],
+        ['Will it last?', 'Osteotomy: often 10 years. UKA: most last 10 to 15 years'],
+        ['Can I sit on the floor?', 'Osteotomy: usually yes. UKA: often, but deep squatting wears it'],
         ['Why not a full knee now?', 'You lose less bone and keep your ligaments. A full knee is still possible later'],
         ['What if you find more wear?', 'Then I do a full knee in the same operation, if you agree now']
       ], 'Our wording, based on the chapters named above.'),
-      remember(['ONE SIDE, ONE ACL, ONE FINGER', 'One side worn, one working ACL, pain under one finger: think half knee.']),
+      remember(['ONE SIDE, ONE ACL, ONE FINGER', 'One side worn, one working ACL, pain under one finger: think UKA.']),
       link('/topic/tkr-indications-guide', 'TKR: when to operate'), link('/topic/knee-oa-nonoperative-guide', 'Knee OA without surgery')
     ] }
   ]

@@ -70,13 +70,13 @@ export const outcomesRegistries = pack({
         ['2 years', '39', '30']
       ], 'Galea 2021 (597 hips); Ingelsrud 2021 (knees). Out of 48. This is called PASS. It helps to read a group, it is not a pass mark for one patient.'),
       link('/tools/oxford-score', 'Oxford score'), link('/tools/kss-1989', 'Knee Society Score'), link('/tools/harris-hip', 'Harris hip score'), link('/tools/fjs-12', 'Forgotten joint score'),
-      fig('insall-130-21', 'Same registry, two truths. Half knees (blue) are revised more often, yet more of them reach an excellent Oxford score (over 41). Always read revision and score together.', INSALL('130.21', '1460')),
+      fig('insall-130-21', 'Same registry, two truths. UKAs (blue) are revised more often, yet more of them reach an excellent Oxford score (over 41). Always read revision and score together.', INSALL('130.21', '1460')),
       pearl('Scott’s three questions are the shortest score in the world: Are you glad? Did it do what you hoped? Would you do it again?')
     ] },
     { id: 'curve', title: 'Read a survival curve', blocks: [
       p('A curve starts at 100%. Each revision is a small step down. Patients who die or are lost leave the count, without a step.'),
       quickFig('insall-193-1', 'A curve from a registry: clots after TKR and THR. Read three things: axis, steepest part, and where it becomes flat.', INSALL('193.1', '2039')),
-      fig('insall-130-22', 'Half knees: the more a surgeon does, the fewer are revised. Steep up to about 10 cases, flat after 30.', INSALL('130.22', '1461')),
+      fig('insall-130-22', 'UKAs: the more a surgeon does, the fewer are revised. Steep up to about 10 cases, flat after 30.', INSALL('130.22', '1461')),
       ifthen('Ask the curve', [
         ['Steep in the first year', 'Infection, dislocation, fracture: the operation'],
         ['Flat for ten years, then steep', 'Wear and loosening: the implant'],
@@ -94,7 +94,7 @@ export const outcomesRegistries = pack({
         ['First hips in 2025', '113,472'], ['First knees in 2025', '143,972'],
         ['Hip revised at 10 years', '2.5%, before 3.4%'],
         ['Hip revised at 13 years', '3.6%, before 5%'],
-        ['Best half knees at 10 years', 'Under 5%'],
+        ['Best UKAs at 10 years', 'Under 5%'],
         ['TKR at 10 and 15 years, better types', 'Under 2%, under 4%'],
         ['Death in 90 days after knee revision', '0.94%']
       ], 'National Joint Registry, 23rd Annual Report 2026, executive summary.'),

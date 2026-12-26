@@ -125,12 +125,12 @@ export const tkrIndications = pack({
         ['Under 40, one side worn', 'Osteotomy is the best choice', 'The patient will outlive any implant, and it keeps every later option open.'],
         ['One compartment, ligaments intact, deformity corrects', 'Partial replacement or osteotomy', 'The healthy compartments and the cruciates stay.'],
         ['Three compartments, or inflammatory arthritis', 'Total replacement', 'The disease is in the whole joint, so a partial solution fails early.'],
-        ['Stiff varus or fixed flexion of more than 15 degrees', 'Total replacement', 'A partial knee cannot balance a fixed deformity.']
+        ['Stiff varus or fixed flexion of more than 15 degrees', 'Total replacement', 'A unicompartmental knee cannot balance a fixed deformity.']
       ], 'Insall & Scott ch. 125, pp. 1405–1407.'),
       quickFig('insall-125-1-algorithm', 'The same choice as a flow chart.', INSALL('125.1', '1407')),
       table('How long do they last?', ['Operation', 'Survival'], [
         ['High tibial osteotomy', 'About 50% at 20 years'], ['Partial replacement', '96% at 10 years, 93% at 15 years (expert centres)'], ['Total replacement', '92 to 93% at 15 years']
-      ], 'Series quoted in Insall & Scott ch. 125. Registries show more revisions for partial knees than for total knees.'),
+      ], 'Series quoted in Insall & Scott ch. 125. Registries show more revisions for unicompartmental knees than for total knees.'),
       link('/pathways/knee-surgery-pathway', 'Which knee operation: step by step')
     ] },
     { id: 'both', title: 'Both knees, and the talk', blocks: [

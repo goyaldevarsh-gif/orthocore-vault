@@ -104,7 +104,7 @@ export const tkrImplantDesigns = pack({
         ['Results today', '62 of 1,087 knees revised (5.7%) after a mean of only 2.6 years'],
         ['Place today', 'An option for a few, in trained hands. Not a routine knee']
       ], 'Sabatini 2021 (review); Kompala 2026 (13 studies). The last line is our reading.'),
-      link('/topic/adv-uka-guide', 'Half knee', 'The more common way to keep both cruciates')
+      link('/topic/adv-uka-guide', 'UKA', 'The more common way to keep both cruciates')
     ] },
     { id: 'constrained', title: 'Constrained and hinged', refs: ['campbell-2021-ch7', 'insall-6e-ch124'], blocks: [
       quickFig('campbell-7-9', 'CCK: the tall, wide post fills the box and stops the knee from opening sideways.', CAMPBELL('7.9', '410')),

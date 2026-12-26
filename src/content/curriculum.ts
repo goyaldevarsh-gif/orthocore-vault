@@ -51,7 +51,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('knee-advanced', 'Advanced', [
       ['adv-alignment', 'Alignment philosophies', 'Mechanical, kinematic, restricted and functional', 'adv-alignment-guide'],
       ['adv-midflexion', 'Mid-flexion instability', 'And flexion-extension mismatch', 'adv-midflexion-guide'],
-      ['adv-uka', 'Half knee (UKA) in depth', 'Selection, technique, failure and conversion', 'adv-uka-guide']
+      ['adv-uka', 'Unicompartmental knee arthroplasty (UKA) in depth', 'Selection, technique, failure and conversion', 'adv-uka-guide']
     ])
   ] },
   { id: 'hip', group: 'arthroplasty', no: '02', title: 'Hip Arthroplasty', icon: 'CircleDot', rules: { page: 'thr-commandments', title: 'Commandments of THR' }, categories: [
