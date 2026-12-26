@@ -30,7 +30,7 @@ export const kneeOaNonoperative = pack({
     ['The strongest treatments are the boring ones.', 'Exercise, education and NSAIDs carry “strong” from AAOS. No injection does.'],
     ['Failure of good non-operative care is part of the indication for surgery.', 'Write down what was tried, for how long, and what it did. You will need this for consent and for insurance.'],
     ['Guidelines disagree on some items. Know both.', 'AAOS and NICE read the same trials but judge the size of the benefit differently.'],
-    ['Rest makes it worse.', 'A muscle at rest loses about 3% of its strength per day (Insall & Scott).']
+    ['Rest makes it worse.', 'A muscle that is not used wastes quickly, and a stiff knee loses movement. This is why exercise is the core treatment (AAOS strong, NICE core).']
   ],
   glance: [
     sequence('Build it up in this order', 'Explain', 'Exercise', 'Lose weight', 'Gel', 'Tablet', 'Stick or brace', 'Injection', 'Surgery'),
@@ -46,6 +46,7 @@ export const kneeOaNonoperative = pack({
   refs: ['aaos-knee-oa-2021', 'nice-ng226', 'insall-6e-ch120', 'aaos-knee-surgical-2022'],
   verify: [
     'AAOS and NICE disagree on paracetamol, braces, acupuncture, TENS and manual therapy. Both are shown and not merged.',
+    'We removed an old figure of 3% strength loss per day: it was not in Insall & Scott or the other opened books.',
     'Pain settling by the next morning is a common physiotherapy rule. We did not find it in the opened books.',
     'Exercise doses (sets and days) are our practical summary. The guidelines do not fix a dose.',
     'The gap before a knee replacement after a steroid injection is covered in the pre-OT page. Units differ.',
