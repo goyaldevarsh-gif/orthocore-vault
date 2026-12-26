@@ -41,8 +41,9 @@ export const pjiDiagnosis = pack({
     ['Antibiotics in the car, samples in theatre', 'Culture negative. Now nobody knows which drug.', 'If in doubt, hold until the samples are out. Decide with the team before the day.']
   ],
   from: 'McNally 2021 (EBJIS); AAOS 2019; BOAST 2023; BOA SpecS 2024; Campbell ch. 3, pp. 272–274; Insall & Scott ch. 172; Springer & Parvizi ch. 5; ICM 2025 as reviewed in Acta Orthop 2026.',
-  refs: ['ebjis-2021', 'aaos-pji-2019', 'boast-pji-2023', 'boa-specs-pji-2024', 'parvizi-icm-2018', 'icm-2025-nordic', 'campbell-2021-ch3', 'insall-6e-ch172', 'parvizi-pji-2014'],
+  refs: ['swiss-ims-2016', 'ebjis-2021', 'aaos-pji-2019', 'boast-pji-2023', 'boa-specs-pji-2024', 'parvizi-icm-2018', 'icm-2025-nordic', 'campbell-2021-ch3', 'insall-6e-ch172', 'parvizi-pji-2014'],
   verify: [
+    'Second source added (Swiss guideline 2016, ch. 7 and 6.2): in an implant older than 2 months, synovial white cells above 1700 per µL or neutrophils above 65% suggest knee PJI (sensitivity 94% and 97%, specificity 88% and 98%); for the hip 4200 per µL or 80% (sensitivity 84% for both, specificity 93% and 82%). Synovial Gram stain sensitivity under 26%, culture 45 to 100%. It also says CRP and the differential count can neither prove nor exclude PJI, and that fistula and intraoperative swabs should not be used. These cut-offs are older than the ICM and EBJIS values on this page; use the newer criteria above and your own laboratory.',
     'The EBJIS grouping was read from the text of the paper. Its official figure could not be opened by us.',
     'Neutrophil cut-off in an old joint: 70% in the ICM table printed in Campbell, 80% in the 2018 paper and EBJIS. Insall authors use 65% and 1700 cells. Use your lab and the whole picture.',
     'ICM 2025 did not vote on a new definition. So 2018 (ICM) and 2021 (EBJIS) stay in use.',

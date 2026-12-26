@@ -698,7 +698,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   { id: 'inf-found', group: 'infection', no: '01', title: 'Foundations', icon: 'Bug', categories: [
     cat('inf-found-core', 'Principles and sampling', [
       ['inf-t-principles', 'How bone and joint infection starts and the six steps of treatment', 'Routes, host, biofilm, pus, dead bone, cover', 'inf-principles-guide'],
-      ['inf-t-sampling', 'Before the first antibiotic: samples, markers, organisms', 'Aspirate, cultures, CRP and ESR, synovial counts, organism by situation', 'inf-sampling-guide']
+      ['inf-t-sampling', 'Before the first antibiotic: samples, markers, organisms', 'Aspirate, cultures, CRP and ESR, synovial counts, organism by situation', 'inf-sampling-guide'],
+      ['inf-t-organisms', 'Which organism: clue, habit and drug class', 'Staphylococci, streptococci, enterococci, Gram-negatives, anaerobes, fungi', 'inf-organisms-guide'],
+      ['inf-t-errors', 'Common errors in bone and joint infection', 'Swabs, rifampicin, culture time, prolonged courses, no surgery', 'inf-errors-guide']
     ])
   ] },
   { id: 'inf-abx', group: 'infection', no: '02', title: 'Antibiotics and Local Delivery', icon: 'Bug', categories: [

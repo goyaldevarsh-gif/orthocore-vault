@@ -41,8 +41,9 @@ export const pjiTreatment = pack({
     ['Spacer and forget', 'Subluxation, bone loss, stiff scar.', 'Date for the second stage on the day of the first.']
   ],
   from: 'BOA SpecS 2024; ICM 2025 (Nordic review); Bernard 2021 (DATIPO); Li 2019 (OVIVA); Blom 2022 (INFORM); Campbell ch. 3, pp. 274–277; Insall & Scott ch. 172, pp. 1920–1926; Springer & Parvizi ch. 11 and 12.',
-  refs: ['boa-specs-pji-2024', 'boast-pji-2023', 'icm-2025-nordic', 'datipo-2021', 'oviva-2019', 'inform-2022', 'campbell-2021-ch3', 'insall-6e-ch172', 'parvizi-pji-2014'],
+  refs: ['swiss-ims-2016', 'boa-specs-pji-2024', 'boast-pji-2023', 'icm-2025-nordic', 'datipo-2021', 'oviva-2019', 'inform-2022', 'campbell-2021-ch3', 'insall-6e-ch172', 'parvizi-pji-2014'],
   verify: [
+    'Second source added (Swiss guideline 2016, ch. 7.3). Its algorithm keeps the implant only if all four hold: symptoms for 3 weeks or less, a stable implant, no sinus or severe soft-tissue damage, and an organism sensitive to a drug that works on biofilm. Otherwise remove: one stage if the soft tissue is intact; two stages with a spacer and a short interval of 2 to 4 weeks if the soft tissue is damaged or there is a sinus; two stages with no spacer and an interval of at least 8 weeks for resistant or hard-to-treat organisms (enterococci, small-colony variants, quinolone-resistant Pseudomonas, multi-resistant organisms, fungi); suppressive antibiotics if the patient is too ill for surgery. The authors quote a success rate of at least 80 to 90% when the algorithm is followed. They do not exchange mobile parts at DAIR on their own data, which differs from the view of most experts. The 3-week window is shorter than the 4 weeks on this page; local protocol decides.',
     'The 30-day limit for DAIR comes from old series (Insall & Scott). Campbell says 5 days to 3 months is discussed. ICM 2025 only says “acute infection with stable implants”.',
     'DATIPO groups by operation are small and exploratory. DAIR: 30.7% against 14.5%. One stage: 4.0% against 2.8%.',
     'INFORM was in hips only. In the knee no such trial was read by us.',
