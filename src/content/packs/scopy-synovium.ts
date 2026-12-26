@@ -72,7 +72,7 @@ export const scopySynovium = pack({
         ['Recurrence usually means another problem was left untreated.', 'Atlas ch. 9.']
       ),
       fig('scopy-pat-a9_1', 'MRI of a mediopatellar synovial plica.', AT9('9.1', '182')),
-      link('/topic/scopy-mri-patella-guide', 'The kneecap on imaging')
+      link('/topic/scopy-mri-patella-guide', 'The patella on imaging')
     ], more: [
       table('Plica types', ['Site', 'Types (Atlas ch. 9)'], [
         ['Medial (Munzinger)', 'I cord, II shelf not covering the condyle, III covers the condyle, IV double insertion'],

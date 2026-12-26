@@ -58,7 +58,7 @@ export const scopyShoulderAnatomy = pack({
     { id: 'joints', title: 'Joints, bones and spaces', blocks: [
       quickFig('scopy-sh-dl42_3', 'The roof and the strut of the shoulder seen from the front: acromioclavicular joint, coracoclavicular ligaments (conoid and trapezoid), coracoacromial ligament, and the transverse humeral ligament over the biceps.', D42('42-3', '438')),
       facts(
-        ['The shoulder complex has four joints: glenohumeral (ball and socket), acromioclavicular (AC), sternoclavicular, and scapulothoracic (the shoulder blade gliding on the ribs).', 'DeLee ch. 42.'],
+        ['The shoulder complex has four joints: glenohumeral (ball and socket), acromioclavicular (AC), sternoclavicular, and scapulothoracic (the scapula gliding on the ribs).', 'DeLee ch. 42.'],
         ['It also has two spaces: the glenohumeral joint space, and the subacromial space above the cuff.', 'DeLee ch. 42.'],
         ['More than 30 muscles act on it. Together they work like an orchestra: one weak player changes the whole sound.', 'DeLee ch. 42.'],
         ['Humeral head: cartilage 0.2–2.0 mm thick, thickest in the centre. Radius of about 24 mm. Neck angle 30–55° to the shaft. Retroversion 0–55°, average 30°.', 'DeLee ch. 42.'],
@@ -255,7 +255,7 @@ export const scopyShoulderStability = pack({
   key: [
     ['Stability has three layers: the joint itself (suction, fit), static restraints (labrum, ligaments, capsule), and dynamic restraints (cuff and biceps).', 'DeLee ch. 42.'],
     ['Inferior glenohumeral ligament is the main brake when the arm is raised to the side.', 'DeLee ch. 42 (O’Brien 1995).'],
-    ['The shoulder moves as a team: scapula, collarbone and ball all move together.', 'DeLee ch. 42.']
+    ['The shoulder moves as a team: scapula, clavicle and ball all move together.', 'DeLee ch. 42.']
   ],
   glance: [
     cards('Three layers of stability', ['Lock', 'Joint fit', 'Suction and a deep socket', 'info'], ['Link', 'Static', 'Labrum, ligaments, capsule', 'ok'], ['Activity', 'Dynamic', 'Cuff, biceps and scapular muscles', 'warn']),
@@ -265,7 +265,7 @@ export const scopyShoulderStability = pack({
   mistakes: [
     ['Treating all looseness as instability', 'Normal shoulders translate 8–14 mm, and under anaesthesia many slip over the glenoid rim. Looseness is not a symptom.', 'Match the exam to symptoms and the story. Instability is a shoulder that gives way and hurts.'],
     ['Forgetting the capsule is a vacuum seal', 'A hole in the capsule destroys the suction that helps stability.', 'Close portal and capsular openings after surgery where the technique asks for it, and avoid large capsule cuts.'],
-    ['Ignoring the scapula', 'Scapula position changes the socket direction. Dyskinesis is common with instability and cuff disease.', 'Watch the shoulder blade as the arm goes up and fix it in rehab.']
+    ['Ignoring the scapula', 'Scapula position changes the socket direction. Dyskinesis is common with instability and cuff disease.', 'Watch the scapula as the arm goes up and fix it in rehab.']
   ],
   from: 'Mologne TS, Shoulder Anatomy and Biomechanics. In: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter 42; Matzkin EG et al., ch. 43.',
   refs: ['delee-4e-ch42', 'delee-4e-ch43'],
@@ -418,7 +418,7 @@ export const scopyShoulderPain = pack({
         ['Wasting suggests a nerve cause.', 'DeLee ch. 43.'],
         ['Feel: AC joint tenderness, biceps groove tenderness, back muscle spasm (may be neck).', 'DeLee ch. 43.'],
         ['Move: forward flexion, external rotation at the side, internal rotation up the back, abduction, and rotations at 90°. Active and passive, both sides.', 'DeLee ch. 43.'],
-        ['Watch the shoulder blade as the arm goes up. Winging shows when the patient lifts or pushes on a wall. Holding the blade still may ease pain.', 'DeLee ch. 43.']
+        ['Watch the scapula as the arm goes up. Winging shows when the patient lifts or pushes on a wall. Holding the blade still may ease pain.', 'DeLee ch. 43.']
       ),
       table('What the movement pattern says', ['Pattern', 'Think of'], [
         ['Full or excess motion', 'Instability (limited only by fear)'],

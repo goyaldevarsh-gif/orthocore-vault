@@ -1,10 +1,10 @@
-import { INSALL_FIG as INSALL } from '../courtesy';
-import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
+import { APLEY_FIG as APLEY, INSALL_FIG as INSALL } from '../courtesy';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, rec, remember, sequence, table, warn } from './kit';
 
 export const tkrIndications = pack({
   id: 'tkr-indications-guide', title: 'TKR: When to Operate and When to Wait', place: 'kneeBasics', updated: '2026-12-22',
   summary: 'Who needs a knee replacement, who should wait, who should never have one, and what to fix before the day',
-  aliases: ['indications of TKR', 'indications for TKA', 'contraindications of TKR', 'when to do knee replacement', 'timing of TKR', 'optimisation', 'BMI cut-off', 'obesity', 'smoking', 'bilateral TKR', 'patient selection', 'who needs surgery', 'age for knee replacement'],
+  aliases: ['indications of TKR', 'indications for TKA', 'contraindications of TKR', 'when to do knee replacement', 'timing of TKR', 'optimisation', 'BMI cut-off', 'obesity', 'smoking', 'bilateral TKR', 'patient selection', 'who needs surgery', 'age for knee replacement', 'smoking before knee replacement', 'nicotine knee replacement', 'diabetes HbA1c knee replacement', 'BMI cut off knee replacement', 'obesity knee replacement', 'age limit knee replacement', 'young patient knee replacement', 'how long to wait for knee replacement', 'is knee replacement needed', 'replacement kab karni chahiye', 'ghutna badalna kab'],
   badges: ['ACR/AAHKS 2023', 'NICE NG226', 'Campbell'],
   basis: 'ACR/AAHKS timing guideline (2023) · NICE NG226 (2022) · Campbell (2021) ch. 7 · Insall & Scott 6th ed. ch. 125',
   tagline: 'Operate for pain and lost function that match the X-ray. Wait only for something that waiting can fix.',
@@ -64,6 +64,7 @@ export const tkrIndications = pack({
         ['Has other care failed?', 'At least one non-surgical treatment was given a fair trial'],
         ['Does the patient want it?', 'The benefits and risks have been discussed, and the choice is shared']
       ], 'Population of the ACR/AAHKS 2023 guideline.'),
+      fig('apley-5-8-symptoms-vs-xray', 'Why the pain and the X-ray must both agree. Some people have the X-ray changes without symptoms, and some have symptoms without X-ray changes. Only the overlap (both) is the patient you plan a replacement for.', APLEY('5.8', '97') + ' (Original: Dieppe & Lohmander, Lancet 2005.)'),
       facts(
         ['An X-ray with cartilage left predicts a less satisfied patient.', 'The operation replaces a surface. If the surface is still there, the pain may come from somewhere else (Campbell, p. 425).'],
         ['Ask the patient to point at the pain with one finger.', 'A pointed joint line fits a mechanical cause. A pain that is everywhere and that you must not touch is a warning sign for a poor result (Insall & Scott).'],

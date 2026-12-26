@@ -137,7 +137,7 @@ export const traumaApproachF = pack({
       ),
       fig('tr-ap-ti-mipo-inc', 'Distal incision 3 to 4 cm from just below the medial malleolus; proximal longitudinal incision halfway between the anterior and posterior borders, its place set under the image intensifier.', HOP('11-16', '600')),
       fig('tr-ap-ti-mipo-a', 'Both incisions deepened to the periosteum over the subcutaneous surface.', HOP('11-17', '601')),
-      how(['Position', 'Supine on a radiolucent table; a small sandbag under the same-side buttock; kneecap facing forward so rotation can be judged; tourniquet.']),
+      how(['Position', 'Supine on a radiolucent table; a small sandbag under the same-side buttock; patella facing forward so rotation can be judged; tourniquet.']),
       how(['Connect', 'Pass the elevator between the windows without stripping the bone. The two incisions can be joined, preserving soft-tissue attachments to the skin to avoid necrosis.'])
     ] },
     { id: 'posterolateral', title: 'Shaft: posterolateral approach', refs: ['hop4-ch11'], blocks: [

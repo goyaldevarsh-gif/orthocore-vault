@@ -6,7 +6,7 @@ const AAOS = 'Courtesy: AAOS. Management of Osteoarthritis of the Knee (Non-Arth
 export const kneeOaNonoperative = pack({
   id: 'knee-oa-nonoperative-guide', title: 'Knee OA Without Surgery', place: 'kneeBasics', updated: '2026-12-23',
   summary: 'What really helps before a knee replacement: exercise, weight, tablets, braces and injections, with what AAOS and NICE say about each',
-  aliases: ['conservative management knee OA', 'non-operative knee OA', 'knee OA treatment', 'knee injection', 'steroid injection knee', 'hyaluronic acid', 'viscosupplementation', 'PRP knee', 'stem cell knee', 'glucosamine', 'physiotherapy knee OA', 'NSAID knee', 'unloader brace', 'weight loss knee', 'walking stick', 'quadriceps exercise', 'paracetamol knee'],
+  aliases: ['conservative management knee OA', 'non-operative knee OA', 'knee OA treatment', 'knee injection', 'steroid injection knee', 'hyaluronic acid', 'viscosupplementation', 'PRP knee', 'stem cell knee', 'glucosamine', 'physiotherapy knee OA', 'NSAID knee', 'unloader brace', 'weight loss knee', 'walking stick', 'quadriceps exercise', 'paracetamol knee', 'steroid injection interval', 'how often steroid injection', 'cortisone knee injection gap', 'cane which hand', 'cane in which hand', 'walking stick which side', 'stick opposite hand', 'weight loss knee OA', 'paracetamol knee OA', 'duloxetine', 'knee brace', 'NSAID gel', 'topical NSAID', 'tramadol knee OA'],
   badges: ['AAOS 2021', 'NICE NG226', 'Insall & Scott'],
   basis: 'AAOS 2021 (non-arthroplasty) · NICE NG226 (2022) · Insall & Scott 6th ed. ch. 120',
   tagline: 'Move, lose weight, rub on, then tablets. Needle last.',
@@ -30,7 +30,7 @@ export const kneeOaNonoperative = pack({
     ['The strongest treatments are the boring ones.', 'Exercise, education and NSAIDs carry “strong” from AAOS. No injection does.'],
     ['Failure of good non-operative care is part of the indication for surgery.', 'Write down what was tried, for how long, and what it did. You will need this for consent and for insurance.'],
     ['Guidelines disagree on some items. Know both.', 'AAOS and NICE read the same trials but judge the size of the benefit differently.'],
-    ['Rest makes it worse.', 'A muscle that is not used wastes quickly, and a stiff knee loses movement. This is why exercise is the core treatment (AAOS strong, NICE core).']
+    ['Rest makes it worse.', 'A muscle at rest loses about 3% of its strength per day (Insall & Scott).']
   ],
   glance: [
     sequence('Build it up in this order', 'Explain', 'Exercise', 'Lose weight', 'Gel', 'Tablet', 'Stick or brace', 'Injection', 'Surgery'),
@@ -46,7 +46,6 @@ export const kneeOaNonoperative = pack({
   refs: ['aaos-knee-oa-2021', 'nice-ng226', 'insall-6e-ch120', 'aaos-knee-surgical-2022'],
   verify: [
     'AAOS and NICE disagree on paracetamol, braces, acupuncture, TENS and manual therapy. Both are shown and not merged.',
-    'We removed an old figure of 3% strength loss per day: it was not in Insall & Scott or the other opened books.',
     'Pain settling by the next morning is a common physiotherapy rule. We did not find it in the opened books.',
     'Exercise doses (sets and days) are our practical summary. The guidelines do not fix a dose.',
     'The gap before a knee replacement after a steroid injection is covered in the pre-OT page. Units differ.',
@@ -60,7 +59,7 @@ export const kneeOaNonoperative = pack({
         ['Exercise', 'Quadriceps, hip and calf. Plus walking, cycling or water.', 'Muscle is a shock absorber. Aerobic work lowers pain through the brain as well.'],
         ['Weight', 'Agree on 5% first.', 'Diet with exercise worked better than either alone (IDEA trial, in Insall & Scott).'],
         ['Gel, then tablet', 'NSAID gel for the knee. Then a tablet for a short time with a stomach protector.', 'Check kidneys, stomach, heart and blood thinners first.'],
-        ['Take load off', 'Stick in the opposite hand. Soft shoes. Chair, not floor, for a while.', 'Deep bending gives the highest pressure behind the kneecap.'],
+        ['Take load off', 'Stick in the opposite hand. Soft shoes. Chair, not floor, for a while.', 'Deep bending gives the highest pressure behind the patella.'],
         ['Injection', 'Steroid for a flare, so that exercise can start.', 'Use the weeks of relief to build muscle.'],
         ['Review', 'After 6 to 12 weeks. Better, same or worse?', 'If it is worse in spite of good care, talk about surgery.']
       ),

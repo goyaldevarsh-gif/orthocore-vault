@@ -91,6 +91,7 @@ export const kneeOA = pack({
         ['Move', 'The last degrees of extension are lost first.', 'The posterior capsule shortens because the painful knee is kept slightly bent.'],
         ['Rotate the hip', 'Always.', 'Hip disease can present as knee pain.']
       ),
+      fig('apley-5-9-oa-pain-pathway', 'Why pain and the film do not match. Pain starts in the peripheral compartment (bone, synovium, capsule), is amplified in the spinal and cortical compartments, and is shaped by inflammation and mood.', APLEY('5.9', '98') + ' (Original: Dieppe & Lohmander, Lancet 2005.)'),
       table('Not every old knee is osteoarthritis', ['Think of', 'Because'], [
         ['Osteonecrosis', 'Sudden pain on the medial condyle, over 60'], ['Rheumatoid arthritis', 'Long morning stiffness, several joints, valgus'], ['Gout or pseudogout', 'Sudden attacks, hot knee'], ['Infection', 'Fever, very painful movement'], ['Tuberculosis', 'Slow swelling, severe wasting, thin bone on X-ray'], ['Charcot joint', 'Severe destruction with little pain']
       ], 'Apley ch. 20, pp. 593–598.'),

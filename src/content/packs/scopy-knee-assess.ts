@@ -7,7 +7,7 @@ const INST = (fg: string, pg: string) => INSALL_FIG(fg, pg, TRIA);
 /* ------------------------------------------------------------------ K5 */
 export const scopySportsApproach = pack({
   id: 'scopy-sports-approach-guide', title: 'Approach to the Sports Knee', place: 'scopyKneeAssess', updated: '2026-12-23',
-  summary: 'From the story of the injury to the first test and the right scan: the ACL, meniscus, PCL, collateral and kneecap pictures, and what a locked knee means',
+  summary: 'From the story of the injury to the first test and the right scan: the ACL, meniscus, PCL, collateral and patella pictures, and what a locked knee means',
   aliases: ['sports knee', 'acute knee injury', 'knee history', 'hemarthrosis', 'haemarthrosis', 'locked knee', 'knee locking', 'giving way', 'mechanism of injury knee', 'pop', 'twisting injury', 'when to get MRI', 'ACL history', 'meniscus history', 'hyperextension injury', 'knee dislocation'],
   badges: ['Insall & Scott ch. 3', 'Sokal 2022', 'Atlas ch. 2', 'MRI for Orthopaedic Surgeons ch. 8'],
   basis: 'Insall & Scott Surgery of the Knee, 6th ed., ch. 1 and 3 · Sokal et al, KSSTA 2022 (open access) · Atlas of Knee Arthroscopy ch. 2 · MRI for Orthopaedic Surgeons ch. 8',
@@ -19,7 +19,7 @@ export const scopySportsApproach = pack({
     ['12 months', 'Delay to ACL surgery after which medial meniscal tears become much more likely', 'warn', 'Atlas ch. 2: more than 12 months greatly raises the risk, and about 5 months doubles it.']
   ],
   look: [
-    ['Ask how it happened: pivot without contact, a blow to the front of a bent knee, a valgus or varus force, a kneecap that went out.', 'Insall & Scott ch. 3: a full description of the mechanism directs the examination. Insall & Scott ch. 1 gives hyperextension or a blow to the front of the flexed knee for the PCL.'],
+    ['Ask how it happened: pivot without contact, a blow to the front of a bent knee, a valgus or varus force, a patella that went out.', 'Insall & Scott ch. 3: a full description of the mechanism directs the examination. Insall & Scott ch. 1 gives hyperextension or a blow to the front of the flexed knee for the PCL.'],
     'Locked knee (cannot straighten, sudden block) and how soon the effusion came'
   ],
   act: [
@@ -63,7 +63,7 @@ export const scopySportsApproach = pack({
         ['Pivoting injury, usually no contact, a pop, effusion within 2 hours, instability', 'ACL', 'Sokal 2022'],
         ['Twisting on a bent, weight-bearing knee; snapping, clicking, locking, effusion', 'Meniscus', 'Atlas ch. 2; Apley ch. 20'],
         ['Hyperextension, or a blow to the front of the bent knee', 'PCL', 'Insall & Scott ch. 1'],
-        ['Lateral kneecap dislocation', 'MPFL, bone bruises of lateral femoral condyle and medial patella', 'MRI for Orthopaedic Surgeons ch. 8'],
+        ['Lateral patellar dislocation', 'MPFL, bone bruises of lateral femoral condyle and medial patella', 'MRI for Orthopaedic Surgeons ch. 8'],
         ['High-energy twisting or an obvious dislocation', 'Several ligaments, and vessels and nerves', 'MRI for Orthopaedic Surgeons ch. 8']
       ])
     ] },
@@ -214,7 +214,7 @@ export const scopyLigamentExam = pack({
 
 /* ------------------------------------------------------------------ K7 */
 export const scopyMeniscusPfExam = pack({
-  id: 'scopy-meniscus-pf-exam-guide', title: 'Meniscus and Kneecap Examination', place: 'scopyKneeAssess', updated: '2026-12-23',
+  id: 'scopy-meniscus-pf-exam-guide', title: 'Meniscus and Patella Examination', place: 'scopyKneeAssess', updated: '2026-12-23',
   summary: 'Joint line tenderness, McMurray, Bragard, Steinmann, Apley, Thessaly and the rest of the meniscal tests, with how reliable they are, and the patellar tests: compression, tilt, glide, apprehension and tracking',
   aliases: ['McMurray', 'Bragard', 'Steinmann', 'Apley grind', 'Apley distraction', 'Bohler', 'duck walk', 'Helfet', 'Merke', 'Payr', 'Thessaly', 'joint line tenderness', 'meniscus test accuracy', 'patellar compression', 'patellar grind', 'patellar tilt', 'patellar glide', 'patellar apprehension', 'J sign', 'Q angle', 'patellar mobility', 'quadrants'],
   badges: ['Insall & Scott ch. 3', 'Smoak 2020', 'Atlas ch. 2'],
@@ -253,7 +253,7 @@ export const scopyMeniscusPfExam = pack({
   mistakes: [
     ['Calling a meniscal tear because the McMurray is positive, or excluding it because it is negative', 'Sensitivity is only about 61 to 70%, and examiners often disagree.', 'Combine several tests with the history, joint line tenderness and imaging (Smoak 2020).'],
     ['Using the patellar grind test to diagnose chondral damage', 'It is painful in many normal knees and especially in patella alta.', 'Use palpation of the facets, tilt, glide and apprehension instead (Insall & Scott ch. 3).'],
-    ['Examining the kneecap and forgetting the hip', 'Femoral anteversion raises the Q angle and may cause maltracking.', 'Check hip rotation. Internal rotation that exceeds external by more than 30° is pathological (Insall & Scott ch. 3).']
+    ['Examining the patella and forgetting the hip', 'Femoral anteversion raises the Q angle and may cause maltracking.', 'Check hip rotation. Internal rotation that exceeds external by more than 30° is pathological (Insall & Scott ch. 3).']
   ],
   from: 'Insall & Scott Surgery of the Knee, 6th ed., ch. 3; Smoak et al, OJSM 2020; Atlas of Knee Arthroscopy ch. 2.',
   refs: ['insall-6e-ch3', 'smoak-2020', 'atlas-knee-ch1'],
@@ -301,7 +301,7 @@ export const scopyMeniscusPfExam = pack({
       p('The Atlas notes that an experienced surgeon’s examination may be as good as MRI for the medial meniscus, quoting Ercin and colleagues (Atlas ch. 2).'),
       warn('These are pooled numbers from reviews. They do not give you the chance of a tear in the patient in front of you.')
     ] },
-    { id: 'patella', title: 'The kneecap tests', blocks: [
+    { id: 'patella', title: 'The patella tests', blocks: [
       p('Examine the patellofemoral joint when the knee is flexed about 30°, because the facets do not touch the femoral groove until then (Insall & Scott ch. 3).'),
       fig('scopy-ins-patellar-compression', 'Patellar compression test: with the knee flexed slightly to engage the patella in the trochlea, direct compression is applied to the patella.', INST('3.9', '69')),
       table('Patellar tests', ['Test', 'How', 'Normal and abnormal'], [
@@ -318,7 +318,7 @@ export const scopyMeniscusPfExam = pack({
         ['Hip rotation: too much internal rotation from femoral anteversion can raise the Q angle, and may be part of “miserable malalignment”.', 'Insall & Scott ch. 3.'],
         ['The grind test, with the quadriceps contracting against compression, is not recommended.', 'Insall & Scott ch. 3.']
       ),
-      link('/topic/scopy-mri-patella-guide', 'The kneecap on MRI and the measurements')
+      link('/topic/scopy-mri-patella-guide', 'The patella on MRI and the measurements')
     ] }
   ]
 });

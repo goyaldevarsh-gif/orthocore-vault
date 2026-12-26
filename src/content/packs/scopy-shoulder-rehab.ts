@@ -80,15 +80,15 @@ export const scopyRehabShoulder = pack({
     ] },
     { id: 'cuff', title: 'Cuff, subscapularis, patch and fracture', blocks: [
       table('Cuff and related repairs', ['Operation', 'Sling', 'Motion', 'Strength and sport'], [
-        ['Cuff repair (AANA ch. 5)', 'Abduction sling', 'Pendulums in week 1. Active lying motion at 4 to 6 weeks (6 if the repair is poor). Full active motion and shoulder blade work at 6 to 8 weeks', 'Cuff strength at 12 weeks. Full recovery at 6 months or more. Scores and strength plateau at 12 months'],
+        ['Cuff repair (AANA ch. 5)', 'Abduction sling', 'Pendulums in week 1. Active lying motion at 4 to 6 weeks (6 if the repair is poor). Full active motion and scapula work at 6 to 8 weeks', 'Cuff strength at 12 weeks. Full recovery at 6 months or more. Scores and strength plateau at 12 months'],
         ['Linked double-row repair (AANA ch. 12)', '6 weeks. Wrist and elbow move. Passive outward turn if the subscapularis is intact. Table slides at once for a single tendon', 'At 6 weeks the sling is off, outward turn and rope and pulley start', 'Strength and inward turn at 12 weeks. Full activity, including throwing, tennis and golf, at 6 months'],
         ['Thrower with a cuff repair (DeLee ch. 50)', 'Sling with an abduction pillow, 6 weeks', 'Elbow, wrist and hand at once. No overhead stretching until 6 weeks', 'Strength at 12 weeks. Interval throwing at 4 months. Throwing from the mound at 6 months if motion and strength are full and there are no symptoms'],
         ['With releases or a massive tear (AANA ch. 6)', 'Sling 6 weeks', 'Passive outward turn at the side at once. Forward lift from about 6 weeks (passive, helped, active)', 'Strength at 12 to 14 weeks. Work and sport training at 6 to 8 months'],
         ['Patch or matrix graft (AANA ch. 9)', 'Sling with a 15° abduction pillow, 6 weeks (5 to 6 in one pearl)', 'Pendulums and elbow, wrist and hand 3 times a day. Therapy at about 6 weeks', 'Only after full painless active lift'],
-        ['Partial tear, transtendon (AANA ch. 20)', 'Sling 4 weeks', 'Pendulums from day 2, 4 times a day. Passive motion at 2 weeks. Goal 90% of passive motion at 12 weeks and full at 4 months', 'Light cuff isometrics and shoulder blade work at 6 weeks. Light resistance at 12 weeks. Full activity at 6 months'],
+        ['Partial tear, transtendon (AANA ch. 20)', 'Sling 4 weeks', 'Pendulums from day 2, 4 times a day. Passive motion at 2 weeks. Goal 90% of passive motion at 12 weeks and full at 4 months', 'Light cuff isometrics and scapula work at 6 weeks. Light resistance at 12 weeks. Full activity at 6 months'],
         ['Subscapularis (AANA ch. 19)', 'No outward turn beyond neutral for 6 weeks', 'Passive forward lift (dangling) at 1 to 2 weeks. Passive outward turn at 2 to 3 weeks. After 6 weeks active motion grows 10 to 15° a week. Inward turn waits 6 to 8 weeks', 'Strength at 3 months. Full return at 6 months or later'],
         ['Subscapularis (DeLee ch. 53)', 'Sling with a small pillow, off after week 5', 'Passive outward turn to 20° after week 1, then to 30°. Inward turn stretches at 8 to 9 weeks', 'Resistance at 10 to 12 weeks'],
-        ['Greater tuberosity fracture (AANA ch. 22)', 'Sling at the side with a waist strap, 6 weeks', 'Elbow, wrist, hand and shoulder blade exercises from day 1. Therapy within 7 to 10 days. Passive lift and outward turn lying down for 6 weeks. Passive inward turn at 6 weeks. Active motion once the X-ray shows healing (X-rays at 2 weeks, 6 weeks, 3 months)', 'Gentle strength at 12 weeks. All activity usually by 6 months']
+        ['Greater tuberosity fracture (AANA ch. 22)', 'Sling at the side with a waist strap, 6 weeks', 'Elbow, wrist, hand and scapula exercises from day 1. Therapy within 7 to 10 days. Passive lift and outward turn lying down for 6 weeks. Passive inward turn at 6 weeks. Active motion once the X-ray shows healing (X-rays at 2 weeks, 6 weeks, 3 months)', 'Gentle strength at 12 weeks. All activity usually by 6 months']
       ], 'Source: AANA The Shoulder and DeLee & Drez chapters as named. Authors’ plans, not trials. See the verify list.'),
       warn('Superior capsular reconstruction and tendon transfers: no technique or rehab is given in the books we opened, so none is shown here.'),
       table('If it goes wrong (AANA ch. 20)', ['Situation', 'Idea'], [
@@ -103,18 +103,18 @@ export const scopyRehabShoulder = pack({
     ] },
     { id: 'instab', title: 'Instability and bone procedures', blocks: [
       table('Instability repairs', ['Operation', 'Sling', 'Motion', 'Strength and sport'], [
-        ['Bankart (AANA ch. 2)', 'Week 1 in a sling', 'Pendulums and helped outward turn to 20° in weeks 2 to 5. Lift to 150° and outward turn to 40° in weeks 5 to 8', 'Cuff and shoulder blade strength at 8 to 12 weeks. Sport motion at 12 to 16 weeks. Return at 4 to 8 months'],
+        ['Bankart (AANA ch. 2)', 'Week 1 in a sling', 'Pendulums and helped outward turn to 20° in weeks 2 to 5. Lift to 150° and outward turn to 40° in weeks 5 to 8', 'Cuff and scapula strength at 8 to 12 weeks. Sport motion at 12 to 16 weeks. Return at 4 to 8 months'],
         ['Revision Bankart (AANA ch. 4)', '4 weeks. Lift to 90°, outward turn 40°, abduction 45°', 'Sling off at 4 weeks. Lift 140°, abduction 60° at 4 to 8 weeks. Gentle stretching to full at 8 to 12 weeks', 'Isometrics and light bands at 4 to 8 weeks. Sport rehab at 3 months. Throwing at 4.5 months. Mound at 6 months. Full recovery at 1 year'],
         ['HAGL repair (AANA ch. 3)', 'Sling 4 weeks', 'Lift to 90° (helped) and outward turn to 30°. Lift to 140° at 4 to 6 weeks. Full motion at 8 weeks', 'Strength after 3 months. Return at 5 to 6 months'],
         ['Bony Bankart (AANA ch. 13)', 'Sling with an abduction pillow, 3 weeks. Out twice a day for elbow exercises', 'Therapy from week 3. Avoid combined abduction and outward turn until week 12', 'Return to sport at 4 to 6 months'],
-        ['Remplissage (AANA ch. 10)', 'Neutral turn sling, 4 weeks. Pendulums after week 1', 'Supervised therapy at 4 weeks to restore motion and shoulder blade rhythm', 'Strength after 3 months. Sport at about 6 months'],
-        ['Bone block (AANA ch. 16)', 'Sling for 3 weeks', 'Passive and helped motion at 3 weeks', 'Cuff and shoulder blade strength after 6 weeks. Non-contact sport at 3 months. Throwing and contact at 6 months'],
+        ['Remplissage (AANA ch. 10)', 'Neutral turn sling, 4 weeks. Pendulums after week 1', 'Supervised therapy at 4 weeks to restore motion and scapula rhythm', 'Strength after 3 months. Sport at about 6 months'],
+        ['Bone block (AANA ch. 16)', 'Sling for 3 weeks', 'Passive and helped motion at 3 weeks', 'Cuff and scapula strength after 6 weeks. Non-contact sport at 3 months. Throwing and contact at 6 months'],
         ['Latarjet (AANA ch. 17)', 'Abduction sling for comfort only', 'No therapy at first. The patient lifts and moves freely. No limit on inward or outward turn', 'Contact sport at 3 months once the 3-month X-ray shows union'],
         ['Latarjet (DeLee ch. 46)', 'Simple sling, full time for 2 weeks', 'Out of the sling for daily use after 2 weeks. Free motion exercises at 1 month', 'Contact sport at 3 months with X-ray healing of the graft'],
-        ['Posterior Bankart (AANA ch. 21)', 'Immobiliser in about 15° outward turn, arm kept behind the trunk, 4 weeks', 'Helped motion in the shoulder blade plane and outward turn from 4 weeks. No inward turn with the arm raised. Free motion at 8 weeks', 'Sport training at 3 to 4 months. Collision sport and free weights at 6 months'],
+        ['Posterior Bankart (AANA ch. 21)', 'Immobiliser in about 15° outward turn, arm kept behind the trunk, 4 weeks', 'Helped motion in the scapula plane and outward turn from 4 weeks. No inward turn with the arm raised. Free motion at 8 weeks', 'Sport training at 3 to 4 months. Collision sport and free weights at 6 months'],
         ['Posterior repair (DeLee ch. 47)', 'Abduction pillow sling at 30°, no inward turn. Off at 6 weeks', 'Passive motion from week 1. Full active motion by 3 months', 'Strength from 2 to 3 months. Sport-specific work at 80% strength. Return at 6 to 9 months'],
-        ['Capsular plication (AANA ch. 11)', 'Abduction pillow brace 4 to 6 weeks', 'Active motion alone for 3 weeks. Therapy at 8 weeks. No strict passive motion', 'Isometrics and shoulder blade work in the third month. Full strength in the fourth. Contact sport at about 6 months'],
-        ['Multidirectional instability (DeLee ch. 48)', 'Neutral turn sling, small pillow, 6 weeks', 'Isometric cuff and shoulder blade work from day 1', 'Most motion at 3 months. Full activity at about 6 months'],
+        ['Capsular plication (AANA ch. 11)', 'Abduction pillow brace 4 to 6 weeks', 'Active motion alone for 3 weeks. Therapy at 8 weeks. No strict passive motion', 'Isometrics and scapula work in the third month. Full strength in the fourth. Contact sport at about 6 months'],
+        ['Multidirectional instability (DeLee ch. 48)', 'Neutral turn sling, small pillow, 6 weeks', 'Isometric cuff and scapula work from day 1', 'Most motion at 3 months. Full activity at about 6 months'],
         ['Panlabral repair (AANA ch. 24)', 'Immobiliser in outward turn, 6 weeks, elbow against the hip', 'Full active and passive motion after 6 weeks', 'Strength at 12 weeks, or later if motion is not full. Sport at 4 to 6 months']
       ], 'Source: AANA The Shoulder and DeLee & Drez chapters as named. Authors’ plans, not trials.'),
       fig('scopy-sh-dl39_14', 'The 90/90 position: tossing a 2-pound plyoball into a rebounder (A, B). A late-stage drill for throwers.', D39('39-14', '415')),
@@ -125,12 +125,12 @@ export const scopyRehabShoulder = pack({
     { id: 'other', title: 'Biceps, SLAP, release and others', blocks: [
       table('Other shoulder operations', ['Operation', 'Plan'], [
         ['Biceps tenodesis (AANA ch. 14)', 'Brace 4 weeks. Progressive motion from 3 weeks. No resisted elbow bend or palm-up turn for 2 months. Strength and slow return to sport at 3 to 5 months. X-ray and MRI before heavy activity'],
-        ['Biceps tenodesis (DeLee ch. 51)', 'Phase 1, to 4 weeks: protect the repair, passive motion, elbow motion without resistance. Phase 2, 4 to 12 weeks: sling off at 4 to 6 weeks, active motion, cuff and shoulder blade strength. Phase 3, 12 weeks to 6 months: strength. Throwers start throwing at 3 months and use the mound at 4.5 months. Sport at 4 to 6 months'],
+        ['Biceps tenodesis (DeLee ch. 51)', 'Phase 1, to 4 weeks: protect the repair, passive motion, elbow motion without resistance. Phase 2, 4 to 12 weeks: sling off at 4 to 6 weeks, active motion, cuff and scapula strength. Phase 3, 12 weeks to 6 months: strength. Throwers start throwing at 3 months and use the mound at 4.5 months. Sport at 4 to 6 months'],
         ['SLAP repair (AANA ch. 25)', 'Sling 4 weeks. Gentle supervised motion. Isometrics at 6 weeks. Light weights at 8 weeks. Eccentric strength at 12 weeks. Pitchers start throwing at 4.5 months and use the mound at 6 months'],
         ['Stiff shoulder release (AANA ch. 15)', 'Therapy on day 0 or 1, five times a week for 3 weeks. Home exercises 4 to 5 times a day for 5 to 6 minutes. A continuous passive motion machine between sessions. Strength only when motion is near full and painless'],
         ['AC joint repair or reconstruction (AANA ch. 7 and 8)', 'Sling 6 weeks. Pendulums at once. Strength at 3 months. Full sport at 4 to 6 months after a repair. After a graft reconstruction normal activity at 12 to 16 weeks'],
         ['Suprascapular nerve release (AANA ch. 18)', 'Sling for comfort in week 1. Motion from day 1. Full overhead activity within 6 weeks. Strength at 6 weeks if it is the only procedure. If a SLAP repair was done too: sling 3 to 4 weeks then the SLAP plan. A nerve test at 6 months'],
-        ['Scapulothoracic bursectomy (AANA ch. 23)', 'Shoulder blade motion starts at once. Shoulder strength from about 4 weeks, then shoulder blade strength. Return to sport after about 3 months of supervised rehab']
+        ['Scapulothoracic bursectomy (AANA ch. 23)', 'Scapula motion starts at once. Shoulder strength from about 4 weeks, then scapula strength. Return to sport after about 3 months of supervised rehab']
       ], 'Source: AANA The Shoulder and DeLee & Drez chapters as named. Authors’ plans, not trials.'),
       pearl('If two plans differ, follow the one of the operating surgeon and look at the X-ray or the healing, not at the calendar alone. Every plan in these books is the authors’ own (AANA and DeLee).'),
       link('/topic/scopy-slap-guide', 'SLAP lesions', 'Repair or tenodesis'),
@@ -144,22 +144,22 @@ export const scopyRehabShoulder = pack({
 /* ------------------------------------------------------------------ S34 */
 export const scopyThrowing = pack({
   id: 'scopy-throwing-guide', title: 'The Thrower: Conditioning and Return to Throwing', place: 'scopyShoulderAfter', updated: '2026-12-24',
-  summary: 'Treat the whole chain, restore motion and shoulder blade control, train position sense, then follow a stepped throwing programme',
+  summary: 'Treat the whole chain, restore motion and scapula control, train position sense, then follow a stepped throwing programme',
   aliases: ['throwing athlete', 'interval throwing program', 'return to throwing', 'GIRD', 'scapular strengthening', 'cuff strengthening', 'external rotator strengthening', 'proprioception shoulder', 'plyoball', 'rebounder', 'overhead athlete rehab', 'long toss', 'mound'],
   badges: ['DeLee & Drez ch. 39, 50, 52'],
   basis: 'DeLee & Drez ch. 50 (Economopoulos, Brockmeier: the thrower’s shoulder), ch. 52 (stretching and strengthening) and ch. 39 (Paine, Hariri: proprioception)',
-  tagline: 'Treat the whole chain from the legs to the hand. Get motion and shoulder blade control back first. Then go up the throwing steps and go back a step if it hurts.',
+  tagline: 'Treat the whole chain from the legs to the hand. Get motion and scapula control back first. Then go up the throwing steps and go back a step if it hurts.',
   stats: [
     ['4 months', 'Interval throwing after a cuff repair in a thrower', 'info', 'DeLee ch. 50.'],
     ['6 months', 'Mound after a cuff repair, if motion and strength are full', 'ok', 'DeLee ch. 50.'],
     ['6–12 weeks', 'Usual time for the throwing programme itself', 'warn', 'DeLee ch. 50.']
   ],
   look: [
-    ['Loss of inward turn on the throwing arm (GIRD), a weak outward turn, a poor shoulder blade', 'DeLee ch. 50 and ch. 52.'],
+    ['Loss of inward turn on the throwing arm (GIRD), a weak outward turn, a poor scapula', 'DeLee ch. 50 and ch. 52.'],
     ['Pain at any throwing step: go back one step', 'DeLee ch. 50.']
   ],
   act: [
-    ['Rest first. Then restore motion, treat GIRD, and strengthen the shoulder blade, cuff and legs together', 'DeLee ch. 50.'],
+    ['Rest first. Then restore motion, treat GIRD, and strengthen the scapula, cuff and legs together', 'DeLee ch. 50.'],
     ['Add position-sense work: wall drills and a rebounder', 'DeLee ch. 39.'],
     ['Start throwing only with a good exam, painless motion and a good strength test', 'DeLee ch. 50.']
   ],
@@ -171,16 +171,16 @@ export const scopyThrowing = pack({
   numbers: ['GIRD over 20° can be treated without surgery (DeLee ch. 50).', 'Position players progress to throws from 180 ft. Pitchers to long toss at 120 ft, then the mound (DeLee ch. 50).', 'Each step 2 to 3 times on separate days (DeLee ch. 50).'],
   key: [
     ['Four phases: acute, intermediate, strengthening, return to throwing.', 'DeLee ch. 50 (Wilk and colleagues).'],
-    ['The shoulder cannot be treated alone: core, legs and shoulder blade all count.', 'DeLee ch. 50 and ch. 52.'],
+    ['The shoulder cannot be treated alone: core, legs and scapula all count.', 'DeLee ch. 50 and ch. 52.'],
     ['Never skip a step in the throwing programme. If it hurts, go back one step.', 'DeLee ch. 50.']
   ],
   glance: [
-    sequence('Four phases', 'Acute: rest, settle pain, restore motion, treat GIRD', 'Intermediate: more strength and flexibility, shoulder blade and core', 'Strengthening: power, endurance, plyometrics, start the throwing programme', 'Return to throwing: 6 to 12 weeks of steps, then competition'),
-    cards('Train these', ['Activity', 'Outward turners', 'Tubing, arm at the side first', 'info'], ['Layers', 'Shoulder blade', 'Retractors, protractors, depressors', 'op'], ['Zap', 'Position sense', 'Wall drills, plyoball, rebounder', 'ok'], ['Ruler', 'Motion', 'Sleeper’s stretch, cross-body stretch', 'warn']),
-    dodont(['Go back one step when it hurts', 'Warm up until you sweat lightly, then stretch', 'Treat the legs, core and shoulder blade too'], ['Skip steps in the programme', 'Throw with pain', 'Return to full competition without watching pitch count'])
+    sequence('Four phases', 'Acute: rest, settle pain, restore motion, treat GIRD', 'Intermediate: more strength and flexibility, scapula and core', 'Strengthening: power, endurance, plyometrics, start the throwing programme', 'Return to throwing: 6 to 12 weeks of steps, then competition'),
+    cards('Train these', ['Activity', 'Outward turners', 'Tubing, arm at the side first', 'info'], ['Layers', 'Scapula', 'Retractors, protractors, depressors', 'op'], ['Zap', 'Position sense', 'Wall drills, plyoball, rebounder', 'ok'], ['Ruler', 'Motion', 'Sleeper’s stretch, cross-body stretch', 'warn']),
+    dodont(['Go back one step when it hurts', 'Warm up until you sweat lightly, then stretch', 'Treat the legs, core and scapula too'], ['Skip steps in the programme', 'Throw with pain', 'Return to full competition without watching pitch count'])
   ],
   mistakes: [
-    ['Treating only the shoulder', 'The throw uses legs, hips, trunk and shoulder blade. A fault below can overload the shoulder.', 'Correct the whole chain from the legs to the arm (DeLee ch. 50).'],
+    ['Treating only the shoulder', 'The throw uses legs, hips, trunk and scapula. A fault below can overload the shoulder.', 'Correct the whole chain from the legs to the arm (DeLee ch. 50).'],
     ['Starting to throw too early', 'Throwing loads the repair or the tendon before motion and strength are ready.', 'Start the programme only with a good exam, painless motion and a good strength test (DeLee ch. 50).'],
     ['Pushing through pain at a step', 'It shows the shoulder is not ready for that load.', 'Rest a short time and go back one step. Move on when pain-free (DeLee ch. 50).']
   ],
@@ -198,24 +198,24 @@ export const scopyThrowing = pack({
       quickFig('scopy-sh-dl39_14', 'The 90/90 position: tossing a 2-pound plyoball into a rebounder (A, B). A late-stage drill for throwers.', D39('39-14', '415')),
       facts(
         ['Most shoulder injuries in throwers start with non-operative care: rest and then rehab.', 'DeLee ch. 50.'],
-        ['The rehab aims at every fault in the chain: legs, hip, trunk, shoulder blade, shoulder and arm.', 'DeLee ch. 50.'],
-        ['Acute phase: local treatment for pain and swelling (anti-inflammatory drugs, injections, ice). All throwing stops. Normalise motion and treat GIRD with stretches such as the sleeper’s stretch. Start work on the outward turners, the shoulder blade and the legs.', 'DeLee ch. 50.'],
+        ['The rehab aims at every fault in the chain: legs, hip, trunk, scapula, shoulder and arm.', 'DeLee ch. 50.'],
+        ['Acute phase: local treatment for pain and swelling (anti-inflammatory drugs, injections, ice). All throwing stops. Normalise motion and treat GIRD with stretches such as the sleeper’s stretch. Start work on the outward turners, the scapula and the legs.', 'DeLee ch. 50.'],
         ['GIRD over 20° has been shown to settle without surgery.', 'DeLee ch. 50.'],
-        ['Intermediate phase: more isotonic strength and flexibility. Outward turners, shoulder blade retractors, protractors and depressors. Side-lying outward turn and prone rowing into outward turn are favoured. Core, jogging and sprinting.', 'DeLee ch. 50.'],
+        ['Intermediate phase: more isotonic strength and flexibility. Outward turners, scapula retractors, protractors and depressors. Side-lying outward turn and prone rowing into outward turn are favoured. Core, jogging and sprinting.', 'DeLee ch. 50.'],
         ['Strengthening phase: stronger drills, power and endurance, plyometrics and dynamic stability work, then the interval throwing programme.', 'DeLee ch. 50.'],
         ['Return to throwing: a stepped programme that usually takes 6 to 12 weeks. Short throws, long toss, then position-specific throwing or the mound. Pain means a short rest and a step back.', 'DeLee ch. 50.'],
         ['Return to competition is cautious, with attention to innings, pitch count and rest.', 'DeLee ch. 50.']
       ),
-      link('/topic/scopy-dyskinesis-guide', 'Shoulder blade dyskinesis', 'Exam and the sleeper’s stretch picture'),
+      link('/topic/scopy-dyskinesis-guide', 'Scapula dyskinesis', 'Exam and the sleeper’s stretch picture'),
       link('/topic/scopy-biceps-slap-exam-guide', 'Exam for biceps and SLAP', 'Where the pain comes from')
     ] },
-    { id: 'condition', title: 'Motion, shoulder blade, cuff and position sense', blocks: [
+    { id: 'condition', title: 'Motion, scapula, cuff and position sense', blocks: [
       facts(
         ['More outward turn than inward turn is linked to shoulder problems in throwers, and so is lack of flexibility. Stretch before activity: inward turn and across the chest, and inward turn with extension behind the back.', 'DeLee ch. 52.'],
         ['Strength is the mainstay for most athletes with cuff or biceps trouble. Emphasise the outward turners. Rubber tubing is simple and works.', 'DeLee ch. 52.'],
         ['Start with the arm at the side until pain is gone. Avoid resisted turning at 90° of abduction while there is pain. Bring the arm to 45° when pain has fully gone, then to the working range.', 'DeLee ch. 52.'],
         ['Most recreational and non-throwing athletes do not need strength at 90° of abduction.', 'DeLee ch. 52.'],
-        ['If a poor shoulder blade is the main cause, retraining and strengthening the stabilisers can cure the problem. If it is the result of another lesion, therapy may still be needed after the lesion is fixed.', 'DeLee ch. 52.'],
+        ['If a poor scapula is the main cause, retraining and strengthening the stabilisers can cure the problem. If it is the result of another lesion, therapy may still be needed after the lesion is fixed.', 'DeLee ch. 52.'],
         ['Core stability matters. The shoulder cannot be treated alone.', 'DeLee ch. 52.'],
         ['Position sense is lower in a shoulder with recurrent instability. It also falls with fatigue of the inward and outward turners. The latter may explain more injuries late in a long game.', 'DeLee ch. 39.'],
         ['Drills: wall perturbations with a plyoball, the wall bounce, and tossing into a rebounder at 90/90. Surgery that tightens the capsule may help the feedback loop.', 'DeLee ch. 39.']

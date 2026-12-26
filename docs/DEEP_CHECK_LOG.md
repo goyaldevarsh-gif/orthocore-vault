@@ -1,25 +1,54 @@
 # Daily deep check log
 
-Goal (user, 2026-12-26): every live topic (394) is read as a learner, every number and claim is checked against the project books, gaps are filled, jargon is explained and figures are checked, 11 topics a day. A fresh session resumes at the first topic without a "done" mark below.
+Goal (user, 2026-12-26): every live topic (394) is read as a learner and checked, 15 topics a day (about 27 days), no new topics. A fresh session resumes at the first topic below that is not marked done. The daily run is a scheduled task at 10:00 AM IST.
 
-Order: Arthroplasty (84), Arthroscopy (91), Trauma (103), Sports, Rehab, Metabolic and Rheum, Radiology. The full ordered list is the order of `src/content/curriculum.ts` within each group.
+Order: Arthroplasty (84), Arthroscopy (91), Trauma (103), Sports (28), Rehab (36), Metabolic and Rheum (19), Radiology (33). Within each group the order is `src/content/curriculum.ts`. Sources: arthroplasty and scopy use Insall and Scott, Campbell, Scott, AANA, DeLee; trauma uses Rockwood and Green 10e and Koval first, then McRae and AO.
 
-Method per topic: (1) read the page as a learner; (2) check each number in stats, numbers, tables and `verify[]` against the opened source (text extracted with pdftotext; Insall and Scott book page = pdf minus 250 to 342; Campbell and Scott uploads in `/mnt/project-files/uploads/hearth/`); (3) look at 2 to 3 figures against captions; (4) fix, reword or remove anything that cannot be verified, and say so in `verify[]`; (5) tools and calculators only if truly used.
+## The fixed pattern (user-approved 2026-12-26), applied to every topic
 
-## Day 1 (2026-12-26): Arthroplasty, Knee topics 1 to 11
+1. Accuracy: every number, angle, dose and classification matches a book or guideline. If it cannot be matched, remove the line (and say so in `verify[]`).
+2. Gaps: what the surgeon must decide (when, which option, what mistake, when to call the surgeon) is all there.
+3. Understanding: no jargon or short form without an explanation (the "Terms used here" box). Read it as a learner.
+4. Images: sourced figure on every page, with a "Courtesy:" line, caption checked against the picture. Self-drawn only if no sourced figure exists.
+5. Tools: only calculators, classifications and checklists that are truly used, and they work.
+6. Phone: reads well at 320 and 375, Quick vs Detailed, the page is found by search.
+7. Links: related pages and a "Which one, and when" block where there are options.
+8. Beginner ease: use medical and scientific terms; add a short plain-words explanation or analogy only where it helps.
+9. Figures enough: where a concept is only text and a sourced figure exists, add it (images are remembered better).
+10. Search: the topic and its contents (named tests, signs, scores, angles, steps, short forms, Hinglish and common spellings) are found from the main search bar and land on the exact section. Add aliases, then add rows to `src/lib/search-deepcheck.test.ts`.
+
+11. Official terms: this app is for doctors, so use the scientific term (patella, clavicle, scapula, calcaneus, anterior and posterior). A lay word only as a short gloss in brackets once, where a learner needs it. Keep lay words as aliases so search still finds the page. Day 1 swept the whole app for knee cap, shoulder blade, collarbone, heel bone, hip bone, thigh bone, upper arm bone, breastbone (about 125 lines); `terms.ts` glosses were kept on purpose. Still to do page by page: front/back wording (anterior/posterior) when each topic is checked.
+
+Not done: new topics, layout, menu, logo, new widgets, quizzes.
+
+## How to check a number (lesson learned)
+
+Use FLAT text, not `pdftotext -layout`. Layout mode interleaves the two columns, so a sentence is cut and a search says "not found" when the book does say it. Extract with `pdftotext file out.txt` (no `-layout`), then search with a regex over whitespace-collapsed text. Two claims were wrongly removed on day 1 and restored because of this: "3% strength per day" (Insall and Scott ch. 120) and "peroneal nerve within 1.5 cm" (Campbell). Never delete a line until the flat text has been searched.
+
+Source files: Insall and Scott = `/mnt/project-files/Insall_&_Scott_Knee_6th_Edition.pdf` (book page = pdf minus 250 to 342); Campbell knee = `uploads/hearth/55f8ff75-...`; Scott TKA = `uploads/hearth/f369879d-...`; Apley 10e and Measurements in MSK Radiology in `/mnt/project-files/`.
+
+## Day 1 (2026-12-26): Arthroplasty, Knee topics 1 to 15 (full pattern)
 
 | # | Topic | Result |
 |---|---|---|
-| 1 | Knee anatomy | done. Checked 4.6 cm MCL, PCL 95%, ACL 86% and sizes, MPFL 50-60%, 3.5/1 deg epicondylar axis, 6.5 mm cartilage, meniscus peripheral 30%, popliteal artery, 5 cm tendon, 60 mL effusion. All match Insall and Scott ch. 1. |
-| 2 | Knee biomechanics | done. 67/93 deg (Campbell), 157 deg squat (Insall Table 25.1), 2 vs 21 mm (Campbell), medial 60-70% (Insall ch. 130 area), >5 deg varus (Campbell), 7-8x PF force (Campbell). All match. |
-| 3 | Knee examination | done. 10 cm thigh, Q angle 14/17, Lachman 30 deg, dial test match. No change. |
-| 4 | Knee X-ray | done. Joint space 4/6 mm and 0.13 mm/yr (Measurements, 13.8), valgus 6-7 deg (Insall). Match. |
-| 5 | Knee OA | done. NICE criteria and risk figures are annotated in `verify[]`. No change. |
-| 6 | TKR indications | done. Re-read ACR/AAHKS 2023 summary: diabetes and nicotine delay, BMI no delay, severe deformity/bone loss no delay. Page matches. |
-| 7 | Non-operative knee OA | FIXED: "3% muscle strength lost per day (Insall and Scott)" was not in any opened book. Reworded, noted in `verify[]`. 1 lb = 3-4 lb load and cane 50% confirmed (Insall ch. 120). |
-| 8 | Alternatives to TKR | done. 62.5% HTO point confirmed (Insall ch. 121). |
-| 9 | TKR approaches | done. 13-15 cm incision (Scott Fig 2.2), 3-4 mm cuff (Campbell), 2-3 mm (Scott), 4.5 cm midvastus (Campbell), trivector 1.5-2 cm (Insall) confirmed. |
-| 10 | Bone cuts and alignment | done. Tibial resection 8-10 mm (Campbell) and 9-10 mm (Insall ch. 150) both confirmed. |
-| 11 | Femoral rotation and tibial positioning | done. Berger normal rotation figures confirmed (Insall ch. 145 area). |
+| 1 | Knee anatomy | numbers match Insall ch. 1. Aliases checked. done |
+| 2 | Knee biomechanics | numbers match (Campbell, Insall Table 25.1, ch. 130). done |
+| 3 | Knee examination | match. Search aliases added (extensor lag, J sign, bulge test, dial test and others). done |
+| 4 | Knee X-ray | match (Measurements 13.8). Search aliases added. done |
+| 5 | Knee OA | match. NEW figure: Apley Fig 5.9, how OA pain arises (explains why pain and film differ). done |
+| 6 | TKR indications | match ACR/AAHKS 2023 summary. NEW figure: Apley Fig 5.8 (symptoms and X-ray must overlap). Aliases added. done |
+| 7 | Non-operative knee OA | match (3% per day, 3-4x load, cane 50% all confirmed). Aliases added (steroid interval, cane which hand, and others). done |
+| 8 | Alternatives to TKR | match (62.5% point, 94%). done |
+| 9 | TKR approaches | match (13-15 cm, 3-4 mm and 2-3 mm cuff, 4.5 cm, trivector). done |
+| 10 | Bone cuts and alignment | match (8-10 mm Campbell, 9-10 mm Insall). done |
+| 11 | Femoral rotation and tibial position | match (Berger figures). Aliases added. done |
+| 12 | Gap balancing | match (Fehring, Dennis lift-off, 75% PCL, 50-70 deg). Peroneal sentence now gives both Campbell (1.5 cm) and Insall cadaver (6-12 mm). Aliases added (lamina spreader, spacer block, tensioner, pie crusting). done |
+| 13 | Patella and final checks | match (22-24, 24-26 mm, 25.1/5.3%, 2.5 mm, 48%, 9 of 4815). done |
+| 14 | Implant designs | match (PCL 5-10 mm, 8 mm joint line, 70 deg Insall-Burstein, LCS 98-100%). BCR numbers are from the two cited reviews. done |
+| 15 | Deformity correction | match (1.5 cm and 6-12 mm, one-third rule, 24% vs 6%). Aliases added (recurvatum, peroneal palsy, Krackow and others). done |
 
-Next: topic 12 (Gap balancing).
+Search checked with about 100 real queries; 27 are now regression tests in `src/lib/search-deepcheck.test.ts`.
+
+Known weak spots, not fixed: "pie crusting" still ranks the Commandments page first; "recurvatum" lands on Instability and Dislocation first (it does cover it). Gap balancing and non-operative OA pages have few figures (5 and 2): look for sourced figures when time allows.
+
+Next: topic 16 (Tourniquet, cementing, fixation and closure), then 17 to 30 on the 10 AM IST run.

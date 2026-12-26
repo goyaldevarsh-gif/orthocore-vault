@@ -88,7 +88,7 @@ export const traumaFemoralShaft = pack({
         ['Measure the nail length', 'Read it off the guidewire, or lay a ruler on the other leg on the image intensifier and compare.'],
         ['Ream over the wire while the reduction is held', 'Flexible reamers in 0.5 to 1.0 mm steps until you feel and hear cortical chatter. Choose the nail size from the reamer at chatter, and ream 1 to 1.5 mm more (up to 2 mm with blunt reamers). If a reamer sticks, back it out and advance again at full speed. Do not force it.', 'Over-reaming stops the nail from jamming or splitting the femur.'],
         ['Pass the nail', 'Over the wire, across the fracture. Move the fracture by hand if it will not pass. Seat it to the right depth under the image intensifier.'],
-        ['Check length, alignment and rotation before locking', 'Rotation: kneecap pointing up and the epicondyle line level; check that the cortex on both sides of the fracture is the same thickness.', 'You cannot fix rotation once the screws are in.'],
+        ['Check length, alignment and rotation before locking', 'Rotation: patella pointing up and the epicondyle line level; check that the cortex on both sides of the fracture is the same thickness.', 'You cannot fix rotation once the screws are in.'],
         ['Lock', 'Proximal screws through the jig. Distal screws freehand, using the "perfect circle" method: put the image intensifier exactly square to the nail so the hole looks like a round circle, cut over it, drill centred in the circle. To compress a transverse fracture, lock distally first, then back-slap the nail with the slap hammer.'],
         ['Final check', 'Length, alignment and rotation again. Look for a neck fracture on the hip views. Test the knee ligaments after locking.']
       ),

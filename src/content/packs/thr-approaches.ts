@@ -111,7 +111,7 @@ export const thrApproaches = pack({
     { id: 'anterior', title: 'Direct anterior', blocks: [
       p('The patient lies on the back. You pass between the sartorius (femoral nerve) and the tensor (superior gluteal nerve). No muscle is cut on the way in.'),
       how(
-        ['Skin: start 3 cm below and 3 cm outside the front hip spine', '8 to 12 cm, slightly outward.', 'Too medial, and you meet the skin nerve.'],
+        ['Skin: start 3 cm below and 3 cm outside the anterior superior iliac spine', '8 to 12 cm, slightly outward.', 'Too medial, and you meet the skin nerve.'],
         ['Open the fascia over the belly of the tensor', 'Stay inside its sheath. Go medially with the finger.', 'The sheath protects the skin nerve.'],
         ['Find and seal the ascending vessels', 'They cross the lower part of the gap, in the fat.', 'If they tear and pull back, the bleeding is brisk.'],
         ['Retractors around the neck, open the capsule', 'One above, one below, one on the front rim under the rectus.', 'Bend the hip a little to relax the rectus.'],

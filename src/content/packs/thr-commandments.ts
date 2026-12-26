@@ -13,7 +13,7 @@ export const thrCommandments = pack({
     ['7', 'Rules in theatre', 'warn', 'Exposure, floor, angle, canal, length, sum and stability.'],
     ['2', 'Rules at the end', 'ok', 'Repair and nerve check. They take five minutes and prevent two of the worst calls from the ward.']
   ],
-  look: ['Pelvis locked, both front hip spines in one line.', 'Teardrop, ligament, calcar, trochanter tip.'],
+  look: ['Pelvis locked, both anterior superior iliac spine in one line.', 'Teardrop, ligament, calcar, trochanter tip.'],
   act: ['Pin and mark before you dislocate.', 'First reamer inward, later reamers in the direction of the cup.', 'Three stability tests with the trials, every time.'],
   flags: ['Hip does not dislocate: release more or cut the neck. Never twist.', 'Broach stops: you stop.'],
   numbers: ['Cup 40 to 45 degrees, 10 to 20 degrees forward.', 'Cup and stem anteversion together: about 35 degrees.'],
@@ -46,7 +46,7 @@ export const thrCommandments = pack({
       how(
         ['Operate for pain, with proof', 'Pain from the hip, a destroyed joint on the film, no infection.', 'A limp or a short leg alone is not an indication. Infection anywhere is a stop. Source: Campbell ch. 3, pp. 200–202.'],
         ['Template, and write down four numbers', 'Cup size, stem size, neck cut above the lesser trochanter, length to add.', 'A plan with a measurement in theatre came within 5 mm of the target in 92% of hips. Source: Campbell ch. 3, pp. 203 and 258.'],
-        ['Lock the pelvis', 'Both front hip spines in one vertical line. Push and pull to test it. No support on the groin vessels.', 'If the pelvis rolls forward, your cup gets too little anteversion without your knowing it. Source: Campbell ch. 3, pp. 206, 212 and 259.']
+        ['Lock the pelvis', 'Both anterior superior iliac spine in one vertical line. Push and pull to test it. No support on the groin vessels.', 'If the pelvis rolls forward, your cup gets too little anteversion without your knowing it. Source: Campbell ch. 3, pp. 206, 212 and 259.']
       ),
       quickFig('camp-hip-3-47-cup-position', 'Rule 6. The cup: 40 to 45 degrees, 10 to 20 degrees forward.', CAMPBELL('3.47', '211'))
     ] },

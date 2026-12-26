@@ -5,8 +5,8 @@ const R28 = (f: string, pg: string) => RANDELLI_FIG(28, 'Ferrua P, Ntagiopoulos 
 
 /* ------------------------------------------------------------------ K46 */
 export const scopyPatellaClassify = pack({
-  id: 'scopy-patella-classify-guide', title: 'Kneecap Instability: Classify, Measure, Then Choose', place: 'scopyKneePatella', updated: '2026-12-24',
-  summary: 'The four groups of kneecap problems, the four trochlear dysplasia types (Dejour A to D), the crossing sign, patellar height indices, TT-TG and tilt, and the à-la-carte algorithm that turns the findings into an operation',
+  id: 'scopy-patella-classify-guide', title: 'Patellar Instability: Classify, Measure, Then Choose', place: 'scopyKneePatella', updated: '2026-12-24',
+  summary: 'The four groups of patellofemoral problems, the four trochlear dysplasia types (Dejour A to D), the crossing sign, patellar height indices, TT-TG and tilt, and the à-la-carte algorithm that turns the findings into an operation',
   aliases: ['Dejour classification', 'trochlear dysplasia', 'trochlear dysplasia A B C D', 'crossing sign', 'supratrochlear spur', 'double contour sign', 'Caton-Deschamps', 'Blackburne-Peel', 'Insall-Salvati', 'patella alta', 'TT-TG', 'patellar tilt', 'objective patellar instability', 'potential patellar instability', 'J sign', 'trochleoplasty', 'tibial tubercle osteotomy', 'MPFL graft tension', 'menu a la carte', 'grasshopper patella'],
   badges: ['AANA Knee ch. 11 first', 'Randelli, Basic to Advanced ch. 28', 'Kim 2021 ch. 27 and 28'],
   basis: 'AANA Knee ch. 11 (Halbrecht), ch. 12 (Carney et al) · Randelli et al (eds), Arthroscopy: Basic to Advanced (ESSKA, 2016) ch. 28 (Ferrua, Ntagiopoulos, Mader, Dejour) · Kim (ed), Knee Arthroscopy (Springer, 2021) ch. 27 (Jang) and ch. 28 (Kim, Moon)',
@@ -55,7 +55,7 @@ export const scopyPatellaClassify = pack({
     'Graft tension: AANA Knee ch. 12 leaves 7 to 9 mm of lateral glide at 30°. Kim ch. 28 gives one quarter to one half quadrant at 30° and lists published fixation angles from 20° to 70°, with one study favouring 60°.',
     'Femoral point: AANA Knee ch. 12 says 9 mm proximal and 5 mm posterior to the medial epicondyle. Kim gives the anatomical means as 9.5 ± 1.8 mm proximal and 5.0 ± 1.7 mm posterior and confirms with a lateral fluoroscopy image. These are close.',
     'Randelli ch. 28 is a single-group review. Recurrence and outcome figures are as printed. We did not open the primary papers.',
-    'Normal ranges for TT-TG and trochlear depth on MRI are on the kneecap imaging page.'
+    'Normal ranges for TT-TG and trochlear depth on MRI are on the patella imaging page.'
   ],
   parts: [
     { id: 'groups', title: 'Who is the patient', blocks: [
@@ -72,7 +72,7 @@ export const scopyPatellaClassify = pack({
         ['Recurrence after a first dislocation: 15 to 44% with conservative care. Fithian: only 17% had a second episode in 2 to 5 years. After recurrent instability about 50% re-dislocate within 5 years.', 'Randelli ch. 28.'],
         ['MPFL injury in acute dislocation: 96%. Cartilage injury in 95% of first and 96% of recurrent dislocations.', 'Kim ch. 28.']
       ),
-      pearl('The kneecap problem is usually bone shape first, ligament second. The ligament tears because the shape lets it.'),
+      pearl('The patellofemoral problem is usually bone shape first, ligament second. The ligament tears because the shape lets it.'),
       link('/topic/scopy-patella-surgery-guide', 'Patellar instability surgery: reefing, MPFL graft, tubercle transfer'),
       link('/topic/scopy-meniscus-pf-exam-guide', 'Examination: apprehension, glide, tilt')
     ] },

@@ -115,14 +115,14 @@ export const scopyMriLearnKnee = pack({
       ),
       link('/topic/scopy-mri-cartilage-guide', 'Cartilage and OCD on MRI', 'Grades, delamination, impaction injury and unstable OCD')
     ] },
-    { id: 'patella', title: 'Kneecap: normal and after a dislocation', blocks: [
-      fig('freitas-knee-axial-patellofemoral', 'Normal. A labelled axial slice through the kneecap: the medial and lateral retinaculum, the cartilage of both patellar facets and of the trochlea.', FRK(34)),
+    { id: 'patella', title: 'Patella: normal and after a dislocation', blocks: [
+      fig('freitas-knee-axial-patellofemoral', 'Normal. A labelled axial slice through the patella: the medial and lateral retinaculum, the cartilage of both patellar facets and of the trochlea.', FRK(34)),
       fig('scopy-mri-mpfl-tear', 'Abnormal. Axial fat-suppressed T2, left knee: a tear (arrow) of the medial retinaculum at its patellar attachment, the MPFL.', MRI('8.31', '184')),
       facts(
         ['MPFL: the normal medial retinaculum is a thin dark band beside the patella. After a dislocation it can be torn, as on the picture above.', 'MRI for Orthopaedic Surgeons ch. 8, Fig. 8.31.'],
         ['Also look for an impaction bone bruise of the anterolateral lateral femoral condyle.', 'MRI for Orthopaedic Surgeons ch. 8, Fig. 8.30 C.']
       ),
-      link('/topic/scopy-mri-patella-guide', 'The kneecap on imaging', 'Dislocation, MPFL, trochlear depth and TT-TG')
+      link('/topic/scopy-mri-patella-guide', 'The patella on imaging', 'Dislocation, MPFL, trochlear depth and TT-TG')
     ] },
     { id: 'mimics', title: 'Pitfalls and mimics', blocks: [
       table('Looks like a tear, but is normal or something else', ['Looks like', 'Really is', 'How to tell'], [

@@ -14,7 +14,7 @@ export const radKneeXray = pack({
     ['5 to 6°', 'Posterior tibial slope (range 0 to 18°)', 'info', 'Measurements ch. 13.']
   ],
   look: [
-    ['Standing long-leg AP with the kneecap forward and the feet about 15° apart for alignment.', 'Measurements ch. 17: see the X-ray tool protocol.'],
+    ['Standing long-leg AP with the patella forward and the feet about 15° apart for alignment.', 'Measurements ch. 17: see the X-ray tool protocol.'],
     ['True lateral of the knee for slope and patellar height (about 30° flexion for patellar height).', 'Measurements ch. 13 and 14.']
   ],
   act: [
@@ -32,7 +32,7 @@ export const radKneeXray = pack({
   ],
   glance: [
     cards('Which film, which number', ['Compass', 'Long leg AP: HKA, mLDFA, MPTA', 'Where the deformity is', 'info'], ['Compass', 'Lateral: tibial slope', 'Cruciate, osteotomy, arthroplasty', 'info'], ['Ruler', 'Lateral: patellar height', 'Alta or baja', 'warn'], ['Compass', 'Skyline: patellar tilt', 'Instability, maltracking', 'warn']),
-    dodont(['Standing long film with the kneecap forward', 'Use the limits that belong to each index', 'Measure each patient: a bowed femur changes the cut angle'], ['Quote Insall-Salvati limits for Caton-Deschamps', 'Judge alignment from a short knee film', 'Measure slope on a rotated lateral'])
+    dodont(['Standing long film with the patella forward', 'Use the limits that belong to each index', 'Measure each patient: a bowed femur changes the cut angle'], ['Quote Insall-Salvati limits for Caton-Deschamps', 'Judge alignment from a short knee film', 'Measure slope on a rotated lateral'])
   ],
   mistakes: [
     ['Calling alignment from a short knee film', 'The hip and ankle centres are needed for the mechanical axis.', 'Take a standing long-leg film (Measurements ch. 17).'],

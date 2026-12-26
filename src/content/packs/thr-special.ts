@@ -51,7 +51,7 @@ export const thrSpecial = pack({
   ],
   parts: [
     { id: 'ddh', title: 'Dysplasia', blocks: [
-      p('The head grew up in the wrong place. So the socket is shallow, the thigh bone is thin and twisted, and muscles and nerve are short. The higher the head, the harder the operation.'),
+      p('The head grew up in the wrong place. So the socket is shallow, the femur is thin and twisted, and muscles and nerve are short. The higher the head, the harder the operation.'),
       quickFig('camp-hip-3-84-ddh-types', 'A, shallow socket. B, head in a false socket just above. C, head high on the ilium, true socket empty.', CAMPBELL('3.84', '236')),
       table('Crowe: how high is the head?', ['Type', 'Head has moved up by', 'Socket', 'Femur'], [
         ['I', 'Under 50% of its height', 'Usual cup, on the floor', 'Usual or small stem'],

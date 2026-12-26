@@ -22,7 +22,7 @@ export const hipAnatomy = pack({
   ],
   flags: [
     ['Sciatic nerve: feel for it behind the short rotators, but do not dissect it.', 'Dissection makes the vessels in the fat around it bleed, and gains nothing in a normal first operation.'],
-    ['Skin nerve on the outer thigh: warn before an anterior approach.', 'The lateral femoral cutaneous nerve lies just below the front hip spine and its path varies.']
+    ['Skin nerve on the outer thigh: warn before an anterior approach.', 'The lateral femoral cutaneous nerve lies just below the anterior superior iliac spine and its path varies.']
   ],
   numbers: ['Five muscles attach to the greater trochanter: gluteus medius and minimus, piriformis, obturator externus and obturator internus.', 'Medial wall of the socket: about 1 mm thick, up to 8 mm in dysplasia.'],
   key: [

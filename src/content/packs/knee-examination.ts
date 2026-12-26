@@ -6,7 +6,7 @@ const TRIA = 'From Tria AJ Jr, Klein KS: An Illustrated Guide to the Knee, 1992.
 export const kneeExamination = pack({
   id: 'knee-examination-guide', title: 'Knee Examination', place: 'kneeBasics', updated: '2026-12-22',
   summary: 'A 5-minute routine: stand, walk, look, feel, move, stress. What each finding means before a knee replacement',
-  aliases: ['clinical examination of knee', 'effusion', 'patellar tap', 'bulge test', 'Lachman', 'anterior drawer', 'posterior drawer', 'pivot shift', 'McMurray', 'Apley grind', 'Thessaly', 'varus stress', 'valgus stress', 'dial test', 'extensor lag', 'fixed flexion deformity', 'varus thrust', 'patellar apprehension', 'J sign', 'Q angle', 'range of motion'],
+  aliases: ['clinical examination of knee', 'effusion', 'patellar tap', 'bulge test', 'Lachman', 'anterior drawer', 'posterior drawer', 'pivot shift', 'McMurray', 'Apley grind', 'Thessaly', 'varus stress', 'valgus stress', 'dial test', 'extensor lag', 'fixed flexion deformity', 'varus thrust', 'patellar apprehension', 'J sign', 'Q angle', 'range of motion', 'flexion contracture', 'ballottement', 'cross fluctuation', 'lateral thrust', 'posterior sag', 'patellar grind', 'apprehension test', 'thigh girth', 'quadriceps wasting', 'Baker cyst'],
   badges: ['Insall & Scott', 'Apley', 'Hoppenfeld'],
   basis: 'Insall & Scott 6th ed. ch. 3 · Apley 10th ed. ch. 20 · Hoppenfeld, knee chapter',
   tagline: 'Stand, walk, look, feel, move, stress. Always end at the hip.',

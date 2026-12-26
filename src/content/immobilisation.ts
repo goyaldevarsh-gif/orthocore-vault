@@ -53,7 +53,7 @@ export interface Injury {
 
 export const REGIONS: Record<Age, { id: Region; title: string; sub: string; icon: string }[]> = {
   adult: [
-    { id: 'upper', title: 'Upper limb', sub: 'Collar bone to fingertips', icon: 'Hand' },
+    { id: 'upper', title: 'Upper limb', sub: 'Clavicle to fingertips', icon: 'Hand' },
     { id: 'lower', title: 'Lower limb', sub: 'Thigh to toes', icon: 'Footprints' }
   ],
   child: [

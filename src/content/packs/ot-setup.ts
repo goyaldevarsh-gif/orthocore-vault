@@ -16,14 +16,14 @@ export const otSetup = pack({
     ['3 min', 'Alcohol paint usually needs this long to dry', 'danger', 'Wet alcohol can catch fire, and a drape does not stick to wet skin. Hairy skin takes longer (New Zealand SSI programme).'],
     ['90°', 'Bend the knee to this angle to draw the TKR incision', 'ok', 'The skin moves about 1 cm outwards when the knee bends, because the tibia turns in. A line drawn on a straight knee can end on the tubercle (Scott).']
   ],
-  look: ['Name, side, consent and X-ray must all say the same thing.', ['THR on the side: both front hip bones in one vertical line.', 'If the pelvis is rolled, the cup guide lies to you. The cup then ends up with the wrong anteversion.']],
+  look: ['Name, side, consent and X-ray must all say the same thing.', ['THR on the side: both anterior superior iliac spines (ASIS) in one vertical line.', 'If the pelvis is rolled, the cup guide lies to you. The cup then ends up with the wrong anteversion.']],
   act: [
     ['Mark the side on the ward, with the patient awake.', 'The patient is the last safety check. After sedation nobody can correct you.'],
     ['Move the hip or the knee through its full range before you paint.', 'If a support blocks the movement, you cannot test stability later.']
   ],
   flags: [
     ['Wet alcohol on the skin or in a pool: no diathermy.', 'The vapour burns with an almost invisible flame under the drapes.'],
-    ['Hip support on the femoral triangle: move it.', 'It can press on the vessels and the nerve. It belongs on the pubis or the front hip bone (Campbell).']
+    ['Hip support on the femoral triangle: move it.', 'It can press on the vessels and the nerve. It belongs on the pubis or the anterior superior iliac spine (ASIS) (Campbell).']
   ],
   numbers: ['TKR tourniquet: usually 250 mmHg (Scott).', 'Betadine wash: 0.35%, 3 minutes, before closure.'],
   key: [
@@ -39,7 +39,7 @@ export const otSetup = pack({
     dodont(['Use a permanent marker, near the incision', 'Check the pelvis again after moving the leg', 'Change outer gloves after draping'], ['Shave on the evening before', 'Let paint pool under the buttock or the cuff', 'Touch the skin while you stick the drape'])
   ],
   mistakes: [
-    ['Fixing the pelvis loosely in a THR', 'The pelvis rolls forward when you pull the femur. The cup gets too little anteversion, and the hip may dislocate backwards.', 'Firm supports on the sacrum and the pubis or front hip bone. Check the cup against the transverse ligament as well.'],
+    ['Fixing the pelvis loosely in a THR', 'The pelvis rolls forward when you pull the femur. The cup gets too little anteversion, and the hip may dislocate backwards.', 'Firm supports on the sacrum and the pubis or anterior superior iliac spine (ASIS). Check the cup against the transverse ligament as well.'],
     ['Draping while the skin is still wet', 'The drape lifts, and the open edge lets bacteria in. Fire risk with diathermy.', 'Wait until it is dry. Look at the skin fold and the hairy areas.'],
     ['Drawing the TKR incision with the knee straight', 'The scar can end on the tubercle, where the patient kneels.', 'Bend the knee to 90 degrees, then draw. Include old scars.']
   ],
@@ -119,18 +119,18 @@ export const otSetup = pack({
       quickFig('kurmis-2023-lateral-supports', 'Lateral position. Red arrows: flat pad on the sacrum. Green arrows: round pad on the pubis.', KURMIS),
       how(
         ['Turn the patient onto the good side', 'One person at the head, one at the pelvis, one at the legs. Turn together.'],
-        ['Stack the pelvis', 'Both front hip bones in one vertical line. The cleft between the buttocks level with the floor.', 'This is a true side position. If the upper front hip bone leans forward, you will place the cup with too little anteversion.'],
-        ['Lock it front and back', 'Back: sacrum. Front: pubis or front hip bone.', 'Never on the femoral triangle: it can block the artery or press the nerve (Campbell, p. 205).'],
+        ['Stack the pelvis', 'Both anterior superior iliac spines (ASIS) in one vertical line. The cleft between the buttocks level with the floor.', 'This is a true side position. If the upper anterior superior iliac spine (ASIS) leans forward, you will place the cup with too little anteversion.'],
+        ['Lock it front and back', 'Back: sacrum. Front: pubis or anterior superior iliac spine (ASIS).', 'Never on the femoral triangle: it can block the artery or press the nerve (Campbell, p. 205).'],
         ['Pad', 'Roll under the lower chest wall near the armpit. Lower knee and ankle, upper arm on a support.', 'The lower arm and the lower peroneal nerve carry the body weight.'],
         ['Move the hip', 'Bend it past 90 degrees, and turn it in. The supports must not touch the thigh.', 'If the support blocks you now, it will hide a dislocation later.'],
         ['Remember zero', 'Put knees and heels together and look at the leg lengths.', 'This is the picture you will compare with after the trial.']
       ),
       ifthen('Which position?', [
         ['Posterior or lateral approach', 'On the side', 'Fat falls away from the wound, and the femur is easy to reach.'],
-        ['Direct anterior approach', 'On the back, front hip bone at the break of the table', 'The foot end can be lowered to bring the femur up. The pelvis is also more reliable on the back (Campbell).'],
+        ['Direct anterior approach', 'On the back, anterior superior iliac spine (ASIS) at the break of the table', 'The foot end can be lowered to bring the femur up. The pelvis is also more reliable on the back (Campbell).'],
         ['Hardinge lateral approach', 'Side or back', 'Campbell accepts both. On the back, a small pad under the buttock lets the fat drop away.']
       ], 'Campbell ch. 3, pp. 205–206 and 221.'),
-      fig('camp-hip-3-61-daa-position', 'Position for the direct anterior approach: the front hip bone lies at the break of the table.', HIP('3.61', '222'))
+      fig('camp-hip-3-61-daa-position', 'Position for the direct anterior approach: the anterior superior iliac spine (ASIS) lies at the break of the table.', HIP('3.61', '222'))
     ], more: [
       table('What moves the pelvis during surgery', ['When', 'It moves', 'Result'], [
         ['Pulling the femur forward for the cup', 'Rolls forward', 'Cup guide gives too little anteversion'],
@@ -215,7 +215,7 @@ export const otSetup = pack({
       table('THR, posterior approach', ['Retractor', 'Where', 'Danger'], [
         ['Charnley self-retaining', 'Under the fascia lata, at the trochanter', 'Do not catch the sciatic nerve behind'],
         ['Blunt cobra or Hohmann, two', 'Above and below the neck, around the capsule', 'Stay on the capsule'],
-        ['Curved cobra or Hohmann, front', 'Between the front rim and the psoas tendon, near the level of the front hip bone', 'Over the psoas it can injure the femoral nerve and vessels. Lower is more dangerous'],
+        ['Curved cobra or Hohmann, front', 'Between the front rim and the psoas tendon, near the level of the anterior superior iliac spine (ASIS)', 'Over the psoas it can injure the femoral nerve and vessels. Lower is more dangerous'],
         ['Inferior retractor', 'Under the transverse ligament', 'Bleeding from the obturator branch'],
         ['Broad flat femoral elevator', 'Under the proximal femur', 'Guard the gluteus medius']
       ], 'Campbell ch. 3, pp. 208–213. The obturator remark is our addition.'),

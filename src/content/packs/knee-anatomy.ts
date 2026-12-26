@@ -85,7 +85,7 @@ export const kneeAnatomy = pack({
         ['90 degrees', 'Upper part'],
         ['Deep squat', 'Two separate patches, and the odd facet']
       ], 'Insall & Scott ch. 1, p. 4.'),
-      fig('insall-1-60-q-angle', 'The Q angle: hip bone to patella, then patella to tibial tubercle. On average 14 degrees in men and 17 degrees in women.', INSALL('1.60', '30')),
+      fig('insall-1-60-q-angle', 'The Q angle: anterior superior iliac spine to patella, then patella to tibial tubercle. On average 14 degrees in men and 17 degrees in women.', INSALL('1.60', '30')),
       facts(
         ['VMO fibres run at 50 to 55 degrees and hold the patella medially.', 'The vastus lateralis pulls at only 14 degrees, so it pulls upward and laterally. The VMO is the counterweight.'],
         ['The patellar tendon is about 5 cm long.', 'It does not stretch. If scar shortens it, the patella sits low and the knee loses flexion.'],
