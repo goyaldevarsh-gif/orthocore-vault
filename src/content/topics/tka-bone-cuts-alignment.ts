@@ -12,12 +12,13 @@ export const tkaBoneCutsAlignment: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'The axes, each bone cut, femoral and tibial rotation, and how to fix a gap mismatch',
-  aliases: ['TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment', 'why each cut', 'significance of bone cuts', 'saw', 'oscillating saw', 'bone saw technique'],
+  aliases: ['TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'anterior referencing', 'posterior referencing', 'front referencing', 'back referencing', 'anterior reference', 'posterior reference', 'femoral sizing', 'sizing the femur', 'AP sizing', 'femoral component size', 'between sizes', 'downsizing femur', 'anterior notching', 'notching', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment', 'why each cut', 'significance of bone cuts', 'saw', 'oscillating saw', 'bone saw technique'],
   format: 'guide',
   status: 'full',
   review: { status: 'draft' },
   verify: [
-    'The four Hip & Knee Book figures (cuts, joint line, front and back referencing) are one surgeon’s teaching drawings. The 9 mm bone thickness is that author’s example. Check the thickness of your own implant, as the two books above do.',
+    'Anterior vs posterior referencing table: the Campbell and Scott statements were read in their books. Insall & Scott ch. 150 pages were searched and have no referencing passage. Which system uses which is not stated in the books, so we do not list brands.',
+    'The four Hip & Knee Book figures (cuts, joint line, anterior and posterior referencing) are one surgeon’s teaching drawings. The 9 mm bone thickness is that author’s example. Check the thickness of your own implant, as the two books above do.',
     'The reasons behind the “i” buttons (src/content/why.ts) are partly our own explanations from anatomy and mechanics. Where a reason names a book, it comes from that book.',
     'Resection depths differ between the two books. For a 9 mm femoral component Scott takes 7 mm of bone if the PCL is kept and 9 mm if it is sacrificed. Campbell matches the component thickness, with an extra 2 mm for a PCL-substituting design. Both are shown.',
     'Tibial slope: Scott aims for about 5 degrees. Campbell says it depends on the implant, and many inserts already contain 3 degrees. Always check the implant’s own technique guide.',
@@ -114,7 +115,7 @@ export const tkaBoneCutsAlignment: Topic = {
         { t: 'steps', items: [
           { title: 'Open the femoral canal', text: 'About 1 cm above the PCL origin and a few millimetres medial to the centre of the notch. Make the hole wider than the rod.' },
           { title: 'Cut the distal femur', text: '5 to 7 degrees of valgus. Campbell: remove the thickness of the component, plus 2 mm for a PCL-substituting design. Scott, for a 9 mm component: 7 mm of bone if the PCL is kept, 9 mm if it is sacrificed.' },
-          { title: 'Size the femur', text: 'Know whether your system references from the front or the back. Front referencing has less risk of notching. Back referencing recreates the original size more accurately.' },
+          { title: 'Size the femur', text: 'Know whether your system references from the anterior cortex or the posterior condyles. Anterior referencing has less risk of notching. Posterior referencing recreates the original size more accurately.' },
           { title: 'Set the rotation', text: 'Start at 3 degrees external to the posterior condyles. Check against the AP (Whiteside) line and the epicondylar axis. Adjust until the flexion gap is a rectangle.' },
           { title: 'Finish the femur', text: 'Anterior cut without notching the cortex. Posterior cuts with a retractor protecting the medial collateral ligament. Then the chamfers, and a box if the design needs one.' },
           { title: 'Cut the tibia', text: '90 degrees to its mechanical axis. Take 8 to 10 mm from the good side, or 2 mm or less from the worn side. Protect the patellar tendon and collateral ligaments.' },
@@ -133,8 +134,27 @@ export const tkaBoneCutsAlignment: Topic = {
           ['Patella', 'Total thickness and tracking', 'Too thick: tight bend. Too thin: fracture']
         ], credit: 'Campbell ch. 7, pp. 417–418 and 438–453; Scott ch. 2 and 5. Short wording is ours.' },
         { t: 'figure', src: 'figures/hkb-tka-joint-line-9-vs-11.webp', caption: 'The distal femoral cut and the joint line. Remove the same thickness of bone as the implant puts back (9 mm in this author’s example) and the joint line stays where it was. Remove 2 mm more and the joint line rises 2 mm, so the patella sits relatively low (baja).', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
-        { t: 'figure', src: 'figures/hkb-tka-posterior-reference.webp', caption: 'Back referencing: the guide rests under the back of the condyles and takes a fixed 9 mm there. The front cut then depends on the size you pick. A femur bigger than the guide notches the front cortex. A femur smaller than the guide leaves too much bone in front and overstuffs the patellofemoral joint.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
-        { t: 'figure', src: 'figures/hkb-tka-anterior-reference.webp', caption: 'Front referencing: a boom rests on the front cortex, so the front cut is always right and cannot notch. The back cut now depends on the size you pick. A femur bigger than the guide loses too much bone behind, which reduces the posterior offset. Consider going up a size.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') }
+        { t: 'figure', src: 'figures/hkb-tka-posterior-reference.webp', caption: 'Posterior referencing: the guide rests under the back of the condyles and takes a fixed 9 mm there. The front cut then depends on the size you pick. A femur bigger than the guide notches the front cortex. A femur smaller than the guide leaves too much bone in front and overstuffs the patellofemoral joint.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') },
+        { t: 'figure', src: 'figures/hkb-tka-anterior-reference.webp', caption: 'Anterior referencing: a boom rests on the front cortex, so the front cut is always right and cannot notch. The back cut now depends on the size you pick. A femur bigger than the guide loses too much bone behind, which reduces the posterior offset. Consider going up a size.', credit: HKB('https://hipandkneebook.com/tja-publication-blog/2017/3/14/tka-bone-cuts', 'TJA publication blog, TKA bone cuts') }
+      ]
+    },
+    {
+      kind: 'guide', id: 'referencing', title: 'Anterior or posterior referencing?',
+      quick: [
+        { t: 'table', caption: 'Anterior vs posterior referencing (femoral sizing)', head: ['', 'Posterior referencing (from the back)', 'Anterior referencing (from the front)'], rows: [
+          ['How it measures', 'Guide rests under the back of the condyles. Bone removed behind equals the implant’s back thickness', 'Boom rests on the front cortex. The size is read from the front cut to the back of the condyles'],
+          ['What stays right', 'The back cut, so the flexion gap and joint line in flexion', 'The front cut: the front flange sits on the bone and cannot notch'],
+          ['What depends on size', 'The front cut. Femur bigger than the guide: notch. Smaller: too much bone left in front (overstuffed patellofemoral joint)', 'The back cut. Femur bigger than the guide: too much bone off behind. Smaller: less bone off behind, tighter flexion'],
+          ['Main risk', 'Notching the front cortex', 'Changing the flexion gap with the size chosen'],
+          ['Between sizes', 'Scott: choose the smaller size only if you can avoid notching (cut the distal femur in a few degrees of flexion, or size from the front)', 'Campbell: choose the smaller size to take more bone from behind and open the flexion gap']
+        ], credit: 'Campbell ch. 7, p. 441 (referencing) and p. 448 (Technique 7.8); Scott ch. 2 (Sizing the Femur) and ch. 3. Layout is ours.' },
+        { t: 'ifthen', title: 'Which one, and when', items: [
+          { if: 'You do not know your system', then: 'Find out first. Campbell: it matters when you balance a flexion gap against an extension gap' },
+          { if: 'Fear of notching, or a small femur', then: 'Anterior referencing' },
+          { if: 'You want to keep the original joint line in flexion', then: 'Posterior referencing (Scott prefers it, Campbell calls it more accurate on paper)' },
+          { if: 'Flexion gap is tight, PCL kept, or knee hyperextends', then: 'Anterior referencing with the smaller size: more bone comes off behind', why: 'The smaller femur needs more posterior condyle cut, so the flexion gap grows and the extension gap does not change.' }
+        ] },
+        { t: 'warn', text: 'The choice is set by the implant system, not by you. Check the technique guide of the system on the table.' }
       ]
     },
     {
