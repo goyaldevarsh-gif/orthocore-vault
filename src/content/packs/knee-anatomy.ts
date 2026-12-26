@@ -58,11 +58,13 @@ export const kneeAnatomy = pack({
         ['Femoral condyle', 'Larger, more symmetrical', 'Slightly shorter, wider in front'],
         ['Tibial plateau', 'Larger, almost flat', 'Smaller, convex'],
         ['Meniscus', 'C-shaped, fixed', 'Almost a circle, mobile'],
-        ['On a lateral X-ray', 'Square posteriorly', 'Rounded posteriorly'],
+        ['On a lateral X-ray', 'Posterior edge of the plateau is squared off, easy to spot', 'Convex surface, no squared-off edge'],
         ['Main ligament', 'MCL: broad and flat', 'LCL: a round cord'],
         ['In flexion', 'Stays in place', 'Rolls back']
       ], 'Insall & Scott ch. 1, pp. 5–23 and 45.'),
       fig('insall-1-9-distal-femur', 'The end of the femur, with the epicondyles and the notch. The trochlear groove lies slightly lateral, and its lateral edge is higher.', INSALL('1.9', '6')),
+      fig('insall-1-12-lateral-xray-plateau', 'A, AP film: the medial (white arrow) and lateral (black arrow) tibial tubercles. B, lateral film (patella on the right): the black arrows at the left, posterior, margin mark the squared-off edge of the larger medial tibial plateau. The large white arrows show the larger medial femoral condyle.', INSALL('1.12', '7')),
+      p('Why this matters: on a lateral film the two condyles and the two plateaus lie on top of each other. The medial plateau is the larger one with the squared-off posterior edge (Insall & Scott), so it is your landmark for telling medial from lateral on that film.'),
       fig('insall-1-32-tibial-plateau-top', 'The tibial plateau from above. The medial meniscus is a wide C. The lateral meniscus is nearly a full circle.', INSALL('1.32', '17')),
       facts(
         ['The groove of the trochlea is slightly lateral to the midline.', 'The quadriceps pulls the patella laterally. The groove sits where the patella wants to go, and the high lateral edge stops it from slipping out.'],
