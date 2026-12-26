@@ -54,3 +54,5 @@ export const TIPS_FIG = (fig: string, page: string) => {
 
 export const EO_FIG = (ch: number, fig: string, page: string) => `Courtesy: Varshney MK (ed). Essential Orthopedics (Principles and Practice), 2 vols (Jaypee, 2016), chapter ${ch}, Figure ${fig}, p. ${page}.`;
 export const SOT_FIG = (fig: string, who: string) => `Courtesy: Skaggs DL, Flynn JM, Kocher MS, Noonan KJ, Vitale MG (eds). Staying Out of Trouble in Pediatric Orthopaedics, 2nd ed. (Wolters Kluwer, 2021), chapter 18, Figure ${fig} (${who}).`;
+
+export const SWISS_FIG = (fig: string, page: string) => `Courtesy: Ochsner PE, Borens O, et al. Infections of the musculoskeletal system: basic principles, prevention, diagnosis and treatment (swiss orthopaedics and the Swiss Society for Infectious Diseases, 1st English edition, 2016), Figure ${fig}, p. ${page}.`;

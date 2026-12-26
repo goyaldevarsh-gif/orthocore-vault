@@ -138,6 +138,8 @@ const PLACE = {
   infSpecial: ['Soft Tissue and Special Infections / Special hosts and sites', 'Infection'],
   infRare: ['Soft Tissue and Special Infections / Rare and look-alike conditions', 'Infection'],
   infPrev: ['Prevention and Map / Prevention and pointers', 'Infection'],
+  infDiab: ['Soft Tissue and Special Infections / Diabetic foot and wounds', 'Infection'],
+  infWounds: ['Soft Tissue and Special Infections / Diabetic foot and wounds', 'Infection'],
   infAbx: ['Antibiotics and Local Delivery / Systemic and local', 'Infection'],
   infChildren: ['Children / Bone and joint infection in children', 'Infection'],
   infAdult: ['Septic Arthritis in Adults / Native joint', 'Infection'],

@@ -742,7 +742,12 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'inf-special', group: 'infection', no: '08', title: 'Soft Tissue and Special Infections', icon: 'Bug', categories: [
     cat('inf-special-emerg', 'Emergencies', [
-      ['inf-t-nf', 'Necrotising fasciitis: recognise early, debride wide', 'Signs, LRINEC, organisms, finger test, daily debridement', 'inf-nf-guide']
+      ['inf-t-nf', 'Necrotising fasciitis: recognise early, debride wide', 'Signs, LRINEC, organisms, finger test, daily debridement', 'inf-nf-guide'],
+      ['inf-t-soft', 'Skin and soft tissue infection: which needs surgery', 'Abscess, erysipelas, cellulitis, septic bursitis sorted by urgency', 'inf-soft-tissue-guide']
+    ]),
+    cat('inf-special-wounds', 'Diabetic foot and wounds', [
+      ['inf-t-diab', 'Diabetic foot: ulcer, infection or Charcot', 'Wagner and A/B, probe to bone, biopsy, total contact cast', 'inf-diabetic-foot-guide'],
+      ['inf-t-wounds', 'Open wounds: debride, close by day 7, vacuum rules', 'Algorithm, lavage, negative-pressure therapy', 'inf-open-wounds-guide']
     ]),
     cat('inf-special-hosts', 'Special hosts and sites', [
       ['inf-t-special-hosts', 'Newborn, sickle cell, pyomyositis and foot puncture', 'Infarct against infection, muscle abscess against septic hip, Pseudomonas', 'inf-special-hosts-guide']
@@ -755,6 +760,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   { id: 'inf-prevent', group: 'infection', no: '09', title: 'Prevention and Map', icon: 'Bug', categories: [
     cat('inf-prevent-pointers', 'Prevention and pointers', [
       ['inf-t-ssi', 'Surgical site infection: prevention and risk factors', 'Glucose, smoking, carriage, rheumatology drugs, skin preparation', 'inf-ssi-prevention-guide'],
+      ['inf-t-prophylaxis', 'Antibiotic prophylaxis and operating measures', 'Timing, drugs, tourniquet, when not to give, dental question', 'inf-prophylaxis-guide'],
       ['inf-t-hub', 'Which infection page, for which question', 'Where PJI, fracture-related and diabetic foot infection live', 'inf-hub-guide']
     ])
   ] },
