@@ -35,6 +35,35 @@ export const INSTRUMENT_REFS: Reference[] = [
     citation: 'Pereira H, et al. Meniscal repair. In: Randelli P, Dejour D, van Dijk CN, Denti M, Seil R, eds. Arthroscopy: Basic to Advanced. Berlin: Springer (ESSKA); 2016: chapter 11.'
   },
   {
+    id: 'satalich-2022', short: 'Satalich et al, EFORT Open Rev 2022 (cementation in THA)', kind: 'review', year: 2022,
+    citation: 'Satalich JR, Lombardo DJ, Newman S, Golladay GJ, Patel NK. Cementation in total hip arthroplasty: history, principles, and technique. EFORT Open Rev. 2022;7(11):747–757. doi:10.1530/EOR-22-0002. CC BY-NC 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9780613/'
+  },
+  {
+    id: 'ramirez-2025-lavage', short: 'Ramírez-Bermejo et al, Knee Surg Relat Res 2025 (pulsatile lavage)', kind: 'trial', year: 2025,
+    citation: 'Ramírez-Bermejo E, Fa-Binefa M, Pilco-Inga J, Jordán-Sales M, Aguilera-Roig X, González-Rodríguez JC. Effect of high-pressure pulsatile lavage versus manual rinsing on bone cement penetration in total knee arthroplasty: a randomized clinical trial. Knee Surg Relat Res. 2025;37:47. doi:10.1186/s43019-025-00298-x. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12584548/'
+  },
+  {
+    id: 'wanitchanont-2025', short: 'Wanitchanont et al, Arthrosc Tech 2025 (switching stick)', kind: 'review', year: 2025,
+    citation: 'Wanitchanont T, Lertwiram P, Vijittrakarnrung C. Switching stick–guided spinal needle repair technique for small size rotator cuff tear. Arthrosc Tech. 2025;14(4):103309. doi:10.1016/j.eats.2024.103309. CC BY.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12126012/'
+  },
+  {
+    id: 'neder-2025-tourniquet', short: 'Neder Filho and Campos, Rev Bras Ortop 2025 (tourniquets)', kind: 'review', year: 2025,
+    citation: 'Neder Filho AT, Campos TVO. Recommendations and protocols for the safe use of tourniquets in upper- and lower-extremity surgeries. Rev Bras Ortop. 2025. doi:10.1055/s-0045-1809690. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12307037/'
+  },
+  {
+    id: 'kim-2021-meniscus-bae', short: 'Kim (ed), Knee Arthroscopy, meniscectomy and meniscus repair (Bae)', kind: 'textbook', year: 2021,
+    citation: 'Bae JH. Meniscal injury and surgical treatment: meniscectomy and meniscus repair. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: pp. 179–.'
+  },
+  {
+    id: 'wu-2025-tensor', short: 'Wu et al, Knee Surg Relat Res 2025 (tension gauging)', kind: 'review', year: 2025,
+    citation: 'Wu XD, Zhang Y, Ma Z, Wang Q, Shao H, Yang D, et al. From empirical to analytical: soft-tissue tension gauging in total knee arthroplasty. Knee Surg Relat Res. 2025. doi:10.1186/s43019-025-00287-0. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12487167/'
+  },
+  {
     id: 'mcrae4-hip-hemi', short: 'McRae 4e, ch. 17 (hemiarthroplasty technique)', kind: 'textbook', year: 2024,
     citation: 'Hip fracture: hemiarthroplasty technique. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 17 (Hip), Figures 17.10 and 17.15 to 17.17, pp. 361–366.'
   }

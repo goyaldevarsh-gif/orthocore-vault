@@ -53,6 +53,7 @@ export const scopyInstrumentSet = pack({
   from: 'Randelli ch. 2, 6, 8, 9, 11; DeLee & Drez ch. 11; AANA The Knee ch. 1, 6, 23, 27; AANA The Shoulder ch. 8, 11, 12, 16, 18.',
   refs: ['randelli-2016-ch2', 'randelli-2016-ch6', 'randelli-2016-ch8', 'randelli-2016-ch9', 'randelli-2016-ch11', 'delee-4e-ch11', 'aana-knee-ch23', 'aana-knee-ch27', 'aana-shoulder-ch8', 'aana-shoulder-ch11', 'aana-shoulder-ch12', 'aana-shoulder-ch16', 'aana-shoulder-ch18'],
   verify: [
+    'The switching-stick photograph is from an open paper on a rotator cuff technique, and the cannula photograph (zone-specific cannulas) is from Kim’s knee arthroscopy book. No photograph of the plain smooth cannula was found.',
     'Several source captions name makers (suture punch, rear-entry aimer, pin-and-reamer device). The text here uses generic names only.',
     'The first page on instruments (shavers, burrs, punches, graspers, probes) goes deeper on safe use. This page names every tool and links to it, so figures are not repeated.',
     'Radiofrequency settings are not in our sources and are left out.',
@@ -127,9 +128,18 @@ export const scopyInstrumentSet = pack({
       ['What it is', 'A cannula is a tube that holds a portal open. An obturator or blunt trocar fills the tube while it goes in. A switching stick (Wissinger rod) keeps the track when you change instruments or the scope.', 'DeLee ch. 11 and Randelli ch. 2.'],
       ['How it works', 'The blunt tip pushes tissue aside without cutting. The tube then stays and lets instruments pass without damage.', 'DeLee ch. 11 and AANA Shoulder ch. 16.'],
       ['Use', 'Keep a portal open. Pass sutures. Cannulas can be smooth or threaded, rigid or flexible.', 'Randelli ch. 2.']
-    ], ['delee-4e-ch11', 'randelli-2016-ch2', 'aana-shoulder-ch16'], [
+    ], ['delee-4e-ch11', 'randelli-2016-ch2', 'aana-shoulder-ch16', 'wanitchanont-2025', 'kim-2021-meniscus-bae'], [
+      fig('instr-pmc-switching-stick', 'A switching stick passed through the anterolateral portal to the tear site, with the arthroscope in the posterior portal (right shoulder, beach-chair position).', 'Courtesy: Wanitchanont T, Lertwiram P, Vijittrakarnrung C. Switching stick–guided spinal needle repair technique for small size rotator cuff tear. Arthrosc Tech 2025;14(4):103309, Figure 3. Licence CC BY (open access, PMC12126012).'),
+      fig('instr-kim-cannulas', 'Zone-specific cannulas for inside-out meniscus repair.', 'Courtesy: Bae JH. Meniscal injury and surgical treatment: meniscectomy and meniscus repair. In: Kim JG (ed). Knee Arthroscopy: An Up-to-Date Guide (Springer, 2021), Fig. 6, p. 186.'),
       fig('instr-aana-sh-18-11-blunt-obturator', 'A blunt obturator or trocar retracting the artery out of harm’s way, so that the suprascapular nerve can be seen.', AS(18, 'Plancher KD, Petterson SC', '18-11', '226'))
     ]),
+    tool('leg-holder', 'Leg holder and lateral post (knee)', { file: 'instr-aana-1-10-leg-holders', cap: 'Different types of leg holder and a lateral post. A, a holder for both legs. B, a unilateral holder with the tourniquet inside it. C, a unilateral holder with the tourniquet outside. D, a lateral post.', credit: AK(1, 'Goradia VK', '1-10', '12') }, [
+      ['What it is', 'A padded support that holds the thigh, or a post at the side of the thigh, so the knee can be bent and opened with valgus stress.', 'AANA Knee ch. 1.'],
+      ['How it works', 'A leg holder fixes the thigh. A lateral post is a firm stop for the thigh, and the leg stays free to move.', 'AANA Knee ch. 1.'],
+      ['Use', 'Choose a unilateral holder or a lateral post, and protect the other leg.', 'AANA Knee ch. 1.'],
+      ['Choose', 'Lateral post: quicker set-up, free movement, and a figure-of-4 position. Its drawback is that the leg slides off it with valgus stress, so an assistant presses down on the thigh. Leg holder: the risk is a medial collateral ligament injury from too much valgus stress, and knee flexion is limited.', 'AANA Knee ch. 1.'],
+      ['Watch', 'A holder for the non-operative leg can press on the peroneal nerve at the fibular neck, so pad it.', 'AANA Knee ch. 1.']
+    ], ['aana-knee-ch1'], [link('/topic/scopy-positioning-guide', 'Positioning', 'Knee and shoulder set-up')]),
     tool('needle', 'Spinal needle', { file: 'instr-aana-sh-8-4-spinal-needle', cap: 'Anterior portal set-up. The spinal needle is seen below the coracoid (A) and above the coracoid (B).', credit: AS(8, 'Rush LN, O’Brien MJ, Savoie FH III', '8-4', '87') }, [
       ['What it is', 'A long thin needle used to find the portal from outside.', 'AANA Shoulder ch. 8.'],
       ['How it works', 'You see it inside the joint on the screen, and you choose where the portal is by its line.', 'AANA Shoulder ch. 8.'],

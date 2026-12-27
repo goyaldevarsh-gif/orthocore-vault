@@ -1,8 +1,10 @@
-import { CAMPBELL_HIP_FIG } from '../courtesy';
+import { CAMPBELL_HIP_FIG, EO_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence } from './kit';
 import { tool } from './instr-kit';
 
 const C = CAMPBELL_HIP_FIG;
+const EO = (f: string, pg: string) => EO_FIG(127, f, pg);
+const CEM = (n: string) => `Courtesy: Satalich JR, Lombardo DJ, Newman S, Golladay GJ, Patel NK. Cementation in total hip arthroplasty: history, principles, and technique. EFORT Open Rev 2022;7(11):747–757, Figure ${n}. Licence CC BY-NC 4.0 (open access, PMC9780613).`;
 
 export const thrInstruments = pack({
   id: 'thr-instruments-guide', title: 'THR Instruments: What Each Tool Does and When to Use It', place: 'hipSurgery', updated: '2026-12-27',
@@ -48,8 +50,10 @@ export const thrInstruments = pack({
     ['Using a long screw in the front-upper acetabular quadrant', 'The tip lies against the external iliac artery and vein.', 'Use the back-upper quadrant for screws, with the quadrant lines from the ASIS.']
   ],
   from: 'Campbell’s Operative Orthopaedics ch. 3, Arthroplasty of the Hip.',
-  refs: ['campbell-2021-ch3'],
+  refs: ['campbell-2021-ch3', 'varshney-2016', 'satalich-2022'],
   verify: [
+    'The cement-tool and cup-holder photographs come from an open review under a non-commercial licence (CC BY-NC). The retractor, Hohmann and Gigli photographs come from Varshney, Essential Orthopedics ch. 127.',
+    'No photograph was found of the acetabular screw drill guide or depth gauge. Campbell Fig. 3.46 only draws the safe screw quadrants. This tool is left without a picture.',
     'Campbell’s captions name makers for some instruments. The pages here use generic names only.',
     'Our copy of Campbell gives no cup angle numbers in the text we used for this page, so none are given here. See the cup page for positioning.',
     'The picture of the reamer, broach and trial are redrawn by the book from one maker. The same steps apply to other systems.'
@@ -72,8 +76,10 @@ export const thrInstruments = pack({
       ['How it works', 'Placed on bone around the socket or femur, they hold tissue by levering against the pelvis.', 'Campbell ch. 3.'],
       ['Use', 'Take care not to trap the sciatic nerve under the retractor behind.', 'Campbell ch. 3, Technique 3.2.'],
       ['Choose', 'Long-handled, angled and lighted instruments help in small incisions.', 'Campbell ch. 3, Fig. 3.69.']
-    ], ['campbell-2021-ch3'], [
+    ], ['campbell-2021-ch3', 'varshney-2016'], [
       fig('instr-camp-3-69b-lighted-retractor', 'Lighted retractor (fibre-optic), part B of the same figure.', C('3.69B', '226')),
+      fig('instr-eo-127-111-charnley-retractor', 'Charnley’s hip retractor: a self-retaining retractor used for hip surgery.', EO('111', '1961')),
+      fig('instr-eo-127-38-hohmann', 'A Hohmann retractor.', EO('38', '1948')),
       link('/topic/thr-approaches-guide', 'Approaches', 'Where each retractor goes')
     ]),
     tool('leg-length', 'Leg-length and offset device', { file: 'instr-camp-3-44-leg-length', cap: 'Device for intraoperative leg-length measurement. A sharp pin is placed in the pelvis above the acetabulum or in the iliac crest, and measurements are made at a fixed point on the greater trochanter.', credit: C('3.44', '208') }, [
@@ -93,8 +99,9 @@ export const thrInstruments = pack({
       ['How it works', 'A rod on the positioning device is oriented parallel or perpendicular to the floor, which gives a known angle if the table is level and the patient is in true lateral.', 'Campbell ch. 3, Technique 3.3.'],
       ['Use', 'Expose the acetabulum circumferentially, remove redundant soft tissue, attach the cup to the device and impact.', 'Campbell ch. 3, Technique 3.3.'],
       ['Watch', 'Know how your system orients the socket. A tilted table or a rolled pelvis gives a wrong angle.', 'Campbell ch. 3, Technique 3.3.']
-    ], ['campbell-2021-ch3'], [
+    ], ['campbell-2021-ch3', 'satalich-2022'], [
       fig('instr-camp-3-47a-cup-impactor', 'Socket positioning in abduction (A).', C('3.47A', '211')),
+      fig('instr-cem-8-cup-holder', 'Insertion of the cup with a holder. The photograph is from a cemented-cup technique; the holder works in the same way for a press-fit cup.', CEM('8')),
       link('/topic/thr-cup-guide', 'Cup position', 'Safe zones and angles')
     ]),
     tool('liner', 'Liner inserter', { file: 'instr-camp-3-47c-liner-insertion', cap: 'Insertion of the liner into the shell.', credit: C('3.47C', '211') }, [
@@ -106,7 +113,9 @@ export const thrInstruments = pack({
       ['What it is', 'A flexible dam with a handle placed over the socket rim.', 'Campbell ch. 3.'],
       ['How it works', 'It seals the rim so that pressure forces cement into the bone.', 'Campbell ch. 3.'],
       ['Use', 'Cemented sockets only.', 'Campbell ch. 3, Technique 3.4.']
-    ], ['campbell-2021-ch3']),
+    ], ['campbell-2021-ch3', 'satalich-2022'], [
+      fig('instr-cem-4-cement-hole-drill', 'The drill used to make cement holes (anchor holes) in the acetabulum.', CEM('4'))
+    ]),
     tool('box-osteotome', 'Box osteotome', { file: 'instr-camp-3-51-box-osteotome', cap: 'Removal of the remaining lateral edge of the femoral neck and the medial portion of the greater trochanter with a box osteotome.', credit: C('3.51', '214') }, [
       ['What it is', 'A box-shaped chisel.', 'Campbell ch. 3.'],
       ['How it works', 'It opens a lateral path into the canal.', 'Campbell ch. 3.'],
@@ -141,16 +150,22 @@ export const thrInstruments = pack({
       ['What it is', 'A plug that closes the canal, a gun with a long nozzle, and a flexible pressurizing seal.', 'Campbell ch. 3.'],
       ['How it works', 'The plug blocks the canal. The gun fills it from the bottom. The seal over the neck lets you push cement into bone under pressure.', 'Campbell ch. 3, Figs. 3.57 to 3.59.'],
       ['Use', 'Insert the plug, inject retrograde, pressurize, then insert the stem.', 'Campbell ch. 3.']
-    ], ['campbell-2021-ch3'], [
+    ], ['campbell-2021-ch3', 'satalich-2022'], [
       fig('instr-camp-3-57-canal-plug', 'Occlusion of the medullary canal with a plastic plug with thin flexible flanges.', C('3.57', '219')),
       fig('instr-camp-3-59-cement-pressurizer', 'Cement pressurization. A flexible pressurizing nozzle is placed over the end of the gun and firm pressure is applied as more cement is injected.', C('3.59', '220')),
+      fig('instr-cem-12-canal-brush', 'Mechanical cleaning of the femoral canal with a manual brush (left) or a brush-tipped pulsed lavage (right).', CEM('12')),
+      fig('instr-cem-13-restrictor', 'A cement restrictor on its inserter. The depth is marked against a set point on the stem so that a 1.5 to 2 cm cement mantle remains below it.', CEM('13')),
+      fig('instr-cem-14-dry-canal', 'Drying the femoral canal: a sponge with suction, or packing with epinephrine-soaked gauze.', CEM('14')),
+      fig('instr-cem-17-pressurizer', 'Pressurizing the femoral cement: after retrograde insertion with a cement gun, the long nozzle is broken off and a pressurizer seals the top of the canal.', CEM('17')),
       link('/topic/cementing-guide', 'Cementing in full')
     ]),
     tool('gigli', 'Gigli saw and gallbladder clamp (trochanteric osteotomy)', { file: 'instr-camp-3-71-gallbladder-clamp', cap: 'A gallbladder clamp is inserted into the joint and pushed through the capsule behind the gluteus medius insertion to grasp a Gigli saw.', credit: C('3.71', '229') }, [
       ['What it is', 'A flexible wire saw and a long curved clamp.', 'Campbell ch. 3.'],
       ['How it works', 'The clamp is passed around the neck and pulls the wire saw through.', 'Campbell ch. 3.'],
       ['Use', 'For a trochanteric osteotomy.', 'Campbell ch. 3.']
-    ], ['campbell-2021-ch3']),
+    ], ['campbell-2021-ch3', 'varshney-2016'], [
+      fig('instr-eo-127-67-gigli', 'Gigli saw wires with T-handles.', EO('67', '1952'))
+    ]),
     { id: 'revision', title: 'Revision tools: extractors, osteotomes, ultrasonic and cup removal', refs: ['campbell-2021-ch3'], blocks: [
       fig('instr-camp-3-147-moreland-extractor', 'Femoral component extractor.', C('3.147', '290'))
     ], more: [
