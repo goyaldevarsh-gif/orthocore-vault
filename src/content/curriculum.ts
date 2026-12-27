@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -308,6 +308,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-compartment', 'Acute compartment syndrome', 'Recognise, split, fasciotomy', 'trauma-compartment-guide'],
       ['trauma-t-open', 'Open fracture: the first hours', 'Antibiotics, debridement, cover', 'trauma-open-fracture-guide']
     ]),
+    cat('trauma-reduction', 'Dislocations and reduction', [
+      ['trauma-t-dislo-rules', 'Dislocated joint: common rules of reduction', 'Look, sedate, reduce, recheck; which joint page to open', 'trauma-dislocation-reduction-guide']
+    ]),
     cat('trauma-duty', 'On call', [
       ['trauma-t-oncall', 'On call in casualty: quick sequence and where to look', 'First 10 minutes, which page for which call', 'trauma-on-call-guide']
     ]),
@@ -442,7 +445,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-ot-landmarks', 'Mark the landmarks: why, what and how', 'Side and level marking, incision over the bone path, C-arm and cable check, spine level', 'trauma-ot-landmarks-guide']
     ]),
     cat('trauma-ot-stability', 'Stability and Implant Choice', [
-      ['trauma-t-fix-stability', 'Fixation principles: stability, reduction, which implant', 'Absolute and relative stability, moment arm, strain, implant choice table', 'trauma-fixation-stability-guide']
+      ['trauma-t-fix-stability', 'Fixation principles: stability, reduction, which implant', 'Absolute and relative stability, moment arm, strain, implant choice table', 'trauma-fixation-stability-guide'],
+      ['trauma-t-fix-bysite', 'Which implant for which fracture, by site', 'Table by region with the page for each', 'trauma-implant-by-fracture-guide']
     ]),
     cat('trauma-ot-screwplate', 'Screws and Plates', [
       ['trauma-t-fix-screws', 'Screws: types, sizes, lag screw steps', 'Cortical and cancellous, Table 5.1, seven steps', 'trauma-fixation-screws-guide'],
@@ -876,10 +880,22 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rad-t-foot-angles', 'Foot angles: Boehler, pitch, hallux valgus, IMA, DMAA', 'Calcaneus, arch and forefoot angles in one place', 'rad-foot-angles-guide']
     ])
   ] }
+  ,{ id: 'opd-common', group: 'opd', no: '01', title: 'OPD Common Conditions', icon: 'Stethoscope', categories: [
+    cat('opd-spine', 'Back, leg and neck pain', [
+      ['opd-t-back', 'Low back pain, sciatica and walking leg pain', 'Red flags, root, NICE do-nots, disc against stenosis', 'opd-back-leg-pain-guide'],
+      ['opd-t-neck', 'Neck and arm pain: radiculopathy or myelopathy', 'Root table, myelopathic hand, who needs decompression', 'opd-neck-arm-pain-guide']
+    ]),
+    cat('opd-shoulder', 'Shoulder', [
+      ['opd-t-frozen', 'Frozen shoulder: say it settles, then choose', 'Phases, what else it can be, injection and physiotherapy, UK FROST', 'opd-frozen-shoulder-guide']
+    ]),
+    cat('opd-child', 'Children’s hip', [
+      ['opd-t-childhip', 'The child’s hip: DDH, Perthes, SCFE, septic arthritis', 'Age tells the diagnosis, what cannot wait, traps', 'opd-child-hip-emergencies-guide']
+    ])
+  ] }
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }

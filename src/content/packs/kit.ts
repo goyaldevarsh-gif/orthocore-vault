@@ -110,6 +110,10 @@ const PLACE = {
   traumaElbow: ['Upper Limb Fractures / Elbow', 'Trauma'],
   traumaHumerus: ['Upper Limb Fractures / Shoulder girdle and humerus', 'Trauma'],
   traumaLimb: ['Casualty and Emergency / Limb-threatening injuries', 'Trauma'],
+  opdSpine: ['OPD Common Conditions / Back, leg and neck pain', 'Opd'],
+  opdShoulder: ['OPD Common Conditions / Shoulder', 'Opd'],
+  opdChild: ['OPD Common Conditions / Children’s hip', 'Opd'],
+  traumaReduction: ['Casualty and Emergency / Dislocations and reduction', 'Trauma'],
   sportsHealing: ['Injury Core / Load and tissue healing', 'Sports'],
   sportsMuscle: ['Injury Core / Muscle', 'Sports'],
   sportsTendon: ['Injury Core / Tendon', 'Sports'],
@@ -218,7 +222,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

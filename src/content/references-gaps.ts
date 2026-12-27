@@ -21,5 +21,9 @@ export const GAP_REFS: Reference[] = [
   {
     id: 'eo-ch53-shoulder', short: 'Varshney, Essential Orthopedics (2016), ch. 53 (osteoarthritis of the shoulder joint)', kind: 'textbook', year: 2016,
     citation: 'Osteoarthritis of shoulder joint. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 53.'
+  },
+  {
+    id: 'sootp-2e', short: 'Staying Out of Trouble in Pediatric Orthopaedics, 2e', kind: 'textbook', year: 2021,
+    citation: 'Flynn JM, ed. Staying Out of Trouble in Pediatric Orthopaedics. 2nd ed. Philadelphia: Wolters Kluwer. Chapters 3 (growth), 24 (DDH), 25 (Perthes, SCFE, septic arthritis), 26 (adolescent hip).'
   }
 ];
