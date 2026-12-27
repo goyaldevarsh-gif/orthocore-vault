@@ -27,7 +27,7 @@ export const dislocationReduction = pack({
     ['Knee dislocation with an absent pulse: emergency exploration.', 'McRae ch. 19 and ch. 3.'],
     ['Skin tenting, dimple sign or open wound over the joint: do not wait.', 'McRae ch. 19 (dimple sign: irreducible knee); talus and subtalar pages.']
   ],
-  numbers: ['Hip: CT after reduction', 'Shoulder: sling 2 weeks (anterior)', 'Elbow: backslab at 90°', 'Knee: splint about 30°'],
+  numbers: ['Hip: CT after reduction', 'Elbow: backslab at 90°', 'Knee: splint about 30°'],
   key: [
     ['Reduce early. The longer a joint stays out, the harder it is to reduce and the worse for skin, cartilage and nerve.', 'Joint pages.'],
     ['Pulses and nerves before and after. The check is part of the reduction, not an extra.', 'Joint pages.'],
@@ -131,7 +131,7 @@ export const implantBySite = pack({
     ['Where McRae and the Handbook differ, both are on the fracture page.', 'Fracture pages (cross-check parts).'],
     ['Distal radius: McRae says no technique is clearly best, so use the pattern.', 'McRae ch. 12.']
   ],
-  numbers: ['DHS: tip-apex under 25 mm', 'Hip arthroplasty: cemented stem preferred', 'Plateau: gap over 2 mm: operate', 'Posterior malleolus over 25%: fix'],
+  numbers: ['DHS: tip-apex under 25 mm', 'Plateau: gap over 2 mm: operate', 'Posterior malleolus over 25%: fix'],
   key: [
     ['A table is a starting point. The fracture page has the reason and the exceptions.', 'Fracture pages.'],
     ['Surgeon preference and local kit matter. Some tables simply say that either is acceptable.', 'Rockwood, olecranon.']

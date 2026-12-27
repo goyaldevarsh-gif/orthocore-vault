@@ -28,7 +28,7 @@ export const revisionBoneLoss = pack({
     ['Grafts can fail by nonunion, resorption, infection, disease transmission, fracture or size mismatch; allograft results in revision TKA are unpredictable.', 'Ch. 2.'],
     ['Metal augments carry a risk of fretting, radiolucent lines and corrosion.', 'Ch. 2.']
   ],
-  numbers: ['Cement alone: under 5 mm', 'Augment: up to 10 mm, uncontained', 'Poly 10 to 15 mm', 'Zone fixation: 2 or more'],
+  numbers: ['Cement alone: under 5 mm', 'Augment: up to 10 mm, uncontained', 'Fixation: 2 or more zones'],
   key: [
     ['Bone loss is always greater than the preoperative radiographs indicate.', 'Ch. 2.'],
     ['Cement alone is for small defects. Larger defects risk thermal necrosis and loosening.', 'Ch. 2.'],
