@@ -19,6 +19,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'gaps-1227d', date: '2026-12-27', kind: 'New topic', title: 'Revision bone loss: which filler', text: 'Cement, graft, augment, cone, sleeve or megaprosthesis by AORI type in the knee, and stem choice by Paprosky type in the femur.', topic: 'revision-bone-loss-fillers-guide' },
   { id: 'gaps-1227c', date: '2026-12-27', kind: 'New topic', title: 'Dislocation rules, implant table, new OPD section', text: 'One page of rules common to every dislocation reduction, a table of which implant for which fracture by site, and a new OPD section: back pain and sciatica, neck and arm pain, frozen shoulder, and the child’s hip (DDH, Perthes, SCFE, septic).', topic: 'opd-back-leg-pain-guide' },
   { id: 'gaps-1227b', date: '2026-12-27', kind: 'New topic', title: 'Shoulder replacement; the knee that is still not right', text: 'A page on anatomic, hemi and reverse shoulder replacement (which one, what the reverse needs, complications) with figures, and a decision page for the knee that is unstable, stiff, painful or hot after ACL or meniscus surgery.', topic: 'shoulder-arthroplasty-guide' },
   { id: 'gaps-1227a', date: '2026-12-27', kind: 'New topic', title: 'Hip, elbow and ankle arthroscopy', text: 'Three new pages from DeLee & Drez: who to scope, set-up and traction, portals with the nerves at risk, how to survey the joint, and complications. 14 figures.', topic: 'scopy-hip-arthroscopy-guide' },

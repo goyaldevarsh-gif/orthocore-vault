@@ -5,11 +5,11 @@ import { statusOf } from '../lib/progress';
 
 describe('master curriculum', () => {
   it('has three arthroplasty sections with 87 topics and the arthroscopy section', () => {
-    expect(CURRICULUM.filter((s) => s.group !== 'trauma' && s.group !== 'sports' && s.group !== 'rehab' && s.group !== 'metabolic' && s.group !== 'infection' && s.group !== 'radiology' && s.group !== 'opd').map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 25], ['hip', 26], ['common', 36], ['shoulder-arth', 1], ['scopy-common', 10], ['scopy-knee', 48], ['scopy-shoulder', 35], ['scopy-other', 3]]);
-    expect(PLACES.filter((p) => p.section.group !== 'trauma' && p.section.group !== 'sports' && p.section.group !== 'rehab' && p.section.group !== 'metabolic' && p.section.group !== 'infection' && p.section.group !== 'radiology' && p.section.group !== 'opd').length).toBe(184);
+    expect(CURRICULUM.filter((s) => s.group !== 'trauma' && s.group !== 'sports' && s.group !== 'rehab' && s.group !== 'metabolic' && s.group !== 'infection' && s.group !== 'radiology' && s.group !== 'opd').map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 25], ['hip', 26], ['common', 37], ['shoulder-arth', 1], ['scopy-common', 10], ['scopy-knee', 48], ['scopy-shoulder', 35], ['scopy-other', 3]]);
+    expect(PLACES.filter((p) => p.section.group !== 'trauma' && p.section.group !== 'sports' && p.section.group !== 'rehab' && p.section.group !== 'metabolic' && p.section.group !== 'infection' && p.section.group !== 'radiology' && p.section.group !== 'opd').length).toBe(185);
     const arthro = PLACES.filter((p) => p.section.group === 'arthroplasty');
     const at = (n: number) => arthro[n - 1].topic.id;
-    expect([at(13), at(26), at(52), at(68), at(87)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'adv-old-infection']);
+    expect([at(13), at(26), at(52), at(68), at(88)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'adv-old-infection']);
   });
   it('uses every id once, and no topic id clashes with a page', () => {
     const ids = [...CURRICULUM.flatMap((s) => [s.id, ...s.categories.map((c) => c.id)]), ...PLACES.map((p) => p.topic.id)];
