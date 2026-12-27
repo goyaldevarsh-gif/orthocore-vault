@@ -106,3 +106,13 @@ Common: numbers checked by flat text (knee books plus Campbell hip, Measurements
 34 THR stem: Changed: wording (posterior and lateral entry point).
 35 Offset, leg length, centre: no unmatched numbers; verify[] already lists the debated nerve limits. Changed: nothing needed beyond sweep.
 NEXT RUN: topic 36 (THR stability).
+
+## Day 2, 7 PM slot (2026-12-27): topics 36 to 40
+Phone 320/375: 0 overflow, 0 broken images. 5 search rows added. Wording swept to anterior/posterior and posterior pelvic tilt.
+36 THR stability: 38 mm head (Campbell), 45 deg internal rotation at 90 deg flexion (Campbell) matched. Changed: neurological line corrected after reading the review (O'Driscoll 2023, 36,251 hips, 45 studies): cerebral palsy 10.6%, Parkinson 1.6 to 8.3%, polio 5.1% (earlier text said "up to 10.6%" for all four). Aliases (jumping distance, cerebral palsy, Parkinson).
+37 Cemented or cementless: no unmatched numbers. Changed: nothing needed.
+38 Bearings: wear 0.003-0.05 mm/yr and cup thickness 5 mm (Campbell) matched. Changed: aliases (trunnionosis, taper corrosion). Open: 36 mm head in 46 mm cup is an example (in verify[]).
+39 Spinopelvic: 0.8% in 2081 hips, 5 years confirmed in the Vigdorchik 2021 abstract. Removed "1.6% / 2.7% / 4.6% by fused levels": not found in the books or the abstract. verify[] updated. Changed: pelvic tilt wording, aliases. Open: source for dislocation rate by number of fused levels.
+40 Special hips: 40 mm or less cup and 22 mm head (Campbell) matched. Removed "1 cm higher, no loosening in one series" (not in Campbell); replaced by Campbell's statement on high hip centre. Changed: wording, aliases. Fine: 19 figures.
+Open for 36 to 40: figure counts are low on 36 (4), 37 (3), 38 (4).
+NEXT RUN: topic 41 (THR intraoperative troubleshooting).
