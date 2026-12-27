@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, remember, s
 export const kneeImplantFailure = pack({
   id: 'knee-implant-failure-guide', title: 'Knee Implant Wear and Loosening', place: 'kneeAfter', updated: '2026-12-23',
   summary: 'Why a good knee fails after years: plastic dust, bone holes, loose parts and broken parts, and what to do for each',
-  aliases: ['polyethylene wear', 'osteolysis', 'aseptic loosening', 'backside wear', 'post fracture', 'metallosis', 'tibial tray fracture', 'delamination', 'oxidation', 'liner exchange', 'insert exchange', 'why do knees fail'],
+  aliases: ['polyethylene wear knee', 'osteolysis knee', 'aseptic loosening knee', 'polyethylene wear', 'osteolysis', 'aseptic loosening', 'backside wear', 'post fracture', 'metallosis', 'tibial tray fracture', 'delamination', 'oxidation', 'liner exchange', 'insert exchange', 'why do knees fail'],
   badges: ['Insall & Scott', 'Campbell'],
   basis: 'Insall & Scott 6th ed. ch. 13, 169, 171 · Campbell (2021) ch. 7',
   tagline: 'Plastic makes dust. Dust eats bone. Metal gets loose.',
@@ -45,17 +45,17 @@ export const kneeImplantFailure = pack({
   parts: [
     { id: 'wear', title: 'Wear: how plastic becomes dust', refs: ['insall-6e-ch169', 'campbell-2021-ch7'], blocks: [
       p('The knee does not only roll. It also slides and turns. Sliding under load tears small flakes out of the plastic.'),
-      quickFig('insall-169-21', 'Five years after surgery. The inner gap is gone: metal touches metal.', INSALL('169.21', '1877')),
+      quickFig('insall-169-21', 'Five years after surgery. The medial gap is gone: metal touches metal.', INSALL('169.21', '1877')),
       table('What makes it worse?', ['Factor', 'Why'], [
         ['Thin plastic', 'High stress inside, cracks below the surface'],
         ['Bow or knock knee', 'All load on one side'],
         ['Loose or flat insert', 'Femur slides like on ice'],
         ['Loose cement bits', 'Work like sandpaper'],
         ['Sterilised with gamma rays in air', 'Oxygen makes the plastic brittle, even on the shelf'],
-        ['Rough tray under the insert', 'The back side of the insert wears too'],
+        ['Rough tray under the insert', 'The posterior side of the insert wears too'],
         ['Heavy, young, active', 'More steps, more load']
       ], 'Insall & Scott ch. 169, pp. 1874–1879; Campbell ch. 7, pp. 420–423.'),
-      fig('insall-173-2', 'Tray in varus. The inner plastic is worn through and broken.', INSALL('173.2', '1929')),
+      fig('insall-173-2', 'Tray in varus. The medial polyethylene is worn through and broken.', INSALL('173.2', '1929')),
       facts(
         ['Better plastic and a polished tray brought osteolysis down from 24% to 2% in one design.', 'Less oxygen in the plastic, less rubbing below (Collier).'],
         ['Metal-backed patella: avoid.', 'The plastic over the metal is thin, wears through, and metal rubs on metal.']
@@ -74,20 +74,20 @@ export const kneeImplantFailure = pack({
         ['Screw holes in the tray', 'Look along the screws', 'They are a road for dust.']
       ], 'Insall & Scott ch. 169, pp. 1875–1876, and ch. 171, p. 1897.'),
       facts(
-        ['The tibia shows it more than the femur.', 'Gravity, body weight on the inner side, and the femoral metal hides its own holes.'],
+        ['The tibia shows it more than the femur.', 'Gravity, body weight on the medial side, and the femoral metal hides its own holes.'],
         ['The knee has less osteolysis than the hip.', 'Knee flakes are bigger, and big flakes irritate the cells less.'],
-        ['Oblique view of the back of the femur helps.', 'It shows bone that the metal box hides.']
+        ['Oblique view of the posterior femur helps.', 'It shows bone that the metal box hides.']
       ),
       fig('campbell-7-98', 'A, holes in femur and patella. B, after revision with porous metal.', CAMPBELL('7.98', '476'))
     ] },
     { id: 'loose', title: 'Loosening', refs: ['insall-6e-ch169', 'campbell-2021-ch7', 'insall-6e-ch13'], blocks: [
       p('Typical story: the first steps hurt, then it gets better. The loose part settles into its bed, and moves again after rest.'),
       table('How each part gets loose', ['Part', 'Moves to', 'Usual reason'], [
-        ['Tibia', 'Varus, sinks on the inner side', 'Varus cut, soft bone, heavy patient'],
+        ['Tibia', 'Varus, sinks on the medial side', 'Varus cut, soft bone, heavy patient'],
         ['Femur', 'Bends forward into flexion', 'Poor bone or cement at the back'],
         ['Patella', 'Tilts, breaks off', 'Fracture, dead bone, bad tracking']
       ], 'Insall & Scott ch. 169, pp. 1870–1874.'),
-      quickFig('insall-169-13', 'Tray put in slight varus. After 5 years the inner bone has collapsed.', INSALL('169.13', '1871')),
+      quickFig('insall-169-13', 'Tray put in slight varus. After 5 years the medial bone has collapsed.', INSALL('169.13', '1871')),
       fig('campbell-7-86', 'Loose femur, seen from the side.', CAMPBELL('7.86', '471')),
       ifthen('How sure are you?', [
         ['Line under 2 mm, not growing', 'Not loose'],
@@ -104,7 +104,7 @@ export const kneeImplantFailure = pack({
         ['Patellar button', 'Thin plastic, pegs shear off', 'Clicks, loose piece on film'],
         ['Hinge', 'High load in a stiff link', 'Pain and new deformity']
       ], 'Insall & Scott ch. 169, pp. 1876–1877.'),
-      facts(['Femur bent up plus too much slope: the post is hit from the front.', 'Already in a neutral position the parts sit about 10 degrees hyperextended against each other.']),
+      facts(['Femur bent up plus too much slope: the post is hit from the anterior side.', 'Already in a neutral position the parts sit about 10 degrees hyperextended against each other.']),
       warn('Broken metal scratches everything. Do not wait for months.')
     ] },
     { id: 'revise', title: 'When and how to revise', refs: ['insall-6e-ch171', 'campbell-2021-ch7'], blocks: [

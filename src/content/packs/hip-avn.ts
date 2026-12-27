@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec,
 export const hipAVN = pack({
   id: 'hip-avn', title: 'Osteonecrosis of the Femoral Head (AVN)', place: 'hipBasics', updated: '2026-12-23',
   summary: 'The young patient with groin pain and a normal X-ray: who to suspect, how to stage, when to save the head and when to replace it',
-  aliases: ['AVN', 'avascular necrosis', 'osteonecrosis', 'ONFH', 'femoral head necrosis', 'AVN hip', 'ARCO staging', 'Ficat', 'crescent sign', 'core decompression', 'vascularised fibular graft', 'steroid induced AVN', 'alcohol induced AVN', 'sickle cell hip', 'subchondral fracture', 'double line sign'],
+  aliases: ['crescent sign', 'femoral head necrosis staging', 'AVN', 'avascular necrosis', 'osteonecrosis', 'ONFH', 'femoral head necrosis', 'AVN hip', 'ARCO staging', 'Ficat', 'crescent sign', 'core decompression', 'vascularised fibular graft', 'steroid induced AVN', 'alcohol induced AVN', 'sickle cell hip', 'subchondral fracture', 'double line sign'],
   badges: ['ARCO/AAOS 2026', 'Apley', 'Campbell'],
   basis: 'ARCO guideline (2026, endorsed by AAOS) · ARCO staging 2019 · Apley 10th ed. ch. 6 and 19 · Campbell ch. 3',
   tagline: 'The race is against collapse. Before the crack you may save the head. After it you usually replace the hip.',
@@ -82,7 +82,7 @@ export const hipAVN = pack({
         ['Is the pain from the necrosis?', 'Look for marrow oedema on MRI', 'ARCO calls it a better guide than joint fluid.']
       ], 'ARCO/AAOS 2026.'),
       fig('apley-6-5-avn-xrays', 'X-ray in three acts. (a) The crescent: a crack under the surface. (b) A dense band, but the head is still round. (c) Collapse.', APLEY('6.5', '110')),
-      pearl('Ask for a lateral film too. The crescent often shows first in the front part of the head, and the AP can miss it.')
+      pearl('Ask for a lateral film too. The crescent often shows first in the anterior part of the head, and the AP can miss it.')
     ] },
     { id: 'stage', title: 'Stage it', blocks: [
       table('ARCO, revised in 2019', ['Stage', 'X-ray', 'In one word'], [

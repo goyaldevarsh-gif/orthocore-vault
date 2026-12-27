@@ -10,11 +10,11 @@ export const thrCup = pack({
   tagline: 'First reamer in, to the floor. All others in the direction of the face. Stop at bleeding bone. Then follow the ligament.',
   stats: [
     ['40–45°', 'Inclination', 'op', 'Too flat: the neck hits the rim in flexion. Too steep: the head sits on the edge, wears it and slips out.'],
-    ['10–20°', 'Anteversion', 'op', 'Too little: the hip goes out backwards. Too much: it goes out in front. Add the stem to it.'],
+    ['10–20°', 'Anteversion', 'op', 'Too little: the hip goes out posteriorly. Too much: it goes out anteriorly. Add the stem to it.'],
     ['1–2 mm', 'Cup larger than the last reamer', 'info', 'The bone grips the cup. Much more, and the cup does not go down or the rim cracks.'],
-    ['Top and back', 'The only safe quadrant for long screws', 'danger', 'Under the front half lie the external iliac vein and the obturator vessels.']
+    ['Top and back', 'The only safe quadrant for long screws', 'danger', 'Under the anterior half lie the external iliac vein and the obturator vessels.']
   ],
-  look: ['Transverse ligament at the bottom, front and back walls, the notch under the fat.', 'Bleeding bone, not white bone, not pink soft bone.'],
+  look: ['Transverse ligament at the bottom, anterior and posterior walls, the notch under the fat.', 'Bleeding bone, not white bone, not pink soft bone.'],
   act: [
     ['Clear the notch until you see the true floor.', 'A medial osteophyte hides it. If you do not find it, the cup sits too far out.'],
     ['Pull the femur well forward before you ream.', 'A femur in the way pushes the reamer backwards and it eats the posterior column.'],
@@ -31,12 +31,12 @@ export const thrCup = pack({
     ['Enough means: no cartilage, bleeding bone all around, and a half ball.', 'Keep the hard plate under the cartilage. It carries the cup.'],
     ['The transverse ligament is the patient’s own guide.', 'Put the face of the cup parallel to it and just inside it.'],
     ['The safe zone is a start, not a guarantee.', 'Hips inside it dislocate too. The spine moves the pelvis, and the stem adds its own angle.'],
-    ['After the cup is in, take off every bone that stands out in front and below.', 'The neck hits it in flexion and levers the head out at the back.']
+    ['After the cup is in, take off every bone that stands out anteriorly and inferiorly.', 'The neck hits it in flexion and levers the head out posteriorly.']
   ],
   glance: [
     sequence('Eight moves', 'See all around', 'Labrum off', 'Fat out, find the floor', 'Small reamer inward', 'Bigger reamers, cup direction', 'Trial', 'Impact', 'Osteophytes off'),
-    cards('Four quadrants for screws', ['CheckCircle2', 'Top back', 'Safe. Longest screws.', 'ok'], ['CircleCheck', 'Bottom back', 'Shorter screws. Mind the sciatic nerve.', 'warn'], ['CircleX', 'Top front', 'External iliac vein.', 'danger'], ['CircleX', 'Bottom front', 'Obturator vessels and nerve.', 'danger']),
-    dodont(['Ream inward first', 'Keep the hard bone plate', 'Look through the holes: is it seated?'], ['Ream away the back wall', 'Trust the guide if the pelvis moved', 'Leave the front osteophyte'])
+    cards('Four quadrants for screws', ['CheckCircle2', 'Posterosuperior', 'Safe. Longest screws.', 'ok'], ['CircleCheck', 'Posteroinferior', 'Shorter screws. Mind the sciatic nerve.', 'warn'], ['CircleX', 'Anterosuperior', 'External iliac vein.', 'danger'], ['CircleX', 'Anteroinferior', 'Obturator vessels and nerve.', 'danger']),
+    dodont(['Ream inward first', 'Keep the hard bone plate', 'Look through the holes: is it seated?'], ['Ream away the posterior wall', 'Trust the guide if the pelvis moved', 'Leave the front osteophyte'])
   ],
   mistakes: [
     ['Reaming only in the direction of the face from the start', 'The cup sits too far out and hangs on osteophytes.', 'First find the floor of the notch. The first reamer goes inward.'],
@@ -57,10 +57,10 @@ export const thrCup = pack({
     { id: 'see', title: 'See it first', blocks: [
       p('A cup in the wrong place usually begins with a poor view. Spend five minutes here.'),
       how(
-        ['Bring the femur forward and hold it there', 'Front retractor on the rim, between bone and psoas.', 'If you cannot move the femur, release the front capsule. Do not pull harder.'],
-        ['Second retractor under the transverse ligament', 'Third behind, over a sponge, on the back wall.', 'Now you see the whole circle.'],
+        ['Bring the femur forward and hold it there', 'Anterior retractor on the rim, between bone and psoas.', 'If you cannot move the femur, release the anterior capsule. Do not pull harder.'],
+        ['Second retractor under the transverse ligament', 'Third posteriorly, over a sponge, on the posterior wall.', 'Now you see the whole circle.'],
         ['Cut the labrum off', 'Keep the knife inside the socket.', 'Outside the rim lie nerve and vessels.'],
-        ['Take the rim osteophytes that hide the true rim', 'Front, back and bottom.', 'You need the real wall to judge size and angle.'],
+        ['Take the rim osteophytes that hide the true rim', 'Anterior, posterior and inferior.', 'You need the real wall to judge size and angle.'],
         ['Clean the fat out of the notch', 'Expect a small bleeding from the obturator branch.', 'Under this fat is the true floor.'],
         ['No floor? Then an osteophyte is covering it', 'Remove it with a curved osteotome and gouge.', 'This is the step that beginners miss in a worn hip.']
       ),
@@ -84,7 +84,7 @@ export const thrCup = pack({
         ['Bone', 'Many small bleeding points on a hard plate', 'Soft red bone everywhere: too deep'],
         ['Rim', 'Reamer cuts all around, up to the rim', 'Cuts only the top or the back: wrong direction'],
         ['Shape', 'Half ball. The trial cup sits and holds', 'Trial rocks: ream again in the same line'],
-        ['Walls', 'Front and back equally thick', 'Back wall thin: you pushed backwards']
+        ['Walls', 'Anterior and posterior walls equally thick', 'Posterior wall thin: you pushed posteriorly']
       ], 'Campbell ch. 3, pp. 209–210. The right column is our summary.'),
       p('Cysts: scoop them out and fill them with bone from the head.'),
       link('/topic/thr-special-hips-guide', 'Protrusio: where the cup should sit'),
@@ -99,7 +99,7 @@ export const thrCup = pack({
       how(
         ['Check the patient', 'Both anterior superior iliac spine in one vertical line?', 'Pulling the femur forward rolls the pelvis. In the side position the pelvis also bends forward by up to 35 degrees.'],
         ['Look at the ligament', 'Face of the cup parallel to it and just inside it.', 'It moves with the pelvis, so it is right even when the patient is not.'],
-        ['Look at the walls', 'The cup is covered at the top and back. A little metal may show at the top.', 'If the front edge stands out over the bone, the psoas will rub on it.'],
+        ['Look at the walls', 'The cup is covered at the posterosuperior. A little metal may show at the top.', 'If the anterior edge stands out over the bone, the psoas will rub on it.'],
         ['Look at the guide', '40 to 45 degrees to the floor, 10 to 20 degrees forward.', 'The guide is the last check, not the first.'],
         ['Think of the stem', 'Cup and stem together: about 35 degrees. 25 to 50 is accepted.', 'If the stem has little anteversion, the cup needs more.']
       ),
@@ -132,8 +132,8 @@ export const thrCup = pack({
         ['Clear the field', 'No soft tissue between cup and bone.', 'A caught flap stops the cup and stops bone growth.'],
         ['Hit in line, and listen', 'The sound changes when it is down.', 'Then look through the holes: is there a gap to the floor?'],
         ['Test it', 'Push and turn the handle. Cup and pelvis must move as one.', 'If it moves, it will not grow in.'],
-        ['Screws, if needed', 'Top and back. Drill, measure, feel with a finger in the sciatic notch.', 'A screw that is too long at the back can touch the nerve or the gluteal vessels.'],
-        ['Take off the osteophytes, front and bottom', 'Walk around the rim like a clock.', 'This is what the neck hits.'],
+        ['Screws, if needed', 'Posterosuperior. Drill, measure, feel with a finger in the sciatic notch.', 'A screw that is too long posteriorly can touch the nerve or the gluteal vessels.'],
+        ['Take off the osteophytes, anterior and inferior', 'Walk around the rim like a clock.', 'This is what the neck hits.'],
         ['Liner: dry, clean and seated all around', 'Test it with an instrument.', 'A thread or a piece of tissue under the edge makes it come out later.']
       ),
       fig('camp-hip-3-46-quadrants', 'The four quadrants. Line A runs from the anterior superior iliac spine through the centre. Line B crosses it at a right angle.', CAMPBELL('3.46', '210')),
@@ -147,7 +147,7 @@ export const thrCup = pack({
       otTips('Campbell ch. 3, pp. 208–212. The first and the last tip are ours.',
         ['Look again after three blows', 'The cup can tilt while you hit it. Check ligament and handle before you go on.'],
         ['Trial liner first', 'Decide on a raised rim or an offset liner only after the trial reduction.'],
-        ['A raised rim goes at the back and top', 'But test that the neck does not hit it. If it does, turn it or take a flat one.'],
+        ['A raised rim goes at the posterosuperior', 'But test that the neck does not hit it. If it does, turn it or take a flat one.'],
         ['Photograph with your eyes', 'Before you leave the socket: ligament, walls, osteophytes, liner edge.'])
     ] },
     { id: 'choose', title: 'Which cup and liner?', blocks: [
@@ -170,7 +170,7 @@ export const thrCup = pack({
         ['Learn the locking mechanism of your system before the operation.', 'A liner that is not locked comes out weeks later.']
       ),
       pearl('Ask the company person one question before scrubbing: which head sizes fit into which shell? This is where the plan most often fails.'),
-      remember(['IN first, then OUT', 'First reamer inward, later reamers in the direction of the face.'], ['TAL tells', 'Parallel to the ligament, just inside it.'], ['FRONT is forbidden', 'No screws in the front half.']),
+      remember(['IN first, then OUT', 'First reamer inward, later reamers in the direction of the face.'], ['TAL tells', 'Parallel to the ligament, just inside it.'], ['ANTERIOR is forbidden', 'No screws in the anterior half.']),
       link('/topic/cementing-guide', 'Cement the cup', 'Step by step'),
       link('/topic/thr-bearings-guide', 'Bearings', 'Plastic, ceramic and metal'),
       link('/topic/thr-stability-guide', 'Stability', 'Cup and stem together'),

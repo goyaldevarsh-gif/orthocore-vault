@@ -91,7 +91,7 @@ export const thrOffset = pack({
         ['Short and loose', 'Longer neck', 'Both are corrected by one move.'],
         ['Long and tight', 'Shorter neck, or seat the broach deeper and cut again', 'If only the neck gets shorter, offset is lost too. Cutting deeper keeps it.'],
         ['Long and loose', 'Look at the cup and the offset', 'More neck would only add length.'],
-        ['Hip does not straighten', 'Release the front capsule, or a shorter neck', 'Old flexion contracture.'],
+        ['Hip does not straighten', 'Release the anterior capsule, or a shorter neck', 'Old flexion contracture.'],
         ['Cannot reduce', 'Tight capsule in front? Then a shorter neck', 'Force breaks the femur.']
       ], 'Campbell ch. 3, pp. 216–218 and 258–259.'),
       fig('camp-hip-3-56-trial', 'Trial neck and head sit on the broach. Change it as often as you like.', CAMPBELL('3.56', '217')),

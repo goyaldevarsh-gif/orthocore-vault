@@ -87,3 +87,22 @@ Phone check (320 and 375, Quick and every Detailed part, overflow and broken ima
 19 TKR complications: skin under 4 cm (Insall "small areas <4 cm"), wound still wet 5 to 7 days (Insall 5 days for debridement; over 7 days predicts reoperation) matched. Changed: wording, aliases (gastrocnemius flap, wet wound). Open: only 4 figures; add sourced figures when found.
 20 Postop X-ray: patellar thickness over 26-28 mm (Insall), lucent line 2 mm (Insall and Campbell) matched. Changed: wording (AP view, posterior slope), aliases. Fine: 17 figures. Open: none.
 NEXT RUN: topic 21 (knee implant wear, loosening, osteolysis and failure).
+
+## Day 2, 10 AM slot (2026-12-27): topics 21 to 35
+Common: numbers checked by flat text (knee books plus Campbell hip, Measurements, Apley). Wording swept to anterior/posterior, medial/lateral, superficial/deep (page ids unchanged). Phone 320/375 on all 15: 0 overflow, 0 broken images. 12 search rows added.
+21 Knee implant wear and loosening: 2 mm lucent line (Insall, Campbell) matched. Changed: medial polyethylene wording, aliases. Open: none.
+22 Alignment philosophies: published limits and 93% vs 81% come from cited papers (not in books); already listed in verify[]. Changed: wording. Open: second source.
+23 Mid-flexion instability: native laxity 2.2/5.7/8 deg, +64% and +111%, 7.2 mm at 140, 3.8 mm at 85 all matched Insall ch.154. Removed "+31% per millimetre / 25% at 60" (not in book); replaced by sourced +95% at 60 deg. Changed: wording. Open: none.
+24 UKA: title now Unicompartmental Knee Arthroplasty. 0.26% vs 0.09% fractures and 93/90% come from the NJR paper, not re-read in books: added to verify[]. Changed: wording. Open: registry numbers second source.
+25 Hip anatomy: removed "medial wall about 1 mm" (Campbell says only thin, partly membranous). Changed: layer names superficial/deep, anterior/posterior. Open: none.
+26 Hip biomechanics: no unmatched numbers. Changed: wording.
+27 Hip examination: no unmatched numbers. Changed: wording.
+28 Hip X-ray: coccyx 1-3 cm (Measurements), 15-20 deg internal rotation (Measurements, Campbell 15) matched. Changed: wording.
+29 Hip OA and AVN (two pages): ARCO IIIA/IIIB 2 mm per ARCO 2019. Changed: wording. Open: AVN has 5 figures only.
+30 THR indications: aliases added (when to replace hip, timing). Open: only 2 figures.
+31 Hip non-operative: Open: only 2 figures; no unused sourced hip figure found.
+32 THR approaches: anterior incision 3 cm distal and lateral to ASIS, 8-12 cm (Campbell) matched. Changed: wording (supine etc.).
+33 THR cup: 1-2 mm larger than last reamer (Campbell), 0.4% acetabular fracture (Campbell) matched. Changed: wording (posterosuperior quadrant etc.).
+34 THR stem: Changed: wording (posterior and lateral entry point).
+35 Offset, leg length, centre: no unmatched numbers; verify[] already lists the debated nerve limits. Changed: nothing needed beyond sweep.
+NEXT RUN: topic 36 (THR stability).

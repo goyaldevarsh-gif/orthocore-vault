@@ -12,7 +12,7 @@ export const advAlignment = pack({
   stats: [
     ['32% / 17%', 'Healthy men and women with 3° or more of natural varus', 'info', '250 healthy adults aged 20 to 27 (Bellemans). They were bow-legged since they stopped growing. This is called constitutional varus.'],
     ['0.1%', 'TKR patients whose own joint lines are both at 90°', 'warn', 'So a mechanical TKR changes the anatomy of nearly everybody.'],
-    ['± 3°', 'Leg limit in restricted kinematic', 'ok', 'Outside this range the load on the inner tibia climbs.'],
+    ['± 3°', 'Leg limit in restricted kinematic', 'ok', 'Outside this range the load on the medial tibia climbs.'],
     ['± 5°', 'Limit for each bone cut in restricted kinematic', 'ok', 'Femur and tibia are each kept within 5 degrees of the mechanical axis.']
   ],
   look: ['Long leg film: angle of the leg, the femur and the tibia.', ['Does the bow correct when you stress it?', 'A bow that corrects is mostly lost cartilage. You can restore the old line without cutting ligaments.']],
@@ -38,7 +38,7 @@ export const advAlignment = pack({
   mistakes: [
     ['Calling every slightly bowed TKR “kinematic”', 'It was only a tilted tibial cut. The gaps are not planned.', 'Kinematic means: measured cuts that put back what was worn, checked with a caliper.'],
     ['Restoring the arthritic line, not the old line', 'The implant copies the disease.', 'Add the lost cartilage first, about 2 mm on a fully worn side of the femur.'],
-    ['Unlimited kinematic in a very crooked knee', 'High stress on the inner tibia.', 'Use limits, or choose mechanical.']
+    ['Unlimited kinematic in a very crooked knee', 'High stress on the medial tibia.', 'Use limits, or choose mechanical.']
   ],
   from: 'Personalized Arthroplasty Society 2025; Lustig 2021; Insall & Scott ch. 148.',
   refs: ['pas-2025-alignment', 'insall-6e-ch148', 'lustig-2021-alignment', 'karasavvidis-2023-alignment', 'jeffrey-2024-functional'],
@@ -51,9 +51,9 @@ export const advAlignment = pack({
     { id: 'why', title: 'Why not straight for all?', refs: ['insall-6e-ch148', 'pas-2025-alignment'], blocks: [
       p('The classic aim is simple: a straight leg spreads the load evenly, and the implant lasts. That is still true. But many people never had a straight leg. If you make such a leg straight, you must cut healthy ligaments to do it.'),
       facts(
-        ['About one man in three and one woman in six grew up with 3 degrees or more of varus.', 'More load on the inner growth plate slows it, so sport during the last growth years makes the leg bow (Hueter-Volkmann law).'],
+        ['About one man in three and one woman in six grew up with 3 degrees or more of varus.', 'More load on the medial growth plate slows it, so sport during the last growth years makes the leg bow (Hueter-Volkmann law).'],
         ['The normal joint line is tilted about 3 degrees.', 'The tibia leans in by 3 and the femur leans out by 3. Both together make a straight leg with an oblique line.'],
-        ['Two square cuts push the outer joint line down.', 'The metal is thicker than the bone removed there. The patella side can feel tight in bending.']
+        ['Two square cuts push the lateral joint line down.', 'The metal is thicker than the bone removed there. The patella side can feel tight in bending.']
       ),
       quickFig('pas-align-1-ma', 'Mechanical: both cuts at 90 degrees, leg at 180. The dial at the bottom shows “same for all”.', PAS(1)),
       fig('pas-align-4-ka', 'Kinematic: equal cuts after adding the lost cartilage. No limit for the leg. The dial points to “personal”.', PAS(4)),
@@ -88,12 +88,12 @@ export const advAlignment = pack({
       fig('pas-align-5-rka', 'Restricted kinematic: own anatomy, but 85 to 95 degrees for each bone and 177 to 183 for the leg.', PAS(5)),
       fig('pas-align-6-fa', 'Functional: the plan moves in three planes. Femoral flexion and tibial slope together stay below 10 degrees.', PAS(6)),
       facts(
-        ['Target gap in functional alignment: under 2 mm of play in extension, and about 2 mm more on the outer side in bending.', 'The outer side of a normal knee opens in bending. That lets the femur roll back.'],
+        ['Target gap in functional alignment: under 2 mm of play in extension, and about 2 mm more on the lateral side in bending.', 'The lateral side of a normal knee opens in bending. That lets the femur roll back.'],
         ['About half of all TKR patients need some correction to come inside the restricted limits.', 'Many worn knees are beyond 5 or 3 degrees.']
       )
     ], more: [
       fig('lustig-align-3-rka-plan', 'The restricted plan as a tree. Half of the knees need no change at all.', 'Courtesy: Lustig S et al. SICOT-J 2021;7:19, Figure 3. CC BY 4.0.'),
-      facts(['Deep tibial cut, 14 mm or more: more valgus looseness between 30 and 90 degrees.', 'The cut comes close to the lower attachment of the inner ligament. This is a limit of the kinematic recut.'])
+      facts(['Deep tibial cut, 14 mm or more: more valgus looseness between 30 and 90 degrees.', 'The cut comes close to the lower attachment of the medial ligament. This is a limit of the kinematic recut.'])
     ] },
     { id: 'evidence', title: 'What the trials show', refs: ['lustig-2021-alignment', 'pas-2025-alignment', 'jeffrey-2024-functional', 'insall-6e-ch148'], blocks: [
       table('Results in one look', ['Study', 'Result'], [

@@ -4,7 +4,7 @@ import { cards, dodont, facts, ifthen, link, p, pack, pearl, quickFig, rec, reme
 export const thrIndications = pack({
   id: 'thr-indications-guide', title: 'THR: When to Operate and When to Wait', place: 'hipBasics', updated: '2026-12-23',
   summary: 'Who gains from a hip replacement, who should wait, who should never have one, and what to say before the patient signs',
-  aliases: ['indications for THR', 'indications for THA', 'contraindications THR', 'hip replacement indications', 'when to replace the hip', 'consent for THR', 'bilateral THR', 'Harris hip score', 'HOOS', 'hip or knee first', 'alternatives to THR', 'arthrodesis', 'osteotomy', 'resurfacing', 'Girdlestone', 'patient selection'],
+  aliases: ['when to replace hip', 'hip replacement timing', 'timing of hip replacement', 'indications for THR', 'when to operate hip', 'indications for THR', 'indications for THA', 'contraindications THR', 'hip replacement indications', 'when to replace the hip', 'consent for THR', 'bilateral THR', 'Harris hip score', 'HOOS', 'hip or knee first', 'alternatives to THR', 'arthrodesis', 'osteotomy', 'resurfacing', 'Girdlestone', 'patient selection'],
   badges: ['Campbell', 'ACR/AAHKS 2023', 'NICE NG226', 'Apley'],
   basis: 'Campbell ch. 3, pp. 200–203 · ACR/AAHKS 2023 · NICE NG226 · Apley 10th ed. ch. 19',
   tagline: 'Pain is the reason. The X-ray is the proof. The patient makes the choice.',
