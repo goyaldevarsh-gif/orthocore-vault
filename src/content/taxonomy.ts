@@ -24,7 +24,7 @@ export const CATEGORIES: Category[] = [
   { id: 'radiology-track', area: 'cold', title: 'Radiology and Imaging', subtitle: 'X-ray · CT · MRI · Ultrasound · Measurements', icon: 'ScanLine', regions: ['Radiology'] },
   { id: 'rehab-track', area: 'cold', title: 'Rehabilitation', subtitle: 'Phases · Orders · Gait · Exercises', icon: 'Accessibility', regions: ['Rehab'] },
   { id: 'arthroscopy', area: 'cold', title: 'Arthroscopy', subtitle: 'Knee and shoulder scopy · Equipment · Techniques', icon: 'Microscope', regions: ['Arthroscopy', 'Knee', 'Shoulder'] },
-  { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee'] },
+  { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee', 'Shoulder'] },
   { id: 'shoulder-elbow', area: 'cold', title: 'Shoulder & Elbow', subtitle: 'Rotator cuff · Instability · Arthroplasty', icon: 'PersonStanding', regions: ['Shoulder', 'Elbow'] },
   { id: 'spine', area: 'cold', title: 'Spine', subtitle: 'Degenerative · Deformity · Infection', icon: 'AlignVerticalSpaceAround', regions: ['Spine'] },
   { id: 'hand-wrist', area: 'cold', title: 'Hand & Wrist', subtitle: 'Tendon · Nerve · Arthritis', icon: 'Hand', regions: ['Hand & Wrist'] },

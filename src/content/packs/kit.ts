@@ -48,6 +48,7 @@ const PLACE = {
   scopyShoulderArthritis: ['Shoulder Arthroscopy / Cartilage and arthritis', 'Arthroscopy'],
   scopyShoulderAc: ['Shoulder Arthroscopy / AC joint', 'Arthroscopy'],
   scopyShoulderAfter: ['Shoulder Arthroscopy / Complications and rehab', 'Arthroscopy'],
+  shoulderArthroplasty: ['Shoulder Arthroplasty / Indications, designs and complications', 'Shoulder'],
   scopyHipElbowAnkle: ['Hip, Elbow and Ankle Arthroscopy / Basics and portals', 'Arthroscopy'],
   traumaCasualty: ['Casualty and Emergency / Initial assessment', 'Trauma'],
   traumaCasts: ['Splints, Casts and Slings / Reduce, hold, move', 'Trauma'],
