@@ -33,6 +33,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('primary-tkr', 'Primary TKR: surgical principles', [
       ['tkr-approaches', 'TKR approaches', 'Exposure, positioning and surgical anatomy', 'tka-approaches'],
+      ['tkr-instruments', 'TKR instruments', 'Every tool in the tray: what it does and when to use it', 'tkr-instruments-guide'],
       ['tkr-bone-cuts', 'Bone cuts and alignment', 'Mechanical, kinematic, restricted kinematic and functional alignment', 'tka-bone-cuts-alignment'],
       ['tkr-rotation', 'Femoral rotation and tibial positioning', '', 'tka-component-rotation'],
       ['tkr-gap-balancing', 'Gap balancing', 'Flexion, extension and soft-tissue releases', 'tka-gap-balancing'],
@@ -66,6 +67,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('primary-thr', 'Primary THR: surgical principles', [
       ['thr-approaches', 'THR approaches', 'Posterior, lateral, anterolateral and anterior', 'thr-approaches-guide'],
+      ['thr-instruments', 'THR instruments', 'Reamers, impactors, broaches, cement tools and revision extractors', 'thr-instruments-guide'],
+      ['hemi-instruments', 'Hemiarthroplasty: unipolar, bipolar and instruments', 'Head choice, sizing, canal preparation and cementing', 'hemi-instruments-guide'],
       ['thr-cup', 'Acetabular preparation and cup positioning', '', 'thr-cup-guide'],
       ['thr-stem', 'Femoral preparation and stem selection', '', 'thr-stem-guide'],
       ['thr-offset-length', 'Offset, leg length and centre of rotation', '', 'thr-offset-length-guide'],
@@ -142,6 +145,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['scopy-tower', 'The arthroscopy tower: scope, camera, light and video', 'Which scope, how to keep the picture upright, and what to check before you cut', 'scopy-tower-guide'],
       ['scopy-fluid', 'Fluid, pump and swelling', 'Pressure, flow, bleeding and fluid that escapes into the tissues', 'scopy-fluid-guide'],
       ['scopy-instruments', 'Instruments: shavers, burrs, punches, graspers and probes', 'Which tool for which job, and how to use a shaver safely', 'scopy-instruments-guide'],
+      ['scopy-instrument-set', 'Arthroscopy instruments one by one', 'Scope, probe, punch, passer, knot pusher and aimer, each with a picture', 'scopy-instrument-set-guide'],
       ['scopy-sutures', 'Sutures, anchors and arthroscopic knots', 'Why knots fail and the rules that hold', 'scopy-sutures-anchors-guide'],
       ['scopy-portals', 'Portals and the systematic survey', 'Knee and shoulder portals and the order of looking', 'scopy-portals-guide'],
       ['scopy-positioning', 'Positioning, tourniquet and anaesthesia', 'Leg holder, beach chair, lateral, and what to pad', 'scopy-positioning-guide'],
