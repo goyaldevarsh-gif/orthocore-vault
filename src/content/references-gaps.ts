@@ -25,5 +25,9 @@ export const GAP_REFS: Reference[] = [
   {
     id: 'sootp-2e', short: 'Staying Out of Trouble in Pediatric Orthopaedics, 2e', kind: 'textbook', year: 2021,
     citation: 'Flynn JM, ed. Staying Out of Trouble in Pediatric Orthopaedics. 2nd ed. Philadelphia: Wolters Kluwer. Chapters 3 (growth), 24 (DDH), 25 (Perthes, SCFE, septic arthritis), 26 (adolescent hip).'
+  },
+  {
+    id: 'rodriguez-merchan-revision', short: 'Revision Total Joint Arthroplasty (Rodríguez-Merchán, ed.)', kind: 'textbook', year: 2020,
+    citation: 'Rodríguez-Merchán EC, ed. Revision Total Joint Arthroplasty. Springer. Ch. 2 Revision total knee arthroplasty: surgical technique (Encinas-Ullán CA et al.); ch. 5 Revision total hip arthroplasty: surgical technique (Cruz-Pardos A et al.).'
   }
 ];
