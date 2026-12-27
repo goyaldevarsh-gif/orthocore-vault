@@ -282,6 +282,13 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['scopy-s-throwing', 'The thrower: conditioning and return to throwing', 'Four phases, motion, scapula, cuff, position sense, stepped throwing programme', 'scopy-throwing-guide']
     ])
   ] }
+  ,{ id: 'scopy-other', group: 'arthroscopy', no: '04', title: 'Hip, Elbow and Ankle Arthroscopy', icon: 'Microscope', categories: [
+    cat('scopy-other-core', 'Basics and portals', [
+      ['scopy-o-hip', 'Hip arthroscopy: basics, indications and portals', 'Who to scope, traction, the three portals, the survey, complications', 'scopy-hip-arthroscopy-guide'],
+      ['scopy-o-elbow', 'Elbow arthroscopy: basics, indications and portals', 'Indications, portals and nerve distances, the order of looking, complications', 'scopy-elbow-arthroscopy-guide'],
+      ['scopy-o-ankle', 'Ankle arthroscopy: basics, indications and portals', 'Impingement, small-joint kit, strap distraction, portals, the 21-point survey', 'scopy-ankle-arthroscopy-guide']
+    ])
+  ] }
   ,/* ---------- Trauma ---------- */
   { id: 'trauma-casualty', group: 'trauma', no: '01', title: 'Casualty and Emergency', icon: 'Siren', categories: [
     cat('trauma-initial', 'Initial assessment', [

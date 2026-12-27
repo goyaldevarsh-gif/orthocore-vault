@@ -5,8 +5,8 @@ import { statusOf } from '../lib/progress';
 
 describe('master curriculum', () => {
   it('has three arthroplasty sections with 87 topics and the arthroscopy section', () => {
-    expect(CURRICULUM.filter((s) => s.group !== 'trauma' && s.group !== 'sports' && s.group !== 'rehab' && s.group !== 'metabolic' && s.group !== 'infection' && s.group !== 'radiology').map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 25], ['hip', 26], ['common', 36], ['scopy-common', 10], ['scopy-knee', 47], ['scopy-shoulder', 35]]);
-    expect(PLACES.filter((p) => p.section.group !== 'trauma' && p.section.group !== 'sports' && p.section.group !== 'rehab' && p.section.group !== 'metabolic' && p.section.group !== 'infection' && p.section.group !== 'radiology').length).toBe(179);
+    expect(CURRICULUM.filter((s) => s.group !== 'trauma' && s.group !== 'sports' && s.group !== 'rehab' && s.group !== 'metabolic' && s.group !== 'infection' && s.group !== 'radiology').map((s) => [s.id, topicsOf(s).length])).toEqual([['knee', 25], ['hip', 26], ['common', 36], ['scopy-common', 10], ['scopy-knee', 47], ['scopy-shoulder', 35], ['scopy-other', 3]]);
+    expect(PLACES.filter((p) => p.section.group !== 'trauma' && p.section.group !== 'sports' && p.section.group !== 'rehab' && p.section.group !== 'metabolic' && p.section.group !== 'infection' && p.section.group !== 'radiology').length).toBe(182);
     const arthro = PLACES.filter((p) => p.section.group === 'arthroplasty');
     const at = (n: number) => arthro[n - 1].topic.id;
     expect([at(13), at(26), at(52), at(68), at(87)]).toEqual(['tkr-gap-balancing', 'hip-anatomy', 'comparative-anatomy', 'arthroplasty-vte', 'adv-old-infection']);
