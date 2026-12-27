@@ -48,6 +48,12 @@ const CASES: [string, RegExp][] = [
   ['Watson-Jones', /THR Approaches/],
   ['canal flare index', /Canal flare|Stem/],
   ['femoral offset', /Offset, Leg Length/],
+  // Day 2 evening: topics 36 to 40
+  ['jumping distance', /THR Stability/],
+  ['cerebral palsy hip replacement', /THR Stability/],
+  ['trunnionosis', /Bearings/],
+  ['posterior pelvic tilt', /Hip and Spine/],
+  ['small acetabulum THR', /Special Hips/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],

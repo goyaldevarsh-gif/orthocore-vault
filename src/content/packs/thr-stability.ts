@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const thrStability = pack({
   id: 'thr-stability-guide', title: 'THR Stability: Test It Before You Close', place: 'hipSurgery', updated: '2026-12-23',
   summary: 'Why a new hip comes out, how cup and stem add up, the three trial tests, the Ranawat sign, and what to change when it is not stable',
-  aliases: ['stability THR', 'combined anteversion', 'Ranawat sign', 'coplanar test', 'trial reduction', 'position of sleep', 'shuck test', 'impingement', 'jump distance', 'head size', 'dislocation prevention', 'femur first', 'hip precautions', 'range of motion test', 'spinopelvic', 'stiff spine THR', 'intraoperative stability hip'],
+  aliases: ['jumping distance', 'cerebral palsy hip replacement', 'Parkinson hip replacement', 'neurological disease THR', 'stability THR', 'combined anteversion', 'Ranawat sign', 'coplanar test', 'trial reduction', 'position of sleep', 'shuck test', 'impingement', 'jump distance', 'head size', 'dislocation prevention', 'femur first', 'hip precautions', 'range of motion test', 'spinopelvic', 'stiff spine THR', 'intraoperative stability hip'],
   badges: ['Campbell', 'Ranawat', 'Lewinnek 1978', 'Blumenfeld 2017'],
   basis: 'Campbell ch. 3, pp. 185–186, 204–206, 216–217 and 259–263 · Blumenfeld 2017 (Ranawat’s sign) · Lewinnek 1978',
   tagline: 'A hip comes out for four reasons: wrong angle, something hits, too loose, or no muscle. Check all four on the table.',
@@ -16,32 +16,32 @@ export const thrStability = pack({
   ],
   look: ['Does the neck hit the liner, or bone hit bone?', 'Does the head lift off before it comes out?'],
   act: [
-    ['Do three tests with the trials in, every time.', 'Front, back and position of sleep. It takes one minute.'],
+    ['Do three tests with the trials in, every time.', 'Anterior, posterior and position of sleep. It takes one minute.'],
     ['Do the Ranawat sign to check the sum of cup and stem.', 'It costs nothing and needs no machine.'],
     ['Take away what hits before you change the implant.', 'A bone spur is the simplest cause and the one most often left behind.']
   ],
   flags: [
     ['It comes out in flexion at 60 degrees: do not close.', 'It will not become stable on the ward. Look at the cup first.'],
-    ['Fused or stiff spine: plan a different angle before the operation.', 'The pelvis cannot roll back in sitting, so the cup does not open. These patients dislocate twice as often.']
+    ['Fused or stiff spine: plan a different angle before the operation.', 'The pelvis cannot tilt posteriorly in sitting, so the cup does not open. These patients dislocate twice as often.']
   ],
   numbers: ['36 mm heads and larger: 0.05% dislocation in one large series.', 'Above 38 mm the head gives no more movement: then bone hits bone.'],
   key: [
     ['Bigger head, two gifts.', 'It turns further before the neck hits, and it must climb higher before it is out.'],
     ['Skirted head takes both gifts back.', 'The neck becomes thicker.'],
     ['Offset is stability.', 'It keeps the trochanter away from the pelvis and the muscles tight.'],
-    ['A raised liner helps in one direction and hurts in the other.', 'It covers the head at the back, but the neck can hit it in extension.'],
+    ['A raised liner helps in one direction and hurts in the other.', 'It covers the head posteriorly, but the neck can hit it in extension.'],
     ['A constrained liner is not a repair for a bad cup.', 'The force goes into the cup and pulls it out of the bone.'],
     ['Most dislocations happen in the first three months.', 'Muscle is weak and the capsule has not healed.']
   ],
   glance: [
     cards('Four reasons', ['RotateCw', 'Wrong angle', 'Cup or stem', 'danger'], ['Zap', 'Something hits', 'Osteophyte, neck, skirt', 'warn'], ['MoveHorizontal', 'Too loose', 'Offset, length, capsule', 'warn'], ['Activity', 'No muscle', 'Abductors, trochanter, nerve disease', 'info']),
     sequence('Trial tests', 'Reduce gently', 'Straight + out 40°', 'Bend 90° + in 45°', 'Bend 40° + across + push', 'Pull', 'Ranawat sign', 'Length'),
-    dodont(['Test with the final head size', 'Remove front osteophytes', 'Repair the capsule'], ['Accept it because it is late', 'Use length to hide a bad cup', 'Trust the safe zone alone'])
+    dodont(['Test with the final head size', 'Remove anterior osteophytes', 'Repair the capsule'], ['Accept it because it is late', 'Use length to hide a bad cup', 'Trust the safe zone alone'])
   ],
   mistakes: [
     ['Looking only at the cup', 'Cup is fine, stem is turned back, the hip comes out.', 'Check the sum: combined anteversion.'],
     ['Constrained liner for a badly placed cup', 'Liner breaks, or the whole cup comes loose.', 'Change the cup.'],
-    ['Not testing extension after a posterior approach', 'It goes out in front at the first long step.', 'Test the front as well.']
+    ['Not testing extension after a posterior approach', 'It dislocates anteriorly at the first long step.', 'Test the front as well.']
   ],
   from: 'Campbell ch. 3, pp. 185–186, 204–206, 216–217, 259–263; Blumenfeld 2017; Lewinnek 1978; Stefl 2017.',
   refs: ['campbell-2021-ch3', 'blumenfeld-2017-ranawat', 'lewinnek-1978', 'stefl-2017', 'neuro-tha-2023', 'pd-tha-2020'],
@@ -71,15 +71,15 @@ export const thrStability = pack({
     ] },
     { id: 'tests', title: 'Three tests on the table', blocks: [
       table('Test, meaning, answer', ['Test', 'Real life', 'If it comes out'], [
-        ['Straight, turned out 40°', 'Long step, turning in bed', 'Goes out in front: too much anteversion, or a spur behind'],
-        ['Bent 90°, turned in 45°', 'Low chair, picking something up', 'Goes out behind: too little anteversion, or a spur in front'],
+        ['Straight, turned out 40°', 'Long step, turning in bed', 'Dislocates anteriorly: too much anteversion, or a spur behind'],
+        ['Bent 90°, turned in 45°', 'Low chair, picking something up', 'Dislocates posteriorly: too little anteversion, or a spur in front'],
         ['Bent 40°, leg across, push', 'Sleeping on the side', 'Loose, or low offset'],
         ['Pull on the leg', 'Muscle tension', 'More than a few millimetres: more offset or more length'],
         ['Straighten fully', 'Standing', 'Stays bent: too long, or a tight front capsule']
       ], 'Campbell ch. 3, pp. 216–217.'),
       facts(
         ['Watch how it comes out, not only if.', 'Does the neck lever on the liner? Does the trochanter hit the pelvis? You see the cause while it happens.'],
-        ['Put a finger in front and one behind while the assistant moves the leg.', 'You can feel the bone that hits before you see it.']
+        ['Put a finger anteriorly and one posteriorly while the assistant moves the leg.', 'You can feel the bone that hits before you see it.']
       ),
       quickFig('camp-hip-3-13-rom', 'A, wide free movement with a normal neck. B, the same hip with a skirted head: much less.', CAMPBELL('3.13', '186')),
       fig('hkb-tha-motion-overlap', 'Picture the free movement of the natural hip (red) and of the implant (orange) as two ovals. The hip can only move where they overlap. Left: the ovals do not match, so movement is limited to the overlap. Right: a badly placed cup shifts the implant oval, so the neck hits the rim before the natural hip has finished its movement.', HKB('https://hipandkneebook.com/tha-complications/2017/3/13/instability', 'THA complications, Instability')),
@@ -98,7 +98,7 @@ export const thrStability = pack({
         ['Pull the front retractor less', 'Strong pull tips the patient forward, and the cup ends up turned back.'],
         ['Trial again after the final stem', 'A cementless stem may sit a few millimetres higher or lower than the broach.'],
         ['Check the liner edge', 'Tissue between head and liner feels like tightness.'],
-        ['Say it aloud', 'Front stable, back stable, sleep stable, length equal. Then close.']),
+        ['Say it aloud', 'Anterior stable, posterior stable, sleep stable, length equal. Then close.']),
       link('/topic/thr-approaches-guide', 'Repair of the back capsule'),
     ] },
     { id: 'risk', title: 'Who dislocates? Plan for it', blocks: [
@@ -107,7 +107,7 @@ export const thrStability = pack({
         ['Stiff or fused lower spine', 'Earlier hip surgery, revision', 'No capsule repair'],
         ['Woman, high age', 'Weak abductors, loose trochanter', 'Small head, low offset']
       ], 'Campbell ch. 3, p. 259.'),
-      facts(['Parkinson, polio, cerebral palsy, multiple sclerosis: up to 10.6% dislocated.', 'A review of 36,251 hips. Pain and function still improved, so the diagnosis alone is not a no. No single cup type was proven best (O’Driscoll 2023; Fontalis 2020).']),
+      facts(['Neurological disease: cerebral palsy 10.6% dislocated, Parkinson 1.6 to 8.3%, polio 5.1%.', 'A review of 36,251 hips in 45 studies. Pain and function still improved, so the diagnosis alone is not a no. No single cup type was proven best (O’Driscoll 2023; Fontalis 2020).']),
       warn('Fused spine: twice as many early dislocations and more than three times as many revisions (Campbell). Ask about spine surgery in every THR clinic.'),
       facts(
         ['Dual mobility is a good plan for high risk.', 'Dislocation was about 0.9% in first hips. The inner head can come out of the plastic ball, which is rare but always needs surgery.'],

@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, reme
 export const thrBearings = pack({
   id: 'thr-bearings-guide', title: 'Bearings: What Should Rub on What?', place: 'hipSurgery', updated: '2026-12-23',
   summary: 'Plastic, ceramic and metal. What wears, what squeaks, what breaks, which head size to choose, and why metal on metal is nearly gone',
-  aliases: ['bearing surfaces', 'bearing couples', 'highly crosslinked polyethylene', 'HXLPE', 'XLPE', 'ceramic on polyethylene', 'ceramic on ceramic', 'metal on metal', 'metal on polyethylene', 'squeaking', 'stripe wear', 'trunnionosis', 'ALTR', 'ARMD', 'pseudotumour', 'vitamin E polyethylene', 'BIOLOX delta', 'oxidised zirconium', 'Oxinium', 'head size', 'osteolysis threshold', 'wear rate', '32 mm head', '36 mm head', 'resurfacing'],
+  aliases: ['trunnionosis', 'taper corrosion', 'trunnion corrosion', 'bearing surfaces', 'bearing couples', 'highly crosslinked polyethylene', 'HXLPE', 'XLPE', 'ceramic on polyethylene', 'ceramic on ceramic', 'metal on metal', 'metal on polyethylene', 'squeaking', 'stripe wear', 'trunnionosis', 'ALTR', 'ARMD', 'pseudotumour', 'vitamin E polyethylene', 'BIOLOX delta', 'oxidised zirconium', 'Oxinium', 'head size', 'osteolysis threshold', 'wear rate', '32 mm head', '36 mm head', 'resurfacing'],
   badges: ['Campbell', 'Apley', 'Australian registry'],
   basis: 'Campbell ch. 3, pp. 185–186 and 196–200 · Apley 10th ed. ch. 19, Table 19.4',
   tagline: 'For most patients: a ceramic or metal head on crosslinked plastic. All else needs a reason.',

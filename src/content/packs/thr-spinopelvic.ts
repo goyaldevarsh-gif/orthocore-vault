@@ -4,13 +4,13 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const thrSpinopelvic = pack({
   id: 'thr-spinopelvic-guide', title: 'Hip and Spine: Cup for a Moving Pelvis', place: 'hipSurgery', updated: '2026-12-23',
   summary: 'How the pelvis rolls when you sit, what a stiff or fused spine changes, two films that tell you, and where to put the cup',
-  aliases: ['spinopelvic', 'hip-spine', 'hip spine classification', 'sacral slope', 'pelvic tilt', 'pelvic incidence', 'lumbar lordosis', 'flatback', 'stuck sitting', 'stuck standing', 'spinal fusion and THR', 'lumbar fusion', 'stiff spine', 'functional cup position', 'ante-inclination', 'dual mobility indication', 'sit to stand X-ray'],
+  aliases: ['posterior pelvic tilt', 'anterior pelvic tilt', 'pelvic incidence minus lumbar lordosis', 'spinopelvic', 'hip-spine', 'hip spine classification', 'sacral slope', 'pelvic tilt', 'pelvic incidence', 'lumbar lordosis', 'flatback', 'stuck sitting', 'stuck standing', 'spinal fusion and THR', 'lumbar fusion', 'stiff spine', 'functional cup position', 'ante-inclination', 'dual mobility indication', 'sit to stand X-ray'],
   badges: ['Campbell', 'EFORT 2022', 'Vigdorchik 2021', 'EFORT 2023'],
   basis: 'Campbell ch. 3, pp. 204–206 and 260 · Zagra 2022 (EFORT) · Vigdorchik 2021 (Hip-Spine Classification) · Lewinnek 1978',
-  tagline: 'When you sit, the pelvis rolls back and the cup opens. If the spine is stiff, the cup stays shut. So look at the spine before you place the cup.',
+  tagline: 'When you sit, the pelvis tilts posteriorly and the cup opens. If the spine is stiff, the cup stays shut. So look at the spine before you place the cup.',
   stats: [
     ['2 ×', 'Early dislocation after a spinal fusion', 'danger', 'A meta-analysis (An) quoted in Campbell. Revision is more than 3 times as common.'],
-    ['11–30°', 'Normal change of sacral slope, standing to sitting', 'ok', 'This is how much the pelvis rolls back. It opens the cup for the bending thigh.'],
+    ['11–30°', 'Normal change of sacral slope, standing to sitting', 'ok', 'This is how much the pelvis tilts posteriorly. It opens the cup for the bending thigh.'],
     ['10° or less', 'Stiff spine', 'warn', 'The pelvis does not roll. The hip must do all the bending, and the neck hits the front of the cup.'],
     ['0.7–0.8°', 'More cup anteversion for each degree of roll', 'info', 'Over a normal sit, this adds about 15 degrees of cover at the back.']
   ],
@@ -24,21 +24,21 @@ export const thrSpinopelvic = pack({
     ['Long fusion plus stiff hip: talk to a hip surgeon who does these often.', 'Two safety margins are gone at the same time.'],
     ['Dislocation although the cup is in the “safe zone”: think of the spine.', 'Most early dislocations have a cup in that zone (Campbell).']
   ],
-  numbers: ['Dislocation: 1.6% without fusion, 2.7% after 1–2 fused levels, 4.6% after 3–7.', 'Planned by spine type, 5-year dislocation was 0.8% in 2081 hips.'],
+  numbers: ['Planned by spine type, 5-year dislocation was 0.8% in 2081 hips (Vigdorchik 2021).'],
   key: [
     ['The safe zone is a starting point, not a promise.', 'It was drawn from films taken lying down. Nobody dislocates lying still on a table.'],
     ['Pelvic incidence never changes in an adult.', 'It is the shape of the bone. Tilt and slope change with posture.'],
-    ['Stiff spine: danger in sitting. Flat back: danger in standing.', 'Stiff: the front hits in sitting and the head goes out behind. Flat back: the cup is too open in standing and the head goes out in front.'],
+    ['Stiff spine: danger in sitting. Flat back: danger in standing.', 'Stiff: the Anterior impingement in sitting and the head dislocates posteriorly. Flat back: the cup is too open in standing and the head dislocates anteriorly.'],
     ['Offset helps here too.', 'More offset gives the thigh more room before it hits. One review suggests about 5 mm in stiff spines.']
   ],
   glance: [
-    sequence('Sit down', 'Lower back bends', 'Pelvis rolls back', 'Cup opens', 'Thigh has room'),
+    sequence('Sit down', 'Lower back bends', 'Pelvis tilts posteriorly', 'Cup opens', 'Thigh has room'),
     cards('Four spines', ['CircleCheck', '1A Normal', 'Usual cup', 'ok'], ['Lock', '1B Stiff', 'More open cup', 'warn'], ['TriangleAlert', '2A Flat back, moves', 'Careful with anteversion', 'warn'], ['Siren', '2B Flat back, stiff', 'Dual mobility', 'danger']),
     dodont(['Ask about the back', 'Film standing and sitting', 'Plan cup, head and offset together'], ['Trust one lying film', 'Add anteversion in a flat back', 'Forget the stem: the sum counts'])
   ],
   mistakes: [
     ['Same 40/15 cup for everybody', 'The fused patient sits on a low chair and the hip comes out.', 'Look at the spine first. Then choose the target.'],
-    ['More anteversion in every spine patient', 'In a flat back the hip goes out in front when standing.', 'Find out which kind: stiff, or flat, or both.'],
+    ['More anteversion in every spine patient', 'In a flat back the hip dislocates anteriorly when standing.', 'Find out which kind: stiff, or flat, or both.'],
     ['Sitting film with the patient leaning back on a chair', 'The pelvis looks stiffer or looser than it is.', 'Thighs level, back free, looking ahead.']
   ],
   from: 'Campbell ch. 3, pp. 204–206 and 260; Zagra 2022; Vigdorchik 2021; Ambrus 2023.',
@@ -46,19 +46,19 @@ export const thrSpinopelvic = pack({
   verify: [
     'Cup targets differ by a few degrees between Campbell (Table 3.1) and the EFORT review. Both are shown.',
     'The title of the 2021 paper by Vigdorchik is given in short form in the references. The Hip-Spine Classification (1A to 2B) was read in the abstract of the 2021 paper and in the EFORT review. The number for each cup target by group was not in the abstract.',
-    'The 0.8% result comes from three expert surgeons and has no control group.',
+    'The 0.8% result (2081 hips, five-year follow-up) was checked in the abstract of Vigdorchik 2021. It has no control group. The abstract gives no dislocation rate by number of fused levels, so none is shown.',
     'How to pose the patient for the sitting film is described only briefly in the reviews. Keep it the same each time.',
     'Hip first or spine first: one study favours the hip first. The cases were not randomised.'
   ],
   parts: [
     { id: 'move', title: 'Why the pelvis moves', blocks: [
-      p('Think of the pelvis as a bowl on top of two legs. When you stand, the bowl is nearly level. When you sit, it tips backwards. The hip cup is part of the bowl, so it tips too, and it opens to the front. That gives the thigh room to bend.'),
-      quickFig('camp-hip-3-40-sit-stand', 'Normal. Left standing, right sitting: the pelvis rolls back and the top of the sacrum (red) becomes flat.', CAMPBELL('3.40', '205')),
-      fig('camp-hip-3-41-stiff-spine', 'Stiff spine. The red line does not change. The thigh (yellow) comes close to the front of the cup.', CAMPBELL('3.41', '206')),
+      p('Think of the pelvis as a bowl on top of two legs. When you stand, the bowl is nearly level. When you sit, it tilts posteriorly. The hip cup is part of the bowl, so it tips too, and it opens anteriorly. That gives the thigh room to bend.'),
+      quickFig('camp-hip-3-40-sit-stand', 'Normal. Left standing, right sitting: the pelvis tilts posteriorly and the top of the sacrum (red) becomes flat.', CAMPBELL('3.40', '205')),
+      fig('camp-hip-3-41-stiff-spine', 'Stiff spine. The red line does not change. The thigh (yellow) comes close to the anterior part of the cup.', CAMPBELL('3.41', '206')),
       table('What happens when the spine is wrong', ['Spine', 'Pelvis', 'Danger'], [
         ['Normal', 'Rolls back in sitting', 'Small'],
-        ['Stiff', 'Stays as it is', 'Sitting: front hits, head goes out behind'],
-        ['Flat back', 'Already rolled back in standing', 'Standing: cup too open, head goes out in front'],
+        ['Stiff', 'Stays as it is', 'Sitting: Anterior impingement, head dislocates posteriorly'],
+        ['Flat back', 'Already tilted posteriorly in standing', 'Standing: cup too open, head dislocates anteriorly'],
         ['Very mobile', 'Rolls too much', 'Cup opens too far in sitting']
       ], 'Campbell ch. 3, p. 204; Zagra 2022.'),
       pearl('Try it now. Sit on a chair and put your hands on your pelvis. Bend forward with a straight back, then slump. You can feel the bowl tip.')
@@ -66,12 +66,12 @@ export const thrSpinopelvic = pack({
     { id: 'words', title: 'Four words made simple', blocks: [
       table('Words on the side film', ['Word', 'In plain words', 'Changes with posture?'], [
         ['Sacral slope', 'How steep the top of the sacrum is', 'Yes. Less in sitting'],
-        ['Pelvic tilt', 'How far the bowl has tipped back', 'Yes. More in sitting'],
+        ['Pelvic tilt', 'How far the bowl has tilted posteriorly', 'Yes. More in sitting'],
         ['Pelvic incidence', 'Shape of the pelvis. Slope plus tilt', 'No'],
         ['Lumbar lordosis', 'Curve of the lower back, L1 to S1', 'Yes. Less in sitting']
       ], 'Campbell ch. 3, pp. 204–206.'),
       fig('camp-hip-3-42-pelvic-incidence', 'Pelvic incidence: from the hip centre to the middle of the sacrum, against a line at right angles to its top.', CAMPBELL('3.42', '206')),
-      fig('camp-hip-3-39-spinopelvic', 'Neutral, tipped forward, tipped back. Orange is the front plane of the pelvis. Purple is the sacral slope.', CAMPBELL('3.39', '205')),
+      fig('camp-hip-3-39-spinopelvic', 'Neutral, tipped forward, tilted posteriorly. Orange is the front plane of the pelvis. Purple is the sacral slope.', CAMPBELL('3.39', '205')),
       remember(['INCIDENCE = SLOPE + TILT', 'If one goes up, the other goes down. The sum is fixed.'], ['FLAT BACK', 'Incidence minus lordosis is more than 10 degrees.'], ['STIFF', 'Slope changes less than 10 degrees from standing to sitting.'])
     ] },
     { id: 'test', title: 'Two films, five minutes', blocks: [
@@ -87,7 +87,7 @@ export const thrSpinopelvic = pack({
         ['Side film, sitting', 'Thighs level with the floor, back free, looking ahead.', 'Leaning back rolls the pelvis and spoils the test.'],
         ['Draw the top of S1 on both', 'Measure the angle to the horizontal.', 'This is the sacral slope.'],
         ['Subtract', 'Standing slope minus sitting slope.', '10 degrees or less is stiff. 11 to 30 is normal. More than 30 is very mobile.'],
-        ['On the standing film: incidence minus lordosis', 'More than 10 is a flat back.', 'The patient then stands with the pelvis rolled back.'])
+        ['On the standing film: incidence minus lordosis', 'More than 10 is a flat back.', 'The patient then stands with the pelvis tilts posteriorly.'])
       ,
       table('Put the patient in a box', ['', 'Moves (change over 10°)', 'Stiff (10° or less)'], [
         ['Normal curve', '1A', '1B'],
@@ -104,14 +104,14 @@ export const thrSpinopelvic = pack({
       ], 'Campbell ch. 3, Table 3.1, p. 260. The EFORT review gives nearly the same: stiff 45°, 20–25°, sum 35–50°.'),
       ifthen('Then choose the parts', [
         ['1A', 'Usual cup, usual head'],
-        ['1B', 'More open cup, larger head, offset restored', 'The front needs room in sitting.'],
+        ['1B', 'More open cup, larger head, offset restored', 'The anterior part needs room in sitting.'],
         ['2A', 'Do not add anteversion', 'In standing the cup is already more open.'],
         ['2B, or more than 3 levels fused', 'Dual mobility', 'All 2B hips got it in the 2021 series.'],
         ['Any group, no abductors', 'Dual mobility', 'No muscle to hold the head in.']
       ], 'Vigdorchik 2021; Zagra 2022; Campbell ch. 3, p. 205.'),
       otTips('Campbell ch. 3, pp. 205 and 216. The last tip is ours.',
         ['Fix the pelvis, then check it again', 'The numbers mean nothing if the pelvis has rolled on the table.'],
-        ['Remove front osteophytes with extra care', 'In a stiff spine this is where the neck hits.'],
+        ['Remove anterior osteophytes with extra care', 'In a stiff spine this is where the neck hits.'],
         ['Test at 90 degrees and more', 'A stiff patient bends the hip more than others when sitting down.'],
         ['Write the group on the board', '“1B, stiff” says more than “45/20”.']),
       link('/topic/constraint-principles-guide', 'Dual mobility: how it works'),

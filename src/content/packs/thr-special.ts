@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const thrSpecial = pack({
   id: 'thr-special-hips-guide', title: 'Special Hips: When THR Is Not Routine', place: 'hipSurgery', updated: '2026-12-23',
   summary: 'Dysplasia, protrusio, neck of femur fracture, failed fixation, old acetabular fracture, fused hip, AVN, sickle cell and tuberculosis: what is different and what to have ready',
-  aliases: ['DDH THR', 'dysplasia', 'Crowe', 'high hip centre', 'subtrochanteric shortening osteotomy', 'protrusio', 'protrusio acetabuli', 'neck of femur fracture THR', 'hemiarthroplasty or THR', 'failed DHS', 'failed PFN', 'conversion THR', 'post-traumatic arthritis', 'acetabular fracture THR', 'hip fusion conversion', 'arthrodesis', 'ankylosis', 'sickle cell THR', 'tuberculosis hip THR', 'Paget', 'difficult primary hip', 'rheumatoid hip'],
+  aliases: ['22 mm head small cup', 'small acetabulum THR', 'sickle cell hip replacement', 'DDH THR', 'dysplasia', 'Crowe', 'high hip centre', 'subtrochanteric shortening osteotomy', 'protrusio', 'protrusio acetabuli', 'neck of femur fracture THR', 'hemiarthroplasty or THR', 'failed DHS', 'failed PFN', 'conversion THR', 'post-traumatic arthritis', 'acetabular fracture THR', 'hip fusion conversion', 'arthrodesis', 'ankylosis', 'sickle cell THR', 'tuberculosis hip THR', 'Paget', 'difficult primary hip', 'rheumatoid hip'],
   badges: ['Campbell', 'AAOS 2021'],
   basis: 'Campbell ch. 3, pp. 230–252 · AAOS hip fracture guideline 2021',
   tagline: 'Every special hip has one trap. Know the trap, order the kit, and tell the patient before.',
@@ -63,9 +63,9 @@ export const thrSpecial = pack({
         ['Find the true socket', 'Follow the capsule down. A ridge of bone separates false from true.', 'The transverse ligament and some fat are always there.'],
         ['Hook a retractor below the ligament', 'Into the obturator foramen.', 'Then you know you are low enough.'],
         ['Find the depth', 'Clear the floor. If you cannot see it, drill a small hole and measure.', 'The socket is filled with bone and looks shallower than it is.'],
-        ['Ream more from the back wall', 'The front wall is thin.', 'In soft bone run the last reamer in reverse. It presses the bone and does not remove it.'],
+        ['Ream more from the posterior wall', 'The anterior wall is thin.', 'In soft bone run the last reamer in reverse. It presses the bone and does not remove it.'],
         ['Small cup, screws, small head', '40 mm or less may be needed. 22 mm head.', 'So that enough plastic is left.'],
-        ['Femur: correct the twist', 'Turn a modular stem inside its sleeve.', 'Following the natural neck gives too much anteversion, and the hip goes out in front.'])
+        ['Femur: correct the twist', 'Turn a modular stem inside its sleeve.', 'Following the natural neck gives too much anteversion, and the hip dislocates anteriorly.'])
     ], more: [
       link('/classifications/crowe', 'Crowe classification'),
       link('/classifications/hartofilakidis', 'Hartofilakidis classification')
@@ -73,7 +73,7 @@ export const thrSpecial = pack({
     { id: 'ddh-bone', title: 'Dysplasia: missing bone, high hip', blocks: [
       p('Two problems stay after the true socket is found: the roof is missing, or the femur will not come down.'),
       ifthen('Bone missing above the cup', [
-        ['Up to about 1 cm higher, but still deep', 'Accept it', 'No loosening in one series with 1 cm. Lateral position is what wears out.'],
+        ['A somewhat higher cup, still deep', 'Accept it, if it sits on good host bone', 'More porous surface meets live bone. A small cup placed superior and medial can impinge and dislocate (Campbell).'],
         ['More of the cup is open', 'Graft from the femoral head, fixed with screws', 'Put it in line with the load.'],
         ['Cup would sit in the false socket', 'No', 'Leg stays short and the cup loosens earlier.']
       ], 'Campbell ch. 3, pp. 236–238.'),
@@ -83,7 +83,7 @@ export const thrSpecial = pack({
       fig('camp-hip-3-87-ddh-graft', 'Graft from the patient’s own head covers about 30% of the cup. United at 5 years.', CAMPBELL('3.87', '238')),
       fig('camp-hip-3-86-ddh-false', 'What not to do: cup in the false socket. The leg stayed 4 cm short.', CAMPBELL('3.86', '238')),
       table('After an old pelvic osteotomy', ['Expect', 'So'], [
-        ['Socket may face backwards more than it looks', 'Read the true walls and the ligament. Do not copy the old rim'],
+        ['Socket may face posteriorly more than it looks', 'Read the true walls and the ligament. Do not copy the old rim'],
         ['Scar, old screws, more bleeding', 'Longer operation, blood ready, screwdriver ready'],
         ['Dislocation and loosening lead the revisions', 'Check the cup angle twice'],
         ['More bone in the soft tissue afterwards', '13 of 29 hips in one series']
@@ -102,7 +102,7 @@ export const thrSpecial = pack({
         ['Pack bone from the head', 'Turn the last reamer in reverse to press it in.'],
         ['Cup 1 to 2 mm larger', 'Add screws if in doubt.']
       ),
-      fig('camp-hip-3-82-protrusio-fix', 'Before and after. A large cup on the rim, graft behind it, and a low neck cut so that the leg is not too long.', CAMPBELL('3.82', '234')),
+      fig('camp-hip-3-82-protrusio-fix', 'Before and after. A large cup on the rim, graft posterior to it, and a low neck cut so that the leg is not too long.', CAMPBELL('3.82', '234')),
       facts(['The leg becomes longer.', 'The centre moves down, and the neck is no longer in varus. A lower neck cut and a high-offset stem balance this.'])
     ] },
     { id: 'fracture', title: 'Neck of femur fracture', blocks: [
@@ -126,9 +126,9 @@ export const thrSpecial = pack({
         ['Very thin outer wall', 'Bone strut or cable', 'It protects the weak side.']
       ], 'Campbell ch. 3, pp. 244–246.'),
       fig('camp-hip-3-97-nail', 'Broken nail. Tapered cementless stem after removal.', CAMPBELL('3.97', '245')),
-      p('Old acetabular fracture: the back wall is often missing, and you cannot see this on a normal film. The cup then follows the bone and points backwards.'),
+      p('Old acetabular fracture: the posterior wall is often missing, and you cannot see this on a normal film. The cup then follows the bone and points backwards.'),
       facts(
-        ['CT and Judet views before surgery.', 'They show the hole in the back wall and a fracture that never united.'],
+        ['CT and Judet views before surgery.', 'They show the hole in the posterior wall and a fracture that never united.'],
         ['You need not remove every plate.', 'Take out only what the reamer meets. The nerve lies in scar tissue behind.'],
         ['Expect more infection, dislocation and extra bone.', 'All three are higher than after THR for arthritis.']
       )
@@ -150,7 +150,7 @@ export const thrSpecial = pack({
       table('Complications after conversion', ['Problem', 'How often'], [
         ['Abductor problem', '13%'], ['Loosening', '6%'], ['Infection', '5%'], ['Nerve', '5%'], ['Dislocation', '3%']
       ], 'Meta-analysis of 1104 hips (Jauregui), in Campbell ch. 3, pp. 249–250. Rounded.'),
-      otTips('Campbell ch. 3, p. 249.', ['Osteotomise the trochanter', 'It gives safe access. Without it, five of 28 trochanters broke in one series.'], ['Look for the front lower spine (AIIS)', 'It is usually still there and shows where the socket was.'], ['Film early while reaming', 'You have no normal landmark.'], ['Adductors tight at the end?', 'Small cut through the skin, if the leg does not open 15 degrees.'])
+      otTips('Campbell ch. 3, p. 249.', ['Osteotomise the trochanter', 'It gives safe access. Without it, five of 28 trochanters broke in one series.'], ['Look for the anterior inferior iliac spine (AIIS)', 'It is usually still there and shows where the socket was.'], ['Film early while reaming', 'You have no normal landmark.'], ['Adductors tight at the end?', 'Small cut through the skin, if the leg does not open 15 degrees.'])
     ] },
     { id: 'disease', title: 'Diseases that change the plan', blocks: [
       ifthen('The patient has…', [
@@ -161,7 +161,7 @@ export const thrSpecial = pack({
         ['Kidney dialysis', 'Wait for the transplant if one is planned', 'Infection 13 to 19% on dialysis in small series.'],
         ['Old childhood infection', 'Quiet for 10 years or more: usually safe', 'No relapse in 170 patients with 10 quiet years.'],
         ['Tuberculosis', 'Biopsy and culture, drugs before and after', 'Three relapses in 226 patients with drugs for 6 to 18 months after surgery.'],
-        ['Stiff, spastic muscles', 'Front approach, release tight adductors, dual mobility', 'The leg pulls in and bends, and that is how the hip comes out.']
+        ['Stiff, spastic muscles', 'Anterior approach, release tight adductors, dual mobility', 'The leg pulls in and bends, and that is how the hip comes out.']
       ], 'Campbell ch. 3, pp. 231–253. “Dual mobility” in the last line is our addition. Campbell names a constrained cup.')
     ], more: [
       fig('camp-hip-3-103-paget', 'Paget disease with protrusio. After THR with graft on the floor.', CAMPBELL('3.103', '250')),
