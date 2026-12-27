@@ -1,8 +1,9 @@
-import { MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, ifthen, link, p, pack, quickFig, sequence, table } from './kit';
+import { EO_FIG, MCRAE_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table } from './kit';
 import { tool } from './instr-kit';
 
 const M = (f: string, pg: string) => MCRAE_FIG(17, 'Hip', f, pg);
+const EO = (f: string, pg: string) => EO_FIG(127, f, pg);
 
 export const hemiInstruments = pack({
   id: 'hemi-instruments-guide', title: 'Hemiarthroplasty: Unipolar and Bipolar, Instruments and Steps', place: 'hipSurgery', updated: '2026-12-27',
@@ -48,8 +49,10 @@ export const hemiInstruments = pack({
     ['Treating a bipolar head as if it will always move', 'If the inner head locks, it behaves as a unipolar head, and a dislocation can be harder to reduce.', 'Check the movement of the inner head at trial and know that the parts can separate (Rockwood & Green ch. 53).']
   ],
   from: 'McRae 4e ch. 17 (Hip); Rockwood & Green 10e ch. 53 (Femoral Neck Fractures).',
-  refs: ['mcrae4-hip-hemi', 'rg10-ch53'],
+  refs: ['mcrae4-hip-hemi', 'rg10-ch53', 'varshney-2016'],
   verify: [
+    'The measuring gauge, corkscrew, rasp, impactor and prosthesis photographs come from Varshney, Essential Orthopedics ch. 127, and show Austin Moore type instruments. Modern systems have their own sizers.',
+    'No photograph of a trial head or bipolar trial was found in any source we opened. That part has the set-up drawing and text only.',
     'Our sources do not give head-sizing calliper numbers or implant-specific trial steps. They are left out.',
     'McRae says the benefit of a bipolar head is theoretical (less socket wear) and unproven; Rockwood & Green cites a Cochrane review of no clear difference. Both are shown.',
     'Rockwood & Green figures 53-14 to 53-16 are radiographs of unipolar and bipolar hemiarthroplasty. We use the McRae radiographs instead, so one set only is shown.',
@@ -78,6 +81,8 @@ export const hemiInstruments = pack({
         ['Problem', 'Leg-length error if the neck cut or stem size is wrong (monoblock)', 'Inner head can lock and behave as a unipolar; harder closed reduction; parts can separate'],
         ['Evidence', 'Dislocation about 3%', 'No clear difference from unipolar in a Cochrane review']
       ], 'Source: McRae ch. 17 and Rockwood & Green ch. 53.'),
+      fig('instr-eo-127-105-moore-thompson', 'Austin Moore and Thompson prostheses, the older unipolar stems.', EO('105', '1960')),
+      fig('instr-eo-127-106-bipolar', 'A bipolar hip prosthesis.', EO('106', '1961')),
       facts(
         ['Austin Moore and Thompson stems are largely replaced by modern stems.', 'Rockwood & Green ch. 53.'],
         ['A bipolar head has an inner head chosen per design and an outer diameter based on the size of the patient’s own head.', 'Rockwood & Green ch. 53: the inner head per design, outer diameter from the anatomic head.'],
@@ -90,14 +95,26 @@ export const hemiInstruments = pack({
       ['Use', 'Measure the head after removal. The size of the head sets the implant head or the shell.', 'McRae ch. 17.'],
       ['Choose', 'If the head is between two sizes, choose the smaller. An oversized head may not seat.', 'McRae ch. 17.'],
       ['Watch', 'If the head will not come, check the capsule cut first.', 'McRae ch. 17.']
-    ], ['mcrae4-hip-hemi']),
+    ], ['mcrae4-hip-hemi', 'varshney-2016'], [
+      fig('instr-eo-127-107-corkscrew', 'A corkscrew head extractor (T-handled).', EO('107', '1961'))
+    ]),
+    tool('gauge', 'Head measuring gauge', { file: 'instr-eo-127-108-measuring-gauge', cap: 'A measuring gauge: a stack of thin plates with graded holes.', credit: EO('108', '1961') }, [
+      ['What it is', 'A set of thin metal plates, each with a round hole of a different size. The photograph shows the gauge for an Austin Moore type prosthesis.', 'Varshney ch. 127, Fig. 108 (caption: AMP measuring gauge).'],
+      ['How it works', 'The removed head is tried in the holes. The hole it just passes through gives its size.', 'Our own reading of the photograph and of McRae ch. 17: measure the head, and take the smaller size if it falls between two.'],
+      ['Use', 'Measure the removed head before you choose the implant head or the bipolar shell.', 'McRae ch. 17 and Rockwood & Green ch. 53.'],
+      ['Watch', 'If the head is between two sizes, choose the smaller. An oversized head may not seat.', 'McRae ch. 17.']
+    ], ['varshney-2016', 'mcrae4-hip-hemi']),
     tool('canal', 'Box chisel, T-handled reamer and broach', { file: 'instr-mcrae-17-16-canal-prep', cap: 'Canal preparation: the box chisel opens the canal, and the broach direction and depth are shown.', credit: M('17.16', '366') }, [
       ['What it is', 'A box chisel, a T-handled reamer and broaches shaped like the stem.', 'McRae ch. 17.'],
       ['How it works', 'The chisel opens the canal behind and to the side of the neck cut. The T-handled reamer follows. Broaches then shape the canal.', 'McRae ch. 17: box chisel posterolaterally.'],
       ['Use', 'Use stem-specific broaches with 10 to 15° of anteversion. Go to a depth where the centre of the broach neck is level with the tip of the greater trochanter.', 'McRae ch. 17.'],
       ['Watch', 'Use the broaches of the stem you plan to implant.', 'McRae ch. 17: stem-specific broaches.']
-    ], ['mcrae4-hip-hemi']),
-    { id: 'trial', title: 'Trial head and bone hook', refs: ['mcrae4-hip-hemi'], blocks: [
+    ], ['mcrae4-hip-hemi', 'varshney-2016'], [
+      fig('instr-eo-127-109-amp-rasp', 'A rasp for an Austin Moore type stem. The rasp shapes the canal for that stem.', EO('109', '1961')),
+      fig('instr-eo-127-110-amp-impactor', 'An impactor with a nylon face, used with a mallet to drive the prosthesis into the femoral canal.', EO('110', '1961'))
+    ]),
+    { id: 'trial', title: 'Set-up, trial head and bone hook', refs: ['mcrae4-hip-hemi'], blocks: [
+      fig('instr-mcrae-17-11-hemi-setup', 'Hip hemiarthroplasty: set-up, with the patient on the side.', M('17.11', '365')),
       p('A trial head is a copy of the final head. A bone hook goes around the neck of the broach to lift or dislocate the hip.')
     ], more: [
       facts(

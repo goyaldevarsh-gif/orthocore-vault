@@ -1,8 +1,9 @@
-import { CAMPBELL_FIG, INSALL_FIG, SCOTT_FIG } from '../courtesy';
-import { cards, dodont, fig, ifthen, link, pack, quickFig, sequence } from './kit';
+import { CAMPBELL_FIG, EO_FIG, INSALL_FIG, SCOTT_FIG } from '../courtesy';
+import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence } from './kit';
 import { tool } from './instr-kit';
 
 const INS = (f: string, pg: string) => INSALL_FIG(f, pg);
+const EO = (f: string, pg: string) => EO_FIG(127, f, pg);
 
 export const tkrInstruments = pack({
   id: 'tkr-instruments-guide', title: 'TKR Instruments: What Each Tool Does and When to Use It', place: 'kneeSurgery', updated: '2026-12-27',
@@ -48,11 +49,13 @@ export const tkrInstruments = pack({
     ['Using a thinner tibial tray when the knee will not extend', 'The gap opens in flexion, so the knee is loose in flexion.', 'Release the posterior capsule first, then, if still tight, a small extra distal femoral cut (Insall ch. 140).']
   ],
   from: 'Insall & Scott 6e ch. 85, 98, 129, 140; Scott TKA 3e ch. 2, 13, 17; Campbell ch. 7.',
-  refs: ['insall-6e-ch140', 'insall-6e-ch85', 'insall-6e-ch98', 'insall-6e-ch129', 'scott-tka-3e-ch2', 'scott-tka-3e-ch13', 'scott-tka-3e-ch17', 'campbell-2021-ch7'],
+  refs: ['insall-6e-ch140', 'insall-6e-ch85', 'insall-6e-ch98', 'insall-6e-ch129', 'scott-tka-3e-ch2', 'scott-tka-3e-ch13', 'scott-tka-3e-ch17', 'campbell-2021-ch7', 'varshney-2016', 'neder-2025-tourniquet', 'ramirez-2025-lavage', 'wu-2025-tensor'],
   verify: [
     'Osteotome size for notch osteophytes: Insall ch. 140 names a ¾-inch straight osteotome, Scott ch. 2 a ⅜-inch osteotome for intercondylar osteophytes. Both are shown.',
     'Tourniquet pressure: Scott uses about 250 mmHg (up to 325 for a venous effect). Insall ch. 85 favours a pressure based on the limb occlusion pressure plus 50 to 75 mmHg. Both are shown, not ranked.',
     'The cement-gun figure comes from the unicompartmental chapter (Insall ch. 129); the gun is the same for a TKR. The reciprocating-saw figure comes from a Scott chapter on a unicompartmental cut.',
+    'Pulse lavage: the picture shows the result (clean bone before and after), not the lavage tool. We have no photograph of the lavage handpiece itself that matches a source we opened.',
+    'Oscillating saw: no photograph of the oscillating saw in a total knee was found in our books or in open papers. The saw part keeps the reciprocating-saw figure from the unicompartmental chapter and says so.',
     'Maker sizes, saw speeds and blade thicknesses are not in our sources and are left out. Brand names in the figure captions are not used.'
   ],
   parts: [
@@ -74,14 +77,18 @@ export const tkrInstruments = pack({
       ['Use', 'Scott uses it for exposure (under 5 minutes) and for cementing (about 15 minutes), at about 250 mmHg, up to 325 for a venous effect.', 'Scott ch. 2.'],
       ['Choose', 'A wide, curved (conical) cuff on padding without wrinkles for a conical thigh. Insall ch. 85 favours a pressure of the limb occlusion pressure plus 50 to 75 mmHg, or 75 to 100 mmHg above systolic if it cannot be measured.', 'Insall ch. 85.'],
       ['Watch', 'Do not use it on a short, very fat thigh or in severe vascular disease.', 'Scott ch. 2.']
-    ], ['insall-6e-ch85', 'scott-tka-3e-ch2']),
+    ], ['insall-6e-ch85', 'scott-tka-3e-ch2', 'neder-2025-tourniquet'], [
+      fig('instr-tourniquet-types', 'Types of tourniquet: A, a single pneumatic cuff. B, a double cuff, which lets you switch the inflation site. C, a sterile silicone ring. D, an Esmarch bandage.', 'Courtesy: Neder Filho AT, Campos TVO. Recommendations and protocols for the safe use of tourniquets in upper- and lower-extremity surgeries. Rev Bras Ortop 2025, Figure 3. Licence CC BY 4.0 (open access, PMC12307037).')
+    ]),
     tool('retractors', 'Retractors', { file: 'scott-13-5-mcl-retractor', cap: 'The retractor stands between the MCL and the saw during the posterior femoral cut.', credit: SCOTT_FIG('13.5') }, [
       ['What it is', 'Flat or curved metal blades, such as a bent Hohmann, that hold soft tissue away from the saw.', 'Scott ch. 2 and ch. 13.'],
       ['How it works', 'The tip is placed on bone, exactly at the level of the cut, so the blade stands between the saw and the ligament.', 'Scott ch. 13: the retractor sits exactly at the level of the tibial cut.'],
       ['Use', 'Medial for the MCL, lateral bent Hohmann for the outer side, and a fork behind the tibia.', 'Scott ch. 2: the best view of the tibia uses a medial retractor, a lateral bent Hohmann and a fork behind.'],
       ['Watch', 'A retractor in the wrong place cuts the MCL or the patellar tendon with the saw.', 'Scott ch. 13.']
-    ], ['scott-tka-3e-ch13', 'scott-tka-3e-ch2'], [
+    ], ['scott-tka-3e-ch13', 'scott-tka-3e-ch2', 'varshney-2016'], [
       fig('scott-2-36-tibial-exposure', 'The best view of the tibia: medial retractor, lateral bent Hohmann, and a fork behind.', SCOTT_FIG('2.36')),
+      fig('instr-eo-127-38-hohmann', 'A Hohmann retractor.', EO('38', '1948')),
+      fig('instr-eo-127-31-smillie-retractor', 'Smillie knee joint retractors.', EO('31', '1947')),
       link('/topic/ot-setup-guide', 'Retractors and the instrument tray', 'Full tray list')
     ]),
     tool('osteotome', 'Osteotome and rongeur', { file: 'instr-scott-2-5-curved-osteotome', cap: 'A curved 1-cm osteotome dissects a plane between the deep medial collateral ligament and the proximal tibia (shown here for exposure).', credit: SCOTT_FIG('2.5') }, [
@@ -152,13 +159,19 @@ export const tkrInstruments = pack({
       ['Choose', 'If the knee will not extend with the spacer: release the posterior capsule, then a small extra distal femoral cut if needed.', 'Insall ch. 140.'],
       ['Watch', 'A thinner tibial tray is not acceptable, because it gives flexion laxity.', 'Insall ch. 140.']
     ], ['insall-6e-ch140']),
-    tool('spreader', 'Laminar spreader', { file: 'instr-ins-98-6-laminar-spreaders', cap: 'Laminar spreaders placed in the knee joint give a view of the posteromedial and posterolateral capsule.', credit: INSALL_FIG('98.6', '1120', 'The chapter is on local anaesthetic infiltration; the figure shows the spreaders in the joint.') }, [
+    tool('spreader', 'Laminar spreader and tensor', { file: 'instr-ins-98-6-laminar-spreaders', cap: 'Laminar spreaders placed in the knee joint give a view of the posteromedial and posterolateral capsule.', credit: INSALL_FIG('98.6', '1120', 'The chapter is on local anaesthetic infiltration; the figure shows the spreaders in the joint.') }, [
       ['What it is', 'A pair of jaws opened with a ratchet that spreads the femur and tibia apart.', 'Insall ch. 140.'],
       ['How it works', 'It stretches the ligaments evenly so that you can see the gap shape.', 'Scott ch. 2.'],
       ['Use', 'In the lateral space at 90° flexion. In valgus knees, tension the lateral side before pie-crusting with a no. 15 blade.', 'Insall ch. 140.'],
       ['Choose', 'Scott uses a calibrated spreader at about 20 lb, and finds that over 90% of knees end at about 5° external rotation to the posterior condylar line.', 'Scott ch. 2.'],
       ['Watch', 'Too much force opens the gap on a loose side and gives a false rotation.', 'Our own point, from the principle that spreaders measure tension.']
-    ], ['insall-6e-ch140', 'scott-tka-3e-ch2', 'insall-6e-ch98']),
+    ], ['insall-6e-ch140', 'scott-tka-3e-ch2', 'insall-6e-ch98', 'wu-2025-tensor'], [
+      fig('instr-pmc-mechanical-tensors', 'Six designs (A to F) of mechanical tensor, a device that spreads the knee with a known force and reads the gap.', 'Courtesy: Wu XD, Zhang Y, Ma Z, et al. From empirical to analytical: soft-tissue tension gauging in total knee arthroplasty. Knee Surg Relat Res 2025, Figure 2. Licence CC BY 4.0 (open access, PMC12487167).'),
+      facts(
+        ['A tensor spreads the femur and tibia with a controlled force, on the medial and lateral side together or one at a time, and measures the gap.', 'Wu 2025: the tensors were designed to apply controlled distraction equally to both compartments and to quantify the force.'],
+        ['Many have a see-saw plate that rocks to show imbalance and a gauge, dial or calliper that reads the gap or angle.', 'Wu 2025: the common parts of a mechanical tensor.']
+      )
+    ]),
     tool('tibial-template', 'Tibial template, drill guide and broach', { file: 'instr-ins-140-20-tibial-template', cap: 'The tibial template of the largest size without overhang is chosen. The handle points to the medial third of the tubercle.', credit: INS('140.20', '1538') }, [
       ['What it is', 'A metal plate in the shape of the tray that sits on the cut tibia, then a drill guide and a broach.', 'Insall ch. 140.'],
       ['How it works', 'The template is pinned, then the drill guide, then the broach makes the keel slot.', 'Insall ch. 140.'],
@@ -176,7 +189,10 @@ export const tkrInstruments = pack({
       ['How it works', 'Lavage washes blood and loose debris out of the bone so that cement can lock into it.', 'Our own explanation of why Scott ch. 2 uses pulsatile lavage before cement.'],
       ['Use', 'Lavage except for a cementless implant. The tibia is cemented first, then the femur.', 'Scott ch. 2.'],
       ['Watch', 'Keep the knee still and apply pressure until the cement sets.', 'Insall ch. 140: pressure is held on the components.']
-    ], ['scott-tka-3e-ch2', 'insall-6e-ch129'], [link('/topic/cementing-guide', 'Cementing in full')]),
+    ], ['scott-tka-3e-ch2', 'insall-6e-ch129', 'ramirez-2025-lavage'], [
+      fig('instr-pmc-lavage-before-after', 'The cut femur and tibia before (A) and after (B) high-pressure pulsatile lavage. The marrow and debris are washed out and the bone is clean for cement.', 'Courtesy: Ramírez-Bermejo E, Fa-Binefa M, Pilco-Inga J, et al. Effect of high-pressure pulsatile lavage versus manual rinsing on bone cement penetration in total knee arthroplasty: a randomized clinical trial. Knee Surg Relat Res 2025;37:47, Figure 3. Licence CC BY 4.0 (open access, PMC12584548).'),
+      link('/topic/cementing-guide', 'Cementing in full')
+    ]),
     tool('slap-hammer', 'Slap hammer and extractors', { file: 'instr-camp-7-92-slap-hammer', cap: 'A slap hammer delivers a straight pull during femoral component extraction in revision, which lowers the risk of fracturing the condyle.', credit: CAMPBELL_FIG('7.92', '473') }, [
       ['What it is', 'A sliding weight on a rod that hits a stop to give a controlled pull.', 'Campbell ch. 7.'],
       ['Use', 'Taking out the IM guide, and in revision for taking out a loose femoral component.', 'Insall ch. 140 (guide removal) and Campbell ch. 7 (extraction).'],
