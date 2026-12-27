@@ -63,7 +63,7 @@ export const hipOA = pack({
         ['Not mechanical', 'Synovium attacks', 'Rheumatoid, ankylosing spondylitis, lupus']
       ], 'Apley ch. 19, Box 19.6.'),
       fig('apley-19-33-fai-over-coverage', 'Too much cover. (a) Coxa profunda: the floor of the socket passes the ilioischial line. (b) Protrusio: the head itself passes it.', APLEY('19.33', '555')),
-      fig('apley-19-35-pincer', 'Pincer impingement. (a) The front and back rims cross. (b) After the extra rim was removed and the labrum repaired.', APLEY('19.35', '556')),
+      fig('apley-19-35-pincer', 'Pincer impingement. (a) The anterior and posterior rims cross. (b) After the extra rim was removed and the labrum repaired.', APLEY('19.35', '556')),
       quickFig('apley-19-39-dysplasia-oa', 'Too little cover. Dysplasia on both sides, now with arthritis.', APLEY('19.39', '557')),
       fig('apley-19-44-post-traumatic', 'Surface broken. Arthritis after an old fracture of the socket.', APLEY('19.44', '559')),
       link('/topic/hip-xray-guide', 'Hip X-ray', 'Lines and angles that show the cause')

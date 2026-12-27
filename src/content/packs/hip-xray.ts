@@ -29,7 +29,7 @@ export const hipXray = pack({
     ['A turned or tilted pelvis makes false signs.', 'With more forward tilt the socket looks retroverted. With a beam centred on the hip, the socket looks too deep.'],
     ['The teardrop is the lowest point of the true socket.', 'The bottom of the cup should sit at this level. It is there even when the rest of the hip is destroyed.'],
     ['Head past the ilioischial line: protrusio.', 'If only the floor of the socket crosses the line, it is coxa profunda.'],
-    ['The posterior rim should pass through the centre of the head.', 'If it runs medial to the centre, the back wall is short, as in true retroversion.'],
+    ['The posterior rim should pass through the centre of the head.', 'If it runs medial to the centre, the posterior wall is short, as in true retroversion.'],
     ['In necrosis the joint space stays normal for a long time.', 'The bone dies, not the cartilage. In arthritis the space goes first.'],
     ['The tip of the trochanter is level with the centre of the head.', 'Use it to see a varus or valgus neck at one glance.']
   ],
@@ -64,22 +64,22 @@ export const hipXray = pack({
       facts(
         ['The leg must be turned inward by 15 to 20 degrees.', 'The neck points forward by about that much. Turned inward, it lies flat on the film and shows its true length.'],
         ['The marker must lie as far from the film as the bone does.', 'Things nearer to the X-ray tube look bigger. Between the upper thighs is a good place.'],
-        ['In dysplasia, add a CT.', 'It shows how much front and back wall is left, and how far the neck is twisted.'],
-        ['After an old socket fracture, add oblique (Judet) views or a CT.', 'A defect in the back wall hides behind the head on an AP film.']
+        ['In dysplasia, add a CT.', 'It shows how much anterior and posterior wall is left, and how far the neck is twisted.'],
+        ['After an old socket fracture, add oblique (Judet) views or a CT.', 'A defect in the posterior wall hides posterior to the head on an AP film.']
       ),
       link('/topic/hip-anatomy-guide', 'Hip anatomy', 'Where these lines come from')
     ] },
     { id: 'lines', title: 'Lines and landmarks', blocks: [
-      quickFig('measure-12-1-landmarks', 'Left: the roof from T to E, the centre of the head C, and the lowest point I at the teardrop. Right: the front rim A and the back rim P. They must not cross.', MEASURE('12.1', '461')),
+      quickFig('measure-12-1-landmarks', 'Left: the roof from T to E, the centre of the head C, and the lowest point I at the teardrop. Right: the anterior rim A and the posterior rim P. They must not cross.', MEASURE('12.1', '461')),
       table('What each line tells you', ['Line', 'Normal', 'Abnormal means'], [
         ['Ilioischial (Köhler)', 'Medial to the socket floor', 'Floor crosses: profunda. Head crosses: protrusio'],
-        ['Front and back rims', 'Do not cross', 'Crossing: retroversion'],
+        ['Anterior and posterior rims', 'Do not cross', 'Crossing: retroversion'],
         ['Shenton', 'Smooth arc', 'Broken: the head has moved up'],
         ['Trochanter tip', 'Level with the head centre', 'High: varus or dislocation'],
         ['Teardrop line', 'Same height on both sides', 'Tilt or length difference']
       ], 'Measurements ch. 11 and 12.'),
       fig('measure-11-3-shenton', 'Shenton’s line: from the medial neck to the top of the obturator hole in one smooth arc. The drawing is of a child, but the line is used at every age.', MEASURE('11.3', '424')),
-      fig('measure-12-4-crossover', 'The front and back rims cross. This socket faces backward.', MEASURE('12.4', '467')),
+      fig('measure-12-4-crossover', 'The anterior and posterior rims cross. This socket faces backward.', MEASURE('12.4', '467')),
       fig('measure-12-23-protrusio', 'Protrusio. The head has passed the ilioischial line.', MEASURE('12.23', '487'))
     ] },
     { id: 'angles', title: 'Angles that matter', blocks: [

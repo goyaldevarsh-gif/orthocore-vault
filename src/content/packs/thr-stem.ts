@@ -7,9 +7,9 @@ export const thrStem = pack({
   aliases: ['femoral stem', 'femoral preparation', 'canal preparation cementless', 'broaching', 'rasping', 'stem types', 'cementless stem types', 'Khanuja Mont classification', 'single wedge stem', 'tapered wedge', 'dual wedge', 'fit and fill', 'proximally coated stem', 'extensively coated stem', 'fully coated stem', 'modular stem', 'S-ROM', 'anatomic stem', 'short stem', 'Corail', 'Taperloc', 'Accolade', 'Exeter', 'CPT stem', 'Alloclassic', 'Wagner', 'varus stem', 'calcar crack', 'cerclage wire', 'intraoperative fracture femur', 'stem anteversion', 'Dorr'],
   badges: ['Campbell', 'Khanuja 2022', 'Apley'],
   basis: 'Campbell ch. 3, pp. 184–192, 212–217 and 263–265 · Khanuja et al. 2022 · Apley 10th ed. ch. 19',
-  tagline: 'Start far enough back and out. Follow the neck. Hit evenly. When it stops, you stop.',
+  tagline: 'Start far enough posterior and lateral. Follow the neck. Hit evenly. When it stops, you stop.',
   stats: [
-    ['Back and out', 'Where the canal begins', 'op', 'Enter at the piriformis fossa, a little behind and outside the middle of the cut neck. A door in the middle leads to varus.'],
+    ['Posterior and lateral', 'Where the canal begins', 'op', 'Enter at the piriformis fossa, a little posterior and lateral to the middle of the cut neck. A door in the middle leads to varus.'],
     ['5–15°', 'Anteversion of the stem', 'info', 'Judge it against the shin with the knee at 90 degrees. The shin is your plumb line.'],
     ['3%', 'Femur cracks during a first cementless stem', 'danger', 'With all first stems together it is 1.7%. Women, old age and cementless stems have more risk (Campbell).'],
     ['Six', 'Shapes of cementless stem', 'info', 'The shape decides where the stem holds, and so how you prepare the canal.']
@@ -39,7 +39,7 @@ export const thrStem = pack({
     dodont(['Even blows', 'Stop when it stops', 'Wire early if the bone is thin'], ['Ream with the shin not vertical', 'Turn the broach to correct the cup', 'Leave a crack because it looks small'])
   ],
   mistakes: [
-    ['Entry in the middle of the cut neck', 'Stem in varus and too small. It sinks.', 'Go back and out. Remove the lateral neck completely.'],
+    ['Entry in the middle of the cut neck', 'Stem in varus and too small. It sinks.', 'Go posterior and lateral. Remove the lateral neck completely.'],
     ['Hitting harder when the broach stops', 'Split calcar.', 'Check direction and rotation. Go back one size, ream if the canal is narrow.'],
     ['Seeing a small crack and leaving it', 'The stem sinks and the hip gets short or dislocates.', 'Expose it to its end, wire, test again.']
   ],
@@ -55,8 +55,8 @@ export const thrStem = pack({
     { id: 'canal', title: 'Prepare the canal', blocks: [
       p('The femur is a pipe with a bend at the top. You want to come in along the pipe, not along the bend.'),
       how(
-        ['Bring the femur up', 'From behind: hip bent, turned in, adducted, shin vertical. Broad flat elevator under the femur.', 'You need a straight road. Skin and muscle must not push the handle.'],
-        ['Box chisel at the back and outer part of the neck', 'Take out the rest of the lateral neck.', 'This is the door.'],
+        ['Bring the femur up', 'Posterior approach: hip bent, turned in, adducted, shin vertical. Broad flat elevator under the femur.', 'You need a straight road. Skin and muscle must not push the handle.'],
+        ['Box chisel at the posterior and lateral part of the neck', 'Take out the rest of the lateral neck.', 'This is the door.'],
         ['Canal finder by hand', 'Tip toward the medial femoral condyle.', 'It should slide. If it stops, you are touching cortex.'],
         ['Work into the trochanter', 'Reamer or side-cutting rasp.', 'So that the broach stands straight.'],
         ['Ream only if your stem needs it', 'Single wedge: broach only. Cylinder: ream.', 'The shape of the stem decides.'],
@@ -64,7 +64,7 @@ export const thrStem = pack({
         ['Go up one size at a time, even blows', 'It should move a little with each blow.', 'No movement means stop, not harder.'],
         ['Turn test', 'Try to twist the broach backward. Watch the gap to the bone.', 'If it turns, take the next size.']
       ),
-      quickFig('camp-hip-3-53-broaching', 'Push the broach handle to the outer side while you hit. This keeps the stem out of varus.', CAMPBELL('3.53', '215')),
+      quickFig('camp-hip-3-53-broaching', 'Push the broach handle to the lateral side while you hit. This keeps the stem out of varus.', CAMPBELL('3.53', '215')),
       fig('camp-hip-3-54-stem-version', 'A: in line with the neck, the largest stem fits. B: turned too much, the stem is small and will turn back.', CAMPBELL('3.54', '216')),
       link('/topic/cementing-guide', 'Canal for a cemented stem', 'Keep cancellous bone, wash, dry, plug'),
       link('/topic/thr-stability-guide', 'How to read the stem anteversion'),
@@ -85,7 +85,7 @@ export const thrStem = pack({
         ['5 Modular: sleeve and stem', 'Top and bottom, separately', 'Ream both. Twisted femur, dysplasia'],
         ['6 Anatomic: curved, left and right', 'Fills the natural bend', 'Over-ream a little. Less used today']
       ], 'Campbell ch. 3, pp. 189–192.'),
-      fig('camp-hip-3-21-taperloc', 'Type 1, single wedge. Wide when you look from the front (A), thin from the side (B). C is a shorter version.', CAMPBELL('3.21', '190')),
+      fig('camp-hip-3-21-taperloc', 'Type 1, single wedge. Wide on the AP view (A), thin from the side (B). C is a shorter version.', CAMPBELL('3.21', '190')),
       fig('camp-hip-3-22-synergy', 'Type 2, double wedge. It narrows in both planes, with grooves against turning.', CAMPBELL('3.22', '191')),
       fig('camp-hip-3-24-alloclassic', 'Type 3, square. Four corners bite into the shaft.', CAMPBELL('3.24', '191')),
       fig('camp-hip-3-25-aml', 'Type 4, extensively coated. A for first operations, B and C long versions for revision.', CAMPBELL('3.25', '191')),
@@ -96,7 +96,7 @@ export const thrStem = pack({
       fig('camp-hip-3-23-restoration', 'A fluted cone with a separate top piece. Mostly for revision.', CAMPBELL('3.23', '191')),
       fig('camp-hip-3-28-metha', 'A short stem that sits in the neck.', CAMPBELL('3.28', '193')),
       facts(
-        ['Short stems save bone and are easy to put in from the front.', 'But they are easier to place in varus or too small, and some designs sink. Long-term data are few.'],
+        ['Short stems save bone and are easy to put in through the anterior approach.', 'But they are easier to place in varus or too small, and some designs sink. Long-term data are few.'],
         ['Surface: bone grows into pores or onto a rough skin.', 'Pores are made with beads, mesh or foam metal. Rough skin comes from grit or plasma spray. The coat must go all around the top, or joint fluid carries wear dust down.'],
         ['Hydroxyapatite helps bone to come near.', 'Results are mixed, but it does no harm (Campbell).']
       ),
@@ -129,7 +129,7 @@ export const thrStem = pack({
         ['Greater trochanter broken and loose', 'Fix it like a trochanteric osteotomy', 'The abductors pull on it.']
       ], 'Campbell ch. 3, pp. 217 and 264.'),
       warn('Write it in the notes and tell the patient. It changes how he or she may walk in the first weeks.'),
-      remember(['BACK and OUT', 'The canal begins behind and outside the middle of the neck.'], ['STOPS means STOP', 'A broach that does not move is not asking for a harder blow.'], ['LOOK for the crack', 'Before the head goes on, look once around the neck.']),
+      remember(['POSTERIOR and LATERAL', 'The canal begins posterior and lateral to the middle of the neck.'], ['STOPS means STOP', 'A broach that does not move is not asking for a harder blow.'], ['LOOK for the crack', 'Before the head goes on, look once around the neck.']),
       pearl('Listen with the whole team. The pitch rises as the stem gets tight. If it falls suddenly, everybody should say stop.'),
       link('/topic/thr-troubleshooting-guide', 'Crack or hole, step by step', 'With the figure and the flow chart'),
       link('/topic/arthroplasty-periprosthetic-fractures-guide', 'Fractures around implants', 'Later fractures')

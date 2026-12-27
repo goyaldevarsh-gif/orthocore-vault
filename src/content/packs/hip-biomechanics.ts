@@ -61,7 +61,7 @@ export const hipBiomechanics = pack({
         ['Load on the joint', 'About 3 × body weight', 'Higher']
       ], 'Campbell ch. 3, p. 180.'),
       facts(
-        ['An arthritic hip makes its own load worse.', 'The neck shortens and the leg turns outward, so the trochanter moves back. Both shorten the abductor arm.'],
+        ['An arthritic hip makes its own load worse.', 'The neck shortens and the leg turns outward, so the trochanter moves posteriorly. Both shorten the abductor arm.'],
         ['The patient leans over the bad hip.', 'This brings the body weight closer to the hip and shortens the long arm. The lurch is a clever trick, not a bad habit.'],
         ['Losing weight helps more than it seems.', 'Each kilogram lost comes off the hip about three times.']
       ),

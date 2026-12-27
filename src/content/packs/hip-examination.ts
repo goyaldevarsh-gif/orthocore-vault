@@ -10,7 +10,7 @@ export const hipExamination = pack({
   tagline: 'Walk, stand, lie, turn. The hip gives itself away when you rotate it inward.',
   stats: [
     ['1st sign', 'Loss of internal rotation', 'danger', 'It is the earliest and most reliable sign that the trouble is inside the joint. The capsule tightens and the head is no longer round.'],
-    ['Groin', 'Where true hip pain sits', 'op', 'It can go to the outer side, the front of the thigh and the knee. Pain only in the buttock usually comes from the spine.'],
+    ['Groin', 'Where true hip pain sits', 'op', 'It can go to the lateral side, the anterior thigh and the knee. Pain only in the buttock usually comes from the spine.'],
     ['ASIS → ankle', 'True leg length', 'info', 'Two fixed bony points. The tape must start just below the anterior superior iliac spine, with both legs in the same position.'],
     ['Navel → ankle', 'Apparent leg length', 'warn', 'The navel is not fixed to the leg. So this shows tilt of the pelvis and contracture, not bone length.']
   ],
@@ -56,7 +56,7 @@ export const hipExamination = pack({
       p('Ask the patient to point with one finger. A hand in the groin, or a hand that grips around the side of the hip, is the hip. A hand on the buttock is usually the back.'),
       table('Where does it hurt?', ['Place', 'Think of'], [
         ['Groin, front of the thigh', 'Hip joint'],
-        ['Outer side, painful to lie on', 'Bursa or abductor tendon'],
+        ['Lateral side, painful to lie on', 'Bursa or abductor tendon'],
         ['Buttock', 'Lumbar spine, sacroiliac joint'],
         ['Knee only, normal knee', 'Hip'],
         ['Below the knee', 'Nerve root']
@@ -70,9 +70,9 @@ export const hipExamination = pack({
       )
     ] },
     { id: 'stand', title: 'Walk and stand', blocks: [
-      fig('hoppexam-6-56-trendelenburg', 'Trendelenburg test from behind. Left, negative. Right, positive: the pelvis falls on the lifted side.', HEXAM('56', '164')),
+      fig('hoppexam-6-56-trendelenburg', 'Trendelenburg test from the posterior view. Left, negative. Right, positive: the pelvis falls on the lifted side.', HEXAM('56', '164')),
       how(
-        ['Stand behind the patient', 'Watch the two dimples over the back hip spines, or rest your fingers on the front ones.', 'You are watching the pelvis, not the foot.'],
+        ['Stand behind the patient', 'Watch the two dimples over the posterior superior iliac spines, or rest your fingers on the anterior ones.', 'You are watching the pelvis, not the foot.'],
         ['Ask: “Stand on your left leg.”', 'You are testing the left hip.', 'The standing side does the work.'],
         ['Look at the lifted side', 'Rises or stays level: normal. Drops: positive.', 'The abductors of the standing leg cannot hold the pelvis.'],
         ['Give it time', 'A tired muscle may fail only after some seconds.', 'Mild weakness shows late.']
