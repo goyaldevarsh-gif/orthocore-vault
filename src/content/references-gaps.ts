@@ -13,5 +13,13 @@ export const GAP_REFS: Reference[] = [
   {
     id: 'delee-4e-ch114', short: 'DeLee & Drez 4e, ch. 114 (ankle arthroscopy)', kind: 'textbook', year: 2015,
     citation: 'Cerrato R, Campbell J, Triche R. Ankle arthroscopy. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier; 2015: chapter 114.'
+  },
+  {
+    id: 'apley10-shoulder', short: 'Apley & Solomon 10e, ch. 13 (shoulder: arthroplasty and arthrodesis)', kind: 'textbook', year: 2018,
+    citation: 'The shoulder and pectoral girdle (operations: arthroplasty of the shoulder). In: Solomon L, Warwick D, Nayagam S, eds. Apley & Solomon’s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 13.'
+  },
+  {
+    id: 'eo-ch53-shoulder', short: 'Varshney, Essential Orthopedics (2016), ch. 53 (osteoarthritis of the shoulder joint)', kind: 'textbook', year: 2016,
+    citation: 'Osteoarthritis of shoulder joint. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 53.'
   }
 ];

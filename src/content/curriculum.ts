@@ -217,6 +217,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ,cat('scopy-knee-after', 'Complications and rehab', [
       ['scopy-k-comp-ligament', 'ACL and ligament surgery complications', 'Stiff knee and cyclops lesion, graft failure, infection, nerve, prevention', 'scopy-complications-ligament-guide'],
       ['scopy-k-comp-nerve', 'Meniscus, nerve and vessel complications', 'Saphenous and peroneal nerves, popliteal artery, cartilage damage, fluid, clots', 'scopy-complications-nerve-vessel-guide'],
+      ['scopy-k-failed', 'Still symptomatic after ACL or meniscus surgery', 'Unstable, stiff, painful or hot: name the problem, find the cause, then choose the page', 'scopy-failed-knee-guide'],
       ['scopy-k-rehab-meniscus', 'Rehab after meniscus surgery', 'Three phases, repair, root, transplant, trimming, what to check before play', 'scopy-rehab-meniscus-guide'],
       ['scopy-k-rehab-acl', 'Rehab after ACL reconstruction', 'Weight, brace, extension, open and closed chain, balance, results', 'scopy-rehab-acl-guide'],
       ['scopy-k-rehab-other', 'Rehab after PCL, multiligament and cartilage surgery', 'One table by operation, corner four phases, cartilage three phases', 'scopy-rehab-other-guide'],
@@ -280,6 +281,11 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['scopy-s-complications', 'Shoulder arthroscopy: what can go wrong', 'Overall risks, position, heat and chondrolysis, nerve danger map, problems by operation', 'scopy-shoulder-complications-guide'],
       ['scopy-s-rehab', 'Shoulder rehab by operation', 'Cuff, subscapularis, patch, Bankart, Latarjet, posterior, biceps, SLAP, release and more in tables', 'scopy-rehab-shoulder-guide'],
       ['scopy-s-throwing', 'The thrower: conditioning and return to throwing', 'Four phases, motion, scapula, cuff, position sense, stepped throwing programme', 'scopy-throwing-guide']
+    ])
+  ] }
+  ,{ id: 'shoulder-arth', group: 'arthroplasty', no: '04', title: 'Shoulder Arthroplasty', icon: 'Disc', categories: [
+    cat('shoulder-arth-core', 'Indications, designs and complications', [
+      ['shoulder-arthroplasty', 'Shoulder replacement: anatomic, hemi and reverse', 'Who needs one, which kind, what the reverse needs, the operation in outline, complications', 'shoulder-arthroplasty-guide']
     ])
   ] }
   ,{ id: 'scopy-other', group: 'arthroscopy', no: '04', title: 'Hip, Elbow and Ankle Arthroscopy', icon: 'Microscope', categories: [
