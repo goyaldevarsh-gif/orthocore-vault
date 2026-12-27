@@ -22,6 +22,7 @@ export const CATEGORIES: Category[] = [
   { id: 'metabolic-track', area: 'cold', title: 'Metabolic Bone and Rheumatology', subtitle: 'Osteoporosis · Rickets · Gout · RA · Spondyloarthropathy', icon: 'Bone', regions: ['Metabolic'] },
   { id: 'infection-track', area: 'cold', title: 'Infection', subtitle: 'Septic arthritis · Osteomyelitis · TB · Antibiotics · Debridement', icon: 'Bug', regions: ['Infection'] },
   { id: 'radiology-track', area: 'cold', title: 'Radiology and Imaging', subtitle: 'X-ray · CT · MRI · Ultrasound · Measurements', icon: 'ScanLine', regions: ['Radiology'] },
+  { id: 'opd-track', area: 'cold', title: 'OPD Common Conditions', subtitle: 'Back · Neck · Shoulder · Child’s hip', icon: 'Stethoscope', regions: ['Opd'] },
   { id: 'rehab-track', area: 'cold', title: 'Rehabilitation', subtitle: 'Phases · Orders · Gait · Exercises', icon: 'Accessibility', regions: ['Rehab'] },
   { id: 'arthroscopy', area: 'cold', title: 'Arthroscopy', subtitle: 'Knee and shoulder scopy · Equipment · Techniques', icon: 'Microscope', regions: ['Arthroscopy', 'Knee', 'Shoulder'] },
   { id: 'knee-arthroplasty', area: 'cold', title: 'Knee Arthroplasty', subtitle: 'Osteoarthritis · Total knee replacement', icon: 'Disc', regions: ['Knee', 'Shoulder'] },
