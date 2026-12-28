@@ -134,3 +134,12 @@ Common: numbers checked by flat text (Campbell hip, Measurements, Apley, revisio
 54 Cementing guide: Barrack grades, cement restrictor 1 to 2 cm below stem tip, mantle 2 mm distal (Campbell) matched.
 55 Constraint principles: no unmatched numbers.
 NEXT RUN: topic 56.
+
+## Day 3, 7 PM slot (2026-12-28): topics 56 to 60
+Phone 320/375 on all 5: 0 problems. 5 search rows added.
+56 Implant tribology: 267 and 1742 mm3 backside wear, 0.006 vs 0.02 mm/year (Insall ch.24), 42% vs 28% mixed metal corrosion, 36 mm head advice (Berstock, read). Removed "73% more movement in the laboratory" (not in the cited review). "Back side" kept as backside wear (term). Aliases (trunnionosis, taper corrosion).
+57 MRI or CT: removed "3 degrees can hide a 2 mm line" (no source); now "even a small tilt can hide a thin line" (Insall: fluoroscopy aligns beam to tray). Aliases (CT component rotation, painful TKR imaging).
+58 Joint preserving: PAO 90% at 10 years, 80% at 14 years (Larsen, Acta Orthop 2020) already flagged in verify[]. Wording medial/lateral. Aliases (osteotomy around the knee, HTO, DFO).
+59 Preop optimisation: haemoglobin 13/12 g/dL (WHO standard), ICM 2018 90% consensus, rest matched or flagged. Aliases (smoking cessation, optimise before replacement).
+60 Templating: leg length within 5 mm of plan (Campbell: 92% of patients), worked-example arithmetic checked (1.2 magnification). Wording medial/lateral.
+NEXT RUN: topic 61.
