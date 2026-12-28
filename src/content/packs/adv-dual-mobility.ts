@@ -13,7 +13,7 @@ export const advDualMobility = pack({
   stats: [
     ['0–2%', 'Dislocations after a first hip with dual mobility', 'ok', 'Range over the published series, also in patients at high risk.'],
     ['0.08', 'Odds of revision for dislocation against a normal cup, first hip', 'ok', 'Saroha 2024: eight comparative studies, none of them randomised. 1 would mean no difference.'],
-    ['+30°', 'More bending before the neck hits', 'info', 'In the laboratory: 30.5 degrees more flexion, 15 more abduction, 22 more rotation.'],
+    ['About equal', 'Bending before the neck hits, modular dual mobility against a standard large head', 'info', 'A 2025 laboratory comparison found 122 to 125 degrees in both (Prosthesis 2025;7:59). The idea that dual mobility always bends further may not hold for modular cups.'],
     ['0–0.3%', 'Small head leaves the ball, modern designs', 'warn', 'It was 2 to 4% in the first generation.']
   ],
   look: [
@@ -21,7 +21,7 @@ export const advDualMobility = pack({
     ['After any reduction: is the head in the centre of the shell?', 'An off-centre head means that the ball has stayed outside.']
   ],
   act: [
-    ['Give more anteversion than you fear, not less.', 'The rim is large. If it stands out in front it rubs the psoas.'],
+    ['Give more anteversion than you fear, not less.', 'The rim is large. If it stands out anteriorly it rubs the psoas.'],
     ['Smallest cup that holds well.', 'A big cup sticks out and rubs. It is close to the size of the patient’s own head.'],
     ['Reduce a dislocated one only asleep, relaxed and under X-ray.', 'A forced pull can lever the small head out of the ball.']
   ],
@@ -35,7 +35,7 @@ export const advDualMobility = pack({
   glance: [
     sequence('Three bearings', 'Head in ball', 'Neck on ball rim', 'Ball in shell'),
     cards('Think of it for', ['Activity', 'No abductors', 'Muscle cannot hold the hip', 'danger'], ['Zap', 'Neck fracture', 'No thick capsule', 'warn'], ['Lock', 'Stiff spine', 'Pelvis does not adapt', 'warn'], ['RefreshCw', 'Revision', 'Most for instability', 'info']),
-    dodont(['Lock the head into the ball in the press', 'Pull on the ball before you reduce', 'Write “dual mobility” large in the notes'], ['Lever a closed reduction', 'Leave the front rim proud', 'Use a jumbo shell'])
+    dodont(['Lock the head into the ball in the press', 'Pull on the ball before you reduce', 'Write “dual mobility” large in the notes'], ['Lever a closed reduction', 'Leave the anterior rim proud', 'Use a jumbo shell'])
   ],
   mistakes: [
     ['Accepting the film after a closed reduction because the hip “is in”', 'The metal head is in the shell, the plastic ball is in the muscle. It grinds the shell.', 'Check that the head is central. CT if in doubt.'],
@@ -45,6 +45,7 @@ export const advDualMobility = pack({
   from: 'Neri 2020; Blakeney 2019; Hermena 2021; French 2021.',
   refs: ['epinette-2019-dm', 'dm-tips-2020', 'dm-meta-2024', 'dm-modular-2023', 'dm-modular-armd-2021', 'dm-ipd-2021', 'rodriguez-merchan-revision-2015'],
   verify: [
+    'Range of motion: a 2025 laboratory study (Prosthesis 7:59) found no larger range for modular dual mobility than for a standard large head. An earlier figure of +30 degrees could not be traced to a source and was removed.',
     'The strongest numbers come from comparative studies without randomisation. Surgeons choose dual mobility for high-risk hips, so real benefit may differ.',
     'Registry data are not all in favour: in the Australian registry, 5,669 first hips with dual mobility for arthritis had no lower revision rate than standard cups (quoted in Blakeney 2019).',
     'The 25-degree anteversion figure is one group’s habit with one design (Neri 2020), not a general rule.',
@@ -99,8 +100,8 @@ export const advDualMobility = pack({
       pearl('Knee straight: the ball may glide a little. Knee bent: no glide. If there is play in both, the hip is too short or lacks offset.'),
       otTips('Neri 2020.',
         ['Anterior approach: release the femur first', 'Without it the femur pushes the reamer.'],
-        ['Retractor in the teardrop', 'Too high on the front wall it injures the psoas tendon.'],
-        ['Test in extension and outward rotation too', 'That is where a hip goes out in front.']
+        ['Retractor in the teardrop', 'Too high on the anterior wall it injures the psoas tendon.'],
+        ['Test in extension and outward rotation too', 'That is where a hip goes out anteriorly.']
       )
     ] },
     { id: 'ipd', title: 'When the small head leaves the ball', refs: ['dm-ipd-2021', 'dm-tips-2020', 'rodriguez-merchan-revision-2015'], blocks: [

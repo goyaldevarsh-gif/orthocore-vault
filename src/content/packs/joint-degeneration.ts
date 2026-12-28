@@ -4,7 +4,7 @@ import { cards, facts, fig, ifthen, link, p, pack, pearl, quickFig, remember, se
 export const jointDegeneration = pack({
   id: 'joint-degeneration-guide', title: 'How a Joint Dies: Cartilage, OA and AVN', place: 'implantScience', updated: '2026-12-23',
   summary: 'What healthy cartilage does, why it cannot repair itself, and the two roads to a destroyed joint: from the surface or from the bone',
-  aliases: ['cartilage', 'articular cartilage zones', 'chondrocyte', 'type II collagen', 'proteoglycan', 'aggrecan', 'tidemark', 'osteoarthritis pathology', 'fibrillation', 'eburnation', 'osteophyte', 'subchondral cyst', 'osteonecrosis', 'crescent sign', 'rheumatoid pathology', 'secondary osteoarthritis', 'FAI', 'dysplasia', 'basic science cartilage'],
+  aliases: ['cartilage structure', 'cartilage zones', 'chondrocytes', 'collagen cartilage', 'cartilage', 'articular cartilage zones', 'chondrocyte', 'type II collagen', 'proteoglycan', 'aggrecan', 'tidemark', 'osteoarthritis pathology', 'fibrillation', 'eburnation', 'osteophyte', 'subchondral cyst', 'osteonecrosis', 'crescent sign', 'rheumatoid pathology', 'secondary osteoarthritis', 'FAI', 'dysplasia', 'basic science cartilage'],
   badges: ['Insall & Scott', 'Apley'],
   basis: 'Insall & Scott 6th ed. ch. 27 · Apley 10th ed. ch. 5, 6 and 19',
   tagline: 'In arthritis the cartilage goes first and the bone follows. In necrosis the bone goes first and the cartilage follows.',

@@ -72,8 +72,8 @@ export const advNeckFemur = pack({
       facts(['Look at the second year.', 'In year one THR had slightly more second operations. In year two it was the half hip, because the cartilage starts to wear. So long life expectancy speaks for THR.'])
     ] },
     { id: 'fix', title: 'If you fix it', refs: ['apley10-ch30'], blocks: [
-      fig('apley-30-10-garden-alignment', 'Is the reduction good? Front view: bone lines meet the inner shaft at 160 degrees (155 to 180 accepted). Side view: one straight line.', APLEY('30.10', '889')),
-      fig('apley-30-11-screw-fixation', 'Three parallel screws: one low on the strong inner neck, two higher, front and back.', APLEY('30.11', '889')),
+      fig('apley-30-10-garden-alignment', 'Is the reduction good? Anterior view: bone lines meet the medial shaft at 160 degrees (155 to 180 accepted). Side view: one straight line.', APLEY('30.10', '889')),
+      fig('apley-30-11-screw-fixation', 'Three parallel screws: one low on the strong medial neck, two higher, anterior and posterior.', APLEY('30.11', '889')),
       facts(
         ['Lowest screw enters above the lower edge of the lesser trochanter.', 'A hole below it is where the femur breaks.'],
         ['Not reduced: do not fix.', 'Position is the strongest thing you control.'],
@@ -86,7 +86,7 @@ export const advNeckFemur = pack({
       table('Three choices', ['Choice', 'Take', 'Reason'], [
         ['Head', 'One-piece is enough', 'Bipolar shows less wear at 1 year, no difference later, and costs more'],
         ['Stem', 'Cemented', 'Quality of life better at 4 months, 0.5% against 2.1% broken femurs'],
-        ['Approach', 'Side or front', 'Posterior: odds of dislocation 2.6 to 2.9']
+        ['Approach', 'Lateral or anterior', 'Posterior: odds of dislocation 2.6 to 2.9']
       ], 'Robertson and Wood 2018; WHiTE 5 (2022). The steps below follow the AO Surgery Reference.'),
       rec('AAOS 2021', 'Cemented stems are recommended for replacement after a neck fracture.', 'aaos-hip-2021', 'Strong'),
       how(

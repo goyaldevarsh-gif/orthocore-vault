@@ -57,7 +57,7 @@ export const thrPostopXray = pack({
         ['Cup on bone', 'Any gap at the floor? Is the rim covered?', 'Small gaps often fill. Compare later.'],
         ['Leg length', 'Teardrop line to the lesser trochanter, both sides.', 'The teardrop does not move when the pelvis turns a little.'],
         ['Offset', 'Middle of the head to the line of the shaft, both sides.', 'Too little: weak abductors.'],
-        ['Stem line', 'In the middle, not in varus, tip not at the wall.', 'Varus loads the inner cement and the bone at the tip.'],
+        ['Stem line', 'In the middle, not in varus, tip not at the wall.', 'Varus loads the medial cement and the bone at the tip.'],
         ['Cracks and holes', 'Follow the calcar, then the shaft, then the tip.'],
         ['Cement or contact', 'White to the wall? 2 cm below the tip?'],
         ['Head in the middle?', 'Same distance to the cup above and below.', 'If not: liner not seated, dislocated, or later wear.'])
@@ -66,10 +66,10 @@ export const thrPostopXray = pack({
       link('/topic/instability-dislocation-guide', 'A cup that is too steep'),
     ] },
     { id: 'version', title: 'Is the cup turned forward?', blocks: [
-      p('On a front film the rim of the cup is an oval. The more open it looks, the more the cup is turned. But forward or backward? The front film cannot tell you.'),
-      quickFig('camp-hip-3-112', 'Looks good on the front film. CT shows that it is turned 20 degrees backward.', CAMPBELL('3.112', '260')),
+      p('On a anterior film the rim of the cup is an oval. The more open it looks, the more the cup is turned. But forward or backward? The anterior film cannot tell you.'),
+      quickFig('camp-hip-3-112', 'Looks good on the anterior film. CT shows that it is turned 20 degrees backward.', CAMPBELL('3.112', '260')),
       how(
-        ['Front film', 'If front and back rim lie on one line, version is about zero.'],
+        ['Anterior film', 'If the anterior and posterior rim lie on one line, version is about zero.'],
         ['Move the beam to the hip', 'The oval gets rounder or flatter. That tells the direction.'],
         ['Side film across the table', 'You see directly if the cup opens to the front.'],
         ['Still in doubt, or dislocated', 'CT, also for the stem.', 'It is the only exact way.']
@@ -106,7 +106,7 @@ export const thrPostopXray = pack({
     { id: 'cementless', title: 'Cementless stem', blocks: [
       table('Joined, resting or loose?', ['', 'Joined with bone', 'Stable with scar', 'Unstable'], [
         ['Sinking', 'No', 'No', 'Yes, goes on'],
-        ['Line around the stem', 'None or little', 'Parallel, about 1 mm away', 'Wider at both ends'],
+        ['Line around the stem', 'None or little', 'Thin line, parallel to the stem', 'Wider at both ends'],
         ['Bone', 'Bridges, softer calcar', 'No thick bone', 'Thick under collar and at tip'],
         ['Patient', 'Happy', 'Mostly happy', 'Pain with the first steps']
       ], 'Engh, in Campbell ch. 3, pp. 278–279.'),

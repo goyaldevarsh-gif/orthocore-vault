@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig,
 export const hipImplantFailure = pack({
   id: 'hip-implant-failure-guide', title: 'Why Hip Implants Fail', place: 'hipAfter', updated: '2026-12-23',
   summary: 'Wear, holes in the bone, loosening, metal reaction and broken parts: how it starts, how to find it early, and when to change what',
-  aliases: ['hip implant failure', 'aseptic loosening', 'osteolysis', 'polyethylene wear', 'liner exchange', 'ALTR', 'ALVAL', 'pseudotumour', 'metallosis', 'metal ions', 'cobalt', 'chromium', 'trunnionosis', 'taper corrosion', 'MARS MRI', 'metal on metal', 'start-up pain', 'thigh pain', 'groin pain after THR', 'effective joint space', 'stem fracture', 'reasons for revision THR'],
+  aliases: ['metallosis', 'pseudotumour', 'ALTR', 'adverse local tissue reaction', 'hip implant failure', 'aseptic loosening', 'osteolysis', 'polyethylene wear', 'liner exchange', 'ALTR', 'ALVAL', 'pseudotumour', 'metallosis', 'metal ions', 'cobalt', 'chromium', 'trunnionosis', 'taper corrosion', 'MARS MRI', 'metal on metal', 'start-up pain', 'thigh pain', 'groin pain after THR', 'effective joint space', 'stem fracture', 'reasons for revision THR'],
   badges: ['Campbell'],
   basis: 'Campbell ch. 3, pp. 177–203 and 277–288',
   tagline: 'Tiny particles do more harm than big blows. The bone melts quietly, long before it hurts.',

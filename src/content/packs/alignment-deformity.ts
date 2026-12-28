@@ -23,12 +23,12 @@ export const alignmentDeformity = pack({
     ['The line may be normal although two bones are bent.', 'One bend cancels the other. The joint line is then oblique and will be loaded badly.'],
     ['Old plate, long hip stem or closed canal: your rod will not pass.', 'Plan navigation, extramedullary guides or a robot before the day of surgery.']
   ],
-  numbers: ['Femur, outer side (anatomical axis): 80 ± 2°.', 'Tibia, inner side: 87 ± 2°.', 'Neck–shaft: 128 ± 3°.'],
+  numbers: ['Femur, lateral side (anatomical axis): 80 ± 2°.', 'Tibia, medial side: 87 ± 2°.', 'Neck–shaft: 128 ± 3°.'],
   key: [
     ['The nearer the bend to the knee, the more it matters.', 'A bend of 10 degrees just above the knee changes the joint line fully. The same bend near the hip changes it only a little.'],
     ['Femoral correction inside the joint opens only the extension gap.', 'The distal cut is not used in flexion. So you may balance the straight knee and spoil the bent knee.'],
     ['Tibial correction changes both gaps.', 'The tibia is used in every position. This is why tibial deformity is easier.'],
-    ['A little looseness on the outer side is tolerated, on the inner side not.', 'Muscles and the iliotibial band protect the outer side. Nothing protects the inner side.']
+    ['A little looseness on the lateral side is tolerated, on the medial side not.', 'Muscles and the iliotibial band protect the lateral side. Nothing protects the medial side.']
   ],
   glance: [
     sequence('Two-minute analysis', 'Is the film true?', 'Line of load', 'Femur angle', 'Tibia angle', 'Joint gap angle', 'Name the culprit'),
@@ -60,9 +60,9 @@ export const alignmentDeformity = pack({
       fig('apley-12-5', 'The four angles on one leg.', APLEY('12.5', '326')),
       facts(
         ['Not everybody is straight.', 'Bellemans measured healthy young adults: men on average 1.9 degrees varus, women 0.8.'],
-        ['Much sport in the growing years makes more varus.', 'Pressure slows a growth plate, relief speeds it up. The inner side of the knee gets more pressure in sport (Hueter–Volkmann law).']
+        ['Much sport in the growing years makes more varus.', 'Pressure slows a growth plate, relief speeds it up. The medial side of the knee gets more pressure in sport (Hueter–Volkmann law).']
       ),
-      fig('insall-148-4', 'Born in varus: making this leg fully straight means that the inner ligament must be released.', INSALL('148.4', '1649')),
+      fig('insall-148-4', 'Born in varus: making this leg fully straight means that the medial ligament must be released.', INSALL('148.4', '1649')),
       link('/tools/cpak', 'CPAK calculator', 'Which of nine knee types is it?')
     ] },
     { id: 'find', title: 'Find the bend', blocks: [
@@ -84,8 +84,8 @@ export const alignmentDeformity = pack({
         ['CORA outside the bone: more than one bend.', 'Look for the second one.']
       )
     ], more: [
-      fig('apley-12-7', 'The hinge on the outer edge opens a wedge. Further out it also makes the bone longer.', APLEY('12.7', '328')),
-      fig('insall-121-1', 'The longer a knee stays bowed, the more the outer ligaments stretch: single, double and triple varus.', INSALL('121.1', '1324'))
+      fig('apley-12-7', 'The hinge on the lateral edge opens a wedge. Further out it also makes the bone longer.', APLEY('12.7', '328')),
+      fig('insall-121-1', 'The longer a knee stays bowed, the more the lateral ligaments stretch: single, double and triple varus.', INSALL('121.1', '1324'))
     ] },
     { id: 'decide', title: 'Inside the joint or osteotomy?', blocks: [
       p('A malunited femur or a bowed tibia can often be corrected during the TKR itself, by cutting a crooked wedge from the joint. It is one operation, no bone has to heal. But it has a price: the ligaments.'),
@@ -96,7 +96,7 @@ export const alignmentDeformity = pack({
         ['Canal closed by plate, nail or stem', 'Navigation, robot or guides outside the bone', 'The rod cannot pass.'],
         ['Bend in the tibia only', 'Easier: wedge in the joint', 'Changes flexion and extension equally.']
       ], 'Insall & Scott ch. 164, pp. 1818–1820.'),
-      quickFig('insall-164-2', 'A, old femoral fracture. Correcting it in the joint would cost the outer ligament. B, osteotomy held by a long stem. C, healed after 3 years.', INSALL('164.2', '1820')),
+      quickFig('insall-164-2', 'A, old femoral fracture. Correcting it in the joint would cost the lateral ligament. B, osteotomy held by a long stem. C, healed after 3 years.', INSALL('164.2', '1820')),
       fig('insall-164-4', 'Old plate in the way. With navigation it could stay inside.', INSALL('164.4', '1821')),
       warn('Skin first. Old scars and a second cut for the osteotomy can kill the skin bridge between them. Plan the incision with the osteotomy.'),
       otTips('Insall & Scott ch. 164, pp. 1818–1822.',
@@ -114,8 +114,8 @@ export const alignmentDeformity = pack({
         ['Ritter, 6070 knees', 'Tibial tray in varus: 3.3 to 4.7% loosening. Tray straight: 0 to 0.2%']
       ], 'All from Insall & Scott ch. 148, pp. 1650–1651.'),
       facts(
-        ['A little varus of the leg can be accepted. Varus of the tray is the risky part.', 'The tray sits on soft bone. If it leans inward, the inner bone is crushed.'],
-        ['Mechanical cuts move the outer joint line down.', 'The metal is thicker than the bone that was removed there. This can tighten the patella in bending.']
+        ['A little varus of the leg can be accepted. Varus of the tray is the risky part.', 'The tray sits on soft bone. If it leans inward, the medial bone is crushed.'],
+        ['Mechanical cuts move the lateral joint line down.', 'The metal is thicker than the bone that was removed there. This can tighten the patella in bending.']
       ),
       fig('insall-148-7', 'Left on purpose in the patient’s own 3 degrees of varus.', INSALL('148.7', '1650')),
       pearl('If you are still learning: aim for straight with an even gap. It is forgiving and best proven. The finer philosophies need precise tools.'),

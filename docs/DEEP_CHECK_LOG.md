@@ -116,3 +116,21 @@ Phone 320/375: 0 overflow, 0 broken images. 5 search rows added. Wording swept t
 40 Special hips: 40 mm or less cup and 22 mm head (Campbell) matched. Removed "1 cm higher, no loosening in one series" (not in Campbell); replaced by Campbell's statement on high hip centre. Changed: wording, aliases. Fine: 19 figures.
 Open for 36 to 40: figure counts are low on 36 (4), 37 (3), 38 (4).
 NEXT RUN: topic 41 (THR intraoperative troubleshooting).
+
+## Day 3, 10 AM slot (2026-12-28): topics 41 to 55
+Common: numbers checked by flat text (Campbell hip, Measurements, Apley, revision books) and six papers read on the web. Wording swept (anterior/posterior, medial/lateral). Phone 320/375 on all 15: 0 problems. 9 search rows added.
+41 THR troubleshooting: removed "one rasp step is 5 mm of leg" (no source). Fine: rest. Open: 3 figures only.
+42 THR complications: 0.65% at 90 days and 0.3% at 30 days (Campbell 2014 meta-analysis), Brooker grades (Campbell), 17.6% vs 2.8% trochanteric nonunion (Woo and Morrey, Campbell) matched. Softened "less than 1 cm" leg length (no source).
+43 Postop X-ray THR: Barrack cement grades A to D (Campbell) matched. Softened "1 mm line" (no source).
+44 Hip implant failure: no unmatched numbers. Aliases (metallosis, pseudotumour, ALTR). Open: 4 figures.
+45 Dual mobility: removed "+30 degrees more flexion" (no source; a 2025 study found about equal range). Replaced by sourced finding and verify[] line.
+46 Abductor deficiency: Maslaris 2021 read: 37.5% vs 0% complications by Goutallier grade, 97% pain, 52.6% limp, 54.2% power matched. Open: 3 figures.
+47 Severe acetabular bone loss: jumbo cup definition corrected to 66 mm or larger (men), 62 mm or larger (women) per source.
+48 Neck of femur fracture: HEALTH trial 7.9% vs 8.3% (1495 patients), AAOS 24 to 48 h, Sköldenberg 8% to 2% (Campbell) matched. Open: 4 figures.
+49 Comparative anatomy: 30% load reduction with 1:1 lever arms (Campbell) matched. Open: 4 figures.
+50 Alignment and deformity: matched. 51 Joint degeneration: matched; aliases added (cartilage structure).
+52 Implant materials: matched. Open: 5 figures.
+53 Fixation principles: bisphosphonate row corrected to the FP-UCBM review (1.5% vs 2.3% any-cause, 1.1% vs 2.5% aseptic; earlier 1.4% vs 2.7% could not be traced); fracture row now "inconclusive". Removed "4 mm too large cup".
+54 Cementing guide: Barrack grades, cement restrictor 1 to 2 cm below stem tip, mantle 2 mm distal (Campbell) matched.
+55 Constraint principles: no unmatched numbers.
+NEXT RUN: topic 56.

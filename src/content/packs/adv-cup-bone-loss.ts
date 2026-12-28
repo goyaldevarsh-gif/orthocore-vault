@@ -18,7 +18,7 @@ export const advCupBoneLoss = pack({
     ['Dislocation', 'Commonest failure in all of them, then infection', 'danger', 'Large dissection, poor muscle and small inner space.']
   ],
   look: [
-    ['Four lines on the AP film: hip centre, teardrop, ischium, Köhler’s line.', 'They stand for roof, inner wall, back column and front column.'],
+    ['Four lines on the AP film: hip centre, teardrop, ischium, Köhler’s line.', 'They stand for roof, medial wall, posterior column and front column.'],
     ['Break in Köhler’s line, uneven obturator rings, a visible crack?', 'Signs of a pelvis in two pieces. All three together are rare.']
   ],
   act: [
@@ -30,7 +30,7 @@ export const advCupBoneLoss = pack({
     ['Old pelvic radiation: the bone will not grow in.', 'Plan a cage, cup-cage or custom cup, not a plain porous cup.'],
     ['Trace the sciatic nerve before you work on the ischium.', 'The lower flange lies next to it.']
   ],
-  numbers: ['Jumbo cup: over 66 mm in men, 62 in women.', 'Structural support when the centre would be more than 2.5 cm too high.'],
+  numbers: ['Jumbo cup: 66 mm or larger in men, 62 mm or larger in women.', 'Structural support when the centre would be more than 2.5 cm too high.'],
   key: [
     ['Fix the rim first, fill the holes after.', 'The rim holds the cup. Chips behind it only fill.'],
     ['Fresh split: squeeze together. Old split: stretch apart.', 'A fresh one can heal like a fracture. An old one is a dead nonunion, so the elastic recoil of the pelvis is used to grip a large cup.'],
@@ -39,11 +39,11 @@ export const advCupBoneLoss = pack({
   glance: [
     sequence('Thinking', 'Infection out', 'Four lines', 'Cup out, push test', 'Rim', 'Holes', 'Screws up and down'),
     cards('Tools', ['CircleDot', 'Large porous cup', 'Rim still holds', 'ok'], ['Layers', 'Augment', 'Roof or wall missing', 'info'], ['Shield', 'Cup-cage', 'Little contact, split', 'warn'], ['Settings', 'Triflange', 'Nothing left to hold', 'danger']),
-    dodont(['Ream in reverse', 'Two firm points before screws', 'Large head or dual mobility'], ['Ream the back column away', 'Trust cement in a hole', 'Leave a split unseen'])
+    dodont(['Ream in reverse', 'Two firm points before screws', 'Large head or dual mobility'], ['Ream the posterior column away', 'Trust cement in a hole', 'Leave a split unseen'])
   ],
   mistakes: [
     ['Not looking for the split', 'Plain cup on two moving halves loosens. It is the commonest cause of failure.', 'Push test in every revision with migration.'],
-    ['Reaming to make a long oval hole round', 'The front and back columns disappear.', 'Fill the top of the oval with an augment.'],
+    ['Reaming to make a long oval hole round', 'The anterior and posterior columns disappear.', 'Fill the top of the oval with an augment.'],
     ['Solid graft as the main support', 'It is resorbed and the cup tilts.', 'Metal augment, or at least half of the cup on living bone.']
   ],
   from: 'Campbell ch. 3, pp. 301–311; Babis 2021; Mancino 2020.',
@@ -59,15 +59,15 @@ export const advCupBoneLoss = pack({
       p('The film tells you what was lost before you open. The final answer comes when the old cup is out.'),
       table('Four lines, four walls', ['Line on the film', 'Means', 'If lost'], [
         ['Hip centre', 'Roof', 'Moved up: over 2 cm is severe'],
-        ['Teardrop', 'Inner wall, lower part', 'Medial support poor'],
-        ['Ischium', 'Back column', 'Lysis: lower screws will not hold'],
-        ['Köhler’s line', 'Front column and inner wall', 'Broken: cup in the pelvis, think of a split']
+        ['Teardrop', 'Medial wall, lower part', 'Medial support poor'],
+        ['Ischium', 'Posterior column', 'Lysis: lower screws will not hold'],
+        ['Köhler’s line', 'Anterior column and medial wall', 'Broken: cup in the pelvis, think of a split']
       ], 'Mancino 2020; Campbell ch. 3.'),
       facts(
         ['Rim gap or hole? That is the first split.', 'A hole inside a good rim is easy: fill it. A missing rim needs support.'],
-        ['Front rim gap: usually leave it.', 'Back and roof carry the load. If they hold, nothing more is needed.']
+        ['Anterior rim gap: usually leave it.', 'The posterior column and the roof carry the load. If they hold, nothing more is needed.']
       ),
-      fig('camp-hip-3-170-anterior', 'Front column gone (arrows), back column whole. A large porous cup and chips were enough.', HIP('3.170', '306')),
+      fig('camp-hip-3-170-anterior', 'Anterior column gone (arrows), posterior column whole. A large porous cup and chips were enough.', HIP('3.170', '306')),
       link('/topic/revision-classifications-guide', 'Paprosky types with pictures'), link('/topic/revision-thr-guide', 'Revision THR: the whole operation')
     ] },
     { id: 'pick', title: 'Pick the tool', refs: ['cup-loss-2020', 'campbell-2021-ch3'], blocks: [
@@ -75,7 +75,7 @@ export const advCupBoneLoss = pack({
         ['Large or jumbo porous cup', 'Rim holds at two points', 'Stands proud in front, takes bone'],
         ['High hip centre', 'Good bone only above', 'Weak lever, more dislocation'],
         ['Oblong cup', 'Oval hole, roof gone', 'Tends to stand too vertical. Largely replaced by augments'],
-        ['Metal augment plus cup', 'Roof or back wall gap', 'Costs, screws needed in both parts'],
+        ['Metal augment plus cup', 'Roof or posterior wall gap', 'Costs, screws needed in both parts'],
         ['Impacted chips with mesh', 'Young patient, contained hole', 'Slow. Mesh can break'],
         ['Solid graft', 'Young patient, restore bone', 'Resorption'],
         ['Cage over graft', 'Old patient, short life, no ingrowth expected', 'No biological fixation: breaks with time'],
@@ -102,12 +102,12 @@ export const advCupBoneLoss = pack({
       )
     ] },
     { id: 'split', title: 'Pelvis in two pieces', refs: ['pd-2021', 'campbell-2021-ch3'], blocks: [
-      p('Pelvic discontinuity: a crack runs through front and back column. The upper half stays with the spine, the lower half swings.'),
+      p('Pelvic discontinuity: a crack runs through anterior and posterior column. The upper half stays with the spine, the lower half swings.'),
       table('Fresh or old?', ['', 'Fresh', 'Old'], [
         ['Cause', 'Hammering in a tight cup, cup removal, fall', 'Years of lysis and loosening, radiation'],
         ['Edges', 'Bleeding, close together', 'Scar, hard white bone, gap'],
         ['Can it heal?', 'Yes', 'Hardly'],
-        ['Plan', 'Plate the back column, squeeze, porous cup', 'Bridge or stretch']
+        ['Plan', 'Plate the posterior column, squeeze, porous cup', 'Bridge or stretch']
       ], 'Babis 2021.'),
       fig('pd-5-cupcage', 'a: cup has gone into the pelvis through a split. b: cup-cage.', PD('5')),
       table('Results', ['Method', 'Still in place', 'Commonest trouble'], [

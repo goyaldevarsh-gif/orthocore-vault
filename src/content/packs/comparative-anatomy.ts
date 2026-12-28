@@ -11,7 +11,7 @@ export const comparativeAnatomy = pack({
   stats: [
     ['2.6–3.0×', 'Body weight on a hip, standing on one leg', 'info', 'Measured inside patients with instrumented implants (Campbell). The abductors must balance the body on a short lever, so they add their own pull.'],
     ['Up to 10×', 'Body weight on a hip when running or jumping', 'danger', 'This is why impact sport is discouraged after a replacement.'],
-    ['60–70%', 'Of the knee load goes through the inner side', 'warn', 'The line of load passes slightly inside the middle of the knee. So the inner side wears first.'],
+    ['60–70%', 'Of the knee load goes through the medial side', 'warn', 'The line of load passes slightly inside the middle of the knee. So the medial side wears first.'],
     ['5–15%', 'Not happy after a joint replacement, more often a knee', 'warn', 'Apley. The knee has a more complicated movement and thin cover. It is harder to copy.']
   ],
   look: ['Hip: where is the cup, and where is the centre?', 'Knee: are the ligaments whole, and is the leg straight?'],
@@ -42,7 +42,7 @@ export const comparativeAnatomy = pack({
   from: 'Campbell ch. 3, pp. 179–182 and ch. 7; Insall & Scott ch. 1 and 20; Apley pp. 93–102.',
   refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch1', 'insall-6e-ch20', 'apley10-ch5', 'apley10-ch20'],
   verify: [
-    'The share of load on the inner side (60 to 70%) is the same figure as on our knee biomechanics page. It changes with the bow of the leg and with each step.',
+    'The share of load on the medial side (60 to 70%) is the same figure as on our knee biomechanics page. It changes with the bow of the leg and with each step.',
     '“Hip first, then knee” was read in Scott, ch. 9. It is one surgeon’s reasoned advice, not a trial.',
     'Unhappy patients: 5 to 15% is from Apley (2018). Other sources give up to 20% for the knee.'
   ],
@@ -58,7 +58,7 @@ export const comparativeAnatomy = pack({
         ['Blood supply at risk', 'Femoral head', 'Skin and patella'],
         ['Nerve at risk', 'Sciatic', 'Common peroneal']
       ], 'Our own summary of Campbell ch. 3 and 7 and Insall & Scott ch. 1.'),
-      quickFig('insall-20-1', 'The knee in bending. The coloured contact spots move back, on the outer side more than on the inner side.', INSALL('20.1', '330')),
+      quickFig('insall-20-1', 'The knee in bending. The coloured contact spots move posteriorly, on the lateral side more than on the medial side.', INSALL('20.1', '330')),
       pearl('One sentence for the exam: the hip rotates around one point, the knee rolls, slides and turns around many.')
     ] },
     { id: 'load', title: 'Who carries how much?', blocks: [
@@ -73,7 +73,7 @@ export const comparativeAnatomy = pack({
       facts(
         ['Less body weight helps both joints more than you think.', 'Because muscles multiply it: one kilogram off the body is several kilograms off the joint.'],
         ['Bring the hip centre inwards and give offset.', 'Lever arms closer to 1 to 1 can lower the load by 30% (Campbell).'],
-        ['Keep the leg straight.', 'In a bow leg the line of load runs over the inner side of the knee and overloads it.']
+        ['Keep the leg straight.', 'In a bow leg the line of load runs over the medial side of the knee and overloads it.']
       ),
       link('/topic/hip-biomechanics-guide', 'Hip biomechanics'), link('/topic/knee-biomechanics-guide', 'Knee biomechanics'),
       link('/topic/tka-bone-cuts-alignment', 'Axes of the leg in a picture'),

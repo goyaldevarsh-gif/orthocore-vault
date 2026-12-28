@@ -16,7 +16,7 @@ export const advAbductor = pack({
   ],
   look: [
     ['Pelvis drops when standing on that leg, pain over the trochanter?', 'Do the Trendelenburg test in every painful THR.'],
-    ['Which approach was used?', 'The direct lateral approach cuts the front third of the muscle. In Maslaris, most torn first hips had been done that way.']
+    ['Which approach was used?', 'The direct lateral approach cuts the anterior third of the muscle. In Maslaris, most torn first hips had been done that way.']
   ],
   act: [
     ['MRI with metal reduction: tear, pull-back, fat.', 'The fat grade tells you if the muscle is still alive.'],
@@ -81,19 +81,19 @@ export const advAbductor = pack({
       ], 'Maslaris 2021; Inclan 2023; Song 2023 quoted in Morgan 2024.')
     ] },
     { id: 'transfer', title: 'Gluteus maximus transfer, step by step', refs: ['campbell-2021-ch3', 'gmax-technique-2023'], blocks: [
-      p('Whiteside’s idea: take the front part of the gluteus maximus, turn it forward and sew it into the trochanter. The tensor muscle covers it.'),
+      p('Whiteside’s idea: take the anterior part of the gluteus maximus, turn it forward and sew it into the trochanter. The tensor muscle covers it.'),
       fig('camp-hip-3-130-gmax', 'A, flap of gluteus maximus lifted (d). B, sewn into a trough in the trochanter. C, tensor and fascia lata laid over it and fixed under the vastus lateralis.', HIP('3.130', '272')),
       how(
         ['Before: is the maximus alive?', 'Patient prone, lift the thigh back. EMG if there is any back or nerve problem.', 'The inferior gluteal nerve must work.'],
         ['On the side, posterior cut', 'Parallel to the maximus above, along the femur for 10 cm below the trochanter.', 'Same position and field as a THR.'],
         ['Split the maximus in its middle third', 'Only half of its length.', 'Nerve and vessels enter further back and must stay.'],
-        ['Free the flap', 'Release its front edge from the fascia lata up to the iliac crest. Small cross cut in the front fascia.', 'The cut lets you set the tension.'],
-        ['Prepare the trochanter', 'Trough 4 cm long in the outer cortex, holes in its edges.', 'Tendon heals to bleeding bone.'],
+        ['Free the flap', 'Release its anterior edge from the fascia lata up to the iliac crest. Small cross cut in the anterior fascia.', 'The cut lets you set the tension.'],
+        ['Prepare the trochanter', 'Trough 4 cm long in the lateral cortex, holes in its edges.', 'Tendon heals to bleeding bone.'],
         ['Sew it in', 'Hip in neutral abduction, strong non-absorbable sutures.', 'Neither slack nor over-tight.'],
         ['Cover with the tensor flap', 'Over the trochanter, fixed under the vastus lateralis. Join the flaps.', 'Second layer, second pull.'],
         ['Check', 'Bring the leg slightly in after each row.', 'Shows a flap that is too tight before you close.']
       ),
-      warn('The sciatic nerve lies just behind. Keep a swab behind the trochanter while you drill.'),
+      warn('The sciatic nerve lies just posterior. Keep a swab posterior to the trochanter while you drill.'),
       otTips('Inclan 2023.',
         ['Support the leg on a padded table', 'Arms free, abduction constant while you tie.'],
         ['No small-cut version', 'You cannot judge flap length and tension through it.'],
@@ -108,7 +108,7 @@ export const advAbductor = pack({
         ['6 to 12 months', 'Judge the result now, not before']
       ], 'Campbell Technique 3.8; Kaiser 2023; Inclan 2023.'),
       facts(
-        ['Lateral approach: repair the front third through bone.', 'Campbell: function is better when a thin bone wafer heals back than when only tendon is sewn.'],
+        ['Lateral approach: repair the anterior third through bone.', 'Campbell: function is better when a thin bone wafer heals back than when only tendon is sewn.'],
         ['Never split the medius more than 5 cm above the trochanter.', 'The superior gluteal nerve crosses there.'],
         ['Give the offset back.', 'A lax muscle limps even if it is whole.']
       ),

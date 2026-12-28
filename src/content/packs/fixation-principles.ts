@@ -33,16 +33,17 @@ export const fixationPrinciples = pack({
   glance: [
     cards('Three ways to hold', ['Droplet', 'Cement', 'Holds in 12 minutes', 'ok'], ['Anchor', 'Press fit', 'Holds now, bone later', 'info'], ['Bolt', 'Screws, stems, cones', 'Extra help', 'op']),
     sequence('Cementless: how it gets firm', 'Exact bed', 'Tight fit', 'No movement', 'New bone in the pores', 'Firm for decades'),
-    dodont(['Test the trial with a finger', 'Protect weak fixation with crutches', 'Coat all around'], ['Hope that a loose part will grow in', 'Hammer a cup that is 4 mm too large', 'Cement on a wet, sclerotic surface'])
+    dodont(['Test the trial with a finger', 'Protect weak fixation with crutches', 'Coat all around'], ['Hope that a loose part will grow in', 'Hammer a cup that is much too large', 'Cement on a wet, sclerotic surface'])
   ],
   mistakes: [
     ['Accepting a stem that still turns a little', 'Thigh pain, sinking, revision within two years.', 'One size up, another shape, or cement. Decide now.'],
-    ['Cementless tray on soft or uneven bone', 'It rocks. The inner front edge sinks.', 'Push each edge of the trial with one finger. If the other side lifts, cement it.'],
+    ['Cementless tray on soft or uneven bone', 'It rocks. The medial anterior edge sinks.', 'Push each edge of the trial with one finger. If the other side lifts, cement it.'],
     ['Smooth, hard, sclerotic bone under cement', 'Cement lies on it like paint and peels off.', 'Drill small holes, wash with pulse, dry, press.']
   ],
   from: 'Campbell ch. 3, pp. 183–195 and 210; ch. 7; Insall & Scott ch. 143 and 144; Kohli 2021.',
   refs: ['campbell-2021-ch3', 'campbell-2021-ch7', 'insall-6e-ch143', 'insall-6e-ch144', 'kohli-2021-micromotion', 'vajapey-2024', 'antiresorptive-tka-2026', 'bone-health-2025', 'denosumab-revision-2026'],
   verify: [
+    'Bisphosphonate numbers are pooled figures from the FP-UCBM Knee Study Group systematic review (level IV, high heterogeneity). Single studies range from 0.7 to 2.9%. The fracture effect is called inconclusive by the authors.',
     'Micromotion: Kohli and colleagues reviewed the animal and human studies in 2021. The averages were 112 µm for implants that grew in and 349 µm for those that did not, with a wide overlap. The human figure comes from one study after death.',
     'Cementless knees: old series with bad designs pull the numbers down. Newer porous trays do better, but follow-up is shorter.',
     'Gap size: Vajapey 2024 (review) gives 50 to 150 µm as the limit for bare metal, and says that a hydroxyapatite coat can bridge gaps up to 400 µm. Your trial must sit flat, with no gap you can see.',
@@ -113,17 +114,17 @@ export const fixationPrinciples = pack({
       ], 'Campbell ch. 3 and 7; Insall & Scott ch. 143.'),
       table('Weak bone: does a bone drug help the implant?', ['Question', 'What the studies show'], [
         ['How common?', 'About 1 in 4 joint patients has osteoporosis, 4 in 10 have osteopenia'],
-        ['Bisphosphonate after TKR', 'Fewer revisions (1.4% against 2.7%), but low certainty'],
-        ['Bisphosphonate and fractures', 'Not fewer. Slightly more around the implant in one review'],
+        ['Bisphosphonate after TKR', 'Fewer revisions: 1.5% against 2.3% (any cause), 1.1% against 2.5% (aseptic). Observational data, low certainty (FP-UCBM Knee Study Group review)'],
+        ['Bisphosphonate and fractures', 'Inconclusive: 0.7% against 0.5% around the implant, and the studies disagree'],
         ['Denosumab around TKR', 'More revisions than alendronate in one registry (6.8% against 1.9%). Cause not proven']
       ], 'Wong 2025; Huffman 2026; Ciaffi 2026. All mostly registry data.'),
       pearl('Treat osteoporosis because the patient has osteoporosis. Do not promise that the drug saves the implant.'),
       fig('campbell-7-58', 'Bone lost near the joint? Hold further down. A porous cone fills the hole, the cement holds the tray to the cone.', KNEE('7.58', '452')),
       otTips('Campbell ch. 3, pp. 183 and 210; Insall & Scott ch. 144; our own wording.',
-        ['One finger on the edge', 'Press the front, the back and the sides of the trial tray. Any lift on the other side means no press fit.'],
+        ['One finger on the edge', 'Press the anterior, posterior, medial and lateral edges of the trial tray. Any lift on the other side means no press fit.'],
         ['Change of sound', 'The blow gets higher and stops moving the part: it is seated. One more blow breaks bone.'],
         ['Shell does not go down', 'Look through the holes. Ream again by 1 mm. Do not hit harder.'],
-        ['Keep the bone of the reamers', 'It fills small holes behind the cup.']),
+        ['Keep the bone of the reamers', 'It fills small holes posterior to the cup.']),
       warn('A crack that opens during press fit is not a detail. Take the part out, look, wire it, and only then go on.'),
       pearl('Ask yourself before you close: would I hang from it? If not, change it now.'),
       remember(['SNUG, STILL, THEN STRONG', 'Tight bed, no movement, bone does the rest.']),
