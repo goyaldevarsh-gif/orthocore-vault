@@ -1,4 +1,5 @@
 import { TRAUMA_REFS } from './references-trauma';
+import { SPINE_REFS } from './references-spine';
 import { INSTRUMENT_REFS } from './references-instruments';
 import { GAP_REFS } from './references-gaps';
 import { SPORTS_REFS } from './references-sports';
@@ -2938,5 +2939,6 @@ REFERENCES.push(...RADIOLOGY_REFS);
 REFERENCES.push(...INFECTION_REFS);
 REFERENCES.push(...INSTRUMENT_REFS);
 REFERENCES.push(...GAP_REFS);
+REFERENCES.push(...SPINE_REFS);
 
 export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

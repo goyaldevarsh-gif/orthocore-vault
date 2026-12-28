@@ -206,6 +206,7 @@ export const TERMS: Term[] = [
   T('Lever sign', 'ACL test: with a fulcrum under the calf, pushing down on the thigh should lift the heel if the ACL is intact'),
   T('Hawkins sign', 'after a talar neck fracture, a thin lucent line under the talar dome at 6 to 8 weeks shows the bone still has blood supply'),
   T('Finkelstein test', 'thumb tucked in the fist, wrist bent towards the little finger: pain at the thumb side of the wrist suggests de Quervain tenosynovitis'),
+  T('SLIC', 'Subaxial Cervical Spine Injury Classification: a score for neck injuries from C3 to C7'), T('DLC', 'discoligamentous complex: the disc and the ligaments that hold two vertebrae together'), T('ISNCSCI', 'International Standards for Neurological Classification of Spinal Cord Injury: the ASIA examination and chart'), T('AIS', 'ASIA Impairment Scale: grade A (complete) to E (normal) of a spinal cord injury'), T('Modic changes', 'bone marrow and endplate signal changes beside a degenerated disc on MRI'),
   T('Cobb angle', 'scoliosis curve measured between the most tilted vertebrae at the top and bottom of the curve'),
   T("Boehler's angle", 'angle on the lateral calcaneal film that falls when the calcaneus is crushed'),
   T('Bohler angle', 'angle on the lateral calcaneal film that falls when the calcaneus is crushed'),
@@ -298,7 +299,7 @@ export const TERMS: Term[] = [
   T('TEG', 'thromboelastography (a clotting test)'), T('DISH', 'diffuse idiopathic skeletal hyperostosis'),
   // Plain-words meanings of everyday orthopaedic terms
   T('ligamentotaxis', 'pulling on a joint so the attached soft tissue drags the bone fragments into place'), T('die-punch', 'a small piece of joint surface pushed down like a stamped coin; it is not attached to ligament, so traction cannot lift it'),
-  T('Wolff law', 'bone grows stronger where it is loaded and weaker where it is not'), T('tension band', 'a wire or plate that turns the pulling force of a muscle into compression across the fracture'),
+  T('Wolff law', 'bone grows stronger where it is loaded and weaker where it is not'), T('tension band', 'in a fracture: a wire or plate that turns the pull of a muscle into compression across the break. In the spine: the ligaments and bone at the back (posterior) or front (anterior) that stop it bending too far'),
   T('micromotion', 'tiny movement at a fracture or implant, too small to see'), T('lag screw', 'a screw that squeezes two fragments together as it is tightened'),
   T('thenar', 'the muscle pad at the base of the thumb'), T('stockinette', 'a stretchy tube of cotton put on the skin under a cast'),
   T('periosteum', 'the thin living skin that covers bone and carries its blood supply'), T('neurapraxia', 'a nerve that is bruised and stops working but is not torn; it usually recovers in weeks to months'),

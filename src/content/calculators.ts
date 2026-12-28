@@ -7,7 +7,7 @@
  * numbers have not been checked against a named source.
  */
 import { LIVE_CALC_IDS } from './scope';
-import { MEASURE_FIG } from './courtesy';
+import { MEASURE_FIG, MCRAE_FIG } from './courtesy';
 
 export interface ChoiceOption { label: string; sub?: string; value: number }
 
@@ -581,6 +581,7 @@ const YES = (id: string, label: string, help?: string, showIf?: (v: Values) => b
 import { EXTRA_CALCULATORS } from './calculators-extra';
 import { JOINT_CALCULATORS } from './calculators-joint';
 import { SPORTS_CALCULATORS } from './calculators-sports';
+import { SPINE_CALCULATORS } from './calculators-spine';
 import { METABOLIC_CALCULATORS } from './calculators-metabolic';
 import { REHAB_CALCULATORS } from './calculators-rehab';
 import { RADIOLOGY_CALCULATORS } from './calculators-radiology';
@@ -714,7 +715,8 @@ const CORE_CALCULATORS: Calculator[] = [
       YES('below3', 'Any motor function more than three levels below the motor level, on either side?', undefined, (v) => v.normal === 0 && v.vac === 0 && v.sens === 1),
       YES('half', 'Are at least half of the key muscles below the neurological level grade 3 or more?', undefined, (v) => v.normal === 0 && (v.vac === 1 || v.below3 === 1))
     ],
-    compute: asiaAis, refs: ['isncsci-2019'],
+    compute: asiaAis, refs: ['isncsci-2019'], topic: 'trauma-spine-first-guide',
+    figures: [{ src: 'figures/tr-isncsci-chart.webp', caption: 'The ASIA chart (2013 version).', credit: MCRAE_FIG(14, 'Spine', '14.5', '299') }],
     caveat: 'Needs a full ISNCSCI examination: 10 key muscles and 28 dermatomes on each side, plus the anorectal exam.',
     check: ['Grades A to E read on 2026-12-23 in the ASIA chart reproduced in McRae 4e, Fig. 14.5 (p. 299; 2013 chart) and in a 2021 table of the scale (PMC8080912), which adds the 2019 rule for B and C: no motor function more than three levels below the motor level for B, some motor sparing more than three levels below for C. D needs at least half of the key muscles below the level at grade 3 or more.']
   },
@@ -988,7 +990,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS, ...RADIOLOGY_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS, ...RADIOLOGY_CALCULATORS, ...SPINE_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));
