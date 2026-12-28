@@ -64,6 +64,12 @@ const CASES: [string, RegExp][] = [
   ['Hueter-Volkmann', /Hueter|Alignment and Deformity/],
   ['constrained condylar', /Implants: CR, PS|Constrained/],
   ['brooker', /Brooker|THR Complications/],
+  // Day 3 evening: topics 56 to 60
+  ['trunnionosis', /Tribology|Rub, Rust/],
+  ['osteotomy around the knee', /Save the Joint|Alternatives to TKR|High tibial/],
+  ['CT for knee replacement rotation', /MRI or a CT|Order an MRI/],
+  ['smoking cessation arthroplasty', /Pre-OT Evaluation/],
+  ['calibration ball', /Templating/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],

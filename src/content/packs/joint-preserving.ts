@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec,
 export const jointPreserving = pack({
   id: 'joint-preserving-guide', title: 'Save the Joint: Surgery Before Replacement', place: 'planning', updated: '2026-12-23',
   summary: 'Osteotomy, hip arthroscopy, core decompression, cartilage repair and fusion: for whom, how long it lasts, and when it is already too late',
-  aliases: ['joint preservation', 'joint preserving surgery', 'hip preservation', 'periacetabular osteotomy', 'PAO', 'Ganz osteotomy', 'Bernese osteotomy', 'hip arthroscopy', 'FAI', 'femoroacetabular impingement', 'cam', 'pincer', 'core decompression', 'vascularised fibula', 'distal femoral osteotomy', 'DFO', 'HTO', 'microfracture', 'ACI', 'osteochondral graft', 'OATS', 'mosaicplasty', 'arthrodesis', 'hip fusion', 'knee fusion', 'alternatives to arthroplasty'],
+  aliases: ['osteotomy around the knee', 'knee osteotomy', 'HTO', 'DFO', 'distal femoral osteotomy', 'joint preservation', 'joint preserving surgery', 'hip preservation', 'periacetabular osteotomy', 'PAO', 'Ganz osteotomy', 'Bernese osteotomy', 'hip arthroscopy', 'FAI', 'femoroacetabular impingement', 'cam', 'pincer', 'core decompression', 'vascularised fibula', 'distal femoral osteotomy', 'DFO', 'HTO', 'microfracture', 'ACI', 'osteochondral graft', 'OATS', 'mosaicplasty', 'arthrodesis', 'hip fusion', 'knee fusion', 'alternatives to arthroplasty'],
   badges: ['ARCO/AAOS 2026', 'FASHIoN 2018', 'Campbell'],
   basis: 'ARCO/AAOS osteonecrosis guideline 2026 · Lancet 2018 (FASHIoN) · Acta Orthop 2020 (1385 PAO) · Insall & Scott 6th ed. ch. 121 and 125 · Campbell (2021) ch. 5 · Apley ch. 19',
   tagline: 'Young patient, crooked mechanics, living cartilage: correct the mechanics. No cartilage left: do not try.',
@@ -60,8 +60,8 @@ export const jointPreserving = pack({
         ['Later', 'Replacement still possible', 'Revision']
       ], 'Our own summary of Insall & Scott ch. 125 and Apley ch. 19.'),
       ifthen('Match fault and operation', [
-        ['Bow leg, inner side worn, under 60', 'High tibial osteotomy'],
-        ['Knock knee, outer side worn, young', 'Osteotomy of the lower femur'],
+        ['Bow leg, medial side worn, under 60', 'High tibial osteotomy'],
+        ['Knock knee, lateral side worn, young', 'Osteotomy of the lower femur'],
         ['Shallow hip socket, round joint, good space', 'Periacetabular osteotomy (PAO)'],
         ['Bump on the neck, torn labrum, good space', 'Physiotherapy first, then arthroscopy'],
         ['Necrosis with pain, head still round', 'Core decompression'],
@@ -92,7 +92,7 @@ export const jointPreserving = pack({
       link('/topic/hip-avn', 'Stages and full guideline', 'Also fibula graft and osteotomy'), link('/topic/hip-nonoperative-guide', 'When may you wait?')
     ] },
     { id: 'knee', title: 'Knee: shift the load, fill the hole', refs: ['insall-6e-ch121', 'insall-6e-ch125', 'aaos-knee-surgical-2022'], blocks: [
-      p('Bow leg with a worn inner side: osteotomy of the tibia. You find it step by step on another page. Knock knee is different: the fault is mostly in the femur, so the cut is made there.'),
+      p('Bow leg with a worn medial side: osteotomy of the tibia. You find it step by step on another page. Knock knee is different: the fault is mostly in the femur, so the cut is made there.'),
       fig('insall-122-29', 'Very bent leg: one cut in the femur and one in the tibia keep the joint line level.', INSALL('122.29', '1359')),
       table('A hole in the cartilage', ['Method', 'Idea', 'Good for'], [
         ['Microfracture', 'Small holes in bone, blood forms a scar', 'Small defect. Poor on the patella'],
@@ -100,7 +100,7 @@ export const jointPreserving = pack({
         ['Donor graft', 'Same, from a donor', 'Large defect'],
         ['Own cells, grown (ACI)', 'Two operations, cells under a patch', 'Large, bone intact']
       ], 'Insall & Scott ch. 121, pp. 1340–1341, and ch. 125.'),
-      quickFig('insall-121-29', 'Donor graft: the hole on the outer condyle is filled with bone and real cartilage.', INSALL('121.29', '1340')),
+      quickFig('insall-121-29', 'Donor graft: the hole on the lateral condyle is filled with bone and real cartilage.', INSALL('121.29', '1340')),
       facts(['First straight, then stable, then smooth.', 'Correct the axis, repair the ligament, and only then fill the cartilage.']),
       link('/topic/tkr-alternatives-guide', 'HTO and UKA step by step')
     ] },

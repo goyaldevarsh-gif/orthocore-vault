@@ -39,7 +39,7 @@ export const templating = pack({
     dodont(['Template both planes', 'One size up and down in the room', 'Compare plan and result after surgery'], ['Template on a turned film', 'Trust the size blindly', 'Forget the opposite side'])
   ],
   mistakes: [
-    ['Marker lying on the table beside the thigh', 'The calibration is wrong and all sizes are wrong.', 'Put it at the level of the bone, between the thighs or at the outer side at trochanter height.'],
+    ['Marker lying on the table beside the thigh', 'The calibration is wrong and all sizes are wrong.', 'Put it at the level of the bone, between the thighs or at the lateral side at trochanter height.'],
     ['Placing the cup where the head is now', 'The worn hip has moved up and out. You copy the disease.', 'Place it at the teardrop, in the true socket.'],
     ['Fixed 6 degrees of valgus for every knee', 'Bowed femur ends in varus.', 'Measure the angle on the long film.']
   ],
@@ -74,7 +74,7 @@ export const templating = pack({
       quickFig('apley-19-42-templating', 'A digital plan for a hip replacement. Cup, stem and length line on the calibrated film.', APLEY('19.42', '559')),
       how(
         ['Length line', 'Draw a line through the lower ends of both teardrops. Measure down to the lesser trochanter on each side.', 'The difference is the length you must correct. If the pelvis is tilted, the line is tilted with it, and the measure stays right.'],
-        ['Cup', 'Lower edge at the teardrop, inner edge just at the teardrop, 40 to 45 degrees. Cover with the least loss of bone.', 'Size is the one that fits without cutting away the hard plate.'],
+        ['Cup', 'Lower edge at the teardrop, medial edge just at the teardrop, 40 to 45 degrees. Cover with the least loss of bone.', 'Size is the one that fits without cutting away the hard plate.'],
         ['Mark the new centre', 'A dot in the middle of the cup.', 'All the rest is measured from this dot.'],
         ['Stem', 'Choose the size that fills the canal as your design wants. For cement leave room for the mantle.', 'Look at the lateral too. A bowed femur takes a smaller stem.'],
         ['Slide the stem up or down', 'Until the head centre and the cup centre differ by exactly the length you want to add.', 'Head centre above the cup centre: the leg gets longer by this amount.'],

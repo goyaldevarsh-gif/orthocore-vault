@@ -4,13 +4,13 @@ import { cards, dodont, facts, fig, ifthen, link, otTips, p, pack, pearl, quickF
 export const implantTribology = pack({
   id: 'implant-tribology-guide', title: 'Rub, Rust and Dust: Tribology', place: 'implantScience', updated: '2026-12-23',
   summary: 'How surfaces wear, how metal corrodes at the taper, and what you can do in ten seconds on the table to prevent it',
-  aliases: ['tribology', 'wear', 'adhesive wear', 'abrasive wear', 'fatigue wear', 'delamination', 'third body wear', 'backside wear', 'corrosion', 'fretting', 'crevice corrosion', 'galvanic corrosion', 'trunnionosis', 'taper corrosion', 'mechanically assisted crevice corrosion', 'MACC', 'stripe wear', 'edge loading', 'lubrication', 'creep', 'bedding in', 'cobalt level', 'post wear'],
+  aliases: ['trunnionosis', 'taper corrosion', 'mixed metal corrosion', 'head size and taper', 'tribology', 'wear', 'adhesive wear', 'abrasive wear', 'fatigue wear', 'delamination', 'third body wear', 'backside wear', 'corrosion', 'fretting', 'crevice corrosion', 'galvanic corrosion', 'trunnionosis', 'taper corrosion', 'mechanically assisted crevice corrosion', 'MACC', 'stripe wear', 'edge loading', 'lubrication', 'creep', 'bedding in', 'cobalt level', 'post wear'],
   badges: ['Insall & Scott', 'Berstock 2018', 'Campbell'],
   basis: 'Insall & Scott 6th ed. ch. 24 · Berstock et al., Bone Joint J 2018 · Mistry et al. 2016 · Campbell (2021) ch. 3',
   tagline: 'Every step makes dust. Our job is to make it little, and to keep the metal joints dry and tight.',
   stats: [
     ['0.1 mm a year', 'Hip wear above this melts bone', 'danger', 'In old plastic. Crosslinked plastic of today stays around 0.05 or less.'],
-    ['0.04–0.07 mm', 'Yearly wear of a knee insert in large series', 'info', 'Insall & Scott ch. 24. Partly on the hidden back side.'],
+    ['0.04–0.07 mm', 'Yearly wear of a knee insert in large series', 'info', 'Insall & Scott ch. 24. Partly on the hidden backside (undersurface).'],
     ['About 2%', 'of hip revisions are for a corroded taper', 'warn', 'Berstock 2018. Mistry gives up to 3%. Rare, but easily missed, because the film is normal.'],
     ['4–8 kN', 'Force of the blow that seats a head', 'op', 'One firm, straight blow on a dry taper. This is an expert recommendation. A direct proof that it prevents corrosion does not exist.']
   ],
@@ -21,11 +21,11 @@ export const implantTribology = pack({
   ],
   flags: [
     ['Painful hip with metal head on plastic and a normal film: test cobalt.', 'Cobalt above 1 part per billion is linked with a soft tissue reaction.'],
-    ['Never put a new cobalt-chrome head on a corroded titanium taper.', 'It moved 73% more in the laboratory. Use a ceramic head with a titanium sleeve.']
+    ['Never put a new cobalt-chrome head on a corroded titanium taper.', 'The damaged taper keeps corroding under a new metal head. Clean it and use a ceramic head with a titanium sleeve.']
   ],
   numbers: ['Polished tray 0.006, rough titanium tray 0.02 mm back wear a year.', 'Mixed metals corroded in 42%, same metals in 28%.'],
   key: [
-    ['Wear and damage are not the same.', 'Scratches look ugly but may lose little plastic. A smooth, shiny back side can have lost much more.'],
+    ['Wear and damage are not the same.', 'Scratches look ugly but may lose little plastic. A smooth, shiny backside can have lost much more.'],
     ['A bigger head: less dislocation, more dust and more twist on the taper.', 'So bigger is better only up to 36 mm.'],
     ['Metal protects itself with a thin skin of oxide.', 'Rubbing scratches the skin off, fluid in the gap stops it from healing. So rubbing and rust feed each other.'],
     ['Small grains are worse than large flakes.', 'Cells can swallow the small ones. This is why hips lose more bone than knees.']
@@ -37,12 +37,13 @@ export const implantTribology = pack({
   ],
   mistakes: [
     ['Head put on a wet taper with three soft taps', 'It moves by micrometres for years and corrodes.', 'Dry, look, turn, one firm blow in line with the neck.'],
-    ['“The insert looks fine from the top”', 'The back side is worn thin, and the bone below is full of holes.', 'Look at both sides at every revision, and at the lock of the tray.'],
-    ['Cement left at the back of the knee', 'It comes loose and scratches femur and plastic.', 'Bend the knee, open it, look and feel behind the condyles before the last insert.']
+    ['“The insert looks fine from the top”', 'The backside (undersurface) is worn thin, and the bone below is full of holes.', 'Look at both sides at every revision, and at the lock of the tray.'],
+    ['Cement left in the posterior knee', 'It comes loose and scratches femur and plastic.', 'Bend the knee, open it, look and feel behind the condyles before the last insert.']
   ],
   from: 'Insall & Scott ch. 24, pp. 358–372; Berstock 2018; Campbell ch. 3, pp. 184–200 and 285–287.',
   refs: ['insall-6e-ch24', 'berstock-2018-trunnion', 'mistry-2016-trunnionosis', 'campbell-2021-ch3', 'campbell-2021-ch7'],
   verify: [
+    'Removed "73% more movement in the laboratory": could not be found in the cited review. Replaced by the review\'s advice (clean the trunnion, ceramic head with titanium sleeve). The 42% against 28% corrosion figure matches Berstock (mixed against similar metal couples).',
     'Head size as a cause of taper corrosion: studies disagree. Mistry found rising stress in a computer model, other studies found no link. We say “up to 36 mm” because Berstock advises it.',
     'Cobalt limits (1, 1.6 or 5 parts per billion) differ by study and by implant. Berstock states that no exact level demands a revision.',
     'Impaction force of 4 to 8 kN is a recommendation. Nobody can measure it by hand in theatre.',
@@ -109,7 +110,7 @@ export const implantTribology = pack({
         ['One firm blow, in line with the neck', 'Then pull. It must not come off.'],
         ['Head and stem of the same maker', 'Read both boxes aloud.'],
         ['Knee: wipe the tray', 'Nothing between tray and insert. Listen for the click, check the edge all around.'],
-        ['Look behind the femur', 'Last wash with the knee bent and opened.']),
+        ['Look posterior to the femur', 'Last wash with the knee bent and opened.']),
       facts(
         ['Position is also tribology.', 'A steep cup or a varus tray puts all load on one edge. The best plastic cannot save it.'],
         ['Lubrication helps when surfaces are smooth, hard and wet.', 'So ceramic runs best, and so a scratch is so expensive.']

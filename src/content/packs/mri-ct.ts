@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, ifthen, link, p, pack, pearl, quickFig, rec,
 export const mriCt = pack({
   id: 'mri-ct-guide', title: 'When to Order an MRI or a CT', place: 'planning', updated: '2026-12-23',
   summary: 'Most arthritic joints need neither. Here are the questions a scan can answer, before and after a replacement, with the ACR ratings',
-  aliases: ['MRI indications', 'CT indications', 'MARS MRI', 'metal artefact reduction', 'CT rotation', 'CT templating', '3D CT', 'ACR appropriateness criteria', 'bone scan arthroplasty', 'imaging after TKR', 'imaging after THR', 'which scan', 'bone marrow oedema', 'subchondral insufficiency fracture', 'ultrasound hip'],
+  aliases: ['CT for knee replacement rotation', 'CT component rotation', 'painful TKR which imaging', 'imaging painful arthroplasty', 'MRI indications', 'CT indications', 'MARS MRI', 'metal artefact reduction', 'CT rotation', 'CT templating', '3D CT', 'ACR appropriateness criteria', 'bone scan arthroplasty', 'imaging after TKR', 'imaging after THR', 'which scan', 'bone marrow oedema', 'subchondral insufficiency fracture', 'ultrasound hip'],
   badges: ['ACR 2023', 'ACR 2026', 'Apley'],
   basis: 'ACR Appropriateness Criteria: knee and hip arthroplasty (2023), chronic knee pain (2026) · Apley 10th ed. ch. 19 · Campbell (2021) ch. 3 · Insall & Scott 6th ed. ch. 145',
   tagline: 'Film first. Then ask one clear question. No question, no scan.',
@@ -17,13 +17,13 @@ export const mriCt = pack({
   look: ['What will I do differently if the scan is positive? And if it is negative?'],
   act: [
     ['Arthritis clear on a standing film: plan surgery without MRI.', 'The MRI will show torn menisci in almost every worn knee. It changes nothing and frightens the patient.'],
-    ['Write the question on the form.', '“Rotation of the parts?” or “Bone loss behind the cup?” The radiologist then chooses the right method.']
+    ['Write the question on the form.', '“Rotation of the parts?” or “Bone loss posterior to the cup?” The radiologist then chooses the right method.']
   ],
   flags: [
     ['Sudden pain, normal film, older patient: MRI.', 'Hidden fracture of neck, sacrum or bone below the cartilage.'],
     ['Groin pain with steroids or alcohol: MRI of both hips.', 'Necrosis shows here months before the film.']
   ],
-  numbers: ['Beam 3 degrees off the tray can hide a 2 mm line.'],
+  numbers: ['Beam not parallel to the tray can hide a thin line.'],
   key: [
     ['A lying knee film lies.', 'Without weight the space opens and arthritis looks mild. Order a standing film before you order an MRI.'],
     ['Metal reduction must be requested.', 'An ordinary MRI around a hip replacement is a black star. The special programme (MARS) shows the tissue next to it.'],
@@ -77,8 +77,8 @@ export const mriCt = pack({
       ], 'ACR Appropriateness Criteria: Imaging After Total Knee Arthroplasty, 2023.'),
       quickFig('insall-145-26-ct-rotation', 'CT for rotation. The femoral part is compared with the line between the epicondyles.', INSALL('145.26', '1605')),
       facts(
-        ['Line below the tray, but not sure? Film under fluoroscopy.', 'The beam must run exactly along the tray. Three degrees off can hide a 2 mm line.'],
-        ['CT answers the painful, well-looking knee more often than MRI.', 'It shows turned parts and holes behind the femur. After infection has been ruled out.']
+        ['Line below the tray, but not sure? Film under fluoroscopy.', 'The beam must run exactly along the tray. Even a small tilt can hide a thin line (Insall: fluoroscopy aligns the beam to the tray).'],
+        ['CT answers the painful, well-looking knee more often than MRI.', 'It shows turned parts and holes posterior to the femur. After infection has been ruled out.']
       )
     ] },
     { id: 'thr', title: 'After a THR', blocks: [
