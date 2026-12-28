@@ -18,7 +18,7 @@ export const VISIBLE_CATEGORY_IDS: ReadonlySet<string> = new Set(['knee-arthropl
 
 export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 'insall-salvati', 'cup-position', 'icm-2018', 'msis-2011', 'allowable-blood-loss', 'harris-hip', 'bmi', 'hip-offset-lld', 'charlson', 'caprini', 'padua', 'stop-bang', '4at', 'cfs', 'cockcroft-gault', 'rcri', 'canal-flare-index', 'spinopelvic', 'gap-planner', 'oxford-score', 'womac-normalised', 'fjs-12', 'kss-1989', 'ebjis-2021', 'pji-risk', 'klic', 'crime80', 'poly-wear',
   // trauma tools, brought back Dec 2026 (each checked, see `check` on the tool)
-  'mess', 'gustilo', 'compartment', 'nhfs', 'lrinec', 'kocher', 'ottawa-ankle', 'ottawa-knee', 'c-spine', 'tad', 'drf-check', 'tlics', 'asia', 'sins', 'mirels', 'cts6', 'beighton',
+  'mess', 'gustilo', 'compartment', 'nhfs', 'lrinec', 'kocher', 'ottawa-ankle', 'ottawa-knee', 'c-spine', 'tad', 'drf-check', 'tlics', 'asia', 'sins', 'slic', 'isncsci-totals', 'joa-cervical', 'mirels', 'cts6', 'beighton',
   // sports medicine tools
   'limb-symmetry', 'lysholm-score', 'score-change',
   // rehabilitation tools
