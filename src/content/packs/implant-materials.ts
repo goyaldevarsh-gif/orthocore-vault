@@ -69,7 +69,7 @@ export const implantMaterials = pack({
       fig('camp-hip-3-19-ingrowth', 'Grow into: beads, wire mesh, foam metal.', HIP('3.19', '189')),
       fig('camp-hip-3-20-ongrowth', 'Grow onto: grit blast, titanium spray, hydroxyapatite.', HIP('3.20', '189')),
       facts(
-        ['Making beads stick needs great heat, and heat weakens titanium.', 'So the beads are kept away from the outer side of the stem, where it is pulled.'],
+        ['Making beads stick needs great heat, and heat weakens titanium.', 'So the beads are kept away from the lateral side of the stem, where it is pulled.'],
         ['Hydroxyapatite is a layer of bone mineral, 50 to 155 µm thick.', 'It invites bone. Results are mixed, but it does no harm.'],
         ['The coat must go all the way round.', 'A gap is a road for joint fluid with wear dust.'],
         ['3D printing makes the pores and the core in one piece.', 'Nothing can peel off. Long-term data are still short.']

@@ -21,7 +21,7 @@ export const thrTroubleshooting = pack({
     ['Loose cup: find out why before you add screws.', 'A cup that sits on a rim osteophyte or on soft tissue will never be stable.']
   ],
   flags: [
-    ['Bright blood from the pelvis, or falling pressure without a visible reason: call for help now.', 'Vessels lie just inside the thin front wall. Death after a major vessel injury is 7 to 9%.'],
+    ['Bright blood from the pelvis, or falling pressure without a visible reason: call for help now.', 'Vessels lie just inside the thin anterior wall. Death after a major vessel injury is 7 to 9%.'],
     ['Never leave the table with a hip that dislocates in the test.', 'It will not become stable on the ward.']
   ],
   numbers: ['Calcar crack in one series: 17 of 1596. 15 of them came with the last blows on the real stem.', 'Shuck of 2 to 4 mm is usual.'],
@@ -55,7 +55,7 @@ export const thrTroubleshooting = pack({
       how(
         ['Stop pulling', 'Feel what holds: capsule, muscle or bone.'],
         ['Release more', 'Lower capsule and the upper part of the gluteus maximus tendon.', 'It is quick and heals well.'],
-        ['Take off the rim osteophytes', 'Especially at the back.', 'They lock the head like a lid.'],
+        ['Take off the rim osteophytes', 'Especially posteriorly.', 'They lock the head like a lid.'],
         ['Pull with a bone hook on the neck', 'The assistant turns gently. You lift.', 'The force goes to the head, not to the knee.'],
         ['Still stuck? Cut the neck in place', 'Two cuts, take out a slice, then the head with a corkscrew or in pieces.', 'This is the safe way in protrusio, old infection and stiff hips.']
       ),
@@ -93,7 +93,7 @@ export const thrTroubleshooting = pack({
         ['At or below the stem tip', 'Longer stem or a bone strut', 'If the stem ends at the hole, the bone breaks there.'],
         ['You want to use cement', 'Close the hole first', 'Cement leaks out, burns tissue and gives no pressure.']
       ], 'Campbell ch. 3, pp. 244–245 and 264–266.'),
-      otTips('Campbell ch. 3, pp. 220–222 and 245.', ['Start at the back and outside', 'Most holes come from starting too far to the inside.'], ['Use a guide wire and fluoroscopy', 'For every bent or blocked canal.'], ['Hard bone after a nail', 'Break it with a small burr first. A reamer slides away.'], ['Look at both views', 'A stem that is good on the front film can be through the front wall.'])
+      otTips('Campbell ch. 3, pp. 220–222 and 245.', ['Start posterior and lateral', 'Most holes come from starting too far medially.'], ['Use a guide wire and fluoroscopy', 'For every bent or blocked canal.'], ['Hard bone after a nail', 'Break it with a small burr first. A reamer slides away.'], ['Look at both views', 'A stem that is good on the anterior film can be through the anterior wall.'])
     ] },
     { id: 'cup', title: 'The cup is not stable', blocks: [
       p('Hold the inserter and move it. If the whole pelvis moves, the cup is good. If the cup moves alone, it is not.'),
@@ -106,7 +106,7 @@ export const thrTroubleshooting = pack({
         ['Nothing holds', 'Cemented cup, or cage', 'A dry cemented cup is better than a loose modern one.']
       ], 'Campbell ch. 3, pp. 218–220 and 265–266; order of steps is ours.'),
       facts(
-        ['Screws go up and back.', 'The bone is thick there, and big vessels are far away. In front lie the external iliac vessels, only millimetres from the drill.'],
+        ['Screws go superiorly and posteriorly.', 'The bone is thick there, and big vessels are far away. Anteriorly lie the external iliac vessels, only millimetres from the drill.'],
         ['Cup held but turned wrong? Change it now.', 'It takes five minutes today. Later it is a revision.'],
         ['Check the lock of the liner with your finger.', 'Soft tissue in the groove, and the liner comes out in the first weeks.']
       ),
@@ -120,7 +120,7 @@ export const thrTroubleshooting = pack({
     { id: 'length', title: 'Too long, or it will not go back', blocks: [
       p('The broach stands high, the head is long, or the cup sits low. Look at the film of the plan before you change anything.'),
       how(
-        ['Is the stem fully down?', 'Compare with the trial mark.', 'One step of the rasp that did not go down is 5 mm of leg.'],
+        ['Is the stem fully down?', 'Compare with the trial mark.', 'A rasp that did not go fully down leaves the leg long.'],
         ['Shorter head', 'If offset stays good.'],
         ['Cut the neck lower and broach deeper', 'Then the same offset, but shorter.'],
         ['High-offset stem with a short head', 'Tension comes from the side, not from length.'],
@@ -131,7 +131,7 @@ export const thrTroubleshooting = pack({
       link('/topic/thr-offset-length-guide', 'Length and offset')
     ] },
     { id: 'bleeding', title: 'Sudden bleeding', blocks: [
-      p('It is rare: about 1 in 2500 first hips. Mostly a retractor over the front wall, a drill, a screw or a reamer that went through the floor.'),
+      p('It is rare: about 1 in 2500 first hips. Mostly a retractor over the anterior wall, a drill, a screw or a reamer that went through the floor.'),
       table('Where from?', ['Place', 'Vessel', 'What did it'], [
         ['In front of the cup', 'External iliac or femoral', 'Retractor, drill or screw in front'],
         ['Below, near the ligament', 'Obturator', 'Retractor or screw below'],

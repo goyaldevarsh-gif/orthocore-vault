@@ -22,7 +22,7 @@ export const thrComplications = pack({
   ],
   flags: [
     ['Breathless, chest pain or sudden fast pulse: treat as lung clot until you know.', 'It is the complication that kills in hours.'],
-    ['Leg short, turned in, cannot move: dislocated behind. Turned out: in front, or a fracture.', 'Film before you touch it.']
+    ['Leg short, turned in, cannot move: dislocated posteriorly. Externally rotated: anterior dislocation, or a fracture.', 'Film before you touch it.']
   ],
   numbers: ['Vessel injury: 0.04% first THR, 0.2% revision.', 'Deep clots appear between days 4 and 17. So the risk goes home with the patient.'],
   key: [
@@ -74,7 +74,7 @@ export const thrComplications = pack({
       fig('camp-hip-3-107-aneurysm', 'Bleeding for months after a revision. A stitch had gone through a branch of the gluteal artery (arrow).', CAMPBELL('3.107', '257')),
       warn('A large bleed about a week after surgery is not normal. Think of a false aneurysm or a muscle that rubs on the cup.')
     ], more: [
-      fig('camp-hip-3-104-iliopsoas', 'CT: blood in the iliopsoas sheath. The front edge of the cup rubs the muscle.', CAMPBELL('3.104', '253')),
+      fig('camp-hip-3-104-iliopsoas', 'CT: blood in the iliopsoas sheath. The anterior edge of the cup rubs the muscle.', CAMPBELL('3.104', '253')),
       facts(['Vessel injury can cost the leg or the life.', 'Death 7 to 9%, amputation 15%, lasting disability 17% in Campbell.'], ['Who is at risk?', 'Revision, and a cup that has moved deep into the pelvis. Before you take such a cup out: CT with contrast and a vascular surgeon in the house.'])
     ] },
     { id: 'nerve', title: 'Weak foot or weak knee', blocks: [
@@ -83,7 +83,7 @@ export const thrComplications = pack({
         ['Sciatic, peroneal part', 'Lift the foot', 'Too long, retractor behind, haematoma'],
         ['Femoral', 'Straighten the knee, climb stairs', 'Retractor in front, anterior approach'],
         ['Superior gluteal', 'Keep the pelvis level', 'Split of the medius more than 5 cm above the trochanter'],
-        ['Skin nerve of the thigh (LFCN)', 'Nothing. Numb outer thigh', 'Direct anterior approach'],
+        ['Skin nerve of the thigh (LFCN)', 'Nothing. Numb lateral thigh', 'Direct anterior approach'],
         ['Obturator', 'Pull the leg in. Groin pain', 'Cement or screw in the pelvis']
       ], 'Campbell ch. 3, pp. 255–256.'),
       how(
@@ -101,7 +101,7 @@ export const thrComplications = pack({
     ] },
     { id: 'ho', title: 'Extra bone around the hip', blocks: [
       p('Muscle that was hurt turns into bone. Most patients have only small islands and feel nothing. A few cannot move the hip any more.'),
-      table('Brooker grades', ['Grade', 'On the front film', 'Problem'], [
+      table('Brooker grades', ['Grade', 'On the anterior film', 'Problem'], [
         ['I', 'Islands of bone', 'None'],
         ['II', 'Spurs with at least 1 cm between them', 'None'],
         ['III', 'Less than 1 cm between them', 'Stiff'],
@@ -118,7 +118,7 @@ export const thrComplications = pack({
     { id: 'length', title: 'Long leg or limp', blocks: [
       ifthen('The patient says “my leg is long”', [
         ['Pelvis tilts, films show equal legs', 'Stretching and time', 'The muscles need weeks to months.'],
-        ['Really longer, less than 1 cm', 'Explain. Shoe insert if wanted', 'Most people do not notice this.'],
+        ['Really longer, only a little', 'Explain. Shoe insert if wanted', 'Most people do not notice this.'],
         ['Really longer and pain or weak foot', 'Look for the cause', 'Revision is rare. The hip may become unstable when you shorten it.'],
         ['Limp without length difference', 'Test the abductors', 'Tendon, nerve or lost offset.']
       ], 'Campbell ch. 3, pp. 224–226 and 257–259.'),

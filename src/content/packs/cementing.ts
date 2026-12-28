@@ -28,7 +28,7 @@ export const cementing = pack({
     ['A dry bed decides the result.', 'Blood lifts the cement away from the bone, and makes a layer that later becomes a radiolucent line.'],
     ['Pressure must last until the cement can resist the blood.', 'Bleeding pressure pushes back from inside the bone. If you let go early, blood fills the space.'],
     ['Polished stem slides a little. Rough stem must not.', 'These two ideas need opposite surfaces. Never mix them up.'],
-    ['Cement surface and metal surface must also be clean.', 'Fat or saline on the back of the tray lowers the bond between metal and cement.'],
+    ['Cement surface and metal surface must also be clean.', 'Fat or saline on the undersurface of the tray lowers the bond between metal and cement.'],
     ['Know the clock of your own brand.', 'Low and high viscosity cements have different waiting and working times, and a warm theatre shortens all of them.']
   ],
   glance: [
@@ -113,11 +113,11 @@ export const cementing = pack({
     { id: 'canal', title: 'THR: prepare the canal', refs: ['campbell-2021-ch3', 'khanuja-2022-stems'], blocks: [
       p('The canal decides everything. If you start in the wrong place, the stem goes into varus, and no cement can save it.'),
       how(
-        ['Open the canal as for every stem', 'Box chisel at the back and outer side, canal finder by hand, then broach.', 'The way in is the same. The full steps are on the stem page, linked below.'],
+        ['Open the canal as for every stem', 'Box chisel at the posterior and lateral side, canal finder by hand, then broach.', 'The way in is the same. The full steps are on the stem page, linked below.'],
         ['Keep a few millimetres of dense cancellous bone', 'Do not ream down to smooth cortex.', 'Cement needs a rough wall to lock into. In a cementless stem it is the opposite: the metal needs firm bone.']
       ),
       link('/topic/thr-stem-guide', 'Prepare the canal, step by step', 'From the exposure to the last broach'),
-      quickFig('camp-hip-3-51-box-osteotome', 'Box chisel: take away the outer part of the neck to enter in line with the shaft.', HIP('3.51', '214')),
+      quickFig('camp-hip-3-51-box-osteotome', 'Box chisel: take away the lateral part of the neck to enter in line with the shaft.', HIP('3.51', '214')),
       fig('camp-hip-3-52-canal-lateralise', 'Work into the trochanter side, so that the stem does not end in varus.', HIP('3.52', '215')),
       table('Cemented or cementless: the canal is different', ['', 'Cemented', 'Cementless'], [
         ['Aim', 'Room for 2 mm or more of cement', 'Metal tight on bone'],
@@ -143,7 +143,7 @@ export const cementing = pack({
         ['Mix two packets, or three in a wide canal', 'Under vacuum. New gloves.'],
         ['Fill from the bottom up', 'Gun with a long nozzle, when the cement no longer sticks to the glove. Let the cement push the nozzle out.', 'From above you trap air and blood below.'],
         ['Press', 'Seal the neck and press for about 30 seconds. Look for fat at the neck.', 'Fat coming out means that cement is going in.'],
-        ['Insert the stem', 'In one slow, straight push. Set the anteversion before it is deep.', 'Turning inside the cement leaves a hollow behind the stem.'],
+        ['Insert the stem', 'In one slow, straight push. Set the anteversion before it is deep.', 'Turning inside the cement leaves a hollow posterior to the stem.'],
         ['Hold until hard', 'Do not hang the leg on it. Do not lift your hand.', 'Small movements make an invisible gap.']
       ),
       quickFig('camp-hip-3-58-cement-gun', 'Cement gun: fill from below, and let the cement push the nozzle back.', HIP('3.58', '220')),
@@ -189,7 +189,7 @@ export const cementing = pack({
       how(
         ['Ream to bleeding bone, keep the hard plate', 'Remove cartilage and soft tissue.', 'The plate under the cartilage carries the load. Cement needs small holes in it, not its removal.'],
         ['Try the cup', 'It must be covered, with room for 3 mm of cement.'],
-        ['Drill holes', '6 mm wide, several, in the ilium and ischium. Not through the inner wall.', 'These are the anchors. A hole through the inner wall lets cement and drill reach the vessels.'],
+        ['Drill holes', '6 mm wide, several, in the ilium and ischium. Not through the medial wall.', 'These are the anchors. A hole through the medial wall lets cement and drill reach the vessels.'],
         ['Lavage and dry', 'Pack sponges. Lower the blood pressure if safe.', 'The cup is hard to dry, because bone bleeds from all sides and you cannot plug it.'],
         ['Fill and press', 'Balloon or pressuriser over the rim.'],
         ['Insert the cup', 'Lower edge first. Correct angle at once.'],
@@ -203,7 +203,7 @@ export const cementing = pack({
       p('The tray is the part that loosens. So give the tibia the best bone, the best drying and the first cement.'),
       table('Three surfaces', ['Part', 'Do', 'Avoid'], [
         ['Tibia', 'Drill hard white bone. Pulse lavage, dry, cement on bone and on the tray, under the keel too', 'Pushing the tray in at an angle'],
-        ['Femur', 'Cement on the front, distal and chamfer cuts. Only a thin film behind', 'A thick layer behind: it ends up in the back of the knee'],
+        ['Femur', 'Cement on the anterior, distal and chamfer cuts. Only a thin film posteriorly', 'A thick layer posteriorly: it ends up in the posterior knee'],
         ['Patella', 'Cement in the peg holes, then the clamp', 'Clamping a thin patella too hard']
       ], 'Scott ch. 2; Campbell ch. 7, p. 454; Insall & Scott ch. 150.'),
       link('/topic/tkr-cementing-closure-guide', 'Knee cementing step by step', 'With tourniquet, fixation choice and closure')
