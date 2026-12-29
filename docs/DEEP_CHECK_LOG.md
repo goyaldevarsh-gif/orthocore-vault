@@ -162,3 +162,12 @@ Numbers checked by flat text (Insall, Scott, Campbell hip, PJI and revision book
 74 Periprosthetic fractures: 0.4% cup side (not re-read, flagged).
 75 Revision classifications: Paprosky 4 cm diaphysis and 2 cm migration (Campbell) matched.
 NEXT RUN: topic 76.
+
+## Day 4, 7 PM slot (2026-12-29): topics 76 to 80
+Phone 320/375 on all 5: 0 problems. 5 search rows added.
+76 Complex primary: "cut 8 to 10 mm from the normal side" matched (Insall Fig 150.8). Aliases (TKR after fracture). Fine: rest.
+77 Revision TKR: 60-60-30 minutes already flagged as one team's target in verify[]; skin bridge 7 cm vs 8 cm shown. Wording posterior/medial. Aliases (stem extension, joint line restoration).
+78 Revision THR: cup 1 to 2 mm larger than reamed (Campbell) matched. Aliases (ETO, liner exchange). Wording.
+79 Follow-up and surveillance: intervals differ between Campbell, Scott, SAFE (already shown); resurfacing 48 mm and MHRA table are flagged in verify[] (read through a web tool). Aliases (SAFE pathway, ODEP rating). Open: check MHRA original.
+80 Integrated cases: no numbers unmatched. Wording. Aliases (OSCE, viva arthroplasty).
+NEXT RUN: topic 81 (last arthroplasty topics 81 to 84, then Arthroscopy starts).

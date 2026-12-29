@@ -77,6 +77,12 @@ const CASES: [string, RegExp][] = [
   ['CRISTAL', /Clots After TKR/],
   ['Vancouver classification', /Vancouver/],
   ['betadine wash', /OT Setup|Wash/],
+  // Day 4 evening: topics 76 to 80
+  ['ETO', /Revision THR|Extended trochanteric/],
+  ['liner exchange', /Revision THR/],
+  ['joint line restoration', /Revision TKR/],
+  ['SAFE pathway', /Follow-up/],
+  ['OSCE arthroplasty', /Cases: Think Like the Surgeon/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],

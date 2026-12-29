@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const complexPrimary = pack({
   id: 'complex-primary-guide', title: 'Complex Primary: First Joint, Hard Joint', place: 'complications', updated: '2026-12-23',
   summary: 'Bone loss, stiff knee, old osteotomy, old plate, no patella, Charcot, haemophilia: what to expect, what to order, what to do first',
-  aliases: ['complex primary TKR', 'complex primary THR', 'bone loss primary knee', 'tibial defect', 'screw and cement', 'TKR after HTO', 'TKR after osteotomy', 'patella baja', 'ankylosed knee', 'stiff knee TKR', 'severe varus', 'severe valgus', 'flexion contracture', 'TKR after patellectomy', 'Charcot knee', 'haemophilia TKR', 'retained hardware', 'malunion TKR', 'conversion THR', 'extra-articular deformity'],
+  aliases: ['TKR after fracture', 'TKR after tibial plateau fracture', 'post-traumatic arthritis arthroplasty', 'complex primary TKR', 'complex primary THR', 'bone loss primary knee', 'tibial defect', 'screw and cement', 'TKR after HTO', 'TKR after osteotomy', 'patella baja', 'ankylosed knee', 'stiff knee TKR', 'severe varus', 'severe valgus', 'flexion contracture', 'TKR after patellectomy', 'Charcot knee', 'haemophilia TKR', 'retained hardware', 'malunion TKR', 'conversion THR', 'extra-articular deformity'],
   badges: ['Campbell', 'Scott'],
   basis: 'Campbell (2021) ch. 7, pp. 449–458 · Scott TKA manual (3rd ed.) ch. 6, 8 and 10 · links to our deformity and special hip pages',
   tagline: 'The difficult part is not the implant. It is what you did not expect.',

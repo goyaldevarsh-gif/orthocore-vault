@@ -4,7 +4,7 @@ import { cards, dodont, fig, how, ifthen, link, p, pack, pearl, quickFig, rememb
 export const integratedCases = pack({
   id: 'integrated-cases-guide', title: 'Cases: Think Like the Surgeon', place: 'complications', updated: '2026-12-23',
   summary: 'Ten pictures from the books. Each one from first look to final plan, so that all the topics come together',
-  aliases: ['cases', 'case discussion', 'integrated cases', 'clinical cases', 'viva', 'long case', 'short case', 'exam case', 'surgical planning case'],
+  aliases: ['OSCE arthroplasty', 'viva arthroplasty', 'exam cases arthroplasty', 'case based discussion', 'cases', 'case discussion', 'integrated cases', 'clinical cases', 'viva', 'long case', 'short case', 'exam case', 'surgical planning case'],
   badges: ['Campbell', 'Insall & Scott', 'Apley'],
   basis: 'Published pictures from Campbell (2021), Insall & Scott (6th ed.) and Apley (10th ed.), with plans from our own topic pages',
   tagline: 'One film, five questions, one plan. The same five every time.',
@@ -61,7 +61,7 @@ export const integratedCases = pack({
       fig('insall-150-106', 'Case 2. Valgus knee. The hole is on the outer femur.', INSALL('150.106', '1717')),
       how(
         ['Case 2. See', 'Knock knee. The lateral femoral condyle is small.', ''],
-        ['Trap 1', 'The back of the condyle is small too. Posterior reference turns the femur inwards.', 'The patella then goes out.'],
+        ['Trap 1', 'The posterior condyle is small too. Posterior reference turns the femur inwards.', 'The patella then goes out.'],
         ['Trap 2', 'Peroneal nerve, when you straighten a big valgus with a bent knee.', 'It has been short for years.'],
         ['Plan A', 'Rotation by epicondyles and Whiteside line. Fill the hole. Release outside in steps.', ''],
         ['Plan B', 'More constraint, if the medial side is stretched.', 'You cannot tighten it.']
@@ -99,8 +99,8 @@ export const integratedCases = pack({
       link('/topic/pji-diagnosis-guide', 'PJI diagnosis'),
       fig('insall-169-13', 'Case 6. Tray was set in slight varus. This is 5 years later.', INSALL('169.13', '1871')),
       how(
-        ['Case 6. See', 'Tray tilted, inner bone collapsed.', ''],
-        ['Why?', 'All load went through the inner side.', 'Overload crushes the bone, then the tray sinks.'],
+        ['Case 6. See', 'Tray tilted, medial bone collapsed.', ''],
+        ['Why?', 'All load went through the medial side.', 'Overload crushes the bone, then the tray sinks.'],
         ['Rule out', 'Infection, as always.', ''],
         ['Plan', 'Revision: flat tibia, block for the medial hole, stem, leg straight.', 'Correct the cause, not only the hole.']
       ),
@@ -133,7 +133,7 @@ export const integratedCases = pack({
       link('/topic/arthroplasty-periprosthetic-fractures-guide', 'Periprosthetic fractures')
     ] },
     { id: 'revision', title: 'Revision: one case, whole plan', refs: ['insall-6e-ch174', 'campbell-2021-ch3'], blocks: [
-      quickFig('insall-174-1', 'Case 10. Hole in the inner tibia, rim intact. Before and after.', INSALL('174.1', '1937')),
+      quickFig('insall-174-1', 'Case 10. Hole in the medial tibia, rim intact. Before and after.', INSALL('174.1', '1937')),
       table('Case 10 on one page', ['Step', 'Write down'], [
         ['Reason', 'Bone hole from wear (osteolysis), medially'],
         ['Infection', 'CRP, needle: clean'],
