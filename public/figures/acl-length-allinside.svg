@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" role="img" aria-label="All-inside ACL: femoral socket, joint gap and tibial socket with the graft and 5 mm of slack"><rect width="520" height="250" fill="#fff"/><style>text{font-family:Inter,Arial,sans-serif;fill:#102C43}.t{font-size:13px;text-anchor:middle}.b{font-size:13px;font-weight:700;text-anchor:middle}.s{font-size:11px;text-anchor:middle;fill:#46596b}.d{stroke:#102C43;stroke-width:1.5;fill:none}</style>
+<text x="260" y="22" class="b">All-inside: femoral socket + joint gap + tibial socket</text>
+<rect x="20" y="60" width="160" height="80" fill="#EADFC8" stroke="#102C43" stroke-width="2"/><rect x="305" y="60" width="195" height="80" fill="#EADFC8" stroke="#102C43" stroke-width="2"/>
+<rect x="70" y="88" width="110" height="24" fill="#3B82C4" fill-opacity=".85"/><rect x="180" y="94" width="125" height="12" fill="#3B82C4" fill-opacity=".85"/><rect x="305" y="88" width="115" height="24" fill="#3B82C4" fill-opacity=".85"/><rect x="420" y="88" width="25" height="24" fill="#fff" stroke="#E67E22" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="45" y="84" class="s">bone</text><text x="45" y="96" class="s">bridge</text><text x="45" y="108" class="s">7 mm</text><text x="472" y="84" class="s">bone</text><text x="472" y="96" class="s">bridge</text><text x="472" y="108" class="s">7 mm</text>
+<text x="432" y="130" class="s" style="fill:#B85C00">5 mm slack</text>
+<path d="M70 158H180M70 152v12M180 152v12" class="d"/><text x="125" y="178" class="t">femoral socket</text><text x="125" y="194" class="b">22 mm</text>
+<path d="M180 158H305M180 152v12M305 152v12" class="d"/><text x="242" y="178" class="t">joint gap</text><text x="242" y="194" class="b">25 mm</text>
+<path d="M305 158H445M305 152v12M445 152v12" class="d"/><text x="375" y="178" class="t">tibial socket</text><text x="375" y="194" class="b">23 + 5 = 28 mm</text>
+<text x="125" y="56" class="s">graft in femur 22</text><text x="375" y="56" class="s">graft in tibia 23</text><text x="260" y="40" class="t">graft 22 + 25 + 23 = 70 mm</text>
+<text x="260" y="228" class="b">Sockets + gap must be at least 5 mm more than the graft: 22 + 25 + 28 = 75</text>
+<text x="260" y="244" class="s">Worked example. Rule from AANA Knee ch. 27. Schematic, not to scale.</text></svg>

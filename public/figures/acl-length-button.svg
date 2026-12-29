@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 235" role="img" aria-label="Femoral tunnel with a button: graft in the tunnel plus the loop equals the distance to the outer cortex"><rect width="520" height="235" fill="#fff"/><style>text{font-family:Inter,Arial,sans-serif;fill:#102C43}.t{font-size:13px;text-anchor:middle}.b{font-size:13px;font-weight:700;text-anchor:middle}.s{font-size:11px;text-anchor:middle;fill:#46596b}.d{stroke:#102C43;stroke-width:1.5;fill:none}</style>
+<text x="260" y="22" class="b">Femoral button: graft in the tunnel + loop = distance to the cortex</text>
+<rect x="60" y="60" width="295" height="76" fill="#EADFC8" stroke="#102C43" stroke-width="2"/><rect x="340" y="60" width="15" height="76" fill="#CDB98C" stroke="#102C43" stroke-width="1.5"/><text x="347" y="152" class="s">cortex</text>
+<rect x="20" y="88" width="40" height="20" fill="#3B82C4" fill-opacity=".85"/><text x="38" y="124" class="s">graft</text>
+<rect x="60" y="88" width="160" height="20" fill="#3B82C4" fill-opacity=".85"/>
+<path d="M220 98H358" stroke="#E67E22" stroke-width="5"/><rect x="356" y="80" width="8" height="36" fill="#102C43"/>
+<text x="140" y="82" class="s">graft in tunnel 20 mm</text><text x="285" y="82" class="s" style="fill:#B85C00">loop 15 mm</text><text x="380" y="76" class="s">button</text>
+<path d="M60 172H340M60 166v12M340 166v12" class="d"/><text x="200" y="192" class="b">distance to the outer cortex 35 mm</text>
+<text x="260" y="210" class="s">Drill the tunnel at least 7 mm more than the graft in it, so the button can flip.</text><text x="260" y="224" class="s">Choose the smallest loop that flips. Schematic, not to scale.</text></svg>
