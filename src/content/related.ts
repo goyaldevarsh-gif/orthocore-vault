@@ -44,6 +44,8 @@ export const RELATED: Record<string, Related> = {
   'pressure-ulcers': { topic: ['ward-round', 'wound-dressings'] },
   'pin-site-care': { topic: ['wound-dressings', 'traction-thomas-splint'] },
   'scopy-acl-graft-guide': { topic: ['scopy-acl-decide-guide', 'scopy-acl-single-bundle-guide', 'scopy-acl-double-bundle-guide', 'scopy-acl-revision-guide'] },
+  'scopy-acl-fixation-guide': { topic: ['scopy-acl-graft-guide', 'scopy-acl-single-bundle-guide', 'scopy-acl-allinside-guide', 'scopy-acl-revision-guide'] },
+  'scopy-acl-instruments-guide': { topic: ['scopy-instrument-set-guide', 'scopy-acl-single-bundle-guide', 'scopy-acl-fixation-guide', 'scopy-acl-allinside-guide'] },
   'scopy-acl-allinside-guide': { topic: ['scopy-acl-decide-guide', 'scopy-acl-graft-guide', 'scopy-acl-single-bundle-guide', 'scopy-acl-revision-guide'] },
   'scopy-knee-fracture-guide': { topic: ['trauma-tibial-plateau-guide', 'scopy-knee-view-guide', 'scopy-acl-decide-guide'] },
   'trauma-full-cast-guide': { topic: ['trauma-slab-upper-guide', 'trauma-slab-lower-guide', 'trauma-cast-care-guide', 'trauma-compartment-guide'] },

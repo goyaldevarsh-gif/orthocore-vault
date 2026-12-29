@@ -12,7 +12,7 @@ export const tkaBoneCutsAlignment: Topic = {
   region: 'Knee',
   crumb: 'Knee Arthroplasty / Primary TKR: surgical principles',
   summary: 'The axes, each bone cut, femoral and tibial rotation, and how to fix a gap mismatch',
-  aliases: ['TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'anterior referencing', 'posterior referencing', 'front referencing', 'back referencing', 'anterior reference', 'posterior reference', 'femoral sizing', 'sizing the femur', 'AP sizing', 'femoral component size', 'between sizes', 'downsizing femur', 'anterior notching', 'notching', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment', 'why each cut', 'significance of bone cuts', 'saw', 'oscillating saw', 'bone saw technique'],
+  aliases: ['post cut ant cut', 'anterior cut posterior cut', 'posterior cut', 'anterior cut', 'referencing in TKR', 'TKR referencing', 'ant referencing post referencing', 'why 3 degree external rotation', 'TKA', 'TKR', 'total knee replacement', 'bone cuts', 'mechanical axis', 'anatomic axis', 'femoral rotation', 'Whiteside line', 'transepicondylar axis', 'posterior tibial slope', 'gap balancing', 'measured resection', 'anterior referencing', 'posterior referencing', 'front referencing', 'back referencing', 'anterior reference', 'posterior reference', 'femoral sizing', 'sizing the femur', 'AP sizing', 'femoral component size', 'between sizes', 'downsizing femur', 'anterior notching', 'notching', 'flexion gap', 'extension gap', 'distal femoral cut', 'valgus cut angle', 'kinematic alignment', 'why each cut', 'significance of bone cuts', 'saw', 'oscillating saw', 'bone saw technique'],
   format: 'guide',
   status: 'full',
   review: { status: 'draft' },
@@ -154,7 +154,9 @@ export const tkaBoneCutsAlignment: Topic = {
           { if: 'You want to keep the original joint line in flexion', then: 'Posterior referencing (Scott prefers it, Campbell calls it more accurate on paper)' },
           { if: 'Flexion gap is tight, PCL kept, or knee hyperextends', then: 'Anterior referencing with the smaller size: more bone comes off behind', why: 'The smaller femur needs more posterior condyle cut, so the flexion gap grows and the extension gap does not change.' }
         ] },
-        { t: 'warn', text: 'The choice is set by the implant system, not by you. Check the technique guide of the system on the table.' }
+        { t: 'warn', text: 'The choice is set by the implant system, not by you. Check the technique guide of the system on the table.' },
+        { t: 'link', to: '/topic/tka-component-rotation', label: 'Rotation: the lines, the condyles and why 3 degrees', sub: 'Whiteside line, epicondylar axis, posterior condyles, tension: WEPT, and when each one misleads' },
+        { t: 'link', to: '/topic/tka-gap-balancing', label: 'Gap balancing: the other way to set rotation', sub: 'Measured resection against gap balancing, step by step' }
       ]
     },
     {
