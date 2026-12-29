@@ -23,7 +23,7 @@ export const arthroplastyVte = pack({
     ['Breathless, chest pain, fast pulse: treat as lung clot until you know.', 'Oxygen, CT of the lung arteries, talk to the physician.'],
     ['Bleeding wound on a thinner: hold the drug and look at the knee.', 'A wet wound for a week is a bigger danger than a small calf clot.']
   ],
-  numbers: ['NICE hip: 28 days or more. NICE knee: 14 days.', 'Fatal lung clot after TKR: 0.1 to 0.5% in older data.'],
+  numbers: ['NICE hip: 28 days or more. NICE knee: 14 days.', 'Fatal lung clot without prophylaxis: 0.1 to 2.0% (Insall ch. 105).'],
   key: [
     ['After a TKR clots sit in the calf. After a THR more often near the groin.', 'In the knee the vein is folded and blood stands still. In the hip the femoral vein is twisted when the leg is turned.'],
     ['Most clots make no signs.', 'So no swelling does not mean no clot. And a routine scan finds many that never matter.'],
@@ -101,7 +101,7 @@ export const arthroplastyVte = pack({
     ] },
     { id: 'do', title: 'Pump, dose, warning signs', refs: ['insall-6e-ch193'], blocks: [
       how(
-        ['In theatre', 'Pump on the other leg. Short time with the knee fully bent and forward.', 'In this position the vein behind the knee is folded.'],
+        ['In theatre', 'Pump on the other leg. Short time with the knee fully bent and forward.', 'In this position the vein posterior to the knee is folded.'],
         ['Day 0', 'Ankle up and down, ten times every hour. Out of bed.'],
         ['First dose', 'When the wound is dry. LMWH and Xa tablets mostly after 12 to 24 hours.', 'The label of rivaroxaban allows 6 to 10 hours. Many surgeons wait.'],
         ['Pump', 'Works only when it is worn, up to 18 hours a day.', 'On the chair next to the bed it does nothing.'],

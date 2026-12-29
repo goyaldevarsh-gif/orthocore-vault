@@ -143,3 +143,22 @@ Phone 320/375 on all 5: 0 problems. 5 search rows added.
 59 Preop optimisation: haemoglobin 13/12 g/dL (WHO standard), ICM 2018 90% consensus, rest matched or flagged. Aliases (smoking cessation, optimise before replacement).
 60 Templating: leg length within 5 mm of plan (Campbell: 92% of patients), worked-example arithmetic checked (1.2 magnification). Wording medial/lateral.
 NEXT RUN: topic 61.
+
+## Day 4, 10 AM slot (2026-12-29): topics 61 to 75
+Numbers checked by flat text (Insall, Scott, Campbell hip, PJI and revision books) and web papers (CRISTAL, Calkins 2020, Shohat 2022, Browne and Hanssen 2011). Wording swept. Phone 320/375 on all 15: 0 problems. 6 search rows added.
+61 Consent: 0.3% (30 d) and 0.65% (90 d) death after THR (Campbell) matched. Aliases (consent for hip replacement risks).
+62 OT setup: tourniquet 250 mmHg (Scott), 0.4% vs 3.4% (Calkins 2020, 478 patients) and 0.6% vs 1.3% (Shohat 2022, 31,331) matched. Removed "retractor 1.5 cm" (no source). "1.3% without" corrected to "with saline". Added verify[] note: a 2023 cohort of 21,482 found no iodine benefit (mixed evidence).
+63 Anaesthesia and ERAS (+ hypotensive anaesthesia): dexamethasone 10 mg (PROSPECT) matched. Aliases (spinal vs general, PONV, dexamethasone).
+64 Blood management: TXA doses standard; no unmatched book numbers.
+65 VTE: CRISTAL 3.45% vs 1.82% (JAMA 2022; 35 days hip, 14 days knee) matched. "Fatal lung clot 0.1 to 0.5%" corrected to 0.1 to 2.0% without prophylaxis (Insall ch.105).
+66 Antibiotics: cefazolin table row corrected to 2 g (60 to 120 kg), 3 g above 120 kg, as in the page's own verify[] (ICM 2025); older PJI book 1 g under 80 kg noted.
+67 Rehab: milestones are labelled "our summary of Scott, Campbell"; Insall series means 112 to 117 degrees support "about 115".
+68 Outcomes and registries: no unmatched book numbers.
+69 PJI diagnosis: ICM score numbers per Campbell box; 92.5% agreement and BOA 24 h come from consensus papers (not re-read).
+70 PJI treatment: 2.6% 90-day mortality after two-stage in over 10,000 (Campbell) matched; 4.5 g per 40 g cement (Insall) matched; DATIPO subgroup numbers remain "small, exploratory" (flagged).
+71 Instability: 4.46% to 0.4% with soft tissue repair (Campbell) and 9.5 mm (Insall) matched.
+72 Stiffness and extensor: "9 of 13" mesh result matched to Browne and Hanssen 2011 abstract (lag 10 degrees or less; wording corrected from "less than 10"); verify[] added.
+73 Painful arthroplasty: no unmatched numbers beyond bone scan "up to 2 years" (standard, flagged).
+74 Periprosthetic fractures: 0.4% cup side (not re-read, flagged).
+75 Revision classifications: Paprosky 4 cm diaphysis and 2 cm migration (Campbell) matched.
+NEXT RUN: topic 76.

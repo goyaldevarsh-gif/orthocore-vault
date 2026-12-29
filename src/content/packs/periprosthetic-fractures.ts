@@ -46,7 +46,7 @@ export const periprostheticFractures = pack({
     { id: 'hip', title: 'Hip: Vancouver, and what to do', refs: ['campbell-2021-ch3'], blocks: [
       p('A is at the trochanter. B is around the stem or at its tip. C is well below. In B you ask two more questions: is the stem fixed, and is the bone good?'),
       ifthen('After surgery', [
-        ['A, not moved', 'Crutches', 'Tendons hold it. Lesser trochanter: operate only if it takes the inner cortex with it.'],
+        ['A, not moved', 'Crutches', 'Tendons hold it. Lesser trochanter: operate only if it takes the medial cortex with it.'],
         ['A, greater trochanter pulled away', 'Fix it', 'The abductors are attached there.'],
         ['B1. Stem fixed', 'Plate: screws below, cables or short screws above', 'The stem is good. Wires alone fail often.'],
         ['B2. Stem loose', 'Long cementless stem past the fracture, plus cables', 'It fixes in the good bone below.'],
@@ -66,7 +66,7 @@ export const periprostheticFractures = pack({
     { id: 'hip-theatre', title: 'Hip: it cracks in theatre', refs: ['campbell-2021-ch3'], blocks: [
       p('It happens when you dislocate the hip, when you broach, or when you hit in the final stem. The sound changes, or the stem suddenly goes in easily.'),
       link('/topic/thr-troubleshooting-guide', 'What to do, step by step', 'Crack, hole and loose cup in theatre'),
-      facts(['Cup side: 0.4% in cementless cups.', 'Stable: add screws. Not stable: change to a cup with many screws, or plate the back column.']),
+      facts(['Cup side: 0.4% in cementless cups.', 'Stable: add screws. Not stable: change to a cup with many screws, or plate the posterior column.']),
       fig('camp-hip-3-125', 'Plan for fractures around the cup.', HIP('3.125', '270'))
     ] },
     { id: 'knee-femur', title: 'Knee: above the femur', refs: ['campbell-2021-ch7'], blocks: [

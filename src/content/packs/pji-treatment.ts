@@ -17,7 +17,7 @@ export const pjiTreatment = pack({
   look: ['Loose or firm?', 'Sinus? Skin good enough to close?', 'Bug known? Drug that works?'],
   act: [
     ['Discuss every case in a team: surgeon, microbiologist, plastic surgeon.', 'The first operation has the best chance. A failed one makes the next harder.'],
-    ['In DAIR change every loose part: insert, head, liner.', 'Slime sits below the insert, and only without it can you reach the back of the knee.']
+    ['In DAIR change every loose part: insert, head, liner.', 'Slime sits below the insert, and only without it can you reach the posterior knee.']
   ],
   flags: [
     ['Arthroscopic washout is no treatment.', 'BOA: only to save a life or gain time. You cannot change the insert or clean the back.'],

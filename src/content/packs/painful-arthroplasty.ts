@@ -53,13 +53,13 @@ export const painfulArthroplasty = pack({
       table('Where does it hurt? Hip', ['Hip replacement', 'Think of'], [
         ['Groin', 'Cup, or iliopsoas tendon over the cup edge'],
         ['Front of thigh', 'Stem'],
-        ['Outer side', 'Trochanter, abductor tendon, bursa'],
+        ['Lateral side', 'Trochanter, abductor tendon, bursa'],
         ['Buttock', 'Cup, spine, sacroiliac joint'],
         ['Only the knee', 'Stem or cup. Hip pain can be felt in the knee']
       ], 'Rodríguez-Merchán ch. 5, p. 60; Campbell ch. 3, pp. 281 and 287.'),
       table('Where does it hurt? Knee', ['Knee replacement', 'Think of'], [
         ['Front', 'Patella: tilt, bone rubbing, fracture, clunk'],
-        ['Inner side', 'Tray overhang, pes tendons, loose tray'],
+        ['Medial side', 'Tray overhang, pes tendons, loose tray'],
         ['Outer back', 'Popliteus over the femur edge'],
         ['Everywhere, with swelling', 'Infection, unstable, wear'],
         ['Skin burns to touch', 'Small nerve in the scar, or CRPS']

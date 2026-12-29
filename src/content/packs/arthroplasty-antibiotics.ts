@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const arthroplastyAntibiotics = pack({
   id: 'arthroplasty-antibiotics-guide', title: 'Antibiotics and Infection Prevention', place: 'perioperative', updated: '2026-12-23',
   summary: 'Which antibiotic, how much, when and how long. Penicillin allergy, MRSA, nose and skin, dental work, and the small habits that keep a joint clean',
-  aliases: ['antibiotic prophylaxis', 'cefazolin', 'cefuroxime', 'vancomycin', 'teicoplanin', 'clindamycin', 'penicillin allergy', 'MRSA', 'decolonisation', 'mupirocin', 'chlorhexidine', 'dental prophylaxis', 'tooth extraction after TKR', 'extended oral antibiotics', 'vancomycin powder', 'infection prevention', 'laminar flow', 'dose by weight', 'SSI', 'ASAVI'],
+  aliases: ['cefazolin dose by weight', 'cefazolin 2 g 3 g', 'weight based cefazolin', 'antibiotic redose arthroplasty', 'antibiotic prophylaxis', 'cefazolin', 'cefuroxime', 'vancomycin', 'teicoplanin', 'clindamycin', 'penicillin allergy', 'MRSA', 'decolonisation', 'mupirocin', 'chlorhexidine', 'dental prophylaxis', 'tooth extraction after TKR', 'extended oral antibiotics', 'vancomycin powder', 'infection prevention', 'laminar flow', 'dose by weight', 'SSI', 'ASAVI'],
   badges: ['ICM 2025', 'ASAVI, NEJM 2023', 'AAOS Dental 2024', 'WHO 2018'],
   basis: 'ICM 2025 through the Nordic review (Acta Orthop 2026) · ASAVI trial (NEJM 2023) · AAOS/AAHKS dental guideline 2024 · WHO SSI guideline 2018 · Parvizi, Periprosthetic Joint Infection ch. 3 · Badge 2022',
   tagline: 'The right drug, the right weight, before the cut. After that, clean habits do more than more antibiotic.',
@@ -55,7 +55,7 @@ export const arthroplastyAntibiotics = pack({
     { id: 'drug', title: 'Drug, dose, time', refs: ['icm-2025-nordic', 'parvizi-pji-2014', 'badge-2022'], blocks: [
       p('Think of a race to the metal. Bacteria and antibiotic start at the same line, the skin cut. If the drug is already in the bone, it has won before the race begins.'),
       table('The plan on one card', ['Drug', 'Dose', 'Repeat in theatre'], [
-        ['Cefazolin', '1 g under 60 kg, 2 g to 120 kg, 3 g above', 'After 2 to 5 hours'],
+        ['Cefazolin', '2 g from 60 to 120 kg, 3 g above 120 kg (older PJI book: 1 g under 80 kg)', 'After 2 to 5 hours'],
         ['Vancomycin', '15 mg/kg, slowly', 'After 6 to 12 hours'],
         ['Clindamycin', '600 mg', 'After 3 to 6 hours']
       ], 'Cefazolin by ICM 2025. The other lines: Parvizi, PJI, p. 47.'),

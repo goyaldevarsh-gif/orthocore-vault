@@ -6,7 +6,7 @@ const CUI = (n: number) => `Courtesy: Cui X, et al. BMC Anesthesiol. 2024;24:220
 export const anaesthesiaEras = pack({
   id: 'anaesthesia-eras-guide', title: 'ERAS and Nerve Blocks', place: 'perioperative', updated: '2026-12-23',
   summary: 'Walk on the same day: the ERAS list, spinal or general, which block for knee and hip, a pain plan with few opioids, and blood thinners before a spinal',
-  aliases: ['ERAS', 'enhanced recovery', 'fast track', 'day care arthroplasty', 'outpatient TKR', 'nerve block', 'adductor canal block', 'ACB', 'femoral nerve block', 'fascia iliaca block', 'PENG block', 'iPACK', 'LIA', 'local infiltration analgesia', 'periarticular injection', 'spinal anaesthesia', 'general anaesthesia', 'pain after TKR', 'multimodal analgesia', 'spinal and LMWH', 'epidural', 'fasting before surgery', 'PROSPECT'],
+  aliases: ['spinal vs general anaesthesia arthroplasty', 'spinal anaesthesia TKR', 'dexamethasone arthroplasty', 'PONV TKR', 'nausea after knee replacement', 'ERAS', 'enhanced recovery', 'fast track', 'day care arthroplasty', 'outpatient TKR', 'nerve block', 'adductor canal block', 'ACB', 'femoral nerve block', 'fascia iliaca block', 'PENG block', 'iPACK', 'LIA', 'local infiltration analgesia', 'periarticular injection', 'spinal anaesthesia', 'general anaesthesia', 'pain after TKR', 'multimodal analgesia', 'spinal and LMWH', 'epidural', 'fasting before surgery', 'PROSPECT'],
   badges: ['ERAS Society 2020', 'PROSPECT TKA 2022', 'PROSPECT THA 2026'],
   basis: 'ERAS Society hip and knee consensus (Acta Orthop 2020) · PROSPECT knee 2022 and hip 2026 · ESAIC/ESRA antithrombotic guideline 2022 · Insall & Scott 6th ed. ch. 91–93',
   tagline: 'No single trick makes a patient walk on day 0. Seventeen small things do.',
@@ -90,7 +90,7 @@ export const anaesthesiaEras = pack({
       fig('insall-92-2', 'The same on ultrasound. Find the artery (red). The nerve (yellow) lies next to it, below the sartorius.', INSALL('92.2', '1092')),
       fig('insall-91-3', 'For comparison the groin: the femoral nerve (green) lies lateral to the artery. A block here weakens the quadriceps.', INSALL('91.3', '1087')),
       fig('insall-98-9', 'Injection around the joint. Red dots: capsule, retinaculum, fat pad, periosteum. Many small spots, not one big pool.', INSALL('98.9', '1121')),
-      fig('insall-98-7', 'The back capsule, seen from the front with the knee open. The artery and the nerve run just behind the dots. Go shallow and draw back first.', INSALL('98.7', '1120')),
+      fig('insall-98-7', 'The posterior capsule, seen from the front with the knee open. The artery and the nerve run just behind the dots. Go shallow and draw back first.', INSALL('98.7', '1120')),
       table('What PROSPECT says for TKR', ['Yes', 'No'], [
         ['Paracetamol + NSAID or COX-2', 'Gabapentin'],
         ['Single adductor canal block', 'Femoral or sciatic block'],
@@ -98,10 +98,10 @@ export const anaesthesiaEras = pack({
         ['Dexamethasone 10 mg or more, once', 'Ketamine, dexmedetomidine as routine'],
         ['Opioid only as rescue', 'Catheter into the joint']
       ], 'Summarised from Lavand’homme et al., Eur J Anaesthesiol 2022.'),
-      pearl('Pain behind the knee is not covered by the adductor canal block. That is the job of your injection into the posterior capsule. Draw back first: the artery is near.')
+      pearl('Pain posterior to the knee is not covered by the adductor canal block. That is the job of your injection into the posterior capsule. Draw back first: the artery is near.')
     ] },
     { id: 'hip', title: 'Block for the hip', refs: ['prospect-tha-2026', 'cui-2024-peng', 'insall-6e-ch93'], blocks: [
-      p('The front of the hip capsule gets its feeling from small branches of the femoral and obturator nerves. Two blocks reach them.'),
+      p('The anterior hip capsule gets its feeling from small branches of the femoral and obturator nerves. Two blocks reach them.'),
       fig('insall-93-1', 'Fascia iliaca block above the inguinal ligament: the local anaesthetic spreads under one sheet and reaches several nerves.', INSALL('93.1', '1095')),
       fig('cui-2024-sifib', 'Fascia iliaca block on ultrasound. The dashed line is the fascia. The iliacus muscle (IM) lies below.', CUI(2)),
       quickFig('cui-2024-peng', 'PENG block: the needle (dashed) goes to the bone between the iliac spine (AIIS) and the iliopubic eminence (IPE), beside the psoas tendon.', CUI(1)),
