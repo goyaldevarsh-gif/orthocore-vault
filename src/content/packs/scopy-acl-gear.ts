@@ -1,5 +1,5 @@
 import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn, type PBlock } from './kit';
 
 const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
 const A27 = (f: string, pg: string) => AANA_KNEE_FIG(27, 'Smith PA', f, pg);
@@ -62,7 +62,8 @@ export const scopyAclFixation = pack({
         ['Hybrid fixation means two methods at one or both ends. Example: a button on the femur and a screw on the tibia, the set-up the Atlas authors call their most versatile.', 'Atlas ch. 3.5 and 3.6.'],
         ['Fixation must hold at least 200 to 250 N right after surgery for current rehabilitation to be safe.', 'Atlas ch. 3.6.']
       ),
-      link('/topic/scopy-acl-single-bundle-guide', 'Where this fits in the operation', 'Tunnels, passage and the position of the knee when you tension')
+      link('/topic/scopy-acl-single-bundle-guide', 'Where this fits in the operation', 'Tunnels, passage and the position of the knee when you tension'),
+      link('/topic/scopy-acl-length-guide', 'How long the tunnel and the loop should be', 'Two diagrams and a calculator')
     ] },
     { id: 'screw', title: 'Interference screws', blocks: [
       facts(
@@ -285,5 +286,116 @@ export const scopyAclInstruments = pack({
     'A photograph of every ACL tool is not in our sources. The tibial guide in use is on the single-bundle page (Atlas Fig. 3.21), the flip reamer and the rear-entry aimer are on the general instrument page; we link to them.',
     'Tunnel entry and angle for the tibia differ by technique (Kim ch. 9: 45° to 55°; AANA Knee ch. 25 uses a commercial guide). We give no single angle.',
     'Nothing in our sources ranks one reamer or guide over another.'
+  ]
+});
+
+/* ------------------------------------------------------------------ ACL lengths */
+const OWN = 'Courtesy: our own diagram, drawn from the numbers in AANA Knee ch. 26 and 27 (Walker; Smith) and Kim ch. 8. Not a book figure.';
+const dia = (file: string, caption: string, quick = false): PBlock => ({ t: 'figure', src: `figures/${file}.svg`, caption, credit: OWN, ...(quick ? { quick: true } : {}) });
+
+export const scopyAclLength = pack({
+  id: 'scopy-acl-length-guide', title: 'ACL Tunnel Length, Graft Length and Button Loop: How to Decide', place: 'scopyKneeAcl', updated: '2026-12-29',
+  summary: 'Three lengths decide a good ACL graft: the graft, the tunnel or socket, and the joint gap. How to choose the socket depth and the button loop, avoid a graft that bottoms out, with diagrams and a calculator',
+  aliases: ['ACL tunnel length', 'ACL loop length', 'loop length', 'button loop', 'endobutton loop', 'suspensory loop length', 'tunnel length', 'femoral tunnel length', 'tibial tunnel length', 'socket depth', 'graft length', 'graft bottom out', 'bottoming out', 'graft tunnel mismatch', 'graft-tunnel mismatch', 'intra-articular distance', 'joint gap', 'flip space', 'bone bridge', 'how long should the tunnel be', 'which loop to use', 'ACL loops', 'ACL loop kitna lamba', 'tunnel kitna lamba', 'loop kaise decide'],
+  badges: ['AANA Knee ch. 25 to 27', 'Kim ch. 8', 'Atlas ch. 3'],
+  basis: 'AANA The Knee ch. 25 (Richmond), 26 (Walker, Fu) and 27 (Smith) · Kim, Knee Arthroscopy ch. 8 (Ryu, Wang) · Atlas of Knee Arthroscopy ch. 3',
+  tagline: 'Measure three things: the graft, the joint gap and how deep the bone allows you to go. Then pick the tunnel depth and the loop so the graft is tight and never bottoms out.',
+  stats: [
+    ['20 mm', 'Least graft inside each tunnel or socket', 'info', 'AANA Knee ch. 26 and 27: the author keeps at least 20 mm of graft in both.'],
+    ['+ 5 mm', 'Sockets plus joint gap must beat the graft length by this much, so you can tension it', 'warn', 'AANA Knee ch. 27, pearl 1 (all-inside).'],
+    ['23 to 26 mm', 'Usual joint gap, femoral socket edge to tibial socket opening', 'info', 'AANA Knee ch. 27.']
+  ],
+  look: [
+    ['Measure the joint gap and the distance to the outer cortex with the gauge before you pick a graft length or a loop.', 'AANA Knee ch. 27: the gauge gives the gap and the depth you can drill.'],
+    ['Check the graft on the board: length and diameter.', 'AANA Knee ch. 25 and 27.']
+  ],
+  act: [
+    ['All-inside: tibial socket depth = graft left for the tibia + 5 mm.', 'AANA Knee ch. 27.'],
+    ['Button on the femur: tunnel at least 7 mm deeper than the graft in it, and the smallest loop that flips.', 'AANA Knee ch. 26; Atlas ch. 3.'],
+    ['Keep 20 mm of graft in each tunnel.', 'AANA Knee ch. 26 and 27.']
+  ],
+  flags: [
+    ['Sum of sockets and gap is not 5 mm more than the graft: the graft bottoms out and stays lax.', 'AANA Knee ch. 27.'],
+    ['A long loop in a short tunnel leaves too little graft in the bone.', 'Kim ch. 8: the loop takes length away from the graft in the tunnel.']
+  ],
+  numbers: ['Graft 63 to 75 mm, joint gap 23 to 26 mm (AANA Knee ch. 27).', 'Femoral tunnel 30 to 40 mm, 8 mm left for the button to flip (Kim ch. 8).'],
+  key: [
+    ['Graft in femur + joint gap + graft in tibia = graft length. That is all a good plan is.', 'Simple sum from AANA Knee ch. 27.'],
+    ['Make the tibial socket 5 mm deeper than the graft that goes in it. That is the room to tension.', 'AANA Knee ch. 27.'],
+    ['A button loop takes up space inside the tunnel. A longer loop leaves less graft in the bone.', 'Kim ch. 8.']
+  ],
+  glance: [
+    cards('Three lengths', ['Ruler', 'Graft', 'From the board: 63 to 75 mm', 'info'], ['Gap', 'Joint gap', 'Gauge: 23 to 26 mm', 'op'], ['Bone', 'Tunnel or socket', 'How deep bone lets you go', 'ok']),
+    sequence('Plan in the right order', 'Measure the joint gap', 'Measure the graft', 'Choose the graft in the femur', 'Work out what is left for the tibia', 'Add 5 mm for tension', 'Pick the smallest loop that flips'),
+    dodont(['Measure before you drill the second tunnel', 'Keep 20 mm of graft in each tunnel', 'Choose the smallest loop that flips'], ['Drill a socket first and hope the graft fits', 'Use a long loop in a short tunnel', 'Fix a graft that bottomed out'])
+  ],
+  mistakes: [
+    ['Drilling both sockets to the same depth without adding the joint gap', 'The graft may be too long and bottom out, so it is lax.', 'Add the sockets and the gap. It must beat the graft by at least 5 mm (AANA Knee ch. 27).'],
+    ['Choosing a long loop because the tunnel is long', 'The loop uses up tunnel length. Little graft is left in the bone.', 'Choose the smallest loop that flips (Atlas ch. 3), and keep 20 mm of graft in the tunnel (AANA Knee ch. 26).'],
+    ['Leaving no room for the button to flip', 'The button stays in the tunnel and the graft does not hold.', 'Drill at least 7 mm deeper than the graft in the tunnel (AANA Knee ch. 26).']
+  ],
+  from: 'Walker GN, Bullock JM, Fu FH, AANA The Knee ch. 26; Smith PA, ch. 27; Ryu DJ, Wang JH, Kim, Knee Arthroscopy ch. 8; Prejbeanu R, Vermesan D, Atlas of Knee Arthroscopy ch. 3.',
+  parts: [
+    { id: 'idea', title: 'The one idea', blocks: [
+      dia('acl-length-allinside', 'All-inside worked example. A 70 mm graft: 22 mm in the femur, 25 mm in the joint, 23 mm in the tibia. The tibial socket is drilled 5 mm deeper (28 mm) so the graft can be tensioned.', true),
+      how(
+        ['Measure the joint gap', 'With the measuring device, from the femoral socket edge to the tibial opening. Usually 23 to 26 mm.', 'AANA Knee ch. 27.'],
+        ['Know the graft length', 'On the graft board. The author’s grafts were 63 to 75 mm.', 'AANA Knee ch. 27.'],
+        ['Decide the graft in the femur', 'At least 20 mm.', 'AANA Knee ch. 26 and 27.'],
+        ['What is left goes in the tibia', 'Graft length minus gap minus femur. It must also be at least 20 mm.', 'Our sum from AANA Knee ch. 27.'],
+        ['Add 5 mm to the tibial socket', 'This is the room to tension. Without it the graft bottoms out and is lax.', 'AANA Knee ch. 27, pearl 1.']
+      ),
+      link('/tools/acl-tunnel-length', 'ACL tunnel and loop length calculator', 'Type the graft, the gap and the depth. Get the tibial socket depth and the longest loop.'),
+      link('/topic/scopy-acl-instruments-guide', 'The depth gauge and the graft board', 'Pictures of the tools that give you these numbers')
+    ] },
+    { id: 'button', title: 'Button on the femur: tunnel and loop', blocks: [
+      dia('acl-length-button', 'A femoral tunnel with a button. Graft in the tunnel (20 mm) plus loop (15 mm) fills the 35 mm from the joint to the outer cortex. A longer loop would leave less graft in the bone.', true),
+      facts(
+        ['Drill the tunnel at least 7 mm deeper than the length of graft that will sit in it. This lets the button leave the tunnel and flip.', 'AANA Knee ch. 26. Kim ch. 8 leaves 8 mm.'],
+        ['A good femoral tunnel is 30 to 40 mm long.', 'Kim ch. 8.'],
+        ['Choose the smallest loop that will still flip. Typical loops are 15 to 20 mm.', 'Atlas ch. 3.'],
+        ['A short loop lets the graft move less. A long loop leaves less graft in the bone, and the graft can move more (bungee effect).', 'Kim ch. 8; Atlas ch. 3.'],
+        ['If the tunnel is short and the graft thick, an adjustable loop copes better than a fixed one.', 'Atlas ch. 3.'],
+        ['Keep at least 20 mm of graft in the femoral tunnel.', 'AANA Knee ch. 26.']
+      ),
+      p('Where the sources stop: no book gives a formula for loop length. Our arithmetic is that the graft in the tunnel equals the distance to the cortex minus the loop. Check your system’s own chart.'),
+      link('/topic/scopy-acl-fixation-guide', 'The buttons and loops themselves', 'Fixed and adjustable loops, and what goes wrong with the flip')
+    ] },
+    { id: 'bptb', title: 'Patellar tendon graft: graft-tunnel mismatch', blocks: [
+      facts(
+        ['A femoral socket 40 mm deep lets you slide the bone block in or out. This brings the other block into the tibial tunnel.', 'AANA Knee ch. 25.'],
+        ['Harvest an extra 8 mm of tibial bone plug above the tendon insertion to avoid mismatch.', 'AANA Knee ch. 25, pearl 4.'],
+        ['The transtibial route gives a longer femoral socket. A low medial-portal socket makes the total path shorter, so you may need to fix the bone plug outside the tibial tunnel.', 'AANA Knee ch. 25; Kim ch. 8.'],
+        ['A very long patellar tendon on MRI can cause mismatch. For those patients the authors prefer a hamstring graft.', 'AANA Knee ch. 25.']
+      ),
+      link('/topic/scopy-acl-graft-guide', 'Patellar tendon harvest and the graft choice', 'Not repeated here')
+    ] },
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['All-inside, two blind sockets', 'Tibial socket = graft in it + 5 mm', 'Sockets plus gap must beat the graft by 5 mm. Keep a 7 mm bone bridge at each cortex (AANA Knee ch. 27).'],
+        ['Button on the femur, full tibial tunnel', 'Femoral tunnel at least 7 mm deeper than the graft in it', 'So the button can flip (AANA Knee ch. 26).'],
+        ['Short femoral tunnel, thick graft', 'Adjustable loop, or a shorter loop', 'A long loop would leave less than 20 mm of graft in the bone.'],
+        ['Long femoral tunnel', 'Still choose the smallest loop that flips', 'A longer loop lets the graft move more.'],
+        ['Patellar tendon graft', 'Femoral socket about 40 mm and 8 mm extra tibial plug', 'To avoid graft-tunnel mismatch (AANA Knee ch. 25).'],
+        ['Is there a proven best loop length?', 'Not settled', 'The books give typical numbers, not a trial.']
+      ], 'AANA Knee ch. 25 to 27; Kim ch. 8; Atlas ch. 3. These are the authors’ rules, not a guideline.')
+    ] },
+    { id: 'wrong', title: 'When the lengths do not add up', blocks: [
+      table('Problems and fixes', ['Problem', 'Cause', 'Fix'], [
+        ['Graft longer than sockets plus gap: it bottoms out and stays lax', 'Sum of sockets and gap less than the graft', 'Remove the tibial button, pull the graft end out, make a full tibial tunnel, fix with a screw and a backup (AANA Knee ch. 27 bailout).'],
+        ['Full tunnel made by accident', 'Reamed through the cortex on the femur or tibia', 'Treat as a full tunnel: fix with a screw backed up by a button or post (AANA Knee ch. 27).'],
+        ['Button does not flip, or the tunnel is too short', 'Less than 7 mm beyond the graft in the tunnel', 'Re-drill carefully without blowing the cortex. A screw can be added (Atlas ch. 3.6.5).'],
+        ['Less than 20 mm of graft in a socket', 'Short graft or the gap larger than expected', 'Use a longer graft, move the graft toward the shorter side, or add to the graft.']
+      ], 'Source: AANA Knee ch. 26 and 27; Atlas ch. 3.6.5.'),
+      warn('Before you cut the graft to length or drill the second socket, check the sum. It is cheap to fix before the graft is in.')
+    ] }
+  ],
+  refs: ['aana-knee-ch25', 'aana-knee-ch26', 'aana-knee-ch27', 'kim-2021-ch8', 'atlas-knee-ch3'],
+  verify: [
+    'The two diagrams are ours and use example numbers. They are drawn from the rules in AANA Knee ch. 26 and 27 and Kim ch. 8, not copied from a figure.',
+    'All-inside rules come from one author (Smith, AANA Knee ch. 27). Other systems have their own tables. Look at your system’s chart.',
+    'No book gives a loop-length formula. The arithmetic graft in the tunnel = distance to the cortex minus loop is ours. The Atlas example (34 mm to cortex, 25 mm tunnel, 20 mm loop) is quoted in a figure caption without a rule and does not fit this arithmetic exactly, so use your implant chart.',
+    'The 7 mm bone bridge in the all-inside diagram is the author’s technique (AANA Knee ch. 27). The 7 mm in the button rule is room for the button to flip (AANA Knee ch. 26). They are two different things.',
+    'Kim ch. 8 quotes 30 to 40 mm for the femoral tunnel and 8 mm for the flip. AANA ch. 26 says at least 7 mm. We show both.'
   ]
 });

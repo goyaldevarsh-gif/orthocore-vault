@@ -190,6 +190,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['scopy-k-acl-graft', 'ACL grafts and harvest', 'Patellar tendon, hamstring, quadriceps: how to take and prepare', 'scopy-acl-graft-guide'],
       ['scopy-k-acl-fixation', 'ACL graft fixation: screw, button, cross-pin', 'Every fixation device, femur and tibia: which one, when, and what goes wrong', 'scopy-acl-fixation-guide'],
       ['scopy-k-acl-instruments', 'ACL instruments one by one', 'Guides, pins, reamers, depth gauge and graft board, with what goes wrong', 'scopy-acl-instruments-guide'],
+      ['scopy-k-acl-length', 'ACL tunnel length, graft length and button loop', 'How to decide the socket depth and the loop, with diagrams and a calculator', 'scopy-acl-length-guide'],
       ['scopy-k-acl-single', 'Single-bundle reconstruction', 'Footprints, tunnels, fixation', 'scopy-acl-single-bundle-guide'],
       ['scopy-k-acl-double', 'Double-bundle reconstruction', 'Two bundles: when, how, and what the evidence says', 'scopy-acl-double-bundle-guide'],
       ['scopy-k-acl-allinside', 'All-inside ACL and ACL repair', 'Sockets, closed loops, length rule; repair of proximal tears', 'scopy-acl-allinside-guide'],
