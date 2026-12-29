@@ -4,7 +4,7 @@ import { cards, dodont, facts, how, ifthen, link, p, pack, pearl, quickFig, rec,
 export const followupSurveillance = pack({
   id: 'followup-surveillance-guide', title: 'Follow-up: Catch It Before It Hurts', place: 'complications', updated: '2026-12-23',
   summary: 'When to call the patient, what to ask, how to read the new film against the old one, and who needs a watch for life',
-  aliases: ['follow up', 'surveillance', 'follow up TKR', 'follow up THR', 'serial radiographs', 'osteolysis', 'SAFE study', 'ODEP', 'dental antibiotics', 'dentist', 'metal ions', 'cobalt chromium', '7 ppb', 'metal on metal follow up', 'return to clinic', 'red flags after joint replacement'],
+  aliases: ['SAFE pathway', 'how often X-ray after TKR', 'how often X-ray after THR', 'follow-up interval arthroplasty', 'ODEP rating', 'follow up', 'surveillance', 'follow up TKR', 'follow up THR', 'serial radiographs', 'osteolysis', 'SAFE study', 'ODEP', 'dental antibiotics', 'dentist', 'metal ions', 'cobalt chromium', '7 ppb', 'metal on metal follow up', 'return to clinic', 'red flags after joint replacement'],
   badges: ['UK SAFE 2023', 'NICE NG157', 'MHRA 2017', 'AAOS 2024', 'Campbell', 'Scott'],
   basis: 'UK SAFE recommendations (2023) · NICE NG157 (2020) · MHRA MDA/2017/018 · AAOS dental CPG (2024) · Campbell (2021) ch. 3 · Scott TKA (3rd ed.)',
   tagline: 'A hole in the bone does not hurt. The film sees it first, but only if you compare.',

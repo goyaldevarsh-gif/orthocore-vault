@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const revisionTkr = pack({
   id: 'revision-tkr-guide', title: 'Revision TKR: Out Gently, In Solid', place: 'complications', updated: '2026-12-23',
   summary: 'Know why it failed, get in safely, take the parts out without the bone, rebuild tibia, flexion, extension, and fix in two zones',
-  aliases: ['revision TKA', 'revision knee', 'RTKA', 'augments', 'cones', 'sleeves', 'metaphyseal cone', 'offset stem', 'zonal fixation', 'joint line', 'quadriceps snip', 'tibial tubercle osteotomy', 'V-Y quadricepsplasty', 'CCK', 'rotating hinge', 'implant removal', 'stacked osteotomes', 'patella bone loss', 'cemented stem', 'press-fit stem'],
+  aliases: ['stem extension revision', 'joint line restoration', 'joint line level', 'revision stem length', 'revision TKA', 'revision knee', 'RTKA', 'augments', 'cones', 'sleeves', 'metaphyseal cone', 'offset stem', 'zonal fixation', 'joint line', 'quadriceps snip', 'tibial tubercle osteotomy', 'V-Y quadricepsplasty', 'CCK', 'rotating hinge', 'implant removal', 'stacked osteotomes', 'patella bone loss', 'cemented stem', 'press-fit stem'],
   badges: ['Insall & Scott', 'Campbell', 'Rodríguez-Merchán', 'NJR 2026'],
   basis: 'Rodríguez-Merchán, Revision Total Joint Arthroplasty (2020) ch. 2 · Insall & Scott 6th ed. ch. 170, 171, 174 · Campbell (2021) ch. 7 · Scott TKA ch. 10 · NJR 2026',
   tagline: 'No reason, no revision. If you do not know why it failed, the new one will fail too.',
@@ -26,7 +26,7 @@ export const revisionTkr = pack({
   numbers: ['Joint line: 15 mm above the fibular head, 25 mm below the lateral epicondyle, 30 mm below the medial one.', 'Stem goes 2 shaft widths past any window or cut.'],
   key: [
     ['Tibia first, then flexion, then extension.', 'The tibia is in both gaps. When it is flat, you have a floor to measure from.'],
-    ['Flexion gap is usually too big.', 'The back of the femur is lost. A bigger femur with posterior blocks and an offset stem closes it. Thick plastic does not.'],
+    ['Flexion gap is usually too big.', 'The posterior femur is lost. A bigger femur with posterior blocks and an offset stem closes it. Thick plastic does not.'],
     ['Take the least constraint that is stable.', 'Constraint goes to the bone as load. More constraint needs longer stems.'],
     ['Time spent on removal is bone saved.', 'Cut the interface all around, then tap. If it needs a hard blow, it is not cut yet.'],
     ['Patella: leave a good one alone.', 'A firm, unworn button that tracks well is better than a thin broken patella.']
@@ -104,7 +104,7 @@ export const revisionTkr = pack({
       fig('insall-171-7', 'Small saw, flat below the tray. Watch the tip: it must not dive into bone.', INSALL('171.7', '1902')),
       fig('rev-2-4', 'Look at the back. Left: clean, bone stayed in the patient. Right: a lot of bone came out.', REV('2.4', '17')),
       fig('rev-2-5', 'Tray up with the extractor. Then the cement comes out in small pieces.', REV('2.5', '18')),
-      warn('Stem that does not move: window in front of the femur, or tubercle osteotomy on the tibia. Do not hammer more.')
+      warn('Stem that does not move: window anterior to the femur, or tubercle osteotomy on the tibia. Do not hammer more.')
     ] },
     { id: 'build', title: 'Build it: three steps', refs: ['rodriguez-merchan-revision-2015', 'insall-6e-ch171', 'insall-6e-ch174', 'scott-tka-3e-ch10'], blocks: [
       p('Now you have two broken ends. Build a floor, then the space in bend, then the space in straight.'),
@@ -113,7 +113,7 @@ export const revisionTkr = pack({
         ['2. Flexion', 'Femur of the right size and rotation', 'Epicondyles, posterior blocks, offset stem'],
         ['3. Extension', 'Joint line back at its place', 'Distal blocks, then choose the insert']
       ], 'Rodríguez-Merchán ch. 2, pp. 19–20; Insall & Scott ch. 171.'),
-      quickFig('insall-171-17', 'Loose in flexion: fill behind the femur and below the tibia. Not only with thick plastic.', INSALL('171.17', '1906')),
+      quickFig('insall-171-17', 'Loose in flexion: fill posterior to the femur and below the tibia. Not only with thick plastic.', INSALL('171.17', '1906')),
       ifthen('Gaps in revision', [
         ['Loose in bend, fine in straight', 'Bigger femur, posterior blocks'],
         ['Loose in straight, fine in bend', 'Distal femoral blocks'],

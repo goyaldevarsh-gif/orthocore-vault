@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, otTips, p, pack, pearl, q
 export const revisionThr = pack({
   id: 'revision-thr-guide', title: 'Revision THR: Find Bone That Holds', place: 'complications', updated: '2026-12-23',
   summary: 'When to revise, how to open, how to take out cup, stem and cement, and how to rebuild socket and femur by the bone that is left',
-  aliases: ['revision THA', 'revision hip', 'extended trochanteric osteotomy', 'ETO', 'Wagner osteotomy', 'cup removal', 'Explant', 'cement removal', 'tantalum cup', 'augment hip', 'cup-cage', 'triflange', 'antiprotrusio cage', 'pelvic discontinuity', 'tapered fluted stem', 'modular stem', 'impaction bone grafting', 'Exeter', 'proximal femoral replacement', 'cement in cement', 'liner exchange'],
+  aliases: ['ETO', 'liner exchange', 'isolated liner exchange', 'extended trochanteric osteotomy', 'femoral stem removal', 'revision THA', 'revision hip', 'extended trochanteric osteotomy', 'ETO', 'Wagner osteotomy', 'cup removal', 'Explant', 'cement removal', 'tantalum cup', 'augment hip', 'cup-cage', 'triflange', 'antiprotrusio cage', 'pelvic discontinuity', 'tapered fluted stem', 'modular stem', 'impaction bone grafting', 'Exeter', 'proximal femoral replacement', 'cement in cement', 'liner exchange'],
   badges: ['Campbell', 'Rodríguez-Merchán', 'NJR 2026'],
   basis: 'Campbell (2021) ch. 3, pp. 286–321 · Rodríguez-Merchán, Revision Total Joint Arthroplasty (2020) ch. 4–6 · NJR 2026',
   tagline: 'Go where the bone is good. Rebuild the rest around it.',
@@ -99,7 +99,7 @@ export const revisionThr = pack({
     ] },
     { id: 'cup', title: 'Rebuild the socket', refs: ['campbell-2021-ch3'], blocks: [
       p('Three jobs: bring the centre back down, touch as much living bone as possible, and hold firm on day one.'),
-      quickFig('camp-hip-3-168', 'Holes behind the cup. Filled with chips, porous cup on the intact rim. At 4 years it looks like a first hip.', HIP('3.168', '305')),
+      quickFig('camp-hip-3-168', 'Holes posterior to the cup. Filled with chips, porous cup on the intact rim. At 4 years it looks like a first hip.', HIP('3.168', '305')),
       ifthen('What is left?', [
         ['Rim intact, holes', 'Chips, cup 1 to 2 mm bigger, screws'],
         ['Roof gone', 'Metal augment or solid graft, porous cup'],
