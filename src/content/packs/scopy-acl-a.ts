@@ -115,9 +115,9 @@ export const scopyAclDecide = pack({
 
 /* ------------------------------------------------------------------ K22 */
 export const scopyAclGraft = pack({
-  id: 'scopy-acl-graft-guide', title: 'ACL Graft Choice and Harvest', place: 'scopyKneeAcl', updated: '2026-12-23',
+  id: 'scopy-acl-graft-guide', title: 'ACL Graft Choice and Harvest', place: 'scopyKneeAcl', updated: '2026-12-29',
   summary: 'Hamstring, patellar tendon, quadriceps and allograft: how to choose, how to harvest each with clinical photos, and when a graft is too small',
-  aliases: ['ACL graft choice', 'hamstring graft', 'patellar tendon graft', 'BPTB', 'quadriceps tendon graft', 'ACL allograft', 'graft harvest', 'hamstring harvest', 'pes anserinus', 'graft size', 'graft diameter 8 mm', 'Krackow stitch', 'graft preparation', 'tendon stripper', 'saphenous nerve', 'anterior knee pain', 'kneeling pain'],
+  aliases: ['ACL graft choice', 'LARS', 'synthetic graft', 'artificial ligament', 'graft strands', 'four strand graft', 'six strand graft', 'types of graft in ACL', 'ACL graft kab kaunsa', 'hamstring graft', 'patellar tendon graft', 'BPTB', 'quadriceps tendon graft', 'ACL allograft', 'graft harvest', 'hamstring harvest', 'pes anserinus', 'graft size', 'graft diameter 8 mm', 'Krackow stitch', 'graft preparation', 'tendon stripper', 'saphenous nerve', 'anterior knee pain', 'kneeling pain'],
   badges: ['AANA Knee ch. 24', 'DeLee & Drez ch. 98', 'Randelli ch. 22'],
   basis: 'AANA Knee ch. 24 (Abrutyn, Kurzweil) · DeLee & Drez ch. 98',
   tagline: 'No graft is best for everyone. Match it to the person, check the size on the back table, and harvest with care for the nerve and the MCL.',
@@ -157,12 +157,13 @@ export const scopyAclGraft = pack({
     ['Letting a patient with a hamstring graft return to sport early', 'Most hamstring re-ruptures in one study were in the first year, and patients feel well early.', 'Delay return. The authors wait at least 9 months with anatomic reconstruction.']
   ],
   from: 'Abrutyn DA, Kurzweil PR, AANA Knee ch. 24; Niska JA et al, DeLee & Drez ch. 98.',
-  refs: ['aana-knee-ch24', 'delee-4e-ch98', 'randelli-2016-ch22'],
+  refs: ['aana-knee-ch24', 'delee-4e-ch98', 'randelli-2016-ch22', 'atlas-knee-ch3', 'kim-2021-ch1'],
   verify: [
     'Quadriceps tendon: AANA ch. 24 says the authors have little experience with it. Randelli ch. 22 (Geneva group) makes it their first graft for primary ACL. Both are author views, and the book chapter gives no registry data. AANA first, Randelli beside it in the Quadriceps part.',
     'The 8-mm rule is debated: the Mariscalco paper in ch. 24 found 0.0% against 7.0% revision, while the Norwegian registry found no link between size and failure. We show both.',
     'Graft choice here is the authors’ choice in AANA ch. 24, not a guideline.',
-    'We have not repeated the graft fixation devices. See the fixation page.',
+    'Graft fixation devices are on their own page: ACL graft fixation. Not repeated here.',
+    'Synthetic graft text is from the Atlas ch. 3.7.5 and Kim ch. 1. Both are review chapters, not trials. LARS results quoted are short and mid-term.',
     'The tendon-stripper and harvest details are from AANA ch. 24. We have no source for the donor-site complication rates, so none are given.'
   ],
   parts: [
@@ -220,6 +221,25 @@ export const scopyAclGraft = pack({
       )
     ], more: [
       warn('With a low-medial-portal femoral tunnel the total graft path is shorter. Be ready to fix a patellar bone plug outside the tibial tunnel with a staple.')
+    ] },
+    { id: 'prep', title: 'Preparing the graft, and synthetic grafts', blocks: [
+      table('Hamstring graft: how many strands', ['Situation', 'Make it', 'Why'], [
+        ['Usual single bundle', 'Four strands: both tendons doubled, sized in 0.5 mm steps, best 20 cm kept', 'Gives a graft wider than a 10 mm patellar tendon.'],
+        ['Under 7 mm, or a big patient with a large notch', 'Five or six strands', 'Needs a final graft of at least 8 cm, made from tendons about 24 cm long.'],
+        ['Gracilis too short', 'Gracilis doubled, semitendinosus in three strands', 'Keeps the length.'],
+        ['Double bundle', 'Semitendinosus (19 cm) and gracilis (17 cm) each looped to two strands', 'One looped graft per bundle.']
+      ], 'Source: Atlas ch. 3.7.1 (usable length 23.5 cm semitendinosus, 20 cm gracilis). Our layout.'),
+      facts(
+        ['Put the graft on the preparation board under tension. Stitch each end with braided leading sutures, about 4 rows, continuous or Krackow. Pass it through the button loop, pre-tension it and mark the depth of the femoral tunnel.', 'Atlas ch. 3.7.1; AANA Knee ch. 25.'],
+        ['Keep the graft under tension on the board until it goes in. This lowers creep.', 'AANA Knee ch. 25.'],
+        ['Allograft can be added when the tendons are under 8 mm. See the choice table above.', 'AANA Knee ch. 25.']
+      ),
+      link('/topic/scopy-acl-instruments-guide', 'The graft board and passing sutures', 'Picture of a prepared graft on the board'),
+      p('Synthetic (artificial) grafts. Early ones looked attractive: no harvest and quick rehab. They failed. A Dacron device had 44% graft failure and 83% radiographic arthritis at 9 years and was withdrawn in 1994. A polypropylene augmentation device failed in up to 30% when used to protect a repair. They wore on the notch walls, caused synovitis, and did not become living tissue.'),
+      facts(
+        ['The third-generation LARS is now the most used artificial graft. Animal studies show little tissue growth into it and wear against bone, but little synovitis.', 'Atlas ch. 3.7.5.'],
+        ['The Atlas calls it a viable short and mid-term option. It is not advised as a routine first choice.', 'Atlas ch. 3.7.5; Kim ch. 1: such devices remain mostly as augmentation.']
+      )
     ] },
     { id: 'which', title: 'Which one, and when', blocks: [
       ifthen('Which one, and when', [
@@ -346,6 +366,7 @@ export const scopyAclSingle = pack({
         ['Absorbable or metal screw', 'A permanent material avoids resorption cavities; an absorbable screw avoids cutting the sutures in some constructs', 'AANA Knee ch. 25 and 27 (authors differ)']
       ], 'Source: AANA Advanced Arthroscopic Surgical Techniques, Knee, chapters 24, 25, 27. Brand names left out.'),
       p('Where the sources stop: they do not rank one device over another. Choose by graft, the tunnel or socket, revision or not, and what you can do well.')
+      , link('/topic/scopy-acl-fixation-guide', 'Every fixation device in detail', 'Screw, button, cross-pin, staple: how each holds, when to pick, what goes wrong')
     ] },
     { id: 'pass', title: 'Graft passage, tension and fixation', blocks: [
       fig('scopy-atlas-a3_22', 'The tibial tunnel being drilled in steps. Hooking the passing suture with a probe.', A3('3.22', '69')),

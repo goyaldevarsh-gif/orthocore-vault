@@ -2426,6 +2426,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Seil R, Mouton C. Ramp lesions. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 18, pp. 217–226.'
   },
   {
+    id: 'kim-2021-ch1', short: 'Kim (ed), Knee Arthroscopy, ch. 1 (evolution of ACL reconstruction)', kind: 'textbook', year: 2021,
+    citation: 'Kihara S, Meredith SJ, Rothrauff BB, Fu FH. Evolution of anterior cruciate ligament reconstruction. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 1, pp 41-56.'
+  },
+  {
     id: 'kim-2021-ch9', short: 'Kim (ed), Knee Arthroscopy, ch. 9 (outside-in ACLR with remnant)', kind: 'textbook', year: 2021,
     citation: 'Kim JM, Kim JG. Surgical techniques of anterior cruciate ligament reconstruction, C. Outside-in with remnant preservation technique. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 9, pp 91-103.'
   },
