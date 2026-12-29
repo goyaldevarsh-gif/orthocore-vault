@@ -116,7 +116,8 @@ export const tkaPatellaFinalChecks: Topic = {
         { t: 'figure', src: 'figures/insall-145-30-patellar-high-point.webp', caption: 'The dashed line is the natural high point. A dome button must sit medially to match it. An anatomic button can sit centrally.', credit: INSALL('145.30', '1607') },
         { t: 'figure', src: 'figures/scott-2-30-medial-patellar-template.webp', caption: 'The template moved medially (arrow).', credit: SCOTT('2.30') },
         { t: 'figure', src: 'figures/scott-2-31-chamfer-lateral-bone.webp', caption: 'The uncovered lateral bone is outlined, then bevelled.', credit: SCOTT('2.31') },
-        { t: 'p', text: 'Do not move the button medially by more than about 2.5 mm. Beyond that the patella tends to tilt, and the uncovered lateral bone can rub (Anglin et al., quoted in Insall & Scott).' }
+        { t: 'p', text: 'Do not move the button medially by more than about 2.5 mm. Beyond that the patella tends to tilt, and the uncovered lateral bone can rub (Anglin et al., quoted in Insall & Scott).' },
+        { t: 'link', to: '/tools/tka-cut-check', label: 'Cut check calculator', sub: 'Bone left on the patella, overstuffing, and the distal femoral cut against the implant' }
       ]
     },
     {
