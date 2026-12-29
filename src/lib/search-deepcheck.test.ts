@@ -70,6 +70,13 @@ const CASES: [string, RegExp][] = [
   ['CT for knee replacement rotation', /MRI or a CT|Order an MRI/],
   ['smoking cessation arthroplasty', /Pre-OT Evaluation/],
   ['calibration ball', /Templating/],
+  // Day 4 morning: topics 61 to 75
+  ['consent for hip replacement risks', /Consent|Counsel/],
+  ['spinal vs general anaesthesia arthroplasty', /ERAS|Anaesthesia/],
+  ['cefazolin dose by weight', /Antibiotics and Infection Prevention/],
+  ['CRISTAL', /Clots After TKR/],
+  ['Vancouver classification', /Vancouver/],
+  ['betadine wash', /OT Setup|Wash/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],

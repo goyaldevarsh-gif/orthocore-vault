@@ -62,7 +62,7 @@ export const arthroplastyRehab = pack({
         ['3–12 months', 'Keep the strength, sport', 'About 115° on average at 1 year']
       ], 'Our summary of Scott ch. 2 and 14, Campbell ch. 7 and APTA 2020.'),
       how(
-        ['Heel on a roll', 'Roll below the ankle, knee free, press down for 5 seconds.', 'Gravity opens the back of the knee.'],
+        ['Heel on a roll', 'Roll below the ankle, knee free, press down for 5 seconds.', 'Gravity opens the posterior knee.'],
         ['Edge of the bed', 'Let the leg hang. The good foot pushes it back softly.', '“Drop and dangle” gave better extension and earlier discharge than CPM in one trial.'],
         ['Straight leg raise', 'Tighten, lift a hand high, hold.', 'If it does not lift, the quadriceps still sleeps. No walk without help.'],
         ['Sit to stand', 'Same weight on both feet.', 'Patients cheat to the good side for months.'],

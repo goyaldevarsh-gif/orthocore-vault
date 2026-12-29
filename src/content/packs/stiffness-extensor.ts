@@ -37,6 +37,7 @@ export const stiffnessExtensor = pack({
   from: 'Insall & Scott ch. 169, pp. 1869–1882, ch. 171, p. 1898; Campbell ch. 7, pp. 465–468.',
   refs: ['insall-6e-ch169', 'insall-6e-ch171', 'campbell-2021-ch7', 'insall-6e-ch13'],
   verify: [
+    'Mesh result (9 of 13 patients, lag 10 degrees or less, 3 grafts failed) matched to the abstract of Browne and Hanssen 2011; the full paper was not read. Case series only.',
     'Under 90 degrees at 6 weeks as a limit is common practice. The books name the 6-week time, not one fixed angle.',
     'Late manipulation (after 90 days) still helped in one series. The gain was smaller.',
     'A hip that is stiff from new bone (heterotopic ossification) has its own topic. Only a short note is here.',
@@ -79,9 +80,9 @@ export const stiffnessExtensor = pack({
       warn('Only a thinner insert and scar removal: poor results in the Mayo series.')
     ] },
     { id: 'patella', title: 'Patella: tilt, clunk, fracture', refs: ['campbell-2021-ch7', 'insall-6e-ch169'], blocks: [
-      quickFig('campbell-7-74', 'Tangent view: the patella slides to the outer side.', CAMPBELL('7.74', '465')),
+      quickFig('campbell-7-74', 'Tangent view: the patella slides to the lateral side.', CAMPBELL('7.74', '465')),
       ifthen('Patella problem', [
-        ['Tilts or slides out', 'CT for rotation. Turned in: revise. Position good: lateral release and tighten the inner side', 'Moving the tubercle is the last choice. It may not heal.'],
+        ['Tilts or slides out', 'CT for rotation. Turned in: revise. Position good: lateral release and tighten the medial side', 'Moving the tubercle is the last choice. It may not heal.'],
         ['Clunk at 30 to 45 degrees', 'Arthroscopy: shave the lump', 'If it comes back or the button is badly placed: open.'],
         ['Fracture, leg lifts, button fixed (type I)', 'Straight splint 6 weeks', 'Heals well enough, often by fibre.'],
         ['Fracture, cannot lift (type II)', 'Repair the extensor. Wires or part removal', 'Many complications. Tell the patient.'],
@@ -108,7 +109,7 @@ export const stiffnessExtensor = pack({
       quickFig('campbell-7-79', 'Semitendinosus used to rebuild the patellar tendon.', CAMPBELL('7.79', '467')),
       ifthen('Late or failed repair', [
         ['Good patella', 'Hamstring graft and a wire that protects it'],
-        ['Poor tissue, small budget', 'Polypropylene mesh, cemented into the tibia', '9 of 13 kept it, with less than 10 degrees of lag.'],
+        ['Poor tissue, small budget', 'Polypropylene mesh, cemented into the tibia', '9 of 13 patients had a lag of 10 degrees or less (Browne and Hanssen 2011).'],
         ['No patella or no tendon', 'Donor extensor mechanism, or muscle flap', 'Fix the graft tight with the knee fully straight. If loose, the lag stays.']
       ], 'Campbell ch. 7, pp. 467–468.'),
       otTips('Campbell ch. 7; Scott ch. 13.', ['Tension in full extension', 'It always stretches later.'], ['Splint straight for 6 weeks or more', 'Do not test the bend to please the patient.'])

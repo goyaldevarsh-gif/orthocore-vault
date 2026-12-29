@@ -9,7 +9,7 @@ export const instabilityDislocation = pack({
   basis: 'Campbell (2021) ch. 3 · Insall & Scott 6th ed. ch. 169 and 173',
   tagline: 'Do not ask “how do I hold it?” Ask “why did it leave?”',
   stats: [
-    ['About 3%', 'of hips dislocate (older data)', 'warn', 'After revision it is about 9%. Repair of the back capsule and bigger heads have lowered it.'],
+    ['About 3%', 'of hips dislocate (older data)', 'warn', 'After revision it is about 9%. Repair of the posterior capsule and bigger heads have lowered it.'],
     ['3 months', 'Most hips come out before this', 'info', 'Muscles are weak and the capsule has not healed.'],
     ['1 in 4', 'early knee revisions: unstable', 'danger', 'In the first year infection and instability share the first place (Insall & Scott).'],
     ['90 degrees', 'Test the knee here', 'ok', 'Many unstable knees are stable when straight. They are loose only when bent.']
@@ -65,7 +65,7 @@ export const instabilityDislocation = pack({
       quickFig('camp-hip-3-113', 'Cup open to 65 degrees. The hip came out upwards while standing.', HIP('3.113', '261')),
       table('Cause and clue', ['Cause', 'Clue', 'Test'], [
         ['Cup turned back', 'Out when sitting', 'CT, cross-table side view'],
-        ['Cup too steep', 'Out when standing with the leg in', 'Front film'],
+        ['Cup too steep', 'Out when standing with the leg in', 'Anterior film'],
         ['Stem turned wrong', 'Foot position, out forwards', 'CT with femoral condyles'],
         ['Osteophyte or cement in the way', 'Pain at the end of a movement', 'CT'],
         ['Soft tissue too loose', 'Short leg, small offset', 'Compare both hips'],
@@ -74,11 +74,11 @@ export const instabilityDislocation = pack({
         ['Worn plastic', 'Years later', 'Head is not in the centre']
       ], 'Campbell ch. 3, pp. 259–262.'),
       fig('camp-hip-3-116', 'A bony spur in front (arrow) pushes the hip out backwards.', HIP('3.116', '262')),
-      fig('camp-hip-3-115', 'Stem turned 70 degrees forward. The hip came out in front.', HIP('3.115', '261')),
+      fig('camp-hip-3-115', 'Stem turned 70 degrees forward. The hip came out anteriorly.', HIP('3.115', '261')),
       link('/topic/thr-postop-xray-guide', 'Measure the cup on the film'),
     ], more: [
       facts(
-        ['When you sit, the pelvis rolls back and opens the cup.', 'A stiff spine cannot roll. The neck then hits the front of the cup, and the head goes out behind.'],
+        ['When you sit, the pelvis rolls back and opens the cup.', 'A stiff spine cannot roll. The neck then hits the anterior cup, and the head dislocates posteriorly.'],
         ['The trochanter that does not heal and moves up: 17.6% dislocate. If it stays in place: 2.8%.', 'The abductors have lost their lever.']
       ),
       link('/topic/thr-spinopelvic-guide', 'Hip and spine', 'Which cup angle for which spine')
@@ -102,7 +102,7 @@ export const instabilityDislocation = pack({
         ['First dislocation, good position: closed reduction is enough.', 'Then move again. A brace is optional.'],
         ['Approach alone does not decide.', 'High-level trials found no difference between direct anterior and posterior.']
       ),
-      link('/topic/thr-approaches-guide', 'Repair of the back capsule in a picture'),
+      link('/topic/thr-approaches-guide', 'Repair of the posterior capsule in a picture'),
     ] },
     { id: 'knee-why', title: 'Knee: what kind of loose?', refs: ['insall-6e-ch173', 'insall-6e-ch169'], blocks: [
       p('Test at three points: straight, 30 degrees and 90 degrees. Sit the patient on the edge of the table for the last one.'),
@@ -113,13 +113,13 @@ export const instabilityDislocation = pack({
         ['Bent', 'Stairs, getting up, swelling, bends too well', 'Femur too small, too much slope, PCL torn'],
         ['Goes too far back', 'Knee snaps backwards', 'Weak quadriceps, polio']
       ], 'Insall & Scott ch. 173, pp. 1927–1934.'),
-      fig('insall-173-4', 'Bow knee, not enough released. Inner side stays tight, outer side is lax. The bow comes back.', INSALL('173.4', '1930')),
-      fig('insall-169-7', 'MCL cut: the inner side opens.', INSALL('169.7', '1866')),
+      fig('insall-173-4', 'Bow knee, not enough released. Medial side stays tight, lateral side is lax. The bow comes back.', INSALL('173.4', '1930')),
+      fig('insall-169-7', 'MCL cut: the medial side opens.', INSALL('169.7', '1866')),
       fig('insall-169-10', 'A PS knee has jumped over its post. A, out. B, after reduction.', INSALL('169.10', '1868'))
     ], more: [facts(
       ['PS dislocation: under 0.5%. Risk: big valgus corrected, quick good bend.', 'Crossing the leg to put on a sock can do it.'],
       ['“It gives way” is not always the implant.', 'Weak quadriceps, bent knee, spine, hip or patella do the same.'],
-      ['Figure-of-four test in theatre: foot over the other leg, knee at 90.', 'If the post jumps out, the outer side is too loose.']
+      ['Figure-of-four test in theatre: foot over the other leg, knee at 90.', 'If the post jumps out, the lateral side is too loose.']
     )] },
     { id: 'knee-fix', title: 'Knee: what to do about it', refs: ['insall-6e-ch173'], blocks: [
       ifthen('Treat the gap', [

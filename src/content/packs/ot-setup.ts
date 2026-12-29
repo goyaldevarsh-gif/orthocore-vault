@@ -35,7 +35,7 @@ export const otSetup = pack({
   ],
   glance: [
     sequence('From the ward to the knife', 'Consent', 'Mark', 'Sign in', 'Antibiotic', 'Position', 'Clip', 'Paint', 'Dry', 'Drape', 'Time-out'),
-    cards('Two positions', ['BedDouble', 'TKR: on the back', 'Foot support under the fattest part of the calf. Tourniquet high on the thigh.', 'info'], ['ArrowLeftRight', 'THR: on the side', 'Pelvis locked front and back. Bony points padded.', 'warn'], ['User', 'THR from the front: on the back', 'Front hip bone at the break of the table.', 'info']),
+    cards('Two positions', ['BedDouble', 'TKR: on the back', 'Foot support under the fattest part of the calf. Tourniquet high on the thigh.', 'info'], ['ArrowLeftRight', 'THR: on the side', 'Pelvis locked anterior and posterior. Bony points padded.', 'warn'], ['User', 'THR from the front: on the back', 'Front hip bone at the break of the table.', 'info']),
     dodont(['Use a permanent marker, near the incision', 'Check the pelvis again after moving the leg', 'Change outer gloves after draping'], ['Shave on the evening before', 'Let paint pool under the buttock or the cuff', 'Touch the skin while you stick the drape'])
   ],
   mistakes: [
@@ -46,6 +46,7 @@ export const otSetup = pack({
   from: 'Campbell ch. 3, pp. 205, 207–214 and 221–224; Scott ch. 2, 12 and 13; WHO checklist manual; NICE NG125.',
   refs: ['who-checklist-2009', 'stahel-2009-marking', 'nice-ng125', 'who-ssi-2018', 'hqsc-skin-2014', 'icm-2013-operative', 'cochrane-drapes-2015', 'hesselvig-2020', 'incise-meta-2024', 'morrison-2016-prep', 'shohat-2022-iodine', 'calkins-2020-iodine', 'kurmis-2023-roll', 'campbell-2021-ch3', 'campbell-2021-ch7', 'scott-tka-3e-ch2', 'scott-tka-3e-ch12', 'scott-tka-3e-ch13', 'parvizi-pji-2014'],
   verify: [
+    'Removed "1.5 cm" retractor width (no source). A 2023 cohort of 21,482 knees and hips (matched) found no difference between iodine and saline wash (SSI 0.25% against 0.23%): the wash evidence is mixed.',
     'WHO, NICE and HQSC texts were read through a web reader or a reprint, not from the printed guideline. Please check the exact wording in the current edition.',
     'Order of painting: the New Zealand programme says incision first, then the rest of the limb. That the groin and the toes are painted last is common theatre practice. We did not find it in the opened sources.',
     'The exact upper and lower limits of painting are not given in the books. Scott includes the foot. Campbell prepares the hip and the whole limb.',
@@ -88,12 +89,12 @@ export const otSetup = pack({
         ['Cuff high on the thigh', 'Smooth padding below it. No paint may run under it.', 'Wrinkles and wet padding cause skin burns. In a short, thick thigh a cuff often does not work: keep a sterile one ready (Scott).'],
         ['Foot support at the fattest part of the calf', 'A round bar, or a rolled towel taped to the table.', 'This height fits the bend you will have after exposure, not the stiff knee you have now.'],
         ['Test it', 'Straight, then fully bent. The foot must rest without a hand.'],
-        ['Pad the other leg', 'Heel and the outer side of the knee.', 'The peroneal nerve lies just under the skin at the neck of the fibula.']
+        ['Pad the other leg', 'Heel and the lateral side of the knee.', 'The peroneal nerve lies just under the skin at the neck of the fibula.']
       ),
       table('How much bend, at which step?', ['Step', 'Knee', 'Why'], [
         ['Draw and cut the skin', '90° bent', 'Skin falls apart, bleeding points show, and the scar avoids the tubercle'],
-        ['Release and remove osteophytes', 'Bent, tibia turned out', 'The inner side opens'],
-        ['Bring the tibia forward', 'Fully bent, pulled forward, turned out', 'The plateau comes in front of the femur'],
+        ['Release and remove osteophytes', 'Bent, tibia turned out', 'The medial side opens'],
+        ['Bring the tibia forward', 'Fully bent, pulled forward, turned out', 'The plateau comes anterior to the femur'],
         ['Femoral cuts', '90° bent', 'The posterior tissues fall away from the saw'],
         ['Tibial cut', 'Fully bent, tibia in front', 'You see the whole plateau and can guard the back'],
         ['Flexion gap', '90° bent', 'This is where the posterior cuts are tested'],
@@ -107,7 +108,7 @@ export const otSetup = pack({
       ], 'Scott ch. 2; Campbell ch. 7, pp. 438–454; Insall & Scott ch. 149 and 150.'),
       warn('Do not overstretch an empty knee into extension. With the trials out, nothing holds it, and the popliteal vessels are right behind.')
     ], more: [
-      fig('scott-2-6-tibia-delivered', 'Full bend, forward pull and outward turn bring the tibia in front of the femur. A bent Hohmann holds the outer side open.', SCOTT('2.6')),
+      fig('scott-2-6-tibia-delivered', 'Full bend, forward pull and outward turn bring the tibia anterior to the femur. A bent Hohmann holds the lateral side open.', SCOTT('2.6')),
       facts(
         ['Bending for exposure protects nothing if you force it. Watch the tubercle.', 'A tight tendon can peel off its bone. Extend the exposure instead.'],
         ['Stiff or fused hip on the same side: drop the foot of the table and tilt the head down (Scott).', 'If the hip does not bend, the knee cannot bend either while the thigh lies flat.']
@@ -120,7 +121,7 @@ export const otSetup = pack({
       how(
         ['Turn the patient onto the good side', 'One person at the head, one at the pelvis, one at the legs. Turn together.'],
         ['Stack the pelvis', 'Both anterior superior iliac spines (ASIS) in one vertical line. The cleft between the buttocks level with the floor.', 'This is a true side position. If the upper anterior superior iliac spine (ASIS) leans forward, you will place the cup with too little anteversion.'],
-        ['Lock it front and back', 'Back: sacrum. Front: pubis or anterior superior iliac spine (ASIS).', 'Never on the femoral triangle: it can block the artery or press the nerve (Campbell, p. 205).'],
+        ['Lock it anterior and posterior', 'Back: sacrum. Front: pubis or anterior superior iliac spine (ASIS).', 'Never on the femoral triangle: it can block the artery or press the nerve (Campbell, p. 205).'],
         ['Pad', 'Roll under the lower chest wall near the armpit. Lower knee and ankle, upper arm on a support.', 'The lower arm and the lower peroneal nerve carry the body weight.'],
         ['Move the hip', 'Bend it past 90 degrees, and turn it in. The supports must not touch the thigh.', 'If the support blocks you now, it will hide a dislocation later.'],
         ['Remember zero', 'Put knees and heels together and look at the leg lengths.', 'This is the picture you will compare with after the trial.']
@@ -147,7 +148,7 @@ export const otSetup = pack({
       p('You cannot sterilise skin. You can only bring the number of bacteria down for the next two hours. Three things decide how well this works: the right solution, enough contact, and drying.'),
       how(
         ['Hair: leave it, or clip it', 'Electric clipper, in the theatre complex, just before painting.', 'Razors cut the skin. NICE and WHO advise against shaving.'],
-        ['Hold the limb up', 'An assistant in sterile gloves holds the foot, or a leg holder does.', 'You must reach the back of the knee, or the buttock, without touching the bed.'],
+        ['Hold the limb up', 'An assistant in sterile gloves holds the foot, or a leg holder does.', 'You must reach the posterior knee, or the buttock, without touching the bed.'],
         ['Start at the incision', 'Rub this area for about 30 seconds, then go to the rest of the limb.', 'The cleanest point is where the knife goes. Never return to it with a used swab.'],
         ['Go all the way round', 'TKR: from the cuff to the foot, foot included (Scott). THR: hip and the whole limb, from above the pelvic brim to the covered foot.', 'You will bend, turn and lift this leg. If a drape slips, the skin under it must be clean.'],
         ['Groin and toes last', 'Then throw the swab away.', 'These areas carry the most bacteria.'],
@@ -205,9 +206,9 @@ export const otSetup = pack({
       p('A retractor has two jobs: to show, and to protect. Before you pull, ask what lies under the tip.'),
       table('TKR', ['Retractor', 'Where', 'Job and danger'], [
         ['Z-retractor', 'Lateral side first, then medial', 'Shows the patellofemoral ligament and the medial meniscus'],
-        ['Bent Hohmann', 'Just outside the lateral meniscus, on the tibia', 'Holds the patella and the outer side. It stays there for the whole operation'],
+        ['Bent Hohmann', 'Just outside the lateral meniscus, on the tibia', 'Holds the patella and the lateral side. It stays there for the whole operation'],
         ['Fork (PCL) retractor', 'Behind the tibia, one prong on each side of the PCL', 'Brings the tibia forward. Keep the tip on bone: the popliteal artery is behind'],
-        ['Flat metal retractor, 1.5 cm or wider', 'Between the MCL and the bone, exactly at the level of the cut', 'Protects the MCL from the saw'],
+        ['Flat metal retractor, wide enough to cover the MCL', 'Between the MCL and the bone, exactly at the level of the cut', 'Protects the MCL from the saw'],
         ['Laminar spreader', 'In the gap, one on each side', 'Opens the gap and shows the back']
       ], 'Scott ch. 2 and 13; Insall & Scott ch. 149.'),
       fig('scott-2-36-tibial-exposure', 'The best view of the tibia: medial retractor, lateral bent Hohmann, and a fork behind.', SCOTT('2.36')),
@@ -215,7 +216,7 @@ export const otSetup = pack({
       table('THR, posterior approach', ['Retractor', 'Where', 'Danger'], [
         ['Charnley self-retaining', 'Under the fascia lata, at the trochanter', 'Do not catch the sciatic nerve behind'],
         ['Blunt cobra or Hohmann, two', 'Above and below the neck, around the capsule', 'Stay on the capsule'],
-        ['Curved cobra or Hohmann, front', 'Between the front rim and the psoas tendon, near the level of the anterior superior iliac spine (ASIS)', 'Over the psoas it can injure the femoral nerve and vessels. Lower is more dangerous'],
+        ['Curved cobra or Hohmann, front', 'Between the anterior rim and the psoas tendon, near the level of the anterior superior iliac spine (ASIS)', 'Over the psoas it can injure the femoral nerve and vessels. Lower is more dangerous'],
         ['Inferior retractor', 'Under the transverse ligament', 'Bleeding from the obturator branch'],
         ['Broad flat femoral elevator', 'Under the proximal femur', 'Guard the gluteus medius']
       ], 'Campbell ch. 3, pp. 208–213. The obturator remark is our addition.'),
@@ -224,7 +225,7 @@ export const otSetup = pack({
       fig('camp-hip-3-63-daa-retractors', 'Direct anterior approach. B, one retractor below the transverse ligament, and one at the back to push the femur away.', HIP('3.63', '224')),
       table('Direct anterior approach', ['Retractor', 'Where', 'Danger'], [
         ['Two blunt curved', 'Above and below the neck: outside the capsule first, then inside', 'n/a'],
-        ['Pointed, front rim', 'Under the rectus, just below the front inferior spine', 'Femoral nerve and vessels. Bend the hip a little to relax the rectus'],
+        ['Pointed, anterior rim', 'Under the rectus, just below the front inferior spine', 'Femoral nerve and vessels. Bend the hip a little to relax the rectus'],
         ['Pronged, trochanter', 'Over the tip of the greater trochanter', 'Too much force can break it']
       ], 'Campbell ch. 3, p. 222.'),
       table('The tray', ['Open now', 'Keep ready, not opened'], [
@@ -251,7 +252,7 @@ export const otSetup = pack({
       ),
       table('Does the betadine wash work?', ['Study', 'Result'], [
         ['Trial, 478 non-infected revision hips and knees', 'Infection at 90 days: 0.4% with iodine, 3.4% with saline'],
-        ['31 331 primary hips and knees, looking back', '0.6% with iodine, 1.3% without'],
+        ['31 331 primary hips and knees, looking back', '0.6% with iodine, 1.3% with saline (Shohat 2022)'],
         ['WHO 2018', 'Suggests considering it (conditional)'],
         ['NICE NG125', 'Advises against wound irrigation to prevent infection']
       ], 'Calkins 2020; Shohat 2022; WHO; NICE.'),

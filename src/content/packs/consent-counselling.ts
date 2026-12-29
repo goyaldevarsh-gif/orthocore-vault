@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig,
 export const consentCounselling = pack({
   id: 'consent-counselling-guide', title: 'Consent: The Talk Before the Knife', place: 'planning', updated: '2026-12-23',
   summary: 'What to say, which risks to name with real numbers, what Indian law asks for, what surgeons get sued for, and how to write it down',
-  aliases: ['consent', 'informed consent', 'counselling', 'medicolegal', 'Samira Kohli', 'malpractice', 'negligence', 'litigation', 'patient expectations', 'shared decision', 'consent for TKR', 'consent for THR', 'consent form', 'leg length complaint', 'documentation'],
+  aliases: ['consent for hip replacement risks', 'what to tell patient before TKR', 'informed consent arthroplasty', 'risks of knee replacement to explain', 'consent', 'informed consent', 'counselling', 'medicolegal', 'Samira Kohli', 'malpractice', 'negligence', 'litigation', 'patient expectations', 'shared decision', 'consent for TKR', 'consent for THR', 'consent form', 'leg length complaint', 'documentation'],
   badges: ['Samira Kohli 2008', 'Campbell', 'Scott ch. 14'],
   basis: 'Supreme Court of India, Samira Kohli v. Prabha Manchanda (2008), as read in two Indian law and ethics reviews · Scott ch. 14 · Campbell (2021) ch. 3 and 7 · Insall & Scott 6th ed. ch. 169',
   tagline: 'Consent is a talk, not a signature. The paper only proves that the talk took place.',
@@ -86,7 +86,7 @@ export const consentCounselling = pack({
       link('/topic/arthroplasty-rehab-guide', 'When may I walk, drive, work, fly?', 'One table for TKR and THR'),
       fig('insall-130-23', 'What patients said on the phone. Overall 8 to 9 of 10 are satisfied. But only about 2 of 3 with a TKR (blue) call it a normal knee. Tell them before.', INSALL('130.23', '1462')),
       facts(
-        ['Normal after a TKR: click, warm knee, numb skin on the outer side, swelling in the evening.', 'If you say it before, it is expected. If not, it is a phone call at night.'],
+        ['Normal after a TKR: click, warm knee, numb skin on the lateral side, swelling in the evening.', 'If you say it before, it is expected. If not, it is a phone call at night.'],
         ['Call at once: more redness, more pain, fever above 38.3 °C, any fluid from the wound, swollen calf.', 'Give this list on paper.'],
         ['Squatting and sitting on the floor.', 'Ask about toilet, prayer and work. Then say honestly what the implant allows.']
       )
