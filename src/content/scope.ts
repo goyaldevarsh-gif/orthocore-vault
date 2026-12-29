@@ -20,7 +20,7 @@ export const LIVE_CALC_IDS: ReadonlySet<string> = new Set(['wells-dvt', 'cpak', 
   // trauma tools, brought back Dec 2026 (each checked, see `check` on the tool)
   'mess', 'gustilo', 'compartment', 'nhfs', 'lrinec', 'kocher', 'ottawa-ankle', 'ottawa-knee', 'c-spine', 'tad', 'drf-check', 'tlics', 'asia', 'sins', 'slic', 'isncsci-totals', 'joa-cervical', 'mirels', 'cts6', 'beighton',
   // sports medicine tools
-  'limb-symmetry', 'lysholm-score', 'score-change', 'acl-tunnel-length',
+  'limb-symmetry', 'lysholm-score', 'score-change', 'acl-tunnel-length', 'tka-cut-check',
   // rehabilitation tools
   'rehab-weight-bearing', 'mbd-tscore', 'ra-classification-2010', 'ra-cdai-sdai', 'gout-classification-2015', 'ra-craniocervical', 'mbd-ca-phosphate', 'axspa-asas', 'psa-caspar', 'rehab-side-difference', 'rehab-aid-height',
   // radiology and imaging tools
