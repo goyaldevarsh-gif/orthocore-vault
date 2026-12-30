@@ -6,7 +6,7 @@ const KNEE = (fg: string, page: string) => AANA_KNEE_FIG(1, 'Goradia VK', fg, pa
 
 export const scopyPortals = pack({
   id: 'scopy-portals-guide', title: 'Portals and the Systematic Survey: Knee and Shoulder', place: 'scopyBasics', updated: '2026-12-23',
-  summary: 'Where to make the portals, which angle of flexion is safe for the back of the knee, and the order of looking so nothing is missed',
+  summary: 'Where to make the portals, which angle of flexion is safe for the posterior knee, and the order of looking so nothing is missed',
   aliases: ['portal', 'anterolateral portal', 'anteromedial portal', 'high anterolateral', 'posteromedial portal', 'posterolateral portal', 'superolateral portal', 'superomedial portal', 'transpatellar portal', 'accessory portal', 'standard posterior portal shoulder', 'anterosuperior portal', 'anteroinferior portal', '5 oclock portal', '7 oclock portal', 'Neviaser portal', 'Wilmington portal', 'diagnostic arthroscopy', 'diagnostic arthroscopy knee', 'diagnostic arthroscopy shoulder', 'two circle approach', '14 point survey', 'figure of four', 'Gillquist', 'spinal needle', 'outside-in'],
   badges: ['AANA Knee ch. 1', 'Atlas ch. 1', 'AANA Shoulder', 'Crimmins 2019'],
   basis: 'AANA The Knee ch. 1 (Goradia) · Atlas of Knee Arthroscopy ch. 1 · AANA The Shoulder ch. 2, 3 · Crimmins et al, Arthrosc Tech 2019 (open access)',
@@ -66,7 +66,7 @@ export const scopyPortals = pack({
         ['Patellofemoral axillary', 'Where the lateral edge of the patella meets the front of the lateral femoral condyle. More lateral and higher than the standard portal.', 'When the lateral compartment is the problem: popliteal hiatus and lateral gutter', 'AANA Knee ch. 1'],
         ['Low anterolateral', 'Just above the front horn of the lateral meniscus', 'Back of the lateral meniscus when the anteromedial portal cannot reach it', 'AANA Knee ch. 1'],
         ['Transpatellar tendon (central)', 'At the lower pole of the patella, in line with the tendon fibres, so the tendon is split and not cut across', 'Extra viewing or working portal. The Atlas warns of knee pain and tendon shortening afterwards.', 'AANA Knee ch. 1; Atlas ch. 1'],
-        ['Superomedial', '3 to 4 cm above the upper pole of the patella, in line with the medial patellar border or just behind it. Aim for the suprapatellar pouch behind the patellar cartilage.', 'Inflow, and a view of patellar tracking or lateral release. It goes through the vastus medialis obliquus, which can affect recovery.', 'AANA Knee ch. 1'],
+        ['Superomedial', '3 to 4 cm above the upper pole of the patella, in line with the medial patellar border or just behind it. Aim for the suprapatellar pouch posterior to the patellar cartilage.', 'Inflow, and a view of patellar tracking or lateral release. It goes through the vastus medialis obliquus, which can affect recovery.', 'AANA Knee ch. 1'],
         ['Superolateral', '3 to 4 cm above the upper pole of the patella, in line with the lateral patellar border', 'Inflow, and a view of patellar tracking', 'AANA Knee ch. 1']
       ], 'Atlas ch. 1 describes the same two standard portals at the level of the lower pole of the patella, on both sides of the tendon, with the knee at about 70° flexion.'),
       facts(
@@ -84,7 +84,7 @@ export const scopyPortals = pack({
       link('/topic/scopy-fluid-guide', 'Fluid, pump and inflow')
     ] },
     { id: 'knee-posterior', title: 'Knee: the back portals', refs: ['aana-knee-ch1', 'atlas-knee-ch1'], blocks: [
-      p('Every arthroscopic knee surgeon should be able to get behind the knee. Practise in the laboratory before you try it in theatre (AANA Knee ch. 1).'),
+      p('Every arthroscopic knee surgeon should be able to get into the posterior compartments. Practise in the laboratory before you try it in theatre (AANA Knee ch. 1).'),
       fig('scopy-posteromedial-portal-steps', 'Making a posteromedial portal: (A) the scope passes between the medial femoral condyle and the PCL, (B) the needle goes in above the medial condyle, (C) the needle is seen in the posteromedial compartment.', KNEE('1-16', '17')),
       how(
         ['Go through the notch', 'With the scope in the high anterolateral portal, go between the medial femoral condyle and the PCL. Swap the camera for a blunt trocar, and push the sheath into the posteromedial compartment with the knee at 45 to 60° of flexion.', 'AANA Knee ch. 1.'],
@@ -122,13 +122,13 @@ export const scopyPortals = pack({
     ], more: [
       table('Where the two knee sources differ', ['Point', 'AANA Knee ch. 1', 'Atlas ch. 1'], [
         ['Order', 'Suprapatellar pouch, lateral gutter, patellofemoral joint, medial gutter, medial compartment, notch, lateral compartment', 'Medial meniscus first (valgus and external rotation), then medial gutter and suprapatellar pouch, patellofemoral joint, lateral gutter, lateral compartment, flex to 90° for the medial compartment, then the notch and the back corner with a 70° scope, and last the figure-4 position for the lateral compartment'],
-        ['Looking at the back of the knee', 'Always, in the author’s routine, though the chapter notes that others think it unnecessary and that it can add time and morbidity', 'Notes the back of the knee through the notch with a 70° scope'],
+        ['Looking at the posterior knee', 'Always, in the author’s routine, though the chapter notes that others think it unnecessary and that it can add time and morbidity', 'Notes the posterior knee through the notch with a 70° scope'],
         ['Closing', 'Irrigate and suction. Close portals. Inject local anaesthetic into the joint.', 'Check for loose bodies. Release the tourniquet to look for active bleeding.']
       ], 'Both orders work. Pick one and use it every time.')
     ] },
     { id: 'knee-delee', title: 'Knee: a third book, DeLee & Drez ch. 94', refs: ['delee-4e-ch94'], blocks: [
       p('DeLee & Drez gives the same basic plan in one short chapter. It agrees with the two books above on the main points, and adds a few practical details.'),
-      fig('scopy-dl94-portals', 'Knee portals. Front view and the lateral and medial side views. Note the peroneal nerve behind the posterolateral portal and the saphenous vein and nerve beside the posteromedial portal.', DL94('94-3', '1103')),
+      fig('scopy-dl94-portals', 'Knee portals. Anterior view and the lateral and medial side views. Note the peroneal nerve behind the posterolateral portal and the saphenous vein and nerve beside the posteromedial portal.', DL94('94-3', '1103')),
       table('What this chapter adds', ['Step', 'What it says'], [
         ['Position', 'Supine with a lateral post for counter-traction, or the leg in a holder. The other leg is padded so the peroneal nerve is not compressed.'],
         ['Cuts', 'Vertical, about 1 cm, with a No. 11 blade and the knee flexed. Mark the lower pole of the patella and the joint line first. A spinal needle shows the anteromedial portal before you cut.'],

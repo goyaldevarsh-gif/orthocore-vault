@@ -74,8 +74,8 @@ export const scopyInstruments = pack({
         ['Routine meniscectomy', '4.0 mm shaver. 3.5 or 3.0 mm in a smaller or tighter knee.', 'AANA Knee ch. 6'],
         ['Synovectomy, front of the knee', '5.5 mm full-radius blade', 'AANA Knee ch. 2'],
         ['Synovectomy, small knee, back of the knee, under the menisci', '3.5 mm full-radius blade or 4.5 mm curved resector', 'AANA Knee ch. 2'],
-        ['Posteromedial synovectomy', '4.5 mm shaver, worked from the edge to the centre. Watch the suction so the back capsule is not pulled into the blade.', 'AANA Knee ch. 2'],
-        ['Scarring in front of the knee (arthrofibrosis)', '4.0 to 4.5 mm aggressive shaver. A curved shaver reaches dense scar. Radiofrequency is preferred to keep bleeding under control.', 'AANA Knee ch. 5']
+        ['Posteromedial synovectomy', '4.5 mm shaver, worked from the edge to the centre. Watch the suction so the posterior capsule is not pulled into the blade.', 'AANA Knee ch. 2'],
+        ['Scarring in the anterior knee (arthrofibrosis)', '4.0 to 4.5 mm aggressive shaver. A curved shaver reaches dense scar. Radiofrequency is preferred to keep bleeding under control.', 'AANA Knee ch. 5']
       ], 'Sizes are those used by the authors of each chapter for the operation named. They are examples, not rules.'),
       p('Suction. Intermittent suction clears debris. Continuous suction makes it hard to keep the joint distended (AANA Knee ch. 1). For the pump itself, see the fluid page.'),
       link('/topic/scopy-fluid-guide', 'Fluid and pump')

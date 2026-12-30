@@ -7,13 +7,13 @@ const ATLAS = (fg: string, page: string) => ATLAS_KNEE_FIG(1, 'Vermesan D, Prejb
 export const scopyTower = pack({
   id: 'scopy-tower-guide', title: 'The Arthroscopy Tower: Scope, Camera, Light and Video', place: 'scopyBasics', updated: '2026-12-23',
   summary: 'What each part of the arthroscopy set does, which scope to choose, how to keep the picture upright, and what to check before the first cut',
-  aliases: ['arthroscope', 'arthroscopy tower', 'scope 30 degree', '70 degree scope', 'camera', 'light source', 'light cord', 'xenon', 'Hopkins rod lens', 'monitor', 'video system', 'autoclave scope', 'obturator', 'trocar', 'arthroscopy equipment', 'arthroscopy boom'],
+  aliases: ['white balance', 'camera white balance', 'scope sterilisation', 'scope sterilization', 'autoclave scope', 'scope fogging', 'arthroscope', 'arthroscopy tower', 'scope 30 degree', '70 degree scope', 'camera', 'light source', 'light cord', 'xenon', 'Hopkins rod lens', 'monitor', 'video system', 'autoclave scope', 'obturator', 'trocar', 'arthroscopy equipment', 'arthroscopy boom'],
   badges: ['AANA Knee ch. 1', 'Atlas of Knee Arthroscopy', 'AANA Shoulder'],
   basis: 'AANA The Knee ch. 1 (Goradia) · Atlas of Knee Arthroscopy ch. 1 (Vermesan, Prejbeanu) · AANA The Shoulder ch. 12',
   tagline: 'A good picture is the first instrument. Know the scope, keep the camera upright, and have a spare for everything that can break.',
   stats: [
     ['30°', 'Standard knee scope: 4 mm wide, 18 cm long', 'op', 'Atlas ch. 1: the standard instrument for knee arthroscopy is the 30° wide-angle scope. The 4 mm scope is the standard width and 18 cm the length it recommends.'],
-    ['70°', 'Extra scope: for corners, kept in the room', 'info', 'AANA Knee ch. 1 and 7: have it available for the back of the knee. AANA Shoulder ch. 12: useful for subscapularis repair, biceps tenodesis and lateral row anchors.'],
+    ['70°', 'Extra scope: for corners, kept in the room', 'info', 'AANA Knee ch. 1 and 7: have it available for the posterior knee. AANA Shoulder ch. 12: useful for subscapularis repair, biceps tenodesis and lateral row anchors.'],
     ['134 °C', 'Steam autoclave: the way to sterilise a scope', 'ok', 'Atlas ch. 1: gas is no longer used because of the environment, and a scope cannot be sterilised properly in a disinfectant solution.'],
     ['0°', 'Rarely used: the smallest field of view', 'warn', 'AANA Knee ch. 1.']
   ],
@@ -59,7 +59,7 @@ export const scopyTower = pack({
       table('Which angle, and when', ['Scope', 'Use', 'Source'], [
         ['0° (straight ahead)', 'Rarely used today. It gives the smallest field of view.', 'AANA Knee ch. 1'],
         ['30° wide angle', 'The standard for knee and for most shoulder work. Turn it to see more.', 'Atlas ch. 1; AANA Knee ch. 1'],
-        ['70° wide angle', 'Looking round a corner: the back of the knee. In the shoulder: subscapularis repair, biceps tenodesis and lateral row anchors.', 'AANA Knee ch. 1; AANA Shoulder ch. 12']
+        ['70° wide angle', 'Looking round a corner: the posterior knee. In the shoulder: subscapularis repair, biceps tenodesis and lateral row anchors.', 'AANA Knee ch. 1; AANA Shoulder ch. 12']
       ], 'The books agree that a 30° scope is the standard. Atlas ch. 1 adds that a 70° scope can be left out by using arthroscopic mirrors or by moving the 30° scope to another portal.'),
       facts(
         ['Width: 4 mm is standard for the knee, even in children and teenagers.', 'Atlas ch. 1: scopes come from 1.7 to 4 mm. Only knees of children under 5 years need a 2.4 mm scope.'],

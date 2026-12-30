@@ -100,7 +100,7 @@ export const scopyFluid = pack({
       p('One case report: a 65-year-old had a rotator cuff repair in the lateral position. The pump ran at 25 then 35 mm Hg, and the operation took 3 h 53 min. When the drapes came off the face and neck were swollen on the operated side. The CT showed soft-tissue oedema of the neck, chest and face, and the trachea was pushed to one side. She stayed intubated overnight in intensive care and was extubated the next morning (Vier 2019).'),
       facts(
         ['In arthroscopic repair of a tibial plateau fracture, feel the calf compartments again and again.', 'AANA Knee ch. 4: this is so that fluid leaking out does not cause a compartment syndrome. Dry arthroscopy whenever possible lowers the leak and the risk.'],
-        ['When posterior pathology is dealt with, such as a popliteal cyst, use gravity inflow only.', 'AANA Knee ch. 3: this lowers the chance of fluid leaking behind the knee into a compartment syndrome or a venous problem.'],
+        ['When posterior pathology is dealt with, such as a popliteal cyst, use gravity inflow only.', 'AANA Knee ch. 3: this lowers the chance of fluid leaking out behind the knee into a compartment syndrome or a venous problem.'],
         ['In the shoulder, a long operation brings neck swelling, chest-wall swelling and breathing difficulty.', 'McDermott 2023: extravasation was more common in the lateral position in one systematic review.']
       ),
       link('/topic/scopy-positioning-guide', 'Positioning and blood pressure in the beach chair'),

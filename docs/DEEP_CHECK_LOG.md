@@ -171,3 +171,22 @@ Phone 320/375 on all 5: 0 problems. 5 search rows added.
 79 Follow-up and surveillance: intervals differ between Campbell, Scott, SAFE (already shown); resurfacing 48 mm and MHRA table are flagged in verify[] (read through a web tool). Aliases (SAFE pathway, ODEP rating). Open: check MHRA original.
 80 Integrated cases: no numbers unmatched. Wording. Aliases (OSCE, viva arthroplasty).
 NEXT RUN: topic 81 (last arthroplasty topics 81 to 84, then Arthroscopy starts).
+
+## Day 5, 10 AM slot (2026-12-30): topics 81 to 95
+Arthroplasty list finished (topics 1 to 84); Arthroscopy starts at 85. New flat-text sources extracted: AANA Knee, AANA Shoulder, Atlas of Knee Arthroscopy, DeLee, Arthroscopy basic to advanced, Kim. Papers read: FIMPACT 10 years (PMC12670246), Padaki 2022 (PMC9210470), simultaneous bilateral TKA meta-analysis (PMC12548196), Zheng 2025, Xu 2019 abstract. Phone 320/375 on all 15: 0 problems. 6 search rows added.
+81 Hinge and mega-prosthesis: no unmatched numbers. Wording.
+82 Both joints together or staged: odds 3.99 transfusion, 2.43 first-year death, 1.48 nerve and brain, 1.41 lung at 1 to 2 years, 67 minutes shorter (meta-analysis of 42 studies) matched. Aliases (bilateral TKR same day).
+83 RA and AS: JAK stop 3 days (ACR/AAHKS 2022, already in verify[]). Removed "protrusio about 17%" (no source); replaced by Campbell: impaction grafting survival 90% at 12 years (Sloof). Wording.
+84 Old infection or TB: 4% reactivation (34 of 855) matched. "ESR, CRP, IL-6 together 62%" was wrong in meaning: it is the area under the curve (poor, 50% = coin toss), Xu 2019, 74 patients: reworded. "Drugs 6 to 18 months" re-credited to Campbell (Tiwari review), not Zheng.
+85 Arthroscopy tower: 30 degrees, 4 mm (DeLee), 18 cm and 134 C autoclave (Atlas) matched. Aliases (white balance, scope sterilisation).
+86 Fluid and pump: 0.66 mg/L norepinephrine already flagged "few data" (Chierichini study named in the book's references; not re-read). Wording: no more "leaking posterior to the knee".
+87 Instruments: no unmatched numbers. Fixed an over-sweep ("scarring anterior to the knee" to "in the anterior knee").
+88 Sutures and knots: gap under 3 mm and knot failure at 3 mm (AANA Shoulder ch.1) matched.
+89 Portals: wording only; "get into the posterior compartments".
+90 Positioning: tourniquet 350 mmHg (Insall) matched; beach chair 60 degrees from Higgins 2017 (as cited).
+91 When arthroscopy helps: FIMPACT 10 years -1.5 (-8.6 to 5.6) and -4.0 (-11.0 to 3.0) matched exactly; BMJ panel recovery times labelled as the panel's.
+92 Septic joint washout: Padaki 2022 matched (shoulder reoperation 2 years 22.7% open vs 20.0% arthroscopic; complications 11.6 to 22.7%; readmissions 15.8 to 19.6%).
+93 Day surgery: wording ("anterior thigh").
+94 Knee through the scope: wording.
+95 Cruciates: ACL and PCL attachments reworded (PCL "posterior intercondylar area of the tibia").
+NEXT RUN: topic 96 (scopy-corners or next in order.tsv after 95).

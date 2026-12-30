@@ -68,7 +68,7 @@ export const scopySeptic = pack({
         ['Liang 2022: 13 retrospective studies, 2,162 arthroscopic and 1,889 open knees. Reinfection was the same (OR 0.85). Hospital stay, operating time and deaths were the same. Arthroscopy gave more motion and fewer complications.', 'Liang 2022.'],
         ['Kennedy 2024: 7 studies, 394 patients (243 arthroscopic, 151 open). Arthroscopy gave equal or better function. Patient scores favoured arthroscopy only slightly and used four different scales, so they cannot be compared directly.', 'Kennedy 2024.'],
         ['Fewer repeat washouts were needed after arthroscopy in one cohort (1.79 against 2.42 on average).', 'Kennedy 2024, quoting Johns.'],
-        ['The reasoning given: smaller incisions and a thorough washout, and the arthroscope reaches the back of the knee better than a medial arthrotomy.', 'Padaki 2022 (authors’ opinion).']
+        ['The reasoning given: smaller incisions and a thorough washout, and the arthroscope reaches the posterior knee better than a medial arthrotomy.', 'Padaki 2022 (authors’ opinion).']
       ),
       table('Range of movement in the four cohort studies', ['Study', 'Arthroscopic', 'Open', 'Comment'], [
         ['Böhler 2016', '110° ± 8.5', '95° ± 30', 'Difference significant (p < 0.001)'],
@@ -79,7 +79,7 @@ export const scopySeptic = pack({
       fig('scopy-sw-k3', 'Forest plot of reoperation (events and total) after arthroscopic and open washout. The pooled odds ratio is 0.64 (0.26–1.57), not significant. The Peres randomised trial is not in this plot.', KEN('3')),
       warn('Early, mild joints went to arthroscopy more often, and advanced joints to open surgery. The better results for arthroscopy may be partly selection.'),
       link('/topic/scopy-portals-guide', 'Knee portals and the survey', 'Use the standard portals'),
-      link('/topic/scopy-synovium-guide', 'Synovectomy and the back of the knee', 'Posterior portals and safe zones')
+      link('/topic/scopy-synovium-guide', 'Synovectomy and the posterior knee', 'Posterior portals and safe zones')
     ] },
     { id: 'shoulder', title: 'Shoulder', blocks: [
       facts(

@@ -48,6 +48,7 @@ export const advRaAs = pack({
   from: 'ACR/AAHKS 2022; Scott ch. 9; Oommen 2021.',
   refs: ['acr-aahks-periop-2022', 'scott-tka-3e-ch9', 'scott-tka-3e-ch10', 'as-tha-2021', 'as-pso-2021', 'campbell-2021-ch3'],
   verify: [
+    'Removed "protrusio about 17%" (not found in Campbell or the cited case series). Replaced by Campbell\'s Sloof result (90% survival at 12 years).',
     'ACR/AAHKS 2022: all recommendations are conditional and rest on low or moderate evidence. Timings here are from the summary table on the AAHKS site.',
     'JAK inhibitors: 3 days before surgery in 2022. Older texts still say 7 days.',
     'PCL in rheumatoid: Scott keeps it with good 10-year results. Laskin found late instability and prefers a PS knee. Both are shown.',
@@ -88,7 +89,7 @@ export const advRaAs = pack({
         ['Hip on the same side', 'Sometimes', 'Often. Film it']
       ], 'Scott ch. 9.'),
       ifthen('Bent knee in rheumatoid (measured under anaesthesia)', [
-        ['Under 15°', 'Normal cut, strip the back capsule if needed', 'Soft tissue gives way.'],
+        ['Under 15°', 'Normal cut, strip the posterior capsule if needed', 'Soft tissue gives way.'],
         ['15 to 45°', '2 mm more distal femur for every further 15°', 'Never more than 13 mm in all, or you reach the ligament origins.'],
         ['45 to 60°', 'Think of stretching and plaster first. PS knee', 'The PCL is part of the contracture.'],
         ['Over 60°', 'The same, with a constrained knee ready', 'The joint line has moved up, so the knee is loose in bending.']
@@ -99,7 +100,7 @@ export const advRaAs = pack({
         ['Cement or not? A cementless femur lasted 19 years in one of Scott’s patients.', 'It is possible, but he shows it as a long follow-up of one patient, not as a rule.'],
         ['Aim for 105 degrees of bend or more.', 'That is what it takes to rise from a chair without pushing up. Sore hands and shoulders cannot help. Plan a platform crutch too.'],
         ['Lift the leg gently while you paint it.', 'With a stiff hip above, Scott has seen the femur break just above the knee during preparation.'],
-        ['Never notch the front of the femur.', 'Stress fractures after a notch were first noted in rheumatoid patients. If it happens, think of a long stem.'],
+        ['Never notch the anterior femur.', 'Stress fractures after a notch were first noted in rheumatoid patients. If it happens, think of a long stem.'],
         ['Red, active synovium at surgery: take it out.', 'Quiet synovium can stay.']
       ),
       link('/topic/adv-bilateral-guide', 'Hip or knee first?'), link('/topic/tka-deformity-correction', 'Contracture, step by step')
@@ -110,10 +111,10 @@ export const advRaAs = pack({
       fig('as-2-after', 'The same man after THR on both sides.', OOMMEN(2)),
       how(
         ['Airway plan', 'Stiff neck and stiff chest. Talk to the anaesthetist early.', 'Lung capacity is low because the ribs do not move.'],
-        ['Release for the direction of the contracture', 'Bent hip: front capsule. Leg stuck outwards: outer side and iliotibial band.', 'A new joint does not move if the soft tissue stays short.'],
-        ['Cut the neck in place', 'Protect the trochanter and the back wall.', 'No dislocation is possible in a fused hip.'],
+        ['Release for the direction of the contracture', 'Bent hip: anterior capsule. Leg stuck outwards: lateral side and iliotibial band.', 'A new joint does not move if the soft tissue stays short.'],
+        ['Cut the neck in place', 'Protect the trochanter and the posterior wall.', 'No dislocation is possible in a fused hip.'],
         ['Find the true floor', 'Ream into the head until you see soft fatty tissue.', 'The pulvinar is the only soft landmark left. Without it you ream too deep or too high.'],
-        ['Cup on the rim, screws if the bone is soft', 'Graft the floor when there is protrusio (about 17%).', 'Unused bone is weak.'],
+        ['Cup on the rim, screws if the bone is soft', 'Graft the floor when there is protrusio (Campbell: impaction grafting survived 90% at 12 years in rheumatoid protrusio, Sloof).', 'Unused bone is weak.'],
         ['Wash out all bone dust', 'Gentle with muscle.', 'Bone dust seeds new bone.']
       ),
       warn('No trochanteric osteotomy just for a better view. In spondylitis it was linked with more extra bone and hips that fused again.')

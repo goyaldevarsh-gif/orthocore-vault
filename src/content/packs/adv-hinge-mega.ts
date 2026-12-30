@@ -91,8 +91,8 @@ export const advHingeMega = pack({
         ['In place at 1 year', '87%'], ['In place at 5 years', '76%'], ['Any complication', '49%'], ['Operated again', '36%'], ['Deep infection', '21%'], ['Loosening', '12%']
       ], 'Sobol 2022, Bone Jt Open.'),
       how(
-        ['Mark rotation', 'Knee straight. A line on the front of the femur above the cut, and one on the tibia.', 'It is the only guide once the condyles are out.'],
-        ['Protect the popliteal vessels', 'Peel the back of the femur under direct vision.', 'They lie directly behind the bone that you remove.'],
+        ['Mark rotation', 'Knee straight. A line on the anterior femur above the cut, and one on the tibia.', 'It is the only guide once the condyles are out.'],
+        ['Protect the popliteal vessels', 'Peel the posterior femur under direct vision.', 'They lie directly behind the bone that you remove.'],
         ['Remove the bone, measure it', 'Build the same length on the table.', 'Too long stretches nerve and vessels, too short leaves the knee loose.'],
         ['Trial', 'Check length, soft-tissue tension and the patella through the full bend.', 'Rotation errors show first at the patella.'],
         ['Fix the stem', 'Cement in soft bone.', 'In the series above 70 of 75 were cemented.'],
