@@ -62,7 +62,7 @@ export const advOldInfection = pack({
       ], 'Campbell ch. 3, p. 252; Portier 2022.'),
       facts(
         ['MRI found every active infection in one study of old bone infection.', 'Quoted in Campbell. It is the best picture test here.'],
-        ['ESR, CRP and IL-6 together: 62%.', 'This was the power to detect an infection that was still there before the second stage. Half would be a coin.'],
+        ['ESR, CRP and IL-6 together: area under the curve 62%.', 'Before the second stage they could not tell a quiet joint from a still infected one (Xu 2019, 74 patients). 50% would be a coin toss. Do not rely on blood tests alone.'],
         ['Frozen section in the operation.', 'Many neutrophils under the microscope: stop, clean, put in a spacer.']
       ),
       link('/topic/pji-diagnosis-guide', 'How to diagnose joint infection', 'Tests and cut-offs')
@@ -97,7 +97,7 @@ export const advOldInfection = pack({
         ['Drugs for 2 weeks or more', 'Started with the physician.', 'It lowers the number of live germs before bone is opened.'],
         ['Radical clean-out', 'All soft, cheesy and dead tissue, and the sinus tract.', 'Drugs do not reach dead bone.'],
         ['Implant', 'Cemented or not: both worked.', 'Bone quality decides, not the germ.'],
-        ['Drugs for 6 to 18 months after', 'Watch liver, ESR and CRP.', 'Long treatment with several drugs is what prevents relapse (Zheng 2025).']
+        ['Drugs for 6 to 18 months after', 'Watch liver, ESR and CRP.', 'Long treatment with several drugs is what prevents relapse (Zheng 2025). 6 to 18 months after surgery is from the review quoted in Campbell (Tiwari).']
       ),
       facts(['Relapse is not the end of the joint.', 'The TB germ sticks badly to metal. Cleaning and drugs often save the implant (Campbell).'])
     ] },

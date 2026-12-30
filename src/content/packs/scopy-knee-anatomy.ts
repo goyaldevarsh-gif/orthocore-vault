@@ -149,7 +149,7 @@ export const scopyCruciates = pack({
   ],
   parts: [
     { id: 'acl', title: 'ACL: where it runs and what it does', blocks: [
-      p('The ACL runs from the inner side of the lateral femoral condyle to the tibia, in front of and lateral to the medial tibial tubercle. A slip goes to the front horn of the lateral meniscus.'),
+      p('The ACL runs from the medial side of the lateral femoral condyle to the tibia, in front of and lateral to the medial tibial tubercle. A slip goes to the front horn of the lateral meniscus.'),
       quickFig('scopy-ins-acl-pcl-notch', '(A) ACL and (B) PCL. (C) Anatomic specimen from the front: ACL (a), ligament of Humphry (h) and PCL (p) from front to back. (D) Arthroscopic view of the notch contents: ligamentum mucosum, PCL and ACL (probe behind the ACL).', INS('1.46', '24')),
       fig('scopy-ins-acl-bundles-flexion', 'Diagram of the ACL in extension and flexion. In extension the PL bulk is taut. In flexion the AM band is tight and the PL bulk is relaxed.', INS('1.50', '26')),
       facts(
@@ -166,7 +166,7 @@ export const scopyCruciates = pack({
       ], 'The PL bundle also takes part in resisting internal and external rotation.')
     ] },
     { id: 'pcl', title: 'PCL: strong, tight in flexion', blocks: [
-      p('The PCL runs from the outer face of the medial femoral condyle to a hollow on the back of the tibia and up to 1 cm onto the posterior tibia. A slip goes to the back horn of the lateral meniscus.'),
+      p('The PCL runs from the outer face of the medial femoral condyle to a hollow in the posterior intercondylar area of the tibia and up to 1 cm onto the posterior tibia. A slip goes to the back horn of the lateral meniscus.'),
       fig('scopy-ins-pcl-flexion', 'Posterior cruciate ligament. In flexion the bulk of the ligament is tight, in extension it is relaxed.', INS('1.56', '28')),
       facts(
         ['The PCL gives about 95% of the restraint to posterior translation. It is almost twice as strong as the ACL.', 'Insall & Scott ch. 1, quoting Butler and others.'],
@@ -192,7 +192,7 @@ export const scopyMeniscusAnatomy = pack({
   aliases: ['meniscus anatomy', 'meniscal anatomy', 'meniscus vascularity', 'red-red zone', 'red-white zone', 'white-white zone', 'meniscal root', 'posterior root', 'transverse ligament', 'coronary ligament', 'meniscotibial', 'meniscofemoral ligament', 'popliteal hiatus', 'meniscus function', 'hoop stress', 'meniscectomy', 'Fairbank changes', 'meniscal healing'],
   badges: ['Insall & Scott ch. 1', 'DeLee & Drez ch. 1', 'Atlas ch. 2'],
   basis: 'Insall & Scott Surgery of the Knee, 6th ed., ch. 1 · DeLee & Drez Orthopaedic Sports Medicine, 4th ed., ch. 1 (tissue physiology) · Atlas of Knee Arthroscopy ch. 2',
-  tagline: 'Only the outer edge has a blood supply. That one fact decides which tears can heal, and why the root matters as much as the body.',
+  tagline: 'Only the lateral edge has a blood supply. That one fact decides which tears can heal, and why the root matters as much as the body.',
   stats: [
     ['25–30%', 'Lateral meniscus that has a blood supply; about 30% for the medial', 'op', 'DeLee & Drez ch. 1: peripheral 25 to 30% of the lateral and about 30% of the medial meniscus are vascular.'],
     ['65–75%', 'Water by weight', 'info', 'DeLee & Drez ch. 1.'],
@@ -219,7 +219,7 @@ export const scopyMeniscusAnatomy = pack({
     ['Traumatic tears are common in the young. Degenerative tears are common after 40 and often start with no injury.', 'DeLee & Drez ch. 1.']
   ],
   glance: [
-    cards('Meniscus at a glance', ['Droplet', 'Outer third', 'Has blood supply. Can heal.', 'ok'], ['Ban', 'Inner part', 'No blood supply. Does not heal.', 'danger'], ['Anchor', 'Roots', 'Hold the meniscus in place', 'op'], ['Activity', 'Function', 'Load sharing and stability', 'info']),
+    cards('Meniscus at a glance', ['Droplet', 'Outer third', 'Has blood supply. Can heal.', 'ok'], ['Ban', 'Medial part', 'No blood supply. Does not heal.', 'danger'], ['Anchor', 'Roots', 'Hold the meniscus in place', 'op'], ['Activity', 'Function', 'Load sharing and stability', 'info']),
     dodont(['Preserve meniscus where it can heal', 'Check the root in a posterior tear', 'Think of extrusion as a sign'], ['Treat all tears alike', 'Expect regrown tissue to work like the original'])
   ],
   mistakes: [
@@ -254,7 +254,7 @@ export const scopyMeniscusAnatomy = pack({
       p('Surface fibres run randomly and are mostly type II collagen. Deeper, large type I bundles run around the meniscus like a hoop. Radial tie fibres, more abundant at the back, bind the bundles together (DeLee & Drez ch. 1).'),
       facts(
         ['Only the outer 25 to 30% of the lateral meniscus and about 30% of the medial meniscus has a blood supply, from a capillary network fed by the geniculate arteries.', 'DeLee & Drez ch. 1.'],
-        ['Nerve supply is also at the outer edge, mostly at the horns.', 'DeLee & Drez ch. 1.'],
+        ['Nerve supply is also at the lateral edge, mostly at the horns.', 'DeLee & Drez ch. 1.'],
         ['Tears in the vascular region can heal. Tears in the avascular region do not.', 'DeLee & Drez ch. 1.'],
         ['Meniscus “regrown” after peripheral resection is not normal tissue.', 'DeLee & Drez ch. 1.']
       ),
@@ -351,7 +351,7 @@ export const scopyCorners = pack({
       )
     ], more: [
       link('/topic/scopy-knee-view-guide', 'Popliteal hiatus pictures: the knee through the scope'),
-      fig('scopy-ins-lateral-all', '(A) Lateral aspect of the knee, layer 3. (B, C) The ALL on coronal T1-weighted MRI and (D) on a fat-suppressed PD image, where joint fluid is bright: a fibrous structure surrounded by fat, typically 1 to 3 mm thick, just in front of the femoral attachment of the LCL.', INS('1.71', '37')),
+      fig('scopy-ins-lateral-all', '(A) Lateral aspect of the knee, layer 3. (B, C) The ALL on coronal T1-weighted MRI and (D) on a fat-suppressed PD image, where joint fluid is bright: a fibrous structure surrounded by fat, typically 1 to 3 mm thick, just anterior to the femoral attachment of the LCL.', INS('1.71', '37')),
       p('The ALL lies in front of the LCL origin and controls internal rotation, mostly beyond 35°. A Segond fracture is an avulsion of the ALL. It is fully seen on 1.5 T MRI in only 11 to 72% of knees (Insall & Scott ch. 1).')
     ] },
     { id: 'mri', title: 'The corners on MRI', blocks: [

@@ -83,6 +83,13 @@ const CASES: [string, RegExp][] = [
   ['joint line restoration', /Revision TKR/],
   ['SAFE pathway', /Follow-up/],
   ['OSCE arthroplasty', /Cases: Think Like the Surgeon/],
+  // Day 5 morning: topics 81 to 95
+  ['camera white balance', /Arthroscopy Tower/],
+  ['scope sterilisation', /Arthroscopy Tower/],
+  ['bilateral TKR same day', /Both Joints/],
+  ['JAK inhibitor surgery', /Antirheumatic|Rheumatoid/],
+  ['TB knee arthroplasty', /Old Infection or TB/],
+  ['compartment syndrome arthroscopy', /Fluid, Pumps/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],

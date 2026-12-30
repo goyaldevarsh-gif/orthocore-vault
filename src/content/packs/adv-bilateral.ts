@@ -4,7 +4,7 @@ import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig,
 export const advBilateral = pack({
   id: 'adv-bilateral-guide', title: 'Both Joints: Together or Staged? Hip or Knee First?', place: 'commonAdvanced', updated: '2026-12-23',
   summary: 'Who may have both knees or both hips in one operation, who must wait, how long to wait, and which joint goes first when hip and knee are both bad',
-  aliases: ['bilateral TKR', 'bilateral TKA', 'simultaneous bilateral TKA', 'staged TKA', 'SBTKA', 'both knees together', 'bilateral THR', 'bilateral THA', 'both hips together', 'hip or knee first', 'interval between two TKR', 'second knee when'],
+  aliases: ['bilateral TKR same day', 'simultaneous bilateral TKR', 'bilateral THR same day', 'bilateral TKR', 'bilateral TKA', 'simultaneous bilateral TKA', 'staged TKA', 'SBTKA', 'both knees together', 'bilateral THR', 'bilateral THA', 'both hips together', 'hip or knee first', 'interval between two TKR', 'second knee when'],
   badges: ['568,000 patients pooled', 'Insall & Scott', 'Scott', 'Campbell'],
   basis: 'Boutros 2025 (42 studies, knees) · Ramezani 2022 and Muskus 2018 (hips) · Insall & Scott ch. 81 · Scott ch. 9 and 11 · Campbell ch. 3',
   tagline: 'One operation is quicker and cheaper. It also puts the whole load on the heart, lungs and blood in one morning. So the question is not the knees, it is the patient.',
