@@ -42,8 +42,8 @@ export const traumaWardEquipment = pack({
     ['Stockings bunched or wrinkled', 'Pressure bands on the skin.', 'Smooth them out before the patient gets up (MedlinePlus).']
   ],
   from: 'MedlinePlus patient instructions.',
-  refs: ['medlineplus-spirometer', 'medlineplus-drain', 'medlineplus-stockings', 'wcmiv2'],
-  verify: ['Patient instructions, not an ortho guideline. Drain figures are from WCMIV. The spirometer and stockings have no sourced photograph yet.', 'Balkan frame and pressure-relieving air mattress are not covered here because no opened source was found.'],
+  refs: ['medlineplus-spirometer', 'medlineplus-drain', 'medlineplus-stockings', 'wcmiv2', 'army-md0916'],
+  verify: ['Patient instructions, not an ortho guideline. Drain figures are from WCMIV. The spirometer and stockings have no sourced photograph yet.', 'Pressure-relieving air mattress is not covered here because no opened source was found. The Balkan frame part is from one military manual.'],
   parts: [
     { id: 'spirometer', title: 'Incentive spirometer (Triflow type)', refs: ['medlineplus-spirometer'], blocks: [
       how(
@@ -80,6 +80,15 @@ export const traumaWardEquipment = pack({
         ['Cloudy or foul drainage', 'Infection'],
         ['Output rising for more than 2 days, bulb will not stay flat, or output stops suddenly', 'Check the tube and the wound']
       ], ML('Closed suction drain with bulb'))
+    ] },
+    { id: 'frame', title: 'Balkan frame and trapeze', refs: ['army-md0916'], blocks: [
+      facts(
+        ['An orthopaedic bed is a standard hospital bed with a firm mattress. A slatted bedboard may go under the mattress for extra support.', 'US Army MD0916, Special Equipment.'],
+        ['It often needs an over-bed frame (Balkan frame) to take any traction or suspension set-up. The frame allows adjustable pulleys, slings, harnesses, clamps and other attachments.', 'US Army MD0916, Special Equipment.'],
+        ['The trapeze lets the patient pull up and lift the upper body off the bed. It makes bathing, linen changes, bedpan use and repositioning easier.', 'US Army MD0916, Special Equipment.']
+      ),
+      warn('Source to confirm: one military nursing manual, no figure and no set-up steps. Frame assembly and weights follow the maker manual and local protocol. Air mattress is not covered: no opened source.'),
+      link('/topic/trauma-traction-guide', 'Traction: skin, skeletal pins and tongs')
     ] },
     { id: 'stockings', title: 'Compression stockings', refs: ['medlineplus-stockings'], blocks: [
       how(

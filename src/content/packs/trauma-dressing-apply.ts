@@ -38,7 +38,7 @@ export const traumaDressingApply = pack({
     ['Changing a pouch too often', 'Irritates the skin.', 'Change only if it leaks or fails to stick (WCMIV ch. 4).']
   ],
   from: 'Wound Care Made Incredibly Visual! 2nd ed., chapter 4.',
-  refs: ['wcmiv2'],
+  refs: ['wcmiv2', 'stellenbosch-gips'],
   verify: ['Every number is the book figure and the book follows the US 2012 practice. Local protocol and product labels decide. The book gives no brand names, so Indian brands are not matched here.'],
   parts: [
     { id: 'which', title: 'Which one, and when', refs: ['wcmiv2'], blocks: [
@@ -91,6 +91,13 @@ export const traumaDressingApply = pack({
         ['Transparent film: overlap the wound by 2.5 to 5 cm, lay it without wrinkles, do not stretch it, press the edges down. Change every 3 to 5 days or when the seal is lost.', 'WCMIV ch. 4.']
       ),
       warn('No photographs for these three in the source. A figure will be added when a sourced one is found.')
+    ] },
+    { id: 'rjones', title: 'Robert Jones bandage (bulky compression)', refs: ['stellenbosch-gips'], blocks: [
+      facts(
+        ['A Robert Jones bandage is three alternating layers of cotton wool and crepe bandage. Plaster slabs may be added at the sides for more rigidity.', 'Stellenbosch University Orthopaedics, plaster basics.'],
+        ['Apply padding evenly to all fresh fractures and avoid hot water if slabs are added.', 'Stellenbosch University Orthopaedics, plaster basics.']
+      ),
+      warn('Source to confirm: the only human source found gives the layer plan in one line. A veterinary guide gives detailed steps but is for animals, so none are copied here. Local protocol decides the number of layers and the tension.')
     ] },
     { id: 'pouch', title: 'Wound pouch for heavy drainage: six steps', refs: ['wcmiv2'], blocks: [
       p('Wear a gown, a face shield or mask and goggles, in case the drainage splashes, and follow standard precautions.'),
