@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'drugs';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'drugs', title: 'Drug Library', icon: 'Pill' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'oncology' | 'drugs';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'oncology', title: 'Oncology', icon: 'Microscope' }, { id: 'drugs', title: 'Drug Library', icon: 'Pill' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -910,6 +910,60 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['opd-t-childhip', 'The child’s hip: DDH, Perthes, SCFE, septic arthritis', 'Age tells the diagnosis, what cannot wait, traps', 'opd-child-hip-emergencies-guide']
     ])
   ] }
+  ,{ id: 'onc-work', group: 'oncology', no: '01', title: 'Work-up and Staging', icon: 'Microscope', categories: [
+    cat('onc-work-core', 'Diagnose, biopsy and stage', [
+      ['onc-t-diagnose', 'Diagnosing a bone tumour: history, examination, work-up order', 'Red flags, tumour mimics, tests in order, sarcoma until proven otherwise', 'onc-diagnosing-guide'],
+      ['onc-t-finder', 'Most likely diagnosis from the X-ray: age, site, appearance', 'Age band and part of the bone lead to a short list', 'onc-xray-finder-guide'],
+      ['onc-t-biopsy', 'Biopsy of a bone tumour', 'Needle or open, the tract, what goes wrong', 'onc-biopsy-guide'],
+      ['onc-t-staging', 'Staging and grading: Enneking, TNM, FNCLCC, margins', 'What each stage changes in the operation', 'onc-staging-guide']
+    ])
+  ] },
+  { id: 'onc-benign', group: 'oncology', no: '02', title: 'Benign Bone Tumours', icon: 'Microscope', categories: [
+    cat('onc-benign-core', 'Bone-forming, cartilage, cystic and fibrous', [
+      ['onc-t-benign-a', 'Benign bone-forming and cartilage tumours', 'Osteoid osteoma, osteoblastoma, osteochondroma, enchondroma, chondroblastoma', 'onc-benign-forming-guide'],
+      ['onc-t-benign-b', 'Cystic and fibrous lesions of bone', 'Non-ossifying fibroma, bone cysts, fibrous dysplasia, LCH', 'onc-benign-cystic-guide']
+    ]),
+    cat('onc-gct-core', 'Giant cell tumour', [
+      ['onc-t-gct', 'Giant cell tumour of bone', 'Campanacci grade, curettage with adjuvant, denosumab, resection', 'onc-gct-guide']
+    ])
+  ] },
+  { id: 'onc-malig', group: 'oncology', no: '03', title: 'Malignant Bone Tumours', icon: 'Microscope', categories: [
+    cat('onc-malig-core', 'Primary and metastatic', [
+      ['onc-t-osteosarcoma', 'Osteosarcoma: management step by step', 'Work-up, biopsy, chemotherapy, resection, response, follow-up', 'onc-osteosarcoma-guide'],
+      ['onc-t-ewing', 'Ewing sarcoma: management step by step', 'Same order; radiotherapy as a local-control choice', 'onc-ewing-guide'],
+      ['onc-t-chondro', 'Chondrosarcoma and chordoma', 'Grade decides; surgery is the treatment', 'onc-chondrosarcoma-chordoma-guide'],
+      ['onc-t-marrow', 'Myeloma, lymphoma and plasmacytoma of bone', 'Recognise, test, who treats, what surgery is for', 'onc-myeloma-lymphoma-guide'],
+      ['onc-t-mets', 'Metastatic bone disease and pathological fracture', 'Unknown primary, Mirels, fixation choice, spine, radiotherapy', 'onc-metastases-guide']
+    ])
+  ] },
+  { id: 'onc-soft', group: 'oncology', no: '04', title: 'Soft Tissue Tumours and Treatment', icon: 'Microscope', categories: [
+    cat('onc-soft-core', 'Sarcoma, salvage and follow-up', [
+      ['onc-t-sts', 'Soft-tissue sarcoma and the unplanned excision', 'A lump to work up, MRI before biopsy, the “whoops” excision', 'onc-soft-tissue-guide'],
+      ['onc-t-salvage', 'Limb salvage, reconstruction and amputation', 'Margins, reconstruction choices, when to amputate', 'onc-limb-salvage-guide'],
+      ['onc-t-adjuvant', 'Chemotherapy, radiotherapy and follow-up basics', 'What the surgeon needs to know and when to refer', 'onc-adjuvant-followup-guide']
+    ])
+  ] }
+  ,{ id: 'opd-approach', group: 'opd', no: '02', title: 'OPD Approach by Symptom', icon: 'Stethoscope', categories: [
+    cat('opd-ap-lower', 'Lower limb pain', [
+      ['opd-t-ap-knee', 'The painful knee: approach', 'Age, swelling, locking; which page next', 'opd-ap-knee-guide'],
+      ['opd-t-ap-hip', 'Hip and groin pain: approach', 'C-sign, internal rotation, inside or outside the joint', 'opd-ap-hip-guide'],
+      ['opd-t-ap-foot', 'Heel, foot and ankle pain: approach', 'Where it hurts names the structure', 'opd-ap-foot-guide']
+    ]),
+    cat('opd-ap-upper', 'Upper limb pain', [
+      ['opd-t-ap-shoulder', 'The painful shoulder: approach', 'Six groups of shoulder pain and the page for each', 'opd-ap-shoulder-guide'],
+      ['opd-t-ap-elbow', 'Elbow pain: approach', 'Outer, inner, back, front', 'opd-ap-elbow-guide'],
+      ['opd-t-ap-wrist', 'Wrist and hand pain and numbness: approach', 'Corners of the wrist, CTS-6, trigger finger, de Quervain', 'opd-ap-wrist-hand-guide']
+    ]),
+    cat('opd-ap-general', 'Child, lump and many joints', [
+      ['opd-t-ap-child', 'The child with a deformity or a limp: approach', 'Normal limits, Blount, when to review', 'opd-ap-child-guide'],
+      ['opd-t-ap-lump', 'A lump or swelling: approach', 'Image first, biopsy rules, sarcoma until proved otherwise', 'opd-ap-lump-guide'],
+      ['opd-t-ap-joints', 'Many painful joints: approach', 'Pattern of joints and the page for each disease', 'opd-ap-joints-guide']
+    ]),
+    cat('opd-ap-hand', 'Hand', [
+      ['opd-t-dupuytren', 'Dupuytren’s contracture: stage, then choose', 'Needle, collagenase, fasciectomy, graft', 'opd-dupuytren-guide'],
+      ['opd-t-hand-inf', 'Hand infections: what needs draining', 'Deep spaces, bites, herpetic whitlow, safe position', 'opd-hand-infection-guide']
+    ])
+  ] }
   ,{ id: 'drug-pain', group: 'drugs', no: '01', title: 'Pain Drugs', icon: 'Pill', categories: [
     cat('drug-nsaid', 'Paracetamol and NSAIDs', [
       ['drug-t-nsaid', 'Paracetamol and NSAIDs: one card each', 'Paracetamol, ibuprofen, diclofenac, naproxen, aceclofenac, etoricoxib, celecoxib, ketorolac, indomethacin', 'drug-nsaid-guide']
@@ -948,7 +1002,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8, drugs: 9 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8, oncology: 9, drugs: 10 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }

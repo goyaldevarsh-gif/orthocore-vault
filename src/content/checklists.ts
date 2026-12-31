@@ -396,6 +396,19 @@ export const CHECKLISTS: Checklist[] = [
     refs: ['eo-ch114-pain', 'eo-ch11-joint-drugs', 'eo-ch3-metabolic', 'apley10-trauma-analgesia'],
     check: ['Each item restates a caution printed in Essential Orthopedics ch. 114, ch. 11, ch. 3 or Apley 10e. Pregnancy is not covered by the opened books. This list is not a full formulary check.']
   },
+  {
+    id: 'opd-red-flags', title: 'OPD red flags in any presentation', sub: 'Seven questions before you label a pain; from Apley ch. 9, 14, 17, 18, 21 and NICE NG59', joint: 'metabolic', area: 'general',
+    sections: [
+      { title: 'The pain', items: ['Night pain, or pain not eased by analgesia', 'Pain that persists after an injury', 'Pain out of proportion, or constant and getting worse'] },
+      { title: 'The patient', items: ['Fever, sweats, weight loss, or feeling unwell', 'Past cancer, earlier radiotherapy, or a family history of tumour', 'Diabetes, immunosuppression, steroids, or injection drug use'] },
+      { title: 'Nerves and spine', items: ['Progressive or severe weakness', 'Loss of bladder or bowel control, or numbness around the saddle area', 'Both legs or both arms affected, or clumsy hands and a changed gait'] },
+      { title: 'Injury and vessels', items: ['A fall or a blow: fracture, dislocation or tendon rupture asked about', 'Cold, pale or painful limb, or a swollen calf', 'A locked posterior shoulder or a snuffbox tender after a fall'] },
+      { title: 'Lump', items: ['A lump over 5 cm, deep, hard or growing', 'A swelling that appeared without injury and does not settle'] },
+      { title: 'Child', items: ['Limp with fever, pain or a stiff hip', 'A one-sided deformity, or a deformity that is worsening', 'Pain in the knee: hip examined'] },
+      { title: 'One hot joint', items: ['Hot, swollen, red joint with fever: aspirate before antibiotics'] }
+    ],
+    refs: ['apley10-ch9-tumours', 'apley10-opd-elbow', 'apley10-opd-foot', 'nice-ng59'], check: ['Items collect red flags named across the OPD approach pages (Apley ch. 9, 14, 17, 18, 21 and the NICE low back pain guideline NG59 on the linked back page). It routes; each flag has its own page. No new numbers.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));

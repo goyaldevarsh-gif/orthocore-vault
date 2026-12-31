@@ -5,7 +5,8 @@ import { Icon } from '../components/Icon';
 import { Highlight } from '../components/ui';
 import { REF_MAP } from '../content';
 import { getBackend } from '../lib/backend';
-import { AI_SYSTEM, buildAiContext, findPassages, type Passage } from '../lib/aiContext';
+import { checkCitations } from '../lib/aiCitations';
+import { AI_SYSTEM, buildAiContext, contextSourceLabels, findPassages, type Passage } from '../lib/aiContext';
 import { startTeam, useTeam } from '../lib/team';
 
 const EXAMPLES = ['When should a distal radius fracture be fixed in a patient under 65?', 'Hamstring or patellar tendon graft for ACL reconstruction?', 'What are the MRI signs of an ACL tear?'];
@@ -63,7 +64,11 @@ export function AiPage() {
       const b = await getBackend();
       aiCountOne();
       const r = b ? await b.askAI(question, AI_SYSTEM(context)) : { error: 'unavailable' };
-      if ('text' in r) answer = r.text; else error = r.error;
+      if ('text' in r) {
+        const c = checkCitations(r.text, contextSourceLabels(topics), context);
+        if (!c.text || c.checked === c.removed) error = 'The written answer could not be matched to OrthoCore sources, so it is not shown. The cited passages below are exact text from the app.';
+        else { answer = c.text; if (c.removed) answer += `\n\nNote: ${c.removed} statement${c.removed > 1 ? 's' : ''} without a matching OrthoCore source ${c.removed > 1 ? 'were' : 'was'} removed.`; }
+      } else error = r.error;
     }
     setTurns((t) => t.map((x) => (x.q === question && x.loading ? { ...x, loading: false, answer, error } : x)));
   };
