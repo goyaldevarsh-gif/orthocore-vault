@@ -330,6 +330,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-slab-up', 'Backslabs for the arm', 'U-slab, above-elbow, wrist slab', 'trauma-slab-upper-guide'],
       ['trauma-t-slab-low', 'Backslabs for the leg', 'Below-knee, above-knee, the Z-shape', 'trauma-slab-lower-guide'],
       ['trauma-t-orthoses', 'Orthoses and calipers: foot, AFO, KAFO, knee, hip', 'Parts, indications, which one and when', 'ortho-orthoses-guide'],
+      ['trauma-t-legcasts', 'Short leg, cylinder and hip spica casts: steps', 'Padding, layers, positions, pitfalls', 'ortho-leg-casts-guide'],
+      ['trauma-t-gutter', 'Ulnar gutter splint: steps', '4th and 5th metacarpal and finger fractures', 'ortho-ulnar-gutter-guide'],
       ['trauma-t-fullcast', 'Full casts and three-point moulding', 'Rolling, moulding, plaster or synthetic', 'trauma-full-cast-guide'],
       ['trauma-t-sling', 'Slings and limb elevation', 'Broad, elevation, collar and cuff, Bradford', 'trauma-sling-guide'],
       ['trauma-t-castcare', 'Cast care, constriction and removal', 'Tight cast, saw, rings, orthoses', 'trauma-cast-care-guide'],
@@ -467,7 +469,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('trauma-ward-map', 'Ward and Wound Map', [
       ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide'],
       ['trauma-t-dressapply', 'Applying a dressing step by step', 'Hydrocolloid, hydrogel, saline gauze, film, wound pouch; how often to change', 'trauma-dressing-apply-guide'],
-      ['trauma-t-wardequip', 'Ward equipment: spirometer, bulb drain, compression stockings', 'How to use, what to record, when to call', 'trauma-ward-equipment-guide']
+      ['trauma-t-wardequip', 'Ward equipment: spirometer, bulb drain, compression stockings', 'How to use, what to record, when to call', 'trauma-ward-equipment-guide'],
+      ['trauma-t-contact', 'Jelonet, magnesium sulphate paste, Oxoferin', 'What they are, how to use, warnings', 'ortho-contact-layers-guide']
     ]),
     cat('trauma-ward-wound', 'Debridement and Wound Wash', [
       ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']
