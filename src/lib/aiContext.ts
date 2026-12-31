@@ -62,6 +62,19 @@ export function buildAiContext(question: string, max = 2): { topics: Topic[]; co
   return { topics, context };
 }
 
+/** Short labels of every source whose text was sent to the model (used to verify the answer's citations). */
+export function contextSourceLabels(topics: Topic[]): string[] {
+  const ids = new Set<string>();
+  for (const t of topics) {
+    (t.refs ?? []).forEach((r) => ids.add(r));
+    for (const s of t.sections ?? []) {
+      (s.refs ?? []).forEach((r) => ids.add(r));
+      for (const b of [...s.quick, ...(s.detailed ?? [])]) if (b.t === 'rec') ids.add(b.ref);
+    }
+  }
+  return [...ids].map(refLabel);
+}
+
 export const AI_SYSTEM = (context: string) => `You are OrthoCore Expert AI, for orthopaedic surgeons and residents in India.
 Answer ONLY from the OrthoCore topic text below. Do not use outside knowledge.
 - If the answer is not in the text, say: "OrthoCore does not cover this yet." and stop.
