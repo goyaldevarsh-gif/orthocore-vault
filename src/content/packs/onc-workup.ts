@@ -273,6 +273,24 @@ export const oncXrayFinder = pack({
         ['Giant cell tumour, haemangioma, eosinophilic granuloma, metastases, chordoma, myeloma', 'Aneurysmal bone cyst, osteoid osteoma, osteoblastoma']
       ], 'Essential Orthopedics ch. 5, Table 5, p. 165.')
     ] },
+    { id: 'mcq', title: 'Exam one-liners: the sign and the diagnosis', refs: REFS, blocks: [
+      table('Classic signs', ['X-ray sign', 'Think of', 'Page'], [
+        ['Nidus, night pain relieved by NSAIDs', 'Osteoid osteoma', 'Benign forming'],
+        ['Popcorn or ring calcification', 'Cartilage tumour (enchondroma or chondrosarcoma)', 'Chondrosarcoma'],
+        ['Chicken-wire calcification, epiphysis, teenager', 'Chondroblastoma', 'Benign forming'],
+        ['Host bone flows into the lump', 'Osteochondroma', 'Benign forming'],
+        ['Fallen leaf in a clear cyst', 'Simple bone cyst', 'Cystic and fibrous'],
+        ['Fluid-fluid levels', 'Aneurysmal bone cyst (but exclude telangiectatic osteosarcoma)', 'Cystic and fibrous'],
+        ['Ground glass, shepherd’s crook', 'Fibrous dysplasia', 'Cystic and fibrous'],
+        ['Vertebra plana in a child', 'Langerhans cell histiocytosis', 'Cystic and fibrous'],
+        ['Eccentric lysis reaching the subchondral bone, age 20 to 45', 'Giant cell tumour', 'Giant cell tumour'],
+        ['Codman triangle, sunburst, metaphysis, teenager', 'Osteosarcoma', 'Osteosarcoma'],
+        ['Onion-skin, diaphysis, child with fever', 'Ewing sarcoma (or infection)', 'Ewing'],
+        ['Punched-out lesions, pepper-pot skull, older patient', 'Myeloma', 'Myeloma and lymphoma'],
+        ['Sclerotic deposits in an older man', 'Prostate metastasis', 'Metastases'],
+        ['Target sign on MRI', 'Schwannoma', 'Soft-tissue sarcoma']
+      ], 'Apley 10e ch. 9 (figures and text of each tumour).')
+    ] },
     { id: 'questions', title: 'Eight questions to ask of every film', refs: REFS, blocks: [
       facts(
         ['What is the age of the patient?', 'Apley ch. 9, Box 9.1.'],
