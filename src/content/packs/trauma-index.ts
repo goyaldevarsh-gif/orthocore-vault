@@ -18,6 +18,7 @@ import { traumaHipFracture, traumaHipDislocation } from './trauma-hip';
 import { traumaOtDiscipline } from './trauma-ot-discipline';
 import { traumaOtLandmarks } from './trauma-ot-landmarks';
 import { traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails } from './trauma-fixation';
+import { traumaDhsDcs, traumaPfnCompared, traumaCmnSteps, traumaPinsWires } from './trauma-implants';
 import { traumaWound } from './trauma-wound';
 import { traumaNonunion, traumaInfection, traumaMalunion, traumaCrps } from './trauma-complications';
 import { traumaVte } from './trauma-vte';
@@ -75,7 +76,7 @@ const BASE_TRAUMA_PACKS: Pack[] = [
   traumaApproachF,
   traumaOtDiscipline, traumaOtLandmarks,
   traumaApproachG,
-  traumaApproachH, traumaApproachI, traumaApproachJ, traumaApproachK, traumaApproachL, traumaApproachM, traumaApproachN, traumaApproachO, traumaApproachP, traumaApproachQ, traumaApproachR, traumaWound, traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails,
+  traumaApproachH, traumaApproachI, traumaApproachJ, traumaApproachK, traumaApproachL, traumaApproachM, traumaApproachN, traumaApproachO, traumaApproachP, traumaApproachQ, traumaApproachR, traumaWound, traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails, traumaDhsDcs, traumaPfnCompared, traumaCmnSteps, traumaPinsWires,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior,
   traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation,
   traumaForearmRing, traumaBothBones, traumaMonteggia,
