@@ -427,7 +427,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'trauma-spine', group: 'trauma', no: '06', title: 'Spine', icon: 'Bone', categories: [
     cat('trauma-spine-first', 'First Care and Cord Injury', [
-      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide']
+      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide'],
+      ['trauma-t-spine-ward', 'Spinal cord injury: first 72 hours and ward care', 'Complete or incomplete, spinal against neurogenic shock, steroids, skin, bladder, chest, clots, dysreflexia', 'trauma-spine-ward-guide']
     ]),
     cat('trauma-spine-cervical', 'Cervical Spine', [
       ['trauma-t-spine-cervical', 'Cervical spine: atlas, axis, facet dislocation', 'Reading the film, Levine, Anderson-D Alonzo, hangman, Allen-Ferguson', 'trauma-spine-cervical-guide']
@@ -894,6 +895,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ,{ id: 'opd-common', group: 'opd', no: '01', title: 'OPD Common Conditions', icon: 'Stethoscope', categories: [
     cat('opd-spine', 'Back, leg and neck pain', [
       ['opd-t-back', 'Low back pain, sciatica and walking leg pain', 'Red flags, root, NICE do-nots, disc against stenosis', 'opd-back-leg-pain-guide'],
+      ['opd-t-ces', 'Cauda equina syndrome: recognise, scan now, decompress', 'Five features, saddle and anal tone, emergency MRI, large central disc', 'opd-cauda-equina-guide'],
+      ['opd-t-listhesis', 'Spondylolysis and spondylolisthesis: type, grade, rest or fuse', 'Wiltse type, Meyerding, slip angle, child against adult, when to fuse', 'opd-spondylolisthesis-guide'],
+      ['opd-t-scoliosis', 'Scoliosis: postural or structural, Adams, Cobb, brace or fuse', 'Examine step by step, Risser, 20 to 30 degrees brace, over 50 surgery', 'opd-scoliosis-guide'],
       ['opd-t-neck', 'Neck and arm pain: radiculopathy or myelopathy', 'Root table, myelopathic hand, who needs decompression', 'opd-neck-arm-pain-guide']
     ]),
     cat('opd-shoulder', 'Shoulder', [

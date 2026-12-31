@@ -10,6 +10,10 @@ import { TOPIC_MAP, isVisibleTopic } from './index';
 export interface Related { calc?: string[]; finder?: string[]; pathway?: string[]; topic?: string[] }
 
 export const RELATED: Record<string, Related> = {
+  'opd-cauda-equina-guide': { topic: ['opd-back-leg-pain-guide', 'trauma-spine-first-guide', 'trauma-spine-ward-guide', 'rad-lumbar-spine-guide'] },
+  'opd-spondylolisthesis-guide': { calc: ['rad-meyerding'], topic: ['rad-lumbar-spine-guide', 'opd-back-leg-pain-guide', 'opd-cauda-equina-guide'] },
+  'opd-scoliosis-guide': { topic: ['rad-lumbar-spine-guide', 'opd-back-leg-pain-guide', 'opd-spondylolisthesis-guide'] },
+  'trauma-spine-ward-guide': { calc: ['asia'], topic: ['trauma-spine-first-guide', 'pressure-ulcers', 'vte-prophylaxis', 'opd-cauda-equina-guide'] },
   'primary-survey': { calc: ['c-spine', 'asia', 'gustilo'], topic: ['pelvic-ring-injury', 'open-fracture-management'] },
   'open-fracture-management': { calc: ['gustilo', 'mess'], topic: ['wound-dressings', 'npwt', 'tibial-shaft-fracture'] },
   'compartment-syndrome': { calc: ['compartment'], topic: ['tibial-shaft-fracture', 'forearm-shaft-fracture'] },
