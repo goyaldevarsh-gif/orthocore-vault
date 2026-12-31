@@ -1,5 +1,9 @@
-import { facts, how, link, p, pack, quickFig, table, warn, dodont, sequence } from './kit';
+import { facts, fig, how, link, p, pack, quickFig, table, warn, dodont, sequence } from './kit';
 import { MCRAE_FIG } from '../courtesy';
+
+const AOC = (what: string, sec: string) => `Courtesy: AO Foundation. AO Surgery Reference, ${sec}, ${what}. Copyright by AO Foundation, Switzerland. Used with credit; page opened 31 Dec 2026.`;
+const CYL = (w: string) => AOC(w, 'Pediatric trauma, Proximal tibia, Basic technique: cylinder cast');
+const SPI = (w: string) => AOC(w, 'Pediatric trauma, Femoral shaft, Basic technique: spica casting');
 
 export const traumaLegCasts = pack({
   id: 'ortho-leg-casts-guide', title: 'Short Leg, Cylinder and Hip Spica Casts: Steps', place: 'traumaCasts', updated: '2026-12-31',
@@ -41,7 +45,7 @@ export const traumaLegCasts = pack({
   ],
   from: 'MSD Manual; AO Surgery Reference; McRae 4e figures.',
   refs: ['merck-short-leg', 'ao-cylinder-cast', 'ao-spica', 'stellenbosch-gips', 'mcrae4-ch4'],
-  verify: ['Source to confirm: web sources opened 31 Dec 2026, no textbook source. The walking heel is not described in any source: the MSD page says only that a short cast needs a walking heel and extra material to bear weight, so no heel steps are written.', 'The figure on this page shows a below-knee cast in five steps (McRae 21.22), not the cylinder or spica itself. AO pictures were not reused.'],
+  verify: ['Source to confirm: web sources opened 31 Dec 2026, no textbook source. The walking heel is not described in any source: the MSD page says only that a short cast needs a walking heel and extra material to bear weight, so no heel steps are written.', 'Cylinder and spica pictures are from the AO Surgery Reference, credited on each figure. The short-leg figure is McRae 21.22 (below-knee cast).'],
   parts: [
     { id: 'which', title: 'Which cast, and when', refs: ['merck-short-leg', 'ao-cylinder-cast', 'ao-spica'], blocks: [
       table('Pick the cast', ['Cast', 'Used for', 'Source'], [
@@ -83,6 +87,11 @@ export const traumaLegCasts = pack({
         ['Casting', 'Knee at 20 to 30° flexion. First layer down to the malleoli, 50% overlap. Add layers until stable. Avoid sharp edges.', 'AO Surgery Reference.'],
         ['Finish', 'Fold the stockinette and padding over the lower edge before the final layer. Check toe colour and capillary refill.', 'AO Surgery Reference.']
       ),
+      fig('ao-cyl-padding', 'Cylinder cast: stockinette and padding on, an assistant holds the ankle and the knee is supported, padding thickest at the free edges.', CYL('padding step')),
+      fig('ao-cyl-casting', 'Casting layers are rolled on with 50% overlap while the assistant holds the toes with the knee slightly flexed.', CYL('casting step')),
+      fig('ao-cyl-fold', 'Before the last layer, the stockinette and padding are folded over the lower edge.', CYL('edge step')),
+      fig('ao-cyl-check', 'Hold the position until it sets; check toe colour and refill.', CYL('final check')),
+      fig('ao-cyl-final', 'The finished cylinder cast: from just below the groin to the malleoli.', CYL('finished cast')),
       facts(
         ['Do not immobilise the leg in hyperextension: it strains the ACL and can cause pre-patellar skin necrosis.', 'AO Surgery Reference.'],
         ['Tell the carer: elevate the foot to heart level, check daily for swelling, discolouration and toe circulation, report skin irritation or a soiled cast, keep the padding dry and put nothing between cast and skin.', 'AO Surgery Reference.']
@@ -102,6 +111,12 @@ export const traumaLegCasts = pack({
         ['After it sets', 'Lift the child off, take out the towel and back support, trim the edges to allow flexion of the other hip and perineal access. Optional waterproof tape on the perineal edge.', 'AO Surgery Reference.'],
         ['Too tight', 'If the belly part is tight, split it down the side and spread it open, or remove and reapply.', 'AO Surgery Reference.']
       ),
+      fig('ao-spica-towel', 'A folded towel over the abdomen gives breathing space; the tail stays toward the neck so it can be pulled out.', SPI('creating breathing space')),
+      fig('ao-spica-padding', 'Padding applied wider on the body and narrower on the leg.', SPI('application of padding')),
+      fig('ao-spica-layer', 'The first layer joins leg and body in a figure of eight; the cast ends above the ankle so pulses and foot movement can be checked.', SPI('first cast layer')),
+      fig('ao-spica-types', 'Single-leg and two-leg spica.', SPI('single-leg and two-leg spica')),
+      fig('ao-spica-15', 'One-and-a-half and two-leg spica; the other leg is included to the knee or ankle.', SPI('one-and-a-half and two-leg spica')),
+      fig('ao-spica-flex90', 'Do not flex the hip and knee beyond 90°: this raises the risk of compartment syndrome.', SPI('avoid flexion beyond 90 degrees')),
       facts(
         ['One-and-a-half or two-leg spica: extend the other leg cast to knee or ankle, add reinforcing slabs across the hips, optional bar between the legs.', 'AO Surgery Reference.'],
         ['Keep hip and knee flexion below 90°, because extreme flexion raises the risk of compartment syndrome. Avoid hard force and hard pressure while holding the reduction.', 'AO Surgery Reference.'],
