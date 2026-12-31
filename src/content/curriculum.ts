@@ -24,6 +24,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
       ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy', 'knee-anatomy-guide'],
       ['knee-biomechanics', 'Knee biomechanics and kinematics', '', 'knee-biomechanics-guide'],
+      ['knee-extensor-patella', 'Extensor mechanism and the patella', 'Role of the patella, moment arm, forces, tracking and patellofemoral problems', 'knee-extensor-patella-guide'],
       ['knee-examination', 'Knee examination', 'Clinical and functional assessment', 'knee-examination-guide'],
       ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements', 'knee-xray-guide'],
       ['knee-oa', 'Knee OA', 'Cartilage degeneration, pathophysiology and deformity', 'knee-osteoarthritis'],
@@ -426,7 +427,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'trauma-spine', group: 'trauma', no: '06', title: 'Spine', icon: 'Bone', categories: [
     cat('trauma-spine-first', 'First Care and Cord Injury', [
-      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide']
+      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide'],
+      ['trauma-t-spine-ward', 'Spinal cord injury: first 72 hours and ward care', 'Complete or incomplete, spinal against neurogenic shock, steroids, skin, bladder, chest, clots, dysreflexia', 'trauma-spine-ward-guide']
     ]),
     cat('trauma-spine-cervical', 'Cervical Spine', [
       ['trauma-t-spine-cervical', 'Cervical spine: atlas, axis, facet dislocation', 'Reading the film, Levine, Anderson-D Alonzo, hangman, Allen-Ferguson', 'trauma-spine-cervical-guide']
@@ -643,7 +645,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-bankart', 'Anterior stabilisation (Bankart)', 'External rotation limits by week', 'rehab-path-bankart-guide'],
       ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
       ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide'],
-      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide']
+      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide'],
+      ['rehab-t-hand-wrist', 'Hand and wrist rehabilitation', 'Position of safety, splints, fracture weeks, flexor tendon protocol', 'rehab-hand-wrist-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
@@ -667,7 +670,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-fx-femoral-shaft', 'Femoral shaft fracture', 'Load by pattern, physiotherapy from 2 weeks', 'rehab-fx-femoral-shaft-guide'],
       ['rehab-t-fx-tibial-plateau', 'Tibial plateau fracture', 'Hinged brace, non-weight-bearing', 'rehab-fx-tibial-plateau-guide'],
       ['rehab-t-fx-tibial-shaft', 'Tibial shaft fracture', 'Nail or plate, cast plan', 'rehab-fx-tibial-shaft-guide'],
-      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide']
+      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide'],
+      ['rehab-t-fx-arm-shaft', 'Humeral shaft and forearm shaft fractures', 'Brace, nerve check, free movement, lifting limit', 'rehab-fx-arm-shaft-guide'],
+      ['rehab-t-fx-pelvis-spine', 'Pelvis, acetabulum and spine fractures', 'Protected weight-bearing, clot prevention, trunk control', 'rehab-fx-pelvis-spine-guide']
     ])
   ] },
   { id: 'rehab-aids', group: 'rehab', no: '04', title: 'Aids and Bedridden Care', icon: 'Stethoscope', categories: [
@@ -677,6 +682,12 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('rehab-aids-bed', 'Bed care and pressure injury', [
       ['rehab-t-bedridden', 'Caring for a bedridden patient', 'Turning, mattress, skin checks, when to refer', 'rehab-bedridden-guide']
+    ])
+  ] },
+  { id: 'rehab-amputation', group: 'rehab', no: '05', title: 'Amputation and Prosthesis', icon: 'Bone', categories: [
+    cat('rehab-amputation-core', 'Amputation and the stump', [
+      ['rehab-t-amputation-level', 'Amputation: level, flaps and stump closure', 'Three Ds, blood-flow checks, level, steps of a clean stump', 'rehab-amputation-level-guide'],
+      ['rehab-t-amputation-care', 'After amputation: stump care, prosthesis, phantom pain', 'Dressing, early prosthesis, pain, complications', 'rehab-amputation-care-guide']
     ])
   ] },
   { id: 'mbd-bone', group: 'metabolic', no: '01', title: 'Bone Biology and Investigation', icon: 'Bone', categories: [
@@ -887,6 +898,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ,{ id: 'opd-common', group: 'opd', no: '01', title: 'OPD Common Conditions', icon: 'Stethoscope', categories: [
     cat('opd-spine', 'Back, leg and neck pain', [
       ['opd-t-back', 'Low back pain, sciatica and walking leg pain', 'Red flags, root, NICE do-nots, disc against stenosis', 'opd-back-leg-pain-guide'],
+      ['opd-t-ces', 'Cauda equina syndrome: recognise, scan now, decompress', 'Five features, saddle and anal tone, emergency MRI, large central disc', 'opd-cauda-equina-guide'],
+      ['opd-t-listhesis', 'Spondylolysis and spondylolisthesis: type, grade, rest or fuse', 'Wiltse type, Meyerding, slip angle, child against adult, when to fuse', 'opd-spondylolisthesis-guide'],
+      ['opd-t-scoliosis', 'Scoliosis: postural or structural, Adams, Cobb, brace or fuse', 'Examine step by step, Risser, 20 to 30 degrees brace, over 50 surgery', 'opd-scoliosis-guide'],
       ['opd-t-neck', 'Neck and arm pain: radiculopathy or myelopathy', 'Root table, myelopathic hand, who needs decompression', 'opd-neck-arm-pain-guide']
     ]),
     cat('opd-shoulder', 'Shoulder', [

@@ -35,5 +35,11 @@ export const REHAB_REFS: Reference[] = [
   { id: 'who-wheelchair-2008', short: 'WHO manual wheelchair guidelines 2008', kind: 'guideline', year: 2008,
     citation: 'World Health Organization. Guidelines on the provision of manual wheelchairs in less resourced settings. Geneva: WHO; 2008.', url: 'https://www.who.int/publications/i/item/9789241547482' },
   { id: 'hoppenfeld-gait', short: 'Hoppenfeld, examination of gait', kind: 'textbook', year: 1976,
-    citation: 'Hoppenfeld S. Physical Examination of the Spine and Extremities. Examination of gait, pp. 134\u2013141, with the muscle grading chart in each region chapter.' }
+    citation: 'Hoppenfeld S. Physical Examination of the Spine and Extremities. Examination of gait, pp. 134\u2013141, with the muscle grading chart in each region chapter.' },
+  { id: 'apley10-ch12-amputation', short: 'Apley 10e, ch. 12 (amputations)', kind: 'textbook', year: 2018,
+    citation: 'Amputations. In: Solomon L, Warwick D, Nayagam S, eds. Apley & Solomon\u2019s System of Orthopaedics and Trauma. 10th ed. Boca Raton: CRC Press; 2018: chapter 12, pp. 340\u2013343.' },
+  { id: 'eo-ch112-amputation', short: 'Varshney, Essential Orthopedics (2016), ch. 112 (amputations and rehabilitation)', kind: 'textbook', year: 2016,
+    citation: 'Pavan S. Amputations and rehabilitation. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 112, pp. 1791\u20131808.' },
+  { id: 'eo-ch111-tendon', short: 'Varshney, Essential Orthopedics (2016), ch. 111 (tendon injuries of the hand)', kind: 'textbook', year: 2016,
+    citation: 'Tendon injuries of hand and management. In: Varshney MK, ed. Essential Orthopedics (Principles and Practice). New Delhi: Jaypee; 2016: chapter 111.' },
 ];
