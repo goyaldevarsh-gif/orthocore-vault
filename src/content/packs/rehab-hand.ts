@@ -1,6 +1,6 @@
 import { MCRAE_FIG } from '../courtesy';
 import type { Pack } from './kit';
-import { fig } from './kit';
+import { fig, ifthen } from './kit';
 import { mk } from './rehab-pathology';
 
 const EO111 = (fig: string, page: string) => `Courtesy: Varshney MK (ed). Essential Orthopedics (Principles and Practice), 2 vols (Jaypee, 2016), chapter 111 (Tendon injuries of hand and management), ${fig}, p. ${page}.`;
@@ -63,6 +63,14 @@ export const REHAB_HAND_PACKS: Pack[] = [
     ] },
     facts: [['Tendon loses its tensile strength in the first 2 weeks and its gliding function by 10 days after repair.', 'Essential Orthopedics ch. 111, observations from the Kleinert regime.'], ['Combined MCP flexion with wrist extension puts the least tension on the repair.', 'Essential Orthopedics ch. 111.']],
     extra: [
+      ifthen('Which one, and when', [
+        ['Simple stable finger fracture or finger joint dislocation', 'Buddy strapping with gauze between the fingers.', 'McRae ch. 13.'],
+        ['Mallet finger or tuft fracture', 'Mallet splint; keep the DIP joint straight at tape change.', 'McRae ch. 13.'],
+        ['Unstable phalangeal or reduced metacarpal fracture', 'Malleable splint or volar slab in the position of safety, 3 weeks.', 'McRae ch. 13.'],
+        ['Thumb metacarpal base (Bennett) fracture', 'Thumb slab or cast, 6 weeks if minimally displaced.', 'McRae ch. 13.'],
+        ['Suspected scaphoid fracture', 'Wrist splint for comfort, clinic in 1 week.', 'McRae ch. 12.'],
+        ['Flexor tendon repair', 'Dorsal blocking splint then the surgeon\u2019s protocol (Indiana example below).', 'Essential Orthopedics ch. 111.']
+      ], 'McRae ch. 12 and 13; Essential Orthopedics ch. 111.'),
       fig('rh-hand-indiana', 'Indiana protocol for flexor tendon repair, as printed in the chapter.', EO111('Table 1', '1786')),
       fig('rh-hand-splints', 'Splints after flexor tendon repair: zone 1 to 4 injury (top two) and zone 5 injury only (bottom).', EO111('Fig. 16', '1786')),
       fig('rh-hand-malleable', 'Malleable splint: size it on the uninjured hand; the bend sits at the distal palmar crease.', MCRAE_FIG(13, 'Hand', '13.12', '272'))

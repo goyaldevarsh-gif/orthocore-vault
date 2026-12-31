@@ -55,7 +55,7 @@ export const rehabAmputationLevel: Pack = pack({
   parts: [
     { id: 'why', title: 'Why amputate, and how to choose', blocks: [
       quickFig('am-sites', 'The traditional sites of election in the arm and leg, with the lengths the book gives. The scar is made terminal because these are non-end-bearing stumps.', APLEY_FIG('12.20', '341')),
-      ifthen('If this, then this', [
+      ifthen('Which one, and when: level and flap', [
         ['Dead (peripheral vascular disease, burns, frostbite, severe trauma)', 'Amputate through healthy, perfused tissue. In the leg use the site of election below the most distal palpable pulse and check the level with blood-flow tests.', `${A} ${E}`],
         ['Dangerous (tumour, lethal infection, crush)', 'Remove the disease first. For tumour, amputation or limb salvage depends on the margins you can reach. Crush injury can cause kidney failure when pressure is released.', `${A} Dangerous disorders.`],
         ['Damned nuisance (pain, gross deformity, recurrent sepsis, severe loss of function)', 'The limb is worse than no limb. Discuss with the patient and prosthetist before you decide. Deformity with loss of sensation in the leg usually ends in pressure ulcers.', `${A} Damned nuisance.`],
