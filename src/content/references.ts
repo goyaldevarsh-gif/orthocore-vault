@@ -1395,6 +1395,22 @@ export const REFERENCES: Reference[] = [
     url: 'https://doi.org/10.1016/j.jor.2024.08.002'
   },
   {
+    id: 'insall-6e-ch12', short: 'Insall & Scott, ch. 12', kind: 'textbook', year: 2018,
+    citation: 'Petchprapa CN. Imaging of the extensor mechanism. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 12.'
+  },
+  {
+    id: 'insall-6e-ch18', short: 'Insall & Scott, ch. 18', kind: 'textbook', year: 2018,
+    citation: 'Grieco T. In vivo kinematics of the patellofemoral joint. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 18.'
+  },
+  {
+    id: 'insall-6e-ch70', short: 'Insall & Scott, ch. 70', kind: 'textbook', year: 2018,
+    citation: 'Cancienne JM, Gwathmey FW Jr, Diduch DR. Quadriceps and patellar tendon disruption. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 70.'
+  },
+  {
+    id: 'insall-6e-ch110', short: 'Insall & Scott, ch. 110', kind: 'textbook', year: 2018,
+    citation: 'Liporace FA, Langford JR, Yoon RS, Haidukewych GJ. Fractures of the patella. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 110.'
+  },
+  {
     id: 'insall-6e-ch20', short: 'Insall & Scott, ch. 20', kind: 'textbook', year: 2018,
     citation: 'Contact Mechanics of the Human Knee. Sharma A, Komistek RD. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 20.'
   },

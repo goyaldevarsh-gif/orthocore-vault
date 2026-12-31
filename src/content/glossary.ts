@@ -258,6 +258,10 @@ export const TERMS: Term[] = [
   T('ASIA', 'American Spinal Injury Association (neurological grading of spinal cord injury)'), T('ABI', 'ankle-brachial index (ankle blood pressure divided by arm blood pressure)'), T('ABPI', 'ankle-brachial pressure index'),
   T('CTS', 'carpal tunnel syndrome'), T('ARCO', 'Association Research Circulation Osseous (staging of hip avascular necrosis)'), T('ICM', 'International Consensus Meeting (on musculoskeletal infection)'),
   T('MSIS', 'Musculoskeletal Infection Society'), T('EBJIS', 'European Bone and Joint Infection Society'), T('NJR', 'National Joint Registry (UK)'), T('ODEP', 'Orthopaedic Data Evaluation Panel (UK implant rating)'),
+  T('myodesis', 'sewing the cut muscle to the bone (through drill-holes) so it works and does not retract'), T('myoplasty', 'sewing opposing muscle groups and fascia together over the bone end'),
+  T('osteoplasty', 'sealing the cut bone-end marrow cavity with periosteum or a bone bridge to make an end-bearing stump'), T('disarticulation', 'removing a limb through a joint instead of through bone'),
+  T('TcPO2', 'transcutaneous oxygen pressure: oxygen measured through the skin to predict wound healing'), T('ischaemic index', 'pressure at the level of the planned amputation divided by the arm systolic pressure'),
+  T('transtibial', 'through the tibia, below the knee'), T('transfemoral', 'through the femur, above the knee'), T('plantigrade', 'with the sole flat on the ground'), T('neuroma', 'a painful lump of nerve tissue that forms at a cut nerve end'),
   // Organisations and guidelines
   T('AAOS', 'American Academy of Orthopaedic Surgeons'), T('AAHKS', 'American Association of Hip and Knee Surgeons'), T('AANA', 'Arthroscopy Association of North America'), T('ESSKA', 'European Society for Sports Traumatology, Knee Surgery and Arthroscopy'),
   T('ISAKOS', 'International Society of Arthroscopy, Knee Surgery and Orthopaedic Sports Medicine'), T('NICE', 'National Institute for Health and Care Excellence (UK)'), T('BOA', 'British Orthopaedic Association'), T('BOAST', 'British Orthopaedic Association Standard for Trauma'),

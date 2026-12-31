@@ -93,6 +93,41 @@ export function wearRate(v: Values): CalcResult | null {
   };
 }
 
+
+// ---------------------------------------------------------------- Hip AVN: size, place and option
+export function avnDecision(v: Values): CalcResult | null {
+  if (!allSet(v, ['aStage', 'aPain', 'aJic'])) return null;
+  const stage = v.aStage as number, pain = !!v.aPain, jic = v.aJic as number;
+  const ap = v.aAp, lat = v.aLat;
+  const cna = ap !== undefined && lat !== undefined ? ap + lat : undefined;
+  const lines: string[] = [];
+  const jicName = ['', 'A (medial third or less)', 'B (medial two-thirds or less)', 'C1 (more than two-thirds, inside the edge)', 'C2 (reaches or crosses the acetabular edge)'][jic];
+  lines.push(`Place (JIC): type ${jicName}. Types C1 and C2 are the big, load-bearing lesions.`);
+  let risk = '';
+  if (cna !== undefined) {
+    risk = cna < 190 ? 'low' : cna <= 240 ? 'moderate' : 'high';
+    lines.push(`Size (Kerboul): ${ap}° + ${lat}° = ${cna}°. ${risk[0].toUpperCase() + risk.slice(1)} risk of collapse (under 190° low, 190° to 240° moderate, over 240° high).`);
+  } else lines.push('Size (Kerboul): enter the arc on the AP and the lateral view to get the combined angle.');
+  const big = jic >= 3 || (cna !== undefined && cna > 240);
+  if (big) lines.push('Poor ground for a joint-saving operation (a combined angle over 240° is a poor prognostic factor in Varshney). Tell the patient this before you operate.');
+  let headline: string, tone: 'ok' | 'warn' | 'op';
+  if (stage === 5) { headline = 'Stage IV: total hip replacement'; tone = 'op'; lines.push('Both sides of the joint are worn. A joint-saving operation no longer helps.'); }
+  else if (stage >= 3) {
+    headline = `Stage ${stage === 3 ? 'IIIA' : 'IIIB'}: replacement is favoured over joint saving`; tone = 'op';
+    lines.push('ARCO/AAOS 2026: weak recommendation, very low evidence. If the patient is likely to live more than 25 years, decide together.');
+    if (stage === 4) lines.push('Collapse of more than 2 mm is also a poor prognostic factor for saving the head (Varshney).');
+  } else if (!pain) {
+    headline = big ? 'No pain, big lesion: discuss a small operation' : 'No pain, small lesion: watch and treat the cause'; tone = big ? 'warn' : 'ok';
+    lines.push(big ? 'Large lesions under the load often collapse (Apley: over 60%, usually within 3 years). Scan the other hip too.' : 'Small lesions away from the load may never collapse. Review with X-ray and MRI.');
+  } else {
+    headline = 'Pain before collapse: core decompression or vascularised fibular graft'; tone = 'warn';
+    lines.push('ARCO/AAOS 2026: weak recommendation, low or very low evidence. Osteotomy is also named by the guideline. Do not add a non-vascularised fibula to core decompression.');
+    if (big) lines.push('With a big lesion, plan for the chance that the head collapses anyway, and talk about replacement.');
+  }
+  lines.push('Always add: scan the other hip, remove the cause (steroid, alcohol), and check for a crack on CT or MRI if the pain changes.');
+  return { value: `Stage ${['', 'I', 'II', 'IIIA', 'IIIB', 'IV'][stage]}`, headline, tone, lines };
+}
+
 export const JOINT_CALCULATORS: Calculator[] = [
   {
     id: 'ebjis-2021', title: 'EBJIS 2021: is it infected?', sub: 'Unlikely, likely or confirmed joint infection', group: 'infection', topic: 'pji-diagnosis-guide',
@@ -150,5 +185,18 @@ export const JOINT_CALCULATORS: Calculator[] = [
     compute: wearRate, refs: ['campbell-2021-ch3'],
     check: ['The 0.1 mm per year limit is the “generally accepted osteolysis threshold” in Campbell (2021) ch. 3, p. 198. The film correction is simple scaling by head size.', 'Hand measurement on plain films is rough. Both films must have the same view and similar magnification.'],
     caveat: 'A trend over several films is worth more than one result.'
+  },
+  {
+    id: 'avn-decision', title: 'Hip AVN: which option?', sub: 'ARCO stage, JIC place and Kerboul size, then the option', group: 'hip', topic: 'hip-avn',
+    fields: [
+      { id: 'aStage', kind: 'choice', label: 'ARCO 2019 stage', options: [{ label: 'I: X-ray normal, MRI positive', value: 1 }, { label: 'II: X-ray changes, no crack', value: 2 }, { label: 'IIIA: crack or collapse, 2 mm or less', value: 3 }, { label: 'IIIB: collapse over 2 mm', value: 4 }, { label: 'IV: arthritis', value: 5 }] },
+      { id: 'aPain', kind: 'yesno', label: 'Pain from this hip' },
+      { id: 'aJic', kind: 'choice', label: 'Place of the lesion (JIC type, on AP X-ray or MRI)', options: [{ label: 'A: medial third or less of the weight-bearing part', value: 1 }, { label: 'B: medial two-thirds or less', value: 2 }, { label: 'C1: more than two-thirds, not reaching the edge', value: 3 }, { label: 'C2: reaches the acetabular edge', value: 4 }] },
+      { id: 'aAp', kind: 'number', label: 'Kerboul: arc of necrosis on the AP view (optional)', unit: '°' },
+      { id: 'aLat', kind: 'number', label: 'Kerboul: arc of necrosis on the lateral view (optional)', unit: '°' }
+    ],
+    compute: avnDecision, refs: ['arco-aaos-onfh-2026', 'varshney-2016', 'apley10-ch6'],
+    check: ['Stage and options follow the ARCO/AAOS 2026 recommendations already on the hip AVN page. Kerboul bands (190°/240°), JIC types and poor prognostic factors read in Varshney, Essential Orthopedics, ch. 6, pp. 271 to 276.', 'Books quote other Kerboul cut-offs for the original X-ray method (160° and 200°) and higher numbers for MRI. Use the same method each time.', 'Which osteotomy suits which JIC type was not found in the sources opened, so the tool does not decide it.'],
+    caveat: 'A guide for discussion. The guideline evidence for every joint-saving option is weak.'
   }
 ];
