@@ -62,7 +62,7 @@ export const scopyMriRead = pack({
   parts: [
     { id: 'first', title: 'What to check first', blocks: [
       p('Before you look for a lesion, decide which sequence you have. T1 images show fat bright and fluid dark. Fluid-sensitive images show fluid bright. Fat suppression makes fluid and oedema stand out.'),
-      quickFig('scopy-ins-mri-normal-menisci', 'Normal medial and lateral menisci. (A) Sagittal fat-suppressed PD through the mid-medial meniscus: triangular shape, uniform low signal, posterior horn bigger than the anterior horn. (B) The lateral meniscus: the anterior and posterior horns are similar in size, with the popliteal tendon behind the tibia. (C) A thin coronal image.', INS('1.26', '14')),
+      quickFig('scopy-ins-mri-normal-menisci', 'Normal medial and lateral menisci. (A) Sagittal fat-suppressed PD through the mid-medial meniscus: triangular shape, uniform low signal, posterior horn bigger than the anterior horn. (B) The lateral meniscus: the anterior and posterior horns are similar in size, with the popliteal tendon posterior to the tibia. (C) A thin coronal image.', INS('1.26', '14')),
       facts(
         ['Knee MRI is done in all three planes, with fat suppression in at least one. Slices are 3 to 4 mm on usual spin-echo protocols.', 'MRI for Orthopaedic Surgeons ch. 8.'],
         ['Check the T1 images when a T2 finding is unclear. T1 gives more anatomic detail.', 'MRI for Orthopaedic Surgeons ch. 3.']
@@ -104,7 +104,7 @@ export const scopyMriRead = pack({
       fig('freitas-knee-sagittal-cruciates', 'A labelled normal sagittal slice. Find the ACL and PCL, the patellar ligament and the patellar cartilage in front, and the medial intercondylar tubercle of the tibia.', FRK(13)),
       fig('freitas-knee-coronal-cruciates-collaterals', 'A labelled normal coronal slice. The ACL and PCL meet in the notch (the ACL on the lateral side of the PCL). Also labelled: both menisci, the tibial collateral ligament, the pes anserinus and the articular cartilage.', FRK(68)),
       fig('freitas-knee-axial-cruciates-corner', 'A labelled normal axial slice at the level of the cruciates, with the patellar ligament and fat pad in front and the popliteal vessels and nerves behind.', FRK(41)),
-      p('The ACL runs obliquely and is lateral to the PCL on the coronal image. The PCL is uniformly low signal and sharply curved. Low-signal tendons and fat in front of the joint are easy to identify.'),
+      p('The ACL runs obliquely and is lateral to the PCL on the coronal image. The PCL is uniformly low signal and sharply curved. Low-signal tendons and fat anterior to the joint are easy to identify.'),
       fig('scopy-ins-mri-normal-cruciates', 'Normal ACL (A) and PCL (B) on sagittal MRI, with the low-signal patellar (C) and quadriceps (D) tendons and the high-signal fat pad (asterisk). Coronal view: the ACL (a) lateral to the PCL (p), the low-signal MCL (m), the LCL (L) and a small tear in the medial meniscus (arrow).', INS('1.51', '26'))
     ] },
     { id: 'pitfalls', title: 'Things that look like tears', blocks: [
@@ -310,7 +310,7 @@ export const scopyMriLigament = pack({
       link('/topic/scopy-ligament-exam-guide', 'Posterior drawer grades in the examination')
     ] },
     { id: 'collaterals', title: 'MCL, LCL and the corners', blocks: [
-      fig('freitas-knee-coronal-posterior-corner', 'Normal structures at the back of the knee on a coronal slice: the posterior cruciate ligament and the meniscofemoral ligament of Wrisberg, the fibular collateral ligament, the popliteus tendon and the biceps tendon.', FRK(70)),
+      fig('freitas-knee-coronal-posterior-corner', 'Normal structures at the posterior knee on a coronal slice: the posterior cruciate ligament and the meniscofemoral ligament of Wrisberg, the fibular collateral ligament, the popliteus tendon and the biceps tendon.', FRK(70)),
       table('Collateral ligament tears on MRI', ['Grade', 'Description', 'MRI'], [
         ['Mild', 'Some torn or stretched fibres', 'Oedema around the ligament, ligament intact, haematoma possible'],
         ['Moderate', 'Incomplete tear, no laxity', 'Partial tear with oedema'],

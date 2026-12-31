@@ -10,7 +10,7 @@ const ESSKA_FIG = 'Courtesy: Kopf S, Beaufils P, Becker R, et al. Management of 
 export const scopyMeniscusAccess = pack({
   id: 'scopy-meniscus-access-guide', title: 'Opening the Knee for Meniscus Work', place: 'scopyKneeMeniscus', updated: '2026-12-23',
   summary: 'What is different from a diagnostic scope: valgus and figure-4 positions, releasing a tight medial compartment with a needle, and the extra incisions for inside-out repair',
-  aliases: ['pie crusting', 'MCL release', 'tight medial compartment', 'figure of 4', 'figure-4 position', 'valgus stress', 'knee holder', 'lateral post', 'posteromedial incision', 'posterolateral incision', 'inside-out incision', 'meniscus set-up', 'popliteal retractor'],
+  aliases: ['meniscus portal access', 'portals for meniscectomy', 'opening the knee for meniscus', 'pie crusting', 'MCL release', 'tight medial compartment', 'figure of 4', 'figure-4 position', 'valgus stress', 'knee holder', 'lateral post', 'posteromedial incision', 'posterolateral incision', 'inside-out incision', 'meniscus set-up', 'popliteal retractor'],
   badges: ['AANA Knee ch. 6, 7', 'DeLee & Drez ch. 96', 'Mameri 2023'],
   basis: 'AANA Knee, ch. 6 (meniscal resection) and ch. 7 (meniscal repair) · Mameri et al, Arthrosc Tech 2023 (text only)',
   tagline: 'Set-up, portals and the leg holder are on the earlier pages. This page adds only what a meniscus operation needs on top: room, a stable valgus or figure-4 position, and safe incisions for sutures.',
@@ -30,7 +30,7 @@ export const scopyMeniscusAccess = pack({
   ],
   flags: [
     ['Forcing the scope into a tight space can scar the cartilage.', 'AANA Knee ch. 6 lists cartilage injury as a complication.'],
-    ['A posterolateral incision without a retractor puts the nerve at risk.', 'AANA Knee ch. 7 uses a popliteal retractor to protect the structures behind the joint and reports nerve irritation in 9% of inside-out repairs.'],
+    ['A posterolateral incision without a retractor puts the nerve at risk.', 'AANA Knee ch. 7 uses a popliteal retractor to protect the structures posterior to the joint and reports nerve irritation in 9% of inside-out repairs.'],
     ['Pie-crusting too low can cut into the meniscus.', 'AANA Knee ch. 6: the perforations go above the meniscus.']
   ],
   numbers: ['Posteromedial: 4–6 cm behind the MCL, knee 20–30°.', 'Posterolateral: behind the LCL, in front of the biceps, knee 90°.', 'Nerve irritation 9% with inside-out vs 2% with all-inside (ch. 7).'],
@@ -42,7 +42,7 @@ export const scopyMeniscusAccess = pack({
   glance: [
     cards('What the compartment needs', ['Hand', 'Medial, tight', 'Valgus, then needle the MCL', 'op'], ['Repeat', 'Lateral', 'Figure-4 position', 'op'], ['Scissors', 'Inside-out repair', 'Posteromedial or posterolateral incision', 'info']),
     sequence('Before you cut', 'Standard set-up', 'Diagnostic scope', 'Position for the compartment', 'Release if tight', 'Mark the incision if a repair is planned'),
-    dodont(['Make room before you work', 'Protect the structures behind the joint'], ['Force the scope past a tight space', 'Perforate the MCL below the meniscus'])
+    dodont(['Make room before you work', 'Protect the structures posterior to the joint'], ['Force the scope past a tight space', 'Perforate the MCL below the meniscus'])
   ],
   mistakes: [
     ['Pushing instruments into a tight medial compartment', 'Cartilage injury is a listed complication of resection, and forcing causes it.', 'Apply valgus, and release the MCL with a needle if the space stays tight.'],
@@ -434,7 +434,7 @@ export const scopyMeniscusRepair = pack({
       p('Whatever the method, the aim is the same: pull the torn piece back and hold it with sutures that cross the tear at right angles, so that the meniscus is pressed onto the capsule. Steps are from AANA Knee ch. 7 (Courtesy: AANA Advanced Arthroscopic Surgical Techniques, The Knee).'),
       p('Inside-out (middle and back third)'),
       how(
-        [ 'Open the back of the knee first', 'Medial tear: knee at 20 to 30 degrees, to keep the capsule slack and spare the saphenous nerve. Cut 4 to 6 cm along the back edge of the MCL, one third above and two thirds below the joint line. Go in front of sartorius and semimembranosus, pull them back, and lift the medial head of gastrocnemius to see the capsule. Lateral tear: knee at 90 degrees, so the peroneal nerve, popliteus and inferior geniculate artery drop backwards. Cut 4 to 6 cm behind the LCL and in front of biceps femoris, split the plane between the IT band and biceps, and keep a retractor on the capsule.', 'This incision is where the needles come out. The retractor lets you see and catch them without hitting the nerve.' ],
+        [ 'Open the posterior knee first', 'Medial tear: knee at 20 to 30 degrees, to keep the capsule slack and spare the saphenous nerve. Cut 4 to 6 cm along the posterior edge of the MCL, one third above and two thirds below the joint line. Go in front of sartorius and semimembranosus, pull them back, and lift the medial head of gastrocnemius to see the capsule. Lateral tear: knee at 90 degrees, so the peroneal nerve, popliteus and inferior geniculate artery drop backwards. Cut 4 to 6 cm behind the LCL and in front of biceps femoris, split the plane between the IT band and biceps, and keep a retractor on the capsule.', 'This incision is where the needles come out. The retractor lets you see and catch them without hitting the nerve.' ],
         [ 'Pass a cannula through a working portal, at right angles to the tear' ],
         [ 'Pierce the meniscus above and below the tear', 'Use long flexible needles carrying 0 or 2-0 non-absorbable suture, in a vertical mattress pattern.' ],
         [ 'Catch both needles at the back incision', 'Do not pull either suture right through until both needles are out.' ],
@@ -455,7 +455,7 @@ export const scopyMeniscusRepair = pack({
         [ 'Centre the device on the tear and reduce it', 'An outside-in stay suture (Mulberry knot) can hold a displaced bucket handle in place until the mattress sutures are in.' ],
         [ 'Prefer vertical mattress sutures across the tear', 'These are the strongest construct.' ],
         [ 'Tighten with a knot pusher but do not over-tighten', 'If it puckers, add a horizontal mattress on the underside of the pucker.' ],
-        [ 'Place the next sutures 4 to 5 mm apart, front and back', 'Wider spacing leaves gaps and puckers.' ]
+        [ 'Place the next sutures 4 to 5 mm apart, anterior and posterior', 'Wider spacing leaves gaps and puckers.' ]
       ),
       warn('The commonest problem is the implant itself: all-inside devices can misfire or scratch the cartilage (AANA ch. 7). Nerve irritation was 9% with inside-out and 2% with all-inside in a review it quotes.')
     ] },
