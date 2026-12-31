@@ -132,6 +132,7 @@ const PLACE = {
   rehabPathHip: ['Rehab by Region and Pathology / Hip', 'Rehab'],
   rehabAidsWalk: ['Aids and Bedridden Care / Walking aids and wheelchairs', 'Rehab'],
   rehabAidsBed: ['Aids and Bedridden Care / Bed care and pressure injury', 'Rehab'],
+  rehabAmputation: ['Amputation and Prosthesis / Amputation and the stump', 'Rehab'],
   sportsScores: ['Key Scores and Tests / Knee scores and change', 'Sports'],
   sportsOnfield: ['Concussion and On-Field Emergencies / Recognise and act', 'Sports'],
   sportsInject: ['Injections and Medicines / Choose and evidence', 'Sports'],
