@@ -1,4 +1,4 @@
-import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { APLEY_FIG, KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(4, 'Closed management of fractures', fig, page);
@@ -391,6 +391,37 @@ export const traumaTraction = pack({
         ['Pulleys on the leg (b)', 'Skin traction runs through pulleys on the bed frame, which doubles the force. The two pulls add up to a force in the line of the femur.', 'McRae ch. 18.']
       ),
       warn('Balanced traction was developed for definitive femoral shaft treatment and may still be chosen for temporary traction. Most femoral shaft fractures are now nailed (McRae ch. 18).')
+    ] },
+    { id: 'pictures', title: 'Skin and skeletal traction in pictures', refs: ['mcrae4-c18'], blocks: [
+      fig('mcrae-18-6-skin-traction', 'Skin traction. A: tapes on the medial and lateral sides of the limb. B: crepe bandage over the tapes. C: the finished traction.', MCRAE_FIG(18, 'Femur', '18.6', '393')),
+      how(
+        ['A. Tapes', 'Medial and lateral tapes, reaching as high up the limb as possible, to spread the pull and reduce shear on the skin.', 'McRae ch. 18.'],
+        ['B. Bandage', 'Secure the tapes with a crepe bandage.', 'McRae ch. 18.'],
+        ['C. Weight', 'Weights can hang directly from the cords. Usually a Thomas splint is added for extra support.', 'McRae ch. 18.']
+      ),
+      fig('mcrae-18-7-skeletal-traction-pin', 'Skeletal traction through the proximal tibia, in seven steps from finding the entry point to the stirrup.', MCRAE_FIG(18, 'Femur', '18.7', '393')),
+      how(
+        ['1. Find the point', 'Feel the proximal tibia and find a point 2 cm behind the tibial tuberosity. Skin preparation and draping are aseptic.', 'McRae ch. 18.'],
+        ['2. Local anaesthetic', 'Infiltrate the lateral proximal tibia from skin down to periosteum, if the patient is not under general anaesthesia.', 'McRae ch. 18.'],
+        ['3. Stab incision', 'Make a small stab incision.', 'McRae ch. 18.'],
+        ['4. Pin through the lateral cortex', 'Drive the pin on a chuck handle through the lateral cortex and the canal with gentle rotation until it meets the medial cortex.', 'McRae ch. 18.'],
+        ['5. Assess the line', 'Judge the line of the pin and infiltrate the medial side.', 'McRae ch. 18.'],
+        ['6. Out through the medial cortex', 'Advance the pin through the medial cortex. Keep your hand away from the exit point: the pin is sharp and may jump as it leaves the bone. Make a small stab incision over the tented skin.', 'McRae ch. 18.'],
+        ['7. Stirrup', 'Apply a stirrup or Tulloch Brown loop. Cap the sharp ends. Dress the pin sites.', 'McRae ch. 18.']
+      ),
+      warn('A Schanz pin is smooth. A Denham pin has threads on its middle section for a firmer grip (McRae ch. 18).'),
+      link('/topic/traction-thomas-splint', 'Thomas splint: sizing, application and padding')
+    ] },
+    { id: 'complications', title: 'Complications of traction and what to check', refs: ['apley10-ch23', 'mcrae4-c18'], blocks: [
+      fig('apley-23-13-methods-of-traction', 'Methods of traction: (a) by gravity; skin traction (b) fixed, (c) balanced, (d) Russell; (e) skeletal traction with a splint and a knee-flexion piece.', APLEY_FIG('23.13', '746')),
+      table('Complications and the check for each', ['Problem', 'Check or prevent', 'Source'], [
+        ['Circulatory embarrassment', 'Tapes and circular bandages can constrict the limb, especially in children. Gallows traction should never be used for children over 12 kg.', 'Apley ch. 23'],
+        ['Nerve injury', 'In older people leg traction can cause peroneal nerve injury and foot drop. Check repeatedly that the limb does not roll into external rotation.', 'Apley ch. 23'],
+        ['Pin site infection', 'Keep pin sites clean and check them daily.', 'Apley ch. 23'],
+        ['Skin necrosis', 'A webbing ankle strap left for hours: convert to skin or skeletal traction.', 'McRae ch. 18'],
+        ['Perineal pressure sore', 'On a fixed Thomas splint, add a traction weight (about 3 kg) so the ring does not rest on the perineum.', 'McRae ch. 18'],
+        ['Traction lost', 'The weight reaches the floor or the splint reaches the pulley as the patient slides. Raise the foot of the bed.', 'McRae ch. 18']
+      ], 'Courtesy: Apley and Solomon, System of Orthopaedics and Trauma, 10th ed., ch. 23 (Complications of traction), p. 746; McRae 4e ch. 18.')
     ] },
     { id: 'neck', title: 'Neck traction and external fixation', refs: ['koval-hof6'], blocks: [
       table('Spine and fixator', ['Device', 'Key points'], [
