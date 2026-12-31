@@ -329,6 +329,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-reduction', 'Closed reduction: reduce, hold, move', 'Colles example: disimpact, unlock, hinge, hold', 'trauma-reduction-guide'],
       ['trauma-t-slab-up', 'Backslabs for the arm', 'U-slab, above-elbow, wrist slab', 'trauma-slab-upper-guide'],
       ['trauma-t-slab-low', 'Backslabs for the leg', 'Below-knee, above-knee, the Z-shape', 'trauma-slab-lower-guide'],
+      ['trauma-t-orthoses', 'Orthoses and calipers: foot, AFO, KAFO, knee, hip', 'Parts, indications, which one and when', 'ortho-orthoses-guide'],
       ['trauma-t-fullcast', 'Full casts and three-point moulding', 'Rolling, moulding, plaster or synthetic', 'trauma-full-cast-guide'],
       ['trauma-t-sling', 'Slings and limb elevation', 'Broad, elevation, collar and cuff, Bradford', 'trauma-sling-guide'],
       ['trauma-t-castcare', 'Cast care, constriction and removal', 'Tight cast, saw, rings, orthoses', 'trauma-cast-care-guide'],
