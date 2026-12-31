@@ -4,6 +4,7 @@ import { MUST } from './trauma-musthave';
 
 MUST['trauma-clavicle-guide'] = {
   ch: 11, chTitle: 'Clavicle Fractures',
+  diff: [['Nonunion', '0.1% to 13%; 85% middle third.', 'Completely displaced fractures treated without surgery: nonunion 15% to 24% (the page cross-check also lists 10%).']],
   comp: [
     ['Nonunion', 'Range 0.1% to 13%; 85% in the middle third. Risks: open wound, large displacement, soft tissue in the gap, refracture, too short a period of immobilisation, primary open fixation.'],
     ['Malunion', 'Bump and shortening; shortening goes with poorer DASH scores at 1 year.'],
@@ -65,6 +66,7 @@ MUST['trauma-prox-humerus-guide'] = {
 
 MUST['trauma-humeral-shaft-guide'] = {
   ch: 16, chTitle: 'Humeral Shaft Fractures',
+  diff: [['Radial nerve palsy', 'Up to 22% of fractures.', 'After ORIF, radial palsy 2% to 5%, usually neurapraxia. In one large series primary palsy was present in 11%.']],
   comp: [
     ['Radial nerve palsy', 'Up to 22%. Commonest with middle-third fractures; best known with the distal-third Holstein-Lewis type. Mostly neurapraxia or axonotmesis and recovers in 3 to 4 months. Explore late (after 3 to 4 months) if there is no sign of recovery on EMG or nerve conduction. A palsy that appears during reduction does not clearly need early surgery.']
   ],
@@ -214,6 +216,7 @@ MUST['trauma-pelvic-ring-guide'] = {
 
 MUST['trauma-acetabulum-guide'] = {
   ch: 26, chTitle: 'Acetabulum Fractures',
+  diff: [['Sciatic palsy after surgery', 'Kocher-Langenbeck 16% to 33% (mostly peroneal division).', 'A large series (1,045 patients): new or worse sciatic palsy after surgery in 5%; 9.5% operated prone versus 1.5% lateral; persistent motor palsy 3.1% prone and 0.3% lateral.']],
   comp: [
     ['Wound infection', 'Higher with abdominal or pelvic visceral injury and with closed degloving; haematoma is frequent.'],
     ['Sciatic nerve palsy', 'Kocher-Langenbeck with long or forceful traction: usually the peroneal division, 16% to 33%.'],
@@ -229,6 +232,10 @@ MUST['trauma-acetabulum-guide'] = {
 MUST['trauma-hip-fracture-guide'] = {
   ch: 29, chTitle: 'Femoral Neck Fractures (and ch. 30 Intertrochanteric)',
   extra: [{ title: 'Examine and image', items: ['Displaced neck fracture: cannot walk, leg short and externally rotated. Impacted or stress fractures may show no deformity and the patient may bear weight; clues are groin pain and pain on axial compression. Check hip movement, groin tenderness and the whole secondary survey.', 'History in the elderly: why did they fall (blackout, syncope, chest pain), medical illness, earlier hip pain (pathological fracture), and walking ability before the injury. These decide treatment and disposition.', 'Views: AP pelvis plus AP and cross-table lateral of the hip. Never a frog-leg lateral. A doctor-assisted internal rotation view clarifies the pattern.'] }],
+  diff: [
+    ['Neck: nonunion and osteonecrosis', 'Nonunion up to 5% undisplaced, 25% displaced; osteonecrosis up to 10% and 30%.', 'One series: undisplaced nonunion or redisplacement 2.7%, osteonecrosis 4.5%; displaced 15.4% and 11.1%. Osteonecrosis is quoted widely as 10% to 40%; another series 16% undisplaced and 27.6% displaced.'],
+    ['Intertrochanteric: lag screw cut-out', 'Fixation failure up to 20% in unstable patterns.', 'Cut-out 3% to 5% in current studies, linked to poor reduction and screw position.']
+  ],
   comp: [
     ['Nonunion (neck)', 'Usually obvious by 12 months: groin or buttock pain, pain on extension or weight-bearing. Up to 5% of undisplaced and 25% of displaced fractures. Elderly: replacement; young: proximal femoral osteotomy.'],
     ['Osteonecrosis (neck)', 'Up to 10% of undisplaced and 30% of displaced fractures; groin, buttock or thigh pain. Not every case collapses; treat by symptoms.'],
@@ -240,6 +247,7 @@ MUST['trauma-hip-fracture-guide'] = {
 
 MUST['trauma-hip-dislocation-guide'] = {
   ch: 27, chTitle: 'Hip Dislocations (and ch. 28 Femoral Head Fractures)',
+  diff: [['Osteonecrosis and timing', '5% to 40%, risk rising after about 6 to 24 hours.', 'Reduced within 6 hours: 0% to 10%. Reduction after 12 hours raises the risk 5.6 times (systematic review).']],
   comp: [
     ['Osteonecrosis', '5% to 40%; risk rises with time to reduction (over 6 to 24 hours) and with repeated reduction attempts. May show only years later.'],
     ['Post-traumatic arthritis', 'The commonest long-term problem; much higher with acetabular fracture or a chondral fracture of the head. Risk factors with head fracture: indentation over 4 mm and osteonecrosis.'],
@@ -423,6 +431,7 @@ MUST['trauma-spine-cervical-guide'] = {
 
 MUST['trauma-spine-thoracolumbar-guide'] = {
   ch: 10, chTitle: 'Thoracolumbar Spine (complications of cord injury in ch. 8, General Spine)',
+  extra: [{ title: 'Assess and image', items: ['Run ABCDE first, keep the spine immobilised, and watch for neurogenic shock (low blood pressure with a slow pulse). Check consciousness (GCS), then head, neck, chest, abdomen, pelvis and limbs. Seat-belt bruising on the abdomen or chest points to liver, spleen or bowel injury.', 'Examine the back for pain, tenderness, wounds and bruises. Full motor and sensory exam with the lower-limb screen: hip adduction L1-L2, knee extension L3-L4, knee flexion L5-S1, great toe extension L5, great toe flexion S1.', 'AP and lateral of the thoracic and lumbar spine. A wide interpedicular distance means a burst fracture. Measure height loss against the neighbouring vertebrae and the sagittal angle by the Cobb method. Chest and abdominal films from the trauma survey are not good enough for the spine.', 'CT shows the bone and canal compromise; MRI shows the cord, discs and the posterior ligament complex.', 'An injury is unstable if normal loads cause more nerve damage, chronic pain or unacceptable deformity. The strongest signs of instability are an incomplete cord injury and injury to all three columns. TLICS scores morphology, posterior ligament complex and neurology.'] }],
   comp: SCI_COMP,
   rehab: [['rehab-fx-pelvis-spine-guide', 'Rehab: pelvis and spine fractures']]
 };
