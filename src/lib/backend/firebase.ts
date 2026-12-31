@@ -66,11 +66,16 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
       }).sort((a, b) => (a.at < b.at ? 1 : -1));
     },
     async listReaderChecks() {
-      const snap = await getDocs(ortho('readerChecks'));
+      // Rules: a doctor reads only their own checks; admins read all. So non-admins must query by uid.
+      const u = auth.currentUser;
+      if (!u) return [];
+      const me = await getDoc(doc(db, 'users', u.uid)).catch(() => null);
+      const admin = me?.exists() && me.data()?.role === 'admin';
+      const snap = await getDocs(admin ? ortho('readerChecks') : query(collection(db, 'readerChecks'), where('uid', '==', u.uid)));
       return snap.docs.map((d): ReaderCheck => {
         const x = d.data();
         return { slug: x.topicSlug, uid: x.uid, verdict: x.verdict, note: x.note ?? null, name: x.readerName ?? null, at: iso(x.createdAt) };
-      });
+      }).filter((c) => typeof c.slug === 'string' && c.slug.startsWith('ortho-'));
     },
     async setReaderCheck(c) {
       try {
