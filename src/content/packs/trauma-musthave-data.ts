@@ -68,6 +68,10 @@ MUST['trauma-humeral-shaft-guide'] = {
   comp: [
     ['Radial nerve palsy', 'Up to 22%. Commonest with middle-third fractures; best known with the distal-third Holstein-Lewis type. Mostly neurapraxia or axonotmesis and recovers in 3 to 4 months. Explore late (after 3 to 4 months) if there is no sign of recovery on EMG or nerve conduction. A palsy that appears during reduction does not clearly need early surgery.']
   ],
+  extra: [
+    { title: 'Examine and image', items: ['Check radial nerve function (wrist and finger extension, thumb extension, dorsal first web sensation) before any splinting or manipulation, and write it down. With big swelling, repeat neurovascular checks and consider compartment pressures.', 'Open or closed: small wounds must be separated from open fractures.', 'AP and lateral of the whole humerus including shoulder and elbow. Rotate the patient, not the arm (transthoracic lateral), because turning the arm only rotates the distal fragment. Traction films help in badly displaced or comminuted fractures. CT, bone scan or MRI are rarely needed except for a suspected pathological fracture.'] },
+    { title: 'Describe the fracture', items: ['Open or closed; level (proximal, middle, distal third); displaced or not; pattern (transverse, oblique, spiral, segmental, comminuted); bone quality (normal, osteopenic, pathological); joint extension. Then add the AO/OTA type (Fracture and Dislocation Compendium).', 'Pattern follows the force: bending gives transverse, torsion gives spiral, torsion plus bending gives oblique with a butterfly fragment.'] }
+  ],
   after: ['Start hand and wrist motion straight after surgery; start shoulder and elbow motion as pain settles.'],
   rehab: [['rehab-fx-arm-shaft-guide', 'Rehab: humeral shaft fracture']]
 };
@@ -288,6 +292,10 @@ MUST['trauma-patella-guide'] = {
     ['Osteonecrosis (proximal fragment)', 'With larger initial displacement; observe, as it revascularises.'],
     ['Patellar dislocation', 'Redislocation is higher if under 20 at first episode; recurrence is an indication for surgery. Stiffness from long immobilisation or surgical scar (arthrofibrosis); patellofemoral pain from retinacular or cartilage injury.']
   ],
+  extra: [
+    { title: 'Examine and image (patella fracture)', items: ['Rule out an open fracture: CT showing air in the joint proves it, and it is a surgical urgency.', 'Test active knee extension (after aspirating the haemarthrosis or injecting local anaesthetic) to see whether the retinaculum is intact.', 'In high-energy injury examine and X-ray the ipsilateral hip, femur, tibia and ankle.', 'AP and lateral first. A bipartite patella (8% of people, superolateral, smooth edges, bilateral in 50%) can be mistaken for a fracture. Sunrise (axial) view shows marginal and osteochondral fractures but is hard to get acutely. CT shows the pattern, marginal and loose fragments.'] },
+    { title: 'Describe the fracture', items: ['Open or closed, undisplaced or displaced, and pattern: stellate, comminuted, transverse, vertical (marginal), polar or osteochondral; then the AO/OTA type.'] }
+  ],
   rehab: [['rehab-path-patellofemoral-guide', 'Rehab: patellofemoral problems'], ['rehab-ex-knee-guide', 'Knee exercises and stiffness']]
 };
 
@@ -411,4 +419,94 @@ MUST['trauma-spine-thoracolumbar-guide'] = {
   ch: 10, chTitle: 'Thoracolumbar Spine (complications of cord injury in ch. 8, General Spine)',
   comp: SCI_COMP,
   rehab: [['rehab-fx-pelvis-spine-guide', 'Rehab: pelvis and spine fractures']]
+};
+
+MUST['trauma-paeds-supracondylar-guide'] = {
+  ch: 44, chTitle: 'Pediatric Elbow',
+  comp: [
+    ['Nerve injury (7% to 10%)', 'Most are neurapraxia and need no treatment. Anterior interosseous or median nerve is commonest; radial next; ulnar nerve most in flexion-type fractures or from a medial entry pin.'],
+    ['Vascular injury (0.5%)', 'Brachial artery injury or swelling. Examine and record pulse and perfusion at first contact and again after manipulation or splinting, especially after flexing the elbow. A pulseless but warm, well-perfused hand can be observed.'],
+    ['Compartment syndrome (under 1%)', 'Hyperflexion with a swollen cubital fossa makes it worse.'],
+    ['Angular deformity (cubitus varus)', 'Significant in 10% to 20%; 3% after percutaneous pinning versus 14% with reduction and casting alone.'],
+    ['Stiffness, myositis ossificans', 'Over 5 degrees lost in 5% from poor reduction or contracture. Myositis ossificans is rare and follows vigorous manipulation.']
+  ],
+  after: ['After pinning: long arm cast, forearm neutral, elbow 90 degrees, 3 to 4 weeks; then remove pins and cast and start active motion.'],
+  rehab: [['rehab-ex-elbow-guide', 'Elbow exercises and stiffness']]
+};
+
+MUST['trauma-paeds-elbow-guide'] = {
+  ch: 44, chTitle: 'Pediatric Elbow',
+  comp: [
+    ['Medial condyle: missed diagnosis', 'Commonly confused with a medial epicondyle fracture because the medial condylar centre is not yet ossified. Late medial condylar physeal fractures are treated without surgery.'],
+    ['Lateral condyle: nonunion and varus', 'Nonunion and varus follow untreated, displaced fractures (pull of the flexors).'],
+    ['Medial epicondyle: incarceration', 'A trapped fragment sticks to the coronoid and costs motion; explore and excise. Ulnar nerve dysfunction 10% to 16%, up to 50% with an incarcerated fragment; tardy neuritis can follow.'],
+    ['Radial neck', 'Loss of motion (pronation, then supination, extension, flexion); radial head overgrowth in 20% to 40%; premature physeal closure rarely shortens more than 5 mm.'],
+    ['Nursemaid elbow', 'Recurrence 5% to 39%, usually stops by 4 to 5 years. Rare irreducible subluxation from the annular ligament needs open reduction.'],
+    ['Elbow dislocation', 'Loss of the last 10 to 15 degrees of extension is usual. Nerve deficit in 10%, mostly median entrapment; ulnar with medial epicondyle injury.'],
+    ['Olecranon', 'Delayed union under 1%; elongation of the tip; loss of reduction if treated without surgery and not noticed early.']
+  ],
+  rehab: [['rehab-ex-elbow-guide', 'Elbow exercises and stiffness']]
+};
+
+MUST['trauma-paeds-forearm-guide'] = {
+  ch: 45, chTitle: 'Pediatric Forearm',
+  comp: [
+    ['Refracture', 'About 5%; more after greenstick fractures and after plate removal. Full activity before 6 weeks is a risk for distal radius shaft fractures.'],
+    ['Malunion and loss of reduction', 'Up to 30% of metaphyseal fractures with bayonet opposition lose reduction. Residual angulation over 20 degrees can limit rotation.'],
+    ['Compartment syndrome', 'Always bivalve the cast after a reduction.'],
+    ['Synostosis', 'Rare; risks are high energy, surgery, repeated manipulations, proximal fractures and head injury.'],
+    ['Nerve injury', 'Median, ulnar and posterior interosseous nerve. PIN palsy in 10% to 20% of Monteggia (types I and III); myositis ossificans 7%.'],
+    ['Galeazzi equivalent', 'Malunion from persistent ulnar subluxation; ulnar physeal arrest in 55%.'],
+    ['Distal radius physis', 'Arrest from the injury, late reduction (over 7 days) or repeated attempts. An ulnar styloid nonunion often means a TFCC tear. Carpal tunnel decompression may be needed.'],
+    ['Growth', 'Average disturbance 3 mm, most overgrowth at ages 9 to 12.']
+  ],
+  rehab: [['rehab-hand-wrist-guide', 'Rehab: hand and wrist']]
+};
+
+MUST['trauma-paeds-hip-guide'] = {
+  ch: 47, chTitle: 'Pediatric Hip Fractures and Traumatic Dislocation',
+  comp: [
+    ['Osteonecrosis after hip fracture', 'About 40% overall, tied to displacement and fracture level. Some surgeons drain the intracapsular haematoma. Ratliff types: I whole head, collapse, poor (60%); II head partly, little collapse (22%); III neck only, head spared (18%).'],
+    ['Osteonecrosis after dislocation', '8% to 10%; lower under age 5, higher with severe displacement and late reduction.'],
+    ['Physeal separation', 'At dislocation, with risk of osteonecrosis or growth arrest.'],
+    ['Recurrent dislocation', 'Can follow capsular tears.']
+  ],
+  rehab: [['rehab-fx-hip-guide', 'Rehab: hip fracture']]
+};
+
+MUST['trauma-paeds-femur-guide'] = {
+  ch: 48, chTitle: 'Pediatric Femoral Shaft Fractures',
+  comp: [
+    ['Malunion', 'Rotation does not remodel; older children remodel less. Front-back angulation remodels much faster than varus or valgus, so more sagittal angulation is acceptable.'],
+    ['Nonunion', 'Rare; children have enough bone-forming ability to fill moderate defects.']
+  ],
+  rehab: [['rehab-fx-femoral-shaft-guide', 'Rehab: femoral shaft fracture']]
+};
+
+MUST['trauma-paeds-knee-guide'] = {
+  ch: 49, chTitle: 'Pediatric Knee',
+  comp: [
+    ['Popliteal artery injury', 'Distal femoral physeal fracture under 2%; proximal tibial fracture 10% (hyperextension, artery tethered at the knee capsule). A cool pulseless foot after reduction needs angiography; if flow returns, still observe.'],
+    ['Recurrent displacement', 'If an unstable fracture is only casted; from unrecognised soft tissue injury.'],
+    ['Tibial spine', 'Loss of extension in up to 60% (often minor, may be a bony block from a type III malunion); knee laxity with collateral or physeal injury. Fix types IB, II and III to avoid loss of extension.'],
+    ['Tibial tubercle', 'Genu recurvatum (rare near maturity), patella alta, osteonecrosis rare.'],
+    ['Patella', 'Quadriceps weakness and patella alta after missed or poorly treated injury; arthritis from cartilage damage.'],
+    ['Patella dislocation', 'Younger age raises redislocation risk; recurrence is an indication for surgery. Stiffness from long immobilisation; patellofemoral pain.'],
+    ['Knee dislocation', 'The worst complication is missed intimal injury with late thrombosis: serial neurovascular checks for 48 to 72 hours and early arteriography. Peroneal nerve is usually a neurapraxia; EMG if no recovery by 3 to 6 months.']
+  ],
+  rehab: [['rehab-ex-knee-guide', 'Knee exercises and stiffness']]
+};
+
+MUST['trauma-paeds-tibia-ankle-guide'] = {
+  ch: 50, chTitle: 'Pediatric Tibia and Fibula; ch. 51 Pediatric Ankle',
+  comp: [
+    ['Progressive valgus (proximal tibial metaphysis)', 'From lateral physis injury, overgrowth, interposed periosteum or pes anserinus injury. Worst within the first year; younger children may correct on their own.'],
+    ['Compartment syndrome (shaft)', 'Most often after severe injury with a torn interosseous membrane. Pressure over 30 mm Hg, or within 30 mm Hg of diastolic pressure: fasciotomy of all four compartments.'],
+    ['Angular deformity', 'Girls under 8 and boys under 10 remodel well.'],
+    ['Distal tibia: recurvatum, physeal closure', 'Older children may need a supramalleolar osteotomy. Unrecognised crush injury (Salter-Harris V) may close the physis.'],
+    ['Toddler fracture', 'Complications are rare; minor rotational deformity.'],
+    ['Ankle physeal injuries', 'Premature arrest and angular deformity, especially Salter-Harris III and IV; Harris lines at 6 to 12 weeks show arrest. Varus with medial tibial arrest, valgus with distal fibula arrest or interposed tissue.'],
+    ['Stress fractures', 'Recur with overtraining (gymnastics, skating); nonunion is rare, mostly mid-third tibia.']
+  ],
+  rehab: [['rehab-fx-ankle-guide', 'Rehab: ankle fracture'], ['rehab-fx-tibial-shaft-guide', 'Rehab: tibial shaft fracture']]
 };
