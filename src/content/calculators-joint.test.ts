@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { crime80, ebjis, klic, tanRisk, wearRate, JOINT_CALCULATORS } from './calculators-joint';
+import { avnDecision, crime80, ebjis, klic, tanRisk, wearRate, JOINT_CALCULATORS } from './calculators-joint';
 
 const zero = (id: string) => Object.fromEntries(JOINT_CALCULATORS.find((c) => c.id === id)!.fields.filter((f) => f.kind !== 'number').map((f) => [f.id, 0]));
 
@@ -34,5 +34,14 @@ describe('joint calculators', () => {
   it('wear is corrected for film size', () => {
     expect(wearRate({ wHead: 28, wHeadFilm: 33.6, wMove: 1.2, wYears: 10 })?.value).toBe('0.10 mm per year');
     expect(wearRate({ wHead: 28, wHeadFilm: 28, wMove: 1, wYears: 0 })?.headline).toMatch(/Check/);
+  });
+  it('AVN decision: stage, size and option', () => {
+    expect(avnDecision({ aStage: 5, aPain: 1, aJic: 1 })?.headline).toMatch(/total hip/);
+    expect(avnDecision({ aStage: 3, aPain: 1, aJic: 2 })?.headline).toMatch(/replacement is favoured/);
+    const r = avnDecision({ aStage: 2, aPain: 1, aJic: 3, aAp: 130, aLat: 120 });
+    expect(r?.headline).toMatch(/core decompression/);
+    expect(r?.lines.join(' ')).toMatch(/250°. High risk/);
+    expect(avnDecision({ aStage: 1, aPain: 0, aJic: 1, aAp: 80, aLat: 70 })?.headline).toMatch(/watch/);
+    expect(avnDecision({ aStage: 1, aPain: 0 })).toBeNull();
   });
 });
