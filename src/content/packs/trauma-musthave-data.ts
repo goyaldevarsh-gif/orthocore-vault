@@ -392,7 +392,7 @@ MUST['trauma-talus-guide'] = {
     ['Osteonecrosis', 'Rate follows the displacement: Hawkins I 0% to 50%, II 20% to 50%, III 50% to 100%.'],
     ['Infection', 'Hard to avoid because you must operate through a damaged soft tissue envelope.']
   ],
-  rehab: [['rehab-ex-ankle-guide', 'Ankle exercises']]
+  rehab: [['rehab-ex-ankle-guide', 'Ankle exercises'], ['rehab-ex-foot-guide', 'Foot and heel exercises']]
 };
 
 MUST['trauma-midfoot-lisfranc-guide'] = {
@@ -403,7 +403,7 @@ MUST['trauma-midfoot-lisfranc-guide'] = {
     ['Lisfranc: post-traumatic arthritis', 'Present in most patients though not always symptomatic. Orthoses first, medial column arthrodesis later, possibly interpositional arthroplasty in the lateral column.'],
     ['Lisfranc: compartment syndrome, infection', 'Check the foot compartments; about 20% of Lisfranc injuries are missed at first, so keep suspicion with swelling and plantar bruising.']
   ],
-  rehab: [['rehab-ex-ankle-guide', 'Ankle exercises']]
+  rehab: [['rehab-ex-ankle-guide', 'Ankle exercises'], ['rehab-ex-foot-guide', 'Foot and heel exercises']]
 };
 
 MUST['trauma-forefoot-guide'] = {
@@ -413,7 +413,7 @@ MUST['trauma-forefoot-guide'] = {
     ['Interphalangeal injuries', 'Post-traumatic arthritis; recurrent subluxation is uncommon (capsular imbrication, tendon transfer, cheilectomy or osteotomy if symptomatic).'],
     ['Sesamoids', 'Excision can give hallux valgus (medial sesamoid) or transfer pain to the other sesamoid.']
   ],
-  rehab: [['rehab-ex-ankle-guide', 'Ankle exercises']]
+  rehab: [['rehab-ex-ankle-guide', 'Ankle exercises'], ['rehab-ex-foot-guide', 'Foot and heel exercises']]
 };
 
 const SCI_COMP: [string, string][] = [

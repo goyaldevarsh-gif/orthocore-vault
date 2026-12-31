@@ -61,7 +61,7 @@ export const rehabOrders = pack({
         ['Resisted', 'Against weights or an elastic band', 'To build muscle']
       ], 'Source: McRae ch. 5, p. 102.')
     ], more: [
-      ifthen('Which weight-bearing order?', [
+      ifthen('Which one, and when: weight-bearing order', [
         ['The fixation is a nail or a circular frame', 'Full weight-bearing is usually allowed at once.', 'McRae ch. 5: nails and circular frames usually allow immediate full weight-bearing.'],
         ['Plate or monolateral frame in the lower limb, comminuted, osteoporotic or intra-articular fracture', 'A restriction is considered: non- or partial weight-bearing.', 'McRae ch. 5: comminution, poor bone, implant type and articular involvement.'],
         ['Fracture around the acetabulum', 'Toe-touch. The leg is not simply held in the air.', 'McRae ch. 5: toe-touch weight-bearing is specially considered for these fractures.'],
@@ -125,6 +125,15 @@ export const rehabModalities = pack({
     'The book gives the times above for adults in a sports setting. Frail, elderly or insensate patients need caution that the chapter does not quantify.'
   ],
   parts: [
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Fresh injury or surgery with swelling or pain', 'Cold for 20 minutes, never beyond 30. Check for cold hypersensitivity, Raynaud disease or vascular compromise first.', 'DeLee ch. 38, cryotherapy.'],
+        ['Pain after surgery', 'Electrical stimulation with electrodes beside the wound.', 'DeLee ch. 38, Fig. 38-2.'],
+        ['Swelling control', 'Stimulation 5 to 10 s on and off, 20 to 30 minutes, at least six cycles a day.', 'DeLee ch. 38, edema control.'],
+        ['Cuff after labral repair, wasted muscle', '10 s on, 10 s off with the patient also contracting the cuff, in a 10-minute cycle.', 'DeLee ch. 38.'],
+        ['Local anti-inflammatory drug delivery or deep heating', 'Iontophoresis (about 10% of drug, 1 to 17 mm deep) or ultrasound (1 MHz deeper than 2 cm; 3 MHz 1 to 2 cm). Clinical benefit of non-thermal ultrasound is not established here.', 'DeLee ch. 38.']
+      ], 'DeLee & Drez ch. 38.')
+    ] },
     { id: 'ice', title: 'Ice and cold', blocks: [
       quickFig('rh-mod-cryo', 'Cryotherapy with a vasopneumatic device on the ankle (A), and an ice pack with electrical stimulation for pain modulation at the knee (B).', DELEE_SM_FIG(38, 'Mangine RE, Eifert-Mangine M', '38-10', '407')),
       table('Cryotherapy at a glance', ['Item', 'DeLee ch. 38'], [

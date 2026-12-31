@@ -1,4 +1,5 @@
 import type { Pack } from './kit';
+import { ifthen } from './kit';
 import { mk } from './rehab-pathology';
 
 const L = (to: string, label: string, sub: string): [string, string, string] => [to, label, sub];
@@ -50,6 +51,12 @@ export const REHAB_EXERCISE_B_PACKS: Pack[] = [
     ],
     fig: ['rh-ex-knee-2', 'Hamstring and glute exercises and balance work from the DeLee knee menu, as the nearest sourced figure; hip-specific figures are not taken from the open-access papers.', 'Courtesy: DeLee JC, Drez D Jr, Miller MD. Orthopaedic Sports Medicine 4e, chapter 37 (Johnson RM, Paine R), Table 37-9 (continued), p. 398.'],
     facts: [['Hip abductor weakness is graded by comparing the two sides and by the abduction to adduction ratio.', 'Stastny 2016.']],
+    extra: [ifthen('Which one, and when', [
+      ['Pain, early after injury or surgery, or cannot hold the pelvis level', 'Level 1: standing isometric abduction, side-lying abduction, double-leg bridge.', 'Moore 2020; Stastny 2016.'],
+      ['Pelvis stays level on level 1 work', 'Level 2: resisted side-step, lateral step-up, quadruped hip extension.', 'Moore 2020.'],
+      ['Needs more load, or athlete', 'Level 3: single-leg bridge, single-leg squat, split squat, loaded lunge. Highest activity group in Stastny 2016.', 'Stastny 2016.'],
+      ['Hip surgery in the last weeks', 'Follow the surgeon\u2019s precautions first; use the hip rehab pages, not this menu.', 'Our reading.']
+    ], 'Moore 2020; Stastny 2016. Source to confirm.')],
     verify: ['Source to confirm: both papers are open-access articles, read online, not a clinical guideline. Exercise tables in Stastny 2016 are images and were not readable; the exercise names come from the text and abstracts.', 'Stastny 2016 is marked CC BY-NC-ND on its page, so the text is paraphrased and no figure is copied.', 'No sets, repetitions, loads or weeks. No hip-specific figure was available. The figure shown is the knee menu.', 'Hip precautions after replacement, arthroscopy or fracture fixation: see the hip rehab pages, not this menu.'],
     links: [L('/topic/rehab-hip-tha-guide', 'Hip replacement rehab', 'Precautions and phases'), L('/topic/rehab-hip-arthroscopy-guide', 'Hip arthroscopy rehab', 'Phases'), L('/topic/rehab-ex-knee-guide', 'Knee exercise menu', 'Glute and hamstring work'), L('/topic/rehab-gait-guide', 'Gait', 'Trendelenburg gait')]
   }),
@@ -94,6 +101,12 @@ export const REHAB_EXERCISE_B_PACKS: Pack[] = [
       ['Weeks 3 to 4+', 'Add eccentric calf raises, intrinsic foot strengthening, band work, balance and wobble board.', 'Boob 2024, Table 1.']
     ],
     fig: ['rh-ex-ankle', 'Ankle complex outline from the DeLee menu (calf, single-leg, balance); no foot-specific figure is taken from the open-access papers.', 'Courtesy: DeLee JC, Drez D Jr, Miller MD. Orthopaedic Sports Medicine 4e, chapter 37 (Johnson RM, Paine R), Table 37-10, p. 399.'],
+    extra: [ifthen('Which one, and when', [
+      ['First 1 to 2 weeks, morning heel pain', 'Gastrocnemius, soleus and plantar fascia stretches, 20 to 30 s each, daily.', 'Boonchum 2020.'],
+      ['Week 2 to 3, stretches tolerated', 'Inclined block stretch, then step stretch with eccentric work.', 'Boonchum 2020.'],
+      ['Pain settling, calf still weak', 'Eccentric calf raises and band work.', 'Boob 2024, Table 1.'],
+      ['Weak arch or foot muscles', 'Towel curls, ball rolls, toe spreading; later balance and wobble board.', 'Boob 2024, Table 1.']
+    ], 'Boonchum 2020; Boob 2024. Source to confirm.')],
     verify: ['Source to confirm: two open-access papers (one trial, one case report), read online. Not a guideline. Case report evidence is weak.', 'No figure of the stretches was copied; the figure shown is the DeLee ankle table.', 'Boonchum 2020 gives the dose for the stretch programme only. Boob 2024 gives sets and repetitions for strengthening only for some items.', 'Heel pain work-up, footwear, taping and injections are in the plantar fasciitis topic, not here.'],
     links: [L('/topic/plantar-fasciitis', 'Plantar fasciitis', 'Diagnosis and treatment'), L('/topic/rehab-ex-ankle-guide', 'Ankle exercise menu', 'Band, calf, balance'), L('/topic/rehab-orders-guide', 'Rehab orders', 'How to write the order')]
   }),
@@ -137,6 +150,12 @@ export const REHAB_EXERCISE_B_PACKS: Pack[] = [
       ['Review', 'At 4 to 12 weeks check pain and disability against the baseline.', 'Dimitrijevi\u0107 2025.']
     ],
     fig: ['rh-sp-graded-motion', 'Graded exposure to lumbar motion, from the spine surgery rehab review; the nearest sourced spine figure. No exercise figures were copied from the meta-analysis.', 'Courtesy: Haddas R, Remis A, et al. Therapeutic exercise following lumbar spine surgery: a narrative review. N Am Spine Soc J 2025;23:100620, Fig. 2. Open access, CC BY 4.0, https://pmc.ncbi.nlm.nih.gov/articles/PMC12268588/'],
+    extra: [ifthen('Which one, and when', [
+      ['Chronic mechanical back pain, no red flags', 'Stabilisation programme: core and lumbar stability first.', 'Dimitrijevi\u0107 2025.'],
+      ['Tight hamstrings or stiff back', 'Add stretching, including the hamstrings.', 'Dimitrijevi\u0107 2025.'],
+      ['Pain controlled, ready to progress', 'Motor control, then strengthening of back extensors, abdominals and glutes.', 'Dimitrijevi\u0107 2025.'],
+      ['Leg weakness, saddle numbness, fever, night pain', 'Not an exercise problem. Urgent assessment.', 'Our reading.']
+    ], 'Dimitrijevi\u0107 2025. Source to confirm.')],
     verify: ['Source to confirm: one open-access meta-analysis, read online, not a guideline. Effect size and certainty of evidence not recorded here.', 'The figure shown is from the fusion page and is only the nearest spine figure. Verify the figure name exists before release.', 'Neck exercises, McKenzie, Williams and yoga-based programmes are not covered.', 'After discectomy or fusion see the spine rehab pages.'],
     links: [L('/topic/rehab-spine-discectomy-guide', 'After discectomy', 'Phases'), L('/topic/rehab-spine-fusion-guide', 'After spinal fusion', 'Phases'), L('/topic/rehab-orders-guide', 'Rehab orders', 'How to write the order')]
   })
