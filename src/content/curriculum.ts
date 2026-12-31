@@ -24,6 +24,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
       ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy', 'knee-anatomy-guide'],
       ['knee-biomechanics', 'Knee biomechanics and kinematics', '', 'knee-biomechanics-guide'],
+      ['knee-extensor-patella', 'Extensor mechanism and the patella', 'Role of the patella, moment arm, forces, tracking and patellofemoral problems', 'knee-extensor-patella-guide'],
       ['knee-examination', 'Knee examination', 'Clinical and functional assessment', 'knee-examination-guide'],
       ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements', 'knee-xray-guide'],
       ['knee-oa', 'Knee OA', 'Cartilage degeneration, pathophysiology and deformity', 'knee-osteoarthritis'],
