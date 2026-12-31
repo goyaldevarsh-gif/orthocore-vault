@@ -8,6 +8,7 @@ import { METABOLIC_REFS } from './references-metabolic';
 import { RADIOLOGY_REFS } from './references-radiology';
 import { ONCOLOGY_REFS } from './references-oncology';
 import { INFECTION_REFS } from './references-infection';
+import { DRUG_REFS } from './references-drugs';
 import type { Reference } from './types';
 
 /**
@@ -2966,5 +2967,6 @@ REFERENCES.push(...INFECTION_REFS);
 REFERENCES.push(...INSTRUMENT_REFS);
 REFERENCES.push(...GAP_REFS);
 REFERENCES.push(...SPINE_REFS);
+REFERENCES.push(...DRUG_REFS);
 
 export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));
