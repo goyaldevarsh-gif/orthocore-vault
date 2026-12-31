@@ -412,6 +412,22 @@ export const traumaTraction = pack({
       warn('A Schanz pin is smooth. A Denham pin has threads on its middle section for a firmer grip (McRae ch. 18).'),
       link('/topic/traction-thomas-splint', 'Thomas splint: sizing, application and padding')
     ] },
+    { id: 'weight', title: 'Setting up the weight, countertraction and bed position', refs: ['ao-skeletal-traction', 'koval-hof6'], blocks: [
+      how(
+        ['Stirrup free', 'Keep the stirrup freely mobile around the pin so the pin does not rotate. Rotation raises the risk of infection.', 'AO Surgery Reference, skeletal traction.'],
+        ['Weight', 'Use the limits on this page: 7 to 10 lb at most for skin traction, up to 15% to 20% of body weight for skeletal traction. The AO page gives no weight.', 'Handbook of Fractures ch. 1; AO Surgery Reference.'],
+        ['Check the pull', 'Adjust weight and direction so the knee is lifted about one fist-width off the bed.', 'AO Surgery Reference.'],
+        ['Countertraction', 'Tilt the foot of the bed up (blocks at the foot, or Trendelenburg) so the body weight pulls back.', 'AO Surgery Reference.'],
+        ['Position', 'Padded sling behind the slightly flexed knee, pillows under the calf so the knee does not flex too much and the heel stays off the bed.', 'AO Surgery Reference.'],
+        ['X-ray', 'Take a film after set-up and adjust.', 'AO Surgery Reference.'],
+        ['Pin site', 'Slit gauze around the pin, changed only when saturated. Start assisted active movement and chest physiotherapy from day one.', 'AO Surgery Reference.']
+      ),
+      facts(
+        ['Do: keep the weights hanging free, raise the foot of the bed for countertraction, take a film after set-up.', 'AO Surgery Reference; McRae ch. 18.'],
+        ['Do not: rest the weights on the bed or floor, lift the weights off to move the patient, or let the stirrup bind on the pin.', 'McRae ch. 18 (weights on the floor end the traction); AO Surgery Reference.']
+      ),
+      link('/topic/pin-site-care', 'Pin site care')
+    ] },
     { id: 'complications', title: 'Complications of traction and what to check', refs: ['apley10-ch23', 'mcrae4-c18'], blocks: [
       fig('apley-23-13-methods-of-traction', 'Methods of traction: (a) by gravity; skin traction (b) fixed, (c) balanced, (d) Russell; (e) skeletal traction with a splint and a knee-flexion piece.', APLEY_FIG('23.13', '746')),
       table('Complications and the check for each', ['Problem', 'Check or prevent', 'Source'], [

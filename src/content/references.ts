@@ -213,6 +213,26 @@ export const REFERENCES: Reference[] = [
     citation: 'Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams & Wilkins; 2012: Wound care products, Dressings, pp. 167–184.'
   },
   {
+    id: 'ao-skeletal-traction', short: 'AO Surgery Reference: skeletal traction', kind: 'consensus', year: 2024,
+    citation: 'AO Foundation. AO Surgery Reference, Proximal femur, Basic technique: skeletal traction. Page opened 31 Dec 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/basic-technique/basic-technique-skeletal-traction'
+  },
+  {
+    id: 'medlineplus-spirometer', short: 'MedlinePlus: incentive spirometer', kind: 'reference', year: 2024,
+    citation: 'MedlinePlus (US National Library of Medicine). How to use an incentive spirometer, patient instructions. Page opened 31 Dec 2026.',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000451.htm'
+  },
+  {
+    id: 'medlineplus-drain', short: 'MedlinePlus: closed suction drain', kind: 'reference', year: 2024,
+    citation: 'MedlinePlus (US National Library of Medicine). Closed suction drain with bulb, patient instructions. Page opened 31 Dec 2026.',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000039.htm'
+  },
+  {
+    id: 'medlineplus-stockings', short: 'MedlinePlus: compression stockings', kind: 'reference', year: 2024,
+    citation: 'MedlinePlus (US National Library of Medicine). Compression stockings, patient instructions. Page opened 31 Dec 2026.',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000597.htm'
+  },
+  {
     id: 'alkem-oxum', short: 'Oxum product information', kind: 'reference', year: 2024,
     citation: 'Alkem Laboratories Ltd. Oxum (super-oxidised solution): product information for registered medical practitioners. Manufacturer information, not an independent trial.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
