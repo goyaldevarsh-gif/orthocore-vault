@@ -645,7 +645,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-bankart', 'Anterior stabilisation (Bankart)', 'External rotation limits by week', 'rehab-path-bankart-guide'],
       ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
       ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide'],
-      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide']
+      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide'],
+      ['rehab-t-hand-wrist', 'Hand and wrist rehabilitation', 'Position of safety, splints, fracture weeks, flexor tendon protocol', 'rehab-hand-wrist-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
@@ -669,7 +670,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-fx-femoral-shaft', 'Femoral shaft fracture', 'Load by pattern, physiotherapy from 2 weeks', 'rehab-fx-femoral-shaft-guide'],
       ['rehab-t-fx-tibial-plateau', 'Tibial plateau fracture', 'Hinged brace, non-weight-bearing', 'rehab-fx-tibial-plateau-guide'],
       ['rehab-t-fx-tibial-shaft', 'Tibial shaft fracture', 'Nail or plate, cast plan', 'rehab-fx-tibial-shaft-guide'],
-      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide']
+      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide'],
+      ['rehab-t-fx-arm-shaft', 'Humeral shaft and forearm shaft fractures', 'Brace, nerve check, free movement, lifting limit', 'rehab-fx-arm-shaft-guide'],
+      ['rehab-t-fx-pelvis-spine', 'Pelvis, acetabulum and spine fractures', 'Protected weight-bearing, clot prevention, trunk control', 'rehab-fx-pelvis-spine-guide']
     ])
   ] },
   { id: 'rehab-aids', group: 'rehab', no: '04', title: 'Aids and Bedridden Care', icon: 'Stethoscope', categories: [
