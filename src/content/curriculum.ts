@@ -910,6 +910,27 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['opd-t-childhip', 'The child’s hip: DDH, Perthes, SCFE, septic arthritis', 'Age tells the diagnosis, what cannot wait, traps', 'opd-child-hip-emergencies-guide']
     ])
   ] }
+  ,{ id: 'opd-approach', group: 'opd', no: '02', title: 'OPD Approach by Symptom', icon: 'Stethoscope', categories: [
+    cat('opd-ap-lower', 'Lower limb pain', [
+      ['opd-t-ap-knee', 'The painful knee: approach', 'Age, swelling, locking; which page next', 'opd-ap-knee-guide'],
+      ['opd-t-ap-hip', 'Hip and groin pain: approach', 'C-sign, internal rotation, inside or outside the joint', 'opd-ap-hip-guide'],
+      ['opd-t-ap-foot', 'Heel, foot and ankle pain: approach', 'Where it hurts names the structure', 'opd-ap-foot-guide']
+    ]),
+    cat('opd-ap-upper', 'Upper limb pain', [
+      ['opd-t-ap-shoulder', 'The painful shoulder: approach', 'Six groups of shoulder pain and the page for each', 'opd-ap-shoulder-guide'],
+      ['opd-t-ap-elbow', 'Elbow pain: approach', 'Outer, inner, back, front', 'opd-ap-elbow-guide'],
+      ['opd-t-ap-wrist', 'Wrist and hand pain and numbness: approach', 'Corners of the wrist, CTS-6, trigger finger, de Quervain', 'opd-ap-wrist-hand-guide']
+    ]),
+    cat('opd-ap-general', 'Child, lump and many joints', [
+      ['opd-t-ap-child', 'The child with a deformity or a limp: approach', 'Normal limits, Blount, when to review', 'opd-ap-child-guide'],
+      ['opd-t-ap-lump', 'A lump or swelling: approach', 'Image first, biopsy rules, sarcoma until proved otherwise', 'opd-ap-lump-guide'],
+      ['opd-t-ap-joints', 'Many painful joints: approach', 'Pattern of joints and the page for each disease', 'opd-ap-joints-guide']
+    ]),
+    cat('opd-ap-hand', 'Hand', [
+      ['opd-t-dupuytren', 'Dupuytren’s contracture: stage, then choose', 'Needle, collagenase, fasciectomy, graft', 'opd-dupuytren-guide'],
+      ['opd-t-hand-inf', 'Hand infections: what needs draining', 'Deep spaces, bites, herpetic whitlow, safe position', 'opd-hand-infection-guide']
+    ])
+  ] }
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
