@@ -409,6 +409,28 @@ export const CHECKLISTS: Checklist[] = [
     ],
     refs: ['apley10-ch9-tumours', 'apley10-opd-elbow', 'apley10-opd-foot', 'nice-ng59'], check: ['Items collect red flags named across the OPD approach pages (Apley ch. 9, 14, 17, 18, 21 and the NICE low back pain guideline NG59 on the linked back page). It routes; each flag has its own page. No new numbers.']
   },
+  {
+    id: 'ward-round-prep-checklist', title: 'Ward round: preparation', sub: 'Before the round starts. Board round, results, patient, interruptions', joint: 'both', area: 'general', tag: 'Ward',
+    sections: [
+      { title: 'Team and plan', items: ['Board round or huddle held to prioritise patients', 'Shift handover information ready', 'Investigation results and X-rays ready to show', 'Roles agreed, including who writes the notes'] },
+      { title: 'Patients', items: ['Patient told what the round is for and when it will happen', 'Anyone the patient wants present is invited', 'Patient questions and concerns gathered in advance', 'Translation or communication support arranged if needed'] },
+      { title: 'Setting', items: ['No clash with theatre, clinic or other activity', 'Way to avoid interruptions agreed', 'Privacy and dignity can be protected at each bed'] },
+      { title: 'Ortho trolley for the round', items: ['Dressing trolley stocked (see the dressing round page)', 'Gloves, hand rub, scissors, tape, bandages', 'Pen torch, tape measure, goniometer if used', 'Charts, drug chart and drain chart at the bedside'] }
+    ],
+    refs: ['rcp-ward-round-2021'], check: ['Team, patient and setting items restate the "Before the round" section of RCP Modern ward rounds 2021. The trolley list is a practical reminder from the dressing round page, not a guideline item.']
+  },
+  {
+    id: 'postop-round-checklist', title: 'Post-operative ward round', sub: 'Day 0, 1 and 2 after ortho surgery. Tick at every patient', joint: 'both', area: 'general', tag: 'Ward',
+    sections: [
+      { title: 'Patient', items: ['Pain controlled and analgesia reviewed', 'Fever, pulse, blood pressure, oxygen saturation, urine output reviewed', 'Eating, drinking, bowels, nausea', 'Patient questions answered'] },
+      { title: 'Operated limb', items: ['Colour, warmth, capillary refill and pulses', 'Sensation and movement of the toes or fingers', 'Swelling and pain out of proportion: think of compartment syndrome', 'Cast or splint: tight, loose, soiled? Split if tight'] },
+      { title: 'Wound and drains', items: ['Dressing dry? Strike-through marked and timed', 'Drain output recorded; drain removal planned', 'Pin sites clean (see pin site care)', 'Wound looked at when the dressing is changed, not routinely lifted early'] },
+      { title: 'Safety', items: ['VTE prophylaxis and compression decided and charted', 'Antibiotics stopped on time if prophylaxis only', 'Medication reviewed', 'Pressure areas checked: heels, sacrum'] },
+      { title: 'Mobilisation and plan', items: ['Weight-bearing status written in the notes and at the bed', 'Physiotherapy seen, aids sized', 'Imaging needed today?', 'Discharge criteria and follow-up written down'] },
+      { title: 'Record', items: ['Review and plan documented', 'Key actions assigned and handed over'] }
+    ],
+    refs: ['rcp-ward-round-2021', 'nice-ng89', 'rcn-pinsite-2022'], check: ['Round structure follows RCP Modern ward rounds 2021 (progress, safety including medication review, record). VTE follows NICE NG89 and pin sites follow RCN 2022. Limb checks and compartment warning are standard ortho practice and are not copied from one table. A consultant should confirm the local wording.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));
