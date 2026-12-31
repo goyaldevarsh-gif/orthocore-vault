@@ -587,6 +587,7 @@ import { TKA_CUT_CALCULATORS } from './calculators-tka-cuts';
 import { METABOLIC_CALCULATORS } from './calculators-metabolic';
 import { REHAB_CALCULATORS } from './calculators-rehab';
 import { RADIOLOGY_CALCULATORS } from './calculators-radiology';
+import { ONCOLOGY_CALCULATORS } from './calculators-oncology';
 const CORE_CALCULATORS: Calculator[] = [
   {
     id: 'mess', title: 'Mangled Extremity Severity Score (MESS)', sub: 'Salvage or amputation discussion in severe limb trauma', group: 'trauma',
@@ -992,7 +993,7 @@ const CORE_CALCULATORS: Calculator[] = [
 
 ];
 
-export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS, ...RADIOLOGY_CALCULATORS, ...SPINE_CALCULATORS, ...ACL_CALCULATORS, ...TKA_CUT_CALCULATORS];
+export const CALCULATORS: Calculator[] = [...CORE_CALCULATORS, ...EXTRA_CALCULATORS, ...JOINT_CALCULATORS, ...SPORTS_CALCULATORS, ...REHAB_CALCULATORS, ...METABOLIC_CALCULATORS, ...RADIOLOGY_CALCULATORS, ...SPINE_CALCULATORS, ...ACL_CALCULATORS, ...TKA_CUT_CALCULATORS, ...ONCOLOGY_CALCULATORS];
 
 /** Calculators shown in the app (arthroplasty scope). Others stay built and reachable by direct link. */
 export const LIVE_CALCULATORS: Calculator[] = CALCULATORS.filter((c) => LIVE_CALC_IDS.has(c.id));

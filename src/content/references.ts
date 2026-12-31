@@ -6,6 +6,7 @@ import { SPORTS_REFS } from './references-sports';
 import { REHAB_REFS } from './references-rehab';
 import { METABOLIC_REFS } from './references-metabolic';
 import { RADIOLOGY_REFS } from './references-radiology';
+import { ONCOLOGY_REFS } from './references-oncology';
 import { INFECTION_REFS } from './references-infection';
 import type { Reference } from './types';
 
@@ -2944,6 +2945,7 @@ REFERENCES.push(...SPORTS_REFS);
 REFERENCES.push(...REHAB_REFS);
 REFERENCES.push(...METABOLIC_REFS);
 REFERENCES.push(...RADIOLOGY_REFS);
+REFERENCES.push(...ONCOLOGY_REFS);
 REFERENCES.push(...INFECTION_REFS);
 REFERENCES.push(...INSTRUMENT_REFS);
 REFERENCES.push(...GAP_REFS);
