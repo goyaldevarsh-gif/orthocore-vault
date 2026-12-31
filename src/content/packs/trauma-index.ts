@@ -1,3 +1,5 @@
+import { applyMustHave } from './trauma-musthave';
+import './trauma-musthave-data';
 import { traumaHandAssess, traumaMetacarpal, traumaPhalanxDislocation, traumaHandSoft } from './trauma-hand';
 import { traumaForearmRing, traumaBothBones, traumaMonteggia } from './trauma-forearm';
 import { traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation } from './trauma-elbow';
@@ -65,7 +67,7 @@ import { traumaProxHumerus, traumaHumeralShaft } from './trauma-humerus';
 import { traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior } from './trauma-shoulder-girdle';
 
 /** Trauma pages. Add new trauma packs here (kept apart from index.ts so parallel threads do not collide). */
-export const TRAUMA_PACKS: Pack[] = [
+const BASE_TRAUMA_PACKS: Pack[] = [
   traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
@@ -79,3 +81,5 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaForearmRing, traumaBothBones, traumaMonteggia,
   traumaHandAssess, traumaMetacarpal, traumaPhalanxDislocation, traumaHandSoft
 ];
+
+export const TRAUMA_PACKS: Pack[] = applyMustHave(BASE_TRAUMA_PACKS);
