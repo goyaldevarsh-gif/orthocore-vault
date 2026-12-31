@@ -118,6 +118,7 @@ MUST['trauma-olecranon-guide'] = {
 
 MUST['trauma-radial-head-guide'] = {
   ch: 20, chTitle: 'Radial Head',
+  extra: [{ title: 'Examine and image', items: ['Check for tenderness and effusion over the radial head. Always examine the wrist and the distal radioulnar joint: tenderness there suggests an Essex-Lopresti injury (radial head fracture with interosseous membrane and DRUJ disruption).', 'Test the medial collateral ligament, especially in Mason IV (valgus instability); this may be hard in the acute setting.', 'Aspirate the haemarthrosis from the lateral side and inject lidocaine; this eases pain and lets you test passive motion for a mechanical block.', 'AP and lateral elbow, plus the Greenspan radial head-capitellum view (forearm neutral, beam 45 degrees cephalad). A positive fat pad sign (posterior more sensitive) hints at an occult fracture. CT for comminution or displacement when planning surgery.', 'Mason: I undisplaced; II marginal fracture with displacement (impaction, depression, angulation); III comminuted, whole head; IV with elbow dislocation. Then the AO/OTA type.'] }],
   comp: [
     ['Elbow contracture', 'Follows all elbow trauma. A hard end-point can mean mature contracture, impinging implants or heterotopic bone. Physiotherapy has not been shown to improve long-term results after simple injuries.'],
     ['Heterotopic ossification', 'Risks: floating elbow, repeated elbow surgery, delayed surgery, long immobilisation. Indomethacin or radiotherapy prevention is controversial.'],
@@ -132,6 +133,7 @@ MUST['trauma-radial-head-guide'] = {
 
 MUST['trauma-both-bones-guide'] = {
   ch: 21, chTitle: 'Radius and Ulna Shaft Fractures',
+  extra: [{ title: 'Examine and image (forearm shaft)', items: ['Feel radial and ulnar pulses and test median, radial and ulnar nerves. The ulna border is subcutaneous, so even a small wound can mean an open fracture.', 'Unrelenting pain, tense forearm or pain on passive finger stretch means compartment syndrome until proved otherwise: measure pressures, urgent fasciotomy if confirmed.', 'AP and lateral of the forearm, plus the wrist and the elbow on the same films to catch Monteggia or Galeazzi. The radial head must line up with the capitellum on every view.', 'Describe it: open or closed, level, comminuted or segmental, displacement, angulation, rotation; then the AO/OTA type.'] }],
   comp: [
     ['Malunion', 'Rotation or radial bow not restored, so pronation and supination are lost and painful. Treat with osteotomy, or distal ulna shortening for ulnocarpal impaction.'],
     ['Nonunion', 'Uncommon with stable fixation, mostly from infection or technique errors; may need graft or revision fixation.'],
@@ -189,6 +191,7 @@ MUST['trauma-perilunate-guide'] = {
 
 MUST['trauma-metacarpal-guide'] = {
   ch: 24, chTitle: 'Fractures and Dislocations of the Hand',
+  extra: [{ title: 'Hand fracture basics (all metacarpal and phalanx fractures)', items: ['History: age, dominant hand, job, illnesses, mechanism (crush, twist, bite), time of injury, contamination (farm, dirty water, bite), treatment so far.', 'Examine: capillary refill under 2 seconds, two-point discrimination (normal 5 mm) and muscle testing, rotation, motion with a goniometer. Judge rotation by the next distal segment with the joint flexed to 90 degrees, by comparing nail alignment, and by watching active finger flexion beside the normal hand. In an unconscious patient use the tenodesis effect. Normally all four fingers point to the scaphoid tubercle.', 'X-rays: PA, lateral and oblique, with the injured digit seen on its own so others do not overlap it.', 'Open fractures (Swanson, Szabo, Anderson): type I clean, under 24 hours, healthy patient; infection 1.4%. Type II gross contamination, bite, farm or water injury, delay over 24 hours or serious illness; infection 14%. Primary fixation does not raise infection risk in either type; close type I primarily, delay closure for some type II.'] }],
   comp: [
     ['Malunion', 'Angulation upsets the balance of the small hand muscles and leaves prominent metacarpal heads in the palm that hurt on grip. Rotation and angulation of the 2nd and 3rd metacarpals cause the most functional and cosmetic trouble, so keep near-anatomic alignment.'],
     ['Nonunion', 'Uncommon; with extensive soft tissue injury, bone loss or contaminated open fractures. May need debridement, graft or flap cover.'],
@@ -225,6 +228,7 @@ MUST['trauma-acetabulum-guide'] = {
 
 MUST['trauma-hip-fracture-guide'] = {
   ch: 29, chTitle: 'Femoral Neck Fractures (and ch. 30 Intertrochanteric)',
+  extra: [{ title: 'Examine and image', items: ['Displaced neck fracture: cannot walk, leg short and externally rotated. Impacted or stress fractures may show no deformity and the patient may bear weight; clues are groin pain and pain on axial compression. Check hip movement, groin tenderness and the whole secondary survey.', 'History in the elderly: why did they fall (blackout, syncope, chest pain), medical illness, earlier hip pain (pathological fracture), and walking ability before the injury. These decide treatment and disposition.', 'Views: AP pelvis plus AP and cross-table lateral of the hip. Never a frog-leg lateral. A doctor-assisted internal rotation view clarifies the pattern.'] }],
   comp: [
     ['Nonunion (neck)', 'Usually obvious by 12 months: groin or buttock pain, pain on extension or weight-bearing. Up to 5% of undisplaced and 25% of displaced fractures. Elderly: replacement; young: proximal femoral osteotomy.'],
     ['Osteonecrosis (neck)', 'Up to 10% of undisplaced and 30% of displaced fractures; groin, buttock or thigh pain. Not every case collapses; treat by symptoms.'],
@@ -249,6 +253,7 @@ MUST['trauma-hip-dislocation-guide'] = {
 
 MUST['trauma-femoral-shaft-guide'] = {
   ch: 32, chTitle: 'Femoral Shaft Fractures',
+  extra: [{ title: 'Assess and image', items: ['More than 1 litre of blood can be lost into the thigh: check haemodynamic stability whatever else is injured. A low-energy cause should make you think of a pathological fracture.', 'Associated injuries in 5% to 15% (spine, pelvis, same-leg injuries). In closed fractures, ligament and meniscal injury of the same knee is present in about 50%.', 'AP and lateral of the whole femur, hip and knee, plus an AP pelvis. Look for pattern, bone quality, bone loss, comminution, air in soft tissue and shortening. Look hard at the neck and trochanteric region for an associated neck fracture, and review any abdominal or pelvic CT for acetabulum or neck injury.', 'Describe: open or closed, level (proximal, middle, distal), isthmic or not, pattern, comminution, angulation or rotation, shortening. Winquist and Hansen grades the comminution (0 to IV).'] }],
   comp: [
     ['Nerve injury', 'Uncommon (nerves are surrounded by muscle); mostly traction or compression during surgery.'],
     ['Vascular injury', 'Femoral artery can be tethered at the adductor hiatus.'],
@@ -374,6 +379,7 @@ MUST['trauma-calcaneus-guide'] = {
 
 MUST['trauma-talus-guide'] = {
   ch: 40, chTitle: 'Talus Fractures',
+  extra: [{ title: 'Examine and image', items: ['Painful foot and ankle motion, crepitus, hindfoot swelling, tenderness over the talus and subtalar joint. Talar neck and body fractures often come with other foot and ankle fractures: look for them.', 'AP, mortise and lateral ankle plus AP, lateral and oblique foot. Canale view (ankle in full equinus, foot pronated 15 degrees, beam 15 degrees cephalad) shows the neck best but is hard to get acutely. CT defines pattern and joint involvement; bone scan or MRI for an occult fracture.'] }],
   comp: [
     ['Osteonecrosis', 'Rate follows the displacement: Hawkins I 0% to 50%, II 20% to 50%, III 50% to 100%.'],
     ['Infection', 'Hard to avoid because you must operate through a damaged soft tissue envelope.']
@@ -423,6 +429,7 @@ MUST['trauma-spine-thoracolumbar-guide'] = {
 
 MUST['trauma-paeds-supracondylar-guide'] = {
   ch: 44, chTitle: 'Pediatric Elbow',
+  extra: [{ title: 'Views and what counts as unstable', items: ['The lateral neck film finds about 85% of cervical injuries. It must show the skull base to C1, all seven vertebrae and the C7-T1 junction; pull the shoulders down or take a swimmer view if C7 is hidden. Neck pain also needs AP and open-mouth (odontoid) views.', 'On the lateral check: loss of lordosis or sharp kyphosis, the four lines (front of bodies, back of bodies, facet joints, spinous processes), disc space and spinous process gaps.', 'Signs of instability: compression over 25% of height, angulation between neighbouring vertebrae over 11 degrees, translation over 3.5 mm, disc space gap over 1.7 mm.'] }],
   comp: [
     ['Nerve injury (7% to 10%)', 'Most are neurapraxia and need no treatment. Anterior interosseous or median nerve is commonest; radial next; ulnar nerve most in flexion-type fractures or from a medial entry pin.'],
     ['Vascular injury (0.5%)', 'Brachial artery injury or swelling. Examine and record pulse and perfusion at first contact and again after manipulation or splinting, especially after flexing the elbow. A pulseless but warm, well-perfused hand can be observed.'],
@@ -509,4 +516,39 @@ MUST['trauma-paeds-tibia-ankle-guide'] = {
     ['Stress fractures', 'Recur with overtraining (gymnastics, skating); nonunion is rare, mostly mid-third tibia.']
   ],
   rehab: [['rehab-fx-ankle-guide', 'Rehab: ankle fracture'], ['rehab-fx-tibial-shaft-guide', 'Rehab: tibial shaft fracture']]
+};
+
+MUST['trauma-forearm-ring-guide'] = {
+  ch: 21, chTitle: 'Radius and Ulna Shaft Fractures',
+  comp: [
+    ['Malunion', 'Rotation or radial bow not restored: pronation and supination lost and painful.'],
+    ['Compartment syndrome', 'Check all three forearm compartments and the carpal tunnel; fasciotomy if confirmed.'],
+    ['Radial head or DRUJ instability', 'Check the radial head against the capitellum and the DRUJ on every film (Monteggia, Galeazzi).']
+  ],
+  rehab: [['rehab-hand-wrist-guide', 'Rehab: hand and wrist']]
+};
+
+MUST['trauma-phalanx-dislocation-guide'] = {
+  ch: 24, chTitle: 'Fractures and Dislocations of the Hand',
+  comp: [
+    ['Infection', 'Open hand fractures: type I (clean, within 24 hours, healthy patient) 1.4%; type II (contaminated, bite, delayed or sick patient) 14%.'],
+    ['Malrotation and stiffness', 'Check rotation with active flexion beside the normal hand; malrotation at one segment shows in the alignment of the next segment.']
+  ],
+  extra: [{ title: 'See the hand fracture basics', items: ['The history, exam, X-ray and open-fracture (Swanson) points are on the metacarpal page: the same rules apply to phalanges.'] }],
+  rehab: [['rehab-hand-wrist-guide', 'Rehab: hand and wrist']]
+};
+
+MUST['trauma-paeds-principles-guide'] = {
+  ch: 42, chTitle: 'Pediatric Orthopaedic Surgery',
+  comp: [
+    ['Growth arrest', 'Complete arrest after Salter-Harris fractures gives limb length difference (orthotic, epiphysiodesis or lengthening).'],
+    ['Overgrowth', 'Seen after some fractures, for example the femoral shaft.'],
+    ['Progressive angular or rotational deformity', 'From partial physeal arrest or malunion; classically proximal tibial metaphysis. Osteotomy if function or looks suffer.'],
+    ['Osteonecrosis', 'A fragile blood supply in growing bone (for example femoral head in SCFE).']
+  ],
+  extra: [
+    { title: 'Think child abuse when', items: ['Transverse femur fracture under 1 year or transverse humerus fracture under 3 years.', 'Metaphyseal corner fracture; history that does not fit the fracture; an unwitnessed injury; fractures at different healing stages; bruises of different ages or burns.', 'Admit, tell social services, and consider a skeletal survey. The doctor must make sure the child is safe.'] },
+    { title: 'Views', items: ['Two views of the bone and the joint above and below; image the whole limb if the site is unclear. Compare with the other side only if in doubt. Soft signs such as the posterior fat pad matter. Salter-Harris III and IV need anatomic reduction (under 1 to 2 mm). Rotation does not remodel.'] }
+  ],
+  rehab: [['rehab-principles-guide', 'Rehab principles']]
 };

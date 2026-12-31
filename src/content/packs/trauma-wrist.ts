@@ -341,6 +341,7 @@ export const traumaScaphoid = pack({
   verify: ['ATLS is not among our sources.', 'The suspected-scaphoid pathway varies between hospitals (McRae notes this is contentious). Use your unit protocol.', 'Other carpal fractures (hamate, avulsion flakes) are in McRae ch. 12 and not copied here.', 'Rockwood and Green 10e ch. 44 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'diagnosis', title: 'Examination and imaging', refs: ['mcrae4-c12'], blocks: [
+      fig('tr-scaph-vasc', 'Blood supply of the scaphoid: it enters mainly through the distal part, so proximal pole fractures risk osteonecrosis (Handbook Fig. 23.7).', KOVAL_CH(23, 'Wrist Fractures')),
       quickFig('tr-scaph-compress', 'Scaphoid compression test: thumb on the tubercle and index finger on the proximal pole, pressing along the scaphoid.', C('12.29', '253')),
       facts(
         ['Fractures are rare without a clear injury, and commoner in men.', 'McRae ch. 12.'],

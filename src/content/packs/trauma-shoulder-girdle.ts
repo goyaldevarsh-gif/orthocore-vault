@@ -173,6 +173,9 @@ export const traumaAcJoint = pack({
   parts: [
     { id: 'grades', title: 'Grades', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-ac-fix', 'Acromioclavicular joint stabilisation: A, Rockwood grade V injury. B, fixation with a hook plate. C, suspensory device.', C('8.15', '142')),
+      fig('tr-acj-class', 'Rockwood grades I to VI of AC joint injury: I sprain, II AC ligaments torn, III AC and coracoclavicular (CC) ligaments torn, IV clavicle pushed back into or through trapezius, V large clavicle displacement with muscle detached, VI clavicle below the coracoid behind the conjoined tendon (Handbook Fig. 12.3).', KOVAL_CH(12, 'Acromioclavicular and Sternoclavicular Joint Injuries')),
+      fig('tr-acj-anat', 'Normal anatomy of the AC joint: acromioclavicular, coracoclavicular (trapezoid and conoid) and coracoacromial ligaments (Handbook Fig. 12.1).', KOVAL_CH(12, 'Acromioclavicular and Sternoclavicular Joint Injuries')),
+      fig('tr-acj-mech', 'Indirect mechanism: force up through the arm pushes the acromion away from the clavicle; AC ligaments tear, CC ligaments are only shortened (Handbook Fig. 12.2).', KOVAL_CH(12, 'Acromioclavicular and Sternoclavicular Joint Injuries')),
       table('Rockwood', ['Grade', 'Injury'], [
         ['I', 'ACJ sprain, no displacement, normal X-ray'],
         ['II', 'ACJ ligaments torn, CC ligaments intact; displacement under the width of the clavicle'],

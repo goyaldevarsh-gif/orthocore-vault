@@ -211,6 +211,8 @@ export const traumaHumeralShaft = pack({
   verify: ['ATLS is not among our sources.', 'McRae 4e ch. 9 and Handbook of Fractures 6e ch. 16 were used; differences are in the last section.', 'Rockwood and Green 10e ch. 37 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'first', title: 'Emergency department and immobilisation', refs: ['mcrae4-c9'], blocks: [
+      fig('tr-hs-anat', 'Neurovascular anatomy of the upper arm: the radial nerve winds round the shaft and pierces the lateral intermuscular septum (Handbook Fig. 16.1).', KOVAL_CH(16, 'Humeral Shaft Fractures')),
+      fig('tr-hs-brace', 'Functional brace for a humeral shaft fracture, worn at least 8 weeks or until union on X-ray (Handbook Fig. 16.2).', KOVAL_CH(16, 'Humeral Shaft Fractures')),
       quickFig('tr-hs-immob', 'Humeral shaft immobilisation: A, U-slab. B, hanging cast. C, functional brace.', C('9.19', '175')),
       table('Three options', ['Option', 'Use'], [
         ['U-slab', 'Protects the fracture in the first days'],
@@ -224,6 +226,8 @@ export const traumaHumeralShaft = pack({
       )
     ] },
     { id: 'surgery', title: 'When to operate and how', refs: ['mcrae4-c9'], blocks: [
+      fig('tr-hs-plate', 'Plate and screw fixation of a distal third humeral shaft fracture (Handbook Fig. 16.3).', KOVAL_CH(16, 'Humeral Shaft Fractures')),
+      fig('tr-hs-nail', 'Intramedullary nail fixation of a humeral shaft fracture; mind the axillary nerve at proximal locking screws (Handbook Fig. 16.4).', KOVAL_CH(16, 'Humeral Shaft Fractures')),
       facts(
         ['Surgery for: open fracture, multiple trauma, dysvascular limb or expanding haematoma, severe displacement, segmental or intra-articular fracture. About 10% in total.', 'McRae ch. 9.']
       ),

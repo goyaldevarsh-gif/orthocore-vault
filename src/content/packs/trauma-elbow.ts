@@ -164,6 +164,8 @@ export const traumaRadialHead = pack({
   verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 20 were used.', 'Rockwood and Green 10e ch. 41 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'class', title: 'Mason classification', refs: ['mcrae4-c10'], blocks: [
+      fig('tr-rh-mason', 'Modified Mason classification of radial head and neck fractures, types I to IV (Handbook Fig. 20.2).', KOVAL_CH(20, 'Radial Head')),
+      fig('tr-rh-view', 'Radial head-capitellum (Greenspan) view: forearm in neutral rotation, beam angled 45 degrees cephalad; it shows the radiocapitellar joint (Handbook Fig. 20.1).', KOVAL_CH(20, 'Radial Head')),
       quickFig('tr-el-mason', 'Mason classification of radial head and neck fractures: I minimally displaced, II simple displaced, III comminuted, IV with elbow dislocation.', C('10.17', '197')),
       link('/classifications/mason', 'Mason classification: live tool'),
       facts(
