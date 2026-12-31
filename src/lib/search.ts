@@ -57,6 +57,7 @@ for (const [id, names] of Object.entries({
   'cockcroft-gault': ['egfr', 'estimated glomerular filtration', 'gfr', 'renal function', 'kidney function'],
   cpak: ['limb alignment cpak', 'knee phenotype', 'alignment phenotype'],
   gustilo: ['open fracture grade', 'open fracture classification', 'gustilo grade', 'grade open fracture'],
+  'fnclcc-grade': ['sarcoma grade', 'soft tissue sarcoma grade', 'fnclcc', 'mitoses necrosis differentiation'],
   mirels: ['tumour fracture risk', 'tumor fracture risk', 'impending pathological fracture', 'femur lesion risk'],
   'cup-position': ['xray cup angle', 'cup angle', 'inclination anteversion check', 'lewinnek'],
   'c-spine': ['cervical spine imaging rule', 'neck imaging rule', 'cspine rule'],

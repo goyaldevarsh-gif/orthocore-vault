@@ -179,6 +179,11 @@ const PLACE = {
   radWrist: ['Wrist and Hand Imaging / Wrist films and measures', 'Radiology'],
   radShoulderElbow: ['Shoulder and Elbow Imaging / Films, CT and lines', 'Radiology'],
   radFound: ['Foundations of Imaging / Which test and how it works', 'Radiology'],
+  oncWork: ['Work-up and Staging / Diagnose, biopsy and stage', 'Oncology'],
+  oncBenign: ['Benign Bone Tumours / Bone-forming, cartilage, cystic and fibrous', 'Oncology'],
+  oncGct: ['Benign Bone Tumours / Giant cell tumour', 'Oncology'],
+  oncMalig: ['Malignant Bone Tumours / Primary and metastatic', 'Oncology'],
+  oncSoft: ['Soft Tissue Tumours and Treatment / Sarcoma, salvage and follow-up', 'Oncology'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
@@ -227,7 +232,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Oncology' ? 'oncology-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections
