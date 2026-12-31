@@ -468,7 +468,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-dhs-dcs', 'DHS and DCS: instruments and steps', 'Angle guide, guide wire, triple reamer, tap, lag screw, barrel plate; five steps; DCS', 'trauma-dhs-dcs-guide'],
       ['trauma-t-pfn-compared', 'Proximal femoral nails compared: PFN, Gamma, PFNA2, TFNA', 'Two screws or helical blade, short or long, which one and when', 'trauma-pfn-compared-guide'],
       ['trauma-t-cmn-steps', 'Cephalomedullary nail: instruments and steps', 'Start point, ball-tipped wire, jig, lag screw wire, distal lock; start-point mistakes', 'trauma-cmn-steps-guide'],
-      ['trauma-t-pins-wires', 'Pins, wires and cerclage', 'K-wire, Steinmann, Denham, Schanz, cerclage, tension band; cutters and chuck', 'trauma-pins-wires-guide']
+      ['trauma-t-pins-wires', 'Pins, wires and cerclage', 'K-wire, Steinmann, Denham, Schanz, cerclage, tension band; cutters and chuck', 'trauma-pins-wires-guide'],
+      ['trauma-t-fx-instruments', 'Fracture surgery instruments one by one', 'Bone lever and hook, plate benders, compression clamp and device, mallet, nail impactor, stirrup and tongs', 'trauma-fracture-instruments-guide']
     ])
   ] },
   { id: 'trauma-ward', group: 'ward', no: '02', title: 'Ward and Wound', icon: 'Bone', categories: [

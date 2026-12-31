@@ -395,3 +395,121 @@ export const traumaPinsWires = pack({
     ] }
   ]
 });
+
+/* ------------------------------------------------------------------ Fracture instruments one by one */
+const EI = (f: string, page: string) => EO_FIG(127, f, page);
+
+export const traumaFractureInstruments = pack({
+  id: 'trauma-fracture-instruments-guide', title: 'Fracture Surgery Instruments One by One', place: 'traumaImplants', updated: '2026-12-31',
+  summary: 'The bone instruments on a fracture tray with a picture of each: bone lever, curettes, plate benders, compression clamp and compression device, mallet, bone hook, nail impactor and punch, guide wire handle, Bohler stirrup, Crutchfield tongs, Murphy skid, bone punch and rasp',
+  aliases: ['fracture instruments', 'trauma instruments', 'bone instruments', 'instrument tray', 'trauma tray', 'plate bender', 'plate bending irons', 'bending iron', 'Charnley clamp', 'compression clamp', 'Muller compression device', 'articulated tension device', 'Heath mallet', 'mallet', 'Kocher bone hook', 'bone hook', 'K nail impactor', 'nail impactor', 'Watson Jones handle', 'guide wire handle', 'Bohler stirrup', 'Crutchfield tongs', 'Murphy skid', 'bone punch', 'bone rasp', 'bone file', 'Volkmann curette', 'cup curette', 'Lane bone lever', 'bone lever', 'instruments ka naam', 'OT instruments'],
+  badges: ['Essential Orthopedics ch. 127'],
+  basis: 'Varshney, Essential Orthopedics ch. 127 (Instruments and Implants): bone, plate, nail and traction instruments, Figs 25 to 73',
+  tagline: 'Know each instrument by its job: lever or hook to reduce, bender to shape a plate, clamp or device to compress, mallet and impactor to drive, handle for the guide wire, stirrup and tongs to pull.',
+  stats: [
+    ['4 jobs', 'Reduce, shape, compress, drive', 'info'],
+    ['2 kinds', 'Compression: external clamp or internal device on a plate', 'op', 'Essential Orthopedics ch. 127: Charnley clamp is external; Muller device is internal, with a plate.'],
+    ['Not over holes', 'Never bend a plate across a locking hole', 'warn', 'Essential Orthopedics ch. 127, plate benders.'],
+    ['Stirrup or tongs', 'Skeletal traction below the knee or for the neck', 'info', 'Essential Orthopedics ch. 127: Bohler stirrup for fracture traction; Crutchfield tongs for the cervical spine.']
+  ],
+  look: [
+    'Is the job to reduce, to shape a plate, to compress, to drive a nail or to pull?',
+    ['Compression across a fracture: external clamp (arthrodesis or fracture) or internal device with a plate?', 'Essential Orthopedics ch. 127, Figs 59 and 60.'],
+    'Which instrument can you not do without in the next step: handle, impactor, bone hook?'
+  ],
+  act: [
+    ['Reduce with a bone lever or bone hook, then hold with a clamp.', 'Essential Orthopedics ch. 127, Figs 30 and 63.'],
+    ['Shape the plate on a malleable template first, then bend with the benders.', 'Essential Orthopedics ch. 127, plate benders.'],
+    ['Take the Muller device off after the plate screws are in.', 'Essential Orthopedics ch. 127, Fig. 60.']
+  ],
+  flags: [
+    ['Bending a plate over a locking hole spoils the thread.', 'Essential Orthopedics ch. 127.'],
+    ['A reamer or nail driven with an impactor must go with a mallet, not by hand pressure alone.', 'Essential Orthopedics ch. 127, Figs 62 and 64.']
+  ],
+  numbers: ['Bender over locking holes: never', 'Muller device: removed after screws', 'Stirrup or tongs: traction'],
+  key: [
+    ['A bone lever and a bone hook give leverage or traction on a large bone to reduce a fracture.', 'Essential Orthopedics ch. 127, Figs 30 and 63.'],
+    ['The Charnley clamp is an external device for compression across a fracture or an arthrodesis. The Muller device is internal, works with a plate and is removed after the screws are in.', 'Essential Orthopedics ch. 127, Figs 59 and 60.'],
+    ['The Watson Jones handle holds the guide wire for insertion or removal before nailing.', 'Essential Orthopedics ch. 127, Fig. 66.']
+  ],
+  glance: [
+    cards('Jobs', ['MoveHorizontal', 'Reduce', 'Bone lever, bone hook, Murphy skid', 'info'], ['Spline', 'Shape', 'Plate benders on a template', 'info'], ['Minimize2', 'Compress', 'Charnley clamp, Muller device', 'op'], ['Hammer', 'Drive', 'Heath mallet, nail impactor and punch', 'ok']),
+    sequence('Plate and compress', 'Template', 'Bend the plate', 'Screw one side', 'Muller device on the plate', 'Screw the other side', 'Remove the device'),
+    dodont(['Use a template before you bend', 'Keep benders off locking holes', 'Take the compression device off at the end'], ['Bend over a locking hole', 'Leave the Muller device in', 'Force with the wrong instrument'])
+  ],
+  mistakes: [
+    ['Bending the plate across a locking hole', 'The thread distorts and the locking screw does not seat.', 'Bend between holes and use a template first (Essential Orthopedics ch. 127).'],
+    ['Leaving the Muller compression device on the plate', 'It is a temporary device and is removed after the screws.', 'Fix the plate with screws, then take it off (Essential Orthopedics ch. 127).'],
+    ['Using a curette or rasp where a bone punch is needed', 'A depressed articular segment or a graft wedge is not moved.', 'Use the bone punch to wedge a graft or lift a depressed segment (Essential Orthopedics ch. 127, Fig. 73).']
+  ],
+  from: 'Essential Orthopedics ch. 127.',
+  refs: ['varshney-2016'],
+  verify: [
+    'Every instrument description is from Essential Orthopedics ch. 127 only. That book gives no sizes, no step-by-step use and no complication data for most of these instruments, so none is given here.',
+    'The Hohmann retractor, Charnley hip retractor, Smillie knee retractor and Gigli saw are on the hip instrument pages and are not repeated here.',
+    'No photograph of a reduction clamp (pointed bone-holding forceps) with its description was found in our sources.'
+  ],
+  parts: [
+    { id: 'reduce', title: 'Reduce and hold', refs: ['varshney-2016'], blocks: [
+      quickFig('imp-ei-30-lane-lever', 'Lane’s bone lever.', EI('30', '1946')),
+      facts(['Bone levers, with soft-tissue retraction, manipulate bone fragments to achieve reduction. They are hand-held and need constant holding.', 'Essential Orthopedics ch. 127, retractors and levers.'])
+    ], more: [
+      fig('imp-ei-63-kocher-hook', 'Kocher’s bone hook.', EI('63', '1951')),
+      facts(['Kocher’s bone hook: used to apply traction and force to reduce fractures in large bones.', 'Essential Orthopedics ch. 127.']),
+      fig('imp-ei-72-murphy-skid', 'Murphy skid.', EI('72', '1953')),
+      facts(['Murphy skid: reduces or delivers the femoral head during surgery.', 'Essential Orthopedics ch. 127.']),
+      fig('imp-ei-73-bone-punch', 'Bone punch.', EI('73', '1953')),
+      facts(['Bone punch: wedges bone graft into place and can lift a depressed articular segment.', 'Essential Orthopedics ch. 127.'])
+    ] },
+    { id: 'compress', title: 'Shape a plate and compress', refs: ['varshney-2016'], blocks: [
+      quickFig('imp-ei-57-roller-bender', 'Roller type plate bender.', EI('57', '1950')),
+      facts(['Plate benders mould and contour plates for the best fit. Use them with a malleable template to find the spot and the degree of bend. Avoid bending over locking holes.', 'Essential Orthopedics ch. 127.'])
+    ], more: [
+      fig('imp-ei-58-bending-irons', 'Plate bending irons.', EI('58', '1950')),
+      fig('imp-ei-59-charnley-clamp', 'Charnley’s compression clamp (two pin).', EI('59', '1951')),
+      facts(['Charnley clamp: an external fixator device that compresses across an arthrodesis or fracture site.', 'Essential Orthopedics ch. 127.']),
+      fig('imp-ei-60-muller-device', 'Muller’s compression device.', EI('60', '1951')),
+      facts(['Muller compression device: internal, used with a plate to apply compression or distraction across a fracture. Removed after the plate is fixed with screws.', 'Essential Orthopedics ch. 127.']),
+      link('/topic/trauma-fixation-plates-guide', 'Plates: compression technique')
+    ] },
+    { id: 'drive', title: 'Drive a nail and hold the guide wire', refs: ['varshney-2016'], blocks: [
+      quickFig('imp-ei-62-heath-mallet', 'Heath mallet.', EI('62', '1951')),
+      facts(['Heath mallet: gives force to osteotomes, chisels and gouges, and drives the instruments that put nails into the canal.', 'Essential Orthopedics ch. 127.'])
+    ], more: [
+      fig('imp-ei-64-nail-impactor', 'K nail impactor.', EI('64', '1951')),
+      fig('imp-ei-65-square-nail-punch', 'Punch for square nail.', EI('65', '1952')),
+      facts(['K nail impactor and punch for a square nail: transmit mallet force to the end of the nail and drive it along the canal across the fracture.', 'Essential Orthopedics ch. 127.']),
+      fig('imp-ei-66-watson-jones', 'Watson Jones handle for a guide wire.', EI('66', '1952')),
+      facts(['Watson Jones handle: inserts or removes a guide wire before nailing.', 'Essential Orthopedics ch. 127.']),
+      link('/topic/trauma-cmn-steps-guide', 'Nail steps')
+    ] },
+    { id: 'pull', title: 'Pull: traction and clean-up', refs: ['varshney-2016'], blocks: [
+      quickFig('imp-ei-69-bohler-stirrup', 'Bohler stirrup.', EI('69', '1952')),
+      facts(['Bohler stirrup: skeletal traction for fracture reduction in theatre or at the bedside, temporary or permanent.', 'Essential Orthopedics ch. 127.'])
+    ], more: [
+      fig('imp-ei-71-crutchfield', 'Crutchfield tongs.', EI('71', '1953')),
+      facts(['Crutchfield tongs: traction and immobilisation of the cervical spine, in theatre or at the bedside.', 'Essential Orthopedics ch. 127.']),
+      fig('imp-ei-70-bone-rasp', 'Bone files and rasps.', EI('70', '1952')),
+      fig('imp-ei-29-cup-curette', 'Cup curette.', EI('29', '1946')),
+      fig('imp-ei-28-volkmann', 'Volkmann curette, double ended.', EI('28', '1946')),
+      facts(
+        ['Bone file or rasp: smooths and sculpts bone, especially the end of an amputation stump. Coarse or fine teeth; teeth may cut forward or backward.', 'Essential Orthopedics ch. 127.'],
+        ['Curettes scrape, shape and clean bone and clear out cavities and abscesses.', 'Essential Orthopedics ch. 127.']
+      ),
+      link('/topic/trauma-traction-guide', 'Traction: pins, weights, care')
+    ] },
+    { id: 'choose', title: 'Which one, and when', refs: ['varshney-2016'], blocks: [
+      ifthen('Which instrument?', [
+        ['Reduce a large-bone fracture with leverage', 'Bone lever or bone hook', 'Essential Orthopedics ch. 127.'],
+        ['Fit a plate to the bone shape', 'Plate bender with a template (not over locking holes)', 'Essential Orthopedics ch. 127.'],
+        ['Compress a fracture or fusion externally', 'Charnley clamp', 'Essential Orthopedics ch. 127, Fig. 59.'],
+        ['Compress or distract with a plate', 'Muller device, removed after the screws', 'Essential Orthopedics ch. 127, Fig. 60.'],
+        ['Drive a nail along the canal', 'Heath mallet with the K nail impactor or punch', 'Essential Orthopedics ch. 127.'],
+        ['Skeletal traction below the knee or for the neck', 'Bohler stirrup, or Crutchfield tongs for the cervical spine', 'Essential Orthopedics ch. 127.'],
+        ['Wedge a graft or lift a depressed joint segment', 'Bone punch', 'Essential Orthopedics ch. 127, Fig. 73.']
+      ]),
+      link('/topic/hemi-instruments-guide', 'Hohmann, Charnley retractor, Gigli: hip instrument page'),
+      link('/topic/trauma-pins-wires-guide', 'Wire cutter, pliers, drill chuck')
+    ] }
+  ]
+});
