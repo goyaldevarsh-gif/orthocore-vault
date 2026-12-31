@@ -103,6 +103,7 @@ const PLACE = {
   traumaFixScrews: ['Operative Principles / Screws and Plates', 'Trauma'],
   traumaFixPlates: ['Operative Principles / Screws and Plates', 'Trauma'],
   traumaFixNails: ['Operative Principles / Nails, Fixators and Wires', 'Trauma'],
+  traumaImplants: ['Operative Principles / Implants and Instruments', 'Trauma'],
   traumaKnee: ['Lower Limb Fractures / Knee', 'Trauma'],
   traumaFemur: ['Lower Limb Fractures / Femur', 'Trauma'],
   traumaHand: ['Upper Limb Fractures / Hand', 'Trauma'],

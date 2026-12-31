@@ -64,6 +64,25 @@ export const INSTRUMENT_REFS: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12487167/'
   },
   {
+    id: 'aop3-6-6', short: 'AO Principles 3e, ch. 6.6 (femur)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapters 6.6.1 (Femur, proximal; Simmermacher RKJ), 6.6.2 (Femur, shaft) and 6.6.3 (Femur, distal; Oh J-K), pp. 777, 808 and 828.'
+  },
+  {
+    id: 'lee-2022-tfna', short: 'Lee et al, Medicina 2022 (TFNA against PFNA)', kind: 'trial', year: 2022,
+    citation: 'Lee H, Lee SH, Lim W, Jo S, Jo S. Comparison of helical blade systems for osteoporotic intertrochanteric fractures using biomechanical analysis and clinical assessments. Medicina (Kaunas). 2022;58(12):1699. doi:10.3390/medicina58121699. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9783162/'
+  },
+  {
+    id: 'yadav-2022-pfna2', short: 'Yadav et al, Cureus 2022 (PFN against PFNA2)', kind: 'trial', year: 2022,
+    citation: 'Yadav S, Dakshinamoorthy R, et al. Comparison of twin screw derotation type versus single helical blade type cephalomedullary nail in trochanteric fractures in geriatric population. Cureus. 2022;14:e31557. doi:10.7759/cureus.31557. CC BY.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9755415/'
+  },
+  {
+    id: 'shah-2023-pfn', short: 'Shah et al, Cureus 2023 (PFN against PFNA2)', kind: 'trial', year: 2023,
+    citation: 'Shah et al. Surgical and functional outcomes of the results of conventional two-screw proximal femoral nail (PFN) versus helical-blade anti-rotation proximal femoral nail (PFNA2). Cureus. 2023;15:e43698. doi:10.7759/cureus.43698. CC BY.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10505489/'
+  },
+  {
     id: 'mcrae4-hip-hemi', short: 'McRae 4e, ch. 17 (hemiarthroplasty technique)', kind: 'textbook', year: 2024,
     citation: 'Hip fracture: hemiarthroplasty technique. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 17 (Hip), Figures 17.10 and 17.15 to 17.17, pp. 361–366.'
   }
