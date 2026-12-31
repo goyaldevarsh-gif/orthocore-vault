@@ -171,12 +171,12 @@ export const scopyMriLearnShoulder = pack({
   numbers: ['Normal axillary capsule: under 4 mm.', 'Four cuff tendons: supraspinatus, infraspinatus, subscapularis, teres minor.'],
   key: [
     ['Supraspinatus is read on the oblique coronal and oblique sagittal planes. Subscapularis on axial and oblique sagittal.', 'DeLee ch. 44; MRI for Orthopaedic Surgeons ch. 4.'],
-    ['Labrum: axial for the front and back, coronal for the top. A normal labrum is a dark triangle.', 'DeLee ch. 44; Fig. 44-36.'],
+    ['Labrum: axial for the anterior and posterior, coronal for the top. A normal labrum is a dark triangle.', 'DeLee ch. 44; Fig. 44-36.'],
     ['A full-thickness cuff tear goes through the whole thickness of the tendon; the tendon end may be pulled back.', 'MRI for Orthopaedic Surgeons ch. 4, Figs. 4.19 and 4.20.']
   ],
   glance: [
-    sequence('Shoulder MRI routine', 'Sequence and arm position', 'Oblique coronal: acromion, AC joint, supraspinatus tendon and muscle, superior labrum, axillary recess', 'Oblique sagittal: acromion shape, four tendons around the head, muscle fat on T1', 'Axial: biceps in the groove, subscapularis, front and back labrum, glenoid', 'Second plane for each finding'),
-    cards('Best plane', ['Layers', 'Supraspinatus', 'Oblique coronal + sagittal', 'info'], ['Layers', 'Subscapularis', 'Axial + oblique sagittal', 'info'], ['Layers', 'Labrum front and back', 'Axial', 'info'], ['Layers', 'Superior labrum', 'Oblique coronal', 'info'], ['Layers', 'Biceps in groove', 'Axial', 'info']),
+    sequence('Shoulder MRI routine', 'Sequence and arm position', 'Oblique coronal: acromion, AC joint, supraspinatus tendon and muscle, superior labrum, axillary recess', 'Oblique sagittal: acromion shape, four tendons around the head, muscle fat on T1', 'Axial: biceps in the groove, subscapularis, anterior and posterior labrum, glenoid', 'Second plane for each finding'),
+    cards('Best plane', ['Layers', 'Supraspinatus', 'Oblique coronal + sagittal', 'info'], ['Layers', 'Subscapularis', 'Axial + oblique sagittal', 'info'], ['Layers', 'Labrum anterior and posterior', 'Axial', 'info'], ['Layers', 'Superior labrum', 'Oblique coronal', 'info'], ['Layers', 'Biceps in groove', 'Axial', 'info']),
     dodont(['Learn the labelled normal on each plane', 'Check T1 for fat', 'Know the sublabral variants'], ['Call a tear on one plane', 'Read the arthrogram without knowing the arm position', 'Skip the muscle'])
   ],
   mistakes: [
@@ -200,14 +200,14 @@ export const scopyMriLearnShoulder = pack({
         ['1', 'Sequence and arm position', 'T1, PD or T2? Fat suppressed? Arm at the side, turned in or out?'],
         ['2', 'Oblique coronal', 'Acromion and AC joint, supraspinatus tendon and muscle, superior labrum, axillary recess'],
         ['3', 'Oblique sagittal', 'Acromion shape, the four tendons around the head, muscle fat on T1, the biceps in front'],
-        ['4', 'Axial', 'Biceps in the groove, subscapularis, front and back labrum, the middle glenohumeral ligament, glenoid'],
+        ['4', 'Axial', 'Biceps in the groove, subscapularis, anterior and posterior labrum, the middle glenohumeral ligament, glenoid'],
         ['5', 'Second plane', 'Does the finding show in another plane?']
       ], 'DeLee & Drez ch. 44; MRI for Orthopaedic Surgeons ch. 4.'),
       link('/topic/scopy-shoulder-mri-read-guide', 'Shoulder MRI: how to read it', 'Sequences, arm position, arthrogram, order, traps'),
       link('/checklists/scopy-shoulder-mri-read', 'Shoulder MRI: reading checklist')
     ] },
     { id: 'coronal', title: 'Oblique coronal: normal', blocks: [
-      fig('freitas-shoulder-coronal-labrum', 'Oblique coronal, front part. Find: the supraspinatus tendon crossing the top of the head to the greater tuberosity; the superior labrum at the top of the glenoid; the inferior labrum; and the inferior glenohumeral ligament with the axillary recess. The long head of the biceps is labelled at the top left.', FRS(42)),
+      fig('freitas-shoulder-coronal-labrum', 'Oblique coronal, anterior part. Find: the supraspinatus tendon crossing the top of the head to the greater tuberosity; the superior labrum at the top of the glenoid; the inferior labrum; and the inferior glenohumeral ligament with the axillary recess. The long head of the biceps is labelled at the top left.', FRS(42)),
       fig('freitas-shoulder-coronal-posterior', 'Oblique coronal, further back. The supraspinatus and infraspinatus tendons together at the greater tuberosity, with the infraspinatus muscle behind, and the posterior inferior glenohumeral ligament.', FRS(45)),
       facts(
         ['The supraspinatus tendon runs over the top of the head to the greater tuberosity and is dark when normal. Fluid signal in it, or a tendon that stops short, is the finding.', 'MRI for Orthopaedic Surgeons ch. 4, Figs. 4.18 to 4.20.'],

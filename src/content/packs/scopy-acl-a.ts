@@ -12,7 +12,7 @@ const A26 = (f: string, pg: string) => AANA_KNEE_FIG(26, 'Walker GN, Bullock JM,
 export const scopyAclDecide = pack({
   id: 'scopy-acl-decide-guide', title: 'ACL Tear: Operate or Not, and When', place: 'scopyKneeAcl', updated: '2026-12-23',
   summary: 'Who needs an ACL reconstruction, who can manage without, the best time to operate, partial tears, what else is torn with the ACL, and what the stump looks like on the monitor',
-  aliases: ['ACL tear treatment', 'ACL surgery timing', 'early or delayed ACL reconstruction', 'ACL nonoperative', 'ACL partial tear', 'ACL remnant', 'ACL stump', 'ACL stump preservation', 'ACL indications', 'unhappy triad', 'ACL arthrofibrosis', 'ACL osteoarthritis', 'ACL in over 40', 'ACL female athletes', 'giving way', 'ACL bone bruise', 'ACL MRI'],
+  aliases: ['ACL surgery or not', 'ACL reconstruction timing', 'ACL operate or not', 'ACL rehab vs surgery', 'ACL early or delayed surgery', 'ACL tear treatment', 'ACL surgery timing', 'early or delayed ACL reconstruction', 'ACL nonoperative', 'ACL partial tear', 'ACL remnant', 'ACL stump', 'ACL stump preservation', 'ACL indications', 'unhappy triad', 'ACL arthrofibrosis', 'ACL osteoarthritis', 'ACL in over 40', 'ACL female athletes', 'giving way', 'ACL bone bruise', 'ACL MRI'],
   badges: ['DeLee & Drez ch. 98', 'Atlas ch. 3', 'AANA Knee ch. 25', 'Randelli ch. 18'],
   basis: 'DeLee & Drez ch. 98 (Niska, Petrigliano, McAllister) · Atlas of Knee Arthroscopy ch. 3 · AANA Knee ch. 25 and 26',
   tagline: 'Operate for the knee that gives way in a person who pivots. Wait for a calm knee with full movement, but do not wait for months.',
@@ -272,7 +272,7 @@ export const scopyAclSingle = pack({
     ['Probe the menisci before you put the graft in.', 'AANA Knee ch. 25: meniscal surgery is harder once the knee is tight.']
   ],
   act: [
-    ['Tibial guide tip: midway across the footprint, at the back edge of the anterior horn of the lateral meniscus.', 'AANA Knee ch. 25.'],
+    ['Tibial guide tip: midway across the footprint, at the posterior edge of the anterior horn of the lateral meniscus.', 'AANA Knee ch. 25.'],
     ['Femoral pin through the low medial portal, flexion 110–120°. Check with a flexible wire.', 'AANA Knee ch. 25.'],
     ['Tension and fix. The sources differ on the position (see the table).', 'AANA Knee ch. 25 and Atlas ch. 3.']
   ],
@@ -322,8 +322,8 @@ export const scopyAclSingle = pack({
     ] },
     { id: 'tunnels', title: 'The tunnels', blocks: [
       facts(
-        ['Tibia: choose a commercial guide. Entry on the front of the tibia at the top of the sartorius fascia, near the tibial tubercle for the medial portal technique.', 'AANA Knee ch. 25.'],
-        ['The centre of the footprint is midway between its medial and lateral edges, at the back edge of the anterior horn of the lateral meniscus.', 'AANA Knee ch. 25.'],
+        ['Tibia: choose a commercial guide. Entry on the anterior tibia at the top of the sartorius fascia, near the tibial tubercle for the medial portal technique.', 'AANA Knee ch. 25.'],
+        ['The centre of the footprint is midway between its medial and lateral edges, at the posterior edge of the anterior horn of the lateral meniscus.', 'AANA Knee ch. 25.'],
         ['If the stump is gone: 7.5 mm medial to the anterior horn of the lateral meniscus, 13 mm in front of the retro-eminence, 10.5 mm behind the ACL ridge.', 'Atlas ch. 3.'],
         ['Drill the tibial tunnel first and use it to clear the bone debris from the femoral socket.', 'AANA Knee ch. 25.'],
         ['Femur: view from the medial portal. The footprint is oval, long axis along the femur.', 'AANA Knee ch. 25.'],

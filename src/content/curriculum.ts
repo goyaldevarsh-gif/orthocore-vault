@@ -680,6 +680,12 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-bedridden', 'Caring for a bedridden patient', 'Turning, mattress, skin checks, when to refer', 'rehab-bedridden-guide']
     ])
   ] },
+  { id: 'rehab-amputation', group: 'rehab', no: '05', title: 'Amputation and Prosthesis', icon: 'Bone', categories: [
+    cat('rehab-amputation-core', 'Amputation and the stump', [
+      ['rehab-t-amputation-level', 'Amputation: level, flaps and stump closure', 'Three Ds, blood-flow checks, level, steps of a clean stump', 'rehab-amputation-level-guide'],
+      ['rehab-t-amputation-care', 'After amputation: stump care, prosthesis, phantom pain', 'Dressing, early prosthesis, pain, complications', 'rehab-amputation-care-guide']
+    ])
+  ] },
   { id: 'mbd-bone', group: 'metabolic', no: '01', title: 'Bone Biology and Investigation', icon: 'Bone', categories: [
     cat('mbd-bone-basics', 'Regulation and tests', [
       ['mbd-t-calcium', 'Calcium, phosphate, PTH and vitamin D', 'How bone is regulated; low calcium and its first treatment', 'mbd-calcium-vitd-guide'],
