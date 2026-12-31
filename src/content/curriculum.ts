@@ -645,7 +645,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-bankart', 'Anterior stabilisation (Bankart)', 'External rotation limits by week', 'rehab-path-bankart-guide'],
       ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
       ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide'],
-      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide']
+      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide'],
+      ['rehab-t-hand-wrist', 'Hand and wrist rehabilitation', 'Position of safety, splints, fracture weeks, flexor tendon protocol', 'rehab-hand-wrist-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
@@ -669,7 +670,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-fx-femoral-shaft', 'Femoral shaft fracture', 'Load by pattern, physiotherapy from 2 weeks', 'rehab-fx-femoral-shaft-guide'],
       ['rehab-t-fx-tibial-plateau', 'Tibial plateau fracture', 'Hinged brace, non-weight-bearing', 'rehab-fx-tibial-plateau-guide'],
       ['rehab-t-fx-tibial-shaft', 'Tibial shaft fracture', 'Nail or plate, cast plan', 'rehab-fx-tibial-shaft-guide'],
-      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide']
+      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide'],
+      ['rehab-t-fx-arm-shaft', 'Humeral shaft and forearm shaft fractures', 'Brace, nerve check, free movement, lifting limit', 'rehab-fx-arm-shaft-guide'],
+      ['rehab-t-fx-pelvis-spine', 'Pelvis, acetabulum and spine fractures', 'Protected weight-bearing, clot prevention, trunk control', 'rehab-fx-pelvis-spine-guide']
     ])
   ] },
   { id: 'rehab-aids', group: 'rehab', no: '04', title: 'Aids and Bedridden Care', icon: 'Stethoscope', categories: [
@@ -938,6 +941,27 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['onc-t-sts', 'Soft-tissue sarcoma and the unplanned excision', 'A lump to work up, MRI before biopsy, the “whoops” excision', 'onc-soft-tissue-guide'],
       ['onc-t-salvage', 'Limb salvage, reconstruction and amputation', 'Margins, reconstruction choices, when to amputate', 'onc-limb-salvage-guide'],
       ['onc-t-adjuvant', 'Chemotherapy, radiotherapy and follow-up basics', 'What the surgeon needs to know and when to refer', 'onc-adjuvant-followup-guide']
+    ])
+  ] }
+  ,{ id: 'opd-approach', group: 'opd', no: '02', title: 'OPD Approach by Symptom', icon: 'Stethoscope', categories: [
+    cat('opd-ap-lower', 'Lower limb pain', [
+      ['opd-t-ap-knee', 'The painful knee: approach', 'Age, swelling, locking; which page next', 'opd-ap-knee-guide'],
+      ['opd-t-ap-hip', 'Hip and groin pain: approach', 'C-sign, internal rotation, inside or outside the joint', 'opd-ap-hip-guide'],
+      ['opd-t-ap-foot', 'Heel, foot and ankle pain: approach', 'Where it hurts names the structure', 'opd-ap-foot-guide']
+    ]),
+    cat('opd-ap-upper', 'Upper limb pain', [
+      ['opd-t-ap-shoulder', 'The painful shoulder: approach', 'Six groups of shoulder pain and the page for each', 'opd-ap-shoulder-guide'],
+      ['opd-t-ap-elbow', 'Elbow pain: approach', 'Outer, inner, back, front', 'opd-ap-elbow-guide'],
+      ['opd-t-ap-wrist', 'Wrist and hand pain and numbness: approach', 'Corners of the wrist, CTS-6, trigger finger, de Quervain', 'opd-ap-wrist-hand-guide']
+    ]),
+    cat('opd-ap-general', 'Child, lump and many joints', [
+      ['opd-t-ap-child', 'The child with a deformity or a limp: approach', 'Normal limits, Blount, when to review', 'opd-ap-child-guide'],
+      ['opd-t-ap-lump', 'A lump or swelling: approach', 'Image first, biopsy rules, sarcoma until proved otherwise', 'opd-ap-lump-guide'],
+      ['opd-t-ap-joints', 'Many painful joints: approach', 'Pattern of joints and the page for each disease', 'opd-ap-joints-guide']
+    ]),
+    cat('opd-ap-hand', 'Hand', [
+      ['opd-t-dupuytren', 'Dupuytren’s contracture: stage, then choose', 'Needle, collagenase, fasciectomy, graft', 'opd-dupuytren-guide'],
+      ['opd-t-hand-inf', 'Hand infections: what needs draining', 'Deep spaces, bites, herpetic whitlow, safe position', 'opd-hand-infection-guide']
     ])
   ] }
 ];

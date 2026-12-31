@@ -14,12 +14,18 @@ export interface NewsItem {
   text: string;
   url?: string;
   topic?: string;
+  /** Extra direct links (route inside the app, e.g. /tools/avn-decision). */
+  links?: { label: string; to: string }[];
 }
 
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
   { id: 'onc-b8', date: '2026-12-31', kind: 'New topic', title: 'New track: Oncology (15 pages, 3 tools)', text: 'Diagnose a bone tumour, read the X-ray, biopsy rules, Enneking and FNCLCC staging, benign tumours, giant cell tumour, osteosarcoma, Ewing, chondrosarcoma, myeloma, metastases (with Mirels), soft-tissue sarcoma, limb salvage, and chemotherapy and radiotherapy basics. 34 credited figures from Apley ch. 9. No drug doses.', topic: 'onc-diagnosing-guide' },
+  { id: 'patella-1231', date: '2026-12-31', kind: 'New topic', title: 'Extensor mechanism and the patella', text: 'What the patella does for the knee: moment arm, forces across the joint, tracking and patellofemoral problems, with 6 sourced figures from Insall and Scott.', topic: 'knee-extensor-patella-guide' },
+  { id: 'avn-tool-1231', date: '2026-12-31', kind: 'New tool', title: 'Hip AVN: which option?', text: 'Pick the ARCO stage, the JIC place of the lesion and the Kerboul angles; the tool names the joint-saving or replacement options that fit. The AVN page also has a new Size and place section.', topic: 'hip-avn', links: [{ label: 'Open the AVN tool', to: '/tools/avn-decision' }] },
+  { id: 'opd-approach-1231', date: '2026-12-31', kind: 'New topic', title: 'OPD approach by symptom: 9 pages, plus Dupuytren and hand infections', text: 'Painful knee, hip and groin, foot and ankle, shoulder, elbow, wrist and hand, the child with a deformity or limp, a lump, and many painful joints. Each says what to ask, what to ask for, and which page to open. New pages on Dupuytren’s contracture and hand infections, and a checklist of OPD red flags.', topic: 'opd-ap-knee-guide' },
+  { id: 'rehab-gaps-1231', date: '2026-12-31', kind: 'New topic', title: 'Rehab: hand and wrist, arm shaft, pelvis, acetabulum and spine fractures', text: 'Three pages: position of safety, splints and the flexor tendon protocol week by week; humeral and forearm shaft fractures (brace, radial nerve, lifting limits); and weight-bearing and follow-up for pelvic, acetabular and spine fractures.', topic: 'rehab-hand-wrist-guide' },
   { id: 'spine-b10-1231', date: '2026-12-31', kind: 'New topic', title: 'Spine: cauda equina, spondylolisthesis, scoliosis, cord injury ward care', text: 'Four new spine pages with pictures: cauda equina (how to ask and examine, scan now), spondylolysis and spondylolisthesis (type, grade, rest or fuse), scoliosis (Adams test, Cobb, Risser, brace or fuse) and spinal cord injury on the ward. The osteoporotic vertebral fracture page now has balloon kyphoplasty and vertebroplasty with steps.', topic: 'opd-cauda-equina-guide' },
   { id: 'amput-1231', date: '2026-12-31', kind: 'New topic', title: 'Amputation: level, flaps, stump, prosthesis, phantom pain', text: 'Two pages from Apley and Essential Orthopedics: why to amputate (the three Ds), blood-flow checks and the levels they allow, the steps of a clean stump, then dressing, early prosthesis, phantom and stump pain and complications. 9 figures.', topic: 'rehab-amputation-level-guide' },
   { id: 'acl-length-1229', date: '2026-12-29', kind: 'New tool', title: 'ACL tunnel length, graft length and button loop', text: 'A page with two diagrams on how to decide the socket depth and the loop, and a calculator: graft, joint gap and depth in, tibial socket depth and longest loop out.', topic: 'scopy-acl-length-guide' },

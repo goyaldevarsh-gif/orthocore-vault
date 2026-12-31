@@ -13,9 +13,12 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && role() == 'admin'; }
+
     // One check per doctor per topic, written only under their own id.
+    // Read: only by the doctor who wrote it, and by admins (editors and other doctors cannot see them).
     match /readerChecks/{checkId} {
-      allow read: if signedIn();
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
       allow create, update: if signedIn()
         && checkId.matches('.*__' + request.auth.uid)
         && request.resource.data.uid == request.auth.uid
