@@ -641,7 +641,12 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('rehab-ex-lower', 'Lower limb', [
       ['rehab-t-ex-knee', 'Knee exercises by purpose', 'Activation, squats, single-leg, hamstring and glute, balance', 'rehab-ex-knee-guide'],
-      ['rehab-t-ex-ankle', 'Ankle exercises by purpose', 'Band and cuff, calf, single-leg, balance and perturbation', 'rehab-ex-ankle-guide']
+      ['rehab-t-ex-ankle', 'Ankle exercises by purpose', 'Band and cuff, calf, single-leg, balance and perturbation', 'rehab-ex-ankle-guide'],
+      ['rehab-t-ex-hip', 'Hip abductor exercises by level', 'Isometric and side-lying, side-step and step-up, single-leg and lunge', 'rehab-ex-hip-guide'],
+      ['rehab-t-ex-foot', 'Foot and heel exercises', 'Calf and plantar fascia stretches with hold times, eccentric calf raises', 'rehab-ex-foot-guide']
+    ]),
+    cat('rehab-ex-spine', 'Spine', [
+      ['rehab-t-ex-back', 'Back exercises: chronic low back pain', 'Stabilisation, motor control, stretching, strengthening; weeks and sessions', 'rehab-ex-back-guide']
     ])
   ] },
   { id: 'rehab-by-region', group: 'rehab', no: '03', title: 'Rehab by Region and Pathology', icon: 'Stethoscope', categories: [

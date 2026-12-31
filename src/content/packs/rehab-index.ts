@@ -10,5 +10,6 @@ import { REHAB_AIDS_PACKS } from './rehab-aids';
 import { REHAB_AMPUTATION_PACKS } from './rehab-amputation';
 import { REHAB_FRACTURE_B_PACKS } from './rehab-fractures-b';
 import { REHAB_HAND_PACKS } from './rehab-hand';
+import { REHAB_EXERCISE_B_PACKS } from './rehab-exercises-b';
 
-export const REHAB_PACKS: Pack[] = [rehabPhases, rehabPrinciples, rehabOrders, rehabModalities, rehabGait, rehabAssess, rehabRom, rehabExShoulder, rehabExElbow, rehabExKnee, rehabExAnkle, ...REHAB_PATH_PACKS, ...REHAB_FRACTURE_PACKS, ...REHAB_SPINE_HIP_PACKS, ...REHAB_AIDS_PACKS, ...REHAB_AMPUTATION_PACKS, ...REHAB_FRACTURE_B_PACKS, ...REHAB_HAND_PACKS];
+export const REHAB_PACKS: Pack[] = [rehabPhases, rehabPrinciples, rehabOrders, rehabModalities, rehabGait, rehabAssess, rehabRom, rehabExShoulder, rehabExElbow, rehabExKnee, rehabExAnkle, ...REHAB_PATH_PACKS, ...REHAB_FRACTURE_PACKS, ...REHAB_SPINE_HIP_PACKS, ...REHAB_AIDS_PACKS, ...REHAB_AMPUTATION_PACKS, ...REHAB_FRACTURE_B_PACKS, ...REHAB_HAND_PACKS, ...REHAB_EXERCISE_B_PACKS];

@@ -129,6 +129,7 @@ const PLACE = {
   rehabGait: ['Foundations of Rehabilitation / Gait, aids and assessment', 'Rehab'],
   rehabExUpper: ['Exercise Library / Upper limb', 'Rehab'],
   rehabExLower: ['Exercise Library / Lower limb', 'Rehab'],
+  rehabExSpine: ['Exercise Library / Spine', 'Rehab'],
   rehabPathUpper: ['Rehab by Region and Pathology / Upper limb', 'Rehab'],
   rehabPathLower: ['Rehab by Region and Pathology / Lower limb', 'Rehab'],
   rehabPathFracture: ['Rehab by Region and Pathology / Fractures', 'Rehab'],
