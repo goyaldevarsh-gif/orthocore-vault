@@ -233,6 +233,51 @@ export const REFERENCES: Reference[] = [
     url: 'https://medlineplus.gov/ency/patientinstructions/000597.htm'
   },
   {
+    id: 'merck-short-leg', short: 'MSD Manual: short leg cast', kind: 'reference', year: 2026,
+    citation: 'MSD Manual Professional Edition. How to apply a short leg cast. Page opened 31 Dec 2026.',
+    url: 'https://www.merckmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-short-leg-cast'
+  },
+  {
+    id: 'ao-cylinder-cast', short: 'AO Surgery Reference: cylinder cast', kind: 'consensus', year: 2026,
+    citation: 'AO Foundation. AO Surgery Reference, Pediatric trauma, Proximal tibia, Basic technique: cylinder cast. Page opened 31 Dec 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/proximal-tibia/basic-technique/cylinder-cast'
+  },
+  {
+    id: 'ao-spica', short: 'AO Surgery Reference: spica casting', kind: 'consensus', year: 2026,
+    citation: 'AO Foundation. AO Surgery Reference, Pediatric trauma, Femoral shaft, Basic technique: spica casting. Page opened 31 Dec 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/femoral-shaft/basic-technique/basic-technique-spica-casting'
+  },
+  {
+    id: 'merck-ulnar-gutter', short: 'MSD Manual: ulnar gutter splint', kind: 'reference', year: 2026,
+    citation: 'MSD Manual Professional Edition. How to apply an ulnar gutter splint. Page opened 31 Dec 2026.',
+    url: 'https://www.merckmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint'
+  },
+  {
+    id: 'jelonet-leaflet', short: 'Jelonet leaflet (Smith+Nephew)', kind: 'reference', year: 2026,
+    citation: 'Smith+Nephew. Jelonet paraffin gauze dressing, product leaflet (cdn.shopify.com copy). Opened 31 Dec 2026. Manufacturer information, not a guideline.',
+    url: 'https://cdn.shopify.com/s/files/1/0558/2543/2776/files/jelonet_leaflet.pdf'
+  },
+  {
+    id: 'magnesium-paste-pil', short: 'Magnesium sulphate paste leaflet', kind: 'reference', year: 2026,
+    citation: 'The Boots Company PLC. Magnesium sulphate paste BP, patient information leaflet (electronic Medicines Compendium). Opened 31 Dec 2026.',
+    url: 'https://www.medicines.org.uk/emc/product/8327/pil'
+  },
+  {
+    id: 'oxoferin-1mg', short: 'Oxoferin (1mg listing)', kind: 'reference', year: 2026,
+    citation: '1mg. Oxoferin 0.002% solution, drug information page. Opened 31 Dec 2026. Retail drug database, not a guideline.',
+    url: 'https://www.1mg.com/drugs/oxoferin-0.002-solution-61308'
+  },
+  {
+    id: 'army-md0916', short: 'US Army MD0916: special equipment', kind: 'reference', year: 2026,
+    citation: 'US Army Medical Department subcourse MD0916, Nursing Care Musculoskeletal System, Section III Special Equipment (armymedical.tpub.com). Opened 31 Dec 2026.',
+    url: 'https://armymedical.tpub.com/backup/md0916/md09160014.htm'
+  },
+  {
+    id: 'stellenbosch-gips', short: 'Stellenbosch Ortho: plaster basics', kind: 'reference', year: 2026,
+    citation: 'Department of Orthopaedic Surgery, Stellenbosch University. Plaster casts, basics. Opened 31 Dec 2026.',
+    url: 'https://www0.sun.ac.za/ortho/webct-ortho/general/gips/Index-basics.html'
+  },
+  {
     id: 'alkem-oxum', short: 'Oxum product information', kind: 'reference', year: 2024,
     citation: 'Alkem Laboratories Ltd. Oxum (super-oxidised solution): product information for registered medical practitioners. Manufacturer information, not an independent trial.',
     url: 'https://www.alkemlabs.com/pdf/adverse/OXUM.pdf'
