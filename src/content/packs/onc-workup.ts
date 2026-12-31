@@ -154,6 +154,7 @@ export const oncBiopsy = pack({
   from: 'Apley and Solomon 10e ch. 9 (p. 185 to 186); Essential Orthopedics ch. 5 (pp. 171 to 172).',
   refs: REFS,
   verify: [
+    'Added from the Target Ortho lecture “General principles and approach to bone tumours” (Dr Rajat Gupta), shared by the user: a teaching deck with hand-written notes, read from slide images. Its points are marked “Lecture”. No figures were copied. Percentages it quotes from papers (Mankin 1996, Seng 2013) were not checked against the papers.',
     'Read in full: Apley ch. 9 (biopsy principles) and Essential Orthopedics ch. 5 (biopsy techniques and open biopsy rules).',
     'The two books differ in emphasis only. Essential Orthopedics suggests four or more samples and a frozen section; Apley does not give a number.'
   ],
@@ -185,6 +186,22 @@ export const oncBiopsy = pack({
         ['Contamination', 'Least', 'More, so the incision must be planned'],
         ['Use', 'First choice in most centres, and for spine and pelvis', 'When needle and imaging do not agree, or in low-grade tumours']
       ], 'Essential Orthopedics ch. 5, pp. 171 to 172.')
+    ] },
+    { id: 'lecture', title: 'Exam points: who, which lesion, which route', refs: [...REFS, 'targetortho-gp-bone-tumours'], blocks: [
+      facts(
+        ['Who biopsies: the orthopaedic oncologist, or an interventional radiologist working with the surgical team.', 'Lecture: Gupta, Target Ortho.'],
+        ['Complications and changes in outcome were 2 to 12 times more frequent when the biopsy was done at the referring centre instead of the treatment centre (Mankin, Musculoskeletal Tumor Society study, shown in the lecture).', 'Lecture: Gupta, Target Ortho, quoting Mankin et al. 1996. The paper itself was not opened.'],
+        ['Do not biopsy a latent “touch me not” lesion that is classic on X-ray: NOF, fibrous dysplasia, osteochondroma, bone island, bone infarct, or calcaneal lipoma (cockade sign).', 'Lecture: Gupta, Target Ortho.'],
+        ['Core needle biopsy: sensitivity 90 to 95%, specificity 95 to 100%, positive predictive value 100%, negative predictive value 80%. A negative core can still be wrong.', 'Lecture: Gupta, Target Ortho, quoting Seng et al. 2013. The paper itself was not opened.'],
+        ['Needle biopsy costs less, is a day-care procedure, hurts less and contaminates less. Open biopsy gives more material, which matters for research and for an inexperienced pathologist.', 'Lecture: Gupta, Target Ortho.'],
+        ['The ideal biopsy: shortest route, in line with the future incision, by the surgeon who will operate, through one entry only, not through a joint, avoiding the neurovascular bundle, from the periphery of the lesion (the centre is often necrotic).', 'Lecture: Gupta, Target Ortho; Apley ch. 9; Essential Orthopedics ch. 5.'],
+        ['Oval window, no flaps, no transverse incision, good haemostasis, drain in line with the incision and close to it, do not exsanguinate if a tourniquet is used, and do not divide the specimen.', 'Lecture: Gupta, Target Ortho.']
+      ),
+      table('Which route', ['Site', 'Use', 'Avoid'], [
+        ['Proximal humerus', 'Through the anterior deltoid', 'The deltopectoral interval (contaminates both muscles)'],
+        ['Distal femur', 'Through vastus lateralis (or medialis for a medial lesion), through muscle, never between muscles', 'Intermuscular planes'],
+        ['Proximal tibia', 'Anteromedial, through the tibialis anterior or subcutaneous bone', 'Midline: the knee may be contaminated']
+      ], 'Lecture: Gupta, Target Ortho, slides on biopsy tracts (after Liu et al., RadioGraphics 2007, core needle biopsy).')
     ] },
     { id: 'traps', title: 'The two traps', refs: REFS, blocks: [
       warn('Biopsy at the time of fixing a pathological fracture is accepted only if the patient already has known metastatic cancer. In a solitary lesion with a past history of cancer, biopsy first and treat after the diagnosis (Apley ch. 9).'),
@@ -248,6 +265,7 @@ export const oncXrayFinder = pack({
   from: 'Apley and Solomon 10e ch. 9, Table 9.5 and Figure 9.3; Essential Orthopedics ch. 5, Table 5.',
   refs: REFS,
   verify: [
+    'Added from the Target Ortho lecture “General principles and approach to bone tumours” (Dr Rajat Gupta), shared by the user: a teaching deck with hand-written notes, read from slide images. Its points are marked “Lecture”. No figures were copied. Percentages it quotes from papers (Mankin 1996, Seng 2013) were not checked against the papers.',
     'Table 9.5 and Figure 9.3 are reproduced as written in Apley; the short lists are possibilities, not diagnoses.',
     'The signs of aggression (margin, periosteal reaction, matrix) are on the radiology page and were not re-read here.'
   ],
@@ -272,6 +290,30 @@ export const oncXrayFinder = pack({
       table('Spine', ['Vertebral body', 'Posterior elements'], [
         ['Giant cell tumour, haemangioma, eosinophilic granuloma, metastases, chordoma, myeloma', 'Aneurysmal bone cyst, osteoid osteoma, osteoblastoma']
       ], 'Essential Orthopedics ch. 5, Table 5, p. 165.')
+    ] },
+    { id: 'seven', title: 'Seven-step read: the exam and OPD method', refs: [...REFS, 'targetortho-gp-bone-tumours'], blocks: [
+      how(
+        ['1. Age', 'Skeletally immature or mature? ABC and chondroblastoma in the immature, giant cell tumour in the mature (growth plates closed).', 'Lecture: Gupta, Target Ortho.'],
+        ['2. Location', 'Epiphysis, metaphysis or diaphysis along the bone, and cortex or medulla across it.', 'Lecture: Gupta, Target Ortho.'],
+        ['3. Type of lesion', 'Geographic (well defined: cysts, NOF, GCT, chondroblastoma), moth-eaten (myeloma, many malignant), permeative (Ewing, osteosarcoma, metastasis, leukaemia).', 'Lecture: Gupta, Target Ortho; Apley ch. 9.'],
+        ['4. Matrix', 'None (GCT, ABC, Ewing), fibrous (ground glass), chondroid (popcorn), osseous (ivory, osteosarcoma).', 'Lecture: Gupta, Target Ortho.'],
+        ['5. Zone of transition', 'Narrow means benign and slow. Wide means malignant and fast.', 'Lecture: Gupta, Target Ortho; Essential Orthopedics ch. 5 (Lodwick).'],
+        ['6. Periosteal reaction', 'Solid: infection or osteoid osteoma. Onion peel: Ewing. Sunburst and Codman triangle: osteosarcoma.', 'Lecture: Gupta, Target Ortho; Apley ch. 9.'],
+        ['7. Soft-tissue component', 'GCT and the malignant tumours can break out. A benign lesion with a mass is rare.', 'Lecture: Gupta, Target Ortho.']
+      ),
+      table('Age: the usual suspects', ['Age', 'Benign', 'Malignant'], [
+        ['0 to 10 years', 'Simple bone cyst, eosinophilic granuloma', 'Ewing sarcoma, leukaemia'],
+        ['10 to 20 years', 'NOF, fibrous dysplasia, simple bone cyst, ABC, osteochondroma, chondroblastoma, osteoid osteoma, chondromyxoid fibroma', 'Osteosarcoma, Ewing sarcoma'],
+        ['20 to 40 years', 'Giant cell tumour, enchondroma', 'Chondrosarcoma, adamantinoma'],
+        ['Over 40 years', 'Fibrous dysplasia (mostly incidental)', 'Metastasis, myeloma, lymphoma, chondrosarcoma, secondary osteosarcoma']
+      ], 'Lecture: Gupta, Target Ortho, slide 4 (a teaching summary: ages overlap).'),
+      table('Location along the bone', ['Part of bone', 'Think of'], [
+        ['Epiphysis', 'Giant cell tumour (mature), chondroblastoma, clear cell chondrosarcoma'],
+        ['Metaphysis', 'Osteochondroma, enchondroma, simple and aneurysmal bone cyst, NOF, fibrous dysplasia, osteosarcoma, chondrosarcoma, Ewing sarcoma'],
+        ['Diaphysis', 'NOF, fibrous dysplasia, osteofibrous dysplasia, adamantinoma, Ewing sarcoma (about 50% diaphyseal), rarely osteosarcoma; myeloma and metastasis in the older'],
+        ['Cortex', 'NOF, osteofibrous dysplasia, adamantinoma, osteoid osteoma, rarely metastasis'],
+        ['Medulla', 'Cysts, enchondroma, giant cell tumour, myeloma, metastasis']
+      ], 'Lecture: Gupta, Target Ortho; Essential Orthopedics ch. 5, Table 5.')
     ] },
     { id: 'mcq', title: 'Exam one-liners: the sign and the diagnosis', refs: REFS, blocks: [
       table('Classic signs', ['X-ray sign', 'Think of', 'Page'], [
@@ -358,6 +400,7 @@ export const oncStaging = pack({
   from: 'Apley and Solomon 10e ch. 9 (Tables 9.3, staging, margins, Figure 9.9); Essential Orthopedics ch. 5 (Table 1, pp. 160 to 161).',
   refs: REFS,
   verify: [
+    'Added from the Target Ortho lecture “General principles and approach to bone tumours” (Dr Rajat Gupta), shared by the user: a teaching deck with hand-written notes, read from slide images. Its points are marked “Lecture”. No figures were copied. Percentages it quotes from papers (Mankin 1996, Seng 2013) were not checked against the papers.',
     'Enneking and FNCLCC are read from Apley and Essential Orthopedics. The AJCC stage-group tables are licensed and were not reproduced: only the size cut-offs printed in the two books are given.',
     'Apley gives the TNM size cut-off as 8 cm for bone and 5 cm for soft tissue; Essential Orthopedics gives T1 as 8 cm or less for bone. Check the current AJCC manual before relying on a stage group.',
     'No chemotherapy doses are given.'
@@ -393,6 +436,28 @@ export const oncStaging = pack({
       ], 'Apley 10e ch. 9, Table 9.3. Total 2 or 3 is grade 1, 4 or 5 grade 2, 6 to 8 grade 3.'),
       link('/tools/fnclcc-grade', 'FNCLCC grade calculator'),
       p('Bone tumours have no single grading system. The histological type usually fixes the grade: Ewing sarcoma and dedifferentiated chondrosarcoma are high grade, parosteal osteosarcoma is low grade (Apley ch. 9).')
+    ] },
+    { id: 'lecture', title: 'Exam table: Enneking benign, AJCC as taught, reconstruction', refs: [...REFS, 'targetortho-gp-bone-tumours'], blocks: [
+      table('Enneking stage of benign tumours', ['Stage', 'Behaviour', 'Example'], [
+        ['1 Latent', 'Static or heals by itself', 'Non-ossifying fibroma'],
+        ['2 Active', 'Progressive growth but limited by natural barriers', 'Aneurysmal bone cyst'],
+        ['3 Aggressive', 'Progressive growth, not limited by natural barriers, can reach soft tissue', 'Giant cell tumour']
+      ], 'Lecture: Gupta, Target Ortho.'),
+      table('AJCC stage as taught in the lecture (size cut-off 8 cm)', ['Stage', 'Grade', 'Size', 'Spread'], [
+        ['IA', 'Low', 'Under 8 cm', 'None'],
+        ['IB', 'Low', 'Over 8 cm', 'None'],
+        ['IIA', 'High', 'Under 8 cm', 'None'],
+        ['IIB', 'High', 'Over 8 cm', 'None'],
+        ['III', 'Any', 'Any', 'Skip metastases'],
+        ['IVA', 'Any', 'Any', 'Pulmonary metastases'],
+        ['IVB', 'Any', 'Any', 'Non-pulmonary metastases']
+      ], 'Lecture: Gupta, Target Ortho. This is a teaching summary. The licensed AJCC tables were not opened and are not reproduced.'),
+      facts(
+        ['Staging scans: bone scan and CT chest (thin 2 mm cuts), MRI of the whole bone for skip lesions. Ewing sarcoma: add bone marrow biopsy. Whole-body PET-CT for a head-to-toe survey where available.', 'Lecture: Gupta, Target Ortho; Apley ch. 9.'],
+        ['In bone, the whole bone counts as one compartment. A tumour that breaks the cortex is extracompartmental.', 'Lecture: Gupta, Target Ortho; Apley ch. 9.'],
+        ['Margin and example: intralesional (extended curettage in GCT, debulking in metastasis), marginal (pedunculated osteochondroma), wide (distal femur resection with megaprosthesis), radical (below-knee amputation for a foot malignancy).', 'Lecture: Gupta, Target Ortho.'],
+        ['Reconstruction: biological (extracorporeal radiotherapy and reimplantation, cryotherapy, vascularised fibula, allograft) or non-biological (megaprosthesis, nail with cement spacer).', 'Lecture: Gupta, Target Ortho.']
+      )
     ] },
     { id: 'margins', title: 'Margins: the four words', refs: REFS, blocks: [
       table('Surgical margins (Enneking)', ['Margin', 'What it means', 'Enough for'], [
