@@ -376,6 +376,22 @@ export const traumaTraction = pack({
         ['K-wire needs a tension bow. Steinmann pin: smooth is stronger but can slide, threaded does not slide but bends with weight.', 'Handbook of Fractures ch. 1.']
       )
     ] },
+    { id: 'balanced', title: 'Fixed, balanced and Hamilton Russell traction', refs: ['mcrae4-c18'], blocks: [
+      p('Fixed traction holds the limb against a fixed point, so the pull stays even when the patient slides. Balanced traction hangs the weight over pulleys so the pull stays on the limb whatever the patient does. Hamilton Russell is the classic balanced set-up with the skin traction at the leg and a sling under the knee (McRae ch. 18).'),
+      fig('tr-tx-fixed-bed', 'Fixed traction on a Thomas splint. A: the weight slowly pulls the patient to the foot of the bed until the splint meets the pulley (a) or the weight reaches the floor (b), and the pull is lost. B: raise the foot of the bed.', MCRAE_FIG(18, 'Femur', '18.12', '396')),
+      how(
+        ['Fixed traction on a Thomas splint', 'The ring pushes against the ischial tuberosity. Keep the pull on by adding about 3 kg to the end of the splint so the perineum does not get a pressure sore.', 'McRae ch. 18.'],
+        ['Stop the patient sliding', 'The weight pulls the patient toward the foot of the bed. Once the splint meets the pulley or the weight touches the floor, traction stops. Raise the foot of the bed slightly.', 'McRae ch. 18.'],
+        ['Check every day', 'Check the apparatus and the skin of the perineum, behind the upper thigh where it rests on the ring, over the bony points (especially the fibular neck) and at the heel.', 'McRae ch. 18.']
+      ),
+      fig('tr-tx-hamrussell', 'Hamilton Russell traction. (a) A canvas sling lifts the thigh forwards. (b) Pulleys on the skin traction tape double the pull along the leg. R is the combined pull, which lies along the femur.', MCRAE_FIG(18, 'Femur', '18.13', '397')),
+      how(
+        ['Why balanced traction', 'The upper femoral fragment tends to flex at the hip (iliopsoas). Traction should bring the lower fragment into line with it.', 'McRae ch. 18.'],
+        ['Sling under the thigh (a)', 'A canvas sling around the thigh lifts it forwards. A fixed splint is not needed.', 'McRae ch. 18.'],
+        ['Pulleys on the leg (b)', 'Skin traction runs through pulleys on the bed frame, which doubles the force. The two pulls add up to a force in the line of the femur.', 'McRae ch. 18.']
+      ),
+      warn('Balanced traction was developed for definitive femoral shaft treatment and may still be chosen for temporary traction. Most femoral shaft fractures are now nailed (McRae ch. 18).')
+    ] },
     { id: 'neck', title: 'Neck traction and external fixation', refs: ['koval-hof6'], blocks: [
       table('Spine and fixator', ['Device', 'Key points'], [
         ['Gardner-Wells tongs', 'Unicortical screws one fingerbreadth above the pinna, slightly behind the external auditory meatus. Start 5 lb, add 5 lb with serial films and examination'],
