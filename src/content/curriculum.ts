@@ -465,7 +465,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   { id: 'trauma-ward', group: 'trauma', no: '09', title: 'Ward and Wound', icon: 'Bone', categories: [
     cat('trauma-ward-map', 'Ward and Wound Map', [
       ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide'],
-      ['trauma-t-dressapply', 'Applying a dressing step by step', 'Hydrocolloid, hydrogel, saline gauze, film, wound pouch; how often to change', 'trauma-dressing-apply-guide']
+      ['trauma-t-dressapply', 'Applying a dressing step by step', 'Hydrocolloid, hydrogel, saline gauze, film, wound pouch; how often to change', 'trauma-dressing-apply-guide'],
+      ['trauma-t-wardequip', 'Ward equipment: spirometer, bulb drain, compression stockings', 'How to use, what to record, when to call', 'trauma-ward-equipment-guide']
     ]),
     cat('trauma-ward-wound', 'Debridement and Wound Wash', [
       ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']

@@ -21,6 +21,7 @@ import { traumaNonunion, traumaInfection, traumaMalunion, traumaCrps } from './t
 import { traumaVte } from './trauma-vte';
 import { traumaWardMap } from './trauma-wardmap';
 import { traumaDressingApply } from './trauma-dressing-apply';
+import { traumaWardEquipment } from './trauma-ward-equipment';
 import { traumaClassLib } from './trauma-classlib';
 import { traumaAfter } from './trauma-after';
 import { traumaAnalgesia } from './trauma-analgesia';
@@ -64,7 +65,7 @@ export const TRAUMA_PACKS: Pack[] = [
   traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
-  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar, traumaSoftTissue, traumaNerveInjury, traumaNonunion, traumaInfection, traumaMalunion, traumaCrps, traumaVte, traumaWardMap, traumaDressingApply, traumaClassLib, traumaAfter, traumaAnalgesia, traumaDuty, traumaApproachA, traumaApproachB, traumaApproachC, traumaApproachD, traumaApproachE,
+  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar, traumaSoftTissue, traumaNerveInjury, traumaNonunion, traumaInfection, traumaMalunion, traumaCrps, traumaVte, traumaWardMap, traumaDressingApply, traumaWardEquipment, traumaClassLib, traumaAfter, traumaAnalgesia, traumaDuty, traumaApproachA, traumaApproachB, traumaApproachC, traumaApproachD, traumaApproachE,
   traumaApproachF,
   traumaOtDiscipline, traumaOtLandmarks,
   traumaApproachG,
