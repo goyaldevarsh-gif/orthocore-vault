@@ -181,7 +181,16 @@ const PLACE = {
   complications: ['Common to Hip and Knee / Complications, revision and follow-up', 'Knee'],
   kneeAdvanced: ['Knee Arthroplasty / Advanced', 'Knee'],
   hipAdvanced: ['Hip Arthroplasty / Advanced', 'Hip'],
-  commonAdvanced: ['Common to Hip and Knee / Advanced', 'Knee']
+  commonAdvanced: ['Common to Hip and Knee / Advanced', 'Knee'],
+  drugNsaid: ['Pain Drugs / Paracetamol and NSAIDs', 'Drugs'],
+  drugOpioid: ['Pain Drugs / Opioids', 'Drugs'],
+  drugNeuro: ['Pain Drugs / Neuropathic and muscle drugs', 'Drugs'],
+  drugTopical: ['Topical and Injected / Topical gels, patches and sprays', 'Drugs'],
+  drugInject: ['Topical and Injected / Injectable drugs', 'Drugs'],
+  drugOsteoporosis: ['Bone, Joint and Healing / Osteoporosis drugs', 'Drugs'],
+  drugRheum: ['Bone, Joint and Healing / Rheumatology and gout drugs', 'Drugs'],
+  drugSupp: ['Bone, Joint and Healing / Tendon healing and supplements', 'Drugs'],
+  drugChoose: ['Choose the Drug / Which drug for which problem', 'Drugs']
 } as const;
 
 export interface PackInput {
@@ -223,7 +232,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Drugs' ? 'drug-library' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

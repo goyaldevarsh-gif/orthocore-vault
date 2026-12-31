@@ -382,6 +382,20 @@ export const CHECKLISTS: Checklist[] = [
     ],
     refs: ['apley10-ch2', 'sot2-ch18'], check: ['Items restate Apley & Solomon 10e ch. 2 (aspirate, blood cultures above 38 °C, Gram stain, deep tissue samples) and Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 18 (blood culture bottle for Kingella, repeat markers, culture every biopsy). “Operating theatre booked now” for pus or a septic hip follows both books. No doses.']
   },
+  {
+    id: 'drug-safety-checklist', title: 'Drug safety check before prescribing', sub: 'Kidney, stomach, heart, liver, pregnancy, interactions, fracture healing; from the drug library sources', joint: 'metabolic', area: 'general', tag: 'Drugs',
+    sections: [
+      { title: 'Kidney', items: ['Kidney function known', 'NSAIDs: renal toxicity is a class risk', 'Tapentadol can be used in kidney impairment', 'IV zoledronate avoided in CKD; denosumab with a calcium check at 1 to 2 weeks', 'Allopurinol dose lowered when creatinine clearance is 10 to 20 (200 mg) or below 10 (100 mg)'] },
+      { title: 'Stomach', items: ['NSAID gut toxicity considered; COX-2 selective drugs cause less gastric toxicity', 'Alendronate: empty stomach, 250 mL water, upright 30 minutes; not in achalasia', 'Colchicine: stop at diarrhoea or vomiting'] },
+      { title: 'Heart and blood vessels', items: ['COX-2 drugs avoided after a cardiovascular event', 'Febuxostat carries a cardiac warning; allopurinol remains the choice in cardiac patients', 'Pregabalin: pedal oedema and heart failure care'] },
+      { title: 'Liver', items: ['Liver tests for methotrexate (monthly for 3 months, then 2-monthly) and leflunomide', 'Capsaicin: care with raised liver enzymes', 'Tizanidine: hepatotoxicity'] },
+      { title: 'Pregnancy and breastfeeding', items: ['Not covered in the opened books for most drugs: check the formulary'] },
+      { title: 'Interactions', items: ['Tapentadol with noradrenaline-uptake inhibitors or tricyclics: severe hypertension; serotonin syndrome', 'Allopurinol with azathioprine, 6-mercaptopurine or theophylline', 'Capsaicin with ACE inhibitors', 'Tramadol: seizure above the dose range'] },
+      { title: 'Fracture healing', items: ['NSAIDs may reduce bone healing: weigh the risk after a fracture or fusion', 'Indomethacin is used for heterotopic ossification prophylaxis'] }
+    ],
+    refs: ['eo-ch114-pain', 'eo-ch11-joint-drugs', 'eo-ch3-metabolic', 'apley10-trauma-analgesia'],
+    check: ['Each item restates a caution printed in Essential Orthopedics ch. 114, ch. 11, ch. 3 or Apley 10e. Pregnancy is not covered by the opened books. This list is not a full formulary check.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));

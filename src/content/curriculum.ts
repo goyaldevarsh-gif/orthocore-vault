@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'drugs';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'drugs', title: 'Drug Library', icon: 'Pill' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -910,10 +910,45 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['opd-t-childhip', 'The child’s hip: DDH, Perthes, SCFE, septic arthritis', 'Age tells the diagnosis, what cannot wait, traps', 'opd-child-hip-emergencies-guide']
     ])
   ] }
+  ,{ id: 'drug-pain', group: 'drugs', no: '01', title: 'Pain Drugs', icon: 'Pill', categories: [
+    cat('drug-nsaid', 'Paracetamol and NSAIDs', [
+      ['drug-t-nsaid', 'Paracetamol and NSAIDs: one card each', 'Paracetamol, ibuprofen, diclofenac, naproxen, aceclofenac, etoricoxib, celecoxib, ketorolac, indomethacin', 'drug-nsaid-guide']
+    ]),
+    cat('drug-opioid', 'Opioids', [
+      ['drug-t-opioid', 'Opioids: one card each', 'Tramadol, tapentadol, codeine, morphine, buprenorphine; ladder, equivalence, side effects', 'drug-opioid-guide']
+    ]),
+    cat('drug-neuro', 'Neuropathic and muscle drugs', [
+      ['drug-t-neuro', 'Nerve-pain and muscle drugs: one card each', 'Gabapentin, pregabalin, amitriptyline, duloxetine, muscle relaxants', 'drug-neuro-muscle-guide']
+    ])
+  ] },
+  { id: 'drug-local', group: 'drugs', no: '02', title: 'Topical and Injected', icon: 'Pill', categories: [
+    cat('drug-topical', 'Topical gels, patches and sprays', [
+      ['drug-t-topical', 'Topical drugs: one card each', 'Diclofenac gel, other NSAID gels, capsaicin, lidocaine, counter-irritants, cooling spray', 'drug-topical-guide']
+    ]),
+    cat('drug-inject', 'Injectable drugs', [
+      ['drug-t-inject', 'Injected drugs: the drug side', 'Corticosteroid, hyaluronic acid, PRP, local anaesthetic; links to the technique pages', 'drug-injectable-guide']
+    ])
+  ] },
+  { id: 'drug-bone', group: 'drugs', no: '03', title: 'Bone, Joint and Healing', icon: 'Pill', categories: [
+    cat('drug-osteoporosis', 'Osteoporosis drugs', [
+      ['drug-t-osteoporosis', 'Osteoporosis drugs: one card each', 'Calcium and vitamin D, bisphosphonates, denosumab, teriparatide, romosozumab, raloxifene, calcitonin', 'drug-osteoporosis-guide']
+    ]),
+    cat('drug-rheum', 'Rheumatology and gout drugs', [
+      ['drug-t-rheum', 'Rheumatology and gout drugs: one card each', 'DMARDs, steroids, biologics, JAK inhibitors, colchicine, allopurinol, febuxostat', 'drug-rheum-gout-guide']
+    ]),
+    cat('drug-supp', 'Tendon healing and supplements', [
+      ['drug-t-supp', 'Supplements and joint-care products: what the books say', 'Glucosamine, chondroitin, curcumin, collagen, boswellia, omega-3, vitamin C; evidence stated plainly', 'drug-supplements-guide']
+    ])
+  ] },
+  { id: 'drug-choose', group: 'drugs', no: '04', title: 'Choose the Drug', icon: 'Pill', categories: [
+    cat('drug-choose-core', 'Which drug for which problem', [
+      ['drug-t-which', 'Which drug for which problem', 'Acute fracture pain, after surgery, OA flare, tendon, nerve pain, gout, osteoporosis, RA; links to every card', 'drug-which-guide']
+    ])
+  ] },
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8, drugs: 9 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
