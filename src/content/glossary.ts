@@ -264,7 +264,7 @@ export const TERMS: Term[] = [
   T('transtibial', 'through the tibia, below the knee'), T('transfemoral', 'through the femur, above the knee'), T('plantigrade', 'with the sole flat on the ground'), T('neuroma', 'a painful lump of nerve tissue that forms at a cut nerve end'),
   T('Judet views', 'two oblique X-ray views of the pelvis (45 degrees) that show the acetabular columns and walls'), T('tenodesis', 'finger movement produced by wrist movement while the tendons are not pulled by their own muscles'),
   T('Holstein-Lewis', 'a spiral fracture of the lower third of the humeral shaft where the radial nerve is at high risk'), T('Holstein\u2013Lewis', 'a spiral fracture of the lower third of the humeral shaft where the radial nerve is at high risk'),
-  T('Essex-Lopresti', 'radial head fracture with tearing of the forearm membrane and the wrist joint, so the radius shortens'), T('Essex\u2013Lopresti', 'radial head fracture with tearing of the forearm membrane and the wrist joint, so the radius shortens'),
+  T('Essex\u2013Lopresti', 'radial head fracture with tearing of the forearm membrane and the wrist joint, so the radius shortens'),
   T('Sarmiento brace', 'a removable functional brace for a humeral shaft fracture that squeezes the soft tissue around the bone'), T('Bennett fracture', 'a fracture-dislocation of the base of the thumb metacarpal with a small piece left in place'),
   // Organisations and guidelines
   T('AAOS', 'American Academy of Orthopaedic Surgeons'), T('AAHKS', 'American Association of Hip and Knee Surgeons'), T('AANA', 'Arthroscopy Association of North America'), T('ESSKA', 'European Society for Sports Traumatology, Knee Surgery and Arthroscopy'),
