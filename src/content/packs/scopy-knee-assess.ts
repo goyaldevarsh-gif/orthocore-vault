@@ -116,7 +116,7 @@ export const scopyLigamentExam = pack({
   act: [
     ['Lachman at 30°, drawer at 90°. A strong pivot shift confirms an ACL tear. A negative test does not exclude one.', 'Sokal 2022: pivot shift specificity 94% and sensitivity 55%.'],
     ['Use valgus and varus stress at 0° and at 30°.', 'Insall & Scott ch. 3: at 0° the MCL and posteromedial capsule, at 30° the MCL alone; the same for the lateral side.'],
-    ['Posterior drawer at 90°: grade by where the front of the tibia lies against the condyles.', 'Insall & Scott ch. 3.']
+    ['Posterior drawer at 90°: grade by where the anterior tibia lies against the condyles.', 'Insall & Scott ch. 3.']
   ],
   flags: [
     ['Pivot shift and jerk are painful. In an acute knee they are hard to do awake.', 'Insall & Scott ch. 3: the anterolateral tests are easier in chronic instability or with sedation.'],
@@ -216,7 +216,7 @@ export const scopyLigamentExam = pack({
 export const scopyMeniscusPfExam = pack({
   id: 'scopy-meniscus-pf-exam-guide', title: 'Meniscus and Patella Examination', place: 'scopyKneeAssess', updated: '2026-12-23',
   summary: 'Joint line tenderness, McMurray, Bragard, Steinmann, Apley, Thessaly and the rest of the meniscal tests, with how reliable they are, and the patellar tests: compression, tilt, glide, apprehension and tracking',
-  aliases: ['McMurray', 'Bragard', 'Steinmann', 'Apley grind', 'Apley distraction', 'Bohler', 'duck walk', 'Helfet', 'Merke', 'Payr', 'Thessaly', 'joint line tenderness', 'meniscus test accuracy', 'patellar compression', 'patellar grind', 'patellar tilt', 'patellar glide', 'patellar apprehension', 'J sign', 'Q angle', 'patellar mobility', 'quadrants'],
+  aliases: ['patellar apprehension', 'J sign', 'patellar glide test', 'patellar tilt test', 'McMurray Thessaly Apley', 'McMurray', 'Bragard', 'Steinmann', 'Apley grind', 'Apley distraction', 'Bohler', 'duck walk', 'Helfet', 'Merke', 'Payr', 'Thessaly', 'joint line tenderness', 'meniscus test accuracy', 'patellar compression', 'patellar grind', 'patellar tilt', 'patellar glide', 'patellar apprehension', 'J sign', 'Q angle', 'patellar mobility', 'quadrants'],
   badges: ['Insall & Scott ch. 3', 'Smoak 2020', 'Atlas ch. 2'],
   basis: 'Insall & Scott Surgery of the Knee, 6th ed., ch. 3 · Smoak et al, OJSM 2020 (summary of reviews, open access) · Atlas of Knee Arthroscopy ch. 2',
   tagline: 'Meniscal tests are not reliable alone. Use them together with the story, joint line tenderness and the scan. The patella is tested for tilt, glide and apprehension, not by grinding.',

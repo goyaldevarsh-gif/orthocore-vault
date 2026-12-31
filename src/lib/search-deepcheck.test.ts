@@ -90,6 +90,13 @@ const CASES: [string, RegExp][] = [
   ['JAK inhibitor surgery', /Antirheumatic|Rheumatoid/],
   ['TB knee arthroplasty', /Old Infection or TB/],
   ['compartment syndrome arthroscopy', /Fluid, Pumps/],
+  // Catch-up: topics 96 to 115
+  ['patellar apprehension', /Meniscus and Patella Examination/],
+  ['J sign', /Meniscus and Patella Examination/],
+  ['meniscus portal access', /Opening the Knee for Meniscus Work/],
+  ['ACL surgery or not', /ACL Tear: Operate or Not/],
+  ['ACL reconstruction timing', /ACL Tear: Operate or Not/],
+  ['ramp lesion', /Ramp Lesions/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],

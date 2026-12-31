@@ -18,7 +18,7 @@ export const scopyMeniscusRoot = pack({
   aliases: ['meniscal root tear', 'medial meniscus posterior root', 'lateral meniscus posterior root', 'root avulsion', 'transtibial pull-out', 'ghost sign', 'meniscal extrusion', 'LaPrade classification', 'Forkel Petersen', 'Krych', 'centralization stitch', 'root repair', 'reverse notchplasty', 'Gillquist view', 'all-suture anchor root'],
   badges: ['AANA Knee ch. 8', 'Familiari 2022', 'Mameri 2023', 'ESSKA 2019', 'Kim 2021 ch. 19–20'],
   basis: 'AANA Knee ch. 8 (Weller, Harner) · Familiari et al, Arthrosc Tech 2022 (CC BY) · Mameri et al, Arthrosc Tech 2023 (text only) · ESSKA 2019 meniscus consensus · Kim (ed), Knee Arthroscopy 2021, ch. 19 and 20',
-  tagline: 'A root tear removes the hoop. The meniscus then pushes out like a torn tyre. Think of it when pain is deep behind the knee, and repair the root back to bone.',
+  tagline: 'A root tear removes the hoop. The meniscus then pushes out like a torn tyre. Think of it when pain is deep in the posterior knee, and repair the root back to bone.',
   stats: [
     ['87%', 'Clinical failure of unrepaired medial root tears, and about 1 in 3 need a knee replacement within 5 years', 'danger', 'Mameri 2023 (text only).'],
     ['> 3 mm', 'Extrusion that suggests a root tear on MRI', 'warn', 'AANA Knee ch. 8 and Mameri 2023 (extrusion 3 mm or more).'],
@@ -51,7 +51,7 @@ export const scopyMeniscusRoot = pack({
     dodont(['Check the root every time', 'Make a bleeding footprint'], ['Repair a knee with grade 3 arthritis', 'Forget the MCL needling'])
   ],
   mistakes: [
-    ['Missing the root on the scope', 'It is a silent injury, and a standard anterior view hides it.', 'View the back of the knee and probe the root on every case.'],
+    ['Missing the root on the scope', 'It is a silent injury, and a standard anterior view hides it.', 'View the posterior knee and probe the root on every case.'],
     ['Operating on a knee that is already arthritic', 'Results are worse with more osteoarthritis, and grade 3 or more is a contraindication.', 'Check the cartilage on the scope and the X-ray first.'],
     ['Copying one rehab plan for every root', 'Our sources give different weight-bearing times for medial and lateral repairs.', 'Follow the surgeon’s plan for the technique used. The rehab table shows the differences.']
   ],
@@ -70,7 +70,7 @@ export const scopyMeniscusRoot = pack({
     { id: 'suspect', title: 'Suspect it, and classify it', blocks: [
       quickFig('scopy-k-8_2', 'The Gillquist view of a medial root tear, with a probe through the posteromedial portal.', A8('8-2', '106')),
       facts(
-        ['Pain deep behind the knee in deep flexion points to the posteromedial root.', 'AANA Knee ch. 8.'],
+        ['Pain deep in the posterior knee in deep flexion points to the posteromedial root.', 'AANA Knee ch. 8.'],
         ['MRI signs: ghost sign, vertical linear defect, radial linear defect and extrusion over 3 mm.', 'AANA Knee ch. 8.'],
         ['MRI sensitivity and specificity are over 80%, and the negative predictive value is 98%.', 'Mameri 2023 (text only).'],
         ['Root tears are 10–21% of meniscal tears. The posterolateral root is torn in 8–10% of ACL tears.', 'Familiari 2022.']
@@ -166,7 +166,7 @@ export const scopyMeniscusRamp = pack({
   aliases: ['ramp lesion', 'ramp tear', 'meniscocapsular', 'meniscotibial', 'posteromedial portal', 'Thaunat classification', 'Greif classification', 'hidden lesion ACL', 'Gillquist', 'trans-notch view', 'posterior horn medial meniscus peripheral tear', 'ramp repair', 'all-inside ramp'],
   badges: ['Taneja 2021', 'Bumberger 2020', 'DePhillipo 2017', 'Siboni 2022', 'Kim 2021 ch. 18'],
   basis: 'Taneja et al, Insights Imaging 2021 (CC BY) · Bumberger et al, KSSTA 2020 (CC BY, systematic review) · DePhillipo et al, Arthrosc Tech 2017 and Siboni et al, Arthrosc Tech 2022 (text only) · Kim (ed), Knee Arthroscopy 2021, ch. 18 (Seil and Mouton)',
-  tagline: 'A ramp lesion is a tear of the rim at the back of the medial meniscus, found with an ACL tear. It hides from the front view, so look from behind.',
+  tagline: 'A ramp lesion is a tear of the rim at the back of the medial meniscus, found with an ACL tear. It hides from the anterior view, so look from behind.',
   stats: [
     ['9–42%', 'of ACL-deficient knees have one, depending on the paper', 'warn', 'Papers disagree. Bumberger 2020: 9–24%. Taneja 2021: 15% and 20–42% in reconstructions. DePhillipo 2017: 9–17% (abstract) or 9–19%. Siboni 2022: 16–40%.'],
     ['0–38%', 'Sensitivity of a standard anterior arthroscopy view', 'danger', 'Bumberger 2020.'],
@@ -195,7 +195,7 @@ export const scopyMeniscusRamp = pack({
   glance: [
     cards('Types (Thaunat)', ['Activity', 'Types 1–2', 'Stable', 'ok'], ['AlertTriangle', 'Types 3–5', 'Unstable. Repair.', 'warn']),
     sequence('Find and fix', 'ACL tear in the knee', 'Look from behind, probe the back of the meniscus', 'Classify: stable or unstable', 'Repair the unstable ones', 'Reconstruct the ACL'),
-    dodont(['Open the posteromedial portal if MRI is unsure', 'Probe over and under the horn'], ['Trust the front view alone', 'Quote one prevalence as the truth'])
+    dodont(['Open the posteromedial portal if MRI is unsure', 'Probe over and under the horn'], ['Trust the anterior view alone', 'Quote one prevalence as the truth'])
   ],
   mistakes: [
     ['Looking only from the front', 'Standard anterior arthroscopy finds 0–38% of ramp lesions.', 'Look through the notch and the posteromedial portal.'],
@@ -257,7 +257,7 @@ export const scopyMeniscusRamp = pack({
         ['How common', '9–42%, depending on the paper', 'About 1 in 4 ACL knees (20–30% in recent studies). Registry: 24% of 3214 ACL reconstructions. About half of all medial meniscus tears in ACL knees.'],
         ['Types', 'Thaunat 1–5', 'Thaunat 1–5, plus Seil: complete or partial (central or medial), and stable or dehiscent (a gap in flexion or extension).'],
         ['Examination', 'Not covered', 'A clinical test cannot find it. Of 91 patients with a grade III pivot shift, 23 (33%) had one, so the predictive value is only 25%.'],
-        ['MRI', 'Sensitivity 48–86%', 'None of 17 seen in 2010. An irregular back edge plus fluid filling the gap: sensitivity 100%, specificity 75%, but one sign alone predicts only 28%. MRI rules a ramp out better than it rules one in. Plateau oedema (positive predictive value 55%) can fade if the scan is late.'],
+        ['MRI', 'Sensitivity 48–86%', 'None of 17 seen in 2010. An irregular posterior edge plus fluid filling the gap: sensitivity 100%, specificity 75%, but one sign alone predicts only 28%. MRI rules a ramp out better than it rules one in. Plateau oedema (positive predictive value 55%) can fade if the scan is late.'],
         ['Arthroscopy', 'Posteromedial portal is the gold standard', 'Three steps: the usual look, then the view through the notch under the PCL at 90°, then a 21-G needle through a posteromedial approach. A 70° scope, foot in internal rotation or a posteromedial portal help. In 125 medial lesions: 40% were ramp, 23% found through the notch, 17% only by probing from behind.'],
         ['Repair or leave?', 'Repair unstable types 3–5', 'No agreement. Repair a tear longer than 10 mm, or one that opens in flexion or extension. Small stable ones may heal. In one trial of stable tears under 1.5 cm, all-inside repair and trephination alone did the same.'],
         ['How', '2–4 sutures of 0 PDS (Siboni)', 'Curved needle through the posteromedial portal, shave the junction, 0 PDS tied every 5 mm. Closer than that weakens the meniscus. If the tear runs into the middle, add an all-inside or outside-in repair in front.'],
@@ -366,7 +366,7 @@ export const scopyMeniscusDiscoid = pack({
         ['MRI', 'Over 15 mm wide, or no bow-tie on 3 or more 5-mm slices', 'The same no-bow-tie rule. MRI misses an unstable type III. A rim tear can look normal if it is reduced during the scan.'],
         ['How much to leave', 'A rim of 6–8 mm (DeLee ch. 135).', 'A rim of at least 6 mm. New in Kim: make the rim about as wide as the midbody of the medial meniscus, measured with a probe on the same knee. In the cases shown the rim was 9–10 mm.'],
         ['Total removal', 'Avoid (DeLee).', 'No longer appropriate. Keep it for knees where the meniscus cannot be saved. Watch these patients, since a transplant may be needed later.'],
-        ['Unstable rim', 'Repair; inside-out for type III (DeLee ch. 96).', 'Saucerise, then repair the rim with several sutures about 3–4 mm apart. Front rim: outside-in. Back horn: all-inside through one posterolateral portal. If more than 1 cm of the back corner is lost, do a subtotal meniscectomy.'],
+        ['Unstable rim', 'Repair; inside-out for type III (DeLee ch. 96).', 'Saucerise, then repair the rim with several sutures about 3–4 mm apart. Anterior rim: outside-in. Back horn: all-inside through one posterolateral portal. If more than 1 cm of the back corner is lost, do a subtotal meniscectomy.'],
         ['Seeing the back', 'Not covered', 'The thick meniscus hides the back. View from the anteromedial portal through the notch, use a 70° scope, or a posterolateral portal.']
       ], 'Source: DeLee & Drez ch. 135 and ch. 96; AANA Knee ch. 6; Kim JG (ed), Knee Arthroscopy 2021, ch. 17.'),
       fig('scopy-kim17_5', 'A complete discoid lateral meniscus with a horizontal tear (MRI above). The width of the medial meniscus is measured with a probe, to decide how much rim to leave.', K17('5', '207')),

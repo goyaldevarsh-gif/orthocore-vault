@@ -190,3 +190,23 @@ Arthroplasty list finished (topics 1 to 84); Arthroscopy starts at 85. New flat-
 94 Knee through the scope: wording.
 95 Cruciates: ACL and PCL attachments reworded (PCL "posterior intercondylar area of the tibia").
 NEXT RUN: topic 96 (scopy-corners or next in order.tsv after 95).
+
+## Catch-up for the missed 7 PM (30 Dec) and 10 AM (31 Dec) slots: topics 96 to 115 (done 2026-12-31)
+Both scheduled runs did not execute when due (usage limit); done together now. Numbers checked in flat text of AANA Knee, Atlas, DeLee (knee, 1401-1800, paediatric), Insall, Kim; papers read: ESSKA 2019 meniscus consensus (PMC7148286), Smoak 2020 (PMC7485005). Phone 320/375 on all 20: 0 problems. 6 search rows added.
+96 Meniscus anatomy: ACL 38 mm x 11 mm, PCL 38 x 13 mm, collagen 90% type I (Insall ch.1) matched.
+97 Corners: wording only; anatomy numbers matched earlier.
+98 Sports knee approach: no unmatched numbers.
+99 Ligament exam: dial 30 and 90 degrees standard; PCL posterior drawer grades per Insall (5 mm, 6 to 10, over 10 mm); the page's 3 to 5 mm / over 13 mm step-off table comes from MRI for Orthopaedic Surgeons (not in my text set; flagged, Insall gives a normal step-off 10 to 13 mm).
+100 Meniscus and patella exam: McMurray 61 to 70.5% (kappa 0.16 to 0.38), Thessaly 75% (kappa 0.37 to 0.72), joint line 44 to 83% (kappa 0.11 to 0.25), Brady and Weiss 85 to 94% matched to Smoak 2020. Aliases (patellar apprehension, J sign).
+101 to 106 Knee MRI pages: 3 mm extrusion, 15 mm discoid width (Insall), PCL grades; wording; no corrections.
+107 Meniscus access: 4 to 6 cm incision, popliteal retractor; 9% nerve irritation inside-out vs 2% all-inside (AANA Knee ch.7, Grant) matched. Aliases (meniscus portal access).
+108 Meniscus tears: Atlas 1.78% and 1.48% complications, 0.1% infection matched.
+109 Repair, trim or leave: ESSKA 20.7% vs 3.9% long-term revision and 85% success matched; AANA overall complications 0.56 to 8.2%, repair up to 18%, infection 0.23 to 0.42% matched.
+110 Repair techniques: wording; 4 to 5 mm suture spacing as printed.
+111 Root tears: wording.
+112 Ramp: prevalence 9 to 42% and 15 to 40% (Kim book) matched; MRI 48 to 86% as cited.
+113 Discoid: MRI sensitivity 38.9% vs examination 88.9%, complete 62.1% and incomplete 37.9% (DeLee ch.135) matched.
+114 Meniscal transplant: 7% graft shrinkage (AANA Knee) matched.
+115 ACL decide: Atlas 3 to 4 mm laxity line, 110 degrees, 8 kg at 30 degrees (Atlas ch.3) matched; PL bundle at 0 and AM at 20 to 30 degrees per AANA ch.26. Aliases (ACL surgery or not, timing).
+No numbers removed this time. Open: PCL step-off table source (MRI book), ramp prevalence second source.
+NEXT RUN: topic 116.
