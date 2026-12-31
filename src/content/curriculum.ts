@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'oncology' | 'drugs';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'oncology', title: 'Oncology', icon: 'Microscope' }, { id: 'drugs', title: 'Drug Library', icon: 'Pill' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'oncology' | 'drugs' | 'ward';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'ward', title: 'Ward and Procedures', icon: 'Bandage' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'oncology', title: 'Oncology', icon: 'Microscope' }, { id: 'drugs', title: 'Drug Library', icon: 'Pill' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -324,7 +324,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ])
   ] }
 ,
-  { id: 'trauma-splints', group: 'trauma', no: '02', title: 'Splints, Casts and Slings', icon: 'Bandage', categories: [
+  { id: 'trauma-splints', group: 'ward', no: '01', title: 'Splints, Casts and Slings', icon: 'Bandage', categories: [
     cat('trauma-casts', 'Reduce, hold, move', [
       ['trauma-t-reduction', 'Closed reduction: reduce, hold, move', 'Colles example: disimpact, unlock, hinge, hold', 'trauma-reduction-guide'],
       ['trauma-t-slab-up', 'Backslabs for the arm', 'U-slab, above-elbow, wrist slab', 'trauma-slab-upper-guide'],
@@ -465,7 +465,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-fix-nails', 'Nails, external fixators and tension band wiring', 'Working length, reaming, ex-fix frames, TBW, weight-bearing', 'trauma-fixation-nails-guide']
     ])
   ] },
-  { id: 'trauma-ward', group: 'trauma', no: '09', title: 'Ward and Wound', icon: 'Bone', categories: [
+  { id: 'trauma-ward', group: 'ward', no: '02', title: 'Ward and Wound', icon: 'Bone', categories: [
     cat('trauma-ward-map', 'Ward and Wound Map', [
       ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide'],
       ['trauma-t-dressapply', 'Applying a dressing step by step', 'Hydrocolloid, hydrogel, saline gauze, film, wound pouch; how often to change', 'trauma-dressing-apply-guide'],
@@ -1008,7 +1008,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8, oncology: 9, drugs: 10 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, ward: 1, arthroplasty: 2, arthroscopy: 3, sports: 4, rehab: 5, metabolic: 6, infection: 7, radiology: 8, opd: 9, oncology: 10, drugs: 11 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
