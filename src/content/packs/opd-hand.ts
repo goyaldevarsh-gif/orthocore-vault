@@ -139,7 +139,7 @@ export const opdHandInfection = pack({
   refs: ['apley10-ch16-hand-infection', 'eo-ch110-hand-infection'],
   verify: [
     'The antibiotic names are from Apley; local resistance and allergy change the choice. Doses are not written here.',
-    'Paronychia, felon, Kanavel’s signs and the first fingertip steps are on the linked hand pages. This page adds the deep spaces, bites, herpetic whitlow and splinting.',
+    'Paronychia, felon, Kanavel’s signs and the first fingertip steps are in the earlier part “Hand infections”. The parts added from the former OPD page cover the deep spaces, bites, herpetic whitlow and splinting.',
     'The detailed incision for each space is on the hand infection approach page, not here.'
   ],
   parts: [

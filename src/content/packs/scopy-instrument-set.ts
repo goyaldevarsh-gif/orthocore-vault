@@ -55,7 +55,7 @@ export const scopyInstrumentSet = pack({
   verify: [
     'The switching-stick photograph is from an open paper on a rotator cuff technique, and the cannula photograph (zone-specific cannulas) is from Kim’s knee arthroscopy book. No photograph of the plain smooth cannula was found.',
     'Several source captions name makers (suture punch, rear-entry aimer, pin-and-reamer device). The text here uses generic names only.',
-    'The first page on instruments (shavers, burrs, punches, graspers, probes) goes deeper on safe use. This page names every tool and links to it, so figures are not repeated.',
+    'The parts added from the former safe-use page (shavers, burrs, punches, graspers, probes) go deeper on safe use. The parts above name every tool, so figures are not repeated.',
     'Radiofrequency settings are not in our sources and are left out.',
     'Randelli names 4.5 mm for the arthroscope in the knee set, DeLee 4 mm as the most common. Both are in the books.'
   ],
@@ -73,7 +73,7 @@ export const scopyInstrumentSet = pack({
         ['Keep a portal open for instruments', 'Cannula, switching stick or Wissinger rod.', 'DeLee ch. 11 and Randelli ch. 2.'],
         ['Pass a suture through a meniscus or labrum', 'Direct or indirect suture passer, suture punch, or needle with nylon loop.', 'Randelli ch. 2 and ch. 11, AANA Knee ch. 23.']
       ]),
-      link('/topic/scopy-instruments-guide', 'Shavers, burrs, punches, graspers and probes', 'Safe use in depth')
+      link('/topic/scopy-instrument-set-guide', 'Shavers, burrs, punches, graspers and probes', 'Safe use in depth')
     ] },
     tool('scope', 'Arthroscope, camera and light cable', { file: 'instr-rand-2-3-scope-angles', cap: 'Image distortion and the change in apparent and real field of view with arthroscopes of different offset.', credit: R(2, 'Randelli PS, Cucchi D', '2.3', '15'), quick: true }, [
       ['What it is', 'A thin telescope with a lens at an angle, attached to a camera and a light cable.', 'Randelli ch. 2.'],
@@ -97,7 +97,7 @@ export const scopyInstrumentSet = pack({
       ['Choose', 'A 90° basket forceps and 3.5 mm and 5 mm punches are in the basic knee set.', 'Randelli ch. 6 and ch. 8.']
     ], ['delee-4e-ch11', 'randelli-2016-ch6'], [
       fig('instr-rand-8-5-meniscectomy-set', 'Instruments useful for meniscectomy.', R(8, 'Beaufils P, Pujol N', '8.5', '96')),
-      link('/topic/scopy-instruments-guide', 'Punch shapes and where they reach')
+      link('/topic/scopy-instrument-set-guide', 'Punch shapes and where they reach')
     ]),
     { id: 'grasp', title: 'Graspers and scissors', refs: ['delee-4e-ch11', 'randelli-2016-ch6'], blocks: [
       p('A grasper holds tissue. Scissors cut it. Both are shown in the basic set above.')
@@ -116,7 +116,7 @@ export const scopyInstrumentSet = pack({
       ['Use', '3 to 5.5 mm. Burrs shave bone in the same way.', 'DeLee ch. 11 and Randelli ch. 2.'],
       ['Watch', 'Keep the blade in view and close the outflow when it is in use. No blind burring, and use the least aggressive blade.', 'DeLee ch. 11 and AANA Knee ch. 1.']
     ], ['delee-4e-ch11', 'aana-knee-ch1'], [
-      link('/topic/scopy-instruments-guide', 'Shaver and burr safety', 'Blade sizes by job')
+      link('/topic/scopy-instrument-set-guide', 'Shaver and burr safety', 'Blade sizes by job')
     ]),
     tool('rf', 'Radiofrequency probe', { file: 'instr-aana-sh-18-7-radiofrequency', cap: 'Soft tissue is ablated with a radiofrequency device, or removed with a mechanical shaver, while keeping the tip on bone.', credit: AS(18, 'Plancher KD, Petterson SC', '18-7', '225') }, [
       ['What it is', 'A probe that heats tissue with electrical current. Monopolar uses a return pad. Bipolar has two poles at the tip.', 'DeLee ch. 11 and Randelli ch. 2.'],

@@ -131,6 +131,7 @@ import { advRaAs } from './adv-ra-as';
 import { advOldInfection } from './adv-old-infection';
 import { scopyTower } from './scopy-tower';
 import { scopyFluid } from './scopy-fluid';
+import { applyMerges } from './merges';
 import { scopyInstruments } from './scopy-instruments';
 import { scopyInstrumentSet } from './scopy-instrument-set';
 import { scopyAclFixation, scopyAclInstruments, scopyAclLength } from './scopy-acl-gear';
@@ -160,3 +161,5 @@ PACKS.push(...ONCOLOGY_PACKS);
 PACKS.push(...RADIOLOGY_PACKS);
 PACKS.push(...GAPS_PACKS);
 PACKS.push(...PAEDS_PACKS);
+// Pages that were merged into another page (see merges.ts)
+applyMerges(PACKS);

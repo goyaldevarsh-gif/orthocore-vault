@@ -294,7 +294,7 @@ export const opdApWristHand = pack({
       fig('apley-16-23-swollen-fingers', 'Swollen fingers: always be on the alert for lookalikes. (a) Proximal joints = rheumatoid arthritis. (b) Distal joints = osteoarthritis. (c) Asymmetrical joints = gout.', APLEY('16.23', '446')),
       link('/tools/cts6', 'CTS-6 tool'),
       link('/topic/opd-dupuytren-guide', 'Dupuytren’s contracture: stage, needle, collagenase, fasciectomy'),
-      link('/topic/opd-hand-infection-guide', 'Hand infections: what needs draining')
+      link('/topic/trauma-hand-soft-tissue-guide', 'Hand infections: what needs draining')
     ] },
     { id: 'choose', title: 'Which one, and when', refs: ['aaos-cts-2024', 'bssh-trigger-2016', 'challoumas-dq-2023', 'apley10-opd-wrist-hand'], blocks: [
       ifthen('What to do in the OPD', [

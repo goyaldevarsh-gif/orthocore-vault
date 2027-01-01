@@ -112,7 +112,7 @@ export const scopyTower = pack({
       link('/checklists/scopy-setup', 'Before the first incision: tick-off list', 'Room, equipment, patient and side'),
       link('/topic/scopy-positioning-guide', 'Positioning and the leg holder'),
       link('/topic/scopy-fluid-guide', 'Fluid and pump'),
-      link('/topic/scopy-instruments-guide', 'Instruments: shavers, burrs, punches and probes')
+      link('/topic/scopy-instrument-set-guide', 'Instruments: shavers, burrs, punches and probes')
     ] }
   ]
 });
