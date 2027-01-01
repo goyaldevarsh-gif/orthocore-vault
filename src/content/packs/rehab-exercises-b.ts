@@ -136,7 +136,7 @@ export const REHAB_EXERCISE_B_PACKS: Pack[] = [
     key: [
       ['The common exercise types are core stability, motor control, stretching and strengthening.', 'Dimitrijevi\u0107 2025.'],
       ['The trials describe programmes by type and by session length and frequency, not by exercise instructions.', 'Dimitrijevi\u0107 2025.'],
-      ['This page covers the lumbar spine. Neck exercises are not covered because no opened source was found.', 'Our note.']
+      ['This page covers the lumbar spine. Neck exercises are on the neck exercise menu page.', 'Our note.']
     ],
     allow: ['Supervised stabilisation work', 'Hamstring stretching', 'Gradual return to activity'], avoid: ['Bed rest', 'Exercise before red flags are excluded', 'Pushing through worsening leg pain'],
     mistakes: [

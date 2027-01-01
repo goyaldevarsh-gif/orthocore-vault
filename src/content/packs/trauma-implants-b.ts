@@ -51,7 +51,7 @@ export const traumaPlatingSteps = pack({
   refs: ['aop3-3-2-2'],
   verify: [
     'Every step, number and instrument here is from AO Principles 3e ch. 3.2.2 (Lee). That chapter describes the LC-DCP and LCP systems, and the green and gold guide colours belong to that system. Other systems differ; check the instrument set in your own tray.',
-    'Screw lengths, drill sizes and tap sizes for each plate are not given in this chapter and are not shown here.',
+    'Drill and tap sizes for the conventional screws are from a manufacturer chart (Synthes screw reference chart, reseller-hosted) and the AO Foundation screws handout, not from the AO Principles chapter. Source to confirm against the set you use. Locking screw drill sizes are per system and are not shown.',
     'The chapter says the biomechanics of mixing lag and locking principles in one fragment are untested; it gives the order (lag first, lock second) as advice, not as a trial result.',
     'Plate concepts (compression, neutralisation, buttress, bridge, locked) are already on the plates page; this page adds only the instruments and the order of steps.'
   ],
@@ -120,6 +120,22 @@ export const traumaPlatingSteps = pack({
     ], more: [
       fig('imp-pl-locking-load', 'Load sharing. (a) Conventional screws toggle and concentrate load at one bone-screw interface. (b) Locking screws spread the load more evenly.', PL('3.2.2-12a–b', '193')),
       link('/topic/trauma-fixation-plates-guide', 'Plate types and the locked-plate idea')
+    ] },
+    { id: 'sizes', title: 'Drill, glide hole and tap by screw size', refs: ['aop3-3-2-2', 'synthes-screw-chart', 'aofoundation-screws-handout'], blocks: [
+      table('Conventional screws: drill and tap sizes (mm)', ['Screw', 'Threaded-hole (pilot) drill', 'Glide-hole drill (lag)', 'Tap', 'Driver'], [
+        ['2.7 cortex', '2.0', '2.7', '2.7', '2.5 hex'],
+        ['3.5 cortex', '2.5', '3.5', '3.5', '2.5 hex'],
+        ['4.0 cancellous', '2.9', 'none (thread both sides)', '4.0', 'hex'],
+        ['4.5 cortex', '3.2', '4.5', '4.5', '3.5 hex'],
+        ['6.5 cancellous', '3.2', 'none', '6.5', 'hex']
+      ], 'Synthes screw reference chart (threaded-hole drill, glide-hole drill, tap). AO Foundation screws handout for the 4.5 mm screw: glide hole 4.5 mm, far-cortex pilot hole 3.2 mm. Driver column: source to confirm.'),
+      facts(
+        ['The glide hole is slightly wider than the screw thread and is drilled first, at 90 degrees to the fracture line. The pilot (thread) hole is drilled to the core diameter of the screw, through the drill guide in the glide hole. A tap cuts the thread; it is left out with self-tapping screws.', 'AO Principles ch. 3.2.1, Fig. 3.2.1-10.'],
+        ['The near-cortex rule: the glide hole is the thread (outer) diameter, the pilot hole is the core diameter. So a 4.5 mm cortex screw: 4.5 mm glide, 3.2 mm pilot.', 'AO Foundation screws handout; AO Principles ch. 3.2.1.'],
+        ['Cancellous screws: the pilot hole is the core diameter and, in dense bone, a tap is used; in soft metaphyseal bone tapping the near cortex only is enough.', 'AO Principles ch. 3.2.1 (tap for the near cortex); source to confirm for bone quality.']
+      ),
+      warn('These are the conventional AO/Synthes sizes from a reseller-hosted manufacturer chart. Other systems and all locking screws use their own drill and tap: check the chart of the plate system in the set before you drill.'),
+      link('/topic/trauma-fixation-screws-guide', 'Screw types and function', 'Lag, position, cortex and cancellous')
     ] },
     { id: 'functions', title: 'Buttress, tension band and bridge: the rules', refs: ['aop3-3-2-2'], blocks: [
       quickFig('imp-pl-buttress-dcp', 'A DCP used as a buttress plate at the proximal tibia. The screw goes as proximal as possible in the hole, so the plate cannot slide.', PL('3.2.2-24a–b', '203')),
@@ -348,7 +364,7 @@ export const traumaNailTechnique = pack({
   refs: ['aop3-3-3-1'],
   verify: [
     'Every step here is from AO Principles 3e ch. 3.3.1 (Hessmann). Instrument names in that chapter (cheese cutter, universal chuck with T-handle, large distractor) are generic; your set may call them otherwise.',
-    'Reamer sizes, the number of millimetres to over-ream and nail-specific jig steps are not given in this chapter and are not shown. Nail-specific steps for the proximal femur are on the cephalomedullary nail steps page.',
+    'The over-ream for a primary nail and the system reamer sizes are not given in this chapter; the reamer part shows only the sourced numbers (0.5 mm steps, exchange nailing 0.5 to 1.5 mm) and says per system chart for the rest. Nail-specific steps for the proximal femur are on the cephalomedullary nail steps page.',
     'The chapter recommends at least two distal screws and full locking in the distal tibia; it does not give a number of proximal screws for each fracture.',
     'The complete concept of nails (working length, rigidity) is on the nails and external fixators page; this page adds technique and checks only.'
   ],
@@ -373,6 +389,19 @@ export const traumaNailTechnique = pack({
       fig('imp-nl-tibia-entry', 'Tibial nailing approach: the skin incision (1) in line with the nail path; the opening is medial to the anterior tibial crest (2), at the centre of the canal (3).', NL('3.3.1-3a–c', '225')),
       facts(['A multi-hole wire guide lets you put in a second guide wire in a corrected position. A sleeve protects the abductors from the 3.0 mm cannulated drill bit.', 'AO Principles ch. 3.3.1, section 4.2.2.']),
       link('/topic/trauma-cmn-steps-guide', 'Proximal femoral nail steps')
+    ] },
+    { id: 'reamer', title: 'Reamer and nail sizes: what is fixed and what is per system', refs: ['aop3-3-3-1', 'aop3-5-3', 'aop3-6-6'], blocks: [
+      table('Reaming: the numbers that are sourced', ['Point', 'Rule', 'Source'], [
+        ['Step size', 'Ream in 0.5 mm increments with sharp, deep-fluted reamer heads: less heat and less pressure in the canal', 'AO Principles ch. 6.6.2 (femur, shaft)'],
+        ['Nail diameter', 'Read the canal with the special ruler; the reamer head also works as a probe of the canal', 'AO Principles ch. 3.3.1'],
+        ['Exchange nailing (infected or non-union nail)', 'Ream to 0.5 to 1.5 mm larger than the nail that was removed, or until cortical contact', 'AO Principles ch. 5.3 (infection)'],
+        ['DHS lag screw reamer', 'Triple reamer: 8 mm for the pilot and 12.6 mm for the screw shaft with a 12.5 mm screw, as in the hip set', 'Essential Orthopedics ch. 127; see the DHS page']
+      ], 'AO Principles of Fracture Management 3e; Varshney, Essential Orthopedics 2016.'),
+      facts(
+        ['For a primary reamed nail the final reamer size is the nail diameter plus the margin written in the system chart (often 1 to 1.5 mm). The chapter read here does not give that number, so check the chart of the nail you use.', 'Source to confirm: per system chart.'],
+        ['Stop reaming at first cortical chatter, not at a fixed number: ream until the reamer bites the isthmus, then size the nail.', 'Our reading of AO Principles ch. 3.3.1; source to confirm.']
+      ),
+      warn('Do not guess a reamer size from memory. Each nail system states the over-ream, the nail diameter range and the proximal reamer (for example the 15 to 17 mm proximal reamer of some femoral nails) in its own technique guide.')
     ] },
     { id: 'reduce', title: 'Reduction aids: Schanz screws, distractor, Poller screws', refs: ['aop3-3-3-1'], blocks: [
       quickFig('imp-nl-schanz-reduce', 'Temporary Schanz screws as joysticks: monocortical in the proximal fragment, bicortical in the distal, each with a universal chuck and T-handle.', NL('3.3.1-5', '228')),

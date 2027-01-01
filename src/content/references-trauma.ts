@@ -135,5 +135,9 @@ export const TRAUMA_REFS: Reference[] = [
   AO('aop3-nail-entry', 'AO Principles 3e, nail entry points', 'Section 7.1.2: Entry points for intramedullary nailing (Balogh ZJ), p. 799'),
   AO('aop3-4-9', 'AO Principles 3e, ch. 4.9', 'Chapter 4.9: Imaging and radiation hazards, pp. 481–488'),
   AO('aop3-5-3', 'AO Principles 3e, ch. 5.3', 'Chapter 5.3: Acute infection, including Table 5.3-2 (factors related to surgical site infection)'),
-  AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles')
+  AO('aop3-vol1', 'AO Principles 3e, Vol. 1', 'Volume 1: Principles'),
+  { id: 'zhang-2022-monteggia', short: 'Zhang 2022, neglected Monteggia (EFORT Open Rev)', kind: 'review', year: 2022,
+    citation: 'Zhang R, Wang X, Xu J, Kang Q, Hamdy RC. Neglected Monteggia fracture: a review. EFORT Open Rev. 2022;7(4):287\u2013295. doi:10.1530/EOR-21-0087. CC BY-NC 4.0.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9069855' },
+  { id: 'elniel-2018-open', short: 'Elniel and Giannoudis 2018, open fractures of the lower extremity (EFORT Open Rev)', kind: 'review', year: 2018,
+    citation: 'Elniel AR, Giannoudis PV. Open fractures of the lower extremity: current management and clinical outcomes. EFORT Open Rev. 2018;3(5):316\u2013325. CC BY-NC 4.0.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5994617' }
 ];
