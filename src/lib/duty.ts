@@ -44,7 +44,7 @@ export function dutyIntents(q: string): string[] {
     if (a !== null && a >= 45 && has(/\bhip\b/)) add('hip-oa-nonoperative-guide');
   }
   if (has(/\b(casualty|emergency|er|first hours?|on call)\b/) && has(/\bopen (fracture|fractures|wound)\b/)) add('trauma-open-fracture-guide');
-  if (has(/\bantibiotics?\b/) && has(/\bopen (fracture|fractures)\b/)) add('trauma-open-fracture-guide', 'antibiotic-prophylaxis-pathway');
+  if (has(/\bantibiotics?\b/) && has(/\bopen (fracture|fractures)\b/)) add('trauma-open-fracture-guide');
   if (has(/\bcompartment syndrome\b/) && !has(/\b(forearm|thigh|foot|hand|calf|buttock|gluteal|both bones|arthroscopy|shoulder)\b/)) add('trauma-compartment-guide');
   if (has(/\bwhich (implant|nail|plate|screw)\b/) && has(/\b(fracture|femur|hip|tibia|humerus|forearm|ankle|trochanteric|intertrochanteric|subtrochanteric|neck of femur)\b/)) add('trauma-implant-by-fracture-guide');
   if (has(/\b(intra ?op|intraoperative|in theatre|on the table|during)\b/) && has(/\b(reaming|reamer|calcar|cup|stem|broach)\b|\bfemur fracture\b/) && !has(/\b(tkr|knee)\b/)) add('thr-troubleshooting-guide');
