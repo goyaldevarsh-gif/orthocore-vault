@@ -331,6 +331,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-slab-low', 'Backslabs for the leg', 'Below-knee, above-knee, the Z-shape', 'trauma-slab-lower-guide'],
       ['trauma-t-orthoses', 'Orthoses and calipers: foot, AFO, KAFO, knee, hip', 'Parts, indications, which one and when', 'ortho-orthoses-guide'],
       ['trauma-t-legcasts', 'Short leg, cylinder and hip spica casts: steps', 'Padding, layers, positions, pitfalls', 'ortho-leg-casts-guide'],
+      ['trauma-t-tracextra', 'Dunlop traction and care on traction', 'Side-arm traction; child on skin traction', 'trauma-traction-extras-guide'],
       ['trauma-t-gutter', 'Ulnar gutter splint: steps', '4th and 5th metacarpal and finger fractures', 'ortho-ulnar-gutter-guide'],
       ['trauma-t-fullcast', 'Full casts and three-point moulding', 'Rolling, moulding, plaster or synthetic', 'trauma-full-cast-guide'],
       ['trauma-t-sling', 'Slings and limb elevation', 'Broad, elevation, collar and cuff, Bradford', 'trauma-sling-guide'],
