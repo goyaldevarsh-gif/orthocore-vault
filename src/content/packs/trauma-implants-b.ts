@@ -302,7 +302,7 @@ export const traumaExfixSteps = pack({
 const NL = (f: string, page: string) => AOP3_FIG('chapter 3.3.1 (Intramedullary nailing; Hessmann MH)', f, page);
 
 export const traumaNailTechnique = pack({
-  id: 'trauma-nail-technique-guide', title: 'Nailing Tools and Checks: Length, Entry, Reduction Aids, Rotation, Locking', place: 'traumaImplants', updated: '2027-01-01',
+  id: 'trauma-nail-technique-guide', title: 'Nailing Technique: Length, Entry, Reduction Aids, Rotation, Locking', place: 'traumaImplants', updated: '2027-01-01',
   summary: 'The instruments and checks of femoral and tibial nailing: measuring nail length and diameter, stab incision and entry point, reaming, Schanz screws and distractor as reduction aids, Poller screws, backstroke, and the length, axis and rotation checks before locking.',
   aliases: ['intramedullary nailing technique', 'nail length measurement', 'nail diameter', 'entry point', 'piriformis fossa', 'trochanteric entry', 'stab incision', 'suprapatellar nailing', 'retrograde femoral nail', 'reamer', 'reaming heat', 'Schanz screw reduction', 'distractor', 'femoral distractor', 'Poller screw', 'blocking screw', 'backstroke', 'distal locking first', 'lesser trochanter shape sign', 'cortical step sign', 'cable technique', 'malrotation check', 'interlocking screws', 'dynamization', 'exchange nailing'],
   badges: ['AO Principles ch. 3.3.1'],
@@ -350,7 +350,7 @@ export const traumaNailTechnique = pack({
     'Every step here is from AO Principles 3e ch. 3.3.1 (Hessmann). Instrument names in that chapter (cheese cutter, universal chuck with T-handle, large distractor) are generic; your set may call them otherwise.',
     'Reamer sizes, the number of millimetres to over-ream and nail-specific jig steps are not given in this chapter and are not shown. Nail-specific steps for the proximal femur are on the cephalomedullary nail steps page.',
     'The chapter recommends at least two distal screws and full locking in the distal tibia; it does not give a number of proximal screws for each fracture.',
-    'The complete concept of nails (working length, rigidity) is on the nails and external fixators page; this page adds tools and checks only.'
+    'The complete concept of nails (working length, rigidity) is on the nails and external fixators page; this page adds technique and checks only.'
   ],
   parts: [
     { id: 'measure', title: 'Measure the nail: length and diameter', refs: ['aop3-3-3-1'], blocks: [
@@ -552,7 +552,7 @@ export const traumaMipoGuide = pack({
         ['Distal humerus, forearm', 'Not MIPO: nerves and vessels too close', 'AO Principles ch. 3.1.3, section 5.'],
         ['Locking plate, plate shape not exact', 'Acceptable: angular stability keeps the reduction', 'AO Principles ch. 3.1.3, Fig. 3.']
       ]),
-      link('/topic/trauma-nail-technique-guide', 'Nailing tools and checks'),
+      link('/topic/trauma-nail-technique-guide', 'Nailing technique and checks'),
       link('/topic/trauma-exfix-steps-guide', 'External fixator as a reduction frame')
     ] }
   ]
