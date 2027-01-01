@@ -26,6 +26,7 @@ interface Item { to: string; label: string; icon: string }
 const TOP: Item[] = [
   { to: '/', label: 'Home', icon: 'House' },
   { to: '/duty', label: 'Duty mode', icon: 'Route' },
+  { to: '/decisions', label: 'Decision centre', icon: 'Scale' },
   { to: '/curriculum', label: 'Overview', icon: 'BookOpen' },
   { to: '/starred', label: 'Starred', icon: 'Star' },
   { to: '/workspace', label: 'Recent', icon: 'History' },
