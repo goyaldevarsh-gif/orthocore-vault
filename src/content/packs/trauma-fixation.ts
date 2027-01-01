@@ -190,7 +190,7 @@ export const traumaFixScrews = pack({
       quickFig('imp-screw-cann-herbert', 'Cannulated screws (Fig. 101) and a Herbert screw (Fig. 102).', EO_FIG(127, '101 and 102', '1960')),
       facts(
         ['A cannulated screw has a narrow hole along its whole length so it can run over a guide wire for exact placement. Usual sizes are 4 mm and 7 mm, with a 32 mm or 16 mm thread.', 'Essential Orthopedics ch. 127, p. 1959.'],
-        ['Step 1: place the threaded guide wire or wires and check them in two views. In a hip fracture the first wire goes low in the neck just above the calcar, the second against the back of the neck, the third forward and up, well apart.', 'McRae ch. 17, cannulated screw technique.'],
+        ['Step 1: place the threaded guide wire or wires and check them in two views. In a hip fracture the first wire goes low in the neck just above the calcar, the second against the posterior neck, the third forward and up, well apart.', 'McRae ch. 17, cannulated screw technique.'],
         ['Step 2: slide the measuring device over each wire to read the screw length.', 'McRae ch. 17, step 2.'],
         ['Step 3: pass a cannulated drill over the wire to open the near cortex only. The screws cut their own thread, so you need not ream the whole length.', 'McRae ch. 17, step 3: the screws are self-cutting and self-tapping.'],
         ['Step 4: insert every screw before you pull the wires out. Washers are often used. Compression comes mainly from weight-bearing.', 'McRae ch. 17, step 4.']
