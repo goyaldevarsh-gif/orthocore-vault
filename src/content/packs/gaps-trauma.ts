@@ -207,7 +207,7 @@ export const implantBySite = pack({
       table('Implant and its steps page', ['Implant', 'Steps and instruments'], [
         ['DHS or DCS', 'DHS and DCS: instruments and steps'],
         ['Cephalomedullary nail (PFN, Gamma, PFNA2, TFNA)', 'Proximal femoral nails compared; nail steps'],
-        ['Femoral or tibial nail', 'Nailing tools and checks'],
+        ['Femoral or tibial nail', 'Nailing technique and checks'],
         ['Plate', 'Plating step by step'],
         ['Plate through small incisions', 'Minimally invasive plating (MIPO)'],
         ['External fixator', 'External fixator: pins, clamps, frame and pin care'],
@@ -218,7 +218,7 @@ export const implantBySite = pack({
       link('/topic/trauma-dhs-dcs-guide', 'DHS and DCS'),
       link('/topic/trauma-pfn-compared-guide', 'Proximal femoral nails compared'),
       link('/topic/trauma-cmn-steps-guide', 'Cephalomedullary nail steps'),
-      link('/topic/trauma-nail-technique-guide', 'Nailing tools and checks'),
+      link('/topic/trauma-nail-technique-guide', 'Nailing technique and checks'),
       link('/topic/trauma-plating-steps-guide', 'Plating step by step'),
       link('/topic/trauma-mipo-guide', 'Minimally invasive plating'),
       link('/topic/trauma-exfix-steps-guide', 'External fixator'),

@@ -359,7 +359,7 @@ export const traumaPaedsFemur = pack({
         ['Classic antegrade nailing from the piriform fossa, and adult proximal femoral nails, must not be used in a growing child: avascular necrosis of the femoral head.', 'AO Principles ch. 4.4, section 7.3.2.'],
         ['Elastic nails in the forearm are removed at 6 months. Remove elastic nails only after full consolidation and recorticalisation. Refracture is a known problem, especially with external fixation.', 'AO Principles ch. 4.4, section 6.5.']
       ),
-      link('/topic/trauma-nail-technique-guide', 'Nailing tools and checks (adult)')
+      link('/topic/trauma-nail-technique-guide', 'Nailing technique and checks (adult)')
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch24', 'koval-hof6'], blocks: [
       table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
