@@ -364,7 +364,7 @@ export const traumaNailTechnique = pack({
   refs: ['aop3-3-3-1'],
   verify: [
     'Every step here is from AO Principles 3e ch. 3.3.1 (Hessmann). Instrument names in that chapter (cheese cutter, universal chuck with T-handle, large distractor) are generic; your set may call them otherwise.',
-    'The over-ream for a primary nail and the system reamer sizes are not given in this chapter; the reamer part shows only the sourced numbers (0.5 mm steps, exchange nailing 0.5 to 1.5 mm) and says per system chart for the rest. Nail-specific steps for the proximal femur are on the cephalomedullary nail steps page.',
+    'Reamer numbers are from the AO Foundation nailing handout and the AO Surgery Reference femur page (0.5 mm steps, final reamer 1 mm over the nail, start at 9 mm) and AO Principles (exchange nailing 0.5 to 1.5 mm). Proximal femoral nail reamers and other system sizes are per system chart. Nail-specific steps for the proximal femur are on the cephalomedullary nail steps page.',
     'The chapter recommends at least two distal screws and full locking in the distal tibia; it does not give a number of proximal screws for each fracture.',
     'The complete concept of nails (working length, rigidity) is on the nails and external fixators page; this page adds technique and checks only.'
   ],
@@ -390,18 +390,21 @@ export const traumaNailTechnique = pack({
       facts(['A multi-hole wire guide lets you put in a second guide wire in a corrected position. A sleeve protects the abductors from the 3.0 mm cannulated drill bit.', 'AO Principles ch. 3.3.1, section 4.2.2.']),
       link('/topic/trauma-cmn-steps-guide', 'Proximal femoral nail steps')
     ] },
-    { id: 'reamer', title: 'Reamer and nail sizes: what is fixed and what is per system', refs: ['aop3-3-3-1', 'aop3-5-3', 'aop3-6-6'], blocks: [
+    { id: 'reamer', title: 'Reamer and nail sizes: what is fixed and what is per system', refs: ['aop3-3-3-1', 'aop3-5-3', 'aop3-6-6', 'ao-sr-femur-antegrade', 'ao-imn-handout'], blocks: [
       table('Reaming: the numbers that are sourced', ['Point', 'Rule', 'Source'], [
         ['Step size', 'Ream in 0.5 mm increments with sharp, deep-fluted reamer heads: less heat and less pressure in the canal', 'AO Principles ch. 6.6.2 (femur, shaft)'],
-        ['Nail diameter', 'Read the canal with the special ruler; the reamer head also works as a probe of the canal', 'AO Principles ch. 3.3.1'],
+        ['Start', 'Reaming usually begins with a 9 mm reamer; the guide wire must be centred so the reaming is not eccentric', 'AO Surgery Reference, femur antegrade nailing'],
+        ['Final reamer', 'The last reamer head is 1 mm larger than the chosen nail diameter (example: a 10 mm nail, reamers up to 10.5 or 11 mm)', 'AO Foundation intramedullary nailing handout; AO Surgery Reference'],
+        ['Stop rule', 'Stop at chatter from cancellous bone: the inner cortex has been reached. Tight fit before the planned size: use a smaller nail; re-ream another 0.5 mm rather than forcing the nail', 'AO Surgery Reference'],
+        ['Nail diameter', 'Read the canal with the special ruler at the mid femur, the narrowest part; the reamer head also works as a probe of the canal', 'AO Principles ch. 3.3.1; AO Surgery Reference'],
         ['Exchange nailing (infected or non-union nail)', 'Ream to 0.5 to 1.5 mm larger than the nail that was removed, or until cortical contact', 'AO Principles ch. 5.3 (infection)'],
         ['DHS lag screw reamer', 'Triple reamer: 8 mm for the pilot and 12.6 mm for the screw shaft with a 12.5 mm screw, as in the hip set', 'Essential Orthopedics ch. 127; see the DHS page']
       ], 'AO Principles of Fracture Management 3e; Varshney, Essential Orthopedics 2016.'),
       facts(
-        ['For a primary reamed nail the final reamer size is the nail diameter plus the margin written in the system chart (often 1 to 1.5 mm). The chapter read here does not give that number, so check the chart of the nail you use.', 'Source to confirm: per system chart.'],
-        ['Stop reaming at first cortical chatter, not at a fixed number: ream until the reamer bites the isthmus, then size the nail.', 'Our reading of AO Principles ch. 3.3.1; source to confirm.']
+        ['Rule for a primary reamed nail: go up in 0.5 mm steps to 1 mm over the nail diameter, and stop at cortical chatter if that comes first.', 'AO Foundation nailing handout; AO Surgery Reference.'],
+        ['Narrow canals (9 mm or less at mid shaft) heat up more: go slowly, leave time between steps, use sharp reamers.', 'AO Surgery Reference.']
       ),
-      warn('Do not guess a reamer size from memory. Each nail system states the over-ream, the nail diameter range and the proximal reamer (for example the 15 to 17 mm proximal reamer of some femoral nails) in its own technique guide.')
+      warn('The 1 mm rule is the AO general teaching. Each nail system states its own over-ream, nail range and proximal reamer in its technique guide: check it for the nail you use.')
     ] },
     { id: 'reduce', title: 'Reduction aids: Schanz screws, distractor, Poller screws', refs: ['aop3-3-3-1'], blocks: [
       quickFig('imp-nl-schanz-reduce', 'Temporary Schanz screws as joysticks: monocortical in the proximal fragment, bicortical in the distal, each with a universal chuck and T-handle.', NL('3.3.1-5', '228')),

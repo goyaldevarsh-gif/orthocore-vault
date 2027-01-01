@@ -68,4 +68,12 @@ export const REHAB_REFS: Reference[] = [
     citation: 'Physiotherapy Department, West Suffolk NHS Foundation Trust. Managing stairs and steps: non-weight bearing (NWB). Leaflet 5300-3, issued 28/9/2021.', url: 'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/5300-2ManagingStairsandStepsNonWeightBearing.pdf' },
   { id: 'nch-crutch', short: 'Nationwide Children\u2019s, crutch walking', kind: 'guideline', year: 2024,
     citation: 'Nationwide Children\u2019s Hospital. Helping Hands: crutch walking (patient education).', url: 'https://www.nationwidechildrens.org/family-resources-education/health-wellness-and-safety-resources/helping-hands/crutch-walking' },
+  { id: 'newington-2022-cts', short: 'Newington 2022, UK Delphi after carpal tunnel release (Hand Ther)', kind: 'consensus', year: 2022,
+    citation: 'Newington L, Madan I, Sandford F. Driving, work, wound care and rehabilitation after carpal tunnel release: consensus recommendations from a UK Delphi study. Hand Ther. 2022;27(3):71\u201382. doi:10.1177/17589983221113870. CC BY-NC 4.0.', url: 'https://journals.sagepub.com/doi/10.1177/17589983221113870' },
+  { id: 'zollinger-2007-vitc', short: 'Zollinger 2007, vitamin C dose-response after wrist fracture (JBJS Am)', kind: 'trial', year: 2007,
+    citation: 'Zollinger PE, Tuinebreijer WE, Breederveld RS, Kreis RW. Can vitamin C prevent complex regional pain syndrome in patients with wrist fractures? A randomized, controlled, multicenter dose-response study. J Bone Joint Surg Am. 2007;89:1424\u20131431. As summarised by Stevermer and Ewigman, J Fam Pract 2008;57(2):86\u201389.', url: 'https://pubmed.ncbi.nlm.nih.gov/17606778/' },
+  { id: 'aim-2017-vitc', short: 'Aim 2017, vitamin C and CRPS after wrist fracture, meta-analysis', kind: 'review', year: 2017,
+    citation: 'Aim F, Klouche S, Frison A, Bauer T, Hardy P. Efficacy of vitamin C in preventing complex regional pain syndrome after wrist fracture: a systematic review and meta-analysis. Orthop Traumatol Surg Res. 2017;103:465\u2013470.' },
+  { id: 'alderhey-pwb', short: 'Alder Hey leaflet PIAG 385, crutches, partial weight-bearing', kind: 'guideline', year: 2025,
+    citation: 'Alder Hey Children\u2019s NHS Foundation Trust. Crutch guidance for patients who are partial weight bearing (PWB). Leaflet PIAG 385, page reviewed 19/08/2025.', url: 'https://www.alderhey.nhs.uk/conditions/patient-information-leaflets/crutch-guidance-for-patients-who-are-partial-weight-bearing-pwb/' },
 ];
