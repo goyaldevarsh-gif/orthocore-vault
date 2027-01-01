@@ -227,7 +227,7 @@ export const traumaExfixSteps = pack({
       )
     ], more: [
       fig('imp-xf-safe-femur', 'Safe zones for pins in the femur, with the cross-sections at two levels.', XF('3.3.3-2a', '257')),
-      link('/topic/trauma-tibia-guide', 'Tibia')
+      link('/topic/trauma-tibial-shaft-guide', 'Tibial shaft')
     ] },
     { id: 'frame', title: 'Build the frame: stiffness and types', refs: ['aop3-3-3-3'], blocks: [
       quickFig('imp-xf-stiffness', 'Constructions of a tubular fixator, from the least to the most stable: (a) single tube; (b) modular with three tubes; (c) double tube; (d) biplanar delta frame; (e) bilateral frame, now seldom used.', XF('3.3.3-1a–e', '255')),
@@ -293,6 +293,134 @@ export const traumaExfixSteps = pack({
       ]),
       link('/topic/trauma-fixation-nails-guide', 'Nails, external fixators and tension band wiring'),
       link('/topic/trauma-pins-wires-guide', 'Which pin or wire')
+    ] }
+  ]
+});
+
+/* ------------------------------------------------------------------ Nailing: length, entry, reduction aids, checks, locking */
+const NL = (f: string, page: string) => AOP3_FIG('chapter 3.3.1 (Intramedullary nailing; Hessmann MH)', f, page);
+
+export const traumaNailTechnique = pack({
+  id: 'trauma-nail-technique-guide', title: 'Nailing Tools and Checks: Length, Entry, Reduction Aids, Rotation, Locking', place: 'traumaImplants', updated: '2027-01-01',
+  summary: 'The instruments and checks of femoral and tibial nailing: measuring nail length and diameter, stab incision and entry point, reaming, Schanz screws and distractor as reduction aids, Poller screws, backstroke, and the length, axis and rotation checks before locking.',
+  aliases: ['intramedullary nailing technique', 'nail length measurement', 'nail diameter', 'entry point', 'piriformis fossa', 'trochanteric entry', 'stab incision', 'suprapatellar nailing', 'retrograde femoral nail', 'reamer', 'reaming heat', 'Schanz screw reduction', 'distractor', 'femoral distractor', 'Poller screw', 'blocking screw', 'backstroke', 'distal locking first', 'lesser trochanter shape sign', 'cortical step sign', 'cable technique', 'malrotation check', 'interlocking screws', 'dynamization', 'exchange nailing'],
+  badges: ['AO Principles ch. 3.3.1'],
+  basis: 'AO Principles of Fracture Management 3e, ch. 3.3.1 (Intramedullary nailing; Hessmann MH): nail selection, insertion technique, reduction, alignment control, locking',
+  tagline: 'A nail only gives what the entry point, the reduction and the checks allow. Measure with the image, open the bone in line with the canal, reduce with Schanz screws or a distractor, lock distally first, then check length, axis and rotation before proximal locking.',
+  stats: [
+    ['Ruler parallel', 'Nail length: ruler parallel to the bone, C-arm centred', 'op', 'AO Principles ch. 3.3.1, Fig. 1: a tilted ruler reads too long, an off-centre C-arm reads too short.'],
+    ['3 to 5 cm', 'Femoral stab incision, about 10 cm above the trochanter tip', 'info', 'AO Principles ch. 3.3.1, section 4.2.2.'],
+    ['2 or more', 'Distal locking screws', 'op', 'AO Principles ch. 3.3.1: at least two distal screws, because one allows toggling.'],
+    ['Distal first', 'Lock distally first in type C and spiral fractures', 'info', 'AO Principles ch. 3.3.1, section 4.3.5.']
+  ],
+  look: [
+    'Where is the fracture: diaphysis (simple reduction) or metaphysis (malalignment risk, plan Poller screws)?',
+    ['Which entry point does this nail design need: piriformis or trochanteric fossa, tip of the greater trochanter, or lateral to it?', 'AO Principles ch. 3.3.1, Fig. 4.'],
+    'Store the opposite lesser trochanter view before you start, so you can check rotation later.'
+  ],
+  act: [
+    ['Look at the entry point on AP and lateral images before you open the bone.', 'AO Principles ch. 3.3.1, section 4.2.2.'],
+    ['Reduce with Schanz screws, a distractor or Poller screws; then lock distally.', 'AO Principles ch. 3.3.1, section 4.3.'],
+    ['Check length, axis and rotation before the proximal screws.', 'AO Principles ch. 3.3.1, section 4.3.5.']
+  ],
+  flags: [
+    ['A poor entry point gives malalignment and can cause a fracture during insertion: too posterior loses reduction, too anterior bursts the proximal femur.', 'AO Principles ch. 3.3.1, section 4.2.2.'],
+    ['Blunt reamers, small flutes and heavy force raise pressure and temperature in the canal.', 'AO Principles ch. 3.3.1, section 4.2.6.']
+  ],
+  numbers: ['Ruler parallel to the shaft', 'Two or more distal screws', 'Reamer: sharp, light force'],
+  key: [
+    ['Nail length can be measured on the image with a radiolucent ruler, or by marking landmarks on the skin. Femur: tip of the greater trochanter to the lateral knee joint space or the top of the patella. Tibia: medial and lateral knee joint spaces to the front of the ankle joint with the foot dorsiflexed.', 'AO Principles ch. 3.3.1, section 4.1.'],
+    ['Nail diameter can be read with a special ruler. The reamer head can also be used as a probe for the canal diameter.', 'AO Principles ch. 3.3.1.'],
+    ['Locking is strongly advised in reamed nailing and mandatory in unreamed nailing, because unreamed nails are thinner. Stable patterns can be dynamically locked: axial compression, no rotation.', 'AO Principles ch. 3.3.1, section 4.4.1.']
+  ],
+  glance: [
+    cards('Reduction aids', ['Wrench', 'Schanz screws', 'Close to the fracture; monocortical in the proximal fragment', 'info'], ['MoveHorizontal', 'Distractor', 'For shortening in delayed nailing', 'op'], ['Target', 'Poller screw', 'Perpendicular to the direction the nail could drift', 'info'], ['Hand', 'Hands, forceps', 'Tibia: hands and pointed forceps first', 'info']),
+    sequence('Nailing, in order', 'Measure length and diameter', 'Stab incision and entry point', 'Reduce', 'Ream and pass the nail', 'Lock distally', 'Check length, axis, rotation', 'Proximal locking'),
+    dodont(['Check the entry point on two views', 'Lock distally first in C and spiral fractures', 'Check rotation against the stored good side'], ['Open the bone before you see the entry point', 'Accept a nail that sticks out because it was too long', 'Lock proximally before checking rotation'])
+  ],
+  mistakes: [
+    ['Measuring nail length with a tilted ruler or an off-centre C-arm', 'A tilted ruler reads too long; an eccentric C-arm reads too short.', 'Centre the C-arm, keep the ruler parallel to the bone (AO Principles ch. 3.3.1, Fig. 1).'],
+    ['Aiming the tibial opening at the crest', 'The tibia is triangular: the entry should be medial to the crest, slightly lateral from the midline in the AP view.', 'Follow the entry portal in Fig. 3 (AO Principles ch. 3.3.1).'],
+    ['Nailing a metaphyseal fracture with nothing to stop the nail drifting', 'A wide canal and muscle pull let the nail move sideways along the interlocking screws.', 'Put a Poller screw before the nail goes in, perpendicular to the direction of drift (AO Principles ch. 3.3.1, Fig. 7).']
+  ],
+  from: 'AO Principles of Fracture Management 3e, ch. 3.3.1.',
+  refs: ['aop3-3-3-1'],
+  verify: [
+    'Every step here is from AO Principles 3e ch. 3.3.1 (Hessmann). Instrument names in that chapter (cheese cutter, universal chuck with T-handle, large distractor) are generic; your set may call them otherwise.',
+    'Reamer sizes, the number of millimetres to over-ream and nail-specific jig steps are not given in this chapter and are not shown. Nail-specific steps for the proximal femur are on the cephalomedullary nail steps page.',
+    'The chapter recommends at least two distal screws and full locking in the distal tibia; it does not give a number of proximal screws for each fracture.',
+    'The complete concept of nails (working length, rigidity) is on the nails and external fixators page; this page adds tools and checks only.'
+  ],
+  parts: [
+    { id: 'measure', title: 'Measure the nail: length and diameter', refs: ['aop3-3-3-1'], blocks: [
+      quickFig('imp-nl-length', 'Nail length with the image intensifier. (a) Correct: ruler parallel to the femur, C-arm centred. (b) Error: a tilted ruler measures too long. (c) Error: an off-centre C-arm measures too short.', NL('3.3.1-1a–c', '224')),
+      facts(
+        ['Centre the proximal and distal ends of the bone in the beam and put the ruler parallel to the shaft to limit projection error.', 'AO Principles ch. 3.3.1, section 4.1.'],
+        ['Skin method: draw the landmarks on the skin with a sterile pen and measure. Femur: tip of the greater trochanter (palpated) to the lateral knee joint space or the top of the patella. Tibia: both knee joint spaces to the front of the ankle, foot dorsiflexed.', 'AO Principles ch. 3.3.1.'],
+        ['Nail diameter: use the special ruler. The reamer head also works as a probe of the canal.', 'AO Principles ch. 3.3.1.']
+      )
+    ] },
+    { id: 'entry', title: 'Stab incision and entry point', refs: ['aop3-3-3-1'], blocks: [
+      quickFig('imp-nl-femur-entry', 'Entry points for different nails: red, piriformis or trochanteric fossa; blue, tip of the greater trochanter; green, lateral to the greater trochanter.', NL('3.3.1-4a–c', '226')),
+      facts(
+        ['Femur, antegrade: flex and adduct the hip to reach the trochanter. Make a 3 to 5 cm stab incision about 10 cm proximal to the tip, in line with the femoral curve. Do not put it too far back: abductor weakness has been recorded.', 'AO Principles ch. 3.3.1, section 4.2.2.'],
+        ['Femur, retrograde: knee flexed about 30°. A guide wire is lined up on the canal midline on the image; the wire goes just medial to the patellar ligament. Lateral view: keep in front of the origin of the posterior cruciate, using the Blumensaat line.', 'AO Principles ch. 3.3.1, section 4.2.3.'],
+        ['Tibia: 15 to 20 mm incision from the lower pole of the patella, through or just medial to the patellar tendon. A 4.0 mm guide wire on a T-handle chuck goes in the direction of the canal. Suprapatellar: nail in semi-extension, easier in proximal and segmental fractures.', 'AO Principles ch. 3.3.1, section 4.2.4.'],
+        ['Use a soft protection sleeve when passing instruments through the knee joint.', 'AO Principles ch. 3.3.1, section 4.2.4.']
+      )
+    ], more: [
+      fig('imp-nl-tibia-entry', 'Tibial nailing approach: the skin incision (1) in line with the nail path; the opening is medial to the anterior tibial crest (2), at the centre of the canal (3).', NL('3.3.1-3a–c', '225')),
+      facts(['A multi-hole wire guide lets you put in a second guide wire in a corrected position. A sleeve protects the abductors from the 3.0 mm cannulated drill bit.', 'AO Principles ch. 3.3.1, section 4.2.2.']),
+      link('/topic/trauma-cmn-steps-guide', 'Proximal femoral nail steps')
+    ] },
+    { id: 'reduce', title: 'Reduction aids: Schanz screws, distractor, Poller screws', refs: ['aop3-3-3-1'], blocks: [
+      quickFig('imp-nl-schanz-reduce', 'Temporary Schanz screws as joysticks: monocortical in the proximal fragment, bicortical in the distal, each with a universal chuck and T-handle.', NL('3.3.1-5', '228')),
+      facts(
+        ['Femoral fractures are harder to reduce than tibial: thicker soft tissue, stronger deforming muscles, hidden entry point, and an iliotibial tract that shortens the leg if it is adducted.', 'AO Principles ch. 3.3.1, section 4.3.1.'],
+        ['Tibia: hands are the gentlest tool. Pointed reduction forceps can be used percutaneously.', 'AO Principles ch. 3.3.1, section 4.3.2.'],
+        ['Schanz screws: as close to the fracture as possible; monocortical in the proximal fragment so they do not block the nail; use a universal chuck with T-handle.', 'AO Principles ch. 3.3.1, section 4.3.3.'],
+        ['Delayed nailing with shortening: a large distractor, or a tube-to-tube fixator with a distraction tool. A single Schanz screw bends and rotates under strain.', 'AO Principles ch. 3.3.1, section 4.3.3.']
+      )
+    ], more: [
+      fig('imp-nl-distractor', 'The large distractor. (a) The AP Schanz screw just above the lesser trochanter, medial to the canal. (b) Both screws lateral: the distractor must come off before the nail is fully in.', NL('3.3.1-6a–b', '229')),
+      fig('imp-nl-poller', 'Poller (blocking) screws: placed perpendicular to the direction the nail could drift, they prevent malalignment and add stiffness.', NL('3.3.1-7a–d', '230')),
+      fig('imp-nl-poller-revision', 'A Poller screw used to block an old nail path in a malunited tibia, so the new nail takes the new path.', NL('3.3.1-8a–d', '231')),
+      facts(
+        ['Poller screws narrow the metaphyseal canal, push the nail to the centre and add stiffness. Place the screw perpendicular to the direction in which the nail could displace.', 'AO Principles ch. 3.3.1, section 4.3.3.'],
+        ['Use them in oblique metaphyseal fractures (shear becomes compression) and in revisions where the new nail would slip into the old path.', 'AO Principles ch. 3.3.1.']
+      ),
+      link('/topic/trauma-fixation-nails-guide', 'Blocking screws: the concept')
+    ] },
+    { id: 'lock', title: 'Lock, then check length, axis and rotation', refs: ['aop3-3-3-1'], blocks: [
+      quickFig('imp-nl-backstroke', 'Backstroke technique. (a, b) Nail insertion distracts the fracture. (c) Lock distally first. (d) Gentle backstrokes under the image until the fragments meet. (e) Then proximal locking.', NL('3.3.1-9a–e', '232')),
+      how(['Lock the distal end first (type C, spiral A1 and distal metaphyseal fractures)'], ['Backstroke with the sliding hammer to close any distraction, under the image'], ['Check length against the opposite side (femoral head to lateral condyle, clip marked)'], ['Check the coronal axis with the cable technique'], ['Check rotation with the lesser trochanter shape sign against the stored good side'], ['Lock proximally, static or dynamic as the pattern needs']),
+      facts(
+        ['Lock at least two screws distally, because a single screw toggles and the nail can drift into malalignment. Fatigue strength rises with screw diameter and number, and distal screws are the weakest part of the construct.', 'AO Principles ch. 3.3.1, section 4.4.1.'],
+        ['Dynamize by removing static screws from a round hole while a screw in an oval hole holds alignment and rotation. In the femur this is rarely advised except in transverse fractures.', 'AO Principles ch. 3.3.1, section 4.4.2.']
+      )
+    ], more: [
+      fig('imp-nl-length-check', 'Control of length after distal locking with the sliding hammer and insertion instruments in place.', NL('3.3.1-10', '233')),
+      fig('imp-nl-cable', 'Cable technique for coronal alignment: mark the centre of the femoral head and of the ankle, span a cable between them, and on the knee image it should pass slightly medial to the joint centre.', NL('3.3.1-11', '234')),
+      fig('imp-nl-lesser-troch', 'Lesser trochanter shape sign. Store the good side (a), rotate the proximal fragment until it matches (b). External malrotation makes the trochanter smaller (c); internal malrotation makes it larger (d).', NL('3.3.1-12a–d', '235')),
+      fig('imp-nl-malrotation', 'Cortical step sign (a) and diameter difference sign (b). Less reliable than the lesser trochanter sign.', NL('3.3.1-13a–b', '236')),
+      facts(
+        ['Rotation: check after temporary locking with the insertion handle removed. Tibia: knee flexed, foot dorsiflexed, and compare the range of foot rotation as well as foot position. Drape both limbs.', 'AO Principles ch. 3.3.1, section 4.3.5.'],
+        ['Preoperatively establish rotation of the intact limb with hip and knee flexed to 90°.', 'AO Principles ch. 3.3.1.']
+      )
+    ] },
+    { id: 'choose', title: 'Which one, and when', refs: ['aop3-3-3-1'], blocks: [
+      ifthen('Which tool or step?', [
+        ['Fresh tibial fracture, simple pattern', 'Hands and pointed forceps, manual reduction during nail passage', 'AO Principles ch. 3.3.1, section 4.3.2.'],
+        ['Femoral fracture, hard to hold length', 'Temporary Schanz screws with T-handle chucks', 'AO Principles ch. 3.3.1, section 4.3.3.'],
+        ['Delayed nailing with shortening', 'Large distractor or a tube-to-tube fixator with a distraction tool', 'AO Principles ch. 3.3.1, section 4.3.3.'],
+        ['Metaphyseal fracture, wide canal', 'Poller screws before nail insertion', 'AO Principles ch. 3.3.1, Fig. 7.'],
+        ['Malunion, new nail follows the old path', 'Poller screw to block the old path', 'AO Principles ch. 3.3.1, Fig. 8.'],
+        ['Nail opens the fracture gap on insertion', 'Lock distally, then backstroke', 'AO Principles ch. 3.3.1, Fig. 9.'],
+        ['Need to check rotation of a femur', 'Lesser trochanter shape sign against the stored good side', 'AO Principles ch. 3.3.1, Fig. 12.'],
+        ['Need to check the coronal axis', 'Cable from femoral head centre to ankle centre', 'AO Principles ch. 3.3.1, Fig. 11.']
+      ]),
+      link('/topic/trauma-fixation-nails-guide', 'Nail concepts: rigidity, working length, reaming'),
+      link('/topic/trauma-fracture-instruments-guide', 'Mallet, impactor, guide wire handle')
     ] }
   ]
 });
