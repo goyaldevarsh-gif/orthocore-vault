@@ -521,19 +521,19 @@ export const paedsDdh = pack({
 /* ------------------------------------------------------------------ COXA VARA */
 export const paedsCoxaVara = pack({
   id: 'paeds-coxa-vara-guide', title: 'Coxa Vara in a Child: Infantile, Acquired, When to Osteotomise', place: 'paedsHipGrowth', updated: '2026-12-31',
-  summary: 'The child’s hip with a low neck-shaft angle: infantile (developmental) coxa vara, congenital short femur, and acquired causes (after a fracture, slip, Perthes, rickets, dysplasia). The Hilgenreiner physeal angle, the Fairbank triangle, who to watch and who needs a valgus osteotomy. With pictures',
-  aliases: ['coxa vara', 'infantile coxa vara', 'developmental coxa vara', 'congenital coxa vara', 'Fairbank triangle', 'Fairbank fragment', 'Hilgenreiner physeal angle', 'HPA', 'neck shaft angle low', 'valgus osteotomy', 'Pauwels Y osteotomy', 'Langenskiold osteotomy', 'subtrochanteric valgus osteotomy', 'trochanteric overgrowth', 'Trendelenburg gait child', 'hip abductor lurch', 'short femur', 'PFFD', 'post-traumatic coxa vara', 'bakri hip', 'toddler limp trendelenburg', 'coxa vara kya hai'],
+  summary: 'The child’s hip with a low neck-shaft angle: infantile (developmental) coxa vara, congenital short femur, and acquired causes (after a fracture, slip, Perthes, rickets, dysplasia). The physeal angle, the Fairbank triangle, who to watch and who needs a valgus osteotomy. With pictures',
+  aliases: ['coxa vara', 'infantile coxa vara', 'developmental coxa vara', 'congenital coxa vara', 'Fairbank triangle', 'Fairbank fragment', 'physeal angle coxa vara', 'neck shaft angle low', 'valgus osteotomy', 'Pauwels Y osteotomy', 'Langenskiold osteotomy', 'subtrochanteric valgus osteotomy', 'trochanteric overgrowth', 'Trendelenburg gait child', 'hip abductor lurch', 'short femur', 'PFFD', 'post-traumatic coxa vara', 'bakri hip', 'toddler limp trendelenburg', 'coxa vara kya hai'],
   badges: ['Essential Orthopedics ch. 29', 'Staying Out of Trouble 2e ch. 9', 'Apley 10e ch. 8'],
   basis: 'Varshney, Essential Orthopedics ch. 29, pp. 698 to 700 · Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 9 (femoral neck fracture, Herman) · Apley and Solomon 10e ch. 8 (skeletal dysplasias)',
-  tagline: 'A low neck-shaft angle with a limp. Measure the Hilgenreiner physeal angle: under 45° watch, over 60° or a neck-shaft angle under 90° with a limp, operate with a valgus (and derotation) osteotomy.',
+  tagline: 'A low neck-shaft angle with a limp. Measure the physeal angle: under 45° watch, over 60° or a neck-shaft angle under 90° with a limp, operate with a valgus (and derotation) osteotomy.',
   stats: [
     ['1 in 25 000', 'Live births with infantile coxa vara; 30% to 50% are bilateral', 'info', 'Essential Orthopedics ch. 29.'],
-    ['Over 60°', 'Hilgenreiner physeal angle at which surgery is advised (normal is 25° or less)', 'warn', 'Essential Orthopedics ch. 29, p. 699.'],
+    ['Over 60°', 'physeal angle at which surgery is advised (normal is 25° or less)', 'warn', 'Essential Orthopedics ch. 29, p. 699.'],
     ['150° to 160°', 'Neck-shaft angle to aim for with the osteotomy (overcorrect)', 'op', 'Essential Orthopedics ch. 29, p. 700.']
   ],
   look: [
     ['Toddler with a painless, progressive Trendelenburg gait, a short leg, a prominent greater trochanter and less abduction and internal rotation. Ask: fracture, slip, Perthes, infection, rickets?', 'Essential Orthopedics ch. 29.'],
-    ['AP pelvis: neck-shaft angle, Hilgenreiner physeal angle (HPA), and the inverted-Y Fairbank triangle in the lower neck.', 'Essential Orthopedics ch. 29.'],
+    ['AP pelvis: neck-shaft angle, physeal angle (HPA), and the inverted-Y Fairbank triangle in the lower neck.', 'Essential Orthopedics ch. 29.'],
     ['Bilateral? Look for a dysplasia (short stature, bowing, cleidocranial, metaphyseal) before you call it infantile.', 'Apley ch. 8.']
   ],
   act: [
@@ -578,7 +578,7 @@ export const paedsCoxaVara = pack({
         ['Why it progresses: poor endochondral ossification in the neck, so the dystrophic bone fatigues under load; a vertical physis then takes shear, which makes the angle worse (Pylkkanen).', 'Essential Orthopedics ch. 29.'],
         ['Signs: progressive Trendelenburg gait (the abductors work from a short lever), less abduction and internal rotation, a flexion contracture, lordosis, a short leg if one side, and a prominent trochanter.', 'Essential Orthopedics ch. 29.'],
         ['X-ray: low neck-shaft angle, a vertical physis, and an inverted radiolucent Y in the lower neck: the Fairbank triangle (fragment). Reduced anteversion or retroversion, coxa breva and mild acetabular dysplasia.', 'Essential Orthopedics ch. 29.'],
-        ['Hilgenreiner physeal angle: the angle between the capital physis line and the Hilgenreiner line. Normal 25° or less; in developmental coxa vara usually 40° to 70°.', 'Essential Orthopedics ch. 29.'],
+        ['physeal angle (HPA): the angle between the capital physis line and the horizontal line through the triradiate cartilages. Normal 25° or less; in developmental coxa vara usually 40° to 70°.', 'Essential Orthopedics ch. 29.'],
         ['Natural history: if untreated, early arthritis, especially when the HPA is over 60°. Under 45° it often heals; in between it varies.', 'Essential Orthopedics ch. 29.']
       )
     ] },
@@ -626,7 +626,7 @@ export const paedsCoxaVara = pack({
   verify: [
     'The cut-offs (HPA 45° and 60°; neck-shaft 90° and 110°) come from one book, Essential Orthopedics ch. 29. Staying Out of Trouble gives different figures for the post-fracture hip (watch to 120°; consider osteotomy under 110° after age 8 with a lurch for 2 years). We show both, by source.',
     'Staying Out of Trouble ch. 9 (fractures) was read only for coxa vara after a neck fracture. Apley ch. 8 was read only for the dysplasias that cause coxa vara.',
-    'The Hilgenreiner physeal angle is the one used in the book; other papers use the Hilgenreiner epiphyseal angle. No other measurement was opened.'
+    'The physeal angle (HPA) is the one used in the book; other papers use the epiphyseal angle. No other measurement was opened.'
   ]
 });
 
