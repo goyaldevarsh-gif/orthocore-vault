@@ -3,7 +3,7 @@ import { CAMPBELL_FIG as CAMPBELL, INSALL_FIG as INSALL, SCOTT_FIG as SCOTT } fr
 
 export const tkaApproaches: Topic = {
   id: 'tka-approaches',
-  title: 'Surgical Approaches for TKA',
+  title: 'Surgical Approaches for TKR',
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',

@@ -3,7 +3,8 @@ import { RELATED, topicsUsingCalc } from './related';
 import { CALC_MAP } from './calculators';
 import { INJURY_MAP } from './immobilisation';
 import { PATHWAY_MAP } from './pathways';
-import { TOPIC_MAP } from './index';
+import { TOPIC_MAP, isVisibleTopic } from './index';
+import { OVERLAPS } from './overlaps';
 
 describe('related links', () => {
   it('only point at things that exist', () => {
@@ -17,5 +18,18 @@ describe('related links', () => {
   });
   it('reverse lookup works', () => {
     expect(topicsUsingCalc('gustilo')).toContain('open-fracture-management');
+  });
+  it('overlap groups use real, visible pages and stay small', () => {
+    for (const g of OVERLAPS) {
+      expect(new Set(g.ids).size, g.name).toBe(g.ids.length);
+      expect(g.ids.length, g.name).toBeGreaterThanOrEqual(2);
+      expect(g.ids.length, g.name).toBeLessThanOrEqual(6);
+      g.ids.forEach((i) => { expect(TOPIC_MAP[i]?.status, i).toBe('full'); expect(isVisibleTopic(i), i).toBe(true); });
+    }
+  });
+  it('every page in a group links to the others in it', () => {
+    for (const g of OVERLAPS) for (const a of g.ids) for (const b of g.ids) {
+      if (a !== b) expect(RELATED[a]?.topic, `${a} -> ${b}`).toContain(b);
+    }
   });
 });
