@@ -248,6 +248,16 @@ export const REFERENCES: Reference[] = [
     url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/femoral-shaft/basic-technique/basic-technique-spica-casting'
   },
   {
+    id: 'stellenbosch-traction-dunlop', short: 'Stellenbosch: Dunlop traction', kind: 'reference', year: 2026,
+    citation: 'Stellenbosch University Orthopaedics. Traction: Dunlop traction. Page opened 1 Jan 2027.',
+    url: 'https://www0.sun.ac.za/ortho/webct-ortho/general/trac/trac-4.html'
+  },
+  {
+    id: 'rch-skin-traction', short: 'RCH Melbourne: skin traction', kind: 'guideline', year: 2022,
+    citation: 'Royal Children\'s Hospital Melbourne. Clinical Practice Guideline: Skin traction (nursing). Updated Dec 2022, opened 1 Jan 2027.',
+    url: 'https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/skin_traction/'
+  },
+  {
     id: 'merck-ulnar-gutter', short: 'MSD Manual: ulnar gutter splint', kind: 'reference', year: 2026,
     citation: 'MSD Manual Professional Edition. How to apply an ulnar gutter splint. Page opened 31 Dec 2026.',
     url: 'https://www.merckmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint'
