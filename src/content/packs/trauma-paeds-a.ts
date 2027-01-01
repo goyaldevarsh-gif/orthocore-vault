@@ -319,6 +319,8 @@ export const traumaPaedsElbowOther = pack({
   verify: ['ATLS is not among our sources.', 'McRae ch. 24 and Handbook of Fractures 6e ch. 44 were used. The Handbook defines medial epicondyle operative displacement as over 5 mm; McRae does not give a number. Both sources are shown where they differ.', 'Rockwood and Wilkins children 9e ch. 16 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'lateral', title: 'Lateral condyle', refs: ['mcrae4-c24', 'koval-hof6'], blocks: [
+      fig('tr-pe-lat', 'Physeal fractures of the lateral condyle: Milch type I (equivalent to Salter-Harris IV) and type II; the lateral ridge of the trochlea is the landmark (Handbook Fig. 44.4).', KOVAL_CH(44, 'Pediatric Elbow')),
+      fig('tr-pe-ossif', 'Ossification and fusion of the distal humerus centres: capitellum 6 months to 2 years, radial head 4, medial epicondyle 6 to 7, trochlea 8, olecranon 8 to 10, lateral epicondyle 12 years (Handbook Fig. 44.1).', KOVAL_CH(44, 'Pediatric Elbow')),
       quickFig('tr-pd-weiss', 'Weiss classification of lateral condylar fractures, types 1 to 3.', U('24.11', '584')),
       ifthen('Treatment', [
         ['Under 2 mm on AP, lateral and oblique films', 'Above-elbow cast 3 to 4 weeks; weekly films; clinic within 5 days', 'McRae ch. 24.'],
