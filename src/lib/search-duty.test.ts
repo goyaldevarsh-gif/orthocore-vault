@@ -4,7 +4,10 @@ import { search } from './search';
 /** Duty-style questions a resident types on call, in the ward or in OPD. The right page must be in the top 3. */
 const CASES: [string, RegExp][] = [
   ['what to do in casualty for open fracture', /Open Fracture: The First Hours/],
-  ['pre op orders for hip fracture', /Hip Fracture|Before Fracture Surgery|Pre-?op Orders/],
+  ['pre op orders for hip fracture', /Before Fracture Surgery: Pre-op Orders/],
+  ['post op orders after TKR', /Post-op Orders After TKR and THR/],
+  ['post op orders after THR', /Post-op Orders After TKR and THR/],
+  ['discharge advice after TKR', /Post-op Orders After TKR and THR|Ready to go home/],
   ['post op orders after hip fracture surgery', /After Fracture Surgery: Orders/],
   ['ward round checklist', /Ward round: preparation/],
   ['fever after tkr day 3', /TKR Complications|Fever/],
@@ -19,7 +22,7 @@ const CASES: [string, RegExp][] = [
   ['how to read pelvis xray', /Pelvis|Hip X-ray/],
   ['knee pain in 60 year old', /The Painful Knee: Approach|Knee OA|Knee Osteoarthritis|TKR: When to Operate/],
   ['child limping', /Child with a Deformity or a Limp|Child’s Hip/],
-  ['discharge advice after thr', /Ready to go home|THR|Rehabilitation/],
+  ['discharge advice after thr', /Post-op Orders After TKR and THR|Ready to go home/],
   ['when to do DAIR', /DAIR/],
   ['back pain red flags', /Low Back Pain|Cauda Equina|red flags/i],
   ['pre operative planning for thr', /Pre-operative THR planning|Templating/],

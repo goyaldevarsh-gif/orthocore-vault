@@ -90,6 +90,7 @@ export const QUESTIONS: Question[] = [
     p('thr-complications-guide', 'Hip replacement complications, day by day', 'calendar'),
     p('instability-dislocation-guide', 'Dislocated or unstable replacement'),
     p('pji-treatment-guide', 'Infected replacement: keep, change or two steps', 'choose'),
+    p('arthroplasty-periprosthetic-fractures-guide', 'Fracture around a replacement: classify and choose'),
     p('painful-arthroplasty-guide', 'Painful replacement: find the cause'),
     p('stiffness-extensor-guide', 'Stiff knee or extensor problem')
   ] }
