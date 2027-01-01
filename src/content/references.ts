@@ -258,6 +258,11 @@ export const REFERENCES: Reference[] = [
     url: 'https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/skin_traction/'
   },
   {
+    id: 'clinical-draft-1jan', short: 'Clinical knowledge draft (1 Jan 2027)', kind: 'reference', year: 2027,
+    citation: 'General orthopaedic clinical knowledge, written 1 Jan 2027 where no opened source gave steps. Unverified draft, source to confirm. Not a guideline.',
+    url: 'https://goyaldevarsh-gif.github.io/orthocore-vault/'
+  },
+  {
     id: 'merck-ulnar-gutter', short: 'MSD Manual: ulnar gutter splint', kind: 'reference', year: 2026,
     citation: 'MSD Manual Professional Edition. How to apply an ulnar gutter splint. Page opened 31 Dec 2026.',
     url: 'https://www.merckmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint'
