@@ -603,3 +603,154 @@ export const paedsInToeing = pack({
     'No drug doses or implant sizes are given.'
   ]
 });
+
+/* ------------------------------------------------------------------ CLUBFOOT (PONSETI) AND METATARSUS ADDUCTUS */
+export const paedsClubfoot = pack({
+  id: 'paeds-clubfoot-guide', title: 'Clubfoot (CTEV): Ponseti Casting, Tenotomy, Bracing, Relapse', place: 'paedsDeform', updated: '2027-01-01',
+  summary: 'The newborn clubfoot, congenital talipes equinovarus: recognise it, score it (Pirani), cast it the Ponseti way, do the heel cord tenotomy, keep it corrected with the abduction brace, and handle relapse and the resistant foot. Metatarsus adductus and skewfoot are separated out. With pictures',
+  aliases: ['clubfoot', 'club foot', 'CTEV', 'congenital talipes equinovarus', 'talipes equinovarus', 'Ponseti', 'Ponseti method', 'Ponseti casting', 'Pirani score', 'Dimeglio score', 'Harrold Walker', 'Achilles tenotomy', 'percutaneous tenotomy', 'foot abduction brace', 'Denis Browne bar', 'Steenbeek brace', 'Mitchell shoes', 'relapsed clubfoot', 'resistant clubfoot', 'complex clubfoot', 'neglected clubfoot', 'split anterior tibial tendon transfer', 'SPLATT', 'posteromedial release', 'JESS', 'Ilizarov clubfoot', 'metatarsus adductus', 'skewfoot', 'Z foot', 'serpentine foot', 'Kite method', 'tedha paer', 'CTEV cast'],
+  badges: ['Staying Out of Trouble 2e ch. 29', 'Essential Orthopedics ch. 31'],
+  basis: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 29 (Milbrandt) and ch. 12 · Varshney, Essential Orthopedics ch. 31, pp. 801 to 820',
+  tagline: 'Start Ponseti casting in the first weeks: supinate the forefoot, fulcrum on the talar head, cast to above the knee, tenotomise only when the foot is abducted beyond 60° and the heel is in valgus, then brace full time. Most relapses are brace failures.',
+  stats: [
+    ['Up to 95%', 'Initial correction of idiopathic clubfoot with Ponseti casts and a heel cord tenotomy', 'ok', 'Staying Out of Trouble ch. 29.'],
+    ['About 5', 'Weekly casts on average when started in the first month', 'info', 'Essential Orthopedics ch. 31.'],
+    ['Up to a third', 'May have recurrent or residual deformity over time', 'warn', 'Staying Out of Trouble ch. 29.']
+  ],
+  look: [
+    ['Equinus, heel varus, forefoot adduction and cavus; the foot cannot be dorsiflexed to neutral. Deep medial and posterior creases, empty heel, small calf.', 'Essential Orthopedics ch. 31; Staying Out of Trouble ch. 12.'],
+    ['Look for syndromic and neuromuscular causes (arthrogryposis, spina bifida, Larsen) and look-alikes such as tibial hemimelia.', 'Staying Out of Trouble ch. 12.'],
+    ['Score the foot at each visit (Pirani midfoot and hindfoot scores).', 'Essential Orthopedics ch. 31.']
+  ],
+  act: [
+    ['Weekly long-leg casts: cavus first by supinating the forefoot, then abduct the foot under the talar head; equinus last.', 'Essential Orthopedics ch. 31; Staying Out of Trouble ch. 29.'],
+    ['Tenotomy when the foot is abducted to at least 60° with the heel in valgus and equinus remains; last cast 3 weeks.', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+    ['Foot abduction brace full time for the first 3 months, then nights until 4 to 5 years.', 'Essential Orthopedics ch. 31.']
+  ],
+  flags: [
+    ['Never evert or pronate the foot and never dorsiflex before the hindfoot is corrected.', 'Staying Out of Trouble ch. 29.'],
+    ['Stiff or syndromic feet: go slow, more casts, watch for pressure sores. Relapse surgery: protect the posterior tibial artery.', 'Staying Out of Trouble ch. 29.']
+  ],
+  numbers: ['Abduct at least 60° to 70° at the end of casting; brace 50° to 70° external rotation, bar as wide as the shoulders', 'Tenotomy about 1 cm proximal to the distal heel crease; expect 15° to 30° immediate dorsiflexion', 'Pirani: 0, 0.5 or 1 for each of 6 signs; tenotomy if hindfoot score over 1 with midfoot score under 1'],
+  key: [
+    ['Correct the foot, not the apparent forefoot: the fulcrum is the head of the talus, not the calcaneocuboid joint.', 'Staying Out of Trouble ch. 29.'],
+    ['Do not cast beyond what the manipulation has achieved.', 'Staying Out of Trouble ch. 29.'],
+    ['Non-compliance with the abduction brace is the commonest reason for recurrence.', 'Essential Orthopedics ch. 31.']
+  ],
+  glance: [
+    cards('Which foot?', ['Baby', 'Idiopathic', 'Ponseti casts, tenotomy, brace.', 'ok'], ['Siren', 'Syndromic or stiff', 'Ponseti still, slower, more casts.', 'warn'], ['Search', 'Not a clubfoot', 'Metatarsus adductus, skewfoot, tibial hemimelia.', 'info']),
+    sequence('Ponseti, in order', 'Supinate the forefoot: correct cavus', 'Abduct under the talar head: varus and adduction', 'Tenotomy when abduction is 60° or more', 'Last cast 3 weeks', 'Brace full time, then nights to 4 years'),
+    dodont(['Fulcrum on the head of the talus', 'Mould with 2 or 3 layers of padding and a long-leg cast', 'Check skin at every diaper change in week one'], ['Pronate the first ray or evert the foot', 'Dorsiflex before the hindfoot is corrected', 'Give brace holidays'])
+  ],
+  mistakes: [
+    ['Hyperpronating the first ray or pushing on the calcaneocuboid joint', 'The calcaneus locks under the talus and the subtalar joint never corrects.', 'Keep the foot supinated and fulcrum on the talar head (Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31).'],
+    ['Tenotomy before the heel is in valgus and the foot abducted 60°', 'Blocks calcaneal eversion and gives a midfoot breech with rocker bottom.', 'Correct the hindfoot first; do early tenotomies in theatre until confident (Staying Out of Trouble ch. 29).'],
+    ['Under-selling the brace', 'Parents think casting is the end of treatment; relapse follows.', 'Explain bracing before casting starts; no holidays (Essential Orthopedics ch. 31).']
+  ],
+  from: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 29 and ch. 12; Varshney, Essential Orthopedics ch. 31.',
+  parts: [
+    { id: 'diagnose', title: 'Recognise and score the clubfoot', refs: ['sootp-ch29', 'sootp-ch12', 'varshney-2016'], blocks: [
+      facts(
+        ['Clubfoot is not an emergency, but earlier manipulation and casting is probably best. Radiographs are of limited value in newborns. Be aware of underlying conditions (Larsen, myelomeningocele or lipomeningocele, arthrogryposis, Freeman-Sheldon, Moebius, constriction band syndrome, diastrophic dysplasia) and look-alikes such as tibial hemimelia.', 'Staying Out of Trouble ch. 12 and ch. 29.'],
+        ['Hallmark: no dorsiflexion to neutral even with firm pressure. Equinus with heel inversion, forefoot adduction and cavus; medial border concave, lateral border convex, head of talus prominent dorsolaterally, skin creases deep medially and behind the heel, empty heel, small calf, often knee hyperextension.', 'Essential Orthopedics ch. 31.'],
+        ['Metatarsus adductus is flexible and the ankle dorsiflexes; in clubfoot there is also hindfoot varus.', 'Staying Out of Trouble ch. 12 and ch. 29.'],
+        ['Hips: the books disagree. Staying Out of Trouble ch. 29 finds no association and no indication for pelvis films; ch. 12 says clubfoot has a higher likelihood of DDH and suggests hip ultrasound. Everyone should have a careful hip exam; image by risk factors or findings.', 'Staying Out of Trouble ch. 12 and ch. 29.'],
+        ['Pirani score: six signs, each 0, 0.5 or 1. Midfoot (curved lateral border, medial crease, talar head coverage) and hindfoot (posterior crease, rigid equinus, empty heel). Tenotomy if hindfoot score is above 1 and midfoot under 1 with the talar head covered. Score at every visit.', 'Essential Orthopedics ch. 31.'],
+        ['Other classifications exist (Harrold-Walker, Catterall, Dimeglio, Ponseti-Smoley); Essential Orthopedics lists them but recommends using one standard system. Categories: untreated, neglected (after 2 years), recurrent, relapsed, resistant, complex (after non-Ponseti treatment), atypical.', 'Essential Orthopedics ch. 31.'],
+        ['Explain to the family at the first visit that there is an excellent chance the child will run, jump and play. In a unilateral foot, a thinner calf and shorter, wider foot will remain.', 'Staying Out of Trouble ch. 29 (Milbrandt).']
+      ),
+      quickFig('paeds-cf-medial-crease', 'Severe intrinsic clubfoot: deep medial crease.', E(31, '2A', '802')),
+      fig('paeds-cf-posterior-crease', 'Severe clubfoot: the heel is tucked up with a posterior crease.', E(31, '2B', '802')),
+      fig('paeds-cf-syndromic', 'Syndromic clubfoot in a child with genu valgum, knee hyperextension, shiny skin and ulnar club hand: functional result is often poor.', E(31, '2C', '802')),
+      fig('paeds-cf-radiology-angles', 'Radiological parameters of clubfoot: talocalcaneal angles and talo-first metatarsal angle.', E(31, '3A to C', '805')),
+      fig('paeds-cf-flat-top-talus', 'Flat-top talus: an apparent deformity from an oblique view.', E(31, '4A and B', '806'))
+    ] },
+    { id: 'ponseti', title: 'Ponseti casting, step by step', refs: ['sootp-ch29', 'varshney-2016'], blocks: [
+      how(
+        ['1. Supinate the forefoot', 'Correct the cavus: lift the first ray so the forefoot lines up with the hindfoot. The foot must stay supinated throughout casting; as correction improves, supination falls.', 'Essential Orthopedics ch. 31; Staying Out of Trouble ch. 29.'],
+        ['2. Abduct under the talar head', 'Thumb on the lateral side of the head of the talus as a fulcrum; hold the foot supinated and flexed and abduct it gradually, cast by cast. Aim at least 60° to 70° abduction at the end. Never evert or pronate the foot.', 'Essential Orthopedics ch. 31.'],
+        ['3. Keep equinus while correcting', 'Do not dorsiflex before the hindfoot is corrected: it blocks calcaneal eversion. Keep the foot in equinus during manipulation and casting.', 'Staying Out of Trouble ch. 29.'],
+        ['4. Cast', 'Two or three layers of cotton roll, plaster applied in two sections: a short-leg section moulded around the foot, then extended above the knee. Weekly above-knee casts; an average of five when started in the first month.', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+        ['5. Tenotomy', 'Percutaneous Achilles tenotomy once the heel is in valgus and abduction is over 60° but equinus remains. Last cast for 3 weeks in about 70° abduction and 10° dorsiflexion.', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+        ['6. Brace', 'Foot abduction brace; see the bracing part.', 'Essential Orthopedics ch. 31.']
+      ),
+      facts(
+        ['Comfort the baby: bottle-feeding, sucrose water, low lighting in a private room. Plaster is easier to mould; soak casts off at home.', 'Staying Out of Trouble ch. 29 (Milbrandt).'],
+        ['Cast pitfalls: agitated baby; not using long-leg casts; too much or too little padding; casting beyond the degree of correction; popliteal pressure from the short-leg trim line; overtrimming that exposes the dorsum and causes a tourniquet effect on the toes. In spina bifida and arthrogryposis pressure sores are common: go slow in stiff feet.', 'Staying Out of Trouble ch. 29.'],
+        ['Complex clubfoot pattern during treatment: red, swollen, very tender foot, retracted great toe and a full plantar crease. Stop, rest some weeks, restart more slowly.', 'Staying Out of Trouble ch. 29.'],
+        ['Kite’s older method corrected deformities in sequence and the foot was pronated, locking the calcaneus; results were poor and surgery frequent. The method is now only historical.', 'Essential Orthopedics ch. 31.']
+      ),
+      quickFig('paeds-cf-ponseti-fulcrum', 'Ponseti manipulation: the thumb is the fulcrum on the talar head while the other hand abducts the supinated foot.', E(31, '5', '809')),
+      fig('paeds-cf-casts-1-4', 'Ponseti casts 1 to 4: cavus, then varus and adduction, then abduction, then equinus.', E(31, '6', '809')),
+      fig('paeds-cf-pressure-sore', 'A pressure sore over the talar head from a Ponseti cast in a 9-month-old with arthrogryposis: in stiff feet go slow and never cast beyond what manipulation achieved.', S(29, '1')),
+      fig('paeds-cf-complex', 'Complex clubfoot pattern: swollen, red, irritable foot with a retracted great toe and full plantar crease.', S(29, '3')),
+      fig('paeds-cf-pirani-sheet', 'Treatment record sheet with Pirani scores for each visit.', E(31, '7', '810'))
+    ] },
+    { id: 'tenotomy', title: 'Heel cord tenotomy', refs: ['sootp-ch29', 'varshney-2016'], blocks: [
+      facts(
+        ['When: after the heel is in valgus and the foot abducted more than 60°. Earlier tenotomy blocks eversion of the calcaneus and leads to midfoot breech and rocker bottom. Newcomers should do them in theatre.', 'Staying Out of Trouble ch. 29.'],
+        ['Where: about 1 cm proximal to the distal heel crease (the crease itself is too distal). Medial side, a No. 15 blade introduced in front of the tendon, cut from front to back, about 2 cm above the insertion; the angle of dorsiflexion rises suddenly by 10° to 15° (30° is possible).', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+        ['Technique points: do not hold the ankle in excessive dorsiflexion before cutting; do not infiltrate much local anaesthetic before (use cream, inject after); wait 15 minutes before the cast. Incomplete tenotomy: no pop and no immediate gain of 15° to 30°; revisit with the knife.', 'Staying Out of Trouble ch. 29.'],
+        ['Bleeding: venous structures and possibly the peroneal artery may be cut; pressure on the heel cord for 3 to 4 more minutes is usually enough.', 'Staying Out of Trouble ch. 29.'],
+        ['Percutaneous tenotomy can also be done in older children with complete regeneration, so open Z-lengthening is rarely needed.', 'Essential Orthopedics ch. 31.']
+      ),
+      fig('paeds-cf-tenotomy-site', 'Tenotomy location: the solid arrow about 1 cm proximal to the distal crease, not at the crease (dashed).', S(29, '2')),
+      fig('paeds-cf-tenotomy', 'Percutaneous tenotomy with a blade medial to the tendon.', E(31, '10', '812'))
+    ] },
+    { id: 'brace', title: 'Bracing keeps the correction', refs: ['sootp-ch29', 'varshney-2016'], blocks: [
+      facts(
+        ['Brace = shoes on a bar as wide as the shoulders, feet externally rotated 50° to 70° (60° to 70° in Essential Orthopedics) with 10° to 15° of dorsiflexion; in a unilateral foot, the affected side 30° to 50° abduction (Essential Orthopedics) and the normal foot 30° to 40°. Check the fit: heel down in the shoe; the bar length changes with growth.', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+        ['Protocol: 22 to 23 hours a day for 3 months, then nights (12 to 14 hours) and naps until 4 to 5 years. No brace holidays: even a few days can lose months of correction.', 'Essential Orthopedics ch. 31.'],
+        ['Skin: the foot is stunned after casting; use cotton socks, check every diaper change for the first week, report redness or dimpling, check for clawing of toes and broken bars weekly.', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+        ['Non-compliance with the brace is the commonest reason for recurrence, especially of the equinus. Counsel parents before casting starts, because many think casting is the end.', 'Essential Orthopedics ch. 31; Staying Out of Trouble ch. 29.'],
+        ['Braces: foot abduction bar (Mitchell type), Wheaton-type KAFO, simple AFO (no abduction), Dobbs dynamic and Kessler flexible bars; the low-cost Steenbeek brace from Uganda follows Ponseti’s recommendations.', 'Essential Orthopedics ch. 31.']
+      ),
+      fig('paeds-cf-brace-steenbeek', 'A Steenbeek brace made from cheap, local materials for maintaining correction.', E(31, '8', '811')),
+      fig('paeds-cf-brace-infant', 'The foot abduction brace in use on an infant.', E(31, '9A', '812')),
+      fig('paeds-cf-brace-feet', 'The same child from below, showing the feet in the brace.', E(31, '9B', '812'))
+    ] },
+    { id: 'relapse', title: 'Relapse, resistant feet and surgery', refs: ['sootp-ch29', 'varshney-2016'], blocks: [
+      facts(
+        ['Over 98% have good initial correction without extensive posteromedial release. Recurrent or residual deformity over time in up to a third: repeat serial casting. If full correction is not possible: repeat tenotomy, open Achilles lengthening or posterior ankle release for posterior contracture; an anterior tibial tendon transfer to the lateral cuneiform for dynamic forefoot supination.', 'Staying Out of Trouble ch. 29.'],
+        ['Surgery for a relapsed foot: protect the vascular supply. The anterior tibial artery is absent or much smaller in about 90% of clubfeet; preserve the posterior tibial artery. Do not fully exsanguinate before tourniquet inflation so you can see the bundle; a hypertrophied peroneal bundle may be present if the posterior tibial cannot be found.', 'Staying Out of Trouble ch. 29.'],
+        ['Split anterior tibial tendon transfer (SPLATT): after a relapse in a child over 3 years with supination pull or evertor insufficiency; the split half of tibialis anterior goes to the lateral cuneiform.', 'Essential Orthopedics ch. 31.'],
+        ['Posteromedial release (Turco, one stage) is now rarely needed where Ponseti is practised; optimal age 1 to 2 years if needed. Complications: loss of correction, skewfoot, neurovascular damage, talar osteonecrosis, over- and under-correction, dorsal subluxation of the navicular.', 'Essential Orthopedics ch. 31.'],
+        ['Other options for the resistant or neglected foot: Dwyer (lateral closing wedge) calcaneal osteotomy, Lichtblau or Dillwyn-Evans procedures, external fixators (Joshi JESS, Ilizarov) and, only in adolescents and adults, triple arthrodesis. External fixator distraction: 1 mm/day medial and 0.5 mm/day lateral.', 'Essential Orthopedics ch. 31.'],
+        ['Poor prognosis: female child, late presentation, severe and rigid deformity, associated cavus, clawing, small heel.', 'Essential Orthopedics ch. 31.']
+      ),
+      fig('paeds-cf-jess', 'The Joshi external stabilisation system applied to a clubfoot.', E(31, '13A', '817'))
+    ] },
+    { id: 'mta', title: 'Metatarsus adductus and skewfoot', refs: ['sootp-ch29'], blocks: [
+      facts(
+        ['Hard to get in trouble if the diagnosis is right and you do not treat it. Check for normal ankle dorsiflexion; without it, think clubfoot. Hindfoot valgus means skewfoot: metatarsus adductus has a normal hindfoot.', 'Staying Out of Trouble ch. 29.'],
+        ['In infants MTA and skewfoot cannot be separated on films because the navicular is not ossified; with time the navicular is seen laterally displaced on the talar head.', 'Staying Out of Trouble ch. 29.'],
+        ['MTA may be confused with a bracket epiphysis of the first metatarsal; resection of the medial growth plate is usual in that case.', 'Staying Out of Trouble ch. 29.'],
+        ['If surgery is ever needed for MTA, do not do a capsular release. Osteotomy of the medial cuneiform rather than the first metatarsal (avoids the proximal physis); lateral osteotomies of the second to fifth metatarsals or the cuboid.', 'Staying Out of Trouble ch. 29.']
+      ),
+      fig('paeds-mta-skewfoot', 'Bilateral metatarsus adductus from above (A) and severe hindfoot valgus from behind (B): a skewfoot.', S(29, '4')),
+      fig('paeds-mta-skewfoot-xray', 'Serial films: inconclusive at presentation (A); later the navicular is laterally displaced on the talar head, confirming skewfoot (B).', S(29, '5')),
+      fig('paeds-mta-bracket-epiphysis', 'Severe asymmetric metatarsus adductus of the first ray from a bracket epiphysis (A, B).', S(29, '6')),
+      link('/topic/paeds-in-toeing-guide', 'In-toeing: other causes of a turned-in foot'),
+      link('/topic/paeds-flatfoot-guide', 'Flatfoot: vertical talus and calcaneovalgus in the newborn')
+    ] },
+    { id: 'which', title: 'Which one, and when', refs: ['sootp-ch29', 'varshney-2016'], blocks: [
+      ifthen('Which one, and when', [
+        ['Newborn, cannot dorsiflex past neutral', 'Start Ponseti casting in the first weeks; Pirani score each visit', 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31.'],
+        ['Abduction over 60°, heel in valgus, equinus remains', 'Percutaneous tenotomy and a final 3-week cast', 'Staying Out of Trouble ch. 29.'],
+        ['Casts finished', 'Foot abduction brace full time 3 months, then nights to 4 years', 'Essential Orthopedics ch. 31.'],
+        ['Syndromic or stiff foot', 'Ponseti, slower, many more casts; watch skin', 'Staying Out of Trouble ch. 29.'],
+        ['Relapse, child under 3', 'Repeat casts and tenotomy; then brace again', 'Staying Out of Trouble ch. 29.'],
+        ['Relapse with supination, over 3 years', 'Split or full tibialis anterior transfer to the lateral cuneiform', 'Essential Orthopedics ch. 31; Staying Out of Trouble ch. 29.'],
+        ['Neglected or resistant older child', 'Soft-tissue and bone procedures or an external fixator; triple fusion only late', 'Essential Orthopedics ch. 31.']
+      ], 'Staying Out of Trouble ch. 29; Essential Orthopedics ch. 31. The steps are the authors’ practice, not a rule.')
+    ] }
+  ],
+  refs: ['sootp-ch29', 'sootp-ch12', 'varshney-2016'],
+  verify: [
+    'Hips: Staying Out of Trouble ch. 29 says there is no known DDH association and no need for pelvis films; ch. 12 of the same book says clubfoot babies have a higher likelihood and suggests hip ultrasound. Both shown.',
+    'Brace abduction for a bilateral foot: 50° to 70° (Staying Out of Trouble) against 60° to 70° (Essential Orthopedics); unilateral: 30° to 50° affected side is from Essential Orthopedics only.',
+    'The number of casts, brace hours and weaning are from Essential Orthopedics and are typical figures, not fixed rules.',
+    'Casting technique is summarised from the two books; Ponseti’s original text was not used. No anaesthetic or analgesic doses are printed.',
+    'Figure 1 of Essential Orthopedics chapter 31 and the classification tables are not reproduced.'
+  ]
+});
