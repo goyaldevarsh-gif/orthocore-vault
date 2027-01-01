@@ -209,4 +209,8 @@ Both scheduled runs did not execute when due (usage limit); done together now. N
 114 Meniscal transplant: 7% graft shrinkage (AANA Knee) matched.
 115 ACL decide: Atlas 3 to 4 mm laxity line, 110 degrees, 8 kg at 30 degrees (Atlas ch.3) matched; PL bundle at 0 and AM at 20 to 30 degrees per AANA ch.26. Aliases (ACL surgery or not, timing).
 No numbers removed this time. Open: PCL step-off table source (MRI book), ramp prevalence second source.
-NEXT RUN: topic 116.
+### Day 5 PM slot, topics 116 to 120 (ACL graft, single bundle, double bundle, all-inside, revision)
+116-120: all numbers matched AANA Knee ch.27 (5 mm spare length, 43% femoral socket with 2 mm posterior margin, 30 to 40 mmHg), ch.28 (16 to 17 mm tunnel limit, about 60% return, over 50% early arthritis), DeLee ch.98 (32% traumatic reinjury), ch.135 (26 to 65% haemarthrosis), Atlas ch.3 (8.3% arthrofibrosis in 933 knees, 1.4 vs 3.2% fixation, 30 degrees/8 kg), AANA ch.26 (PL at 0, AM at 20 to 30 degrees). Nothing removed.
+Changed: wording sweep to official terms (posterior, lateral cortex); figure caption kept as "central ring is the socket size, outer sleeve is larger". Aliases added: BTB graft, BPTB graft, internal brace, ACL augmentation, suture tape augmentation. 4 search rows added.
+Open: 7 mm bone bridge line and Kim/Yoon 2018 numbers as cited in verify[]; 14 mm vs 16 to 17 mm tunnel rule disagreement shown.
+NEXT RUN: topic 121.
