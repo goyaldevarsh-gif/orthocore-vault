@@ -85,7 +85,7 @@ export const scopyCompLigament = pack({
         ['Patella glide up and down', 'A stuck patella is the most telling sign of hard, recurring arthrofibrosis.'],
         ['Shelf sign', 'A steeper slope from the lower patella to the tibia in extension. Late and slow to change.'],
         ['Lateral X-ray at 30° and patella height', 'Patella infera on the modified Insall-Salvati method is a ratio below 0.8. Compare with the other knee.'],
-        ['MRI', 'Shows a cyclops lesion, fat pad scar or a thick “pseudotendon” behind the patellar tendon.']
+        ['MRI', 'Shows a cyclops lesion, fat pad scar or a thick “pseudotendon” posterior to the patellar tendon.']
       ], 'Source: DeLee & Drez ch. 107; AANA Knee ch. 5.'),
       facts(
         ['Mucoid degeneration of the ACL is a rare cause: middle age, slowly less bending, pain at the back and outside, and a “celery stalk” look on MRI. It responds to rehab and sometimes an injection. Removing the ACL can leave it unstable.', 'DeLee ch. 107.'],
@@ -94,16 +94,16 @@ export const scopyCompLigament = pack({
       link('/topic/scopy-meniscus-tears-guide', 'Meniscus tears on the scope')
     ] },
     { id: 'release', title: 'Releasing the stiff knee', blocks: [
-      fig('scopy-dl-fibrosis-scar-front', 'Scar tissue in front of the knee spreading into the medial compartment.', D107('107-7', '1293')),
+      fig('scopy-dl-fibrosis-scar-front', 'Scar tissue anterior to the knee spreading into the medial compartment.', D107('107-7', '1293')),
       fig('scopy-dl-fibrosis-scar-notch', 'The notch at about 30°: scar in front of the ACL graft gets caught when the knee goes straight.', D107('107-8', '1294')),
       fig('scopy-dl-fibrosis-after-release', 'After removal of the scar: the graft now fits the notch.', D107('107-9', '1294')),
       how(
         ['Set-up', 'Inject the knee with local anaesthetic and test motion and patella glide under anaesthesia. Test again during the case.'],
         ['Portals', 'The usual two portals, moved a little higher and further out so you can see the front.'],
-        ['1. In front of the tibia', 'Loosen scar between the back of the patellar tendon and the front of the tibia with a blunt trocar. Clear it with basket forceps and a shaver, from the meniscus horns down to the upper tibia.'],
+        ['1. In front of the tibia', 'Loosen scar between the back of the patellar tendon and the anterior tibia with a blunt trocar. Clear it with basket forceps and a shaver, from the meniscus horns down to the upper tibia.'],
         ['2. The notch', 'Look for a cyclops lesion at the base of the graft. Take the knee into full extension and make sure the graft fits without catching. Remove the scar. A notchplasty is allowed if the notch is too tight.'],
         ['3. Fat pad and capsule (types 3 and 4)', 'Open a plane with a blunt probe, take away the scar to the upper tibia, and if the capsule is scarred remove it up to the vastus muscle edges. This frees the patella.'],
-        ['4. Manipulate for flexion', 'Types 3 and 4 get a manipulation to get bending. Extension is not forced: the blocks are removed and the back capsule is stretched later.']
+        ['4. Manipulate for flexion', 'Types 3 and 4 get a manipulation to get bending. Extension is not forced: the blocks are removed and the posterior capsule is stretched later.']
       ),
       facts(
         ['AANA Knee ch. 5 adds: with scar present for over 16 weeks, release first and then manipulate. That is gentler on cartilage than manipulation alone.', 'AANA Knee ch. 5.'],
@@ -125,7 +125,7 @@ export const scopyCompLigament = pack({
         ['Write the range as a/b/c: a is hyperextension, b is the extension deficit (0 is normal), c is the maximum flexion. No hyperextension, full extension and 90° bending is 0/0/90.', 'Randelli ch. 30.'],
         ['Three kinds: loss of extension (a graft too far forward, a cyclops, posterior capsule or hamstring and calf tightness, anterior impingement after fixing a tibial eminence fracture), loss of flexion (posterior impingement, a graft too far back, patella infera, quadriceps contracture), and mixed.', 'Randelli ch. 30.'],
         ['Scope grouping (Sprague): 1, scar only in the suprapatellar pouch. 2, pouch and gutters all closed. 3, group 2 plus scar outside the joint.', 'Randelli ch. 30. This is separate from the Shelbourne types in the table above.'],
-        ['Order for arthrolysis: pump on, three portals plus a superolateral portal, start in the suprapatellar pouch and keep the front of the femur and deep quadriceps safe, free the retinacula if the patella is stuck, clear the gutters from front to back, finish in the notch with the plica and Hoffa fat pad. Use radiofrequency or electrocautery, because the fat pad bleeds.', 'Randelli ch. 30. AANA says keep the fat pad and not resect it, so cut the adhesions but leave the pad.'],
+        ['Order for arthrolysis: pump on, three portals plus a superolateral portal, start in the suprapatellar pouch and keep the anterior femur and deep quadriceps safe, free the retinacula if the patella is stuck, clear the gutters from front to back, finish in the notch with the plica and Hoffa fat pad. Use radiofrequency or electrocautery, because the fat pad bleeds.', 'Randelli ch. 30. AANA says keep the fat pad and not resect it, so cut the adhesions but leave the pad.'],
         ['If a flexion deformity comes from a graft too far forward, do a notchplasty. If extension is still not full at the end, the chapter says the graft should come out.', 'Randelli ch. 30.'],
         ['For a back release: scope between the PCL and medial condyle, make a posteromedial portal and protect the saphenous nerve, use posterolateral or transseptal portals only if needed.', 'Randelli ch. 30.'],
         ['Mixed or extra-articular stiffness: step up one at a time. Record motion under anaesthesia, then full arthroscopic release, then open release, then tibial tubercle osteotomy for patella infera (Caton-Deschamps 0.8 to 1 is the target), and last a quadriceps release (arthromyolysis), a salvage with high blood loss.', 'Randelli ch. 30.'],
@@ -193,16 +193,16 @@ export const scopyCompNerveVessel = pack({
   numbers: ['Knee dislocation: absence of a pulse proves a vessel lesion (specificity 91%), but a pulse does not exclude one (sensitivity 79%). An ankle-brachial index below 0.9 needs treatment (DeLee ch. 108).', 'Anterior dislocation: popliteal artery injured in about 40%. Posterior: about 44% (DeLee ch. 108).', 'Dry arthroscopy where possible lowers fluid leak and the risk of high compartment pressure (AANA Knee ch. 4).'],
   key: [
     ['The commonest serious harm is to cartilage, and it does not heal. Gentle hands and good portals prevent it.', 'DeLee ch. 94; AANA Knee ch. 6.'],
-    ['The nerve at risk follows the portal: saphenous (inner side, anterior and posteromedial portals), peroneal (outer side, posterolateral portal and leg holder).', 'AANA Knee ch. 1.'],
+    ['The nerve at risk follows the portal: saphenous (medial side, anterior and posteromedial portals), peroneal (lateral side, posterolateral portal and leg holder).', 'AANA Knee ch. 1.'],
     ['A dislocated knee is a vessel injury until proved otherwise, even if it has gone back in.', 'DeLee ch. 108.']
   ],
   glance: [
-    cards('Where the danger is', ['Zap', 'Saphenous', 'Inner side: portals and hamstring harvest', 'warn'], ['Zap', 'Peroneal', 'Outer side: back portals, leg holder', 'warn'], ['Droplet', 'Popliteal artery', 'Behind the knee: pin or shaver, dislocation', 'danger'], ['Layers', 'Cartilage', 'The commonest harm', 'op']),
+    cards('Where the danger is', ['Zap', 'Saphenous', 'Medial side: portals and hamstring harvest', 'warn'], ['Zap', 'Peroneal', 'Lateral side: back portals, leg holder', 'warn'], ['Droplet', 'Popliteal artery', 'Behind the knee: pin or shaver, dislocation', 'danger'], ['Layers', 'Cartilage', 'The commonest harm', 'op']),
     sequence('After a knee dislocation', 'Pulses and ankle-brachial index', 'Hard signs: go to theatre for blood flow', 'Soft signs or doubt: duplex scan', 'ABI below 0.9 or abnormal scan: angiogram or CT/MR angiogram', 'Watch for a late problem'),
-    dodont(['Pad the other leg and avoid a hip held straight', 'Look before you place a back portal'], ['Pass a pin or shaver behind the knee without seeing it', 'Wait for the pulse to “come back” in a dislocated knee'])
+    dodont(['Pad the other leg and avoid a hip held straight', 'Look before you place a back portal'], ['Pass a pin or shaver posterior to the knee without seeing it', 'Wait for the pulse to “come back” in a dislocated knee'])
   ],
   mistakes: [
-    ['A blind back portal', 'The popliteal vessels and the peroneal nerve are close behind the capsule.', 'Use a spinal needle, transilluminate, and keep the knee at 90°.'],
+    ['A blind back portal', 'The popliteal vessels and the peroneal nerve are close posterior to the capsule.', 'Use a spinal needle, transilluminate, and keep the knee at 90°.'],
     ['Trusting a pulse after a dislocation', 'A pulse is present in many knees with an intimal tear, and clots can form later.', 'Measure the ankle-brachial index and get a duplex scan.'],
     ['Letting fluid run in a long, leaky case', 'Fluid escapes through a fracture or capsule and fills the calf.', 'Use low pressure and dry scope when you can, and feel the calf.']
   ],
@@ -217,9 +217,9 @@ export const scopyCompNerveVessel = pack({
   ],
   parts: [
     { id: 'nerves', title: 'Nerves and portals', blocks: [
-      quickFig('scopy-comp-k1_6', 'Saphenous nerve and its infrapatellar branch on the inner side of the right knee.', A1('1-6', '7')),
+      quickFig('scopy-comp-k1_6', 'Saphenous nerve and its infrapatellar branch on the medial side of the right knee.', A1('1-6', '7')),
       facts(
-        ['The infrapatellar branch of the saphenous nerve is the nerve most often injured. It runs behind the sartorius and passes to the front of the knee, and it can end medial or lateral to the patellar tendon.', 'AANA Knee ch. 1 and ch. 6.'],
+        ['The infrapatellar branch of the saphenous nerve is the nerve most often injured. It runs behind the sartorius and passes to the anterior knee, and it can end medial or lateral to the patellar tendon.', 'AANA Knee ch. 1 and ch. 6.'],
         ['After standard portals 22.2% had sensory change in its area in one study. A painful neuroma can follow, even a regional pain syndrome. Desensitisation massage helps.', 'AANA Knee ch. 6.'],
         ['Protect it with horizontal portals, careful dissection in meniscus repair and hamstring harvest, and by transilluminating the skin with the scope.', 'AANA Knee ch. 1.'],
         ['Posteromedial portal: the saphenous nerve and vein are at risk. Place it under direct vision.', 'AANA Knee ch. 1 and ch. 2.'],
@@ -227,7 +227,7 @@ export const scopyCompNerveVessel = pack({
         ['A leg holder on the non-operated leg can squeeze the peroneal nerve at the fibular neck. If the hip is held straight the femoral nerve can stretch. Pad the area, and put a pad under the thigh to keep the hip flexed.', 'AANA Knee ch. 1.'],
         ['A wide tourniquet cuff and short tourniquet time reduce tourniquet paresis. A leg holder can act as a tourniquet even without inflation.', 'DeLee ch. 94.']
       ),
-      fig('scopy-comp-k1_5', 'Outer side of the right knee: (A) the common peroneal nerve behind the biceps femoris tendon, and (B) around the fibular neck.', A1('1-5', '6')),
+      fig('scopy-comp-k1_5', 'Lateral side of the right knee: (A) the common peroneal nerve behind the biceps femoris tendon, and (B) around the fibular neck.', A1('1-5', '6')),
       link('/topic/scopy-portals-guide', 'Portals and safe zones'),
       link('/topic/scopy-positioning-guide', 'Positioning and leg holders')
     ] },
@@ -238,7 +238,7 @@ export const scopyCompNerveVessel = pack({
         ['Repair: implant problems are the most common pitfall. Devices can abrade the cartilage, misfire, break and leave a loose fragment, or irritate the skin over the MCL and form a cyst.', 'AANA Knee ch. 7.'],
         ['If a repaired knee gets infected: keep the implant and sutures in place and wash the joint out urgently. The repair then fails more often.', 'AANA Knee ch. 7.'],
         ['Vessel lesions of repair: popliteal artery injury, pseudoaneurysm, arteriovenous fistula. Nerve lesions: direct or indirect injury and CRPS.', 'AANA Knee ch. 7.'],
-        ['Root repair: hurt the meniscus with repeated shuttle passes, hurt the ACL or PCL through the notch, a non-anatomic medial root repair can speed up arthritis, and a careless guide pin can damage nerves and vessels behind the knee.', 'AANA Knee ch. 8.'],
+        ['Root repair: hurt the meniscus with repeated shuttle passes, hurt the ACL or PCL through the notch, a non-anatomic medial root repair can speed up arthritis, and a careless guide pin can damage nerves and vessels posterior to the knee.', 'AANA Knee ch. 8.'],
         ['Transplant: capsule can be caught if the back sutures are too tight. Arthrofibrosis is a bigger worry than in a standard repair.', 'AANA Knee ch. 9.']
       ),
       link('/topic/scopy-meniscus-repair-guide', 'Meniscus repair: rates and rehab'),

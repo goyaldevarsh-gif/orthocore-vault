@@ -202,7 +202,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('scopy-knee-pcl', 'PCL and multiligament', [
       ['scopy-k-pcl', 'PCL: treat or reconstruct, and how', 'Grading, who needs surgery, transtibial, inlay, all-inside, rehab', 'scopy-pcl-guide'],
-      ['scopy-k-corners-surgery', 'Corner surgery: outer and inner', 'Posterolateral corner, MCL and posteromedial corner reconstruction', 'scopy-corners-surgery-guide'],
+      ['scopy-k-corners-surgery', 'Corner surgery: lateral and medial', 'Posterolateral corner, MCL and posteromedial corner reconstruction', 'scopy-corners-surgery-guide'],
       ['scopy-k-multiligament', 'The multiligament knee', 'Vessels and nerves, timing, order of surgery, staging', 'scopy-multiligament-guide']
     ])
     ,cat('scopy-knee-cartilage', 'Cartilage and OCD', [

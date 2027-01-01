@@ -18,7 +18,7 @@ export const scopyAclAll = pack({
   ],
   look: [
     ['Pivot shift grade 2 or 3, hyperlaxity, a Segond fracture or a revision', 'Kim ch. 10 Table 1: these are decisive reasons to add an ALL procedure.'],
-    ['A bony flake off the outer tibia on the X-ray', 'Kim ch. 10: the Segond fracture sits where the ALL inserts.']
+    ['A bony flake off the lateral tibia on the X-ray', 'Kim ch. 10: the Segond fracture sits where the ALL inserts.']
   ],
   act: [
     ['Add the ALL step when one decisive or two secondary criteria are present', 'Kim ch. 10 (expert group criteria).'],
@@ -65,12 +65,12 @@ export const scopyAclAll = pack({
         ['It is a restraint against internal rotation and forward slide of the tibia, and helps stop pivot shift in an ACL-deficient knee. Its role in a knee with an intact ACL is still argued.', 'Kim ch. 10.']
       ),
       warn('In a dissection, lift the iliotibial band carefully from above down. Near the epicondyle the band is thin and sticks to the ALL (Kim ch. 10).'),
-      p('The Segond fracture is an old name for a small flake off the outer tibia. It sits where the ALL attaches. The 2018 consensus could not say which of the structures there is the one that avulses.')
+      p('The Segond fracture is an old name for a small flake off the lateral tibia. It sits where the ALL attaches. The 2018 consensus could not say which of the structures there is the one that avulses.')
     ] },
     { id: 'injury', title: 'Injury and diagnosis', blocks: [
       table('Lateral injury in acute ACL tears (Ferretti, 76 knees)', ['Type', 'What was found', 'Share'], [
-        ['I', 'Several layers torn at different levels, bleeding limited to the ALL area and front capsule', '31.6%'],
-        ['II', 'The same, spreading to the back of the capsule', '26.7%'],
+        ['I', 'Several layers torn at different levels, bleeding limited to the ALL area and anterior capsule', '31.6%'],
+        ['II', 'The same, spreading to the posterior capsule', '26.7%'],
         ['III', 'Complete transverse tear near the tibial attachment, always below the lateral meniscus', '21.7%'],
         ['IV', 'Bony avulsion, the Segond fracture', '10%']
       ], 'Kim ch. 10 (quoting Ferretti et al, Arthroscopy 2017). Total 90% injured.'),
@@ -101,7 +101,7 @@ export const scopyAclAll = pack({
       p('This is the technique of the group that described it (Sonnery-Cottet). It uses the gracilis tendon.'),
       table('Steps', ['Step', 'What to do'], [
         ['1', 'Knee at 90 degrees. Mark the epicondyle, the fibular head and Gerdy tubercle.'],
-        ['2', 'One femoral stab incision just above and behind the epicondyle. Two tibial stab incisions about 1 cm below the joint line: one just above the top-outer edge of Gerdy tubercle, one midway between the fibular head and Gerdy tubercle.'],
+        ['2', 'One femoral stab incision just above and behind the epicondyle. Two tibial stab incisions about 1 cm below the joint line: one just above the top-lateral edge of Gerdy tubercle, one midway between the fibular head and Gerdy tubercle.'],
         ['3', 'Drill three 2.4 mm wires. Wrap a suture round the wires to check length: it must be tight in extension and slightly slack in flexion. If it is tight in flexion the femoral wire is too low and too far forward.'],
         ['4', 'Over-drill with a 4.5 mm cannulated bit to make three sockets, each 20 mm deep. Join the two tibial sockets with a right-angled clamp to make a bone bridge. Pass a suture loop through them.'],
         ['5', 'Harvest the gracilis. Whip-stitch both ends with a No. 2 suture.'],

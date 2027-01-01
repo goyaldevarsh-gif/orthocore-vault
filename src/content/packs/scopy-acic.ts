@@ -34,7 +34,7 @@ export const scopyAcic = pack({
   key: [
     ['It is a microfracture with a scaffold, done through the arthroscope in one stage.', 'Kim ch. 26.'],
     ['Atelocollagen is collagen with the end pieces (telopeptides) removed, which are the part that provokes an immune reaction.', 'Kim ch. 26.'],
-    ['It reaches places a membrane cannot, such as the back of the condyle, and does not need the patella everted.', 'Kim ch. 26 introduction.']
+    ['It reaches places a membrane cannot, such as the posterior condyle, and does not need the patella everted.', 'Kim ch. 26 introduction.']
   ],
   glance: [
     cards('Where it sits', ['Layers', 'Microfracture', 'Simple. Best small and young.', 'info'], ['Droplet', 'Collagen gel (ACIC)', 'One stage, through the scope', 'op'], ['Layers', 'Cell implant', 'Two operations, 6 weeks of culture', 'warn']),
@@ -62,7 +62,7 @@ export const scopyAcic = pack({
       p('ACIC stands for autologous collagen induced chondrogenesis. It adds a gel of atelocollagen and fibrin to a microdrilled defect, under gas, in one arthroscopic stage. The authors say it was made for small or multiple defects, and for places a membrane cannot reach, such as the posterior condyle and the patella (Kim ch. 26).'),
       table('Where it sits among the options in Kim ch. 25 and 26', ['Option', 'What the chapters say'], [
         ['Microfracture', 'Simple and effective in young patients with small lesions. Worse for large lesions and several lesions.'],
-        ['Membrane over microfracture (AMIC)', 'Good short and medium results, also for large lesions. Needs a large incision. Cannot reach the back of the condyle. The patella needs full eversion.'],
+        ['Membrane over microfracture (AMIC)', 'Good short and medium results, also for large lesions. Needs a large incision. Cannot reach the posterior condyle. The patella needs full eversion.'],
         ['Cell implant (ACI, MACI)', 'Two operations: a biopsy, then implantation after about 6 weeks of culture. Suits patients under 55, defects 2–12 cm². Not for inflammatory arthritis or infection.'],
         ['ACIC', 'One arthroscopic stage. Suits defects under 8 cm² (single).']
       ], 'Source: Kim ch. 25 (Ra) and ch. 26 (Kim, Shetty, Kim).'),
@@ -101,7 +101,7 @@ export const scopyAcic = pack({
       ifthen('Which one, and when', [
         ['Small defect, one stage, back of the condyle, patella not everted', 'ACIC', 'Single under 8 cm² or several under 20 cm², deformity under 5°, no instability. Inventors’ chapter; no results given.'],
         ['Small lesion, young patient', 'Microfracture', 'Simple and effective; worse for large or several lesions.'],
-        ['Large lesion, you accept a large incision', 'Membrane over microfracture (AMIC)', 'Good short and medium results; cannot reach the back of the condyle.'],
+        ['Large lesion, you accept a large incision', 'Membrane over microfracture (AMIC)', 'Good short and medium results; cannot reach the posterior condyle.'],
         ['Under 55, defect 2 to 12 cm², two operations acceptable', 'Cell implant (ACI, MACI)', 'Biopsy, about 6 weeks of culture, then implantation.'],
         ['Inflammatory arthritis, active inflammation, patellofemoral instability', 'None of the above yet', 'Exclusion for ACIC and cell implants.'],
         ['ACIC against the others', 'Not settled', 'The chapter gives no outcome numbers, so compare each on its own evidence.']
