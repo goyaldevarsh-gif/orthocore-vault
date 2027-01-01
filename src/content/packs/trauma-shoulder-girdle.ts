@@ -409,7 +409,7 @@ export const traumaShoulderPosterior = pack({
   parts: [
     { id: 'post', title: 'Posterior dislocation', refs: ['mcrae4-c8'], blocks: [
       quickFig('tr-sd-post-xr', 'Posterior dislocation: A, AP radiograph with the light-bulb sign. B, the head lies behind the glenoid.', C('8.27', '153')),
-      fig('tr-sd-post-axial', 'Modified axial view: the dislocated head behind the glenoid and the reverse Hill-Sachs impaction on the front of the head.', C('8.28', '153')),
+      fig('tr-sd-post-axial', 'Modified axial view: the dislocated head behind the glenoid and the reverse Hill-Sachs impaction on the anterior head.', C('8.28', '153')),
       fig('tr-sd-post-red', 'Reduction of a posterior dislocation: 1 traction and internal rotation, 2 flexion and adduction, 3 direct posterior pressure, 4 external rotation.', C('8.29', '154')),
       facts(
         ['Half follow a fit or electrocution; half a direct blow from the front.', 'McRae ch. 8.'],

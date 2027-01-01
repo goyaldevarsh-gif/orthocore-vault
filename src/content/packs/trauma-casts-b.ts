@@ -332,7 +332,7 @@ export const traumaTraction = pack({
       how(
         ['Pain relief first', 'Give analgesia. Shave the skin if needed so the tapes can stick.'],
         ['Spreader bar', 'Set the spreader bar about 10 cm below the heel. The cords run toward the foot of the bed.', 'The gap keeps the bar off the heel and the foot.'],
-        ['Tapes', 'Put one tape on the inner side and one on the outer side of the leg, reaching as high up the limb as possible. Peel the backing gradually and press the tape on from below upward.', 'A long tape spreads the load. A short one shears the skin.'],
+        ['Tapes', 'Put one tape on the medial side and one on the lateral side of the leg, reaching as high up the limb as possible. Peel the backing gradually and press the tape on from below upward.', 'A long tape spreads the load. A short one shears the skin.'],
         ['Secure', 'Wrap a crepe bandage over the tapes. Attach the weight to the cords. Usually a Thomas splint is added to support the limb.'],
         ['Check', 'Weight 7 to 10 lb at most. If the traction is needed for longer than a few days, or the skin is damaged, change to skeletal traction (see "Skin or skeletal, and when").']
       ),
@@ -355,12 +355,12 @@ export const traumaTraction = pack({
     { id: 'skeletal', title: 'Skeletal traction: pins and sites', refs: ['koval-hof6', 'mcrae4-c18'], blocks: [
       p('Skeletal traction is a pin through the bone, so the pull goes directly to the bone and is much stronger. A proximal tibial pin is the usual one for a femoral shaft fracture. A smooth Schanz pin is passed through the bone. A Denholm pin has threads in the middle, which hold better. Do it with aseptic technique, a skin prep and local drapes.'),
       how(
-        ['Find the point', 'Feel for the proximal tibia. The pin point is 2 cm behind the tibial tuberosity (the pages below give the landmarks for other sites).'],
-        ['Anaesthetise', 'If the patient is not under general anaesthesia, infiltrate local anaesthetic on the outer side from skin to periosteum.'],
+        ['Find the point', 'Feel for the proximal tibia. The pin point is 2 cm posterior to the tibial tuberosity (the pages below give the landmarks for other sites).'],
+        ['Anaesthetise', 'If the patient is not under general anaesthesia, infiltrate local anaesthetic on the lateral side from skin to periosteum.'],
         ['Stab incision', 'A small cut at the point.'],
-        ['Drive the pin', 'Chuck handle, gentle rotation, through the outer cortex and the canal until it meets the inner cortex.', 'Check the line of the pin before you go through the second cortex.'],
-        ['Anaesthetise the exit', 'Infiltrate the inner side where the pin will come out.'],
-        ['Advance through the inner cortex', 'Keep your hand away from the exit point. The pin is very sharp and can jump out suddenly.'],
+        ['Drive the pin', 'Chuck handle, gentle rotation, through the lateral cortex and the canal until it meets the medial cortex.', 'Check the line of the pin before you go through the second cortex.'],
+        ['Anaesthetise the exit', 'Infiltrate the medial side where the pin will come out.'],
+        ['Advance through the medial cortex', 'Keep your hand away from the exit point. The pin is very sharp and can jump out suddenly.'],
         ['Release the skin, dress, attach', 'Make a small stab so the tented skin is free, apply a dressing, put a stirrup or Tulloch Brown loop on the pin, and cap the sharp ends.']
       ),
       quickFig('tr-tx-sites', 'Skeletal traction sites: olecranon, distal radius area, calcaneus, and skull tongs.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.3.'),
@@ -401,7 +401,7 @@ export const traumaTraction = pack({
       ),
       fig('mcrae-18-7-skeletal-traction-pin', 'Skeletal traction through the proximal tibia, in seven steps from finding the entry point to the stirrup.', MCRAE_FIG(18, 'Femur', '18.7', '393')),
       how(
-        ['1. Find the point', 'Feel the proximal tibia and find a point 2 cm behind the tibial tuberosity. Skin preparation and draping are aseptic.', 'McRae ch. 18.'],
+        ['1. Find the point', 'Feel the proximal tibia and find a point 2 cm posterior to the tibial tuberosity. Skin preparation and draping are aseptic.', 'McRae ch. 18.'],
         ['2. Local anaesthetic', 'Infiltrate the lateral proximal tibia from skin down to periosteum, if the patient is not under general anaesthesia.', 'McRae ch. 18.'],
         ['3. Stab incision', 'Make a small stab incision.', 'McRae ch. 18.'],
         ['4. Pin through the lateral cortex', 'Drive the pin on a chuck handle through the lateral cortex and the canal with gentle rotation until it meets the medial cortex.', 'McRae ch. 18.'],
