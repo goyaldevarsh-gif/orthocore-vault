@@ -54,7 +54,7 @@ export const traumaSecondarySurvey = pack({
   ],
   parts: [
     { id: 'secondary', title: 'The secondary survey', refs: ['rg10-ch14', 'mcrae4-c2'], blocks: [
-      p('Once the life-threats are controlled, take the history and examine from head to toe, front and back.'),
+      p('Once the life-threats are controlled, take the history and examine from head to toe, anterior and posterior.'),
       facts(
         ['A is for allergies, M for medicines, P for past illness, L for the last meal, E for events and environment of the injury.', 'Rockwood ch. 14.'],
         ['Include the ears and nose, the mouth, the rectum and the vagina in the examination.', 'McRae ch. 2.'],
@@ -79,7 +79,7 @@ export const traumaSecondarySurvey = pack({
       quickFig('tr-logroll', 'Log roll with five people. The leader holds the head and neck and counts. Three people on the side to be turned put their hands on the shoulder, chest and pelvis (1 to 3) and the thigh, calf and ankle (4 to 6), with hands crossed.', MCRAE_FIG(14, 'Spine', '14.6', '300')),
       how(
         ['Five people', 'One at the head and neck, three on the turning side, one to examine.', 'McRae ch. 14, Box 14.1.'],
-        ['Collar off, in-line hold on', 'Take the collar off to see the neck and the back of the head. Clothing, debris and jewellery come off.', 'McRae ch. 14.'],
+        ['Collar off, in-line hold on', 'Take the collar off to see the neck and the occiput. Clothing, debris and jewellery come off.', 'McRae ch. 14.'],
         ['Tell the patient and the team', 'The patient: “we will roll you, you do not need to help”. The team: count three, then “roll”.', 'McRae ch. 14.'],
         ['Examine the back', 'Wounds, bruises, swelling, steps or uneven spacing between spinous processes, tenderness (ask yes or no at each point), tone, power and sensation by rectal examination.', 'McRae ch. 14.'],
         ['Roll back and re-immobilise', 'Sandbags and straps or tape. The spinal board usually comes off at this point.', 'McRae ch. 14.']
