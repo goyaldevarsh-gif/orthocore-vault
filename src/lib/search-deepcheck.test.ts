@@ -97,6 +97,11 @@ const CASES: [string, RegExp][] = [
   ['ACL surgery or not', /ACL Tear: Operate or Not/],
   ['ACL reconstruction timing', /ACL Tear: Operate or Not/],
   ['ramp lesion', /Ramp Lesions/],
+  // Day 5 evening: topics 116 to 120
+  ['BTB graft', /ACL Graft Choice and Harvest/],
+  ['internal brace', /All-Inside ACL/],
+  ['tunnel widening', /Revision ACL/],
+  ['double bundle ACL', /Double-Bundle ACL/],
   ['pie crusting', /Gap Balancing|Deformity/],
   ['recurvatum', /Instability|Alignment|Deformity|Stiff/],
   ['extensor lag', /Stiff Knee|Extensor|Patella/],
