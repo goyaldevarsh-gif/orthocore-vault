@@ -72,6 +72,10 @@ export const INSTRUMENT_REFS: Reference[] = [
     citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.3.3 (External fixator; Hoentzsch D), pp. 253 to 268.'
   },
   {
+    id: 'aop3-3-3-1', short: 'AO Principles 3e, ch. 3.3.1 (intramedullary nailing)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.3.1 (Intramedullary nailing; Hessmann MH), pp. 217 to 240.'
+  },
+  {
     id: 'aop3-6-6', short: 'AO Principles 3e, ch. 6.6 (femur)', kind: 'textbook', year: 2017,
     citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapters 6.6.1 (Femur, proximal; Simmermacher RKJ), 6.6.2 (Femur, shaft) and 6.6.3 (Femur, distal; Oh J-K), pp. 777, 808 and 828.'
   },

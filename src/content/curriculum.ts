@@ -471,7 +471,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-pins-wires', 'Pins, wires and cerclage', 'K-wire, Steinmann, Denham, Schanz, cerclage, tension band; cutters and chuck', 'trauma-pins-wires-guide'],
       ['trauma-t-fx-instruments', 'Fracture surgery instruments one by one', 'Bone lever and hook, plate benders, compression clamp and device, mallet, nail impactor, stirrup and tongs', 'trauma-fracture-instruments-guide'],
       ['trauma-t-plating-steps', 'Plating step by step: drill guides, compression, bending', 'Green and gold guides, universal guide, tension device, prebending, locking-screw order', 'trauma-plating-steps-guide'],
-      ['trauma-t-exfix-steps', 'External fixator: pins, clamps, frame and pin care', 'Schanz screw and clamps, safe zones, stiffness, modular reduction steps, pin care, when to convert', 'trauma-exfix-steps-guide']
+      ['trauma-t-exfix-steps', 'External fixator: pins, clamps, frame and pin care', 'Schanz screw and clamps, safe zones, stiffness, modular reduction steps, pin care, when to convert', 'trauma-exfix-steps-guide'],
+      ['trauma-t-nail-technique', 'Nailing tools and checks: length, entry, reduction aids, rotation, locking', 'Nail length, entry points, Schanz screws, distractor, Poller screws, backstroke, length and rotation checks', 'trauma-nail-technique-guide']
     ])
   ] },
   { id: 'trauma-ward', group: 'ward', no: '02', title: 'Ward and Wound', icon: 'Bone', categories: [
