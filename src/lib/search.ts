@@ -1,4 +1,5 @@
 import { stripDuty, dutyIntents } from './duty';
+import { DUTIES } from '../content/workflow';
 import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
@@ -173,6 +174,8 @@ function build(): Doc[] {
   for (const g of GUIDELINES) out.push(mk({ group: 'Guidelines', kind: 'Guideline', id: g.id, title: g.title, sub: `${g.org} · ${g.year} · ${g.country}`, to: `/guidelines?q=${encodeURIComponent(g.org)}`, primary: norm(`${g.title} ${g.org}`), secondary: norm(`${g.subspecialty} ${g.type} ${g.country}`) }));
   for (const e of EVIDENCE) out.push(mk({ group: 'Evidence', kind: 'Evidence', id: e.id, title: e.title, sub: `${e.kind} · ${e.date}`, to: '/evidence', primary: norm(e.title), secondary: norm(e.takeaway) }));
   for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', kind: 'Page', aka: id === 'ai' ? ['ai'] : [], id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
+  out.push(mk({ group: 'Browse', kind: 'Page', id: 'duty-home', title: 'Duty mode', sub: 'Casualty, OPD, elective surgery: start from what you are doing', to: '/duty', primary: 'duty mode', secondary: 'workflow on call duty casualty ward ot post op follow up opd elective' }));
+  for (const du of DUTIES) for (const [i, st] of du.steps.entries()) out.push(mk({ group: 'Browse', kind: 'Page', id: `duty-${du.id}-${st.id}`, title: `${st.title} (${du.title})`, sub: `Duty mode · step ${i + 1}: ${st.sub}`, to: `/duty/${du.id}/${st.id}`, primary: norm(`${st.title} ${du.title}`), secondary: norm(`${st.sub} duty mode workflow`) }));
   for (const s of CURRICULUM) out.push(mk({ group: 'Browse', kind: 'Page', id: `sec-${s.id}`, title: s.title, sub: s.categories.map((c) => c.title).join(' · '), to: `/section/${s.id}`, primary: norm(s.title), secondary: norm(s.categories.map((c) => c.title).join(' ')) }));
   for (const r of REFERENCES) out.push(mk({ group: 'References', kind: 'Source', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
   return out;

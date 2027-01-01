@@ -1737,3 +1737,4 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 }
 /* dot sits on the pill corner */ .topbar .menu-pill .news-dot, .h4-bar .menu-pill .news-dot { top: -1px; right: -1px; }
 .wn-day{margin:14px 0 4px;font-size:13px}
+.h-sm { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

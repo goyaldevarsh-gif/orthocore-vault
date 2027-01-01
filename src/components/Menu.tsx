@@ -25,6 +25,7 @@ interface Item { to: string; label: string; icon: string }
 /** Quick shortcuts: a two-column grid right under the search box. */
 const TOP: Item[] = [
   { to: '/', label: 'Home', icon: 'House' },
+  { to: '/duty', label: 'Duty mode', icon: 'Route' },
   { to: '/curriculum', label: 'Overview', icon: 'BookOpen' },
   { to: '/starred', label: 'Starred', icon: 'Star' },
   { to: '/workspace', label: 'Recent', icon: 'History' },
