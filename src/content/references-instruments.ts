@@ -80,6 +80,10 @@ export const INSTRUMENT_REFS: Reference[] = [
     citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 4.4 (Paediatric fractures; Slongo T, Hunter J), pp. 385 to 411.'
   },
   {
+    id: 'aop3-3-1-3', short: 'AO Principles 3e, ch. 3.1.3 (minimally invasive osteosynthesis)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.1.3 (Minimally invasive osteosynthesis; Babst R), pp. 149 to 172; Fig. 3.1.1-17 from chapter 3.1.1 (Surgical reduction; Pesantez R), p. 131.'
+  },
+  {
     id: 'aop3-6-6', short: 'AO Principles 3e, ch. 6.6 (femur)', kind: 'textbook', year: 2017,
     citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapters 6.6.1 (Femur, proximal; Simmermacher RKJ), 6.6.2 (Femur, shaft) and 6.6.3 (Femur, distal; Oh J-K), pp. 777, 808 and 828.'
   },

@@ -425,3 +425,135 @@ export const traumaNailTechnique = pack({
     ] }
   ]
 });
+
+/* ------------------------------------------------------------------ MIPO */
+const MI = (f: string, page: string) => AOP3_FIG('chapter 3.1.3 (Minimally invasive osteosynthesis; Babst R)', f, page);
+
+export const traumaMipoGuide = pack({
+  id: 'trauma-mipo-guide', title: 'Minimally Invasive Plating (MIPO): Plan, Reduce, Plate, Check', place: 'traumaImplants', updated: '2027-01-01',
+  summary: 'Plating through small incisions: when MIPO is the right tool, the planning checklist, danger zones, indirect reduction tools (traction table, distractor, Schanz screws, collinear forceps, cerclage passer), plate length and contouring, rotation checks, and the back-up plan.',
+  aliases: ['MIPO', 'minimally invasive plate osteosynthesis', 'MIO', 'minimally invasive osteosynthesis', 'submuscular plating', 'bridge plate MIPO', 'percutaneous plating', 'indirect reduction', 'collinear forceps', 'cerclage wire passer', 'MIO wire passer', 'epiperiosteal tunnel', 'biological osteosynthesis', 'plate length three times fracture', 'rotational malalignment MIPO', 'danger zones plate', 'axillary nerve 5 to 7 cm', 'saphenous nerve medial malleolus', 'implant removal locking screw'],
+  badges: ['AO Principles ch. 3.1.3'],
+  basis: 'AO Principles of Fracture Management 3e, ch. 3.1.3 (Minimally invasive osteosynthesis; Babst R): definition, indications, planning, reduction, plate choice, aftercare',
+  tagline: 'MIPO is not the smallest scar; it is a plate slid under the muscle, fixed away from the fracture, after an indirect reduction that you check on the C-arm for length, axis and rotation. Have a back-up plan to open up.',
+  stats: [
+    ['3 times', 'Plate at least three times the fracture length', 'op', 'AO Principles ch. 3.1.3: as a rule the plate length should be three times the fracture length.'],
+    ['10 to 14 holes', 'Tibia and humerus: plate length', 'info', 'AO Principles ch. 3.1.3: conventional plates long, 10 to 14 holes in the tibia and humerus, 16 to 24 in the femur.'],
+    ['Up to 25%', 'Rotational malalignment reported after MIPO', 'warn', 'AO Principles ch. 3.1.3: the literature shows rotational malalignment in as many as 25% of cases.'],
+    ['1 to 2 years', 'Earliest reasonable implant removal', 'info', 'AO Principles ch. 3.1.3: removal may be considered after 1 to 2 years in young patients, the lower limb, or if the implant irritates.']
+  ],
+  look: [
+    'Is this a metaphyseal or multifragmentary fracture, or a case where soft tissue, canal, or an implant in the canal rules out a nail?',
+    ['Relative stability (long bridge plate) for multifragmentary fractures, or absolute stability (lag screw plus protection plate) for a simple type A fracture?', 'AO Principles ch. 3.1.3, section 4.4.'],
+    'Where are the danger zones at this level, and can you draw both legs free for a length, axis and rotation template?'
+  ],
+  act: [
+    ['Plan position, C-arm, instruments, reduction tactic, plate contour and the back-up plan before you start.', 'AO Principles ch. 3.1.3, section 4.1.'],
+    ['Reduce indirectly, make a stable operative field with traction, and slide the plate under the muscle.', 'AO Principles ch. 3.1.3, section 4.3.'],
+    ['Check length, alignment and rotation on the C-arm before the final fixation.', 'AO Principles ch. 3.1.3, section 4.6.']
+  ],
+  flags: [
+    ['Rotational malalignment is the typical hidden error of MIPO: check it against the other leg.', 'AO Principles ch. 3.1.3, section 4.4.'],
+    ['Without imaging MIPO is not feasible. Keep your hands out of the beam with traction tools.', 'AO Principles ch. 3.1.3, section 4.6.']
+  ],
+  numbers: ['Plate over 3 times fracture length', 'Tibia and humerus 10 to 14 holes', 'Femur 16 to 24 holes'],
+  key: [
+    ['Minimally invasive osteosynthesis (MIO) is internal fixation through small incisions, using indirect reduction and an implant put in away from the fracture zone. It includes external fixators, nails, percutaneous K-wires and screws, and MIPO.', 'AO Principles ch. 3.1.3, section 2.'],
+    ['The aim is biological: avoid devascularising fragments. It is not to make the smallest scar. Extend the wound by a few millimetres rather than stretch the skin.', 'AO Principles ch. 3.1.3, section 4.3.'],
+    ['A locking plate does not need exact contouring, because the angular stability keeps the reduction. A conventional plate does: the first screw pulls the bone to the plate and can lose reduction.', 'AO Principles ch. 3.1.3, section 4.5, Fig. 3.'],
+    ['MIPO is too dangerous for general use in the distal humerus and the forearm, because of the close nerves and vessels.', 'AO Principles ch. 3.1.3, section 5.']
+  ],
+  glance: [
+    cards('When MIPO', ['Layers', 'Metaphysis', 'Fractures with joint extension or a wide canal', 'info'], ['Bandage', 'Soft tissue', 'When an open approach is unsafe', 'op'], ['Ban', 'Nail not possible', 'Implant or deformity in the canal, open growth plates', 'info'], ['HeartPulse', 'Polytrauma', 'Avoid the reaming insult', 'warn']),
+    sequence('MIPO in order', 'Plan and position, both legs free', 'Stable operative field: traction, distractor or fixator', 'Indirect reduction, check on C-arm', 'Slide the plate under the muscle, fix it to one main fragment', 'Check length, axis, rotation', 'Fix the other main fragment, then the remaining screws'),
+    dodont(['Check rotation against the good leg', 'Use a plate over three times the fracture length', 'Have a plan to open up'], ['Stretch skin over a small incision', 'Bend the plate at a locking hole', 'Expose the fracture unless the back-up plan needs it'])
+  ],
+  mistakes: [
+    ['Accepting a reduction on the AP view only', 'Rotation is the most common hidden error: up to 25% in the literature.', 'Drape both legs free and compare length, axis and rotation with the good side (AO Principles ch. 3.1.3, section 4).'],
+    ['A short plate for a long fracture zone', 'Strain concentrates over a short span and the plate fatigues.', 'Use a plate at least three times the fracture length, running from one metaphysis to the other (AO Principles ch. 3.1.3, section 4.5).'],
+    ['Placing the plate off centre on the shaft', 'The screw goes tangentially through the bone and loses fixation.', 'Centre the plate on the shaft (AO Principles ch. 3.1.3, Fig. 16).']
+  ],
+  from: 'AO Principles of Fracture Management 3e, ch. 3.1.3.',
+  refs: ['aop3-3-1-3'],
+  verify: [
+    'Everything here is from AO Principles 3e ch. 3.1.3 (Babst). The chapter gives the principles; segment-by-segment technique (incisions, tunnels, plate type) is in that chapter and in the approach pages, and is not repeated here.',
+    'The plate lengths (10 to 14 holes in tibia and humerus, 16 to 24 in femur) are for conventional plates as stated in the chapter; locking plates of other systems differ.',
+    'The chapter gives no percentage of success for MIPO compared with open plating, and none is shown.',
+    'The tibial MIPO incisions and tunnel are on the tibial approaches page: this page links there.'
+  ],
+  parts: [
+    { id: 'plan', title: 'When, and how to plan', refs: ['aop3-3-1-3'], blocks: [
+      table('MIPO is used when', ['Situation', 'Why'], [
+        ['Metaphyseal fracture', 'Biological advantage over open reduction'],
+        ['Soft tissue does not allow an open procedure', 'Protects the envelope'],
+        ['Pattern unsuitable for a nail', 'Intra-articular extension, or a narrow or deformed canal'],
+        ['Something blocks the canal', 'A prosthesis or a femoral nail'],
+        ['Open growth plates', 'A nail would cross the physis'],
+        ['General condition (polytrauma, lung contusion)', 'Avoids the extra insult of reaming']
+      ], 'Source: AO Principles 3e ch. 3.1.3, section 3.'),
+      facts(
+        ['Plan: position of the patient and staff, instruments and implants, C-arm position and a radiolucent table, draping, the biomechanical concept, approach, sequence, how to reduce, fixation steps, closure and aftercare.', 'AO Principles ch. 3.1.3, section 4.1.'],
+        ['Drape both legs free so the healthy leg is a template for length, alignment and rotation.', 'AO Principles ch. 3.1.3, section 4.'],
+        ['Decide early: bridge plate (relative stability) or lag screw and protection plate (absolute stability), and how the reduction will be held.', 'AO Principles ch. 3.1.3, section 4.1.']
+      )
+    ], more: [
+      table('Danger zones named in the chapter', ['Segment', 'Structure at risk'], [
+        ['Proximal humerus', 'Axillary nerve 5 to 7 cm below the acromion tip, from behind to in front'],
+        ['Humeral shaft', 'Radial nerve (back, then front lateral, between brachialis and brachioradialis); musculocutaneous nerve under the biceps'],
+        ['Femoral shaft', 'Superficial femoral artery in the adductor canal, at the junction of the middle and distal third, close to the medial and posterior femur'],
+        ['Distal tibial shaft', 'Anterior tibial artery and deep peroneal nerve, crossing the distal third from back to front'],
+        ['Medial malleolus', 'Saphenous nerve and vein']
+      ], 'Source: AO Principles 3e ch. 3.1.3, section 4.2.'),
+      link('/topic/trauma-approach-tibia-guide', 'Tibial approaches, including the MIPO tunnel')
+    ] },
+    { id: 'reduce', title: 'Reduce without touching the fracture', refs: ['aop3-3-1-3'], blocks: [
+      quickFig('imp-mi-collinear', 'Collinear reduction forceps with different tips (a): for shaft, pelvic and proximal femur, and articular fractures. They go through a short skin incision (b) and hold a reduction against the plate (c, d).', MI('3.1.3-1a–d', '151')),
+      facts(
+        ['Closed indirect reduction is the main idea. Use the soft-tissue envelope and traction along the limb axis. Complete muscle relaxation may be needed.', 'AO Principles ch. 3.1.3, section 4.3.'],
+        ['A stable operative field: traction table, one or two large femoral distractors, or an external fixator. The plate itself, fixed first to one fragment, can help align the fracture.', 'AO Principles ch. 3.1.3.'],
+        ['Fine-tune with bumps or radiolucent triangles, Schanz screws, percutaneous ball-spike pushers, manipulators, collinear forceps or an intramedullary rod.', 'AO Principles ch. 3.1.3.']
+      )
+    ], more: [
+      fig('imp-mi-wirepasser', 'The MIO cerclage set: a tunnelling device (a), a passer that closes around the bone (b, c, d to f), a wire cutter (g) and a trocar (h).', AOP3_FIG('chapter 3.1.1 (Surgical reduction; Pesantez R)', '3.1.1-17a–h', '131')),
+      fig('imp-mi-limited-open', 'A 16-year-old with a simple tibial fracture: a joystick did not give an anatomical reduction, so a limited open approach was used before the plate was slid in (a); bridging plate (b); healed at one year (c).', MI('3.1.3-2a–c', '152')),
+      facts(
+        ['Cerclage is a simple centripetal reduction tool for simple spiral or oblique fractures and for fragments around a prosthesis. The periosteal blood supply must not be stripped at the fracture; the MIO wire passer goes around the bone without damaging soft tissue.', 'AO Principles ch. 3.1.3, section 4.3.'],
+        ['Displaced articular fractures and simple metaphyseal or diaphyseal fractures need anatomical reduction and lag screws. Use a limited open approach if closed reduction cannot give it.', 'AO Principles ch. 3.1.3.']
+      )
+    ] },
+    { id: 'plate', title: 'Plate: length, contour, position', refs: ['aop3-3-1-3'], blocks: [
+      quickFig('imp-mi-lcp-contour', 'Conventional screws pull the bone to the plate (a): reduction is lost if the plate is not contoured exactly. Locking screws keep the reduction even if the plate is not exactly contoured (b).', MI('3.1.3-3a–b', '153')),
+      facts(
+        ['For most MIPO, relative stability is the principle: a long plate bridging a multifragmentary fracture from one metaphysis to the other. For simple type A fractures use a lag screw and protection plate.', 'AO Principles ch. 3.1.3, section 4.4.'],
+        ['Conventional plates: 10 to 14 holes in the tibia and humerus, 16 to 24 in the femur; as a rule three times the fracture length.', 'AO Principles ch. 3.1.3, section 4.5.'],
+        ['Precontour a conventional plate on a plastic bone model and send it for sterilisation. Straight LCPs need only minimal contouring, so the plate does not stick out under the skin. Do not bend in a threaded hole.', 'AO Principles ch. 3.1.3, section 4.5.'],
+        ['Subcutaneous plates must be contoured and placed to avoid pressure necrosis of the wound (a problem with tibial plates at the medial malleolus).', 'AO Principles ch. 3.1.3, section 4.3.']
+      )
+    ], more: [
+      fig('imp-mi-screw-density', 'Centre the plate on the shaft. A plate off centre sends the screw tangentially through the bone, which loses fixation.', MI('3.1.3-16a–b', '171'))
+    ] },
+    { id: 'after', title: 'Imaging, back-up plan, aftercare, removal', refs: ['aop3-3-1-3'], blocks: [
+      facts(
+        ['Use the image intensifier for AP and lateral checks of the reduction, with a stable field so you can take pictures without your hands in the beam.', 'AO Principles ch. 3.1.3, section 4.6.'],
+        ['Back-up plan: a small opening at the fracture to place an instrument; or expose the fracture as for conventional plating; or get help.', 'AO Principles ch. 3.1.3, section 4.7.'],
+        ['Aftercare is as for other fixation. Elevate and splint; an ankle and foot U-slab prevents contracture. Mobilise joints early, especially after articular fractures. Limit weight bearing by bone quality and fixation stability. Antibiotic and thromboembolic prophylaxis.', 'AO Principles ch. 3.1.3, section 4.8.'],
+        ['Removal: consider after 1 to 2 years if the patient is young, in the lower limb, or the plate irritates. Keep extraction screws and special drill bits for jammed locking screw heads. Advise against contact sports and heavy work for 2 to 4 months after removal. Warn that a broken screw may be left in.', 'AO Principles ch. 3.1.3, section 6 and 7.']
+      ),
+      link('/topic/trauma-plating-steps-guide', 'Plate steps and drill guides'),
+      link('/topic/trauma-fixation-plates-guide', 'Bridge plate concept')
+    ] },
+    { id: 'choose', title: 'Which one, and when', refs: ['aop3-3-1-3'], blocks: [
+      ifthen('MIPO, nail or open plating?', [
+        ['Metaphyseal fracture with a wide canal or joint extension', 'MIPO (or nail with blocking screws if the canal fits)', 'AO Principles ch. 3.1.3, section 3.'],
+        ['Canal blocked by a prosthesis or nail', 'MIPO', 'AO Principles ch. 3.1.3, section 3.'],
+        ['Multifragmentary fracture, soft tissue in poor condition', 'Bridge plate by MIPO, relative stability', 'AO Principles ch. 3.1.3, section 4.4.'],
+        ['Simple type A fracture', 'Lag screw through a small incision plus protection plate, absolute stability', 'AO Principles ch. 3.1.3, section 4.4.'],
+        ['Closed reduction does not work', 'Limited open reduction, then plate', 'AO Principles ch. 3.1.3, section 4.3.'],
+        ['Distal humerus, forearm', 'Not MIPO: nerves and vessels too close', 'AO Principles ch. 3.1.3, section 5.'],
+        ['Locking plate, plate shape not exact', 'Acceptable: angular stability keeps the reduction', 'AO Principles ch. 3.1.3, Fig. 3.']
+      ]),
+      link('/topic/trauma-nail-technique-guide', 'Nailing tools and checks'),
+      link('/topic/trauma-exfix-steps-guide', 'External fixator as a reduction frame')
+    ] }
+  ]
+});
