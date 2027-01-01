@@ -245,4 +245,9 @@ Topics: 186 arm backslabs, 187 leg backslabs, 188 full casts, 189 slabs and elev
 Matched (McRae, Koval, Rockwood): slab 15 cm x 8 layers, stirrup 10 cm x 4 layers and twice the backslab length (McRae ch.4); saw move 2 cm between cuts (ch.4); Neer part displaced over 1 cm or 45 degrees (ch.8); proximal humerus 90% non-operative, about 10% for surgery (ch.8, 9); humeral shaft 3 to 5% of fractures, 2 to 10% open (Koval ch.16), non-union up to 10% (McRae ch.9; Koval says up to 15%); clavicle non-union 10% non-operative (McRae ch.8; Rockwood 0 to 10% after fixation); traction pin 2 cm posterior to tibial tuberosity (McRae ch.18).
 Nothing removed. Wording: inner/outer cortex to medial/lateral, behind the tibial tuberosity to posterior; "behind the knee" kept in slab steps. 8 search rows.
 Open: shaft non-union 10% (McRae) vs up to 15% (Koval): page shows McRae; Koval cross-check section on the page lists the difference only where already present.
-NEXT RUN: topic 198.
+### Day 6 PM, topics 198 to 215 (1 Jan 2027)
+Topics: 198 distal humerus, 199 radial head and neck, 200 olecranon, 201 elbow dislocation and terrible triad, 202 forearm ring injuries, 203 both bones, 204 Monteggia, 205 hand assessment, 206 metacarpal, 207 phalanx and dislocations, 208 hand soft tissue, 209 wrist X-ray, 210 distal radius patterns, 211 distal radius treatment, 212 scaphoid, 213 perilunate, 214 carpal tunnel and other carpal injuries, 215 pelvic ring.
+Matched: metacarpal neck under 10 degrees (2nd, 3rd) and under 30 and 40 (4th, 5th) (Koval ch.24) against McRae 20 and 45 (ch.13); hand slab 8 to 10 cm x 8 layers (McRae); SL gap over 3 mm (Rockwood) and over 5 mm diagnostic; DISI over 60 (Rockwood) vs over 70 (Koval), VISI under 30, both shown; olecranon excision up to 75% sequential (Rockwood), up to 50% (Koval); APC II diastasis over 2.5 cm (McRae, Rockwood, Koval); 50% of elbow dislocations have MCL and lateral complex disruption (McRae).
+Nothing removed. One sweep change kept (lateral cortex in a sacral screw step). 8 search rows.
+Open: none new.
+NEXT RUN: topic 216.
