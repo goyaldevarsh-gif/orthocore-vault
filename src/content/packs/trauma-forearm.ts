@@ -2,6 +2,7 @@ import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(11, 'Forearm', fig, page);
+const ZH = (f: string) => `Courtesy: Zhang R, Wang X, Xu J, Kang Q, Hamdy RC. Neglected Monteggia fracture: a review. EFORT Open Rev 2022;7(4):287\u2013295 (doi:10.1530/EOR-21-0087), ${f}. CC BY-NC 4.0.`;
 
 export const traumaForearmRing = pack({
   id: 'trauma-forearm-ring-guide', title: 'Forearm Injuries: Galeazzi, Essex-Lopresti and the Radius', place: 'traumaForearm', updated: '2026-12-24',
@@ -261,12 +262,14 @@ export const traumaMonteggia = pack({
     ['Ignoring the radial nerve branches', 'PIN injury is more common in type 2.', 'Test and document before surgery (Handbook ch. 21).']
   ],
   from: 'McRae 4e ch. 11; Handbook of Fractures 6e ch. 21.',
-  refs: ['rg10-ch42', 'koval-hof6', 'mcrae4-c11'],
+  refs: ['rg10-ch42', 'koval-hof6', 'mcrae4-c11', 'zhang-2022-monteggia'],
   verify: ['ATLS is not among our sources.', 'McRae ch. 11 and Handbook of Fractures 6e ch. 21 were used.', 'Rockwood and Green 10e ch. 42 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
-    { id: 'bado', title: 'Recognise and classify', refs: ['mcrae4-c11'], blocks: [
+    { id: 'bado', title: 'Recognise and classify', refs: ['mcrae4-c11', 'zhang-2022-monteggia'], blocks: [
       quickFig('tr-fa-mont-xr', 'Monteggia fracture-dislocation: ulnar fracture with a dislocated radial head.', C('11.15', '225')),
       fig('tr-fa-bado', 'Bado classification: 1 anterior, 2 posterior, 3 lateral, 4 anterior with both-bones fracture.', C('11.16', '225')),
+      fig('tr-mont-ulnar-bow', 'Ulnar bow sign. Draw a line along the dorsal border of the ulna from the olecranon to its distal end on a lateral view. Any point of the ulnar shaft that passes this line by more than 1 mm means the ulna is bent.', ZH('Figure 1')),
+      fig('tr-mont-storen', 'The Storen line. The axis of a normal radius runs through the centre of the capitellum, best seen on a lateral view. If the line misses the capitellum, the radial head is out.', ZH('Figure 2')),
       facts(
         ['A fracture of the proximal ulna with radial head dislocation; highly unstable.', 'McRae ch. 11.'],
         ['Mechanisms (Handbook): type 1 forced pronation; type 2 axial load with the elbow flexed; type 3 forced abduction; type 4 as type 1 with the radius failing.', 'Handbook of Fractures ch. 21.']

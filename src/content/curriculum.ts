@@ -478,7 +478,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-plating-steps', 'Plating step by step: drill guides, compression, bending', 'Green and gold guides, universal guide, tension device, prebending, locking-screw order', 'trauma-plating-steps-guide'],
       ['trauma-t-exfix-steps', 'External fixator: pins, clamps, frame and pin care', 'Schanz screw and clamps, safe zones, stiffness, modular reduction steps, pin care, when to convert', 'trauma-exfix-steps-guide'],
       ['trauma-t-nail-technique', 'Nailing technique and checks: length, entry, reduction aids, rotation, locking', 'Nail length, entry points, Schanz screws, distractor, Poller screws, backstroke, length and rotation checks', 'trauma-nail-technique-guide'],
-      ['trauma-t-mipo', 'Minimally invasive plating (MIPO): plan, reduce, plate, check', 'When MIPO, danger zones, reduction tools, plate length and contour, rotation check, back-up plan', 'trauma-mipo-guide']
+      ['trauma-t-mipo', 'Minimally invasive plating (MIPO): plan, reduce, plate, check', 'When MIPO, danger zones, reduction tools, plate length and contour, rotation check, back-up plan', 'trauma-mipo-guide'],
+      ['trauma-t-esin', 'Elastic nailing (ESIN) in children: femur and forearm steps', 'Nail size 40 percent, entry, prebend, pass, cut, remove', 'trauma-esin-steps-guide']
     ])
   ] },
   { id: 'trauma-ward', group: 'ward', no: '02', title: 'Ward and Wound', icon: 'Bone', categories: [
@@ -662,7 +663,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-ex-foot', 'Foot and heel exercises', 'Calf and plantar fascia stretches with hold times, eccentric calf raises', 'rehab-ex-foot-guide']
     ]),
     cat('rehab-ex-spine', 'Spine', [
-      ['rehab-t-ex-back', 'Back exercises: chronic low back pain', 'Stabilisation, motor control, stretching, strengthening; weeks and sessions', 'rehab-ex-back-guide']
+      ['rehab-t-ex-back', 'Back exercises: chronic low back pain', 'Stabilisation, motor control, stretching, strengthening; weeks and sessions', 'rehab-ex-back-guide'],
+      ['rehab-t-ex-neck', 'Neck exercises: what to prescribe', 'Range of motion, chin tuck, strengthening, scapular work, doses', 'rehab-ex-neck-guide']
     ])
   ] },
   { id: 'rehab-by-region', group: 'rehab', no: '03', title: 'Rehab by Region and Pathology', icon: 'Stethoscope', categories: [
@@ -673,7 +675,10 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
       ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide'],
       ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide'],
-      ['rehab-t-hand-wrist', 'Hand and wrist rehabilitation', 'Position of safety, splints, fracture weeks, flexor tendon protocol', 'rehab-hand-wrist-guide']
+      ['rehab-t-hand-wrist', 'Hand and wrist rehabilitation', 'Position of safety, splints, fracture weeks, flexor tendon protocol', 'rehab-hand-wrist-guide'],
+      ['rehab-t-extensor', 'Extensor tendon repair: splint and motion plan', 'Static, early active and relative motion, zones V and VI', 'rehab-extensor-tendon-guide'],
+      ['rehab-t-cts', 'Carpal tunnel: advice before and after release', 'No wrist splint, finger movement, wound, return to work', 'rehab-carpal-tunnel-guide'],
+      ['rehab-t-crps', 'CRPS: spot it and act early', 'Budapest criteria, early therapy, mirror therapy, when to refer', 'rehab-crps-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
@@ -705,7 +710,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   { id: 'rehab-aids', group: 'rehab', no: '04', title: 'Aids and Bedridden Care', icon: 'Stethoscope', categories: [
     cat('rehab-aids-walk', 'Walking aids and wheelchairs', [
       ['rehab-t-aids-choose', 'Choosing an aid', 'Cane, crutch, walker, rollator, wheelchair', 'rehab-aids-choose-guide'],
-      ['rehab-t-aids-size', 'Setting the height', 'Wrist crease, armpit and olecranon rules', 'rehab-aids-size-guide']
+      ['rehab-t-aids-size', 'Setting the height', 'Wrist crease, armpit and olecranon rules', 'rehab-aids-size-guide'],
+      ['rehab-t-crutch-stairs', 'Crutch walking and stairs', 'Gait for each weight-bearing order, up with the good, down with the bad', 'rehab-crutch-stairs-guide']
     ]),
     cat('rehab-aids-bed', 'Bed care and pressure injury', [
       ['rehab-t-bedridden', 'Caring for a bedridden patient', 'Turning, mattress, skin checks, when to refer', 'rehab-bedridden-guide']

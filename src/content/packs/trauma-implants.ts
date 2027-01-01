@@ -1,5 +1,5 @@
 import { AOP3_FIG, EO_FIG, MCRAE_FIG } from '../courtesy';
-import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const M = (f: string, page: string) => MCRAE_FIG(17, 'Hip', f, page);
 const EO = (f: string, page: string) => EO_FIG(127, f, page);
@@ -55,11 +55,11 @@ export const traumaDhsDcs = pack({
     ['Using a DHS for a reverse oblique or subtrochanteric fracture', 'The fracture slides and displaces further.', 'Use a cephalomedullary nail (McRae ch. 17, Evans types 4 and 5).']
   ],
   from: 'McRae 4e ch. 17 (DHS technique), Essential Orthopedics ch. 127 (parts), Rockwood and Green 10e ch. 54, AO Principles 3e ch. 6.6.1 and 6.6.3.',
-  refs: ['mcrae4-c17', 'varshney-2016', 'rg10-ch54', 'aop3-6-6'],
+  refs: ['mcrae4-c17', 'varshney-2016', 'rg10-ch54', 'aop3-6-6', 'ao-sr-dcs'],
   verify: [
     'The DHS steps, the 25 mm tip-apex limit and the postoperative advice are from McRae ch. 17. The instrument sizes (guide wire 2.5 mm by 230 mm, reamer 8 and 12.6 mm, tap and screw 12.5 mm) are from Essential Orthopedics ch. 127 and differ between makers; check the set you use.',
     'McRae says a tap is usually not needed in the elderly and may be used in young bone. Rockwood and Green says tapping the head also reduces rotation of the head when the screw goes in. Both are shown.',
-    'McRae gives no detailed DCS technique. The DCS part uses the McRae indication and the AO Principles distal femur figure only. No step-by-step DCS source was found in the books we hold.',
+    'McRae gives no detailed DCS technique. The DCS steps, the 2 cm wire position, the 2 to 3 mm screw projection and the aftercare are from the AO Surgery Reference page (MIO DCS), read online; they are a minimally invasive variant and source to confirm against your set.',
     'Not found in our sources: a stand-alone rule for the number of position screws in the plate. McRae only says to place the most distal one first.'
   ],
   parts: [
@@ -104,7 +104,7 @@ export const traumaDhsDcs = pack({
       link('/tools/tad', 'Tip-apex distance calculator', 'Do not repeat the measurement by hand: use the tool'),
       link('/topic/trauma-hip-fracture-guide', 'Hip fracture page', 'Set-up, TAD figure, DHS against nail, Evans types')
     ] },
-    { id: 'dcs', title: 'DCS: the same idea at the distal femur', refs: ['mcrae4-c5', 'aop3-6-6'], blocks: [
+    { id: 'dcs', title: 'DCS: the same idea at the distal femur', refs: ['mcrae4-c5', 'aop3-6-6', 'ao-sr-dcs'], blocks: [
       quickFig('imp-ao-dcs-distal', 'Fig. 6.6.3-19. A: a 95 degree angled blade plate, seating chisel parallel to the joint line. B: the dynamic condylar screw applied.', AOP3_FIG('chapter 6.6.3 (Femur, distal)', '6.6.3-19a,b', '828')),
       facts(
         ['The dynamic condylar screw (DCS) has the same indications as a blade plate and is put in with a jig. It is technically easier than the blade plate.', 'McRae ch. 5, fixed-angle devices.'],
@@ -113,6 +113,22 @@ export const traumaDhsDcs = pack({
         ['Fix the joint surface with lag screws first; the DCS or blade plate then bridges the joint block to the shaft.', 'AO Principles ch. 6.6.3, Fig. 6.6.3-19.']
       ),
       link('/topic/trauma-distal-femur-guide', 'Distal femur fractures', 'Where the DCS is a table line')
+    ], more: [
+      how(
+        ['Position', 'Supine with the knee flexed 30 or 90 degrees, or lateral (useful in the obese).'],
+        ['Approach', 'Lateral, only as large as the implant needs. Stab cuts proximally, only big enough for single screws.'],
+        ['Guide wire', 'Enters 2 cm proximal to the distal end of the femur, at the junction of the anterior and middle thirds on the lateral view. The tip just engages the medial cortex. Check length on an AP view with the leg internally rotated 30 degrees.'],
+        ['Ream and tap', 'Set the DCS triple reamer to the right depth and ream over the wire. Tap, but leave out the tap in osteoporotic bone.'],
+        ['Screw', 'Insert the DCS so its outer end stays 2 to 3 mm outside the lateral cortex.'],
+        ['Plate', 'Take off the T-handle, pass the barrel over the screw, push the plate from distal to proximal under vastus lateralis. Put the handle back parallel to the distal fragment on the lateral view and impact the plate down. A compression screw couples the DCS, except in osteoporotic bone.'],
+        ['Antirotation screw', 'A cancellous screw through the most distal plate hole.'],
+        ['Shaft screws', 'Stab incisions. First cortex screw in but not fully tight, check the plate is mid-lateral on the shaft, then tighten. Tighten the more distal shaft screw after the most proximal one is fully in.']
+      ),
+      table('Aftercare as the AO page gives it', ['Item', 'Advice'], [
+        ['Weight-bearing', 'Touch-down 10 to 15 kg for 6 to 10 weeks, then full over 2 to 3 weeks; full weight-bearing without aids by about 12 weeks'],
+        ['Follow-up', 'Wound check at 2 to 3 weeks, then 6 weeks, 12 weeks, 6 months, 12 months']
+      ], 'AO Surgery Reference, distal femur, MIO DCS (AO Foundation).'),
+      warn('Source to confirm: these steps are from the AO Surgery Reference MIO DCS page, which describes a minimally invasive technique. Guide-wire and reamer depths come from the jig of the DCS set you hold; the DCS is now rarely used and locked plates have largely replaced it.')
     ] },
     { id: 'choose', title: 'Which one, and when: DHS, DCS or nail', refs: ['mcrae4-c17', 'rg10-ch54', 'aop3-6-6'], blocks: [
       quickFig('imp-ao-it-options-top', 'Options for a 31A2.3 fracture (AO Fig. 6.6.1-3): b, a cephalomedullary nail; c, DHS with a trochanteric stabilising plate and a wire or screws.', AO_IT('6.6.1-3b,c')),

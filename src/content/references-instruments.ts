@@ -105,5 +105,17 @@ export const INSTRUMENT_REFS: Reference[] = [
   {
     id: 'mcrae4-hip-hemi', short: 'McRae 4e, ch. 17 (hemiarthroplasty technique)', kind: 'textbook', year: 2024,
     citation: 'Hip fracture: hemiarthroplasty technique. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 17 (Hip), Figures 17.10 and 17.15 to 17.17, pp. 361–366.'
+  },
+  {
+    id: 'ao-sr-dcs', short: 'AO Surgery Reference, DCS (distal femur)', kind: 'reference', year: 2018,
+    citation: 'AO Surgery Reference. Distal femur, basic technique: MIO DCS (dynamic condylar screw). AO Foundation. Page read online; steps and the 2 cm and 2 to 3 mm figures are quoted from it.', url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur/basic-technique/mio-dcs-dynamic-condylar-screw'
+  },
+  {
+    id: 'synthes-screw-chart', short: 'Synthes screw, drill and tap reference chart', kind: 'reference', year: 2020,
+    citation: 'Synthes screw reference chart (conventional screws 1.0 to 6.5 mm and cannulated screws: threaded-hole drill, gliding-hole drill, tap, driver). Manufacturer chart as hosted by a reseller. Source to confirm against the set you use.', url: 'https://cdn.shopify.com/s/files/1/0272/5095/0247/files/Synthes_screw_reference_chart.pdf'
+  },
+  {
+    id: 'aofoundation-screws-handout', short: 'AO Foundation handout, screws', kind: 'reference', year: 2020,
+    citation: 'AO Foundation, competency-based education handout: screws (glide hole 4.5 mm and pilot hole 3.2 mm for a conventional 4.5 mm cortex screw).', url: 'https://int.aofoundation.org/trauma/-/media/project/aocd/aotrauma/documents/competency-based-education/handout_screws_english_high.pdf'
   }
 ];
