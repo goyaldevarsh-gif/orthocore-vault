@@ -188,7 +188,15 @@ function build(): Doc[] {
 }
 
 /** Call once when the search screen opens so the first keystroke is instant. */
-export function warmSearch() { docs ??= build(); }
+let warmed = false;
+/** Builds the index, then runs one search while the phone is idle, so that the first real search does not pay for the lazy tables (typo words, named items). */
+export function warmSearch() {
+  docs ??= build();
+  if (warmed) return;
+  warmed = true;
+  const idle = (typeof requestIdleCallback === 'function' ? (f: () => void) => requestIdleCallback(f, { timeout: 1500 }) : (f: () => void) => setTimeout(f, 60));
+  idle(() => { try { searchWithMeta('knee arthroplasty rckwd'); suggest('kn'); } catch { /* warming only */ } });
+}
 
 /**
  * Abbreviations and everyday names residents type, mapped to words that appear in titles and
@@ -277,9 +285,33 @@ Object.assign(SYNONYMS, {
   jamna: ['vte', 'clots'], jam: ['vte'], thakka: ['vte', 'clots'], tootti: ['fracture'], tooti: ['fracture'], toota: ['fracture'], 'beh raha': ['bleeding', 'shock'], kamzor: ['osteoporosis'], cancer: ['bone lesion', 'mirels', 'sins', 'metastasis'], bistar: ['bedridden'], dekhbhal: ['care'],
 });
 
+// Spelt-out names of the arthroplasty short forms, and named tests that are written without their apostrophe (search thread, Jan 2027).
+Object.assign(SYNONYMS, {
+  'total knee replacement': ['tkr', 'total knee replacement'], 'total knee arthroplasty': ['tkr', 'total knee replacement'], 'knee replacement': ['tkr', 'knee replacement'], 'knee arthroplasty': ['tkr', 'knee replacement'],
+  'total hip replacement': ['thr', 'total hip replacement'], 'total hip arthroplasty': ['thr', 'total hip replacement'], 'hip replacement': ['thr', 'hip replacement'], 'hip arthroplasty': ['thr', 'hip replacement'],
+  'partial knee replacement': ['uka', 'unicompartmental'], 'half knee replacement': ['uka', 'unicompartmental'], 'unicompartmental knee': ['uka', 'unicompartmental'], 'anterior cruciate ligament': ['acl'], 'posterior cruciate ligament': ['pcl'],
+  'femoroacetabular impingement': ['fai', 'hip arthroscopy'], 'cam impingement': ['fai', 'hip arthroscopy'], 'pincer impingement': ['fai', 'hip arthroscopy'], fai: ['femoroacetabular impingement'], uka: ['unicompartmental knee arthroplasty'],
+  jobe: ['cuff and impingement examination', 'empty can'], 'empty can': ['cuff and impingement examination', 'supraspinatus'], 'full can': ['cuff and impingement examination'], 'drop arm': ['cuff and impingement examination'], 'lift off': ['subscapularis', 'cuff and impingement examination'], 'belly press': ['subscapularis'],
+  obrien: ['biceps slap and ac examination', 'slap'], 'o brien': ['biceps slap and ac examination', 'slap'], obriens: ['biceps slap and ac examination', 'slap'], 'active compression': ['biceps slap and ac examination', 'slap'], speeds: ['biceps slap and ac examination', 'biceps'], yergason: ['biceps slap and ac examination', 'biceps'], yergasons: ['biceps slap and ac examination', 'biceps'],
+  'apprehension test': ['instability examination'], relocation: ['instability examination'], sulcus: ['instability examination', 'posterior instability'], latarjet: ['remplissage', 'bone procedures', 'glenoid bone loss', 'front instability'],
+  'acl revision': ['revision acl reconstruction'], 'redo acl': ['revision acl reconstruction'], 'failed acl': ['revision acl reconstruction'], 'acl child': ['acl tear in the growing child'], 'acl in children': ['acl tear in the growing child'], 'acl in kids': ['acl tear in the growing child'], 'paediatric acl': ['acl tear in the growing child'], 'pediatric acl': ['acl tear in the growing child'],
+  'figure of four': ['knee seen through the scope', 'portals', 'positioning'], 'figure of 4': ['knee seen through the scope', 'portals', 'positioning'],
+  'fluid pressure': ['fluid pumps and pressure'], 'pump pressure': ['fluid pumps and pressure'], 'arthroscopy fluid': ['fluid pumps and pressure'],
+  'flexion contracture': ['stiff knee', 'fixed flexion'], 'fixed flexion': ['stiff knee', 'flexion contracture'],
+  'lag screw technique': ['screws'], 'lag screw': ['screws'], 'weight bearing terms': ['rehab orders'], 'pwb nwb': ['rehab orders'], nwb: ['rehab orders'], pwb: ['rehab orders'], fwb: ['rehab orders'],
+  'pji diagnosis': ['pji prove it'], 'diagnose pji': ['pji prove it'], 'infected replacement': ['pji'], 'infected tkr': ['pji'], 'infected thr': ['pji'],
+  'aspirin vs enoxaparin': ['clots after tkr and thr'], 'dvt prophylaxis': ['clots after tkr and thr'], 'vte prophylaxis': ['clots after tkr and thr'], 'thromboprophylaxis': ['clots after tkr and thr'],
+  'groin pain after': ['painful knee or hip replacement'], 'thigh pain after': ['painful knee or hip replacement'],
+  'physio after': ['rehab'], 'physiotherapy after': ['rehab'], 'ke baad physio': ['rehab'], 'ke baad': ['after'], 'operation ke baad': ['after', 'rehab'], 'surgery ke baad': ['after', 'rehab'],
+  'distal femur': ['distal femoral'], 'distal femoral': ['distal femur'], 'vascular injury': ['knee dislocation', 'cold limb', 'vessel'], 'popliteal artery': ['knee dislocation', 'cold limb'],
+  'ankle sprain grading': ['ankle sprain'], 'sprain grading': ['ligament sprain'], 'plantar fasciitis': ['heel'], 'heel pain': ['heel foot and ankle pain', 'foot and heel exercise'],
+  'radiation safety': ['radiation safety in the operating room'],
+  'frozen shoulder exercises': ['frozen shoulder', 'shoulder exercise menu'], 'frozen shoulder exercise': ['frozen shoulder', 'shoulder exercise menu'], 'stiff shoulder exercises': ['frozen shoulder', 'shoulder exercise menu'],
+  colles: ['distal radius'], 'colles cast': ['distal radius', 'backslabs for the arm']
+});
 
 /** Filler words: dropped when other words are present, so "wrist pain" or "kamar dard" are not blocked by them. */
-const FILLER = new Set(['pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'timing', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye', 'karte', 'hain', 'lagate', 'lagana', 'lagao', 'lagaye', 'picture', 'pictures', 'image', 'images', 'diagram', 'figure', 'showing', 'photo', 'online', 'viva', 'please', 'wont', 'settle', 'that', 'show', 'tell', 'need', 'want', 'notes', 'note', 'short', 'answer', 'answers', 'chart', 'tool', 'calculate', 'define', 'open', 'page', 'topic', 'key', 'points', 'revision', 'quick', 'basics', 'easy', 'made', 'latest', 'detail', 'summary', 'important', 'jaldi', 'samjhao', 'batao', 'matlab', 'jaankari', 'padhna', 'dikhao', 'chahiye', 'mujhe', 'baare', 'why', 'ortho', 'meaning', 'cutoff', 'interpretation', 'simple', 'explained']);
+const FILLER = new Set(['app', 'pdf', 'ppt', 'mcq', 'mcqs', 'table', 'cutoff', 'cutoffs', 'interpretation', 'summary', 'overview', 'recap', 'pain', 'dard', 'problem', 'ka', 'ki', 'ke', 'me', 'mein', 'main', 'ko', 'se', 'hai', 'ho', 'how', 'to', 'for', 'of', 'the', 'in', 'a', 'an', 'and', 'on', 'with', 'treatment', 'ilaj', 'read', 'reading', 'interpret', 'first', 'time', 'times', 'timing', 'what', 'is', 'my', 'patient', 'management', 'after', 'before', 'during', 'about', 'when', 'where', 'which', 'does', 'do', 'should', 'can', 'are', 'at', 'by', 'from', 'use', 'using', 'explain', 'tips', 'step', 'steps', 'vs', 'versus', 'or', 'kaise', 'kya', 'kab', 'kahan', 'karna', 'kare', 'hota', 'hoga', 'ke', 'liye', 'karte', 'hain', 'lagate', 'lagana', 'lagao', 'lagaye', 'picture', 'pictures', 'image', 'images', 'diagram', 'figure', 'showing', 'photo', 'online', 'viva', 'please', 'wont', 'settle', 'that', 'show', 'tell', 'need', 'want', 'notes', 'note', 'short', 'answer', 'answers', 'chart', 'tool', 'calculate', 'define', 'open', 'page', 'topic', 'key', 'points', 'revision', 'quick', 'basics', 'easy', 'made', 'latest', 'detail', 'summary', 'important', 'jaldi', 'samjhao', 'batao', 'matlab', 'jaankari', 'padhna', 'dikhao', 'chahiye', 'mujhe', 'baare', 'why', 'ortho', 'meaning', 'cutoff', 'interpretation', 'simple', 'explained']);
 
 /** Edit distance (insert, delete, replace, swap of neighbours) with an early exit once it exceeds `max`. */
 function within(a: string, b: string, max: number): boolean {
@@ -352,11 +384,24 @@ function scoreUnitRaw(d: Doc, unit: string, phrase: boolean): number {
 /** Words of the content that are one or two typos away from what was typed. A real word is never "corrected". Worked out once per word. */
 let allWords: Set<string> | undefined;
 const nearCache = new Map<string, Set<string> | null>();
+/** Text-message spelling keeps the first letter and the consonants: "rckwd" is rockwood, "mnscs" is meniscus. */
+const skeleton = (w: string) => w[0] + w.slice(1).replace(/[aeiou]/g, '');
+let skeletons: Map<string, Set<string>> | undefined;
+function bySkeleton(unit: string): Set<string> | null {
+  if (unit.length < 3 || unit.length > 12 || /[aeiou]/.test(unit.slice(1)) || !/^[a-z]+$/.test(unit)) return null;
+  if (!skeletons) {
+    skeletons = new Map();
+    for (const w of allWords!) if (w.length >= 5 && /^[a-z]+$/.test(w)) { const k = skeleton(w); (skeletons.get(k) ?? skeletons.set(k, new Set()).get(k)!).add(w); }
+  }
+  const r = skeletons.get(unit);
+  return r && r.size <= 4 ? r : null;
+}
 function typoWords(unit: string): Set<string> | null {
   const hit = nearCache.get(unit);
   if (hit !== undefined) return hit;
   const budget = typoBudget(unit.length);
   let out: Set<string> | null = null;
+  if (!budget) { allWords ??= new Set(docs!.flatMap((d) => [...d.pw, ...d.sw])); if (!allWords.has(unit)) out = bySkeleton(unit); }
   if (budget) {
     allWords ??= new Set(docs!.flatMap((d) => [...d.pw, ...d.sw]));
     if (!allWords.has(unit)) {
@@ -365,6 +410,7 @@ function typoWords(unit: string): Set<string> | null {
       let s = new Set<string>(sounds);
       // a typo rarely changes the first letter, and the nearest words are the likely ones
       if (!s.size) for (let b = 1; b <= budget && !s.size; b++) for (const w of allWords) if (w[0] === unit[0] && within(w, unit, b)) s.add(w);
+      if (!s.size) { const k = bySkeleton(unit); if (k) s = new Set(k); }
       out = s.size ? s : null;
     }
   }
@@ -647,6 +693,13 @@ function searchCore(q: string, limit = 40): { hits: Hit[]; partial: boolean; mea
     if (!d.section && d.group === 'Tools' && !topicNamed && (d.tn === whole || d.tn.startsWith(`${whole} `) || d.names.some((n) => n === whole || n.startsWith(`${whole} `)))) score += 30;
     // A full name typed in full: that tool or topic is what was asked for. A tool beats a topic that only lists the name.
     if (!d.section && nameIs(d)) score += (d.group === 'Tools' ? 30 : 20) / (nameIs(d, 0) ? 1 : 2.5);
+    // Of pages that list a short form among their names, the one that carries it in its title is the page for it.
+    if (!d.section && d.group !== 'References' && whole.length >= 2 && whole.length <= 6 && !whole.includes(' ') && hasWord(d.tn, whole)) score += 4;
+    // Words typed in the order the page has them ("through the tibial tunnel") are a stronger sign than the same words scattered.
+    if (d.group !== 'References' && d.group !== 'Pictures' && whole.split(' ').length >= 3 && whole.length >= 14 && (d.secondary.includes(whole) || d.primary.includes(whole))) score += d.primary.includes(whole) ? 14 : 5;
+    // A book citation or a "Cross-check" part only answers a question about the book; it never outranks the page itself.
+    if (d.group === 'References') score *= 0.35;
+    else if (d.section && /^cross-check/i.test(d.title)) score *= 0.6;
     const hit = toHit(d, score);
     if (d.section) {
       const b = bestLine(d, units);
@@ -712,9 +765,18 @@ function searchCore(q: string, limit = 40): { hits: Hit[]; partial: boolean; mea
   return { hits: out, partial, meaning: meaningOf(q) };
 }
 
+/** "best way to learn X", "X viva questions", "X for neet pg": the asking words are not part of the name. Kept only when something is left. */
+const OPEN_RE = /^(?:(?:please |pls )?(?:tell me about|tell me|explain to me|explain|best way to learn|how do i approach|how to approach|i want to (?:read|learn|study)|want to (?:read|learn|study)|quick revision of|quick revision|revise|show me|give me|what is the|what are the|what is|what are|mujhe|about|latest|quick|detail of|basics of)\s+)+/i;
+const CLOSE_RE = /\s+(?:(?:for|in) (?:neet ?pg|ms ortho(?:paedics)?(?: exam)?|dnb|exam|mcq|viva|short)|viva questions?|mcqs?|ppt|pdf|notes|in short|recap|quick revision|summary|overview|key points|chahiye|padhna hai|dikhao|samjhao(?: jaldi)?|ke baare (?:mein|me)|ki jaankari|ka summary|ke important points|ke points|ka overview)$/i;
+function stripAsking(q: string): string {
+  let n = q.trim();
+  const t = n.replace(OPEN_RE, '').replace(CLOSE_RE, '').trim();
+  return t.split(/\s+/).filter((w) => w.length > 1).length >= 1 && t !== n ? t : q;
+}
+
 /** Duty questions ("what to do in casualty for open fracture"): drop the filler, then show the pages that answer it first. */
 export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean; meaning?: { key: string; text: string } } {
-  const r = searchCore(stripDuty(q), limit);
+  const r = searchCore(stripDuty(stripAsking(q)), limit);
   const ids = dutyIntents(q);
   if (!ids.length) return r;
   docs ??= build();

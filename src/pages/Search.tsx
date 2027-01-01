@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useDeferredValue, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { AREA_ORDER, GROUP_ORDER, didYouMean, highlightTerms, searchWithMeta, suggest, warmSearch, type Group, type Hit, type Kind } from '../lib/search';
@@ -39,6 +39,8 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const recRef = useRef<Rec | null>(null);
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
+  // The box answers every key at once; the results follow when the phone has a moment, so typing never stutters.
+  const dq = useDeferredValue(q);
   const ref = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(0);
   const [area, setArea] = useState<string>('');
@@ -66,16 +68,16 @@ export function SearchPanel({ home = false }: { home?: boolean }) {
   const loc = useLocation();
   useEffect(() => { if (!home && (loc.state as { mic?: boolean } | null)?.mic && SpeechCtor) speak(); /* eslint-disable-next-line */ }, []);
 
-  const { hits: allHits, partial, meaning } = useMemo(() => searchWithMeta(q), [q]);
+  const { hits: allHits, partial, meaning } = useMemo(() => searchWithMeta(dq), [dq]);
   const areaCounts = useMemo(() => AREA_ORDER.map((a) => [a, allHits.filter((h) => h.area === a).length] as const).filter(([, n]) => n > 0), [allHits]);
   const areaOn = areaCounts.some(([a]) => a === area) ? area : '';
   const areaHits = areaOn ? allHits.filter((h) => h.area === areaOn || h.group === 'Browse') : allHits;
   const typeCounts = useMemo(() => TYPES.map(([id, label, gs]) => [id, label, areaHits.filter((h) => gs.includes(h.group)).length] as const).filter(([, , n]) => n > 0), [areaHits]);
   const typeOn = typeCounts.some(([id]) => id === type) ? type : '';
   const hits = typeOn ? areaHits.filter((h) => TYPES.find(([id]) => id === typeOn)![2].includes(h.group) || h.group === 'Browse') : areaHits;
-  const terms = useMemo(() => highlightTerms(q), [q]);
+  const terms = useMemo(() => highlightTerms(dq), [dq]);
   const sugg = useMemo(() => (q.trim().length >= 2 ? suggest(q) : []), [q]);
-  const dym = useMemo(() => (q.trim().length >= 4 ? didYouMean(q) : null), [q]);
+  const dym = useMemo(() => (dq.trim().length >= 4 ? didYouMean(dq) : null), [dq]);
   // A topic or tool whose name was typed comes first. Otherwise the lines that answer the question do.
   const named: Hit | undefined = hits.find((h) => h.go) ?? (partial ? undefined : hits.find((h) => h.named && h.score >= 10 && h.group !== 'References'));
   // No page carries this name: the part of a topic that answers best is the place to go.
