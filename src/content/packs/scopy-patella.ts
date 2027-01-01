@@ -33,7 +33,7 @@ export const scopyPatella = pack({
     ['Severe trochlear dysplasia or a severe J sign: reefing is likely to fail.', 'AANA Knee ch. 11.'],
     ['Wrong femoral point: the graft behaves wrongly in flexion.', 'AANA Knee ch. 12: it is one of the most critical steps.']
   ],
-  numbers: ['Graft set so the patella still glides 7–9 mm at 30° (AANA Knee ch. 12), and less than 10 mm in extension (Atlas ch. 8).', 'Femoral point: 1 mm in front of the back cortex line, 2.5 mm below the back of the medial condyle (AANA Knee ch. 12; Atlas ch. 8).', 'After non-operative care of a first dislocation, 15–44% dislocate again; after reconstruction 10–20% (Atlas ch. 8).'],
+  numbers: [['Graft set so the patella still glides 7–9 mm at 30° (AANA Knee ch. 12), and less than 10 mm in extension (Atlas ch. 8).', 'The graft is a check-rein and not a tight band. Some glide keeps the patella mobile, and a graft set tight overloads the medial cartilage and stiffens the knee. Reasoning from the page text.'], ['Femoral point: 1 mm in front of the back cortex line, 2.5 mm below the back of the medial condyle (AANA Knee ch. 12; Atlas ch. 8).', 'At this point the graft stays the same length from extension to flexion (isometric). A point too far forward makes it tight in flexion, and one too far back makes it slack. Our reasoning from the isometry step on the page.'], ['After non-operative care of a first dislocation, 15–44% dislocate again; after reconstruction 10–20% (Atlas ch. 8).', 'The torn medial restraint heals loose, and a shallow groove or high tubercle remains. So the patella can leave again. Reconstruction restores the restraint, which is why the rate is lower.']],
   key: [
     ['The MPFL is the main passive restraint to lateral glide. It gives about 50–60% of the medial soft tissue resistance.', 'AANA Knee ch. 12 and Atlas ch. 8.'],
     ['Check the bone before the soft tissue: height, TT-TG and the trochlea.', 'AANA Knee ch. 11, 12, 13. A soft tissue repair alone does not fix a bone problem.'],
@@ -91,13 +91,13 @@ export const scopyPatella = pack({
       fig('scopy-pat-k11_5', 'Verifying patellar tilt (A) and lateral translation (B) on the scope before realignment.', A11('11-5', '152')),
       fig('scopy-pat-k11_6', 'Healing response: the medial retinaculum is abraded with a ball-tip rasp, with a skin view of the instrument.', A11('11-6', '153')),
       how(
-        ['Exam under anaesthesia', 'Compare with the other knee for tilt and translation. See whether the patella dislocates or only subluxates, and whether it jumps with passive motion.'],
-        ['Diagnostic scope', 'Treat cartilage lesions first. Remove loose bodies and lateral osteophytes. Look at tracking.'],
-        ['Healing response', 'Abrade the medial retinaculum with a ball-tip rasp or whisker blade.'],
-        ['Superolateral cannula', 'About 1 cm proximal and 1 cm posterior to the lateral patella. Check the angle with a spinal needle.'],
-        ['Pass sutures', 'Epidural needle, polydioxanone sutures, 4 on average (3–6), from top to bottom at 5–10 mm, taking big bites.'],
-        ['Lateral release only if tight', 'Based on the tilt and the chronicity.'],
-        ['Tie and check', 'Patella centred in the groove at 20–25° and no lateral overhang. Add sutures if needed.']
+        ['Exam under anaesthesia', 'Compare with the other knee for tilt and translation. See whether the patella dislocates or only subluxates, and whether it jumps with passive motion.', 'Awake, the apprehensive patient guards the knee and hides the laxity. Under anaesthesia the muscles relax and the real laxity shows (DeLee, AANA Knee ch. 11).'],
+        ['Diagnostic scope', 'Treat cartilage lesions first. Remove loose bodies and lateral osteophytes. Look at tracking.', 'Cartilage fractures are common when the patella dislocates, and loose bodies can lock the knee. Tracking seen on the scope decides whether the tubercle needs moving.'],
+        ['Healing response', 'Abrade the medial retinaculum with a ball-tip rasp or whisker blade.', 'Tissue tied to tissue heals only if the surface bleeds. Abrading makes the bed raw so the reefed retinaculum can stick to itself (AANA Knee ch. 11).'],
+        ['Superolateral cannula', 'About 1 cm proximal and 1 cm posterior to the lateral patella. Check the angle with a spinal needle.', 'The sutures are passed through this cannula, so its angle decides how they reach the medial retinaculum. The needle shows the line before you cut.'],
+        ['Pass sutures', 'Epidural needle, polydioxanone sutures, 4 on average (3–6), from top to bottom at 5–10 mm, taking big bites.', 'Big bites hold thick tissue and do not cut out. Several sutures spread the pull along the retinaculum. The slow-absorbing thread holds long enough for the tissue to heal. Reasoning from the page text.'],
+        ['Lateral release only if tight', 'Based on the tilt and the chronicity.', 'A tight lateral retinaculum pulls the patella out even after the medial side is fixed. But a release of a normal one makes the patella more unstable, so it is done only when tight.'],
+        ['Tie and check', 'Patella centred in the groove at 20–25° and no lateral overhang. Add sutures if needed.', 'The patella engages the groove at about 20 to 25 degrees. If it sits centred there, the restraint is right. An overhang means the pull is still too weak on the medial side.']
       ),
       fig('scopy-pat-k11_8b', 'Arthroscopic view of the suture being passed through the epidural needle.', A11('11-8B', '155')),
       fig('scopy-pat-k11_10', 'Final arthroscopic appearance of the tied sutures after all-inside medial reefing.', A11('11-10', '156')),
