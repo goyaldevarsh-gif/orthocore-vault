@@ -37,7 +37,7 @@ export const traumaAcetabulum = pack({
     ['Pick the approach from the side where most displacement lies: front or back.', 'McRae ch. 16, orthopaedic management.']
   ],
   glance: [
-    cards('Elementary', ['Anterior wall', 'Small front rim', 'Least common', 'info'], ['Anterior column', 'Iliopectineal line broken', 'Head moves in', 'info'], ['Posterior wall', 'Often with dislocation', 'Size decides', 'warn'], ['Posterior column', 'Ilioischial line broken', 'Sciatic notch to obturator', 'info'], ['Transverse', 'Both lines broken', 'Teardrop intact', 'info']),
+    cards('Elementary', ['Anterior wall', 'Small anterior rim', 'Least common', 'info'], ['Anterior column', 'Iliopectineal line broken', 'Head moves in', 'info'], ['Posterior wall', 'Often with dislocation', 'Size decides', 'warn'], ['Posterior column', 'Ilioischial line broken', 'Sciatic notch to obturator', 'info'], ['Transverse', 'Both lines broken', 'Teardrop intact', 'info']),
     sequence('Acetabulum pathway', 'Primary survey, no binder', 'AP pelvis', 'Reduce dislocation, traction', 'CT and classify', 'Choose approach by displacement'),
     dodont(['Reduce a dislocated hip urgently', 'Examine the sciatic nerve before and after', 'Get CT for planning'], ['Bind an isolated acetabular fracture', 'Delay an irreducible dislocation', 'Ignore a skin degloving lesion'])
   ],

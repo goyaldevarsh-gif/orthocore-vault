@@ -68,7 +68,7 @@ export const traumaAnkleFracture = pack({
       fig('tr-an-maison', 'Maisonneuve fracture: a proximal fibula fracture with a torn syndesmosis and deltoid or medial malleolus.', C('21.14', '486')),
       fig('tr-an-volk', 'Posterior malleolus (Volkmann) fracture.', C('21.15', '486')),
       fig('tr-an-dupuy', 'Dupuytren pattern: a high fibula fracture with syndesmosis injury.', C('21.16', '487')),
-      fig('tr-an-tillaux', 'Tillaux-Chaput avulsion at the front of the tibia.', C('21.17', '487')),
+      fig('tr-an-tillaux', 'Tillaux-Chaput avulsion at the anterior tibia.', C('21.17', '487')),
       facts(
         ['Handbook names more variants: Maisonneuve, Curbstone, LeFort-Wagstaffe and Tillaux-Chaput fractures.', 'Handbook ch. 38.'],
         ['Handbook radiograph limits: tibiofibular overlap under 10 mm and clear space over 5 mm are abnormal; medial clear space over 4 to 5 mm is abnormal; talocrural angle about 83 degrees.', 'Handbook ch. 38.']
