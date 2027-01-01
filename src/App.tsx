@@ -17,6 +17,7 @@ import { EvidencePage } from './pages/Evidence';
 import { PathwaysPage, PathwayPage } from './pages/Pathways';
 import { DutyHome, DutyPage, DutyStepPage } from './pages/Duty';
 import { DecisionHome, DecisionPage } from './pages/Decisions';
+import { LearnHome, LearnTrack } from './pages/LearnPath';
 import { ToolsPage, DrfCheckTool } from './pages/Tools';
 import { XrayTool } from './pages/XrayTool';
 import { RehabTracker } from './pages/RehabTracker';
@@ -50,6 +51,8 @@ export function App() {
           <Route path="search" element={<SearchPage />} />
           <Route path="guidelines" element={<GuidelinesPage />} />
           <Route path="evidence" element={<EvidencePage />} />
+          <Route path="learn" element={<LearnHome />} />
+          <Route path="learn/:track" element={<LearnTrack />} />
           <Route path="decisions" element={<DecisionHome />} />
           <Route path="decisions/:q" element={<DecisionPage />} />
           <Route path="duty" element={<DutyHome />} />
