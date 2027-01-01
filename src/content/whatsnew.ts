@@ -21,6 +21,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'paeds-torticollis-0101', date: '2027-01-01', kind: 'New topic', title: 'Congenital muscular torticollis', text: 'The infant with a head tilt: what is normal to watch, stretching, helmet, other causes such as Grisel, and when to release, with figures.', topic: 'paeds-torticollis-guide' },
   { id: 'paeds-blount-0101', date: '2027-01-01', kind: 'New topic', title: 'Bow legs, knock knees and Blount disease', text: 'What is normal at each age, how to tell physiological bowing from Blount disease, rickets, guided growth and osteotomy, with 19 figures.', topic: 'paeds-blount-guide' },
   { id: 'paeds-cp-0101', date: '2027-01-01', kind: 'New topic', title: 'Cerebral palsy for the orthopaedic surgeon', text: 'Classification by GMFCS, examination traps, hip surveillance and hip surgery, spine, knee, foot and ankle, and single-event multilevel surgery, with 12 figures.', topic: 'paeds-cp-guide' },
   { id: 'paeds-hip-0101', date: '2027-01-01', kind: 'New topic', title: 'Paediatric Orthopaedics: the child’s hip and leg length', text: 'Eight new pages with pictures: SCFE, Perthes, DDH, coxa vara, septic hip, transient synovitis, and leg length (measure, predict, decide; shoe lift, epiphysiodesis, shortening, lengthening), each with Which one, and when.', topic: 'paeds-scfe-guide' },

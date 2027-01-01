@@ -1,3 +1,4 @@
+import { APLEY_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, pack, quickFig, sequence, warn } from './kit';
 
 /** Staying Out of Trouble in Pediatric Orthopaedics 2e: chapter and figure number as printed in the book. */
@@ -5,6 +6,9 @@ const S = (ch: number, f: string) => `Courtesy: Skaggs DL, Flynn JM, Kocher MS, 
 
 /** Varshney, Essential Orthopedics: book page printed on the page (pdf page minus 29 in this section). */
 const E = (ch: number, f: string, pg: string) => `Courtesy: Varshney MK (ed). Essential Orthopedics (Principles and Practice), 2 vols (Jaypee, 2016), chapter ${ch}, Figure ${f}, p. ${pg}.`;
+
+/** Apley and Solomon 10e: printed page = file page minus 25. */
+const A = (f: string, pg: string) => APLEY_FIG(f, pg);
 
 /* ------------------------------------------------------------------ CEREBRAL PALSY */
 export const paedsCp = pack({
@@ -281,5 +285,100 @@ export const paedsBlount = pack({
     'Essential Orthopedics says simple osteotomy works to stage IV before 8 years; Staying Out of Trouble says best under 4 years. Both shown.',
     'No implant sizes or drug doses are given.',
     'The link to the rickets page was checked to exist.'
+  ]
+});
+
+/* ------------------------------------------------------------------ CONGENITAL MUSCULAR TORTICOLLIS */
+export const paedsTorticollis = pack({
+  id: 'paeds-torticollis-guide', title: 'Congenital Muscular Torticollis and the Child with a Wry Neck', place: 'paedsDeform', updated: '2027-01-01',
+  summary: 'The infant with a head tilt: sternomastoid tumour and congenital muscular torticollis, what else it can be (atlantoaxial rotatory fixation, Klippel-Feil, tumour, infection), stretching, helmet, and the rare release. With pictures',
+  aliases: ['torticollis', 'wry neck', 'congenital muscular torticollis', 'CMT', 'sternomastoid tumour', 'sternocleidomastoid tumour', 'SCM tightness', 'cock robin position', 'plagiocephaly', 'facial asymmetry infant', 'head tilt infant', 'atlantoaxial rotatory subluxation', 'atlantoaxial rotatory fixation', 'Grisel syndrome', 'Klippel-Feil', 'sternocleidomastoid release', 'bipolar release', 'molding helmet', 'gardan tedhi', 'neck tilt baby'],
+  badges: ['Staying Out of Trouble 2e ch. 21', 'Apley 10e ch. 17'],
+  basis: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 21 (Vitale, Skaggs, Flynn) and ch. 12 · Apley and Solomon 10e ch. 17, pp. 462 to 464',
+  tagline: 'About 80% of congenital muscular torticollis resolves on its own. Stretch early, look for the hips and the cause if there is no tight muscle, and release only for a tight cord in an older child with persistent deformity.',
+  stats: [
+    ['About 80%', 'Of congenital muscular torticollis resolves spontaneously', 'ok', 'Staying Out of Trouble ch. 21.'],
+    ['About 1%', 'Reported incidence in newborns and infants', 'info', 'Apley 10e ch. 17.'],
+    ['About 8%', 'Of congenital torticollis has coexisting hip dysplasia', 'warn', 'Essential Orthopedics ch. 32.']
+  ],
+  look: [
+    ['Head tilted to the side of the tight muscle, face turned to the other shoulder; a lump in the SCM in the first weeks; facial asymmetry and plagiocephaly later.', 'Apley 10e ch. 17.'],
+    ['Examine the spine, hips and limbs first, then the neck. Hips and spine of every child under 5.', 'Staying Out of Trouble ch. 12.'],
+    ['Feel for a tight, hard SCM. If there is no tight muscle, suspect another cause.', 'Staying Out of Trouble ch. 21.']
+  ],
+  act: [
+    ['Tight SCM, otherwise well: daily stretching taught to the parents; review.', 'Apley 10e ch. 17; Staying Out of Trouble ch. 21.'],
+    ['Marked plagiocephaly: consider a molding helmet.', 'Staying Out of Trouble ch. 21.'],
+    ['Not resolving or no tight muscle: spine radiographs, look for another cause; CT for a C1 to occiput anomaly.', 'Staying Out of Trouble ch. 21.']
+  ],
+  flags: [
+    ['Acute painful tilt after a throat infection or surgery: atlantoaxial rotatory fixation (Grisel). Do not do physiotherapy.', 'Apley 10e ch. 17.']
+  ],
+  numbers: ['Tumour appears in the first weeks and usually fades in months', 'Persisting beyond 1 year: operative correction is advised (Apley)', 'Bipolar release: take out 1 cm of muscle at each end (Skaggs)'],
+  key: [
+    ['The lump and the tight cord are probably scarring after a compartment-type injury, not an overactive muscle.', 'Staying Out of Trouble ch. 21.'],
+    ['Never release an SCM you cannot feel to be tight.', 'Staying Out of Trouble ch. 21 (Skaggs).'],
+    ['Botulinum toxin added to physiotherapy is illogical and could be harmful in the authors’ view.', 'Staying Out of Trouble ch. 21.']
+  ],
+  glance: [
+    cards('Tight, or not?', ['Baby', 'Muscular', 'Tight SCM, lump early, tilt to that side.', 'ok'], ['Siren', 'Acute painful tilt', 'After an infection or trauma: rotatory fixation.', 'warn'], ['Search', 'No tight muscle', 'Spine films, CT of C1 to occiput, eyes, neurology.', 'info']),
+    sequence('Wry neck, in order', 'Examine hips and spine first', 'Feel the SCM and look at the face and skull', 'Stretch daily; review', 'Not resolving: spine films, look for another cause', 'Older child with a tight cord: release'),
+    dodont(['Examine the hips of every torticollis baby', 'Take spine radiographs if it does not resolve', 'Consider a helmet for marked plagiocephaly'], ['Release an SCM that is not clearly tight', 'Add botulinum toxin to stretching', 'Give physiotherapy for an acute Grisel subluxation'])
+  ],
+  mistakes: [
+    ['Looking only at the neck', 'Hip dysplasia and spine or limb problems travel with torticollis.', 'Examine hips and spine first, the neck last (Staying Out of Trouble ch. 12).'],
+    ['Calling every wry neck congenital muscular', 'Klippel-Feil, C1 anomalies, tumours, infection, eyes and neurology can cause it.', 'If no tight muscle, or no resolution, X-ray the spine and look further (Staying Out of Trouble ch. 21; Apley 10e ch. 17).'],
+    ['Releasing a muscle that is not tight', 'The child keeps the tilt and gets a scar.', 'Operate only for an obvious tight cord (Skaggs, Staying Out of Trouble ch. 21).']
+  ],
+  from: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 21 and ch. 12; Apley and Solomon 10e ch. 17; Varshney, Essential Orthopedics ch. 32.',
+  parts: [
+    { id: 'cmt', title: 'Congenital muscular torticollis', refs: ['sootp-ch12', 'sootp-ch21', 'apley10-ch17'], blocks: [
+      facts(
+        ['One sternocleidomastoid (SCM) is fibrous and does not lengthen with growth. Head tilts to that side; the face turns to the opposite shoulder, the ear approaching the shoulder. Incidence about 1%. Linked to intrauterine packaging or birth injury; difficult labour or breech is common.', 'Apley 10e ch. 17.'],
+        ['A lump is visible in the first weeks and disappears over months. The deformity may not show until 1 to 2 years. Later: facial hemihypoplasia and plagiocephaly.', 'Apley 10e ch. 17.'],
+        ['Roughly 80% resolve spontaneously. Stretching may speed resolution and helps late presenters and recalcitrant cases.', 'Staying Out of Trouble ch. 21.'],
+        ['If the diagnosis is made early, daily muscle stretching may prevent the incipient deformity.', 'Apley 10e ch. 17.'],
+        ['Hip dysplasia coexists in about 8%: examine the hips. Examine the chief complaint last: examine spine, upper and lower limbs first.', 'Essential Orthopedics ch. 32; Staying Out of Trouble ch. 12.']
+      ),
+      quickFig('paeds-torticollis-clinical-ct', 'Congenital torticollis: head tilted to the left shoulder with slight rotation to the other side; 3D CT of the same child showing atlantoaxial fusion, a reminder that some tilts are bony.', A('17.10', '462')),
+      fig('paeds-torticollis-xray', 'AP cervical spine of a child with congenital torticollis, head tilted to the right.', A('17.11', '463')),
+      fig('paeds-torticollis-natural-history', 'Natural history: sternomastoid tumour in a baby (a); early wry neck (b); deformity with facial hemiatrophy in the adolescent (c); sites for division of the sternomastoid (d); before and after operation (e, f).', A('17.12', '463')),
+      link('/topic/paeds-ddh-guide', 'DDH: examine and image the hips')
+    ] },
+    { id: 'treat', title: 'Treatment, and when to release', refs: ['sootp-ch21', 'apley10-ch17'], blocks: [
+      facts(
+        ['Physiotherapy (stretching) is commonly used; it may speed resolution and manage delayed or recalcitrant cases.', 'Staying Out of Trouble ch. 21.'],
+        ['If significant plagiocephaly is present, consider a molding helmet; this needs a good orthotist.', 'Staying Out of Trouble ch. 21.'],
+        ['Botulinum toxin has been used with physiotherapy, but the authors consider this illogical: the pathology is probably scarring from compartment syndrome and not an overactive muscle.', 'Staying Out of Trouble ch. 21.'],
+        ['Surgical release is rare; limit it to older children with significant persistent deformity despite conservative treatment. The authors have done very few. Apley advises operation if it persists beyond 1 year to avoid progressive facial deformity; the two advice sets differ, so show the family the real indication.', 'Staying Out of Trouble ch. 21; Apley 10e ch. 17.'],
+        ['Skaggs: never release an SCM unless you feel an obvious tight muscle. Bipolar release, taking out 1 cm of muscle at both ends. He has not seen overcorrection or a defect at the resection site, but has seen undercorrection needing a second operation. C1-occiput anomalies are often seen only on CT.', 'Staying Out of Trouble ch. 21 (Skaggs).']
+      )
+    ] },
+    { id: 'other', title: 'When it is not muscular', refs: ['sootp-ch21', 'apley10-ch17'], blocks: [
+      facts(
+        ['Differential: Klippel-Feil syndrome, Grisel syndrome, neurological causes, neoplasms, infection, congenital scoliosis. Also eye and semicircular canal disorders; a disc lesion or cervical injury in the adult.', 'Staying Out of Trouble ch. 21; Apley 10e ch. 17.'],
+        ['In atlantoaxial subluxation the SCM is prominent on the opposite side; in congenital torticollis it is prominent and tight on the tilted side.', 'Apley 10e ch. 17.'],
+        ['Acquired causes: infection (lymphadenitis, retropharyngeal abscess, discitis, tuberculosis), tumours (posterior fossa, intraspinal, eosinophilic granuloma), juvenile arthritis, benign paroxysmal torticollis, trauma, idiopathic.', 'Apley 10e ch. 17.'],
+        ['Atlantoaxial rotatory fixation (Grisel): acute painful tilt after minor trauma, nasopharyngeal infection, tonsillectomy or retropharyngeal abscess; the chin is shifted to one side. Get open-mouth views and CT in neutral and maximum lateral rotation. Mild: soft collar and analgesics; if no resolution in a week, halter traction and bed rest; halo in resistant cases; C1-C2 fusion if unstable, recurrent or neurologically compromised. Physiotherapy may be contraindicated; manual reduction without general anaesthetic is not tolerated.', 'Apley 10e ch. 17.'],
+        ['Klippel-Feil: fusion of at least two cervical segments; often renal, Sprengel, deafness and heart associations; short neck, low hairline and limited movement, though under 50% have all of these.', 'Apley 10e ch. 17.']
+      ),
+      fig('paeds-torticollis-grisel', 'Atlantoaxial rotatory subluxation: a child on halter traction (a); axial CT (b) and 3D reconstruction (c) of the C1-C2 rotatory subluxation.', A('17.13', '464'))
+    ] },
+    { id: 'which', title: 'Which one, and when', refs: ['sootp-ch21', 'apley10-ch17'], blocks: [
+      ifthen('Which one, and when', [
+        ['Tight SCM, baby, well', 'Daily stretching taught to parents; review; hips examined', 'Staying Out of Trouble ch. 21; Apley 10e ch. 17.'],
+        ['Marked plagiocephaly', 'Consider a molding helmet', 'Staying Out of Trouble ch. 21.'],
+        ['No tight muscle, or not resolving', 'Spine radiographs; CT of C1 to occiput; look for another cause', 'Staying Out of Trouble ch. 21.'],
+        ['Acute painful tilt after infection or trauma', 'Open-mouth view and CT; collar, then traction; fuse only if unstable', 'Apley 10e ch. 17.'],
+        ['Older child, clearly tight cord, deformity persisting', 'Bipolar SCM release (1 cm from each end)', 'Staying Out of Trouble ch. 21.']
+      ], 'Staying Out of Trouble ch. 21; Apley 10e ch. 17. The steps are the authors’ practice, not a rule.')
+    ] }
+  ],
+  refs: ['sootp-ch12', 'sootp-ch21', 'apley10-ch17'],
+  verify: [
+    'Staying Out of Trouble limits release to older children after failed conservative care; Apley says operate if it persists beyond 1 year. We show both; the cord must be obviously tight in either case.',
+    'The chapter 21 reference for torticollis is the early-onset scoliosis chapter in the book, where CMT is listed at its end. Figure 17.10 is from Apley.',
+    'No stretching technique, helmet schedule or drug dose is given because neither book prints one.',
+    'Ultrasound for the sternomastoid lump is not described in the books we hold.'
   ]
 });

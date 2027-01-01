@@ -1053,7 +1053,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ,{ id: 'paeds-deform', group: 'paeds', no: '03', title: 'Deformity and Gait', icon: 'Footprints', categories: [
     cat('paeds-deform-core', 'Deformity, gait and neuromuscular', [
       ['paeds-t-cp', 'Cerebral palsy: tone, GMFCS, hips, contractures, surgery', 'Hip surveillance, SEMLS, equinus, crouch, spine', 'paeds-cp-guide'],
-      ['paeds-t-blount', 'Bow legs, knock knees and Blount disease', 'Normal limits, Blount signs, guided growth, osteotomy, rickets', 'paeds-blount-guide']
+      ['paeds-t-blount', 'Bow legs, knock knees and Blount disease', 'Normal limits, Blount signs, guided growth, osteotomy, rickets', 'paeds-blount-guide'],
+      ['paeds-t-torticollis', 'Congenital muscular torticollis', 'Wry neck in the infant: stretch, helmet, other causes, rare release', 'paeds-torticollis-guide']
     ])
   ] }
 ];
