@@ -49,6 +49,14 @@ export const rehabExShoulder = pack({
   refs: ['delee-4e-ch37'],
   verify: [GAP, 'The chapter notes that the exercise choices come mostly from electromyography studies. EMG activity is not proof of a better outcome.', 'The figure shows the dumbbell routine table. The other four tables are on the Detailed view as a list of the exercises named in the book.'],
   parts: [
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Cuff repair or labral repair, weeks 0 to 6, or pain at shoulder level', 'Wake the muscle first: isometrics and isolated scapular or cuff work below shoulder level.', 'DeLee ch. 37.'],
+        ['Intermediate phase, weak muscle identified', 'Pick the cuff exercise by muscle: side-lying abduction (supraspinatus), external rotation (posterior cuff), tubing internal rotation (subscapularis).', 'DeLee ch. 37, Table 37-4.'],
+        ['Scapular dyskinesis, advanced phase', 'Scapular pulling and pushing exercises, then dynamic training.', 'DeLee ch. 37, Tables 37-5 to 37-7.'],
+        ['Throwing athlete ready for return', 'Dynamic shoulder training, functional and sport specific.', 'DeLee ch. 37.']
+      ], 'DeLee & Drez ch. 37, Tables 37-3 to 37-7.')
+    ] },
     { id: 'cards', title: 'Each exercise: how, what it trains, when', blocks: [
       table('Exercise cards', ['Exercise','Position and how it is done (as named in the book)','Trains','When'], [
         ['Dumbbell flexion, elevation in the scapular plane with external rotation, abduction', 'Standing, dumbbell in hand: raise the arm forward (flexion), up in the plane of the scapula with the arm turned out, and out to the side (abduction)', 'Rotator cuff and scapular muscles together', 'Intermediate strengthening'],
@@ -135,6 +143,13 @@ export const rehabExElbow = pack({
   refs: ['delee-4e-ch37'],
   verify: [GAP, 'The 30\u2013100\u00b0 brace and the weekly steps are one protocol in DeLee ch. 37 for a throwing elbow after surgery. Other protocols differ. The surgeon\u2019s protocol overrides this page.', 'The book does not say which operation the example protocol is for beyond \u201cpostoperative\u201d. Ask the surgeon.'],
   parts: [
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Weak elbow flexion or extension', 'Biceps or triceps work with dumbbell or tubing; eccentric biceps for throwers.', 'DeLee ch. 37, Table 37-8.'],
+        ['Forearm rotation or wrist weakness', 'Supination and pronation with a dumbbell, wrist flexion and extension, then radial and ulnar deviation.', 'DeLee ch. 37, Table 37-8.'],
+        ['Advanced phase, thrower or racquet athlete', 'Rhythmic stabilisation in the sport position.', 'DeLee ch. 37, Table 37-8.']
+      ], 'DeLee & Drez ch. 37, Table 37-8.')
+    ] },
     { id: 'cards', title: 'Each exercise: how, what it trains, when', blocks: [
       table('Exercise cards', ['Exercise','Position and how it is done (as named in the book)','Trains','When'], [
         ['Biceps: long head, short head, eccentric work', 'Elbow bent against a dumbbell or tubing; the eccentric version is the slow lowering used to train throwing deceleration', 'Elbow flexors', 'Intermediate, then advanced'],
@@ -215,6 +230,14 @@ export const rehabExKnee = pack({
   refs: ['delee-4e-ch37', 'delee-4e-ch36'],
   verify: [GAP, 'The chapter picks exercises from published EMG studies. It does not say which is best for a given graft. Ligament protocols restrict some exercises early.', 'The chapter does not state which exercises are safe at which week after ACL or meniscus surgery. See the arthroscopy rehab pages for the protocols.'],
   parts: [
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Early after surgery or injury, quadriceps will not fire', 'Quadriceps and hamstring setting, straight leg raises, clams.', 'DeLee ch. 37, Table 37-9.'],
+        ['Intermediate phase', 'Leg press, wall squat, goblet squat; lunges and step-ups as control improves.', 'DeLee ch. 37, Table 37-9.'],
+        ['Hamstring or glute weakness', 'Bridging, single-leg bridge, hamstring curls; straight-leg dead lift for the straight-leg pattern.', 'DeLee ch. 37, Table 37-9.'],
+        ['Advanced phase, knee falls inward on landing', 'Gait drills, unstable-surface squats, perturbation and reaching.', 'DeLee ch. 37, Table 37-9.']
+      ], 'DeLee & Drez ch. 37, Table 37-9.')
+    ] },
     { id: 'cards', title: 'Each exercise: how, what it trains, when', blocks: [
       table('Exercise cards', ['Exercise','Position and how it is done (as named in the book)','Trains','When'], [
         ['Quadriceps and hamstring setting; straight leg raises in four directions', 'Tighten the muscle without moving the knee; raise the straight leg forward, out, in or back', 'Quadriceps, hamstrings, hip muscles', 'Early: activation'],
@@ -297,6 +320,13 @@ export const rehabExAnkle = pack({
   refs: ['delee-4e-ch37'],
   verify: [GAP, 'The chapter covers lateral ankle sprain only. It has no tables for Achilles, fracture or post-surgical ankles.', 'Grading, taping, bracing and return-to-sport criteria for the ankle are not in this chapter.'],
   parts: [
+    { id: 'which', title: 'Which one, and when', blocks: [
+      ifthen('Which one, and when', [
+        ['Early, sprain or evertor weakness', 'Band or cuff-weight work in the four directions.', 'DeLee ch. 37, Table 37-10.'],
+        ['Intermediate phase', 'Standing, leg-press and seated calf raises; lunge variations.', 'DeLee ch. 37, Table 37-10.'],
+        ['Advanced phase, instability or return to sport', 'Dynamic gait, unstable-surface squats, perturbation, balance and reaching.', 'DeLee ch. 37, Table 37-10.']
+      ], 'DeLee & Drez ch. 37, Table 37-10.')
+    ] },
     { id: 'cards', title: 'Each exercise: how, what it trains, when', blocks: [
       table('Exercise cards', ['Exercise','Position and how it is done (as named in the book)','Trains','When'], [
         ['Band or cuff-weight work: plantar flexion, dorsiflexion, eversion, inversion', 'Seated or lying, push the foot against a band or weight in each of the four directions', 'Ankle muscles; evertors in instability', 'Early, as needed'],

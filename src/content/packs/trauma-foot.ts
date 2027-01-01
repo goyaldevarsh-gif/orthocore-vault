@@ -58,7 +58,7 @@ export const traumaFootAssess = pack({
       fig('tr-ft-calc', 'Calcaneus and subtalar facets: anterior, middle (sustentaculum) and posterior.', C('22.5', '528')),
       facts(
         ['The subtalar joint has a large posterior facet, a medial facet on the sustentaculum and a smaller anterior facet; the tarsal canal carries the artery of the tarsal canal.', 'McRae ch. 22, anatomy.'],
-        ['The navicular is the keystone of the medial arch; the cuboid links Chopart and Lisfranc joints on the outer side.', 'McRae ch. 22, anatomy.']
+        ['The navicular is the keystone of the medial arch; the cuboid links Chopart and Lisfranc joints on the lateral side.', 'McRae ch. 22, anatomy.']
       )
     ] },
     { id: 'xray', title: 'X-ray: foot series and lines', refs: ['mcrae4-c22', 'koval-hof6'], blocks: [

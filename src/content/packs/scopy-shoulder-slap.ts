@@ -76,7 +76,7 @@ export const scopySlap = pack({
     ] },
     { id: 'decide', title: 'Who needs surgery', blocks: [
       facts(
-        ['Typical history: an overhead or throwing injury, a traction injury, or a fall on the outstretched arm. The “peel-back” comes from a tight front capsule.', 'DeLee ch. 49 and AANA ch. 25.'],
+        ['Typical history: an overhead or throwing injury, a traction injury, or a fall on the outstretched arm. The “peel-back” comes from a tight anterior capsule.', 'DeLee ch. 49 and AANA ch. 25.'],
         ['After age 40 SLAP lesions are less common. Other problems often cause the pain.', 'DeLee ch. 49.'],
         ['Overuse below shoulder height rarely causes a labral tear. Treat a positive MRI in this group with suspicion.', 'DeLee ch. 49.'],
         ['No clinical test is reliable. The O’Brien test has the highest sensitivity (47 to 78%), but specificity is low (11 to 73%). Speed and Yergason find biceps disease, not a SLAP tear.', 'AANA ch. 25.'],
@@ -152,7 +152,7 @@ export const scopySlap = pack({
     ] },
     { id: 'after', title: 'After surgery, results, complications', blocks: [
       table('Rehab after SLAP repair (AANA ch. 25, authors’ plan)', ['When', 'What'], [
-        ['0 to 4 weeks', 'Sling. Gentle supervised motion. No internal turn behind the back, no outward turn behind the head, no resisted flexion'],
+        ['0 to 4 weeks', 'Sling. Gentle supervised motion. No internal turn behind the back, no outward turn with the hand behind the head, no resisted flexion'],
         ['4 weeks', 'Goal: 90° flexion and 20° outward turn'],
         ['6 weeks', 'Isometric strength for the cuff and shoulder-blade muscles'],
         ['8 weeks', 'Goals: 140° flexion, 40° outward turn, 60° abduction, internal turn to the waist. Light weights'],

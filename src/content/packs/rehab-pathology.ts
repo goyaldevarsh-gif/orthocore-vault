@@ -1,6 +1,7 @@
 import { DELEE_TABLE } from '../courtesy';
 import type { Pack } from './kit';
 import { cards, dodont, facts, how, ifthen, link, pack, quickFig, table } from './kit';
+import type { PBlock } from './kit';
 
 const CH = 'Johnson RM, Paine R';
 const BOOK = 'DeLee JC, Drez D Jr, Miller MD. Orthopaedic Sports Medicine 4e, chapter 37 (Johnson RM, Paine R), pp. 385\u2013400.';
@@ -9,7 +10,7 @@ const OVERRIDE = 'These are the weeks printed in one chapter. The operating surg
 
 type Row = [string, string, string];
 export interface Path {
-  id: string; title: string; place: 'rehabPathUpper' | 'rehabPathLower' | 'rehabPathFracture' | 'rehabPathSpine' | 'rehabPathHip';
+  id: string; title: string; place: 'rehabPathUpper' | 'rehabAidsWalk' | 'rehabPathLower' | 'rehabPathFracture' | 'rehabPathSpine' | 'rehabPathHip' | 'rehabExLower' | 'rehabExSpine';
   badge?: string; basis?: string; from?: string; refs?: string[]; summary: string; aliases: string[]; tagline: string;
   stats: [string, string, 'ok' | 'warn' | 'op' | 'info', string][];
   look: [string, string][]; act: [string, string][]; flags: [string, string][]; numbers: string[];
@@ -17,6 +18,7 @@ export interface Path {
   mistakes: [string, string, string][];
   phases: Row[]; fig: [string, string, string]; facts?: [string, string][]; verify: string[]; links: [string, string, string][];
   tableRows?: { cap: string; head: string[]; rows: string[][] };
+  extra?: PBlock[];
 }
 
 export const mk = (x: Path): Pack => pack({
@@ -37,6 +39,7 @@ export const mk = (x: Path): Pack => pack({
     ], more: [
       ...(x.tableRows ? [table(x.tableRows.cap, x.tableRows.head, x.tableRows.rows, x.from ? 'Source: as cited in this page.' : 'Source: DeLee & Drez ch. 37.')] : []),
       ...(x.facts ? [facts(...x.facts)] : []),
+      ...(x.extra ?? []),
       ...x.links.map(([to, l, sub]) => link(to, l, sub))
     ] },
     { id: 'tell', title: 'What to tell the patient', blocks: [

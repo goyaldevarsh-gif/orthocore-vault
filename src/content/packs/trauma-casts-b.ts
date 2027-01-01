@@ -1,4 +1,4 @@
-import { KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
+import { APLEY_FIG, KOVAL_CH, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, quickFig, sequence, table, warn } from './kit';
 
 const C = (fig: string, page: string) => MCRAE_FIG(4, 'Closed management of fractures', fig, page);
@@ -332,7 +332,7 @@ export const traumaTraction = pack({
       how(
         ['Pain relief first', 'Give analgesia. Shave the skin if needed so the tapes can stick.'],
         ['Spreader bar', 'Set the spreader bar about 10 cm below the heel. The cords run toward the foot of the bed.', 'The gap keeps the bar off the heel and the foot.'],
-        ['Tapes', 'Put one tape on the inner side and one on the outer side of the leg, reaching as high up the limb as possible. Peel the backing gradually and press the tape on from below upward.', 'A long tape spreads the load. A short one shears the skin.'],
+        ['Tapes', 'Put one tape on the medial side and one on the lateral side of the leg, reaching as high up the limb as possible. Peel the backing gradually and press the tape on from below upward.', 'A long tape spreads the load. A short one shears the skin.'],
         ['Secure', 'Wrap a crepe bandage over the tapes. Attach the weight to the cords. Usually a Thomas splint is added to support the limb.'],
         ['Check', 'Weight 7 to 10 lb at most. If the traction is needed for longer than a few days, or the skin is damaged, change to skeletal traction (see "Skin or skeletal, and when").']
       ),
@@ -355,12 +355,12 @@ export const traumaTraction = pack({
     { id: 'skeletal', title: 'Skeletal traction: pins and sites', refs: ['koval-hof6', 'mcrae4-c18'], blocks: [
       p('Skeletal traction is a pin through the bone, so the pull goes directly to the bone and is much stronger. A proximal tibial pin is the usual one for a femoral shaft fracture. A smooth Schanz pin is passed through the bone. A Denholm pin has threads in the middle, which hold better. Do it with aseptic technique, a skin prep and local drapes.'),
       how(
-        ['Find the point', 'Feel for the proximal tibia. The pin point is 2 cm behind the tibial tuberosity (the pages below give the landmarks for other sites).'],
-        ['Anaesthetise', 'If the patient is not under general anaesthesia, infiltrate local anaesthetic on the outer side from skin to periosteum.'],
+        ['Find the point', 'Feel for the proximal tibia. The pin point is 2 cm posterior to the tibial tuberosity (the pages below give the landmarks for other sites).'],
+        ['Anaesthetise', 'If the patient is not under general anaesthesia, infiltrate local anaesthetic on the lateral side from skin to periosteum.'],
         ['Stab incision', 'A small cut at the point.'],
-        ['Drive the pin', 'Chuck handle, gentle rotation, through the outer cortex and the canal until it meets the inner cortex.', 'Check the line of the pin before you go through the second cortex.'],
-        ['Anaesthetise the exit', 'Infiltrate the inner side where the pin will come out.'],
-        ['Advance through the inner cortex', 'Keep your hand away from the exit point. The pin is very sharp and can jump out suddenly.'],
+        ['Drive the pin', 'Chuck handle, gentle rotation, through the lateral cortex and the canal until it meets the medial cortex.', 'Check the line of the pin before you go through the second cortex.'],
+        ['Anaesthetise the exit', 'Infiltrate the medial side where the pin will come out.'],
+        ['Advance through the medial cortex', 'Keep your hand away from the exit point. The pin is very sharp and can jump out suddenly.'],
         ['Release the skin, dress, attach', 'Make a small stab so the tented skin is free, apply a dressing, put a stirrup or Tulloch Brown loop on the pin, and cap the sharp ends.']
       ),
       quickFig('tr-tx-sites', 'Skeletal traction sites: olecranon, distal radius area, calcaneus, and skull tongs.', KOVAL_CH(1, 'Closed Reduction, Casting, and Traction') + ' Fig. 1.3.'),
@@ -375,6 +375,69 @@ export const traumaTraction = pack({
         ['Skeletal traction pulls up to 15% to 20% of body weight in the lower limb and controls fragments better than skin traction.', 'Handbook of Fractures ch. 1.'],
         ['K-wire needs a tension bow. Steinmann pin: smooth is stronger but can slide, threaded does not slide but bends with weight.', 'Handbook of Fractures ch. 1.']
       )
+    ] },
+    { id: 'balanced', title: 'Fixed, balanced and Hamilton Russell traction', refs: ['mcrae4-c18'], blocks: [
+      p('Fixed traction holds the limb against a fixed point, so the pull stays even when the patient slides. Balanced traction hangs the weight over pulleys so the pull stays on the limb whatever the patient does. Hamilton Russell is the classic balanced set-up with the skin traction at the leg and a sling under the knee (McRae ch. 18).'),
+      fig('tr-tx-fixed-bed', 'Fixed traction on a Thomas splint. A: the weight slowly pulls the patient to the foot of the bed until the splint meets the pulley (a) or the weight reaches the floor (b), and the pull is lost. B: raise the foot of the bed.', MCRAE_FIG(18, 'Femur', '18.12', '396')),
+      how(
+        ['Fixed traction on a Thomas splint', 'The ring pushes against the ischial tuberosity. Keep the pull on by adding about 3 kg to the end of the splint so the perineum does not get a pressure sore.', 'McRae ch. 18.'],
+        ['Stop the patient sliding', 'The weight pulls the patient toward the foot of the bed. Once the splint meets the pulley or the weight touches the floor, traction stops. Raise the foot of the bed slightly.', 'McRae ch. 18.'],
+        ['Check every day', 'Check the apparatus and the skin of the perineum, behind the upper thigh where it rests on the ring, over the bony points (especially the fibular neck) and at the heel.', 'McRae ch. 18.']
+      ),
+      fig('tr-tx-hamrussell', 'Hamilton Russell traction. (a) A canvas sling lifts the thigh forwards. (b) Pulleys on the skin traction tape double the pull along the leg. R is the combined pull, which lies along the femur.', MCRAE_FIG(18, 'Femur', '18.13', '397')),
+      how(
+        ['Why balanced traction', 'The upper femoral fragment tends to flex at the hip (iliopsoas). Traction should bring the lower fragment into line with it.', 'McRae ch. 18.'],
+        ['Sling under the thigh (a)', 'A canvas sling around the thigh lifts it forwards. A fixed splint is not needed.', 'McRae ch. 18.'],
+        ['Pulleys on the leg (b)', 'Skin traction runs through pulleys on the bed frame, which doubles the force. The two pulls add up to a force in the line of the femur.', 'McRae ch. 18.']
+      ),
+      warn('Balanced traction was developed for definitive femoral shaft treatment and may still be chosen for temporary traction. Most femoral shaft fractures are now nailed (McRae ch. 18).')
+    ] },
+    { id: 'pictures', title: 'Skin and skeletal traction in pictures', refs: ['mcrae4-c18'], blocks: [
+      fig('mcrae-18-6-skin-traction', 'Skin traction. A: tapes on the medial and lateral sides of the limb. B: crepe bandage over the tapes. C: the finished traction.', MCRAE_FIG(18, 'Femur', '18.6', '393')),
+      how(
+        ['A. Tapes', 'Medial and lateral tapes, reaching as high up the limb as possible, to spread the pull and reduce shear on the skin.', 'McRae ch. 18.'],
+        ['B. Bandage', 'Secure the tapes with a crepe bandage.', 'McRae ch. 18.'],
+        ['C. Weight', 'Weights can hang directly from the cords. Usually a Thomas splint is added for extra support.', 'McRae ch. 18.']
+      ),
+      fig('mcrae-18-7-skeletal-traction-pin', 'Skeletal traction through the proximal tibia, in seven steps from finding the entry point to the stirrup.', MCRAE_FIG(18, 'Femur', '18.7', '393')),
+      how(
+        ['1. Find the point', 'Feel the proximal tibia and find a point 2 cm posterior to the tibial tuberosity. Skin preparation and draping are aseptic.', 'McRae ch. 18.'],
+        ['2. Local anaesthetic', 'Infiltrate the lateral proximal tibia from skin down to periosteum, if the patient is not under general anaesthesia.', 'McRae ch. 18.'],
+        ['3. Stab incision', 'Make a small stab incision.', 'McRae ch. 18.'],
+        ['4. Pin through the lateral cortex', 'Drive the pin on a chuck handle through the lateral cortex and the canal with gentle rotation until it meets the medial cortex.', 'McRae ch. 18.'],
+        ['5. Assess the line', 'Judge the line of the pin and infiltrate the medial side.', 'McRae ch. 18.'],
+        ['6. Out through the medial cortex', 'Advance the pin through the medial cortex. Keep your hand away from the exit point: the pin is sharp and may jump as it leaves the bone. Make a small stab incision over the tented skin.', 'McRae ch. 18.'],
+        ['7. Stirrup', 'Apply a stirrup or Tulloch Brown loop. Cap the sharp ends. Dress the pin sites.', 'McRae ch. 18.']
+      ),
+      warn('A Schanz pin is smooth. A Denham pin has threads on its middle section for a firmer grip (McRae ch. 18).'),
+      link('/topic/traction-thomas-splint', 'Thomas splint: sizing, application and padding')
+    ] },
+    { id: 'weight', title: 'Setting up the weight, countertraction and bed position', refs: ['ao-skeletal-traction', 'koval-hof6'], blocks: [
+      how(
+        ['Stirrup free', 'Keep the stirrup freely mobile around the pin so the pin does not rotate. Rotation raises the risk of infection.', 'AO Surgery Reference, skeletal traction.'],
+        ['Weight', 'Use the limits on this page: 7 to 10 lb at most for skin traction, up to 15% to 20% of body weight for skeletal traction. The AO page gives no weight.', 'Handbook of Fractures ch. 1; AO Surgery Reference.'],
+        ['Check the pull', 'Adjust weight and direction so the knee is lifted about one fist-width off the bed.', 'AO Surgery Reference.'],
+        ['Countertraction', 'Tilt the foot of the bed up (blocks at the foot, or Trendelenburg) so the body weight pulls back.', 'AO Surgery Reference.'],
+        ['Position', 'Padded sling behind the slightly flexed knee, pillows under the calf so the knee does not flex too much and the heel stays off the bed.', 'AO Surgery Reference.'],
+        ['X-ray', 'Take a film after set-up and adjust.', 'AO Surgery Reference.'],
+        ['Pin site', 'Slit gauze around the pin, changed only when saturated. Start assisted active movement and chest physiotherapy from day one.', 'AO Surgery Reference.']
+      ),
+      facts(
+        ['Do: keep the weights hanging free, raise the foot of the bed for countertraction, take a film after set-up.', 'AO Surgery Reference; McRae ch. 18.'],
+        ['Do not: rest the weights on the bed or floor, lift the weights off to move the patient, or let the stirrup bind on the pin.', 'McRae ch. 18 (weights on the floor end the traction); AO Surgery Reference.']
+      ),
+      link('/topic/pin-site-care', 'Pin site care')
+    ] },
+    { id: 'complications', title: 'Complications of traction and what to check', refs: ['apley10-ch23', 'mcrae4-c18'], blocks: [
+      fig('apley-23-13-methods-of-traction', 'Methods of traction: (a) by gravity; skin traction (b) fixed, (c) balanced, (d) Russell; (e) skeletal traction with a splint and a knee-flexion piece.', APLEY_FIG('23.13', '746')),
+      table('Complications and the check for each', ['Problem', 'Check or prevent', 'Source'], [
+        ['Circulatory embarrassment', 'Tapes and circular bandages can constrict the limb, especially in children. Gallows traction should never be used for children over 12 kg.', 'Apley ch. 23'],
+        ['Nerve injury', 'In older people leg traction can cause peroneal nerve injury and foot drop. Check repeatedly that the limb does not roll into external rotation.', 'Apley ch. 23'],
+        ['Pin site infection', 'Keep pin sites clean and check them daily.', 'Apley ch. 23'],
+        ['Skin necrosis', 'A webbing ankle strap left for hours: convert to skin or skeletal traction.', 'McRae ch. 18'],
+        ['Perineal pressure sore', 'On a fixed Thomas splint, add a traction weight (about 3 kg) so the ring does not rest on the perineum.', 'McRae ch. 18'],
+        ['Traction lost', 'The weight reaches the floor or the splint reaches the pulley as the patient slides. Raise the foot of the bed.', 'McRae ch. 18']
+      ], 'Courtesy: Apley and Solomon, System of Orthopaedics and Trauma, 10th ed., ch. 23 (Complications of traction), p. 746; McRae 4e ch. 18.')
     ] },
     { id: 'neck', title: 'Neck traction and external fixation', refs: ['koval-hof6'], blocks: [
       table('Spine and fixator', ['Device', 'Key points'], [

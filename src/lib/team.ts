@@ -25,7 +25,8 @@ export function startTeam() {
     if (!b) { set({ loading: false }); return; }
     b.onUser((u) => {
       set({ user: u, role: null, loading: false });
-      if (u) b.getRole(u).then((role) => set({ role })).catch(() => set({ role: 'reader' }));
+      if (u) b.getRole(u).then((role) => set({ role })).catch(() => set({ role: 'reader' })).finally(() => { void refresh(); });
+      else set({ checks: [] });
     });
     refresh();
   });

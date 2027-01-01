@@ -1,3 +1,5 @@
+import { applyMustHave } from './trauma-musthave';
+import './trauma-musthave-data';
 import { traumaHandAssess, traumaMetacarpal, traumaPhalanxDislocation, traumaHandSoft } from './trauma-hand';
 import { traumaForearmRing, traumaBothBones, traumaMonteggia } from './trauma-forearm';
 import { traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation } from './trauma-elbow';
@@ -16,10 +18,24 @@ import { traumaHipFracture, traumaHipDislocation } from './trauma-hip';
 import { traumaOtDiscipline } from './trauma-ot-discipline';
 import { traumaOtLandmarks } from './trauma-ot-landmarks';
 import { traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails } from './trauma-fixation';
+import { traumaPlatingSteps, traumaExfixSteps, traumaNailTechnique, traumaMipoGuide } from './trauma-implants-b';
+import { traumaEsin } from './trauma-esin';
+import { traumaDhsDcs, traumaPfnCompared, traumaCmnSteps, traumaPinsWires, traumaFractureInstruments } from './trauma-implants';
 import { traumaWound } from './trauma-wound';
 import { traumaNonunion, traumaInfection, traumaMalunion, traumaCrps } from './trauma-complications';
 import { traumaVte } from './trauma-vte';
 import { traumaWardMap } from './trauma-wardmap';
+import { traumaDressingApply } from './trauma-dressing-apply';
+import { traumaWardEquipment } from './trauma-ward-equipment';
+import { traumaOrthoses } from './trauma-orthoses';
+import { traumaLegCasts } from './trauma-leg-casts';
+import { traumaGutterSplint } from './trauma-gutter-splint';
+import { traumaTractionExtras } from './trauma-traction-extras';
+import { traumaTractionMore } from './trauma-traction-more';
+import { traumaCastsExtra } from './trauma-casts-extra';
+import { traumaStrappingExtra } from './trauma-strapping-extra';
+import { traumaDressingExtra } from './trauma-dressing-extra';
+import { traumaContactLayers } from './trauma-contact-layers';
 import { traumaClassLib } from './trauma-classlib';
 import { traumaAfter } from './trauma-after';
 import { traumaAnalgesia } from './trauma-analgesia';
@@ -59,17 +75,19 @@ import { traumaProxHumerus, traumaHumeralShaft } from './trauma-humerus';
 import { traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior } from './trauma-shoulder-girdle';
 
 /** Trauma pages. Add new trauma packs here (kept apart from index.ts so parallel threads do not collide). */
-export const TRAUMA_PACKS: Pack[] = [
+const BASE_TRAUMA_PACKS: Pack[] = [
   traumaPrimarySurvey, traumaShock, traumaSecondarySurvey, traumaPelvisBleed,
   traumaOpenFracture, traumaCompartment, traumaLimbThreat,
   traumaReduction, traumaSlabUpper, traumaSlabLower, traumaFullCast, traumaSling, traumaCastCare, traumaTraction,
-  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar, traumaSoftTissue, traumaNerveInjury, traumaNonunion, traumaInfection, traumaMalunion, traumaCrps, traumaVte, traumaWardMap, traumaClassLib, traumaAfter, traumaAnalgesia, traumaDuty, traumaApproachA, traumaApproachB, traumaApproachC, traumaApproachD, traumaApproachE,
+  traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid, traumaPerilunate, traumaCarpalOther, traumaPelvisRing, traumaAcetabulum, traumaHipFracture, traumaHipDislocation, traumaFemoralShaft, traumaDistalFemur, traumaKneeDislocation, traumaExtensorMechanism, traumaPatella, traumaTibialPlateau, traumaTibialShaft, traumaAnkleFracture, traumaPilon, traumaFootAssess, traumaTalus, traumaCalcaneus, traumaMidfootLisfranc, traumaForefoot, traumaPaedsPrinciples, traumaPaedsSupracondylar, traumaPaedsElbowOther, traumaPaedsForearm, traumaPaedsHip, traumaPaedsFemur, traumaPaedsKnee, traumaPaedsTibiaAnkle, traumaSpineFirst, traumaSpineCervical, traumaSpineThoracolumbar, traumaSoftTissue, traumaNerveInjury, traumaNonunion, traumaInfection, traumaMalunion, traumaCrps, traumaVte, traumaWardMap, traumaDressingApply, traumaWardEquipment, traumaOrthoses, traumaLegCasts, traumaGutterSplint, traumaTractionExtras, traumaTractionMore, traumaCastsExtra, traumaStrappingExtra, traumaDressingExtra, traumaContactLayers, traumaClassLib, traumaAfter, traumaAnalgesia, traumaDuty, traumaApproachA, traumaApproachB, traumaApproachC, traumaApproachD, traumaApproachE,
   traumaApproachF,
   traumaOtDiscipline, traumaOtLandmarks,
   traumaApproachG,
-  traumaApproachH, traumaApproachI, traumaApproachJ, traumaApproachK, traumaApproachL, traumaApproachM, traumaApproachN, traumaApproachO, traumaApproachP, traumaApproachQ, traumaApproachR, traumaWound, traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails,
+  traumaApproachH, traumaApproachI, traumaApproachJ, traumaApproachK, traumaApproachL, traumaApproachM, traumaApproachN, traumaApproachO, traumaApproachP, traumaApproachQ, traumaApproachR, traumaWound, traumaFixStability, traumaFixScrews, traumaFixPlates, traumaFixNails, traumaDhsDcs, traumaPfnCompared, traumaCmnSteps, traumaPinsWires, traumaFractureInstruments, traumaPlatingSteps, traumaExfixSteps, traumaNailTechnique, traumaMipoGuide, traumaEsin,
   traumaProxHumerus, traumaHumeralShaft, traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior,
   traumaDistalHumerus, traumaRadialHead, traumaOlecranon, traumaElbowDislocation,
   traumaForearmRing, traumaBothBones, traumaMonteggia,
   traumaHandAssess, traumaMetacarpal, traumaPhalanxDislocation, traumaHandSoft
 ];
+
+export const TRAUMA_PACKS: Pack[] = applyMustHave(BASE_TRAUMA_PACKS);

@@ -25,22 +25,22 @@ export const scopyRemplissage = pack({
   ],
   act: [
     ['Look at the Hill-Sachs from the front-top portal, then prepare a bleeding bone bed in it', 'AANA ch. 10, steps 2 and 3.'],
-    ['Put the anchors in first, pass the stitches through the back capsule and the infraspinatus, tie last', 'AANA ch. 10: tie only after the Bankart repair is finished.'],
+    ['Put the anchors in first, pass the stitches through the posterior capsule and the infraspinatus, tie last', 'AANA ch. 10: tie only after the Bankart repair is finished.'],
     ['Measure the bone loss first. Above 20 to 25% plan a bone procedure', 'AANA ch. 4, 10, 16 and 17.']
   ],
   flags: [
-    ['Sutures put medial instead of lateral on the back capsule', 'AANA ch. 10: a tight capsule and a lost outward turn.'],
+    ['Sutures put medial instead of lateral on the posterior capsule', 'AANA ch. 10: a tight capsule and a lost outward turn.'],
     ['Failed Bankart with glenoid loss above 20%', 'AANA ch. 4: contraindication to arthroscopic revision.'],
     ['Latarjet graft in the wrong place', 'AANA ch. 17: graft position is the “Achilles heel”.']
   ],
   numbers: ['Remplissage recurrence 5.3%; 72% back to the old level of sport (AANA ch. 10).', 'Glenoid loss above 20%: recurrence 21.4% vs 6.1% (AANA ch. 10).', 'Triple block effect after Latarjet (AANA ch. 17).'],
   key: [
-    ['Remplissage = fill the dent. The infraspinatus and back capsule are stitched into the Hill-Sachs, so the dent is out of the joint.', 'AANA ch. 10.'],
+    ['Remplissage = fill the dent. The infraspinatus and posterior capsule are stitched into the Hill-Sachs, so the dent is out of the joint.', 'AANA ch. 10.'],
     ['It adds to a Bankart repair. It does not replace it.', 'AANA ch. 10.'],
     ['Bone loss that is too big needs bone: bone block or Latarjet.', 'AANA ch. 16 and 17.']
   ],
   glance: [
-    sequence('Remplissage in six steps', 'See the Hill-Sachs from the front-top portal', 'Prepare a bleeding bone bed', 'Inferior anchor first, then the second', 'Pass the stitches through the infraspinatus and back capsule', 'Finish the Bankart repair', 'Tie the remplissage stitches last'),
+    sequence('Remplissage in six steps', 'See the Hill-Sachs from the front-top portal', 'Prepare a bleeding bone bed', 'Inferior anchor first, then the second', 'Pass the stitches through the infraspinatus and posterior capsule', 'Finish the Bankart repair', 'Tie the remplissage stitches last'),
     cards('Which operation for which bone loss', ['Layers', 'Small Hill-Sachs, glenoid <20%', 'Bankart repair alone', 'ok'], ['Anchor', 'Engaging Hill-Sachs, mild glenoid loss', 'Bankart with remplissage', 'op'], ['Ban', 'Glenoid loss >20 to 25%', 'Bone: bone block or Latarjet', 'danger']),
     dodont(['Tie the remplissage stitches last', 'Put the sutures lateral on the capsule', 'Tell the patient about the small loss of outward turn'], ['Add remplissage to a big glenoid defect and hope', 'Repeat a soft-tissue repair after a failure with big bone loss', 'Place a Latarjet graft by feel'])
   ],
@@ -64,7 +64,7 @@ export const scopyRemplissage = pack({
     { id: 'idea', title: 'What remplissage does', blocks: [
       quickFig('scopy-sh-aa10_12', 'A: before. The Hill-Sachs lesion (HSL) shows and the head sits forward on the glenoid. B: after Bankart repair with remplissage, the head is centred.', A10('10-12', '118')),
       facts(
-        ['Remplissage is French for “filling”. The infraspinatus tendon and the back capsule are stitched into the Hill-Sachs dent. The dent is then outside the joint and cannot catch on the glenoid.', 'AANA ch. 10: arthroscopic infraspinatus tenodesis with posterior capsulodesis.'],
+        ['Remplissage is French for “filling”. The infraspinatus tendon and the posterior capsule are stitched into the Hill-Sachs dent. The dent is then outside the joint and cannot catch on the glenoid.', 'AANA ch. 10: arthroscopic infraspinatus tenodesis with posterior capsulodesis.'],
         ['It is added to a Bankart repair. The front soft tissue still has to be repaired.', 'AANA ch. 10.'],
         ['Main use: recurrent front instability with a Hill-Sachs lesion and mild glenoid bone loss.', 'AANA ch. 10.'],
         ['It is still debated when glenoid bone loss is up to 25%.', 'AANA ch. 10.']
@@ -87,13 +87,13 @@ export const scopyRemplissage = pack({
         ['Anchors', 'One or two 4.5 or 5.5 mm triple-loaded anchors. The lower anchor goes first, a few mm off the cartilage edge.', 'AANA ch. 10.']
       ),
       fig('scopy-sh-aa10_8', 'A: drawing. B: the ideal position of the inferior anchor, a few mm from the joint surface.', A10('10-8', '116')),
-      fig('scopy-sh-aa10_9', 'A: a penetrating grasper pierces the back capsule. B: drawing of the extra-articular cannula.', A10('10-9', '116')),
+      fig('scopy-sh-aa10_9', 'A: a penetrating grasper pierces the posterior capsule. B: drawing of the extra-articular cannula.', A10('10-9', '116')),
       how(
         ['Pass the stitches', 'A penetrating grasper passes the limbs through the infraspinatus tendon and capsule, laterally. This makes mattress stitches.', 'AANA ch. 10.'],
         ['Work order', 'Go from inferior to superior.', 'AANA ch. 10.'],
         ['Tie last', 'Finish the Bankart repair first. Then tie the remplissage stitches with sliding-locking knots, blind, in the space above the capsule.', 'AANA ch. 10.']
       ),
-      fig('scopy-sh-aa10_10', 'Drawings of a correct and an incorrect suture position on the back capsule. The stitch must lie lateral.', A10('10-10', '117')),
+      fig('scopy-sh-aa10_10', 'Drawings of a correct and an incorrect suture position on the posterior capsule. The stitch must lie lateral.', A10('10-10', '117')),
       fig('scopy-sh-aa10_11', 'The second triple-loaded anchor placed in the Hill-Sachs (drawing).', A10('10-11', '117')),
       warn('Stitches placed medial to the dent tether the capsule and cost outward turn. Keep them lateral.'),
       remember(['Dent, bleed, anchor, grasp, repair, tie', 'The order of remplissage.'])
@@ -311,7 +311,7 @@ export const scopyPosteriorMdi = pack({
     { id: 'post-repair', title: 'Posterior repair step by step', blocks: [
       how(
         ['Portals', 'Back portal, front portal and a modified back portal 1 cm lower and 1 cm lateral to the usual one. A 7 o’clock portal gives the angle for the lowest anchor.', 'DeLee ch. 47.'],
-        ['Look', 'Check the back labrum from both front and back portals. Look for a capsular tear, a split in the labrum and a loose capsule.', 'DeLee ch. 47.'],
+        ['Look', 'Check the back labrum from both anterior and posterior portals. Look for a capsular tear, a split in the labrum and a loose capsule.', 'DeLee ch. 47.'],
         ['Prepare', 'A chisel or elevator frees the torn labrum. A shaver roughens the glenoid rim so that the tissue will heal.', 'DeLee ch. 47.'],
         ['Anchors', 'Use an offset drill guide. Aim at more than 30° to the rim. A flatter angle, under 30°, risks cartilage damage.', 'DeLee ch. 47.'],
         ['Order', 'Inferior to superior. For a tear from 6 to 9 o’clock in a right shoulder: anchors at 6:30, 7:30, 8:30 and 9:30. The first anchor sits higher than the lowest edge of the tear so the tissue is shifted up.', 'DeLee ch. 47.'],
@@ -336,7 +336,7 @@ export const scopyPosteriorMdi = pack({
     ] },
     { id: 'mdi-exam', title: 'MDI: diagnosis', blocks: [
       facts(
-        ['MDI: front and back instability with a loose joint below. Neer and Foster named it in 1980.', 'DeLee ch. 48.'],
+        ['MDI: anterior and posterior instability with a loose joint below. Neer and Foster named it in 1980.', 'DeLee ch. 48.'],
         ['Laxity is not instability. Many healthy people and athletes (elite swimmers) are lax. A test counts only if it reproduces the symptoms.', 'DeLee ch. 48.'],
         ['Check the whole patient: Beighton score, skin and scars for a collagen disorder (Ehlers-Danlos, Marfan).', 'DeLee ch. 48.'],
         ['Sulcus sign: pull the arm down. A gap under the acromion above 2 cm, or a sulcus at 90° of abduction, means major lower laxity.', 'DeLee ch. 48.'],

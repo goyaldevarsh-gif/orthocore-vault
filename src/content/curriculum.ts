@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'paeds';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'paeds', title: 'Paediatric Orthopaedics', icon: 'Baby' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'oncology' | 'drugs' | 'ward' | 'paeds';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'ward', title: 'Ward and Procedures', icon: 'Bandage' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'oncology', title: 'Oncology', icon: 'Microscope' }, { id: 'drugs', title: 'Drug Library', icon: 'Pill' }, { id: 'paeds', title: 'Paediatric Orthopaedics', icon: 'Baby' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -24,6 +24,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('knee-fundamentals', 'Fundamentals and clinical assessment', [
       ['knee-anatomy', 'Knee anatomy', 'Functional and surgical anatomy', 'knee-anatomy-guide'],
       ['knee-biomechanics', 'Knee biomechanics and kinematics', '', 'knee-biomechanics-guide'],
+      ['knee-extensor-patella', 'Extensor mechanism and the patella', 'Role of the patella, moment arm, forces, tracking and patellofemoral problems', 'knee-extensor-patella-guide'],
       ['knee-examination', 'Knee examination', 'Clinical and functional assessment', 'knee-examination-guide'],
       ['knee-xray', 'Knee X-ray', 'Views, interpretation and measurements', 'knee-xray-guide'],
       ['knee-oa', 'Knee OA', 'Cartilage degeneration, pathophysiology and deformity', 'knee-osteoarthritis'],
@@ -201,7 +202,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('scopy-knee-pcl', 'PCL and multiligament', [
       ['scopy-k-pcl', 'PCL: treat or reconstruct, and how', 'Grading, who needs surgery, transtibial, inlay, all-inside, rehab', 'scopy-pcl-guide'],
-      ['scopy-k-corners-surgery', 'Corner surgery: outer and inner', 'Posterolateral corner, MCL and posteromedial corner reconstruction', 'scopy-corners-surgery-guide'],
+      ['scopy-k-corners-surgery', 'Corner surgery: lateral and medial', 'Posterolateral corner, MCL and posteromedial corner reconstruction', 'scopy-corners-surgery-guide'],
       ['scopy-k-multiligament', 'The multiligament knee', 'Vessels and nerves, timing, order of surgery, staging', 'scopy-multiligament-guide']
     ])
     ,cat('scopy-knee-cartilage', 'Cartilage and OCD', [
@@ -323,11 +324,19 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ])
   ] }
 ,
-  { id: 'trauma-splints', group: 'trauma', no: '02', title: 'Splints, Casts and Slings', icon: 'Bandage', categories: [
+  { id: 'trauma-splints', group: 'ward', no: '01', title: 'Splints, Casts and Slings', icon: 'Bandage', categories: [
     cat('trauma-casts', 'Reduce, hold, move', [
       ['trauma-t-reduction', 'Closed reduction: reduce, hold, move', 'Colles example: disimpact, unlock, hinge, hold', 'trauma-reduction-guide'],
       ['trauma-t-slab-up', 'Backslabs for the arm', 'U-slab, above-elbow, wrist slab', 'trauma-slab-upper-guide'],
       ['trauma-t-slab-low', 'Backslabs for the leg', 'Below-knee, above-knee, the Z-shape', 'trauma-slab-lower-guide'],
+      ['trauma-t-orthoses', 'Orthoses and calipers: foot, AFO, KAFO, knee, hip', 'Parts, indications, which one and when', 'ortho-orthoses-guide'],
+      ['trauma-t-legcasts', 'Short leg, cylinder and hip spica casts: steps', 'Padding, layers, positions, pitfalls', 'ortho-leg-casts-guide'],
+      ['trauma-t-tracextra', 'Dunlop traction and care on traction', 'Side-arm traction; child on skin traction', 'trauma-traction-extras-guide'],
+      ['trauma-t-tracmore', 'More traction and frames', 'Sliding, tibial, Braun frame, stirrup, VAC', 'trauma-traction-more-guide'],
+      ['trauma-t-castsextra', 'More casts: spica, PTB, walking heel', 'Draft, source to confirm', 'trauma-casts-extra-guide'],
+      ['trauma-t-strapextra', 'Strapping and bandaging extras', 'Chest, ball bandage, Cramer wire', 'trauma-strapping-extra-guide'],
+      ['trauma-t-dressextra', 'Dressing basics and antiseptics', 'Layers, trays, pus culture', 'trauma-dressing-extra-guide'],
+      ['trauma-t-gutter', 'Ulnar gutter splint: steps', '4th and 5th metacarpal and finger fractures', 'ortho-ulnar-gutter-guide'],
       ['trauma-t-fullcast', 'Full casts and three-point moulding', 'Rolling, moulding, plaster or synthetic', 'trauma-full-cast-guide'],
       ['trauma-t-sling', 'Slings and limb elevation', 'Broad, elevation, collar and cuff, Bradford', 'trauma-sling-guide'],
       ['trauma-t-castcare', 'Cast care, constriction and removal', 'Tight cast, saw, rings, orthoses', 'trauma-cast-care-guide'],
@@ -426,7 +435,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'trauma-spine', group: 'trauma', no: '06', title: 'Spine', icon: 'Bone', categories: [
     cat('trauma-spine-first', 'First Care and Cord Injury', [
-      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide']
+      ['trauma-t-spine-first', 'Spinal injury: first care, clearing the neck, cord injury', 'Log roll, clearance, ASIA grade, cord syndromes, complications', 'trauma-spine-first-guide'],
+      ['trauma-t-spine-ward', 'Spinal cord injury: first 72 hours and ward care', 'Complete or incomplete, spinal against neurogenic shock, steroids, skin, bladder, chest, clots, dysreflexia', 'trauma-spine-ward-guide']
     ]),
     cat('trauma-spine-cervical', 'Cervical Spine', [
       ['trauma-t-spine-cervical', 'Cervical spine: atlas, axis, facet dislocation', 'Reading the film, Levine, Anderson-D Alonzo, hangman, Allen-Ferguson', 'trauma-spine-cervical-guide']
@@ -458,11 +468,26 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('trauma-ot-nails', 'Nails, Fixators and Wires', [
       ['trauma-t-fix-nails', 'Nails, external fixators and tension band wiring', 'Working length, reaming, ex-fix frames, TBW, weight-bearing', 'trauma-fixation-nails-guide']
+    ]),
+    cat('trauma-ot-implants', 'Implants and Instruments', [
+      ['trauma-t-dhs-dcs', 'DHS and DCS: instruments and steps', 'Angle guide, guide wire, triple reamer, tap, lag screw, barrel plate; five steps; DCS', 'trauma-dhs-dcs-guide'],
+      ['trauma-t-pfn-compared', 'Proximal femoral nails compared: PFN, Gamma, PFNA2, TFNA', 'Two screws or helical blade, short or long, which one and when', 'trauma-pfn-compared-guide'],
+      ['trauma-t-cmn-steps', 'Cephalomedullary nail: instruments and steps', 'Start point, ball-tipped wire, jig, lag screw wire, distal lock; start-point mistakes', 'trauma-cmn-steps-guide'],
+      ['trauma-t-pins-wires', 'Pins, wires and cerclage', 'K-wire, Steinmann, Denham, Schanz, cerclage, tension band; cutters and chuck', 'trauma-pins-wires-guide'],
+      ['trauma-t-fx-instruments', 'Fracture surgery instruments one by one', 'Bone lever and hook, plate benders, compression clamp and device, mallet, nail impactor, stirrup and tongs', 'trauma-fracture-instruments-guide'],
+      ['trauma-t-plating-steps', 'Plating step by step: drill guides, compression, bending', 'Green and gold guides, universal guide, tension device, prebending, locking-screw order', 'trauma-plating-steps-guide'],
+      ['trauma-t-exfix-steps', 'External fixator: pins, clamps, frame and pin care', 'Schanz screw and clamps, safe zones, stiffness, modular reduction steps, pin care, when to convert', 'trauma-exfix-steps-guide'],
+      ['trauma-t-nail-technique', 'Nailing technique and checks: length, entry, reduction aids, rotation, locking', 'Nail length, entry points, Schanz screws, distractor, Poller screws, backstroke, length and rotation checks', 'trauma-nail-technique-guide'],
+      ['trauma-t-mipo', 'Minimally invasive plating (MIPO): plan, reduce, plate, check', 'When MIPO, danger zones, reduction tools, plate length and contour, rotation check, back-up plan', 'trauma-mipo-guide'],
+      ['trauma-t-esin', 'Elastic nailing (ESIN) in children: femur and forearm steps', 'Nail size 40 percent, entry, prebend, pass, cut, remove', 'trauma-esin-steps-guide']
     ])
   ] },
-  { id: 'trauma-ward', group: 'trauma', no: '09', title: 'Ward and Wound', icon: 'Bone', categories: [
+  { id: 'trauma-ward', group: 'ward', no: '02', title: 'Ward and Wound', icon: 'Bone', categories: [
     cat('trauma-ward-map', 'Ward and Wound Map', [
-      ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide']
+      ['trauma-t-wardmap', 'Dressings, round, trolley, splints, traction: which page', 'Solutions, materials, Oxum, Placentrex, ward round, slabs, traction', 'trauma-ward-map-guide'],
+      ['trauma-t-dressapply', 'Applying a dressing step by step', 'Hydrocolloid, hydrogel, saline gauze, film, wound pouch; how often to change', 'trauma-dressing-apply-guide'],
+      ['trauma-t-wardequip', 'Ward equipment: spirometer, bulb drain, compression stockings', 'How to use, what to record, when to call', 'trauma-ward-equipment-guide'],
+      ['trauma-t-contact', 'Jelonet, magnesium sulphate paste, Oxoferin', 'What they are, how to use, warnings', 'ortho-contact-layers-guide']
     ]),
     cat('trauma-ward-wound', 'Debridement and Wound Wash', [
       ['trauma-t-debridement', 'Debridement and wound wash: steps, viable or dead, repeat, cover', 'Layer by layer, saline volume and pressure, 48 hour look, cover timing', 'trauma-debridement-irrigation-guide']
@@ -633,7 +658,13 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ]),
     cat('rehab-ex-lower', 'Lower limb', [
       ['rehab-t-ex-knee', 'Knee exercises by purpose', 'Activation, squats, single-leg, hamstring and glute, balance', 'rehab-ex-knee-guide'],
-      ['rehab-t-ex-ankle', 'Ankle exercises by purpose', 'Band and cuff, calf, single-leg, balance and perturbation', 'rehab-ex-ankle-guide']
+      ['rehab-t-ex-ankle', 'Ankle exercises by purpose', 'Band and cuff, calf, single-leg, balance and perturbation', 'rehab-ex-ankle-guide'],
+      ['rehab-t-ex-hip', 'Hip abductor exercises by level', 'Isometric and side-lying, side-step and step-up, single-leg and lunge', 'rehab-ex-hip-guide'],
+      ['rehab-t-ex-foot', 'Foot and heel exercises', 'Calf and plantar fascia stretches with hold times, eccentric calf raises', 'rehab-ex-foot-guide']
+    ]),
+    cat('rehab-ex-spine', 'Spine', [
+      ['rehab-t-ex-back', 'Back exercises: chronic low back pain', 'Stabilisation, motor control, stretching, strengthening; weeks and sessions', 'rehab-ex-back-guide'],
+      ['rehab-t-ex-neck', 'Neck exercises: what to prescribe', 'Range of motion, chin tuck, strengthening, scapular work, doses', 'rehab-ex-neck-guide']
     ])
   ] },
   { id: 'rehab-by-region', group: 'rehab', no: '03', title: 'Rehab by Region and Pathology', icon: 'Stethoscope', categories: [
@@ -643,7 +674,11 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-path-bankart', 'Anterior stabilisation (Bankart)', 'External rotation limits by week', 'rehab-path-bankart-guide'],
       ['rehab-t-path-posterior', 'Posterior stabilisation', 'No internal rotation or adduction for 6 weeks', 'rehab-path-posterior-guide'],
       ['rehab-t-path-nonop', 'Non-operative shoulder', 'Start at the intermediate phase', 'rehab-path-shoulder-nonop-guide'],
-      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide']
+      ['rehab-t-path-ucl', 'UCL reconstruction (elbow)', 'Extension first, brace 30 to 100, no external rotation', 'rehab-path-ucl-guide'],
+      ['rehab-t-hand-wrist', 'Hand and wrist rehabilitation', 'Position of safety, splints, fracture weeks, flexor tendon protocol', 'rehab-hand-wrist-guide'],
+      ['rehab-t-extensor', 'Extensor tendon repair: splint and motion plan', 'Static, early active and relative motion, zones V and VI', 'rehab-extensor-tendon-guide'],
+      ['rehab-t-cts', 'Carpal tunnel: advice before and after release', 'No wrist splint, finger movement, wound, return to work', 'rehab-carpal-tunnel-guide'],
+      ['rehab-t-crps', 'CRPS: spot it and act early', 'Budapest criteria, early therapy, mirror therapy, when to refer', 'rehab-crps-guide']
     ]),
     cat('rehab-path-lower', 'Lower limb', [
       ['rehab-t-path-acl', 'ACL reconstruction', 'Extension, early load, strength and control', 'rehab-path-acl-guide'],
@@ -667,16 +702,25 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['rehab-t-fx-femoral-shaft', 'Femoral shaft fracture', 'Load by pattern, physiotherapy from 2 weeks', 'rehab-fx-femoral-shaft-guide'],
       ['rehab-t-fx-tibial-plateau', 'Tibial plateau fracture', 'Hinged brace, non-weight-bearing', 'rehab-fx-tibial-plateau-guide'],
       ['rehab-t-fx-tibial-shaft', 'Tibial shaft fracture', 'Nail or plate, cast plan', 'rehab-fx-tibial-shaft-guide'],
-      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide']
+      ['rehab-t-fx-ankle', 'Ankle fracture', 'Boot or non-weight-bearing by fixation', 'rehab-fx-ankle-guide'],
+      ['rehab-t-fx-arm-shaft', 'Humeral shaft and forearm shaft fractures', 'Brace, nerve check, free movement, lifting limit', 'rehab-fx-arm-shaft-guide'],
+      ['rehab-t-fx-pelvis-spine', 'Pelvis, acetabulum and spine fractures', 'Protected weight-bearing, clot prevention, trunk control', 'rehab-fx-pelvis-spine-guide']
     ])
   ] },
   { id: 'rehab-aids', group: 'rehab', no: '04', title: 'Aids and Bedridden Care', icon: 'Stethoscope', categories: [
     cat('rehab-aids-walk', 'Walking aids and wheelchairs', [
       ['rehab-t-aids-choose', 'Choosing an aid', 'Cane, crutch, walker, rollator, wheelchair', 'rehab-aids-choose-guide'],
-      ['rehab-t-aids-size', 'Setting the height', 'Wrist crease, armpit and olecranon rules', 'rehab-aids-size-guide']
+      ['rehab-t-aids-size', 'Setting the height', 'Wrist crease, armpit and olecranon rules', 'rehab-aids-size-guide'],
+      ['rehab-t-crutch-stairs', 'Crutch walking and stairs', 'Gait for each weight-bearing order, up with the good, down with the bad', 'rehab-crutch-stairs-guide']
     ]),
     cat('rehab-aids-bed', 'Bed care and pressure injury', [
       ['rehab-t-bedridden', 'Caring for a bedridden patient', 'Turning, mattress, skin checks, when to refer', 'rehab-bedridden-guide']
+    ])
+  ] },
+  { id: 'rehab-amputation', group: 'rehab', no: '05', title: 'Amputation and Prosthesis', icon: 'Bone', categories: [
+    cat('rehab-amputation-core', 'Amputation and the stump', [
+      ['rehab-t-amputation-level', 'Amputation: level, flaps and stump closure', 'Three Ds, blood-flow checks, level, steps of a clean stump', 'rehab-amputation-level-guide'],
+      ['rehab-t-amputation-care', 'After amputation: stump care, prosthesis, phantom pain', 'Dressing, early prosthesis, pain, complications', 'rehab-amputation-care-guide']
     ])
   ] },
   { id: 'mbd-bone', group: 'metabolic', no: '01', title: 'Bone Biology and Investigation', icon: 'Bone', categories: [
@@ -887,6 +931,9 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ,{ id: 'opd-common', group: 'opd', no: '01', title: 'OPD Common Conditions', icon: 'Stethoscope', categories: [
     cat('opd-spine', 'Back, leg and neck pain', [
       ['opd-t-back', 'Low back pain, sciatica and walking leg pain', 'Red flags, root, NICE do-nots, disc against stenosis', 'opd-back-leg-pain-guide'],
+      ['opd-t-ces', 'Cauda equina syndrome: recognise, scan now, decompress', 'Five features, saddle and anal tone, emergency MRI, large central disc', 'opd-cauda-equina-guide'],
+      ['opd-t-listhesis', 'Spondylolysis and spondylolisthesis: type, grade, rest or fuse', 'Wiltse type, Meyerding, slip angle, child against adult, when to fuse', 'opd-spondylolisthesis-guide'],
+      ['opd-t-scoliosis', 'Scoliosis: postural or structural, Adams, Cobb, brace or fuse', 'Examine step by step, Risser, 20 to 30 degrees brace, over 50 surgery', 'opd-scoliosis-guide'],
       ['opd-t-neck', 'Neck and arm pain: radiculopathy or myelopathy', 'Root table, myelopathic hand, who needs decompression', 'opd-neck-arm-pain-guide']
     ]),
     cat('opd-shoulder', 'Shoulder', [
@@ -896,7 +943,96 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['opd-t-childhip', 'The child’s hip: DDH, Perthes, SCFE, septic arthritis', 'Age tells the diagnosis, what cannot wait, traps', 'opd-child-hip-emergencies-guide']
     ])
   ] }
-  ,{ id: 'paeds-hip', group: 'paeds', no: '01', title: 'The Child’s Hip', icon: 'Baby', categories: [
+  ,{ id: 'onc-work', group: 'oncology', no: '01', title: 'Work-up and Staging', icon: 'Microscope', categories: [
+    cat('onc-work-core', 'Diagnose, biopsy and stage', [
+      ['onc-t-diagnose', 'Diagnosing a bone tumour: history, examination, work-up order', 'Red flags, tumour mimics, tests in order, sarcoma until proven otherwise', 'onc-diagnosing-guide'],
+      ['onc-t-finder', 'Most likely diagnosis from the X-ray: age, site, appearance', 'Age band and part of the bone lead to a short list', 'onc-xray-finder-guide'],
+      ['onc-t-biopsy', 'Biopsy of a bone tumour', 'Needle or open, the tract, what goes wrong', 'onc-biopsy-guide'],
+      ['onc-t-staging', 'Staging and grading: Enneking, TNM, FNCLCC, margins', 'What each stage changes in the operation', 'onc-staging-guide']
+    ])
+  ] },
+  { id: 'onc-benign', group: 'oncology', no: '02', title: 'Benign Bone Tumours', icon: 'Microscope', categories: [
+    cat('onc-benign-core', 'Bone-forming, cartilage, cystic and fibrous', [
+      ['onc-t-benign-a', 'Benign bone-forming and cartilage tumours', 'Osteoid osteoma, osteoblastoma, osteochondroma, enchondroma, chondroblastoma', 'onc-benign-forming-guide'],
+      ['onc-t-benign-b', 'Cystic and fibrous lesions of bone', 'Non-ossifying fibroma, bone cysts, fibrous dysplasia, LCH', 'onc-benign-cystic-guide']
+    ]),
+    cat('onc-gct-core', 'Giant cell tumour', [
+      ['onc-t-gct', 'Giant cell tumour of bone', 'Campanacci grade, curettage with adjuvant, denosumab, resection', 'onc-gct-guide']
+    ])
+  ] },
+  { id: 'onc-malig', group: 'oncology', no: '03', title: 'Malignant Bone Tumours', icon: 'Microscope', categories: [
+    cat('onc-malig-core', 'Primary and metastatic', [
+      ['onc-t-osteosarcoma', 'Osteosarcoma: management step by step', 'Work-up, biopsy, chemotherapy, resection, response, follow-up', 'onc-osteosarcoma-guide'],
+      ['onc-t-ewing', 'Ewing sarcoma: management step by step', 'Same order; radiotherapy as a local-control choice', 'onc-ewing-guide'],
+      ['onc-t-chondro', 'Chondrosarcoma and chordoma', 'Grade decides; surgery is the treatment', 'onc-chondrosarcoma-chordoma-guide'],
+      ['onc-t-marrow', 'Myeloma, lymphoma and plasmacytoma of bone', 'Recognise, test, who treats, what surgery is for', 'onc-myeloma-lymphoma-guide'],
+      ['onc-t-mets', 'Metastatic bone disease and pathological fracture', 'Unknown primary, Mirels, fixation choice, spine, radiotherapy', 'onc-metastases-guide']
+    ])
+  ] },
+  { id: 'onc-soft', group: 'oncology', no: '04', title: 'Soft Tissue Tumours and Treatment', icon: 'Microscope', categories: [
+    cat('onc-soft-core', 'Sarcoma, salvage and follow-up', [
+      ['onc-t-sts', 'Soft-tissue sarcoma and the unplanned excision', 'A lump to work up, MRI before biopsy, the “whoops” excision', 'onc-soft-tissue-guide'],
+      ['onc-t-salvage', 'Limb salvage, reconstruction and amputation', 'Margins, reconstruction choices, when to amputate', 'onc-limb-salvage-guide'],
+      ['onc-t-adjuvant', 'Chemotherapy, radiotherapy and follow-up basics', 'What the surgeon needs to know and when to refer', 'onc-adjuvant-followup-guide']
+    ])
+  ] }
+  ,{ id: 'opd-approach', group: 'opd', no: '02', title: 'OPD Approach by Symptom', icon: 'Stethoscope', categories: [
+    cat('opd-ap-lower', 'Lower limb pain', [
+      ['opd-t-ap-knee', 'The painful knee: approach', 'Age, swelling, locking; which page next', 'opd-ap-knee-guide'],
+      ['opd-t-ap-hip', 'Hip and groin pain: approach', 'C-sign, internal rotation, inside or outside the joint', 'opd-ap-hip-guide'],
+      ['opd-t-ap-foot', 'Heel, foot and ankle pain: approach', 'Where it hurts names the structure', 'opd-ap-foot-guide']
+    ]),
+    cat('opd-ap-upper', 'Upper limb pain', [
+      ['opd-t-ap-shoulder', 'The painful shoulder: approach', 'Six groups of shoulder pain and the page for each', 'opd-ap-shoulder-guide'],
+      ['opd-t-ap-elbow', 'Elbow pain: approach', 'Outer, inner, back, front', 'opd-ap-elbow-guide'],
+      ['opd-t-ap-wrist', 'Wrist and hand pain and numbness: approach', 'Corners of the wrist, CTS-6, trigger finger, de Quervain', 'opd-ap-wrist-hand-guide']
+    ]),
+    cat('opd-ap-general', 'Child, lump and many joints', [
+      ['opd-t-ap-child', 'The child with a deformity or a limp: approach', 'Normal limits, Blount, when to review', 'opd-ap-child-guide'],
+      ['opd-t-ap-lump', 'A lump or swelling: approach', 'Image first, biopsy rules, sarcoma until proved otherwise', 'opd-ap-lump-guide'],
+      ['opd-t-ap-joints', 'Many painful joints: approach', 'Pattern of joints and the page for each disease', 'opd-ap-joints-guide']
+    ]),
+    cat('opd-ap-hand', 'Hand', [
+      ['opd-t-dupuytren', 'Dupuytren’s contracture: stage, then choose', 'Needle, collagenase, fasciectomy, graft', 'opd-dupuytren-guide'],
+      ['opd-t-hand-inf', 'Hand infections: what needs draining', 'Deep spaces, bites, herpetic whitlow, safe position', 'opd-hand-infection-guide']
+    ])
+  ] }
+  ,{ id: 'drug-pain', group: 'drugs', no: '01', title: 'Pain Drugs', icon: 'Pill', categories: [
+    cat('drug-nsaid', 'Paracetamol and NSAIDs', [
+      ['drug-t-nsaid', 'Paracetamol and NSAIDs: one card each', 'Paracetamol, ibuprofen, diclofenac, naproxen, aceclofenac, etoricoxib, celecoxib, ketorolac, indomethacin', 'drug-nsaid-guide']
+    ]),
+    cat('drug-opioid', 'Opioids', [
+      ['drug-t-opioid', 'Opioids: one card each', 'Tramadol, tapentadol, codeine, morphine, buprenorphine; ladder, equivalence, side effects', 'drug-opioid-guide']
+    ]),
+    cat('drug-neuro', 'Neuropathic and muscle drugs', [
+      ['drug-t-neuro', 'Nerve-pain and muscle drugs: one card each', 'Gabapentin, pregabalin, amitriptyline, duloxetine, muscle relaxants', 'drug-neuro-muscle-guide']
+    ])
+  ] },
+  { id: 'drug-local', group: 'drugs', no: '02', title: 'Topical and Injected', icon: 'Pill', categories: [
+    cat('drug-topical', 'Topical gels, patches and sprays', [
+      ['drug-t-topical', 'Topical drugs: one card each', 'Diclofenac gel, other NSAID gels, capsaicin, lidocaine, counter-irritants, cooling spray', 'drug-topical-guide']
+    ]),
+    cat('drug-inject', 'Injectable drugs', [
+      ['drug-t-inject', 'Injected drugs: the drug side', 'Corticosteroid, hyaluronic acid, PRP, local anaesthetic; links to the technique pages', 'drug-injectable-guide']
+    ])
+  ] },
+  { id: 'drug-bone', group: 'drugs', no: '03', title: 'Bone, Joint and Healing', icon: 'Pill', categories: [
+    cat('drug-osteoporosis', 'Osteoporosis drugs', [
+      ['drug-t-osteoporosis', 'Osteoporosis drugs: one card each', 'Calcium and vitamin D, bisphosphonates, denosumab, teriparatide, romosozumab, raloxifene, calcitonin', 'drug-osteoporosis-guide']
+    ]),
+    cat('drug-rheum', 'Rheumatology and gout drugs', [
+      ['drug-t-rheum', 'Rheumatology and gout drugs: one card each', 'DMARDs, steroids, biologics, JAK inhibitors, colchicine, allopurinol, febuxostat', 'drug-rheum-gout-guide']
+    ]),
+    cat('drug-supp', 'Tendon healing and supplements', [
+      ['drug-t-supp', 'Supplements and joint-care products: what the books say', 'Glucosamine, chondroitin, curcumin, collagen, boswellia, omega-3, vitamin C; evidence stated plainly', 'drug-supplements-guide']
+    ])
+  ] },
+  { id: 'drug-choose', group: 'drugs', no: '04', title: 'Choose the Drug', icon: 'Pill', categories: [
+    cat('drug-choose-core', 'Which drug for which problem', [
+      ['drug-t-which', 'Which drug for which problem', 'Acute fracture pain, after surgery, OA flare, tendon, nerve pain, gout, osteoporosis, RA; links to every card', 'drug-which-guide']
+    ])
+  ] },
+  { id: 'paeds-hip', group: 'paeds', no: '01', title: 'The Child’s Hip', icon: 'Baby', categories: [
     cat('paeds-hip-growth', 'Growth-related hip problems', [
       ['paeds-t-scfe', 'Slipped capital femoral epiphysis (SCFE)', 'Stable or unstable, Klein line, Southwick, pin in situ, unstable slip', 'paeds-scfe-guide'],
       ['paeds-t-perthes', 'Perthes disease', 'Stages, Herring groups, containment, when to operate, the hinged hip', 'paeds-perthes-guide'],
@@ -917,7 +1053,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8, paeds: 9 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, ward: 1, arthroplasty: 2, arthroscopy: 3, sports: 4, rehab: 5, metabolic: 6, infection: 7, radiology: 8, opd: 9, oncology: 10, drugs: 11, paeds: 12 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }

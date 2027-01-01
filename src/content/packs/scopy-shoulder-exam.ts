@@ -261,7 +261,7 @@ export const scopyInstabilityExam = pack({
   ],
   glance: [
     cards('Which direction', ['Lock', 'Front', 'Apprehension and relocation', 'danger'], ['Lock', 'Back', 'Posterior apprehension, jerk', 'warn'], ['Lock', 'Below', 'Sulcus, ABIS, hyperabduction', 'info']),
-    sequence('Instability examination', 'Inspect: sulcus or empty space', 'Load and shift: front and back', 'Sulcus sign at 0° and in external rotation', 'Hyperabduction', 'Apprehension at 60°, 90°, 120°', 'Relocation'),
+    sequence('Instability examination', 'Inspect: sulcus or empty space', 'Load and shift: anterior and posterior', 'Sulcus sign at 0° and in external rotation', 'Hyperabduction', 'Apprehension at 60°, 90°, 120°', 'Relocation'),
     dodont(['Compare both sides', 'Ask if it reproduces the patient’s symptom'], ['Treat looseness without symptoms', 'Force the test in a frightened patient'])
   ],
   mistakes: [
@@ -278,7 +278,7 @@ export const scopyInstabilityExam = pack({
     'First-time dislocation treatment and bone loss are covered on the instability and imaging pages.'
   ],
   parts: [
-    { id: 'anterior', title: 'Front and back', blocks: [
+    { id: 'anterior', title: 'Anterior and posterior', blocks: [
       quickFig('scopy-sh-dl43_4', 'A anterior apprehension: arm at 90° of abduction and external rotation with a forward force on the humerus. B relocation: a backward force on the humerus in the same position.', D43('43-4', '449')),
       table('Instability tests', ['Test', 'How', 'Positive'], [
         ['Anterior apprehension', 'Arm at 90° abduction and external rotation, push the head forward (sitting or lying)', 'Pain or fear that it will come out'],
@@ -312,7 +312,7 @@ export const scopyInstabilityExam = pack({
         ['After each test ask whether it reproduces the patient’s own symptom.', 'Shoulderology ch. 2.'],
         ['Multidirectional instability is more common in younger women with weaker muscles, and in swimmers and throwers. It becomes less common as the capsule stiffens with age.', 'DeLee ch. 43.']
       ),
-      pearl('Memory aid: sulcus = down, drawer = front and back, Gagey = how far the arm goes up.'),
+      pearl('Memory aid: sulcus = down, drawer = anterior and posterior, Gagey = how far the arm goes up.'),
       link('/topic/scopy-shoulder-stability-guide', 'How the shoulder stays stable and moves')
     ], more: [
       fig('scopy-sh-so2_23', 'Sulcus sign: arm hanging (a); pulled down, a dent appears under the acromion (b).', SO(2, '2.23')),
@@ -346,24 +346,24 @@ export const scopyDyskinesis = pack({
   ],
   flags: [
     ['Do not call every internal rotation loss pathological: dominant arms of professionals lose about 7° and gain about 7° of external rotation.', 'Shoulderology ch. 9 (Wilk 2002).'],
-    ['Posterior pain only with a tight back capsule: think internal impingement.', 'DeLee ch. 50.'],
+    ['Posterior pain only with a tight posterior capsule: think internal impingement.', 'DeLee ch. 50.'],
     ['Young thrower with a growth plate: Little Leaguer’s shoulder.', 'Shoulderology ch. 9.']
   ],
   numbers: ['Six phases: windup, early cocking, late cocking, acceleration, deceleration, follow-through.', 'Humeral retroversion: 65° in infants, 20–30° in adult non-throwers, 30–40° in throwers.', 'GIRD peaks 4–18 hours after pitching.'],
   key: [
-    ['Throwing gives a cascade: tight back capsule, scapula that droops and protracts, then labrum and articular-side cuff damage.', 'DeLee ch. 50.'],
+    ['Throwing gives a cascade: tight posterior capsule, scapula that droops and protracts, then labrum and articular-side cuff damage.', 'DeLee ch. 50.'],
     ['Part of GIRD is bone (more humeral retroversion) and is physiological. Part is soft tissue, which can be treated.', 'Shoulderology ch. 9.'],
     ['Most injured throwers are treated without surgery. Rehab fixes the whole chain.', 'DeLee ch. 50.']
   ],
   glance: [
-    cards('The thrower’s triangle', ['Activity', 'GIRD', 'Tight back capsule, lost internal rotation', 'warn'], ['Activity', 'SICK scapula', 'Low, protracted, tilted forward', 'warn'], ['Activity', 'Internal impingement', 'Cuff and labrum pinched behind', 'danger']),
+    cards('The thrower’s triangle', ['Activity', 'GIRD', 'Tight posterior capsule, lost internal rotation', 'warn'], ['Activity', 'SICK scapula', 'Low, protracted, tilted forward', 'warn'], ['Activity', 'Internal impingement', 'Cuff and labrum pinched behind', 'danger']),
     sequence('Pitch, phase by phase', 'Windup', 'Early cocking', 'Late cocking: pain begins, front instability', 'Acceleration: very fast internal rotation', 'Deceleration: cuff and biceps work hard', 'Follow-through'),
-    dodont(['Check hips, trunk and legs, not only the shoulder', 'Stretch the back capsule first'], ['Call all internal rotation loss GIRD', 'Operate before a full rehab'])
+    dodont(['Check hips, trunk and legs, not only the shoulder', 'Stretch the posterior capsule first'], ['Call all internal rotation loss GIRD', 'Operate before a full rehab'])
   ],
   mistakes: [
     ['Treating GIRD as one number', 'A dominant arm normally shifts its arc: more external rotation and less internal rotation, with the total arc kept. Only a loss of the total arc, or a loss over about 18° is pathological.', 'Measure both arms and compare the total arc and the internal rotation loss.'],
     ['Looking only at the shoulder', 'The scapula and trunk carry the energy of the throw. A weak chain shifts the load to the cuff and labrum.', 'Check balance, hip and trunk mobility, scapula control and the cuff.'],
-    ['Repairing a labrum or cuff before fixing the stiffness', 'A tight posterior capsule makes the head shear on the labrum. Stiffness keeps causing damage if left.', 'Stretch the back capsule and rebuild scapular control first.']
+    ['Repairing a labrum or cuff before fixing the stiffness', 'A tight posterior capsule makes the head shear on the labrum. Stiffness keeps causing damage if left.', 'Stretch the posterior capsule and rebuild scapular control first.']
   ],
   from: 'Economopoulos K, Brockmeier SF, The Thrower’s Shoulder, DeLee & Drez ch. 50; Itoi E, Shoulderology (2023), ch. 9.',
   refs: ['delee-4e-ch50', 'itoi-shoulderology-2023'],
@@ -382,13 +382,13 @@ export const scopyDyskinesis = pack({
         ['Late cocking', 'External rotation up to about 170°', 'Front instability, pain in most injured pitchers'],
         ['Acceleration', 'Internal rotation about 80°, very fast (about 7000°/s)', 'Cuff and labral injury'],
         ['Deceleration', 'Cuff, teres minor and scapular muscles act eccentrically (they lengthen while working); biceps slows the elbow', 'SLAP lesion, Bennett lesion'],
-        ['Follow-through', 'Arm lowers; strong pull on the back capsule', 'SLAP, Bennett lesion, subacromial impingement']
+        ['Follow-through', 'Arm lowers; strong pull on the posterior capsule', 'SLAP, Bennett lesion, subacromial impingement']
       ], 'Source: Shoulderology ch. 9.'),
       facts(
         ['Internal impingement: the deep side of the cuff and the labrum are pinched against the back and top of the glenoid when the arm is in abduction and external rotation.', 'DeLee ch. 50.'],
-        ['Common findings: superior labral tears, partial articular tears of the back of the supraspinatus and front of the infraspinatus, a tight back capsule, and front instability.', 'DeLee ch. 50.'],
+        ['Common findings: superior labral tears, partial articular tears of the back of the supraspinatus and front of the infraspinatus, a tight posterior capsule, and front instability.', 'DeLee ch. 50.'],
         ['In one series (Andrews), labral tears were present in all 36 athletes with partial articular cuff tears.', 'DeLee ch. 50.'],
-        ['Peel-back: a tight back capsule pushes the head backward and up in cocking, and the labrum peels from the bone.', 'DeLee ch. 50 (Burkhart and Morgan).']
+        ['Peel-back: a tight posterior capsule pushes the head backward and up in cocking, and the labrum peels from the bone.', 'DeLee ch. 50 (Burkhart and Morgan).']
       )
     ], more: [
       facts(
@@ -398,9 +398,9 @@ export const scopyDyskinesis = pack({
     ] },
     { id: 'gird', title: 'GIRD: the stiff back of the shoulder', blocks: [
       facts(
-        ['GIRD means the throwing arm turns in less than the other arm at 90° abduction. The back capsule is tight and the humerus is more retroverted.', 'DeLee ch. 50.'],
+        ['GIRD means the throwing arm turns in less than the other arm at 90° abduction. The posterior capsule is tight and the humerus is more retroverted.', 'DeLee ch. 50.'],
         ['Professional baseball players: the dominant shoulder shows about 7° more external rotation and 7° less internal rotation, so the arc shifts without changing the total.', 'Shoulderology ch. 9 (Wilk 2002).'],
-        ['Causes: more humeral retroversion (bone, physiological), a tight back capsule, and stiff muscle after eccentric work (thixotropy, peaking 4–18 hours after pitching).', 'Shoulderology ch. 9.'],
+        ['Causes: more humeral retroversion (bone, physiological), a tight posterior capsule, and stiff muscle after eccentric work (thixotropy, peaking 4–18 hours after pitching).', 'Shoulderology ch. 9.'],
         ['Humeral retroversion is about 65° in infants and falls to 20–30° in adults. Throwing slows this fall, so throwers keep 30–40°.', 'Shoulderology ch. 9.']
       ),
       table('How much GIRD is too much?', ['Definition', 'Source'], [
@@ -424,7 +424,7 @@ export const scopyDyskinesis = pack({
       ], 'Source: DeLee & Drez ch. 50.'),
       link('/topic/scopy-shoulder-stability-guide', 'How the shoulder stays stable and moves')
     ], more: [
-      fig('scopy-sh-so2_5', 'Trapezius palsy: the scapula turns downward and the inner border sticks out (winging). A nerve cause of winging.', SO(2, '2.5')),
+      fig('scopy-sh-so2_5', 'Trapezius palsy: the scapula turns downward and the medial border sticks out (winging). A nerve cause of winging.', SO(2, '2.5')),
       facts(
         ['Marked winging with uncontrolled scapular movement suggests palsy of the serratus anterior or trapezius. Mild winging when lowering may come from impingement.', 'Shoulderology ch. 2.']
       )
@@ -439,7 +439,7 @@ export const scopyDyskinesis = pack({
       ], 'Source: DeLee & Drez ch. 50.'),
       facts(
         ['Most injured throwers are treated without surgery: rest from the activity and rehab of the whole chain.', 'DeLee ch. 50.'],
-        ['The sleeper’s stretch treats back capsule tightness.', 'DeLee ch. 50.']
+        ['The sleeper’s stretch treats posterior capsule tightness.', 'DeLee ch. 50.']
       ),
       warn('Do not restart throwing until the shoulder is pain-free, motion is normal and strength is satisfactory.')
     ] }

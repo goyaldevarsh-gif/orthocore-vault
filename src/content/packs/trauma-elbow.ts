@@ -164,6 +164,8 @@ export const traumaRadialHead = pack({
   verify: ['ATLS is not among our sources.', 'McRae ch. 10 and Handbook of Fractures 6e ch. 20 were used.', 'Rockwood and Green 10e ch. 41 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'class', title: 'Mason classification', refs: ['mcrae4-c10'], blocks: [
+      fig('tr-rh-mason', 'Modified Mason classification of radial head and neck fractures, types I to IV (Handbook Fig. 20.2).', KOVAL_CH(20, 'Radial Head')),
+      fig('tr-rh-view', 'Radial head-capitellum (Greenspan) view: forearm in neutral rotation, beam angled 45 degrees cephalad; it shows the radiocapitellar joint (Handbook Fig. 20.1).', KOVAL_CH(20, 'Radial Head')),
       quickFig('tr-el-mason', 'Mason classification of radial head and neck fractures: I minimally displaced, II simple displaced, III comminuted, IV with elbow dislocation.', C('10.17', '197')),
       link('/classifications/mason', 'Mason classification: live tool'),
       facts(
@@ -290,6 +292,7 @@ export const traumaOlecranon = pack({
       p('Where the books differ: McRae gives the plan by Mayo type and age (70 years). Rockwood says either method suits a simple fracture and leaves the choice to the surgeon, and some surgeons plate every olecranon fracture to avoid wire problems. Both views are shown; neither source gives an age cut-off beyond McRae’s 70.')
     ] },
     { id: 'fix', title: 'Tension band or plate', refs: ['mcrae4-c10'], blocks: [
+      fig('tr-ol-tbw', 'Figure-of-eight tension band with two parallel K-wires in the medullary canal or anterior cortex (Handbook Fig. 19.3).', KOVAL_CH(19, 'Olecranon')),
       fig('tr-el-tbw-xr', 'Tension band fixation of a Mayo 2A olecranon fracture, lateral and AP.', C('10.26', '203')),
       fig('tr-el-tbw', 'Tension band wire in six steps: drill the ulna, place two K-wires, pass the wire deep to the triceps, tension, bend the wires, bury them.', C('10.27', '204')),
       fig('tr-el-plate', 'Mayo 2B fracture fixed with a plate: A before, B after.', C('10.28', '204')),

@@ -122,6 +122,24 @@ export const scopyInstruments = pack({
         ['Dissection near the base of the coracoid', 'Use it carefully. The brachial plexus lies several centimetres from the base of the coracoid.', 'AANA Shoulder ch. 8.']
       ]),
       pearl('Radiofrequency power, temperature and fluid settings are not in our sources, so they are not given here. Follow the maker’s guide.')
+    ] },
+    { id: 'which', title: 'Which one, and when', refs: ['aana-knee-ch1', 'atlas-knee-ch1', 'aana-knee-book'], blocks: [
+      ifthen('Which instrument?', [
+        ['Routine meniscectomy', '4.0 mm shaver (3.5 or 3.0 mm in a small or tight knee) and a basket punch', 'AANA Knee ch. 6; Atlas ch. 1.'],
+        ['Back of the medial meniscus', 'Up-curved shaft and up-angled jaws punch', 'Atlas ch. 1.'],
+        ['Tissue just below or beside the portal, or the front attachment of a bucket-handle tear', 'Retrograde (back-biting) punch', 'Atlas ch. 1.'],
+        ['You want cut pieces removed as you go', 'Suction punch (needs a wider shaft)', 'Atlas ch. 1.'],
+        ['Meniscal fragment, loose body, cartilage flap, osteophyte, synovial biopsy or a suture', 'Narrow, angled grasper', 'Atlas ch. 1.'],
+        ['Front-of-knee synovectomy', '5.5 mm full-radius blade', 'AANA Knee ch. 2.'],
+        ['Small knee, back of the knee, under the menisci', '3.5 mm full-radius blade or 4.5 mm curved resector', 'AANA Knee ch. 2.'],
+        ['Dense anterior scar (arthrofibrosis)', '4.0 to 4.5 mm aggressive or curved shaver; radiofrequency to control bleeding', 'AANA Knee ch. 5.'],
+        ['Bone tunnel to clean or round', 'Curette with a bone bevel', 'Atlas ch. 1.'],
+        ['Tears, tension, where a tear starts and ends', 'Probe, from above and from below', 'AANA Knee ch. 6.'],
+        ['Need the exact spot for a portal', 'Spinal needle before the skin cut', 'AANA Knee ch. 1 and ch. 6.'],
+        ['Bleeding vascular tissue while you resect', 'Cautery or radiofrequency ablation', 'AANA Knee ch. 2.']
+      ]),
+      warn('Our sources do not rank one punch shape above another. The examples above are those used by the authors for the operation named, not rules.'),
+      link('/topic/scopy-instrument-set-guide', 'The general arthroscopy set with pictures')
     ] }
   ]
 });

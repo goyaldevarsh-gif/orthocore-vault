@@ -51,6 +51,7 @@ export const traumaFemoralShaft = pack({
   verify: ['ATLS is not among our sources.', 'McRae ch. 18 and Handbook of Fractures 6e ch. 32 were used. The traction pages already cover Thomas splints; this page links to them. Reamed or unreamed nailing and timing in polytrauma are discussed in the Handbook as controversial.', 'Rockwood and Green 10e ch. 57 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'first', title: 'Emergency care and traction', refs: ['mcrae4-c18'], blocks: [
+      fig('tr-fs-force', 'Deforming muscle forces on the femur: abductors (A), iliopsoas (B), adductors (C), gastrocnemius (D); fascia lata resists medial angulation (E) (Handbook Fig. 32.1).', KOVAL_CH(32, 'Femoral Shaft Fractures')),
       fig('tr-fe-xr', 'Femur before (A) and after (B) traction.', C('18.4', '390')),
       fig('tr-fe-splint', 'Emergency traction splint with ankle strap: for a short transfer only.', C('18.5', '391')),
       fig('tr-fe-blood', 'Blood supply of the femur: profunda perforators and the superficial femoral artery.', C('18.3', '390')),
@@ -63,6 +64,7 @@ export const traumaFemoralShaft = pack({
       link('/topic/trauma-traction-guide', 'Traction: skin, skeletal, Thomas splint')
     ] },
     { id: 'choose', title: 'Which one, and when', refs: ['mcrae4-c18', 'koval-hof6'], blocks: [
+      fig('tr-fs-winq', 'Winquist and Hansen classification of femoral shaft fractures by comminution, types 0 to IV (Handbook Fig. 32.3).', KOVAL_CH(32, 'Femoral Shaft Fractures')),
       ifthen('Fixation', [['Most closed shaft fractures', 'Intramedullary nail (antegrade or retrograde)', 'McRae ch. 18; Handbook ch. 32: standard of care.'], ['Very proximal fracture, or elderly with high risk of later hip fracture', 'Cephalomedullary nail', 'McRae ch. 18.'], ['Ipsilateral neck, acetabular, patellar or tibial fracture; bilateral femur; obesity; pregnancy', 'Retrograde nail', 'McRae ch. 18; Handbook ch. 32.'], ['Extremely narrow canal, previous malunion, open wound already exposing the bone', 'Plate: reduce anatomically, lag, long plate', 'McRae ch. 18; Handbook ch. 32.'], ['Gross contamination, in extremis, or arterial repair first', 'Temporary external fixator, convert to nail later', 'McRae ch. 18; Handbook ch. 32.']]),
       table('Antegrade or retrograde', ['', 'Antegrade', 'Retrograde'], [
         ['Entry', 'Piriformis fossa or greater trochanter tip', 'Medial side of intercondylar notch, just anterior to Blumensaat line'],

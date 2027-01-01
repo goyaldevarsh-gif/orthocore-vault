@@ -145,7 +145,7 @@ export const scopyRehabShoulder = pack({
 export const scopyThrowing = pack({
   id: 'scopy-throwing-guide', title: 'The Thrower: Conditioning and Return to Throwing', place: 'scopyShoulderAfter', updated: '2026-12-24',
   summary: 'Treat the whole chain, restore motion and scapula control, train position sense, then follow a stepped throwing programme',
-  aliases: ['throwing athlete', 'interval throwing program', 'return to throwing', 'GIRD', 'scapular strengthening', 'cuff strengthening', 'external rotator strengthening', 'proprioception shoulder', 'plyoball', 'rebounder', 'overhead athlete rehab', 'long toss', 'mound'],
+  aliases: ['throwing athlete', 'Little League thrower', 'baseball pitcher shoulder', 'pitcher return to throwing', 'throwing programme', 'interval throwing program', 'return to throwing', 'GIRD', 'scapular strengthening', 'cuff strengthening', 'external rotator strengthening', 'proprioception shoulder', 'plyoball', 'rebounder', 'overhead athlete rehab', 'long toss', 'mound'],
   badges: ['DeLee & Drez ch. 39, 50, 52'],
   basis: 'DeLee & Drez ch. 50 (Economopoulos, Brockmeier: the thrower’s shoulder), ch. 52 (stretching and strengthening) and ch. 39 (Paine, Hariri: proprioception)',
   tagline: 'Treat the whole chain from the legs to the hand. Get motion and scapula control back first. Then go up the throwing steps and go back a step if it hurts.',

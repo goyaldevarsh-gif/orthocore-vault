@@ -267,6 +267,17 @@ export const scopyAclInstruments = pack({
       fig('scopy-k-acl-ins-graftlink-board', 'A prepared all-inside graft on the board: a loop at each end and two sutures free on the tibial side.', A27('27-4', '376')),
       link('/topic/scopy-acl-graft-guide', 'Preparing the graft', 'Strand number, size and the Roman sandal weave: on the graft page')
     ] },
+    { id: 'which', title: 'Which tool, and when', blocks: [
+      ifthen('Which tool, and when', [
+        ['Placing the tibial tunnel', 'Tibial tip guide', 'Tip on the centre of the footprint; commercial guide encouraged (AANA Knee ch. 25).'],
+        ['Placing the femoral socket through the medial portal', 'Over-the-back aimer, 7.5 to 8 mm offset', 'Less offset puts the tunnel too far back.'],
+        ['You must flex and check the knee after the pin is in', 'Flexible nitinol wire in place of the rigid pin', 'Lets you move the knee and view on the scope.'],
+        ['Femoral socket through the medial portal', 'Half-fluted drill or flexible reamer', 'Protects the medial condyle.'],
+        ['All-inside socket from inside out', 'Retro-reamer or flip reamer', 'See the reamer table above.'],
+        ['Deciding graft length and socket depth', 'Depth gauge and malleable ruler', 'Graft 63 to 75 mm, at least 20 mm in each socket (AANA Knee ch. 27).'],
+        ['Is one brand of any tool better?', 'Not settled', 'Our sources rank none; use what your tray holds.']
+      ], 'AANA Knee ch. 25, 26 and 27; Atlas ch. 3. Pairings are the authors’ practice, not a guideline.')
+    ] },
     { id: 'trouble', title: 'What can go wrong with the tools', blocks: [
       fig('scopy-atlas-acl-ins-shaver-breakage', 'A broken bone shaver tip in the joint, and the cartilage lesion on the weight-bearing medial condyle from femoral drilling.', A3('3.31', '76')),
       table('Tool pitfalls', ['Problem', 'Cause', 'Fix'], [

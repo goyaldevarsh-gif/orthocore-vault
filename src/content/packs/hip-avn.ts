@@ -100,6 +100,26 @@ export const hipAVN = pack({
       link('/classifications/arco-2019', 'ARCO 2019', 'Stages in full'),
       link('/classifications/ficat-arlet', 'Ficat and Arlet', 'The older system, still often quoted')
     ] },
+    { id: 'size', title: 'Size and place', blocks: [
+      table('Place: JIC type (on AP X-ray or T1 MRI)', ['Type', 'Where the dead bone lies'], [
+        ['A', 'Medial third or less of the weight-bearing part'],
+        ['B', 'Medial two-thirds or less'],
+        ['C1', 'More than two-thirds, not reaching the edge of the socket'],
+        ['C2', 'More than two-thirds and reaching the edge of the socket']
+      ], 'Varshney, Essential Orthopedics, ch. 6, pp. 271 to 272. C1 and C2 are the big, load-bearing lesions.'),
+      table('Size: Kerboul combined necrotic angle', ['Add AP arc + lateral arc', 'Risk of collapse'], [
+        ['Under 190°', 'Low'],
+        ['190° to 240°', 'Moderate'],
+        ['Over 240°', 'High, and a poor sign for joint-saving surgery']
+      ], 'Varshney, ch. 6, pp. 273 and 276. Measure the arc of dead bone on the AP film and on the lateral film, then add the two.'),
+      facts(
+        ['Use the same method each time.', 'The first X-ray method used 160° and 200° as cut-offs. MRI shows more dead bone, so its numbers run higher.'],
+        ['Other poor signs for saving the head.', 'Crescent over 30% of the surface, collapse over 2 mm, a large cartilage defect on MRI, or a patient who will not keep to non-weight-bearing.'],
+        ['Ficat and ARCO are not the same.', 'Ficat puts the crescent in stage II or III depending on the book. ARCO 2019 puts a crack in stage III.']
+      ),
+      link('/tools/avn-decision', 'Which option? Tool', 'Stage, place and size in, option out'),
+      link('/classifications/ficat-arlet', 'Ficat and Arlet', 'The older system')
+    ] },
     { id: 'treat', title: 'Save or replace?', blocks: [
       ifthen('Decide by collapse', [
         ['No symptoms, small, not under load', 'Watch, treat the cause', 'Many of these never collapse.'],

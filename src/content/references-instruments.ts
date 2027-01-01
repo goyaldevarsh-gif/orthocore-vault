@@ -64,7 +64,66 @@ export const INSTRUMENT_REFS: Reference[] = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12487167/'
   },
   {
+    id: 'aop3-3-2-2', short: 'AO Principles 3e, ch. 3.2.2 (plates)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.2.2 (Plates; Lee MA), pp. 185 to 207.'
+  },
+  {
+    id: 'aop3-3-3-3', short: 'AO Principles 3e, ch. 3.3.3 (external fixator)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.3.3 (External fixator; Hoentzsch D), pp. 253 to 268.'
+  },
+  {
+    id: 'aop3-3-3-1', short: 'AO Principles 3e, ch. 3.3.1 (intramedullary nailing)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.3.1 (Intramedullary nailing; Hessmann MH), pp. 217 to 240.'
+  },
+  {
+    id: 'aop3-4-4', short: 'AO Principles 3e, ch. 4.4 (paediatric fractures)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 4.4 (Paediatric fractures; Slongo T, Hunter J), pp. 385 to 411.'
+  },
+  {
+    id: 'aop3-3-1-3', short: 'AO Principles 3e, ch. 3.1.3 (minimally invasive osteosynthesis)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapter 3.1.3 (Minimally invasive osteosynthesis; Babst R), pp. 149 to 172; Fig. 3.1.1-17 from chapter 3.1.1 (Surgical reduction; Pesantez R), p. 131.'
+  },
+  {
+    id: 'aop3-6-6', short: 'AO Principles 3e, ch. 6.6 (femur)', kind: 'textbook', year: 2017,
+    citation: 'Buckley RE, Moran CG, Apivatthakakul T, eds. AO Principles of Fracture Management. 3rd ed. Thieme; 2017: chapters 6.6.1 (Femur, proximal; Simmermacher RKJ), 6.6.2 (Femur, shaft) and 6.6.3 (Femur, distal; Oh J-K), pp. 777, 808 and 828.'
+  },
+  {
+    id: 'lee-2022-tfna', short: 'Lee et al, Medicina 2022 (TFNA against PFNA)', kind: 'trial', year: 2022,
+    citation: 'Lee H, Lee SH, Lim W, Jo S, Jo S. Comparison of helical blade systems for osteoporotic intertrochanteric fractures using biomechanical analysis and clinical assessments. Medicina (Kaunas). 2022;58(12):1699. doi:10.3390/medicina58121699. CC BY 4.0.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9783162/'
+  },
+  {
+    id: 'yadav-2022-pfna2', short: 'Yadav et al, Cureus 2022 (PFN against PFNA2)', kind: 'trial', year: 2022,
+    citation: 'Yadav S, Dakshinamoorthy R, et al. Comparison of twin screw derotation type versus single helical blade type cephalomedullary nail in trochanteric fractures in geriatric population. Cureus. 2022;14:e31557. doi:10.7759/cureus.31557. CC BY.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9755415/'
+  },
+  {
+    id: 'shah-2023-pfn', short: 'Shah et al, Cureus 2023 (PFN against PFNA2)', kind: 'trial', year: 2023,
+    citation: 'Shah et al. Surgical and functional outcomes of the results of conventional two-screw proximal femoral nail (PFN) versus helical-blade anti-rotation proximal femoral nail (PFNA2). Cureus. 2023;15:e43698. doi:10.7759/cureus.43698. CC BY.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10505489/'
+  },
+  {
     id: 'mcrae4-hip-hemi', short: 'McRae 4e, ch. 17 (hemiarthroplasty technique)', kind: 'textbook', year: 2024,
     citation: 'Hip fracture: hemiarthroplasty technique. In: White TO, Mackenzie SP. McRae’s Orthopaedic Trauma and Emergency Fracture Management. 4th ed. Elsevier; 2024: chapter 17 (Hip), Figures 17.10 and 17.15 to 17.17, pp. 361–366.'
+  },
+  {
+    id: 'ao-sr-dcs', short: 'AO Surgery Reference, DCS (distal femur)', kind: 'reference', year: 2018,
+    citation: 'AO Surgery Reference. Distal femur, basic technique: MIO DCS (dynamic condylar screw). AO Foundation. Page read online; steps and the 2 cm and 2 to 3 mm figures are quoted from it.', url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur/basic-technique/mio-dcs-dynamic-condylar-screw'
+  },
+  {
+    id: 'synthes-screw-chart', short: 'Synthes screw, drill and tap reference chart', kind: 'reference', year: 2020,
+    citation: 'Synthes screw reference chart (conventional screws 1.0 to 6.5 mm and cannulated screws: threaded-hole drill, gliding-hole drill, tap, driver). Manufacturer chart as hosted by a reseller. Source to confirm against the set you use.', url: 'https://cdn.shopify.com/s/files/1/0272/5095/0247/files/Synthes_screw_reference_chart.pdf'
+  },
+  {
+    id: 'aofoundation-screws-handout', short: 'AO Foundation handout, screws', kind: 'reference', year: 2020,
+    citation: 'AO Foundation, competency-based education handout: screws (glide hole 4.5 mm and pilot hole 3.2 mm for a conventional 4.5 mm cortex screw).', url: 'https://int.aofoundation.org/trauma/-/media/project/aocd/aotrauma/documents/competency-based-education/handout_screws_english_high.pdf'
+  },
+  {
+    id: 'ao-sr-femur-antegrade', short: 'AO Surgery Reference, femoral shaft antegrade nailing', kind: 'reference', year: 2018,
+    citation: 'AO Surgery Reference. Femoral shaft, wedge fracture, intact, proximal third: antegrade nailing (reaming 0.5 mm steps, start 9 mm, stop at chatter). AO Foundation. Read online.', url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/femoral-shaft/wedge-intact-proximal-1-3-fractures/antegrade-nailing'
+  },
+  {
+    id: 'ao-imn-handout', short: 'AO Foundation intramedullary nailing handout', kind: 'reference', year: 2020,
+    citation: 'AO Foundation competency-based education handout: intramedullary nailing (side-cutting reamer heads in 0.5 mm steps; last head 1 mm larger than the nail).', url: 'https://int.aofoundation.org/trauma/-/media/project/aocd/aotrauma/documents/competency-based-education/15orphandoutenglishimnnlogo.pdf'
   }
 ];

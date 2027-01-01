@@ -128,6 +128,20 @@ export const scopySutures = pack({
         ['The suture breaks', 'This is less common with super-sutures, but it can happen if you pull too roughly or if the suture is nicked.', 'AANA Shoulder ch. 1.']
       ])
     ] },
+    { id: 'which', title: 'Which one, and when', refs: ['aana-shoulder-ch1', 'aana-shoulder-book'], blocks: [
+      ifthen('Which suture, anchor or knot?', [
+        ['You need a suture that passes easily through tissue, for example with a hollow needle', 'Monofilament (for example PDS); it is hard to tie tight and may slip', 'AANA Shoulder ch. 1.'],
+        ['You need a knot that holds better', 'Braided suture; a high-strength braid breaks and frays less but is slippery', 'AANA Shoulder ch. 1.'],
+        ['Rotator cuff repair, and you want to avoid metal', 'Biocomposite or PEEK anchor; purely bioabsorbable anchors are not generally recommended for a cuff repair', 'AANA Shoulder ch. 5 and ch. 1.'],
+        ['Osteoporotic bone', 'A 6.5 mm anchor, to lower the risk of pull-out', 'AANA Shoulder ch. 5.'],
+        ['Spacing of several anchors', '5 to 10 mm apart, with enough bone left between holes', 'AANA Shoulder ch. 5 and ch. 2.'],
+        ['The suture slides in tissue and anchor', 'Sliding knot, then three reversed half-hitches on alternating posts', 'AANA Shoulder ch. 1.'],
+        ['The repair springs back from the target tissue', 'Sliding-locking knot', 'AANA Shoulder ch. 1.'],
+        ['The suture will not slide (for example a triple-loaded anchor that binds in the eyelet)', 'Nonsliding knot: reversed half-hitches on alternating posts', 'AANA Shoulder ch. 1.'],
+        ['You want to avoid knots at the joint margin', 'Knotless anchor (capsulolabral, SLAP, cuff double-row, biceps tenodesis), or mattress stitches', 'AANA Shoulder ch. 1 and ch. 2.']
+      ]),
+      warn('The chapters give their authors’ choices and differ, so no one combination is shown as best. No knot is best for all surgeons.')
+    ] },
     { id: 'practice', title: 'Practice and test your knots', refs: ['aana-shoulder-ch1'], blocks: [
       p('Even experienced surgeons tie knots of very different strength. Practise on a board and test the result with a knot tester. The FAST kit (Fundamentals of Arthroscopic Surgery Training) was made for this by AANA with AAOS and ABOS.'),
       fig('scopy-fast-knot-tester', 'The FAST knot tester. A gentle pull applies a 15-lb load. Failure is more than 3 mm of loop expansion.', SH('1-6', '9')),

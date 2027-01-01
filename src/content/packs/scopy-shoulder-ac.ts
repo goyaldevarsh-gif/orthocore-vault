@@ -176,7 +176,7 @@ export const scopyAcJoint = pack({
       how(
         ['Set-up', 'Lateral position rolled back 30°, neck turned 10 to 15° away. Drape the whole clavicle. Mark clavicle, acromion and coracoid.', 'AANA ch. 8.'],
         ['Scope', 'Diagnostic scope of the joint through the usual back portal. Treat other problems. Move the scope to the subacromial space. A lateral portal 3 cm below the front corner of the acromion, made outside-in with a spinal needle.', 'AANA ch. 8.'],
-        ['Coracoid', 'Follow the back edge of the CA ligament, which is left in place, down to the tip of the coracoid. Make the front portal right in front of and slightly below the medial coracoid. Use an 8 mm cannula. Clear the top, bottom and front of the coracoid. Keep the cautery against bone. If it is tight, release the pectoralis minor.', 'AANA ch. 8.'],
+        ['Coracoid', 'Follow the posterior edge of the CA ligament, which is left in place, down to the tip of the coracoid. Make the front portal right in front of and slightly below the medial coracoid. Use an 8 mm cannula. Clear the top, bottom and front of the coracoid. Keep the cautery against bone. If it is tight, release the pectoralis minor.', 'AANA ch. 8.'],
         ['Clavicle', 'Clean the underside of the clavicle and save the CC remnants as landmarks. Resect at least 5 mm of the distal clavicle in chronic cases.', 'AANA ch. 8.']
       ),
       fig('scopy-sh-aa8_4', 'A: the spinal needle is seen below the coracoid. B: the needle is seen above the coracoid.', A8('8-4', '87', true)),

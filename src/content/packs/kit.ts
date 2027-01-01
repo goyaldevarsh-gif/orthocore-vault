@@ -103,6 +103,7 @@ const PLACE = {
   traumaFixScrews: ['Operative Principles / Screws and Plates', 'Trauma'],
   traumaFixPlates: ['Operative Principles / Screws and Plates', 'Trauma'],
   traumaFixNails: ['Operative Principles / Nails, Fixators and Wires', 'Trauma'],
+  traumaImplants: ['Operative Principles / Implants and Instruments', 'Trauma'],
   traumaKnee: ['Lower Limb Fractures / Knee', 'Trauma'],
   traumaFemur: ['Lower Limb Fractures / Femur', 'Trauma'],
   traumaHand: ['Upper Limb Fractures / Hand', 'Trauma'],
@@ -117,6 +118,10 @@ const PLACE = {
   paedsHipPain: ['The Child’s Hip / The painful hip', 'Paeds'],
   paedsLimb: ['Limb Length / Measure, predict and treat', 'Paeds'],
   paedsDeform: ['Deformity and Gait / Deformity, gait and neuromuscular', 'Paeds'],
+  opdApLower: ['OPD Approach by Symptom / Lower limb pain', 'Opd'],
+  opdApUpper: ['OPD Approach by Symptom / Upper limb pain', 'Opd'],
+  opdApGeneral: ['OPD Approach by Symptom / Child, lump and many joints', 'Opd'],
+  opdHand: ['OPD Approach by Symptom / Hand', 'Opd'],
   traumaReduction: ['Casualty and Emergency / Dislocations and reduction', 'Trauma'],
   sportsHealing: ['Injury Core / Load and tissue healing', 'Sports'],
   sportsMuscle: ['Injury Core / Muscle', 'Sports'],
@@ -129,6 +134,7 @@ const PLACE = {
   rehabGait: ['Foundations of Rehabilitation / Gait, aids and assessment', 'Rehab'],
   rehabExUpper: ['Exercise Library / Upper limb', 'Rehab'],
   rehabExLower: ['Exercise Library / Lower limb', 'Rehab'],
+  rehabExSpine: ['Exercise Library / Spine', 'Rehab'],
   rehabPathUpper: ['Rehab by Region and Pathology / Upper limb', 'Rehab'],
   rehabPathLower: ['Rehab by Region and Pathology / Lower limb', 'Rehab'],
   rehabPathFracture: ['Rehab by Region and Pathology / Fractures', 'Rehab'],
@@ -136,6 +142,7 @@ const PLACE = {
   rehabPathHip: ['Rehab by Region and Pathology / Hip', 'Rehab'],
   rehabAidsWalk: ['Aids and Bedridden Care / Walking aids and wheelchairs', 'Rehab'],
   rehabAidsBed: ['Aids and Bedridden Care / Bed care and pressure injury', 'Rehab'],
+  rehabAmputation: ['Amputation and Prosthesis / Amputation and the stump', 'Rehab'],
   sportsScores: ['Key Scores and Tests / Knee scores and change', 'Sports'],
   sportsOnfield: ['Concussion and On-Field Emergencies / Recognise and act', 'Sports'],
   sportsInject: ['Injections and Medicines / Choose and evidence', 'Sports'],
@@ -178,13 +185,27 @@ const PLACE = {
   radWrist: ['Wrist and Hand Imaging / Wrist films and measures', 'Radiology'],
   radShoulderElbow: ['Shoulder and Elbow Imaging / Films, CT and lines', 'Radiology'],
   radFound: ['Foundations of Imaging / Which test and how it works', 'Radiology'],
+  oncWork: ['Work-up and Staging / Diagnose, biopsy and stage', 'Oncology'],
+  oncBenign: ['Benign Bone Tumours / Bone-forming, cartilage, cystic and fibrous', 'Oncology'],
+  oncGct: ['Benign Bone Tumours / Giant cell tumour', 'Oncology'],
+  oncMalig: ['Malignant Bone Tumours / Primary and metastatic', 'Oncology'],
+  oncSoft: ['Soft Tissue Tumours and Treatment / Sarcoma, salvage and follow-up', 'Oncology'],
   perioperative: ['Common to Hip and Knee / Perioperative management and rehabilitation', 'Knee'],
   implantScience: ['Common to Hip and Knee / Foundation and implant science', 'Knee'],
   planning: ['Common to Hip and Knee / Patient selection and preoperative planning', 'Knee'],
   complications: ['Common to Hip and Knee / Complications, revision and follow-up', 'Knee'],
   kneeAdvanced: ['Knee Arthroplasty / Advanced', 'Knee'],
   hipAdvanced: ['Hip Arthroplasty / Advanced', 'Hip'],
-  commonAdvanced: ['Common to Hip and Knee / Advanced', 'Knee']
+  commonAdvanced: ['Common to Hip and Knee / Advanced', 'Knee'],
+  drugNsaid: ['Pain Drugs / Paracetamol and NSAIDs', 'Drugs'],
+  drugOpioid: ['Pain Drugs / Opioids', 'Drugs'],
+  drugNeuro: ['Pain Drugs / Neuropathic and muscle drugs', 'Drugs'],
+  drugTopical: ['Topical and Injected / Topical gels, patches and sprays', 'Drugs'],
+  drugInject: ['Topical and Injected / Injectable drugs', 'Drugs'],
+  drugOsteoporosis: ['Bone, Joint and Healing / Osteoporosis drugs', 'Drugs'],
+  drugRheum: ['Bone, Joint and Healing / Rheumatology and gout drugs', 'Drugs'],
+  drugSupp: ['Bone, Joint and Healing / Tendon healing and supplements', 'Drugs'],
+  drugChoose: ['Choose the Drug / Which drug for which problem', 'Drugs']
 } as const;
 
 export interface PackInput {
@@ -226,7 +247,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Paeds' ? 'paeds-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Oncology' ? 'oncology-track' : region === 'Drugs' ? 'drug-library' : region === 'Paeds' ? 'paeds-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

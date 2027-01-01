@@ -201,6 +201,30 @@ export const implantBySite = pack({
       link('/topic/trauma-fixation-stability-guide', 'Fixation principles: stability, reduction, which implant'),
       link('/topic/trauma-fixation-plates-guide', 'Plates'),
       link('/topic/trauma-fixation-nails-guide', 'Nails, fixators and tension band wires')
+    ] },
+    { id: 'how', title: 'Once you have chosen: how to put it in', refs: ['mcrae4-c5'], blocks: [
+      p('Each implant has its own steps and instruments page, with a picture for each step.'),
+      table('Implant and its steps page', ['Implant', 'Steps and instruments'], [
+        ['DHS or DCS', 'DHS and DCS: instruments and steps'],
+        ['Cephalomedullary nail (PFN, Gamma, PFNA2, TFNA)', 'Proximal femoral nails compared; nail steps'],
+        ['Femoral or tibial nail', 'Nailing technique and checks'],
+        ['Plate', 'Plating step by step'],
+        ['Plate through small incisions', 'Minimally invasive plating (MIPO)'],
+        ['External fixator', 'External fixator: pins, clamps, frame and pin care'],
+        ['Pins, K-wires, tension band', 'Pins and wires'],
+        ['Screws', 'Screws: types, sizes, the lag screw steps'],
+        ['Bone instruments (benders, clamps, mallet)', 'Fracture surgery instruments one by one']
+      ], 'Links to pages in this app.'),
+      link('/topic/trauma-dhs-dcs-guide', 'DHS and DCS'),
+      link('/topic/trauma-pfn-compared-guide', 'Proximal femoral nails compared'),
+      link('/topic/trauma-cmn-steps-guide', 'Cephalomedullary nail steps'),
+      link('/topic/trauma-nail-technique-guide', 'Nailing technique and checks'),
+      link('/topic/trauma-plating-steps-guide', 'Plating step by step'),
+      link('/topic/trauma-mipo-guide', 'Minimally invasive plating'),
+      link('/topic/trauma-exfix-steps-guide', 'External fixator'),
+      link('/topic/trauma-pins-wires-guide', 'Pins and wires'),
+      link('/topic/trauma-fixation-screws-guide', 'Screws'),
+      link('/topic/trauma-fracture-instruments-guide', 'Bone instruments')
     ] }
   ]
 });

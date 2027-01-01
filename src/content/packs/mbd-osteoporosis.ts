@@ -1,5 +1,5 @@
-import { APLEY_FIG } from '../courtesy';
-import { cards, dodont, facts, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
+import { APLEY_FIG, EO_FIG } from '../courtesy';
+import { cards, dodont, facts, how, ifthen, link, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const REFS = ['apley10-ch7'];
 
@@ -255,6 +255,29 @@ export const mbdVertebralFracture = pack({
         ['Kyphoplasty or vertebroplasty is occasionally used for extremely painful fractures that have given symptoms for more than 6 to 8 weeks.', 'Apley ch. 7.']
       ),
       link('/topic/mbd-op-treatment-guide', 'Osteoporosis drugs', 'Treatment of the bone, not only the fracture')
+    ] },
+    { id: 'augment', title: 'Balloon kyphoplasty and vertebroplasty: when and how', refs: ['eo-ch97-plana', 'apley10-ch23-pathological'], blocks: [
+      quickFig('sp-ovf-flow', 'Flow chart for an osteoporotic vertebral fracture: conservative care for the first 6 weeks, balloon kyphoplasty if the listed signs are present.', EO_FIG(97, '3', '1561')),
+      ifthen('Which one, and when', [
+        ['Fracture under 6 weeks old, or the patient declines, or too unwell', 'Medicines and a brace. Radiographs every 2 to 3 weeks', 'Essential Orthopedics ch. 97, Fig. 3.'],
+        ['Thoracic kyphosis over 15°, lumbar kyphosis over 10°, height loss over one-third of the next vertebra, increasing kyphosis, failed conservative care, or pain still present after 6 weeks', 'Balloon kyphoplasty', 'Essential Orthopedics ch. 97, Fig. 3.'],
+        ['Osteonecrosis or pseudarthrosis (a cleft or gas sign)', 'Vertebroplasty is considered more suitable', 'Essential Orthopedics ch. 97.'],
+        ['Man under 75 with a compression fracture, or any fracture in an unexpected setting', 'Treat as pathological until proved otherwise: look for metastasis or myeloma', 'Apley ch. 23, p. 748.']
+      ]),
+      quickFig('sp-ovf-plana-xr', 'Osteoporotic vertebra plana: a vertebra flattened almost to a plate (arrows).', EO_FIG(97, '2', '1560')),
+      how(
+        ['Mark the level', 'Prone. Mark under fluoroscopy. Two C-arms at right angles, or an O-arm, are needed.', 'Essential Orthopedics ch. 97.'],
+        ['Puncture the pedicle', 'A 13-gauge needle through the pedicle region under C-arm control. In the lumbar spine a lateral pedicular approach is preferred; in the thoracic spine, transpedicular.', 'Essential Orthopedics ch. 97.'],
+        ['Make a tract and place the balloons', 'Awl or introducer into the back of the vertebral body through each pedicle. Balloons are 15 mm in the upper thoracic and 20 mm in the lower thoracic and lumbar spine.', 'Essential Orthopedics ch. 97.'],
+        ['Inflate and inject cement', 'Inflate with contrast to the maker’s limit (up to 400 psi). Remove the balloons and inject cement at low pressure through the same tract. Keep one balloon inflated while the other space is filled.', 'Essential Orthopedics ch. 97.']
+      ),
+      quickFig('sp-ovf-vertebroplasty', 'Vertebroplasty: collapsed first lumbar vertebra, needle placement in AP and lateral, cement injection and the final picture.', EO_FIG(97, '4A to I', '1561')),
+      facts(
+        ['Kyphoplasty restores height better and leaks cement less than vertebroplasty. Vertebroplasty gave more pain relief but more cement leaks and new fractures in a 2008 meta-analysis.', 'Essential Orthopedics ch. 97.'],
+        ['Complications: cement leak, pulmonary embolism, stroke, rib and sternal fracture, collapse after deflation, late cement displacement, end-plate fracture, balloon rupture, cord damage.', 'Essential Orthopedics ch. 97.'],
+        ['Apley is less sure: it says it is too early to recommend the procedure because long-term results are not known.', 'Apley ch. 18, p. 505.']
+      ),
+      warn('The two books disagree on indication. Essential Orthopedics gives clear criteria. Apley 10e advises caution. Check local guidance before offering it.')
     ] }
   ]
 });

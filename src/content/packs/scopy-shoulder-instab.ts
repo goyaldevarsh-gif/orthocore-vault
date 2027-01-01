@@ -25,7 +25,7 @@ export const scopyInstabilityChoose = pack({
   act: [
     ['Add up the ISIS score and measure the bone with a 3D CT', 'AANA ch. 4 and ch. 2: CT with humeral head subtraction when bone loss is suspected.'],
     ['Work out whether the Hill-Sachs is on or off the track', 'AANA ch. 10.'],
-    ['Pick the operation from the table, then talk it through with the patient', 'AANA ch. 10: a shared decision when loss is above 20%.']
+    ['Pick the operation from the table, then talk it through with the patient', 'AANA ch. 10: above 20% glenoid bone loss, decide together with the patient (a trend to more recurrence, 21.4% against 6.1%, not significant). AANA ch. 4 lists over 20% as a contraindication to arthroscopic repair alone.']
   ],
   flags: [
     ['Glenoid loss above 20 to 25%', 'AANA ch. 4 and ch. 10: arthroscopic soft-tissue repair alone is not enough.'],
@@ -59,7 +59,7 @@ export const scopyInstabilityChoose = pack({
   ],
   parts: [
     { id: 'whether', title: 'Surgery or not', blocks: [
-      quickFig('scopy-sh-aa10_3', 'The glenoid track. I: the Hill-Sachs interval (HSI) is shorter than the track (GT), so the lesion is on track and cannot engage. II: the lesion reaches past the inner edge of the track, so it is off track and can engage.', A10('10-3', '111')),
+      quickFig('scopy-sh-aa10_3', 'The glenoid track. I: the Hill-Sachs interval (HSI) is shorter than the track (GT), so the lesion is on track and cannot engage. II: the lesion reaches past the medial edge of the track, so it is off track and can engage.', A10('10-3', '111')),
       table('Risk of another dislocation by age (DeLee ch. 46)', ['Age at first dislocation', 'Recurrence'], [
         ['Under 20', '70–95% (about 90% in one classic study)'],
         ['20 to 30', '60–80%'],
@@ -98,7 +98,7 @@ export const scopyInstabilityChoose = pack({
     ] },
     { id: 'bone', title: 'Bone loss and the track', blocks: [
       fig('scopy-sh-aa10_1', 'How to find the glenoid track. GT = 0.83 D − d. D is the normal lower glenoid diameter and d is the width of bone lost. A2–B2 is the long axis of the glenoid.', A10('10-1', '110')),
-      fig('scopy-sh-aa10_2', 'How to find the Hill-Sachs interval: HSI = HS + BB. HS is the width of the lesion and BB is the bony bridge between the lesion and the cuff attachment. L1 is the inner edge of the cuff footprint and L2 the inner edge of the lesion.', A10('10-2', '110')),
+      fig('scopy-sh-aa10_2', 'How to find the Hill-Sachs interval: HSI = HS + BB. HS is the width of the lesion and BB is the bony bridge between the lesion and the cuff attachment. L1 is the medial edge of the cuff footprint and L2 the medial edge of the lesion.', A10('10-2', '110')),
       table('Plan by bone loss and track (Di Giacomo, AANA ch. 10, Table 10-2)', ['Group', 'Glenoid defect', 'Hill-Sachs', 'Treatment'], [
         ['1', 'Under 25%', 'On track', 'Arthroscopic Bankart repair'],
         ['2', 'Under 25%', 'Off track', 'Bankart repair plus remplissage'],
@@ -106,8 +106,8 @@ export const scopyInstabilityChoose = pack({
         ['4', '25% or more', 'Off track', 'Latarjet, with or without a humeral procedure (bone graft or remplissage), depending on engagement after remplissage']
       ], 'Source: AANA The Shoulder ch. 10 (Faulkner et al.), quoting Di Giacomo et al.'),
       facts(
-        ['The track is the zone where the glenoid meets the back of the head when the arm is out to the side, turned out and pulled back. It is about 83% of the lower glenoid diameter.', 'AANA ch. 10 (Itoi; Omori).'],
-        ['Glenoid bone loss makes the track narrower. A lesion that reaches past the inner edge of the track is off track and can engage.', 'AANA ch. 10 and DeLee ch. 46.'],
+        ['The track is the zone where the glenoid meets the posterior head when the arm is out to the side, turned out and pulled back. It is about 83% of the lower glenoid diameter.', 'AANA ch. 10 (Itoi; Omori).'],
+        ['Glenoid bone loss makes the track narrower. A lesion that reaches past the medial edge of the track is off track and can engage.', 'AANA ch. 10 and DeLee ch. 46.'],
         ['Measure on 3D CT with the humerus subtracted, or in the operating room with a calibrated probe.', 'AANA ch. 10.'],
         ['A lab study found a 6 mm glenoid defect (about 28% of the width, or 20% of the length) lost stability. An inverted pear glenoid on the monitor was seen at about 6.5 mm (29% of the width).', 'DeLee ch. 46 (Itoi; Lo, Parten and Burkhart).'],
         ['Many Hill-Sachs grading schemes exist (Rowe: mild 2 cm by 3 mm, moderate 4 cm by 3 mm to 1 cm, severe 4 cm by 1 cm or more; Flatow and Warner: under 20% unimportant, over 40% important). None has been shown to guide the surgery.', 'AANA ch. 10.'],
@@ -118,7 +118,7 @@ export const scopyInstabilityChoose = pack({
     ] },
     { id: 'imaging', title: 'Imaging for the decision', blocks: [
       facts(
-        ['X-rays: AP, glenoid view, scapular Y and axillary. Add the Stryker notch (Hill-Sachs), West Point (front lower glenoid rim) and Bernageau (lower front rim).', 'AANA ch. 2.'],
+        ['X-rays: AP, glenoid view, scapular Y and axillary. Add the Stryker notch (Hill-Sachs), West Point (front lower glenoid rim) and Bernageau (lower anterior rim).', 'AANA ch. 2.'],
         ['MRI or MR arthrogram for soft tissue, biceps and cuff.', 'AANA ch. 2 and ch. 10.'],
         ['3D CT with humeral subtraction if you suspect bone loss, or in any failed surgery. It is the gold standard for measuring bone defects.', 'AANA ch. 2 and ch. 10.'],
         ['Apprehension at mid abduction and low outward turn is a clue to bone loss. At the exam under anaesthesia a large Hill-Sachs may clunk as it engages.', 'AANA ch. 10.']
@@ -144,7 +144,7 @@ export const scopyInstabilityRepair = pack({
   ],
   look: [
     ['The labrum torn and the capsule stuck down on the glenoid neck', 'AANA ch. 2: it has to be freed.'],
-    ['The muscle seen behind the capsule', 'AANA ch. 2: this tells you the release is enough.']
+    ['The muscle seen deep to the freed capsule', 'AANA ch. 2: this tells you the release is enough.']
   ],
   act: [
     ['Use the lateral position and two front portals, high and low in the rotator interval', 'AANA ch. 2.'],
@@ -188,7 +188,7 @@ export const scopyInstabilityRepair = pack({
       quickFig('scopy-sh-aa2_4', 'Anterior Bankart lesion seen from the back portal.', A2('2-4', '19')),
       facts(
         ['Lateral position is preferred, with the glenoid parallel to the floor. It gives a view and access to the low part of the joint. A beach chair makes it harder to retension the lower ligament.', 'AANA ch. 2.'],
-        ['Back portal: 2 cm below the outer edge of the corner of the acromion, 1 to 2 cm further out than usual. This helps the 30° scope see forward without levering on the glenoid rim.', 'AANA ch. 2.'],
+        ['Back portal: 2 cm below the lateral edge of the corner of the acromion, 1 to 2 cm further out than usual. This helps the 30° scope see forward without levering on the glenoid rim.', 'AANA ch. 2.'],
         ['Two front portals through the rotator interval: upper one under the AC joint, just behind the biceps. Lower one about 2 cm lateral to the coracoid, just above the upper edge of the subscapularis.', 'AANA ch. 2: keep the cannulas apart so they do not crowd.'],
         ['Check the exam under anaesthesia first: range, load and shift in neutral and in 45° abduction and 45° outward turn, sulcus sign, back translation.', 'AANA ch. 2.']
       ),
@@ -200,7 +200,7 @@ export const scopyInstabilityRepair = pack({
     ] },
     { id: 'steps', title: 'The repair step by step', blocks: [
       how(
-        ['Free the capsule', 'Use an elevator through front and back portals until the tissue can slide up and the defect closes. Seeing the subscapularis muscle through the freed tissue means the release is enough. The tear may reach past 6 o’clock, so extra anchors are needed.', 'AANA ch. 2.'],
+        ['Free the capsule', 'Use an elevator through anterior and posterior portals until the tissue can slide up and the defect closes. Seeing the subscapularis muscle through the freed tissue means the release is enough. The tear may reach past 6 o’clock, so extra anchors are needed.', 'AANA ch. 2.'],
         ['Prepare the bone', 'Roughen the glenoid neck gently with a shaver. Do not burr hard, because that makes more bone loss.', 'AANA ch. 2.']
       ),
       fig('scopy-sh-aa2_6', 'The capsule and labrum freed from the glenoid neck and the subscapularis muscle below.', A2('2-6', '19')),
@@ -212,7 +212,7 @@ export const scopyInstabilityRepair = pack({
       how(
         ['Remplissage first if needed', 'A big engaging Hill-Sachs is filled by taking the infraspinatus into the defect. Doing it before the Bankart gives a better view.', 'AANA ch. 2.']
       ),
-      fig('scopy-sh-aa2_9ab', 'Remplissage for a big Hill-Sachs. A An anchor is placed in the defect. B Sutures are retrieved through the back capsule and infraspinatus as mattress stitches.', A2('2-9 A and B', '21')),
+      fig('scopy-sh-aa2_9ab', 'Remplissage for a big Hill-Sachs. A An anchor is placed in the defect. B Sutures are retrieved through the posterior capsule and infraspinatus as mattress stitches.', A2('2-9 A and B', '21')),
       fig('scopy-sh-aa2_9c', 'The finished tenodesis and capsule plication fill the head defect.', A2('2-9 C', '21')),
       how(
         ['Lower front anchor', 'Through a drill guide in the lower front portal, viewed from the upper front portal. The guide pushes the head back. The hole sits about 2 mm from the joint edge. Use a mattress stitch if the tissue is strong, and simple stitches if it is thin.', 'AANA ch. 2.'],
@@ -242,7 +242,7 @@ export const scopyInstabilityRepair = pack({
       ),
       fig('scopy-sh-aa3_1a', 'MR arthrogram: contrast runs down the humeral neck in a HAGL.', A3('3-1 A', '32')),
       fig('scopy-sh-aa3_1bc', 'B MRI with an intact capsule. C MRI with an obvious HAGL: the lower capsule is torn off the humerus.', A3('3-1 B and C', '32')),
-      fig('scopy-sh-aa3_3', 'HAGL tear of the lower front capsule showing the classic striations and the tear off the humeral head.', A3('3-3', '35')),
+      fig('scopy-sh-aa3_3', 'HAGL tear of the lower anterior capsule showing the classic striations and the tear off the humeral head.', A3('3-3', '35')),
       fig('scopy-sh-aa3_4', 'A reverse HAGL: the back lower capsule is torn off the humerus. The infraspinatus muscle shows through the tear (arrow).', A3('3-4', '35')),
       fig('scopy-sh-aa3_2', 'A Two horizontal stitches in the capsule for repair to the humerus in a reverse HAGL. B A bipolar lesion: the Bankart is repaired and the HAGL will be repaired.', A3('3-2', '34')),
       how(

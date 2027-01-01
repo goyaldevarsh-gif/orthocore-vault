@@ -1,4 +1,4 @@
-import { MCRAE_FIG, RG10_CH } from '../courtesy';
+import { EO_FIG, MCRAE_FIG, RG10_CH } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const S = (f: string, page: string) => MCRAE_FIG(5, 'Operative management of fractures', f, page);
@@ -186,6 +186,25 @@ export const traumaFixScrews = pack({
       ),
       link('/topic/trauma-fixation-plates-guide', 'Plates')
     ] },
+    { id: 'cannulated', title: 'Cannulated screws, step by step', refs: ['mcrae4-c17', 'varshney-2016'], blocks: [
+      quickFig('imp-screw-cann-herbert', 'Cannulated screws (Fig. 101) and a Herbert screw (Fig. 102).', EO_FIG(127, '101 and 102', '1960')),
+      facts(
+        ['A cannulated screw has a narrow hole along its whole length so it can run over a guide wire for exact placement. Usual sizes are 4 mm and 7 mm, with a 32 mm or 16 mm thread.', 'Essential Orthopedics ch. 127, p. 1959.'],
+        ['Step 1: place the threaded guide wire or wires and check them in two views. In a hip fracture the first wire goes low in the neck just above the calcar, the second against the back of the neck, the third forward and up, well apart.', 'McRae ch. 17, cannulated screw technique.'],
+        ['Step 2: slide the measuring device over each wire to read the screw length.', 'McRae ch. 17, step 2.'],
+        ['Step 3: pass a cannulated drill over the wire to open the near cortex only. The screws cut their own thread, so you need not ream the whole length.', 'McRae ch. 17, step 3: the screws are self-cutting and self-tapping.'],
+        ['Step 4: insert every screw before you pull the wires out. Washers are often used. Compression comes mainly from weight-bearing.', 'McRae ch. 17, step 4.']
+      ),
+      link('/topic/trauma-hip-fracture-guide', 'Hip fracture page', 'The three-wire picture (Fig. 17.9) and the start point')
+    ] },
+    { id: 'headless', title: 'Headless and Herbert screws', refs: ['varshney-2016', 'mcrae4-c17'], blocks: [
+      facts(
+        ['A Herbert screw is a headless compression screw. It has threads of different diameter at its two ends and a smooth middle. It is used for scaphoid fixation.', 'Essential Orthopedics ch. 127, Fig. 102.'],
+        ['Headless screws can also hold a femoral head fragment (Pipkin) if the fragment has enough depth of subchondral bone.', 'McRae ch. 17, Pipkin fractures.'],
+        ['Mini-fragment and headless screws are commonly used for talar body fractures, and 1.5 mm or 2 mm screws or headless screws for articular fragments of the distal humerus.', 'McRae ch. 22 (talar body fractures) and ch. 10 (distal humerus).']
+      ),
+      link('/topic/trauma-scaphoid-guide', 'Scaphoid page')
+    ] },
     { id: 'choose', title: 'Which one, and when: the screw job', refs: ['mcrae4-c5'], blocks: [
       ifthen('Which screw?', [
         ['Compress two fragments of an oblique or spiral fracture', 'Lag screw, then protect with a plate', 'McRae ch. 5, lag screw.'],
@@ -305,6 +324,19 @@ export const traumaFixPlates = pack({
         ['Disadvantages', 'About ten times the cost; MIPPO needs expertise and has high malreduction rates; too rigid if locked both sides of a gap; screw heads may cold-weld'],
       ], T('text on locked plating', '95 to 96')),
       link('/topic/trauma-fixation-stability-guide', 'Stability and implant choice')
+    ] },
+    { id: 'tension', title: 'Plate on the tension side, and shapes of plate', refs: ['varshney-2016'], blocks: [
+      quickFig('imp-plate-compression-static', 'Static compression: an eccentric screw in an oval hole pulls the fragments together (lower drawing).', EO_FIG(127, '92', '1957')),
+      facts(
+        ['Two kinds of compression: static compression is made when the plate goes on; dynamic compression comes when the plate sits on the tension side of the bone and acts as a tension band, turning body forces into compression.', 'Essential Orthopedics ch. 127.'],
+        ['Compression plating suits transverse and short oblique fractures.', 'Essential Orthopedics ch. 127.']
+      )
+    ], more: [
+      fig('imp-plate-precontoured', 'Pre-contoured (anatomical) plates for the distal tibia, distal humerus and clavicle.', EO_FIG(127, '90', '1957')),
+      facts(
+        ['Pre-contoured plates have the bone shape built in, for the distal radius, humerus, proximal and distal tibia, distal femur and clavicle. Variable-angle locking holes let the locking screw go in at several angles.', 'Essential Orthopedics ch. 127.'],
+        ['Avoid bending a plate over a locking hole.', 'Essential Orthopedics ch. 127, plate benders.']
+      )
     ] },
     { id: 'choose', title: 'Which one, and when: the plate', refs: ['mcrae4-c5'], blocks: [
       ifthen('Which plate?', [

@@ -127,6 +127,8 @@ export const traumaDrFracture = pack({
   verify: ['ATLS is not among our sources.', 'Age-based thresholds for an acceptable reduction are in the live tool. McRae gives the numbers above and says there is no consensus.', 'Rockwood and Green 10e ch. 43 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'patterns', title: 'Fracture patterns', refs: ['mcrae4-c12'], blocks: [
+      fig('tr-dr-meas', 'Normal distal radius measurements: radial length 11 mm (8 to 18), palmar tilt 11 to 12 degrees (0 to 28), radial inclination 23 degrees (13 to 30) (Handbook Fig. 22.2).', KOVAL_CH(22, 'Distal Radius Fractures')),
+      fig('tr-dr-epon', 'Eponymic distal radius fractures: Colles, Barton, Smith, Chauffeur, and the Malone four-part pattern that stresses the DRUJ and ulnar column (Handbook Fig. 22.4).', KOVAL_CH(22, 'Distal Radius Fractures')),
       quickFig('tr-wr-patterns', 'Wrist fracture patterns: Colles (dorsal), Smith (volar), Barton (volar), radial styloid (chauffeur), lunate fossa, die-punch.', C('12.11', '238')),
       table('Patterns', ['Pattern', 'What it is'], [
         ['Colles', 'Common extra-articular fracture with dorsal displacement, usually elderly after a fall'],
@@ -341,6 +343,7 @@ export const traumaScaphoid = pack({
   verify: ['ATLS is not among our sources.', 'The suspected-scaphoid pathway varies between hospitals (McRae notes this is contentious). Use your unit protocol.', 'Other carpal fractures (hamate, avulsion flakes) are in McRae ch. 12 and not copied here.', 'Rockwood and Green 10e ch. 44 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'diagnosis', title: 'Examination and imaging', refs: ['mcrae4-c12'], blocks: [
+      fig('tr-scaph-vasc', 'Blood supply of the scaphoid: it enters mainly through the distal part, so proximal pole fractures risk osteonecrosis (Handbook Fig. 23.7).', KOVAL_CH(23, 'Wrist Fractures')),
       quickFig('tr-scaph-compress', 'Scaphoid compression test: thumb on the tubercle and index finger on the proximal pole, pressing along the scaphoid.', C('12.29', '253')),
       facts(
         ['Fractures are rare without a clear injury, and commoner in men.', 'McRae ch. 12.'],

@@ -216,7 +216,7 @@ export const scopyCuffRepair = pack({
         ['Medial anchors', 'A bone socket just lateral to the articular margin and about 5 mm behind the bicipital groove, through a stab incision with a needle as a guide. Then a second one behind'],
         ['Passing', 'Stitches go through the tendon 2 to 3 mm lateral to the muscle-tendon junction. Spacing even in front to back'],
         ['Medial mattress', 'An optional double-pulley stitch seals the joint fluid from the repair. The second knot is static'],
-        ['Rotator cable', 'Cinch-loop stitches near the front and back cable attachments reduce “dog ears” and strengthen the key part of the cuff'],
+        ['Rotator cable', 'Cinch-loop stitches near the anterior and posterior cable attachments reduce “dog ears” and strengthen the key part of the cuff'],
         ['Lateral row', 'Cross the tapes and secure them with two more anchors in the lateral tuberosity. At least 5 mm below the lateral corner, with space between the two anchors. A 70° scope helps see the lateral gutter']
       ], 'Source: AANA The Shoulder ch. 12 (Burkhart, Denard). Brand names omitted.'),
       fig('scopy-sh-aa12_6', 'A and B Cinch-loop sutures placed behind (A) and in front (B) of the medial sutures for dog-ear reduction and reinforcement of the cable insertions.', A12('12-6', '142')),

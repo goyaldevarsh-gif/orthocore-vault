@@ -186,6 +186,8 @@ export const traumaExtensorMechanism = pack({
   verify: ['ATLS is not among our sources.', 'McRae ch. 19 and Handbook of Fractures 6e ch. 35 were used. They disagree on hinged braces: McRae uses a hinged brace limited to 30°, the Handbook says hinged braces are not indicated for extensor injuries. Both are shown.', 'Rockwood and Green 10e ch. 60 was read for the key facts in the Rockwood section; where it differs from McRae both numbers are shown. Not every sentence of the chapter was compared.'],
   parts: [
     { id: 'assess', title: 'Assess', refs: ['mcrae4-c19'], blocks: [
+      fig('tr-ex-views', 'Patellofemoral views: Hughston (55 degrees of flexion), Merchant (45 degrees) and Laurin (20 degrees) (Handbook Fig. 35.5).', KOVAL_CH(35, 'Patella and Extensor Mechanism Injuries')),
+      fig('tr-ex-insall', 'Insall-Salvati ratio: tendon length (LT) divided by patellar length (LP) on a lateral at 30 degrees of flexion; normal 0.8 to 1.2, over 1.2 patella alta, under 0.8 baja. McRae divides the other way, so its cut-offs are reversed (Handbook Fig. 35.6).', KOVAL_CH(35, 'Patella and Extensor Mechanism Injuries')),
       quickFig('tr-kn-extensor', 'Extensor mechanism injuries by site and age.', C('19.18', '438')),
       fig('tr-kn-screen', 'Screening movements: straight leg raise, extension to 0°, flexion to 140°.', C('19.4', '424')),
       facts(

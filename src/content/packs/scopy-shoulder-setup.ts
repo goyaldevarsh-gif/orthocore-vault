@@ -131,7 +131,7 @@ export const scopyShoulderDiagnostic = pack({
   ],
   look: [
     ['Biceps follows from the labrum to its exit under the interval', 'DeLee ch. 45: the biceps is an early landmark.'],
-    ['Pit-like vascular marks on the bare area are normal', 'DeLee ch. 45: a gap and pitting are normal at the back of the head.']
+    ['Pit-like vascular marks on the bare area are normal', 'DeLee ch. 45: a gap and pitting are normal at the posterior head.']
   ],
   act: [
     ['Do the same survey on every shoulder, whatever the plan', 'DeLee ch. 45: so no lesion is missed.'],
@@ -151,7 +151,7 @@ export const scopyShoulderDiagnostic = pack({
   ],
   glance: [
     sequence('Survey order', 'Orient: glenoid and head', 'Cartilage, both surfaces', 'Biceps and the labrum above', 'Rotator interval ligaments', 'Subscapularis edge', 'Front labrum and ligaments (Bankart zone)', 'Cuff edge, then the bare area behind', 'Axillary pouch, then back labrum'),
-    cards('Normal, not disease', ['Link', 'Sublabral foramen', 'A hole under the front-upper labrum, often with a cord-like ligament', 'ok'], ['Droplet', 'Bare area pitting', 'Vascular pits at the back of the head', 'ok']),
+    cards('Normal, not disease', ['Link', 'Sublabral foramen', 'A hole under the front-upper labrum, often with a cord-like ligament', 'ok'], ['Droplet', 'Bare area pitting', 'Vascular pits at the posterior head', 'ok']),
     dodont(['Use the anterior portal to see the back of the joint', 'Place the spinal needle before the cannula'], ['Place the anterior portal below or medial to the coracoid', 'Skip the survey because the plan is clear'])
   ],
   mistakes: [
@@ -171,7 +171,7 @@ export const scopyShoulderDiagnostic = pack({
       quickFig('scopy-sh-dl45_4', 'Left shoulder: portal sites on the skin. 1 posterior portal, made first. 2 anterior portal through the rotator interval. 3 anterolateral border of the acromion, for anchors in a leading-edge supraspinatus tear. 4 lateral portal for instruments and the subacromial view.', D45('45-4', '491')),
       link('/topic/scopy-portals-guide', 'Portals and the systematic survey', 'The 14 positions, knee portals, and the shoulder two-circle approach'),
       how(
-        ['Mark the bone', 'Draw the clavicle, AC joint, front and back of the acromion and the coracoid. Mark the depth of bone too, because the trocar goes below the edge of the bone.', 'DeLee ch. 45. A soft triangle just medial to the acromion helps you find the place.'],
+        ['Mark the bone', 'Draw the clavicle, AC joint, anterior and posterior of the acromion and the coracoid. Mark the depth of bone too, because the trocar goes below the edge of the bone.', 'DeLee ch. 45. A soft triangle just medial to the acromion helps you find the place.'],
         ['Posterior portal', 'A deep cut with a scalpel, 2 cm below and 1 to 2 cm medial to the back corner of the acromion. The trocar goes up, forwards and medially toward the coracoid.', 'DeLee ch. 45: a soft give between the glenoid and the head can be felt.'],
         ['Is it in the joint?', 'Turn the arm. If the trocar moves with it, it is on the head, so aim a bit more medially. A pop through the capsule and a drip of fluid mean you are in.', 'DeLee ch. 45.'],
         ['Anterior portal', 'Outside-in. A spinal needle is seen through the scope, lateral to the coracoid and through the rotator interval. Cut the skin only, not deeper.', 'DeLee ch. 45: not below or medial to the coracoid, where the neurovascular structures lie.'],
@@ -217,7 +217,7 @@ export const scopySubacromial = pack({
   tagline: 'Enter through the same posterior portal, slide under the acromion, clear the bursa, then see the cuff from above. Switch scope and instrument to check the decompression from two sides.',
   stats: [
     ['Same skin portal', 'The trocar re-enters the same posterior portal, aimed higher, under the acromion', 'info', 'DeLee ch. 45 and 52.'],
-    ['2 portals', 'Ch. 52 uses an anterolateral and a posterolateral portal, not one single lateral “50-yard line” portal', 'info', 'DeLee ch. 52: more access to the front and back from the side.'],
+    ['2 portals', 'Ch. 52 uses an anterolateral and a posterolateral portal, not one single lateral “50-yard line” portal', 'info', 'DeLee ch. 52: more access to the anterior and posterior from the side.'],
     ['90° switch', 'Swap scope and burr portals to check the decompression from the other side', 'op', 'DeLee ch. 52: this gives a biplanar check.']
   ],
   look: [

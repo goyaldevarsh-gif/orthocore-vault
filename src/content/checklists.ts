@@ -382,6 +382,73 @@ export const CHECKLISTS: Checklist[] = [
     ],
     refs: ['apley10-ch2', 'sot2-ch18'], check: ['Items restate Apley & Solomon 10e ch. 2 (aspirate, blood cultures above 38 °C, Gram stain, deep tissue samples) and Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 18 (blood culture bottle for Kingella, repeat markers, culture every biopsy). “Operating theatre booked now” for pus or a septic hip follows both books. No doses.']
   },
+  {
+    id: 'drug-safety-checklist', title: 'Drug safety check before prescribing', sub: 'Kidney, stomach, heart, liver, pregnancy, interactions, fracture healing; from the drug library sources', joint: 'metabolic', area: 'general', tag: 'Drugs',
+    sections: [
+      { title: 'Kidney', items: ['Kidney function known', 'NSAIDs: renal toxicity is a class risk', 'Tapentadol can be used in kidney impairment', 'IV zoledronate avoided in CKD; denosumab with a calcium check at 1 to 2 weeks', 'Allopurinol dose lowered when creatinine clearance is 10 to 20 (200 mg) or below 10 (100 mg)'] },
+      { title: 'Stomach', items: ['NSAID gut toxicity considered; COX-2 selective drugs cause less gastric toxicity', 'Alendronate: empty stomach, 250 mL water, upright 30 minutes; not in achalasia', 'Colchicine: stop at diarrhoea or vomiting'] },
+      { title: 'Heart and blood vessels', items: ['COX-2 drugs avoided after a cardiovascular event', 'Febuxostat carries a cardiac warning; allopurinol remains the choice in cardiac patients', 'Pregabalin: pedal oedema and heart failure care'] },
+      { title: 'Liver', items: ['Liver tests for methotrexate (monthly for 3 months, then 2-monthly) and leflunomide', 'Capsaicin: care with raised liver enzymes', 'Tizanidine: hepatotoxicity'] },
+      { title: 'Pregnancy and breastfeeding', items: ['Not covered in the opened books for most drugs: check the formulary'] },
+      { title: 'Interactions', items: ['Tapentadol with noradrenaline-uptake inhibitors or tricyclics: severe hypertension; serotonin syndrome', 'Allopurinol with azathioprine, 6-mercaptopurine or theophylline', 'Capsaicin with ACE inhibitors', 'Tramadol: seizure above the dose range'] },
+      { title: 'Fracture healing', items: ['NSAIDs may reduce bone healing: weigh the risk after a fracture or fusion', 'Indomethacin is used for heterotopic ossification prophylaxis'] }
+    ],
+    refs: ['eo-ch114-pain', 'eo-ch11-joint-drugs', 'eo-ch3-metabolic', 'apley10-trauma-analgesia'],
+    check: ['Each item restates a caution printed in Essential Orthopedics ch. 114, ch. 11, ch. 3 or Apley 10e. Pregnancy is not covered by the opened books. This list is not a full formulary check.']
+  },
+  {
+    id: 'opd-red-flags', title: 'OPD red flags in any presentation', sub: 'Seven questions before you label a pain; from Apley ch. 9, 14, 17, 18, 21 and NICE NG59', joint: 'metabolic', area: 'general',
+    sections: [
+      { title: 'The pain', items: ['Night pain, or pain not eased by analgesia', 'Pain that persists after an injury', 'Pain out of proportion, or constant and getting worse'] },
+      { title: 'The patient', items: ['Fever, sweats, weight loss, or feeling unwell', 'Past cancer, earlier radiotherapy, or a family history of tumour', 'Diabetes, immunosuppression, steroids, or injection drug use'] },
+      { title: 'Nerves and spine', items: ['Progressive or severe weakness', 'Loss of bladder or bowel control, or numbness around the saddle area', 'Both legs or both arms affected, or clumsy hands and a changed gait'] },
+      { title: 'Injury and vessels', items: ['A fall or a blow: fracture, dislocation or tendon rupture asked about', 'Cold, pale or painful limb, or a swollen calf', 'A locked posterior shoulder or a snuffbox tender after a fall'] },
+      { title: 'Lump', items: ['A lump over 5 cm, deep, hard or growing', 'A swelling that appeared without injury and does not settle'] },
+      { title: 'Child', items: ['Limp with fever, pain or a stiff hip', 'A one-sided deformity, or a deformity that is worsening', 'Pain in the knee: hip examined'] },
+      { title: 'One hot joint', items: ['Hot, swollen, red joint with fever: aspirate before antibiotics'] }
+    ],
+    refs: ['apley10-ch9-tumours', 'apley10-opd-elbow', 'apley10-opd-foot', 'nice-ng59'], check: ['Items collect red flags named across the OPD approach pages (Apley ch. 9, 14, 17, 18, 21 and the NICE low back pain guideline NG59 on the linked back page). It routes; each flag has its own page. No new numbers.']
+  },
+  {
+    id: 'ward-round-prep-checklist', title: 'Ward round: preparation', sub: 'Before the round starts. Board round, results, patient, interruptions', joint: 'both', area: 'general', tag: 'Ward',
+    sections: [
+      { title: 'Team and plan', items: ['Board round or huddle held to prioritise patients', 'Shift handover information ready', 'Investigation results and X-rays ready to show', 'Roles agreed, including who writes the notes'] },
+      { title: 'Patients', items: ['Patient told what the round is for and when it will happen', 'Anyone the patient wants present is invited', 'Patient questions and concerns gathered in advance', 'Translation or communication support arranged if needed'] },
+      { title: 'Setting', items: ['No clash with theatre, clinic or other activity', 'Way to avoid interruptions agreed', 'Privacy and dignity can be protected at each bed'] },
+      { title: 'Ortho trolley for the round', items: ['Dressing trolley stocked (see the dressing round page)', 'Gloves, hand rub, scissors, tape, bandages', 'Pen torch, tape measure, goniometer if used', 'Charts, drug chart and drain chart at the bedside'] }
+    ],
+    refs: ['rcp-ward-round-2021'], check: ['Team, patient and setting items restate the "Before the round" section of RCP Modern ward rounds 2021. The trolley list is a practical reminder from the dressing round page, not a guideline item.']
+  },
+  {
+    id: 'postop-round-checklist', title: 'Post-operative ward round', sub: 'Day 0, 1 and 2 after ortho surgery. Tick at every patient', joint: 'both', area: 'general', tag: 'Ward',
+    sections: [
+      { title: 'Patient', items: ['Pain controlled and analgesia reviewed', 'Fever, pulse, blood pressure, oxygen saturation, urine output reviewed', 'Eating, drinking, bowels, nausea', 'Patient questions answered'] },
+      { title: 'Operated limb', items: ['Colour, warmth, capillary refill and pulses', 'Sensation and movement of the toes or fingers', 'Swelling and pain out of proportion: think of compartment syndrome', 'Cast or splint: tight, loose, soiled? Split if tight'] },
+      { title: 'Wound and drains', items: ['Dressing dry? Strike-through marked and timed', 'Drain output recorded; drain removal planned', 'Pin sites clean (see pin site care)', 'Wound looked at when the dressing is changed, not routinely lifted early'] },
+      { title: 'Safety', items: ['VTE prophylaxis and compression decided and charted', 'Antibiotics stopped on time if prophylaxis only', 'Medication reviewed', 'Pressure areas checked: heels, sacrum'] },
+      { title: 'Mobilisation and plan', items: ['Weight-bearing status written in the notes and at the bed', 'Physiotherapy seen, aids sized', 'Imaging needed today?', 'Discharge criteria and follow-up written down'] },
+      { title: 'Record', items: ['Review and plan documented', 'Key actions assigned and handed over'] }
+    ],
+    refs: ['rcp-ward-round-2021', 'nice-ng89', 'rcn-pinsite-2022'], check: ['Round structure follows RCP Modern ward rounds 2021 (progress, safety including medication review, record). VTE follows NICE NG89 and pin sites follow RCN 2022. Limb checks and compartment warning are standard ortho practice and are not copied from one table. A consultant should confirm the local wording.']
+  },
+  {
+    id: 'casting-checklist', title: 'Casting checklist', sub: 'Before, during and after a cast or slab. Tick each step', joint: 'both', area: 'trauma', tag: 'Casts',
+    sections: [
+      { title: 'Before', items: ['X-rays seen and the reduction rehearsed', 'Consent or explanation given to the patient', 'Rings removed', 'Analgesia or sedation given if reducing', 'Limb neurovascular status written down', 'Stockinette, wool, plaster or fibreglass rolls, lukewarm water, shears all to hand', 'Not a full cast on a swollen limb in the first hours: use a slab'] },
+      { title: 'During', items: ['Stockinette longer than the cast', 'Wool with half overlap, extra over bony points and both ends', 'Roll without tension, smooth every layer with the palm, not the fingertips', 'Mould with the heel of the hand and hold until set', 'Joint held in the planned position until hard', 'Stockinette and wool folded back over the edges before the last layer'] },
+      { title: 'After', items: ['Toes or fingers: colour, refill, sensation, movement', 'X-ray in the cast', 'Limb elevated', 'Written and verbal cast care instructions given', 'Return at once for pain, swelling, colour change, numbness', 'Follow-up and weight-bearing status written in the notes', 'Cast dated and checked for a tight or slack fit at review'] }
+    ],
+    refs: ['mcrae4-ch4', 'merck-short-leg'], check: ['Items restate McRae 4e ch. 4 (technique and aftercare) and the MSD Manual short leg cast page. It is a reminder list, not a guideline. Local protocol decides.']
+  },
+  {
+    id: 'traction-checklist', title: 'Traction: set-up and daily check', sub: 'Skin and skeletal traction. Tick at set-up and at every round', joint: 'both', area: 'trauma', tag: 'Traction',
+    sections: [
+      { title: 'Set-up', items: ['Analgesia given', 'Right type chosen: skin for hours to a few days, skeletal for longer or damaged skin', 'Skin traction: tapes medial and lateral, as high as possible, bandage over, spreader bar about 10 cm from the heel', 'Skeletal pin: correct site, local anaesthetic to periosteum, stirrup free on the pin', 'Weight within the limit: skin up to 10 lb, skeletal about 15 to 20% of body weight', 'Foot of the bed raised for countertraction', 'Padded sling behind the knee, heel off the bed', 'X-ray after set-up'] },
+      { title: 'Every round', items: ['Weights hanging free, not on the floor or bed', 'Ropes running in the pulleys, knots secure', 'Limb not rolled into external rotation', 'Toes: colour, refill, sensation, movement', 'Skin under tapes, heel, perineum and behind the thigh checked', 'Pin sites clean and dry, no redness or discharge', 'Patient has not slid down the bed', 'Pain, calf tenderness and breathing asked about'] },
+      { title: 'Call the surgeon', items: ['Skin necrosis or blistering under tapes', 'Pin site infection or pin loosening', 'Foot drop or new numbness', 'New pain out of proportion, tense swelling', 'Traction cannot be kept on'] }
+    ],
+    refs: ['mcrae4-ch18', 'ao-skeletal-traction', 'apley10-ch23', 'koval-hof6'], check: ['Items restate the traction page, which cites McRae ch. 18, the AO Surgery Reference skeletal traction page, Apley ch. 23 and the Handbook of Fractures ch. 1. It is a reminder list. Local protocol decides the weights.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));

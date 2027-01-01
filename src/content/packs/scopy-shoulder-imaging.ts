@@ -583,7 +583,7 @@ export const scopyBoneLoss = pack({
     { id: 'what', title: 'What is lost and why it matters', blocks: [
       quickFig('scopy-sh-dl44_4a', 'An osseous Bankart lesion on CT. A Axial: a large fragment (arrow) at the inferior glenoid rim. B Sagittal reconstruction: the size of the defect (arrows).', D44('44-4', '456')),
       table('Glenoid side versus humeral side', ['', 'Glenoid bone loss', 'Hill-Sachs lesion'], [
-        ['What it is', 'Fragment (a broken-off piece) or erosion (worn rim)', 'Compression fracture of the back of the head, made by the front glenoid rim'],
+        ['What it is', 'Fragment (a broken-off piece) or erosion (worn rim)', 'Compression fracture of the posterior head, made by the front glenoid rim'],
         ['Instability seen in', 'Mid-range of motion', 'End-range of motion'],
         ['Key measure', 'Percent of glenoid width or length', 'Where its medial edge lies against the glenoid track']
       ], 'Source: Shoulderology ch. 5; DeLee & Drez ch. 46.'),
@@ -640,7 +640,7 @@ export const scopyBoneLoss = pack({
       ),
       remember(['On-track', 'The dent stays inside the track'], ['Off-track', 'The dent crosses the track edge'], ['Peripheral', 'In the medial quarter: treat as off-track in high-risk athletes'])
     ], more: [
-      fig('scopy-sh-so5_12', 'The glenoid track on a cadaver humerus: with the arm kept in maximum external rotation and horizontal extension, and elevated from 0° to 30° to 60°, the glenoid contact area moves along the back of the head from inferomedial to superolateral.', SO(5, '5.12')),
+      fig('scopy-sh-so5_12', 'The glenoid track on a cadaver humerus: with the arm kept in maximum external rotation and horizontal extension, and elevated from 0° to 30° to 60°, the glenoid contact area moves along the posterior head from inferomedial to superolateral.', SO(5, '5.12')),
       fig('scopy-sh-so5_13', 'A Hill-Sachs lesion “A” inside the glenoid track is on-track and stable. Lesion “B” extends medially beyond the track and is off-track: a Bankart repair alone is not enough.', SO(5, '5.13')),
       fig('scopy-sh-so5_17', 'How to depict the glenoid track. a Width D of the contralateral glenoid and 0.83D. b The injured glenoid: 0.83D − d. c Posterior view of the humeral head: R is the medial margin of the cuff footprint, G is R shifted by the track width. This Hill-Sachs lesion is on-track.', SO(5, '5.17')),
       fig('scopy-sh-so5_18', 'Peripheral and central track: the most medial quarter of the track (orange zone) is the peripheral track. The remaining three quarters are the central track.', SO(5, '5.18'))

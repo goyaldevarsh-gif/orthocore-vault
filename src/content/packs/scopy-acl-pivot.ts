@@ -32,7 +32,7 @@ export const scopyAclPivot = pack({
   ],
   numbers: ['Slope in high-grade knees 11.2° against 9.2° in low-grade (Kim ch. 6, Brandon).', 'Each 10° more slope gave 6 mm more forward shift (Kim ch. 6, Dejour and Bonnin).', 'Lateral compartment translation 14 mm before, 1 mm after, in the case with a 20° slope (Kim ch. 6).'],
   key: [
-    ['The pivot shift is a forward slide of the outer tibia and a rotation, felt as it reduces at about 20 to 30 degrees of flexion.', 'Kim ch. 6.'],
+    ['The pivot shift is a forward slide of the lateral tibia and a rotation, felt as it reduces at about 20 to 30 degrees of flexion.', 'Kim ch. 6.'],
     ['Four things add to it: the lateral meniscus, the anterolateral capsule, the iliotibial band and a steep posterior slope.', 'Kim ch. 6, Table 1.'],
     ['The chapter does not give a rule for every knee. It gives three cases and says to test again afterwards.', 'Kim ch. 6.']
   ],

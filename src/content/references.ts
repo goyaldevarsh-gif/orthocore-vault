@@ -7,7 +7,9 @@ import { SPORTS_REFS } from './references-sports';
 import { REHAB_REFS } from './references-rehab';
 import { METABOLIC_REFS } from './references-metabolic';
 import { RADIOLOGY_REFS } from './references-radiology';
+import { ONCOLOGY_REFS } from './references-oncology';
 import { INFECTION_REFS } from './references-infection';
+import { DRUG_REFS } from './references-drugs';
 import type { Reference } from './types';
 
 /**
@@ -210,6 +212,86 @@ export const REFERENCES: Reference[] = [
   {
     id: 'wcmiv2', short: 'Wound Care Made Incredibly Visual', kind: 'textbook', year: 2012,
     citation: 'Wound Care Made Incredibly Visual! 2nd ed. Philadelphia: Lippincott Williams & Wilkins; 2012: Wound care products, Dressings, pp. 167–184.'
+  },
+  {
+    id: 'ao-skeletal-traction', short: 'AO Surgery Reference: skeletal traction', kind: 'consensus', year: 2024,
+    citation: 'AO Foundation. AO Surgery Reference, Proximal femur, Basic technique: skeletal traction. Page opened 31 Dec 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/basic-technique/basic-technique-skeletal-traction'
+  },
+  {
+    id: 'medlineplus-spirometer', short: 'MedlinePlus: incentive spirometer', kind: 'reference', year: 2024,
+    citation: 'MedlinePlus (US National Library of Medicine). How to use an incentive spirometer, patient instructions. Page opened 31 Dec 2026.',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000451.htm'
+  },
+  {
+    id: 'medlineplus-drain', short: 'MedlinePlus: closed suction drain', kind: 'reference', year: 2024,
+    citation: 'MedlinePlus (US National Library of Medicine). Closed suction drain with bulb, patient instructions. Page opened 31 Dec 2026.',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000039.htm'
+  },
+  {
+    id: 'medlineplus-stockings', short: 'MedlinePlus: compression stockings', kind: 'reference', year: 2024,
+    citation: 'MedlinePlus (US National Library of Medicine). Compression stockings, patient instructions. Page opened 31 Dec 2026.',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000597.htm'
+  },
+  {
+    id: 'merck-short-leg', short: 'MSD Manual: short leg cast', kind: 'reference', year: 2026,
+    citation: 'MSD Manual Professional Edition. How to apply a short leg cast. Page opened 31 Dec 2026.',
+    url: 'https://www.merckmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-short-leg-cast'
+  },
+  {
+    id: 'ao-cylinder-cast', short: 'AO Surgery Reference: cylinder cast', kind: 'consensus', year: 2026,
+    citation: 'AO Foundation. AO Surgery Reference, Pediatric trauma, Proximal tibia, Basic technique: cylinder cast. Page opened 31 Dec 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/proximal-tibia/basic-technique/cylinder-cast'
+  },
+  {
+    id: 'ao-spica', short: 'AO Surgery Reference: spica casting', kind: 'consensus', year: 2026,
+    citation: 'AO Foundation. AO Surgery Reference, Pediatric trauma, Femoral shaft, Basic technique: spica casting. Page opened 31 Dec 2026.',
+    url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/femoral-shaft/basic-technique/basic-technique-spica-casting'
+  },
+  {
+    id: 'stellenbosch-traction-dunlop', short: 'Stellenbosch: Dunlop traction', kind: 'reference', year: 2026,
+    citation: 'Stellenbosch University Orthopaedics. Traction: Dunlop traction. Page opened 1 Jan 2027.',
+    url: 'https://www0.sun.ac.za/ortho/webct-ortho/general/trac/trac-4.html'
+  },
+  {
+    id: 'rch-skin-traction', short: 'RCH Melbourne: skin traction', kind: 'guideline', year: 2022,
+    citation: 'Royal Children\'s Hospital Melbourne. Clinical Practice Guideline: Skin traction (nursing). Updated Dec 2022, opened 1 Jan 2027.',
+    url: 'https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/skin_traction/'
+  },
+  {
+    id: 'clinical-draft-1jan', short: 'Clinical knowledge draft (1 Jan 2027)', kind: 'reference', year: 2027,
+    citation: 'General orthopaedic clinical knowledge, written 1 Jan 2027 where no opened source gave steps. Unverified draft, source to confirm. Not a guideline.',
+    url: 'https://goyaldevarsh-gif.github.io/orthocore-vault/'
+  },
+  {
+    id: 'merck-ulnar-gutter', short: 'MSD Manual: ulnar gutter splint', kind: 'reference', year: 2026,
+    citation: 'MSD Manual Professional Edition. How to apply an ulnar gutter splint. Page opened 31 Dec 2026.',
+    url: 'https://www.merckmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint'
+  },
+  {
+    id: 'jelonet-leaflet', short: 'Jelonet leaflet (Smith+Nephew)', kind: 'reference', year: 2026,
+    citation: 'Smith+Nephew. Jelonet paraffin gauze dressing, product leaflet (cdn.shopify.com copy). Opened 31 Dec 2026. Manufacturer information, not a guideline.',
+    url: 'https://cdn.shopify.com/s/files/1/0558/2543/2776/files/jelonet_leaflet.pdf'
+  },
+  {
+    id: 'magnesium-paste-pil', short: 'Magnesium sulphate paste leaflet', kind: 'reference', year: 2026,
+    citation: 'The Boots Company PLC. Magnesium sulphate paste BP, patient information leaflet (electronic Medicines Compendium). Opened 31 Dec 2026.',
+    url: 'https://www.medicines.org.uk/emc/product/8327/pil'
+  },
+  {
+    id: 'oxoferin-1mg', short: 'Oxoferin (1mg listing)', kind: 'reference', year: 2026,
+    citation: '1mg. Oxoferin 0.002% solution, drug information page. Opened 31 Dec 2026. Retail drug database, not a guideline.',
+    url: 'https://www.1mg.com/drugs/oxoferin-0.002-solution-61308'
+  },
+  {
+    id: 'army-md0916', short: 'US Army MD0916: special equipment', kind: 'reference', year: 2026,
+    citation: 'US Army Medical Department subcourse MD0916, Nursing Care Musculoskeletal System, Section III Special Equipment (armymedical.tpub.com). Opened 31 Dec 2026.',
+    url: 'https://armymedical.tpub.com/backup/md0916/md09160014.htm'
+  },
+  {
+    id: 'stellenbosch-gips', short: 'Stellenbosch Ortho: plaster basics', kind: 'reference', year: 2026,
+    citation: 'Department of Orthopaedic Surgery, Stellenbosch University. Plaster casts, basics. Opened 31 Dec 2026.',
+    url: 'https://www0.sun.ac.za/ortho/webct-ortho/general/gips/Index-basics.html'
   },
   {
     id: 'alkem-oxum', short: 'Oxum product information', kind: 'reference', year: 2024,
@@ -1393,6 +1475,22 @@ export const REFERENCES: Reference[] = [
     id: 'gordon-2024-calcar', short: 'Gordon, J Orthop 2024', kind: 'review', year: 2024,
     citation: 'Gordon D, Cardenas JM, Fawley D, Kitziger KJ, Gladnick BP. Mitigating calcar fracture risk with automated impaction during total hip arthroplasty. J Orthop. 2024;59:64-67. doi:10.1016/j.jor.2024.08.002.',
     url: 'https://doi.org/10.1016/j.jor.2024.08.002'
+  },
+  {
+    id: 'insall-6e-ch12', short: 'Insall & Scott, ch. 12', kind: 'textbook', year: 2018,
+    citation: 'Petchprapa CN. Imaging of the extensor mechanism. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 12.'
+  },
+  {
+    id: 'insall-6e-ch18', short: 'Insall & Scott, ch. 18', kind: 'textbook', year: 2018,
+    citation: 'Grieco T. In vivo kinematics of the patellofemoral joint. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 18.'
+  },
+  {
+    id: 'insall-6e-ch70', short: 'Insall & Scott, ch. 70', kind: 'textbook', year: 2018,
+    citation: 'Cancienne JM, Gwathmey FW Jr, Diduch DR. Quadriceps and patellar tendon disruption. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 70.'
+  },
+  {
+    id: 'insall-6e-ch110', short: 'Insall & Scott, ch. 110', kind: 'textbook', year: 2018,
+    citation: 'Liporace FA, Langford JR, Yoon RS, Haidukewych GJ. Fractures of the patella. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 110.'
   },
   {
     id: 'insall-6e-ch20', short: 'Insall & Scott, ch. 20', kind: 'textbook', year: 2018,
@@ -2945,10 +3043,12 @@ REFERENCES.push(...SPORTS_REFS);
 REFERENCES.push(...REHAB_REFS);
 REFERENCES.push(...METABOLIC_REFS);
 REFERENCES.push(...RADIOLOGY_REFS);
+REFERENCES.push(...ONCOLOGY_REFS);
 REFERENCES.push(...INFECTION_REFS);
 REFERENCES.push(...INSTRUMENT_REFS);
 REFERENCES.push(...GAP_REFS);
 REFERENCES.push(...PAEDS_REFS);
 REFERENCES.push(...SPINE_REFS);
+REFERENCES.push(...DRUG_REFS);
 
 export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));
