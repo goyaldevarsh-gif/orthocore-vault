@@ -431,6 +431,24 @@ export const CHECKLISTS: Checklist[] = [
     ],
     refs: ['rcp-ward-round-2021', 'nice-ng89', 'rcn-pinsite-2022'], check: ['Round structure follows RCP Modern ward rounds 2021 (progress, safety including medication review, record). VTE follows NICE NG89 and pin sites follow RCN 2022. Limb checks and compartment warning are standard ortho practice and are not copied from one table. A consultant should confirm the local wording.']
   },
+  {
+    id: 'casting-checklist', title: 'Casting checklist', sub: 'Before, during and after a cast or slab. Tick each step', joint: 'both', area: 'trauma', tag: 'Casts',
+    sections: [
+      { title: 'Before', items: ['X-rays seen and the reduction rehearsed', 'Consent or explanation given to the patient', 'Rings removed', 'Analgesia or sedation given if reducing', 'Limb neurovascular status written down', 'Stockinette, wool, plaster or fibreglass rolls, lukewarm water, shears all to hand', 'Not a full cast on a swollen limb in the first hours: use a slab'] },
+      { title: 'During', items: ['Stockinette longer than the cast', 'Wool with half overlap, extra over bony points and both ends', 'Roll without tension, smooth every layer with the palm, not the fingertips', 'Mould with the heel of the hand and hold until set', 'Joint held in the planned position until hard', 'Stockinette and wool folded back over the edges before the last layer'] },
+      { title: 'After', items: ['Toes or fingers: colour, refill, sensation, movement', 'X-ray in the cast', 'Limb elevated', 'Written and verbal cast care instructions given', 'Return at once for pain, swelling, colour change, numbness', 'Follow-up and weight-bearing status written in the notes', 'Cast dated and checked for a tight or slack fit at review'] }
+    ],
+    refs: ['mcrae4-ch4', 'merck-short-leg'], check: ['Items restate McRae 4e ch. 4 (technique and aftercare) and the MSD Manual short leg cast page. It is a reminder list, not a guideline. Local protocol decides.']
+  },
+  {
+    id: 'traction-checklist', title: 'Traction: set-up and daily check', sub: 'Skin and skeletal traction. Tick at set-up and at every round', joint: 'both', area: 'trauma', tag: 'Traction',
+    sections: [
+      { title: 'Set-up', items: ['Analgesia given', 'Right type chosen: skin for hours to a few days, skeletal for longer or damaged skin', 'Skin traction: tapes medial and lateral, as high as possible, bandage over, spreader bar about 10 cm from the heel', 'Skeletal pin: correct site, local anaesthetic to periosteum, stirrup free on the pin', 'Weight within the limit: skin up to 10 lb, skeletal about 15 to 20% of body weight', 'Foot of the bed raised for countertraction', 'Padded sling behind the knee, heel off the bed', 'X-ray after set-up'] },
+      { title: 'Every round', items: ['Weights hanging free, not on the floor or bed', 'Ropes running in the pulleys, knots secure', 'Limb not rolled into external rotation', 'Toes: colour, refill, sensation, movement', 'Skin under tapes, heel, perineum and behind the thigh checked', 'Pin sites clean and dry, no redness or discharge', 'Patient has not slid down the bed', 'Pain, calf tenderness and breathing asked about'] },
+      { title: 'Call the surgeon', items: ['Skin necrosis or blistering under tapes', 'Pin site infection or pin loosening', 'Foot drop or new numbness', 'New pain out of proportion, tense swelling', 'Traction cannot be kept on'] }
+    ],
+    refs: ['mcrae4-ch18', 'ao-skeletal-traction', 'apley10-ch23', 'koval-hof6'], check: ['Items restate the traction page, which cites McRae ch. 18, the AO Surgery Reference skeletal traction page, Apley ch. 23 and the Handbook of Fractures ch. 1. It is a reminder list. Local protocol decides the weights.']
+  },
 ];
 
 export const CHECKLIST_MAP: Record<string, Checklist> = Object.fromEntries(CHECKLISTS.map((c) => [c.id, c]));
