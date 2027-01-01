@@ -1050,6 +1050,11 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['paeds-t-lld-treat', 'Leg length: treatment', 'Shoe lift, epiphysiodesis, shortening, lengthening, magnetic nail', 'paeds-lld-treat-guide']
     ])
   ] }
+  ,{ id: 'paeds-deform', group: 'paeds', no: '03', title: 'Deformity and Gait', icon: 'Footprints', categories: [
+    cat('paeds-deform-core', 'Deformity, gait and neuromuscular', [
+      ['paeds-t-cp', 'Cerebral palsy: tone, GMFCS, hips, contractures, surgery', 'Hip surveillance, SEMLS, equinus, crouch, spine', 'paeds-cp-guide']
+    ])
+  ] }
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
