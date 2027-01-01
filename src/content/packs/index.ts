@@ -142,6 +142,7 @@ import { scopyPortals } from './scopy-portals';
 import { scopyPositioning } from './scopy-positioning';
 import { scopyChoose } from './scopy-choose';
 import { GAPS_PACKS } from './gaps-index';
+import { PAEDS_PACKS } from './paeds-index';
 import { opdCaudaEquina, opdSpondylolisthesis, opdScoliosis, traumaCordWard } from './spine-batch10';
 
 /** Every page written as a pack. Add a page here and in curriculum.ts. Nothing else needs wiring. */
@@ -158,3 +159,4 @@ PACKS.push(...DRUG_PACKS);
 PACKS.push(...ONCOLOGY_PACKS);
 PACKS.push(...RADIOLOGY_PACKS);
 PACKS.push(...GAPS_PACKS);
+PACKS.push(...PAEDS_PACKS);

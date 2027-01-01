@@ -114,6 +114,10 @@ const PLACE = {
   opdSpine: ['OPD Common Conditions / Back, leg and neck pain', 'Opd'],
   opdShoulder: ['OPD Common Conditions / Shoulder', 'Opd'],
   opdChild: ['OPD Common Conditions / Children’s hip', 'Opd'],
+  paedsHipGrowth: ['The Child’s Hip / Growth-related hip problems', 'Paeds'],
+  paedsHipPain: ['The Child’s Hip / The painful hip', 'Paeds'],
+  paedsLimb: ['Limb Length / Measure, predict and treat', 'Paeds'],
+  paedsDeform: ['Deformity and Gait / Deformity, gait and neuromuscular', 'Paeds'],
   opdApLower: ['OPD Approach by Symptom / Lower limb pain', 'Opd'],
   opdApUpper: ['OPD Approach by Symptom / Upper limb pain', 'Opd'],
   opdApGeneral: ['OPD Approach by Symptom / Child, lump and many joints', 'Opd'],
@@ -243,7 +247,7 @@ export function pack(d: PackInput): Pack {
     { kind: 'references', quick: [], refs: d.refs }
   ];
   const topic: Topic = {
-    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Oncology' ? 'oncology-track' : region === 'Drugs' ? 'drug-library' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
+    id: d.id, title: d.title, area: 'cold', category: region === 'Hip' ? 'hip-arthroplasty' : region === 'Arthroscopy' ? 'arthroscopy' : region === 'Trauma' ? 'trauma-track' : region === 'Sports' ? 'sports-medicine-track' : region === 'Metabolic' ? 'metabolic-track' : region === 'Infection' ? 'infection-track' : region === 'Radiology' ? 'radiology-track' : region === 'Opd' ? 'opd-track' : region === 'Oncology' ? 'oncology-track' : region === 'Drugs' ? 'drug-library' : region === 'Paeds' ? 'paeds-track' : region === 'Rehab' ? 'rehab-track' : 'knee-arthroplasty', region, crumb, summary: d.summary, aliases: d.aliases,
     format: 'guide', status: 'full', review: { status: 'draft' }, verify: [...d.verify, OWN_REASONS], updated: d.updated, badges: d.badges,
     quickCard: { basis: d.basis, look: d.look.map(fact), act: d.act.map(fact), flags: d.flags.map(fact), numbers: d.numbers.map(fact) },
     keyPoints: d.key.map(fact), refs: d.refs, sections

@@ -2,6 +2,7 @@ import { TRAUMA_REFS } from './references-trauma';
 import { SPINE_REFS } from './references-spine';
 import { INSTRUMENT_REFS } from './references-instruments';
 import { GAP_REFS } from './references-gaps';
+import { PAEDS_REFS } from './references-paeds';
 import { SPORTS_REFS } from './references-sports';
 import { REHAB_REFS } from './references-rehab';
 import { METABOLIC_REFS } from './references-metabolic';
@@ -3046,6 +3047,7 @@ REFERENCES.push(...ONCOLOGY_REFS);
 REFERENCES.push(...INFECTION_REFS);
 REFERENCES.push(...INSTRUMENT_REFS);
 REFERENCES.push(...GAP_REFS);
+REFERENCES.push(...PAEDS_REFS);
 REFERENCES.push(...SPINE_REFS);
 REFERENCES.push(...DRUG_REFS);
 
