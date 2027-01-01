@@ -117,5 +117,13 @@ export const INSTRUMENT_REFS: Reference[] = [
   {
     id: 'aofoundation-screws-handout', short: 'AO Foundation handout, screws', kind: 'reference', year: 2020,
     citation: 'AO Foundation, competency-based education handout: screws (glide hole 4.5 mm and pilot hole 3.2 mm for a conventional 4.5 mm cortex screw).', url: 'https://int.aofoundation.org/trauma/-/media/project/aocd/aotrauma/documents/competency-based-education/handout_screws_english_high.pdf'
+  },
+  {
+    id: 'ao-sr-femur-antegrade', short: 'AO Surgery Reference, femoral shaft antegrade nailing', kind: 'reference', year: 2018,
+    citation: 'AO Surgery Reference. Femoral shaft, wedge fracture, intact, proximal third: antegrade nailing (reaming 0.5 mm steps, start 9 mm, stop at chatter). AO Foundation. Read online.', url: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/femoral-shaft/wedge-intact-proximal-1-3-fractures/antegrade-nailing'
+  },
+  {
+    id: 'ao-imn-handout', short: 'AO Foundation intramedullary nailing handout', kind: 'reference', year: 2020,
+    citation: 'AO Foundation competency-based education handout: intramedullary nailing (side-cutting reamer heads in 0.5 mm steps; last head 1 mm larger than the nail).', url: 'https://int.aofoundation.org/trauma/-/media/project/aocd/aotrauma/documents/competency-based-education/15orphandoutenglishimnnlogo.pdf'
   }
 ];

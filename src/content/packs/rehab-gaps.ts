@@ -9,9 +9,9 @@ const OVER = 'The surgeon\u2019s or therapist\u2019s plan overrides this page.';
 export const REHAB_GAP_PACKS: Pack[] = [
   /* ------------------------------------------------------------ stairs and crutch technique */
   mk({
-    id: 'rehab-crutch-stairs-guide', title: 'Crutch Walking and Stairs: How to Teach It', place: 'rehabAidsWalk', badge: 'NHS and hospital leaflets, source to confirm',
+    id: 'rehab-crutch-stairs-guide', title: 'Crutch Walking and Stairs: How to Teach It', place: 'rehabAidsWalk', badge: 'NHS and hospital leaflets',
     basis: 'West Suffolk NHS leaflet 5300-3 (stairs, non-weight-bearing), Nationwide Children\u2019s crutch page, and the fit rules already on the fitting page',
-    from: 'West Suffolk NHS Foundation Trust physiotherapy leaflet 5300-3 (2021); Nationwide Children\u2019s Hospital Helping Hands crutch walking page; Bradley and Hernandez, Am Fam Physician 2011 (fit).', refs: ['wsh-stairs-nwb', 'nch-crutch', 'bradley-2011-aafp-devices', 'cintean-2020-pwb'],
+    from: 'West Suffolk NHS Foundation Trust physiotherapy leaflet 5300-3 (2021); Alder Hey leaflet PIAG 385 (partial weight-bearing, 2025); Nationwide Children\u2019s Hospital Helping Hands crutch walking page; Bradley and Hernandez, Am Fam Physician 2011 (fit).', refs: ['wsh-stairs-nwb', 'nch-crutch', 'alderhey-pwb', 'bradley-2011-aafp-devices', 'cintean-2020-pwb'],
     summary: 'The crutch gait for each weight-bearing order, stairs up and down non-weight-bearing (good leg up, bad leg down), with and without a rail, and the teach-and-test check before discharge',
     aliases: ['how to use crutches', 'crutch stairs', 'stairs with crutches', 'up with the good down with the bad', 'three point gait', 'non weight bearing crutch walking', 'partial weight bearing crutch gait', 'swing to gait', 'crutch training', 'stairs after fracture', 'stairs after surgery', 'sitting on stairs bumping', 'carrying crutch on stairs', 'baisakhi se seedhi kaise chadhein', 'crutch se chalna kaise sikhayein', 'seedhi par crutch'],
     tagline: 'Up with the good leg, down with the bad. The aid always goes first going down and last going up. Teach it, watch the patient do one flight, and only then discharge.',
@@ -26,7 +26,7 @@ export const REHAB_GAP_PACKS: Pack[] = [
       ['Is there a rail, one side or both? Are there stairs at home, and how many?', 'West Suffolk leaflet: with a rail use it and one crutch; without, two crutches.']
     ],
     act: [
-      ['Teach the flat-ground gait first, then stairs. Non-weight-bearing: crutches and the bad leg forward together, then the good leg steps through.', 'Nationwide Children\u2019s; our reading of the three-point gait.'],
+      ['Teach the flat-ground gait first, then stairs. Partial weight-bearing: crutches forward, step the affected leg to them, then push through the arms and step the unaffected leg to meet it.', 'Alder Hey leaflet PIAG 385.'],
       ['Stairs up: weight on the aid or rail, good leg up first, then the aid and the bad leg. Stairs down: aid down first, bad leg, then the good leg.', 'West Suffolk leaflet 5300-3.'],
       ['Ask someone to carry the second crutch, or hold both crutches in one hand like a T when using the rail. Never throw a crutch up or down the stairs.', 'West Suffolk leaflet 5300-3.']
     ],
@@ -48,9 +48,9 @@ export const REHAB_GAP_PACKS: Pack[] = [
       ['Crutches too long', 'Pressure in the armpit and nerve injury.', 'Two finger-widths under the armpit and the handle at the wrist crease.']
     ],
     phases: [
-      ['Non-weight-bearing', 'Three-point gait: crutches and the bad leg forward together, then the good leg steps through. Stairs: hop up on the good leg with the aid; going down aid first, then the good leg lowers onto the same step.', 'West Suffolk leaflet 5300-3; Nationwide Children\u2019s.'],
-      ['Touch-down or partial weight-bearing', 'Same pattern, with the bad foot placed on the floor with only the allowed load. Stairs: same order, bad leg on the step with the allowed load.', 'Nationwide Children\u2019s (terms). Gait pattern: our reading, source to confirm.'],
-      ['As tolerated', 'Crutches, then the bad leg, then the good leg, and drop one aid then both as the gait becomes normal.', 'Our reading, source to confirm.']
+      ['Non-weight-bearing', 'Crutches and the bad leg forward together, held off the floor, then the good leg steps through (our reading of the three-point gait, source to confirm). Stairs: hop up on the good leg with the aid; going down aid first, then the good leg lowers onto the same step.', 'West Suffolk leaflet 5300-3; Nationwide Children\u2019s.'],
+      ['Partial weight-bearing', 'Crutches forward, affected leg to them, then the unaffected leg to meet the affected leg. Stairs up: one hand on the rail and the crutch in the other, good leg up first, then the crutch. Stairs down: crutch down first, affected leg kept out in front, then the good leg down to the same step.', 'Alder Hey leaflet PIAG 385.'],
+      ['As tolerated', 'Not given in the leaflets read: follow the physiotherapist\u2019s instruction for dropping one aid and then both. Source to confirm.', 'Source to confirm.']
     ],
     fig: ['rh-crutch-stairs', 'Stairs on crutches: good leg up first, aid and bad leg down first.', SCH('West Suffolk NHS leaflet 5300-3.')],
     facts: [['Non-weight-bearing means no weight at all on the leg; touch-down means the foot rests on the floor with no weight through the leg.', 'Nationwide Children\u2019s.']],
@@ -59,10 +59,10 @@ export const REHAB_GAP_PACKS: Pack[] = [
         ['Non-weight-bearing, rail on one side', 'Rail in one hand, one crutch in the other, hop with the good leg.', 'West Suffolk leaflet 5300-3.'],
         ['Non-weight-bearing, no rail', 'Two crutches, aid and good leg as taught by the therapist.', 'West Suffolk leaflet 5300-3.'],
         ['Cannot balance or push up on the good leg', 'Do not send home to stairs: walker or wheelchair, ground-floor bed, or therapist review.', 'Our reading, source to confirm.'],
-        ['Partial weight-bearing with a measured limit', 'Teach with scales or a demonstration, then test.', 'Cintean 2020.']
+        ['Partial weight-bearing with a measured limit', 'Teach with scales or a demonstration, then test.', 'Cintean 2020; Alder Hey leaflet PIAG 385.']
       ], 'West Suffolk NHS leaflet 5300-3; Nationwide Children\u2019s; Cintean 2020.')
     ],
-    verify: ['The stairs rule and carrying advice are from one NHS leaflet; the weight-bearing terms and armpit advice are from one children\u2019s hospital page. The three-point gait wording and the partial and as-tolerated patterns are standard physiotherapy teaching and are our reading, source to confirm.', 'No sitting-and-bumping technique and no numbers for step height were found in the leaflets read.', OVER],
+    verify: ['The stairs rule and carrying advice are from one NHS leaflet; the weight-bearing terms and armpit advice are from one children\u2019s hospital page. The partial weight-bearing gait and stairs are from the Alder Hey leaflet PIAG 385 (2025). The non-weight-bearing swing pattern and the as-tolerated progression are not given in the leaflets read and stay source to confirm.', 'No sitting-and-bumping technique and no numbers for step height were found in the leaflets read.', OVER],
     links: [L('/topic/rehab-aids-size-guide', 'Setting the height of a cane, walker or crutch', 'Fit before you teach'), L('/topic/rehab-aids-choose-guide', 'Choosing a walking aid', 'Crutch, walker, cane or chair'), L('/topic/rehab-orders-guide', 'Rehab orders', 'How to write weight-bearing')]
   }),
 
@@ -70,7 +70,7 @@ export const REHAB_GAP_PACKS: Pack[] = [
   mk({
     id: 'rehab-crps-guide', title: 'CRPS After Fracture or Surgery: Spot It and Act Early', place: 'rehabPathUpper', badge: 'Two open-access reviews, source to confirm',
     basis: 'Pess\u00f4a 2024 (Cureus) and Abd-Elsayed 2024 (Ann Med), both CC BY 4.0: Budapest criteria, early treatment, vitamin C',
-    from: 'Pess\u00f4a BL et al. Cureus 2024;16(12):e76324 (PMC11756781); Abd-Elsayed A et al. Ann Med 2024;56(1):2334398 (PMC10993759).', refs: ['pessoa-2024-crps', 'abdelsayed-2024-crps'],
+    from: 'Pess\u00f4a BL et al. Cureus 2024;16(12):e76324 (PMC11756781); Abd-Elsayed A et al. Ann Med 2024;56(1):2334398 (PMC10993759).', refs: ['pessoa-2024-crps', 'abdelsayed-2024-crps', 'zollinger-2007-vitc', 'aim-2017-vitc'],
     summary: 'Complex regional pain syndrome after a fracture or operation: Budapest criteria, what to look for at each visit, early physio, mirror therapy and graded motor imagery, vitamin C, and when to refer',
     aliases: ['CRPS', 'complex regional pain syndrome', 'reflex sympathetic dystrophy', 'RSD', 'Sudeck atrophy', 'algodystrophy', 'causalgia', 'Budapest criteria', 'pain out of proportion after fracture', 'stiff swollen hand after fracture', 'vitamin C after wrist fracture', 'mirror therapy', 'graded motor imagery', 'allodynia after cast', 'hyperalgesia', 'plaster ke baad dard aur sujan'],
     tagline: 'Pain out of proportion, a swollen, shiny, stiff, colour-changed limb after a fracture or operation: think CRPS, start movement early, and do not wait for the bone scan.',
@@ -78,7 +78,7 @@ export const REHAB_GAP_PACKS: Pack[] = [
       ['3 of 4', 'Symptom groups needed (at least one symptom in each)', 'op', 'Pess\u00f4a 2024, Table 1 (Budapest clinical criteria): sensory, vasomotor, sudomotor/oedema, motor/trophic.'],
       ['2 of 4', 'Sign groups needed at the visit', 'op', 'Pess\u00f4a 2024, Table 1: at least one sign in two or more groups.'],
       ['99% / 68%', 'Sensitivity and specificity of the Budapest criteria', 'info', 'Pess\u00f4a 2024: against other neuropathic pain.'],
-      ['500 mg to 1 g', 'Vitamin C a day in the studies (duration not stated here)', 'warn', 'Abd-Elsayed 2024. Source to confirm dose and duration before you prescribe.']
+      ['500 mg, 50 days', 'Vitamin C after wrist fracture (trial dose and duration)', 'info', 'Zollinger 2007: 200, 500 and 1500 mg a day for 50 days; only 500 and 1500 mg cut CRPS (2% against 10% with placebo). Aim 2017 meta-analysis: 500 mg for 50 days. Evidence moderate, not conclusive.']
     ],
     look: [
       ['Is the pain out of proportion to the injury, and is it getting worse rather than better after week 2 to 4?', 'Pess\u00f4a 2024: criterion 1, continuing pain disproportionate to the inciting event.'],
@@ -112,7 +112,8 @@ export const REHAB_GAP_PACKS: Pack[] = [
       ['Early', 'Refer for hand or physical therapy now. Mirror therapy, graded motor imagery, desensitisation, general exercise, gait retraining as suits the limb. Elevate for swelling.', 'Pess\u00f4a 2024.'],
       ['If not settling', 'Single-drug trials (for example a bisphosphonate if the bone scan is abnormal; gabapentin or a short tapered steroid course are described), psychology review, pain team.', 'Pess\u00f4a 2024; Abd-Elsayed 2024.'],
       ['Refractory', 'Sympathetic blocks, spinal cord or dorsal root ganglion stimulation, only in expert centres.', 'Pess\u00f4a 2024; Abd-Elsayed 2024.'],
-      ['Prevention', 'Vitamin C 500 mg to 1 g daily after operations was studied in knee replacement, foot and ankle and shoulder surgery. Duration is not given in these papers. The wrist-fracture trials are not read here.', 'Abd-Elsayed 2024. Source to confirm before you prescribe.']
+      ['Prevention after wrist fracture', 'Vitamin C 500 mg a day for 50 days from the day of injury. Zollinger 2007 (416 patients): CRPS at 1 year 2% with 500 mg against 10% with placebo; 200 mg did not work. The Aim 2017 meta-analysis pooled 500 mg at RR 0.54, but one later trial (Ekrol 2014) found no benefit (8.2% against 8.3%), so the evidence is moderate and not conclusive.', 'Zollinger 2007; Aim 2017.'],
+      ['Prevention after surgery', 'Vitamin C 500 mg to 1 g a day was studied after knee replacement, foot and ankle and shoulder surgery; no duration is given in that review. Not established: source to confirm.', 'Abd-Elsayed 2024.']
     ],
     fig: ['rh-crps-budapest', 'The Budapest clinical criteria in four boxes. All four must be met.', SCH('Pess\u00f4a 2024, Table 1 (CC BY 4.0).')],
     facts: [['CRPS affects women two to four times as often as men, and the upper and lower limbs about equally.', 'Pess\u00f4a 2024.']],
@@ -124,42 +125,42 @@ export const REHAB_GAP_PACKS: Pack[] = [
         ['No improvement after months, disability growing', 'Refer to a pain centre; interventional options only there.', 'Abd-Elsayed 2024.']
       ], 'Pess\u00f4a 2024; Abd-Elsayed 2024.')
     ],
-    verify: ['Two narrative reviews read online. They give the criteria and the treatment menu but no dosing for most drugs and no timeline. Vitamin C dose and duration are source to confirm; no randomised trial was read.', 'The Budapest criteria are given as tabulated in Pess\u00f4a 2024 (symptoms in three of four groups). Abd-Elsayed 2024 lists all four groups, which is the research version.', OVER],
+    verify: ['Two narrative reviews read online. They give the criteria and the treatment menu but no dosing for most drugs and no timeline. Vitamin C for wrist fracture: 500 mg for 50 days from Zollinger 2007 and the Aim 2017 meta-analysis (read as summaries, not the full trials); the benefit is not settled and nothing is established after other surgery.', 'The Budapest criteria are given as tabulated in Pess\u00f4a 2024 (symptoms in three of four groups). Abd-Elsayed 2024 lists all four groups, which is the research version.', OVER],
     links: [L('/topic/rehab-hand-wrist-guide', 'Hand and wrist rehabilitation', 'Position of safety, movement, splints'), L('/topic/rehab-fx-distal-radius-guide', 'Distal radius aftercare', 'Where CRPS is most often seen'), L('/topic/rehab-modalities-guide', 'Modalities', 'Heat, cold, TENS')]
   }),
 
   /* ------------------------------------------------------------ carpal tunnel */
   mk({
-    id: 'rehab-carpal-tunnel-guide', title: 'Carpal Tunnel: Advice Before and After Release', place: 'rehabPathUpper', badge: 'AAOS guideline 2010, source to confirm',
-    basis: 'AAOS carpal tunnel guideline 2010 (no wrist splint after routine release; no recommendation for or against postoperative therapy)',
-    from: 'Keith MW et al. Treatment of carpal tunnel syndrome. J Bone Joint Surg Am 2010;92(1):218\u2013219 (AAOS guideline summary, PMC6882524). Timings marked source to confirm are standard practice, not from the summary.', refs: ['keith-2010-cts', 'collocott-2017-extensor'],
+    id: 'rehab-carpal-tunnel-guide', title: 'Carpal Tunnel: Advice Before and After Release', place: 'rehabPathUpper', badge: 'AAOS 2010 and UK Delphi 2022',
+    basis: 'AAOS carpal tunnel guideline 2010 (no wrist splint) and the UK Delphi consensus 2022 (dressing, wound, driving, return to work by job)',
+    from: 'Keith MW et al. Treatment of carpal tunnel syndrome. J Bone Joint Surg Am 2010;92(1):218\u2013219 (AAOS guideline summary); Newington L, Madan I, Sandford F. Driving, work, wound care and rehabilitation after carpal tunnel release: consensus recommendations from a UK Delphi study. Hand Ther 2022;27(3):71\u201382 (CC BY-NC 4.0).', refs: ['keith-2010-cts', 'newington-2022-cts'],
     summary: 'Carpal tunnel: what to tell the patient before surgery, and after release: no wrist splint, early finger movement, wound care, scar, return to work, and when to call',
     aliases: ['carpal tunnel release aftercare', 'CTR rehab', 'carpal tunnel surgery recovery', 'after carpal tunnel surgery', 'carpal tunnel splint', 'night splint', 'pillar pain', 'scar tenderness after carpal tunnel', 'return to work carpal tunnel', 'median nerve decompression advice', 'carpal tunnel operation ke baad kya karein', 'hath sunn hona'],
     tagline: 'After a routine release, do not immobilise the wrist. Raise the hand, move the fingers from day one, keep the wound dry, and build up use over the first weeks.',
     stats: [
       ['Grade B', 'Do not immobilise the wrist after routine release', 'ok', 'AAOS 2010, recommendation 8: we suggest the wrist not be immobilised postoperatively after routine carpal tunnel surgery.'],
       ['Inconclusive', 'Postoperative rehabilitation: no recommendation for or against', 'info', 'AAOS 2010.'],
-      ['Day 0', 'Start finger movement straight away', 'op', 'Standard practice, source to confirm.'],
-      ['2 weeks', 'Usual time for stitch removal and light use', 'warn', 'Standard practice, source to confirm.']
+      ['1 to 2 days', 'Start using the hand as soon as possible', 'op', 'Newington 2022 Delphi: ideally within 1 to 2 days (93% agreement).'],
+      ['5 to 14 days', 'Driving is expected again (median 14 days)', 'info', 'Newington 2022: not with a bulky dressing (90% agreed unsafe); the patient decides when safe.']
     ],
     look: [
-      ['Is this before or after surgery? Before: are the night symptoms and nerve signs typical? After: how many days, and how does the wound look?', 'Our reading.'],
-      ['After release: wound dry, fingers pink and moving, thumb opposition and sensation as before or better?', 'Our reading, source to confirm.']
+      ['Before or after surgery? After: how many days, is the wound dry, are the fingers pink and moving, and is thumb opposition and sensation as before or better?', 'Our reading.'],
+      ['What is the job? Return to work depends on it (see the table).', 'Newington 2022.']
     ],
     act: [
       ['Do not put a wrist splint on after routine carpal tunnel release.', 'AAOS 2010, recommendation 8.'],
-      ['Bulky dressing on day 0, hand raised, fingers and thumb moving every hour while awake.', 'Standard practice, source to confirm.'],
-      ['Reduce the dressing after a few days; keep the wound dry until it is healed; remove stitches at about 2 weeks.', 'Standard practice, source to confirm.']
+      ['Take off any bulky dressing after 2 to 3 days. Keep the wound dry for 10 to 14 days. Use the hand as soon as possible and move the fingers, thumb and wrist regularly.', 'Newington 2022 (97%, 90% and 93% agreement).'],
+      ['Scar massage once the wound has closed and the sutures are out.', 'Newington 2022 (93%).']
     ],
     flags: [
       ['Fever, spreading redness, discharge, or an increasingly painful swollen hand.', 'Our reading: infection.'],
       ['New weakness of the thumb or new numbness after surgery, or symptoms unchanged at the first review.', 'Our reading: incomplete release or nerve injury; call the surgeon.']
     ],
-    numbers: ['No wrist splint (AAOS)', 'Fingers moving from day 0', 'Stitches about 2 weeks', 'Light use early, heavy work later'],
+    numbers: ['No wrist splint (AAOS)', 'Bulky dressing off day 2 to 3', 'Dry 10 to 14 days', 'Desk work 4 to 14 days'],
     key: [
       ['A night wrist splint is a treatment for mild carpal tunnel before surgery, not after a release.', 'AAOS 2010 (no splint after surgery); our reading for the night splint.'],
-      ['Movement prevents finger stiffness and tendon adhesion. The fingers should move from the first day.', 'Standard practice, source to confirm.'],
-      ['Tender scar and pillar pain (pain at the base of the palm) are common and usually settle over weeks.', 'Standard practice, source to confirm.'],
+      ['Move the fingers, thumb and wrist regularly after surgery. This was the one rehabilitation item with consensus; there was no consensus on nerve glides, sensory retraining or the timing of home exercises.', 'Newington 2022.'],
+      ['Driving with a small dressing over the wound is safe (80% agreed). With sutures in place there was no consensus (surgeons 75% safe, therapists 50%).', 'Newington 2022.'],
       ['The AAOS summary makes no recommendation for or against formal postoperative rehabilitation.', 'AAOS 2010.']
     ],
     allow: ['Finger and thumb movement from day 0', 'Elevation', 'Light daily use', 'Scar massage once healed'], avoid: ['A wrist splint after routine release', 'A wet dressing', 'Heavy gripping until the wound and scar are comfortable', 'Ignoring a hot swollen hand'],
@@ -169,20 +170,21 @@ export const REHAB_GAP_PACKS: Pack[] = [
       ['Not seeing the patient with persisting numbness', 'It may be an incomplete release, a second site of compression or the wrong diagnosis.', 'Review at 2 to 6 weeks; tell the surgeon.']
     ],
     phases: [
-      ['Day 0 to 2', 'Bulky dressing, hand raised, fingers moving hourly, simple painkillers.', 'Standard practice, source to confirm.'],
-      ['Week 1 to 2', 'Lighter dressing, wound dry, light daily use, no wrist splint. Stitches out at about 2 weeks.', 'AAOS 2010 (no splint); timings: source to confirm.'],
-      ['Week 2 to 6', 'Scar massage, grip building, return to desk work and driving as comfortable.', 'Source to confirm.'],
-      ['After week 6', 'Heavy manual work as comfort allows. Still numb or weak: review and tell the surgeon.', 'Source to confirm.']
+      ['Day 0 to 3', 'Bulky dressing, hand raised, fingers moving. Remove the bulky dressing after 2 to 3 days. Use the hand as soon as possible, ideally within 1 to 2 days.', 'Newington 2022.'],
+      ['Day 3 to 14', 'Small dressing, wound dry for 10 to 14 days, no wrist splint. Driving expected at 5 to 14 days (median 14). Stitch removal day is not given in the consensus: follow the surgeon.', 'AAOS 2010 (no splint); Newington 2022.'],
+      ['Return to work by job (days)', 'Desk work 4 to 14. Dirt, dust, chemicals or fluids 14 to 21. Repetitive gripping 14 to 28. Unpredictable hand contact or repeated loading 14 to 35. Vibrating hand tools 21 to 42. Lifting or stabilising over 10 kg 21 to 42.', 'Newington 2022.'],
+      ['Still numb or weak', 'Review and tell the surgeon.', 'Our reading.']
     ],
-    fig: ['rh-cts-after', 'After carpal tunnel release: what to allow, week by week.', SCH('AAOS carpal tunnel guideline 2010 (no splint). Week timings are standard practice, source to confirm.')],
+    fig: ['rh-cts-after', 'After carpal tunnel release: dressing, wound, driving and return to work by job.', SCH('AAOS carpal tunnel guideline 2010 (no splint) and Newington 2022 (CC BY-NC 4.0), as listed on this page.')],
     extra: [
       ifthen('Which one, and when', [
         ['Mild or intermittent symptoms, no wasting', 'Night wrist splint in neutral before considering surgery.', 'Our reading, source to confirm.'],
-        ['Routine release done', 'No wrist splint; move the fingers; follow the weeks above.', 'AAOS 2010.'],
+        ['Routine release done', 'No wrist splint; move the fingers; dry 10 to 14 days; return to work by job.', 'AAOS 2010; Newington 2022.'],
+        ['Desk job / manual job / vibrating tools or lifting over 10 kg', '4 to 14 days / 14 to 35 days / 21 to 42 days', 'Newington 2022.'],
         ['Hot, swollen, very painful hand after release', 'Exclude infection and CRPS; call the surgeon.', 'Our reading.']
       ], 'AAOS 2010; our reading where marked.')
     ],
-    verify: ['Only one fact here is from a guideline: no wrist splint after routine release (AAOS 2010, Grade B), and no recommendation for or against therapy. The week-by-week timings, scar massage, driving and return to work are standard practice and are marked source to confirm.', 'Pre-operative non-operative care (splint, steroid injection) is not covered in detail here.', OVER],
+    verify: ['Sourced: no wrist splint after routine release (AAOS 2010, Grade B); dressing, wound, driving, return to work by job and scar massage from the UK Delphi consensus 2022 (a Delphi is expert consensus, not a trial). Still source to confirm: the day for stitch removal (not given) and the night splint before surgery.', 'Pre-operative non-operative care (splint, steroid injection) is not covered in detail here.', OVER],
     links: [L('/topic/rehab-crps-guide', 'CRPS', 'The complication to recognise early'), L('/topic/rehab-hand-wrist-guide', 'Hand and wrist rehabilitation', 'Position of safety and movement'), L('/topic/rehab-orders-guide', 'Rehab orders', 'How to write the advice')]
   }),
 
