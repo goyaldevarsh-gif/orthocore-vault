@@ -13,7 +13,7 @@ export const scopySynovium = pack({
   aliases: ['plica', 'medial plica', 'synovial plica syndrome', 'Hughson test', 'mediopatellar plica', 'synovectomy', 'PVNS', 'pigmented villonodular synovitis', 'synovial chondromatosis', 'osteochondromatosis', 'synovitis', 'haemophilia knee', 'hemarthrosis', 'Baker cyst', 'popliteal cyst', 'Hoffa fat pad', 'infrapatellar fat pad', 'jumper’s knee', 'patellar tendinopathy', 'loose body removal', 'posteromedial portal synovectomy', 'Gillquist'],
   badges: ['AANA Knee ch. 2, 10', 'Atlas ch. 7, 9'],
   basis: 'AANA Knee ch. 2 (Anavian, Born, Fadale) and ch. 10 (Koh, Dunleavy) · Atlas ch. 7 (Prejbeanu, Vermesan) and ch. 9 (Vermesan, Crisan)',
-  tagline: 'Most plicae are normal and should be left alone. Operate only after failed non-operative care, and only when the diagnosis is firm. Synovectomy needs a diagnosis first, and the back of the knee needs safe portals.',
+  tagline: 'Most plicae are normal and should be left alone. Operate only after failed non-operative care, and only when the diagnosis is firm. Synovectomy needs a diagnosis first, and the posterior knee needs safe portals.',
   stats: [
     ['6 weeks, then 6', 'Of physical therapy for a painful plica before surgery', 'op', 'Atlas ch. 9: about half improve in 6 weeks, most by 12 weeks.'],
     ['15–28 mm', 'Safe zone between the PCL and the popliteal vessels', 'info', 'AANA Knee ch. 2.'],
@@ -37,7 +37,7 @@ export const scopySynovium = pack({
   key: [
     ['The diagnosis comes first: plica, PVNS, chondromatosis, haemophilia and arthritis are different diseases with different surgery.', 'AANA Knee ch. 2.'],
     ['Plicae are normal remnants of the embryonic joint partitions. They cause trouble only when they are irritated and inflamed.', 'Atlas ch. 9.'],
-    ['Synovectomy is complete or it recurs. The back of the knee is often involved, so plan the posterior portals.', 'AANA Knee ch. 2.']
+    ['Synovectomy is complete or it recurs. The posterior knee is often involved, so plan the posterior portals.', 'AANA Knee ch. 2.']
   ],
   glance: [
     cards('Four problems', ['Search', 'Plica', 'Painful medial shelf, usually settles with therapy', 'info'], ['Droplet', 'Synovitis', 'PVNS, chondromatosis, haemophilia, arthritis', 'warn'], ['Layers', 'Fat pad', 'Hoffa pad in jumper’s knee', 'op'], ['Disc', 'Loose body', 'Locking and secondary damage', 'danger']),
@@ -46,7 +46,7 @@ export const scopySynovium = pack({
   ],
   mistakes: [
     ['Removing a plica because it is there', 'Plicae are normal, and surgery for an unrelated problem should usually leave them.', 'Resect only a plica that matches the symptoms after failed therapy.'],
-    ['Partial synovectomy for diffuse disease', 'Complete synovectomy has a lower recurrence than partial excision in diffuse PVNS.', 'Plan complete resection, including the back of the knee, or an open or combined approach.'],
+    ['Partial synovectomy for diffuse disease', 'Complete synovectomy has a lower recurrence than partial excision in diffuse PVNS.', 'Plan complete resection, including the posterior knee, or an open or combined approach.'],
     ['Blind posterior portals', 'The popliteal vessels, saphenous vein and peroneal nerve are close.', 'Make the portals under direct vision. Flex 70–90° and aim anteriorly.']
   ],
   from: 'Anavian J, Born T, Fadale P, AANA Knee ch. 2; Koh JL, Dunleavy NC, ch. 10; Prejbeanu R, Vermesan D, Atlas ch. 7; Vermesan D, Crisan D, Atlas ch. 9.',
@@ -86,7 +86,7 @@ export const scopySynovium = pack({
       facts(
         ['Indications: plica syndrome, PVNS, synovial chondromatosis, synovial haemangioma, popliteal cyst, haemophilia, inflammatory arthritis, infection and arthrofibrosis. The patient has been disabled for at least 6 months and has failed conservative care.', 'AANA Knee ch. 2.'],
         ['PVNS: a benign, locally invasive disease of the synovium with brown-red hemosiderin. Local (often at the anterior horn of the medial meniscus) or diffuse. Local recurrence is rare. After total synovectomy for diffuse disease it can be as low as 9%.', 'AANA Knee ch. 2.'],
-        ['Diffuse PVNS: complete synovectomy gives better results than partial. The back of the knee is almost always involved. A combined open and arthroscopic approach had lower recurrence in one study. Radiation is an option with mixed results.', 'AANA Knee ch. 2; Atlas ch. 9.'],
+        ['Diffuse PVNS: complete synovectomy gives better results than partial. The posterior knee is almost always involved. A combined open and arthroscopic approach had lower recurrence in one study. Radiation is an option with mixed results.', 'AANA Knee ch. 2; Atlas ch. 9.'],
         ['Synovial chondromatosis: cartilaginous bodies from the synovium, mostly in men in middle age, often in the knee. Arthroscopic synovectomy with removal of the bodies is safe and effective. Recurrence 0–31%.', 'AANA Knee ch. 2.'],
         ['Haemophilia: after 6 months of failed care, with factor cover planned with the haematologist, a drain and a compression dressing. It lowers the number of bleeds.', 'AANA Knee ch. 2.'],
         ['Baker cyst: usually conservative. Treat the underlying meniscus or joint problem first.', 'AANA Knee ch. 2.'],
