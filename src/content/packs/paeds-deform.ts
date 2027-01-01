@@ -122,7 +122,8 @@ export const paedsCp = pack({
       fig('paeds-cp-splatt-sore', 'A plantar pressure sore after a split anterior tibial tendon transfer to the cuboid with a felt and button. A tendon-to-tendon transfer avoids it.', S(16, '9')),
       fig('paeds-cp-valgus-ankle', 'Standing ankle films in a GMFCS IV boy: the right valgus comes from the ankle, the left from the foot, so they need different operations.', S(16, '10')),
       fig('paeds-cp-valgus-foot-fusion', 'Severe midfoot breaks in a GMFCS III girl who could not wear braces (A), and the alignment 2 years after medial calcaneal slides and talonavicular fusions (B).', S(16, '11')),
-      fig('paeds-cp-dorsal-bunion', 'Severe dorsal bunion that interferes with shoes and braces.', S(16, '12'))
+      fig('paeds-cp-dorsal-bunion', 'Severe dorsal bunion that interferes with shoes and braces.', S(16, '12')),
+      link('/topic/paeds-in-toeing-guide', 'In-toeing and the rotational profile (torsion measurements)')
     ] },
     { id: 'semls', title: 'Single-event multilevel surgery (SEMLS)', refs: ['sootp-ch16'], blocks: [
       how(
@@ -494,5 +495,111 @@ export const paedsFlatfoot = pack({
     'Only Staying Out of Trouble ch. 29 is used. Apley ch. 21 and Essential Orthopedics ch. 29 were not read for flatfoot in this page.',
     'The Dobbs method for vertical talus is named in the book but not described here; no technique or cast schedule is given.',
     'The 20% second-coalition and 40% C-sign figures come from single series the book quotes.'
+  ]
+});
+
+/* ------------------------------------------------------------------ IN-TOEING, OUT-TOEING, ROTATIONAL PROFILE */
+export const paedsInToeing = pack({
+  id: 'paeds-in-toeing-guide', title: 'In-toeing and Out-toeing: The Rotational Profile', place: 'paedsDeform', updated: '2027-01-01',
+  summary: 'The child whose feet turn in or out: the rotational profile (foot progression angle, hip rotation, thigh-foot angle, transmalleolar axis), metatarsus adductus, tibial torsion, femoral anteversion, what to observe, and the few who need derotation. With pictures',
+  aliases: ['in-toeing', 'intoeing', 'pigeon toes', 'out-toeing', 'outtoeing', 'rotational profile', 'Staheli rotational profile', 'foot progression angle', 'thigh-foot angle', 'transmalleolar axis', 'femoral anteversion', 'femoral torsion', 'internal tibial torsion', 'tibial torsion', 'external tibial torsion', 'femoral retroversion', 'W sitting', 'squinting patellae', 'miserable malalignment syndrome', 'derotation osteotomy', 'supramalleolar derotation osteotomy', 'metatarsus adductus', 'torsional deformity', 'corrective shoes', 'Denis Browne bar', 'billi paer', 'andar ki taraf paer'],
+  badges: ['Staying Out of Trouble 2e ch. 27', 'Essential Orthopedics ch. 29'],
+  basis: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 27 (Caird, Skaggs) · Varshney, Essential Orthopedics ch. 29, pp. 700 to 704',
+  tagline: 'Most in-toeing is normal and corrects by 8 to 10 years. Measure the rotational profile, rule out hip, neuromuscular and asymmetric causes, and reserve derotation for the rare older child with a real gait problem. Braces and shoes do nothing.',
+  stats: [
+    ['Under 1%', 'Of rotational deformities need surgery', 'ok', 'Essential Orthopedics ch. 29.'],
+    ['95%', 'Of excessive femoral anteversion resolves with time', 'ok', 'Essential Orthopedics ch. 29.'],
+    ['Up to 30°', 'Normal internal tibial rotation at birth', 'info', 'Staying Out of Trouble ch. 27.']
+  ],
+  look: [
+    ['Age: 1st year metatarsus adductus; 2nd year internal tibial torsion; 3rd year and later femoral anteversion.', 'Essential Orthopedics ch. 29.'],
+    ['Rotational profile: foot progression angle, hip internal and external rotation prone, thigh-foot angle, transmalleolar axis.', 'Essential Orthopedics ch. 29.'],
+    ['One foot only, limp, pain, or stiff hips: search for another cause.', 'Staying Out of Trouble ch. 27.']
+  ],
+  act: [
+    ['Symmetric, painless, no limp: observe and reassure; no braces, no special shoes.', 'Staying Out of Trouble ch. 27.'],
+    ['Asymmetric femoral rotation, or severe external rotation with no internal rotation: pelvis X-ray.', 'Staying Out of Trouble ch. 27.'],
+    ['Persisting after 8 to 10 years with gait disturbance: derotation osteotomy (femur proximal, tibia supramalleolar).', 'Essential Orthopedics ch. 29.']
+  ],
+  flags: [
+    ['Out-toeing with hip pain and limited internal rotation in an older child: SCFE until excluded.', 'Staying Out of Trouble ch. 27.'],
+    ['One foot turning in: consider hemiplegia or another neuromuscular disorder.', 'Staying Out of Trouble ch. 27.']
+  ],
+  numbers: ['Foot progression angle normal +10° (range −3° to +20°)', 'Thigh-foot angle normal −5° to +30° by age 8', 'Femoral derotation indications: anteversion over 45°, internal rotation over 80°, external rotation under 20°, with gait disturbance, after age 8'],
+  key: [
+    ['Symmetric torsional deformities are not associated with long-term problems in otherwise normal children, so measuring progression is usually moot.', 'Staying Out of Trouble ch. 27.'],
+    ['No evidence that bracing, shoes or orthotics changes the natural history of torsional deformities.', 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29.'],
+    ['Torsion rarely causes a limp or pain; search for another cause if it does (exception: miserable malalignment).', 'Staying Out of Trouble ch. 27.']
+  ],
+  glance: [
+    cards('Where is the turn?', ['Footprints', 'Foot', 'Metatarsus adductus, first year.', 'info'], ['Ruler', 'Tibia', 'Internal tibial torsion, second year.', 'info'], ['Bone', 'Femur', 'Anteversion, from 3 years.', 'info']),
+    sequence('Rotational profile, in order', 'Age, symmetry, limp, pain', 'Watch gait: foot progression angle', 'Prone: hip internal and external rotation', 'Prone: thigh-foot angle; sitting: transmalleolar axis', 'Normal, so observe; abnormal, so look for cause or treat'),
+    dodont(['Explain that rotation is a spectrum of normal', 'X-ray the pelvis if femoral rotation is asymmetric', 'Let the family choose observation after the risk-benefit talk'], ['Brace, shoe-correct or use Denis Browne bars', 'Operate below 8 years for femoral torsion', 'Derotate at the shaft or distal femur'])
+  ],
+  mistakes: [
+    ['Treating a normal variant', 'Braces and shoes do not change torsion and corrective shoes lower self-esteem into adulthood.', 'Explain the spectrum; offer observation (Staying Out of Trouble ch. 27).'],
+    ['Missing the hip', 'Asymmetric rotation or a stiff external-rotation hip may be DDH, SCFE or coxa vara.', 'Pelvis X-ray (Staying Out of Trouble ch. 27).'],
+    ['Derotating too early or at the wrong level', 'Torsion usually resolves; shaft or distal osteotomy is not cosmetic and can stiffen the knee.', 'Wait to 8 years; proximal intertrochanteric femoral or supramalleolar tibial only (Essential Orthopedics ch. 29).']
+  ],
+  from: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 27 (Caird, Skaggs); Varshney, Essential Orthopedics ch. 29, pp. 700 to 704.',
+  parts: [
+    { id: 'normal', title: 'Normal rotation and the profile', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      facts(
+        ['Infants have external hip rotation from residual intrauterine contracture. At birth femoral anteversion is 30° to 40° (fetal up to 50°) and the tibia is neutral. With growth, femoral anteversion falls to about 10° to 15° (20° at maturity) and the tibia gains about 15° of external version. Toddlers therefore start with an out-toeing gait.', 'Essential Orthopedics ch. 29.'],
+        ['Term: "version" is tilt around the long axis; "torsion" is pathological, more than 2 standard deviations from version.', 'Essential Orthopedics ch. 29.'],
+        ['Up to 30° of internal tibial rotation at birth is normal; most improve spontaneously. Femoral anteversion and hip rotation decrease spontaneously over the first decade. Soft-tissue external-rotation contractures at birth can mask bony torsion, so in-toeing may seem to worsen as they resolve.', 'Staying Out of Trouble ch. 27.'],
+        ['Rotational profile: foot progression angle during gait (normal +10°, range −3° to +20°; mild −5° to −10°, moderate −10° to −15°, severe over −15°); hip internal and external rotation prone; thigh-foot angle prone, knee at 90° (normal −5° to +30° by age 8); transmalleolar axis sitting (about +20° after 8 years). Femoral version on CT: under 25° after 8.', 'Essential Orthopedics ch. 29.'],
+        ['Sitting W-position and a high hip internal rotation (over 60% of total arc) suggest anteversion; Buddha-position preference with frog-eye patellae suggests retroversion.', 'Essential Orthopedics ch. 29.']
+      ),
+      quickFig('paeds-rot-foot-progression', 'Foot progression angle: feet out-turned from the line of progression is positive; in-toeing is negative.', E(29, '10', '703')),
+      fig('paeds-rot-tfa', 'Thigh-foot angle, prone, knee flexed 90°: the left side shows tibial intorsion.', E(29, '8', '702')),
+      fig('paeds-rot-tibia-tubercle', 'Tibia-foot axis: a perpendicular from the tibial tubercle should cross the second metatarsal or second web.', E(29, '9', '702')),
+      fig('paeds-rot-intoeing-ct', 'In-toeing gait with increased femoral anteversion (A) and CT measurement of version (B).', E(29, '6', '701')),
+      fig('paeds-rot-w-sitting', 'W-sitting (A) and the uncomfortable Buddha position (B) in a child with increased femoral anteversion.', E(29, '7', '702'))
+    ] },
+    { id: 'cause', title: 'The cause by age, and what else to look for', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      facts(
+        ['Commonest cause by age: first year, metatarsus adductus; second year, internal tibial torsion; third year and later, femoral anteversion.', 'Essential Orthopedics ch. 29.'],
+        ['Internal tibial torsion: most resolve by 18 to 24 months; persistence beyond 8 years is pathological. Up to 30° is normal at birth. High-performance sprinters have more internal tibial torsion.', 'Essential Orthopedics ch. 29; Staying Out of Trouble ch. 27.'],
+        ['Femoral anteversion: the commonest cause of in-toeing after 3 years; knees and feet point in, and running looks clumsy. About 95% resolve. Compensatory lateral tibial torsion may develop after 4 to 5 years. There is little evidence of long-term problems; it does not predispose to osteoarthritis.', 'Essential Orthopedics ch. 29; Staying Out of Trouble ch. 27.'],
+        ['Other in-toeing causes: neuromuscular (cerebral palsy, myelomeningocele, ITB contracture), usually unilateral and progressive; congenital vertical talus; fibular hemimelia; developmental coxa vara; tarsal coalition. Protective in-toeing occurs with genu valgum or flexible flatfoot.', 'Essential Orthopedics ch. 29.'],
+        ['Pitfalls: feet turning out, consider SCFE, coxa vara or tibial torsion; one foot turning in, consider hemiplegia; limp or pain means search for another cause. Exception: miserable malalignment syndrome (excessive femoral anteversion, excessive external tibial rotation and patellofemoral pain); two small series report good results from femoral and tibial osteotomies.', 'Staying Out of Trouble ch. 27.'],
+        ['Out-toeing causes: external tibial torsion, foot pronation or abduction, and physiological persistence (longer in premature babies).', 'Essential Orthopedics ch. 29.'],
+        ['Malalignment types: simple (one bone), additive (for example anteversion plus tibial intorsion) or compensatory (one bone balances another).', 'Essential Orthopedics ch. 29.'],
+        ['Get a pelvis X-ray when femoral torsion is asymmetric, or when there is severe external rotation with no internal rotation in the prone position. For torsion in CP and derotation planning, see the CP page.', 'Staying Out of Trouble ch. 27.']
+      ),
+      fig('paeds-rot-femoral-anteversion', 'Femoral anteversion: the knee and foot both point inward.', S(27, '26')),
+      link('/topic/paeds-cp-guide', 'Cerebral palsy: torsion and derotation in the spastic child'),
+      link('/topic/paeds-scfe-guide', 'SCFE: the out-toeing adolescent with a painful hip'),
+      link('/topic/paeds-coxa-vara-guide', 'Coxa vara')
+    ] },
+    { id: 'talk', title: 'Treatment, and the talk with the family', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      facts(
+        ['Most rotational deformities correct by 8 to 10 years; less than 1% need surgery. Orthotics are not proven to help though often prescribed. Hallux adductus and external-rotation contracture resolve; flexible metatarsus adductus resolves, rigid needs treatment.', 'Essential Orthopedics ch. 29.'],
+        ['Explain that all physical characteristics are a spectrum (hair colour, height). State the risk-benefit analysis aloud; families almost always choose observation, and being allowed to choose keeps them satisfied.', 'Staying Out of Trouble ch. 27.'],
+        ['No evidence that bracing changes the natural history. Corrective shoes have detrimental psychological effects, with lasting lowered self-esteem as adults.', 'Staying Out of Trouble ch. 27.'],
+        ['Internal tibial torsion uncorrected by 8 to 10 years with a transmalleolar axis more than 3 standard deviations from the mean (less than −10° or over 35°) and a significant gait abnormality: supramalleolar tibial derotation osteotomy, K-wires and cast.', 'Essential Orthopedics ch. 29.'],
+        ['Femoral anteversion with gait disturbance after 8 years: proximal (intertrochanteric) derotation osteotomy; indications anteversion over 45°, internal rotation over 80° and external rotation under 20°. The osteotomy is judged by equal internal and external rotation. Shaft or distal osteotomies are not cosmetic and the distal one may stiffen the knee; proximal osteotomies heal well.', 'Essential Orthopedics ch. 29.'],
+        ['Essential Orthopedics says waiting for spontaneous correction of persistent anteversion is futile and recommends osteotomy; Staying Out of Trouble finds little evidence that persistent anteversion causes problems. Decide with the family, on symptoms.', 'Essential Orthopedics ch. 29; Staying Out of Trouble ch. 27.']
+      ),
+      fig('paeds-rot-no-braces', 'No evidence that bracing with shoes and bars affects the natural history of torsional deformities.', S(27, '25'))
+    ] },
+    { id: 'which', title: 'Which one, and when', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      ifthen('Which one, and when', [
+        ['Symmetric, painless, age under 8', 'Observe and reassure; no braces or special shoes', 'Staying Out of Trouble ch. 27.'],
+        ['Asymmetric femoral rotation or severe external rotation', 'Pelvis X-ray', 'Staying Out of Trouble ch. 27.'],
+        ['One foot in, limp, or neuromuscular signs', 'Neurological work-up; see CP page', 'Staying Out of Trouble ch. 27.'],
+        ['Tibial intorsion persisting after 8 to 10 years, abnormal gait', 'Supramalleolar derotation osteotomy', 'Essential Orthopedics ch. 29.'],
+        ['Femoral anteversion over 45° with gait problem, after 8', 'Proximal femoral derotation osteotomy', 'Essential Orthopedics ch. 29.'],
+        ['Anteversion, tibial external rotation and knee pain', 'Think miserable malalignment; osteotomies in selected cases', 'Staying Out of Trouble ch. 27.']
+      ], 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29. The steps are the authors’ practice, not a rule.')
+    ] }
+  ],
+  refs: ['sootp-ch27', 'varshney-2016'],
+  verify: [
+    'The two books differ on waiting versus operating for persistent femoral anteversion; both are shown.',
+    'Normal values (thigh-foot angle, foot progression angle) are from Essential Orthopedics and are given as ranges, not cut-offs for surgery.',
+    'Metatarsus adductus treatment is covered on the clubfoot page, not here.',
+    'No drug doses or implant sizes are given.'
   ]
 });
