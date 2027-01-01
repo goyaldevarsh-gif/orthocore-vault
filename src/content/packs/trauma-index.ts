@@ -70,6 +70,7 @@ import { traumaKneeDislocation, traumaExtensorMechanism, traumaPatella } from '.
 import { traumaFemoralShaft, traumaDistalFemur } from './trauma-femur';
 import { traumaAcetabulum } from './trauma-acetabulum';
 import { traumaPerilunate, traumaCarpalOther } from './trauma-carpus';
+import { applyRgFigs } from './trauma-rg-figs';
 import { traumaWristXray, traumaDrFracture, traumaDrTreatment, traumaScaphoid } from './trauma-wrist';
 import { traumaProxHumerus, traumaHumeralShaft } from './trauma-humerus';
 import { traumaClavicle, traumaAcJoint, traumaShoulderDislocation, traumaShoulderPosterior } from './trauma-shoulder-girdle';
@@ -90,4 +91,4 @@ const BASE_TRAUMA_PACKS: Pack[] = [
   traumaHandAssess, traumaMetacarpal, traumaPhalanxDislocation, traumaHandSoft
 ];
 
-export const TRAUMA_PACKS: Pack[] = applyMustHave(BASE_TRAUMA_PACKS);
+export const TRAUMA_PACKS: Pack[] = applyRgFigs(applyMustHave(BASE_TRAUMA_PACKS));
