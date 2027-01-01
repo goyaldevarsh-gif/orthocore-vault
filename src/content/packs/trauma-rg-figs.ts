@@ -2,6 +2,7 @@ import type { Block } from '../types';
 import type { Pack } from './kit';
 import { RG_CH, RG_FIGS } from './trauma-rg-data';
 import { KV_CH, KV_FIGS } from './trauma-kv-data';
+import { RW_CH, RW_FIGS } from './trauma-rw-data';
 
 /**
  * Adds Rockwood and Green 10e figures (first source) and Handbook of Fractures 6e figures (second source)
@@ -16,12 +17,18 @@ const rgCredit = (ch: number, n: number) => {
 const kvCredit = (ch: number, n: number) =>
   `Courtesy: Egol KA, Koval KJ, Zuckerman JD. Handbook of Fractures, 6th ed. (Wolters Kluwer, 2020), chapter ${ch} (${KV_CH[ch]}), Figure ${ch}.${n}.`;
 
+const rwCredit = (ch: number, n: number) => {
+  const [title, authors] = RW_CH[ch];
+  return `Courtesy: Flynn JM, Skaggs DL, Waters PM (eds). Rockwood and Wilkins’ Fractures in Children, 9th ed. (Wolters Kluwer), chapter ${ch} (${title}; ${authors}), Figure ${ch}-${n}.`;
+};
+
 type Item = { file: string; sec: string; caption: string; credit: string };
 
 export function applyRgFigs(packs: Pack[]): Pack[] {
   for (const pk of packs) {
     const list: Item[] = [
       ...(RG_FIGS[pk.topic.id] ?? []).map(([sec, ch, n, caption]) => ({ file: `rg-${ch}-${n}`, sec, caption, credit: rgCredit(ch, n) })),
+      ...(RW_FIGS[pk.topic.id] ?? []).map(([sec, ch, n, caption]) => ({ file: `rw-${ch}-${n}`, sec, caption, credit: rwCredit(ch, n) })),
       ...(KV_FIGS[pk.topic.id] ?? []).map(([sec, ch, n, caption]) => ({ file: `kv-${ch}-${n}`, sec, caption, credit: kvCredit(ch, n) }))
     ];
     if (!list.length) continue;
