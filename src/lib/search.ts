@@ -1,5 +1,6 @@
 import { stripDuty, dutyIntents } from './duty';
 import { DUTIES } from '../content/workflow';
+import { QUESTIONS } from '../content/decisions';
 import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
@@ -176,6 +177,8 @@ function build(): Doc[] {
   for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', kind: 'Page', aka: id === 'ai' ? ['ai'] : [], id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
   out.push(mk({ group: 'Browse', kind: 'Page', id: 'duty-home', title: 'Duty mode', sub: 'Casualty, OPD, elective surgery: start from what you are doing', to: '/duty', primary: 'duty mode', secondary: 'workflow on call duty casualty ward ot post op follow up opd elective' }));
   for (const du of DUTIES) for (const [i, st] of du.steps.entries()) out.push(mk({ group: 'Browse', kind: 'Page', id: `duty-${du.id}-${st.id}`, title: `${st.title} (${du.title})`, sub: `Duty mode · step ${i + 1}: ${st.sub}`, to: `/duty/${du.id}/${st.id}`, primary: norm(`${st.title} ${du.title}`), secondary: norm(`${st.sub} duty mode workflow`) }));
+  out.push(mk({ group: 'Browse', kind: 'Page', id: 'decisions-home', title: 'Decision centre', sub: 'Which implant, operate or conservative, which approach, which classification, complications', to: '/decisions', primary: 'decision centre', secondary: 'decisions which implant operate conservative approach classification changes management complication' }));
+  for (const q of QUESTIONS) out.push(mk({ group: 'Browse', kind: 'Page', id: `decisions-${q.id}`, title: q.title, sub: `Decision centre · ${q.sub}`, to: `/decisions/${q.id}`, primary: norm(q.title), secondary: norm(`${q.sub} decision centre`) }));
   for (const s of CURRICULUM) out.push(mk({ group: 'Browse', kind: 'Page', id: `sec-${s.id}`, title: s.title, sub: s.categories.map((c) => c.title).join(' · '), to: `/section/${s.id}`, primary: norm(s.title), secondary: norm(s.categories.map((c) => c.title).join(' ')) }));
   for (const r of REFERENCES) out.push(mk({ group: 'References', kind: 'Source', id: r.id, title: r.short, sub: r.citation, to: '/sources', primary: norm(r.short), secondary: norm(r.citation) }));
   return out;
