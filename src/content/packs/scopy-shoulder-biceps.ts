@@ -95,7 +95,7 @@ export const scopyBiceps = pack({
       fig('scopy-sh-aa14_5', 'Skin marks and portals, right shoulder. 1 back; 2 side; 3 and 4 front-top and front-low, made outside-in at the top and bottom of the groove.', A14('14-5', '170')),
       how(
         ['Position', 'Beach chair, interscalene block, systolic pressure about 110 mm Hg. The authors suggest measuring brain oxygen. Pump pressure 35 mm Hg, raised to 50 if needed.', 'AANA ch. 14.'],
-        ['Portals', 'Back portal 2 cm distal and 2 cm medial to the back corner of the acromion. Side portal 3 cm lateral to the acromion edge, between the middle and front third of the head. Two front portals outside-in at the top and bottom of the groove.', 'AANA ch. 14.'],
+        ['Portals', 'Back portal 2 cm distal and 2 cm medial to the back corner of the acromion. Side portal 3 cm lateral to the acromion edge, between the middle and anterior third of the head. Two front portals outside-in at the top and bottom of the groove.', 'AANA ch. 14.'],
         ['Arm', '30° flexion, 10° internal rotation, 30° abduction, elbow bent 90° to relax the biceps.', 'AANA ch. 14.']
       ),
       fig('scopy-sh-aa14_6', 'View from the back portal during the Ramp test: the tendon is frayed and degenerate (BT, biceps tendon; HH, humeral head).', A14('14-6', '170')),

@@ -25,7 +25,7 @@ export const scopyInstabilityChoose = pack({
   act: [
     ['Add up the ISIS score and measure the bone with a 3D CT', 'AANA ch. 4 and ch. 2: CT with humeral head subtraction when bone loss is suspected.'],
     ['Work out whether the Hill-Sachs is on or off the track', 'AANA ch. 10.'],
-    ['Pick the operation from the table, then talk it through with the patient', 'AANA Shoulder ch. 4: glenoid bone loss above 20% is a contraindication to arthroscopic repair alone, and 15 to 20% is controversial.']
+    ['Pick the operation from the table, then talk it through with the patient', 'AANA ch. 10: above 20% glenoid bone loss, decide together with the patient (a trend to more recurrence, 21.4% against 6.1%, not significant). AANA ch. 4 lists over 20% as a contraindication to arthroscopic repair alone.']
   ],
   flags: [
     ['Glenoid loss above 20 to 25%', 'AANA ch. 4 and ch. 10: arthroscopic soft-tissue repair alone is not enough.'],

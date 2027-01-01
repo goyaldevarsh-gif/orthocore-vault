@@ -34,11 +34,11 @@ export const scopyStiffShoulder = pack({
   numbers: ['Joint volume: about 15 mL normal, as little as 5 mL in adhesive capsulitis (DeLee ch. 55).', 'Release against manipulation: twice as likely to have painless motion at 2 years (AANA ch. 15, level III).', 'Release followed for a mean of 7 years: motion like the other side, no complications in 43 patients (DeLee ch. 55).'],
   key: [
     ['Four stages: painful, freezing, frozen, thawing. Operate in the frozen stage, not the freezing one.', 'AANA ch. 15 and DeLee ch. 55.'],
-    ['Anterior structures limit outward turn. The back capsule limits inward turn.', 'DeLee ch. 55.'],
-    ['Release the interval, the middle ligament and the front-lower band for sure. The back capsule is debated.', 'AANA ch. 15.']
+    ['Anterior structures limit outward turn. The posterior capsule limits inward turn.', 'DeLee ch. 55.'],
+    ['Release the interval, the middle ligament and the front-lower band for sure. The posterior capsule is debated.', 'AANA ch. 15.']
   ],
   glance: [
-    sequence('Pancapsular release', 'Block, exam under anaesthesia and gentle manipulation', 'Rotator interval, coracohumeral and superior ligaments', 'Front capsule 1 to 6 o’clock', 'Top capsule 11 to 1 o’clock', 'Back capsule 11 to 6 o’clock, near the labrum', 'Check motion again and start therapy at once'),
+    sequence('Pancapsular release', 'Block, exam under anaesthesia and gentle manipulation', 'Rotator interval, coracohumeral and superior ligaments', 'Anterior capsule 1 to 6 o’clock', 'Top capsule 11 to 1 o’clock', 'Posterior capsule 11 to 6 o’clock, near the labrum', 'Check motion again and start therapy at once'),
     cards('Stages (Neviaser, with Romeo’s biopsies)', ['Activity', 'I', 'Night pain, loss of outward turn. Full motion after an injection', 'info'], ['Activity', 'II, freezing', 'Pain stays, motion lost even after injection', 'warn'], ['Lock', 'III, frozen', 'Stiff, pain at the end of motion. Axillary fold lost', 'op'], ['Activity', 'IV, thawing', 'Less pain, motion slowly returns', 'ok']),
     dodont(['Stretch gently and painlessly for months', 'Release close to the labrum', 'Show the patient the motion won in theatre'], ['Operate in the painful freezing stage', 'Force a manipulation first on a tight shoulder', 'Use heat devices without suction, or a joint pain pump'])
   ],
@@ -54,7 +54,7 @@ export const scopyStiffShoulder = pack({
     'Randelli ch. 52 prefers hydrodilatation before surgery for pain with stiffness, but says it works less well in severe stiffness. DeLee ch. 55 only lists it. The Randelli success figures are the authors’ own series.',
     'The minimum time before surgery differs: 4 to 6 months of stretching (AANA ch. 15) against at least 6 months (DeLee ch. 55 Box 55-5). We show both.',
     'The severity bands are from different chapters. AANA ch. 15: mild outward turn over 45°, moderate under 45°, severe under 10°. DeLee Box 55-5: moderate means over 30° loss against the other side, severe means 0° of outward turn. We show both.',
-    'Whether to release the back capsule is debated. AANA ch. 15 quotes a trial (Snow) with no gain. The 360° release is popular but we did not find a comparison in the opened books.',
+    'Whether to release the posterior capsule is debated. AANA ch. 15 quotes a trial (Snow) with no gain. The 360° release is popular but we did not find a comparison in the opened books.',
     'Natural history figures differ between studies (96%, 100% and 59% good results; up to 40% with problems at 2 years). They are quoted in DeLee ch. 55 and AANA ch. 15 and we did not open the original papers.',
     'AANA ch. 15 does the gentle manipulation first. DeLee ch. 55 describes both orders (manipulation first or release first). Both are shown.',
     'The MRI and arthrogram findings are on the shoulder MRI pages. Only the joint volume numbers are repeated here.'
@@ -67,7 +67,7 @@ export const scopyStiffShoulder = pack({
         ['Up to 5% of people, more women, usually middle-aged. About one third get it in the other shoulder. Diabetes is linked to it, and autoimmune disease has been suggested but tests have not shown a clear link.', 'DeLee ch. 55.'],
         ['The capsule scars after a synovitis. Joint volume falls from about 15 mL to as little as 5 mL.', 'DeLee ch. 55.'],
         ['Natural history: in some studies nearly all patients recover (Grey 96%, Miller 100%). In others up to 40% still struggle at 2 years and up to half have pain or lost motion after 4 years.', 'DeLee ch. 55.'],
-        ['Loss of outward turn means the front structures are tight: capsule, rotator interval, front-lower capsule. Loss of inward turn (hand behind the back) points to the back capsule.', 'DeLee ch. 55.'],
+        ['Loss of outward turn means the front structures are tight: capsule, rotator interval, front-lower capsule. Loss of inward turn (hand behind the back) points to the posterior capsule.', 'DeLee ch. 55.'],
         ['X-rays are normal. MRI is not needed. It may show a thick coracohumeral ligament and interval capsule.', 'AANA ch. 15.']
       ),
       table('Stages (Neviaser, with Romeo’s biopsies)', ['Stage', 'Picture', 'Biopsy and arthroscopy'], [
@@ -134,7 +134,7 @@ export const scopyStiffShoulder = pack({
       ),
       fig('scopy-sh-dl55_5', 'A contracted anterior capsule.', D55('55-5', '625')),
       how(
-        ['2. Front', 'Release from 1 to 6 o’clock, close to the labrum. This frees the front capsule, the middle glenohumeral ligament and the front band of the inferior ligament. Subscapularis fibres show when it is enough. A 70° scope from behind helps for the lower part.', 'AANA ch. 15.']
+        ['2. Front', 'Release from 1 to 6 o’clock, close to the labrum. This frees the anterior capsule, the middle glenohumeral ligament and the front band of the inferior ligament. Subscapularis fibres show when it is enough. A 70° scope from behind helps for the lower part.', 'AANA ch. 15.']
       ),
       fig('scopy-sh-aa15_3', 'The superior release. A: synovitis. B: the superior capsule and synovium are resected.', A15('15-3', '185')),
       how(
