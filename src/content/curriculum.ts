@@ -1056,7 +1056,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['paeds-t-blount', 'Bow legs, knock knees and Blount disease', 'Normal limits, Blount signs, guided growth, osteotomy, rickets', 'paeds-blount-guide'],
       ['paeds-t-torticollis', 'Congenital muscular torticollis', 'Wry neck in the infant: stretch, helmet, other causes, rare release', 'paeds-torticollis-guide'],
       ['paeds-t-flatfoot', 'Flatfoot in the child', 'Flexible or rigid, heel cord, tarsal coalition, when to operate', 'paeds-flatfoot-guide'],
-      ['paeds-t-intoeing', 'In-toeing and the rotational profile', 'Foot progression angle, thigh-foot angle, torsion, when to operate', 'paeds-in-toeing-guide']
+      ['paeds-t-intoeing', 'In-toeing and the rotational profile', 'Foot progression angle, thigh-foot angle, torsion, when to operate', 'paeds-in-toeing-guide'],
+      ['paeds-t-clubfoot', 'Clubfoot (Ponseti)', 'Casting, tenotomy, bracing, relapse, metatarsus adductus', 'paeds-clubfoot-guide']
     ])
   ] }
 ];
