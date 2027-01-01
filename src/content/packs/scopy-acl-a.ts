@@ -117,7 +117,7 @@ export const scopyAclDecide = pack({
 export const scopyAclGraft = pack({
   id: 'scopy-acl-graft-guide', title: 'ACL Graft Choice and Harvest', place: 'scopyKneeAcl', updated: '2026-12-29',
   summary: 'Hamstring, patellar tendon, quadriceps and allograft: how to choose, how to harvest each with clinical photos, and when a graft is too small',
-  aliases: ['ACL graft choice', 'LARS', 'synthetic graft', 'artificial ligament', 'graft strands', 'four strand graft', 'six strand graft', 'types of graft in ACL', 'ACL graft kab kaunsa', 'hamstring graft', 'patellar tendon graft', 'BPTB', 'quadriceps tendon graft', 'ACL allograft', 'graft harvest', 'hamstring harvest', 'pes anserinus', 'graft size', 'graft diameter 8 mm', 'Krackow stitch', 'graft preparation', 'tendon stripper', 'saphenous nerve', 'anterior knee pain', 'kneeling pain'],
+  aliases: ['BTB graft', 'bone patellar tendon bone', 'BPTB graft', 'hamstring vs patellar tendon graft', 'ACL graft choice', 'LARS', 'synthetic graft', 'artificial ligament', 'graft strands', 'four strand graft', 'six strand graft', 'types of graft in ACL', 'ACL graft kab kaunsa', 'hamstring graft', 'patellar tendon graft', 'BPTB', 'quadriceps tendon graft', 'ACL allograft', 'graft harvest', 'hamstring harvest', 'pes anserinus', 'graft size', 'graft diameter 8 mm', 'Krackow stitch', 'graft preparation', 'tendon stripper', 'saphenous nerve', 'anterior knee pain', 'kneeling pain'],
   badges: ['AANA Knee ch. 24', 'DeLee & Drez ch. 98', 'Randelli ch. 22'],
   basis: 'AANA Knee ch. 24 (Abrutyn, Kurzweil) · DeLee & Drez ch. 98',
   tagline: 'No graft is best for everyone. Match it to the person, check the size on the back table, and harvest with care for the nerve and the MCL.',
