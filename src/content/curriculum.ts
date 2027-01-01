@@ -12,8 +12,8 @@ import { sectionAnchor, sectionTitle, type Topic } from './types';
  */
 export interface CurriculumTopic { id: string; title: string; /** What it covers, shown on the section page. */ note?: string; pages?: string[] }
 export interface CurriculumCategory { id: string; title: string; topics: CurriculumTopic[] }
-export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd';
-export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }];
+export type Group = 'arthroplasty' | 'arthroscopy' | 'trauma' | 'sports' | 'rehab' | 'metabolic' | 'infection' | 'radiology' | 'opd' | 'paeds';
+export const GROUPS: { id: Group; title: string; icon: string }[] = [{ id: 'trauma', title: 'Trauma', icon: 'Siren' }, { id: 'arthroplasty', title: 'Arthroplasty', icon: 'Disc' }, { id: 'arthroscopy', title: 'Arthroscopy', icon: 'Microscope' }, { id: 'sports', title: 'Sports Medicine', icon: 'Medal' }, { id: 'rehab', title: 'Rehabilitation', icon: 'Accessibility' }, { id: 'metabolic', title: 'Metabolic Bone and Rheumatology', icon: 'Bone' }, { id: 'infection', title: 'Infection', icon: 'Bug' }, { id: 'radiology', title: 'Radiology and Imaging', icon: 'ScanLine' }, { id: 'opd', title: 'OPD Common Conditions', icon: 'Stethoscope' }, { id: 'paeds', title: 'Paediatric Orthopaedics', icon: 'Baby' }];
 export interface CurriculumSection { id: string; /** The menu category: Arthroplasty or Arthroscopy. */ group: Group; no: string; title: string; icon: string; /** The golden rules of the operation: one page, shown first in the section and not numbered. */ rules?: { page: string; title: string }; categories: CurriculumCategory[] }
 
 type Row = [id: string, title: string, note?: string, ...pages: string[]];
@@ -896,10 +896,28 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['opd-t-childhip', 'The child’s hip: DDH, Perthes, SCFE, septic arthritis', 'Age tells the diagnosis, what cannot wait, traps', 'opd-child-hip-emergencies-guide']
     ])
   ] }
+  ,{ id: 'paeds-hip', group: 'paeds', no: '01', title: 'The Child’s Hip', icon: 'Baby', categories: [
+    cat('paeds-hip-growth', 'Growth-related hip problems', [
+      ['paeds-t-scfe', 'Slipped capital femoral epiphysis (SCFE)', 'Stable or unstable, Klein line, Southwick, pin in situ, unstable slip', 'paeds-scfe-guide'],
+      ['paeds-t-perthes', 'Perthes disease', 'Stages, Herring groups, containment, when to operate, the hinged hip', 'paeds-perthes-guide'],
+      ['paeds-t-ddh', 'Developmental dysplasia of the hip (DDH)', 'Screen, Pavlik, Ilfeld, closed and open reduction, the late hip', 'paeds-ddh-guide'],
+      ['paeds-t-coxavara', 'Coxa vara in a child', 'Infantile, congenital, acquired; HPA, Fairbank triangle, valgus osteotomy', 'paeds-coxa-vara-guide']
+    ]),
+    cat('paeds-hip-pain', 'The painful hip', [
+      ['paeds-t-septic', 'Septic hip in a child', 'Kocher, ultrasound, aspirate, anterior washout, drain, CRP', 'paeds-septic-hip-guide'],
+      ['paeds-t-synovitis', 'Transient synovitis (irritable hip)', 'Diagnosis of exclusion, what to rule out, rest and review', 'paeds-transient-synovitis-guide']
+    ])
+  ] }
+  ,{ id: 'paeds-limb', group: 'paeds', no: '02', title: 'Limb Length', icon: 'Ruler', categories: [
+    cat('paeds-limb-measure', 'Measure, predict and treat', [
+      ['paeds-t-lld-assess', 'Leg length discrepancy: measure, predict, decide', 'Blocks, scanogram, growth rules, multiplier table, cut-offs', 'paeds-lld-assess-guide'],
+      ['paeds-t-lld-treat', 'Leg length: treatment', 'Shoe lift, epiphysiodesis, shortening, lengthening, magnetic nail', 'paeds-lld-treat-guide']
+    ])
+  ] }
 ];
 
 /** Menu order: trauma and the basics first, then the rest. Sections stay in their own number order. */
-const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8 };
+const GROUP_RANK: Record<Group, number> = { trauma: 0, arthroplasty: 1, arthroscopy: 2, sports: 3, rehab: 4, metabolic: 5, infection: 6, radiology: 7, opd: 8, paeds: 9 };
 export const CURRICULUM: CurriculumSection[] = [...RAW_CURRICULUM].sort((a, b) => GROUP_RANK[a.group] - GROUP_RANK[b.group] || a.no.localeCompare(b.no));
 
 export interface Place { section: CurriculumSection; category: CurriculumCategory; topic: CurriculumTopic; n: number }
