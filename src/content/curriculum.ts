@@ -1054,7 +1054,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('paeds-deform-core', 'Deformity, gait and neuromuscular', [
       ['paeds-t-cp', 'Cerebral palsy: tone, GMFCS, hips, contractures, surgery', 'Hip surveillance, SEMLS, equinus, crouch, spine', 'paeds-cp-guide'],
       ['paeds-t-blount', 'Bow legs, knock knees and Blount disease', 'Normal limits, Blount signs, guided growth, osteotomy, rickets', 'paeds-blount-guide'],
-      ['paeds-t-torticollis', 'Congenital muscular torticollis', 'Wry neck in the infant: stretch, helmet, other causes, rare release', 'paeds-torticollis-guide']
+      ['paeds-t-torticollis', 'Congenital muscular torticollis', 'Wry neck in the infant: stretch, helmet, other causes, rare release', 'paeds-torticollis-guide'],
+      ['paeds-t-flatfoot', 'Flatfoot in the child', 'Flexible or rigid, heel cord, tarsal coalition, when to operate', 'paeds-flatfoot-guide']
     ])
   ] }
 ];

@@ -382,3 +382,117 @@ export const paedsTorticollis = pack({
     'Ultrasound for the sternomastoid lump is not described in the books we hold.'
   ]
 });
+
+/* ------------------------------------------------------------------ FLATFOOT AND COALITION */
+export const paedsFlatfoot = pack({
+  id: 'paeds-flatfoot-guide', title: 'Flatfoot in the Child: Flexible, Rigid, Coalition', place: 'paedsDeform', updated: '2027-01-01',
+  summary: 'The child with a flat foot: when to do nothing, how to tell flexible from rigid, the tight heel cord, tarsal coalition, and the few cases that need surgery. With pictures',
+  aliases: ['flatfoot', 'flat foot', 'pes planus', 'flexible flatfoot', 'rigid flatfoot', 'pes planovalgus', 'tarsal coalition', 'calcaneonavicular coalition', 'talocalcaneal coalition', 'C-sign', 'anteater sign', 'accessory navicular', 'tight heel cord', 'Achilles contracture', 'orthotics for children', 'arch support', 'calcaneal lengthening osteotomy', 'arthroereisis', 'calcaneovalgus foot', 'vertical talus', 'congenital vertical talus', 'oblique talus', 'peroneal spastic flatfoot', 'chapta paer', 'flat feet child'],
+  badges: ['Staying Out of Trouble 2e ch. 29'],
+  basis: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 29 (Milbrandt and others)',
+  tagline: 'Flat feet are the normal shape of an infant and common in adults. Treat the symptom, not the shape: a painful, rigid or tight-heeled foot needs work-up; an asymptomatic flexible one needs reassurance and no orthotic.',
+  stats: [
+    ['23%', 'Of adults have flatfoot, usually without symptoms', 'ok', 'Staying Out of Trouble ch. 29.'],
+    ['8 to 16 years', 'Usual age when a tarsal coalition becomes painful', 'info', 'Staying Out of Trouble ch. 29.'],
+    ['20%', 'Of patients with a coalition on CT had a second coalition (tertiary centre)', 'warn', 'Staying Out of Trouble ch. 29.']
+  ],
+  look: [
+    ['Stand on toes: the hindfoot goes from valgus to varus and the arch appears in a flexible foot. Cup the heel and invert and evert it.', 'Staying Out of Trouble ch. 29.'],
+    ['Test the heel cord: ankle dorsiflexion under 10° with the knee straight and the subtalar joint neutral to slightly varus.', 'Staying Out of Trouble ch. 29.'],
+    ['Weight-bearing X-rays only; many films patients bring are not.', 'Staying Out of Trouble ch. 29.']
+  ],
+  act: [
+    ['Asymptomatic flexible flatfoot: reassure; no orthotic, no special shoes.', 'Staying Out of Trouble ch. 29.'],
+    ['Painful flexible flatfoot: soft off-the-shelf insert first; Achilles stretching twice daily if tight.', 'Staying Out of Trouble ch. 29.'],
+    ['Rigid or painful stiff foot: suspect coalition; oblique view, CT, MRI.', 'Staying Out of Trouble ch. 29.']
+  ],
+  flags: [
+    ['Rigid flatfoot with a neuromuscular, inflammatory, infective or connective-tissue cause needs that diagnosis first.', 'Staying Out of Trouble ch. 29.'],
+    ['Avoid triple arthrodesis and subtalar arthroereisis implants in a child.', 'Staying Out of Trouble ch. 29.']
+  ],
+  numbers: ['Heel cord test: at least 10° ankle dorsiflexion expected', 'Coalition pain starts between 8 and 16 years', 'C-sign present in only 40% of coalitions in one series of 48 patients'],
+  key: [
+    ['Regardless of the form of the foot, altered function (pain, sores, difficult shoe wear) dictates treatment.', 'Staying Out of Trouble ch. 29.'],
+    ['Corrective shoes and inserts do not change the course of flexible flatfoot in children.', 'Staying Out of Trouble ch. 29.'],
+    ['Rigidity does not predict need for treatment: many rigid flatfeet are painless.', 'Staying Out of Trouble ch. 29.']
+  ],
+  glance: [
+    cards('Sort the flat foot', ['Footprints', 'Flexible, no pain', 'Normal variant. Reassure, no orthotic.', 'ok'], ['Ruler', 'Tight heel cord or accessory navicular', 'Stretch, soft insert, then reassess.', 'info'], ['Siren', 'Rigid or painful', 'Coalition, vertical talus, neuromuscular or inflammatory cause.', 'warn']),
+    sequence('Flat foot, in order', 'Stand, toe-rise, cup the heel', 'Heel cord test', 'Weight-bearing X-rays', 'Rigid: oblique view, CT, MRI', 'Treat symptoms; surgery last'),
+    dodont(['Reassure the family about a painless flexible foot', 'Test the heel cord in every painful flatfoot', 'Get weight-bearing films'], ['Prescribe a hard custom orthotic for a painless flexible foot', 'Use a subtalar arthroereisis implant', 'Fuse the subtalar joints as a first resort'])
+  ],
+  mistakes: [
+    ['Treating an asymptomatic flexible foot', 'Shoes and inserts do not change the natural course and the child gets self-esteem problems.', 'Reassure; treat only pain, sores or poor shoe fit (Staying Out of Trouble ch. 29).'],
+    ['Missing the tight heel cord', 'It can cause medial midfoot pain and is easily overlooked.', 'Test dorsiflexion with the knee extended and the subtalar neutral to varus; stretch twice daily (Staying Out of Trouble ch. 29).'],
+    ['Calling a rigid painful foot "just flat"', 'A tarsal coalition or other cause can hide on plain films.', 'Look at subtalar motion; get an oblique view, CT and, if negative, MRI (Staying Out of Trouble ch. 29).']
+  ],
+  from: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 29 (Milbrandt and others).',
+  parts: [
+    { id: 'flexible', title: 'Flexible flatfoot: assess and reassure', refs: ['sootp-ch29'], blocks: [
+      facts(
+        ['Flatfoot is the normal foot shape of infants: excess fat plus true valgus of bones and joints. The arch becomes pronounced as the fat goes. Present in 23% of adults and usually asymptomatic.', 'Staying Out of Trouble ch. 29.'],
+        ['Key predictor of symptoms: hindfoot motion. Stiff flatfeet tend to be more symptomatic. Causes of rigid flatfoot: tarsal coalition, vertical talus, neuromuscular condition, inflammatory arthritis, infection, connective tissue disorders such as arthrogryposis.', 'Staying Out of Trouble ch. 29.'],
+        ['Test: stand on the toes; a flexible hindfoot moves valgus to varus and the arch appears. Or cup the heel and shift it from side to side.', 'Staying Out of Trouble ch. 29.'],
+        ['Tell the family it is a normal variation; flexible flatfeet were not a source of disability in military recruits or shop workers. Corrective shoes or inserts do not change the course and shoe modification in childhood has been linked to lower self-esteem in adult life.', 'Staying Out of Trouble ch. 29.'],
+        ['Painful flexible flatfoot: treat by symptoms, not by flexible or rigid. Over-the-counter soft inserts often help diffuse aching; custom inserts if that fails. Podiatrist orthotics tend to be hard and painful. No evidence that one shoe type helps foot development: choose what is comfortable.', 'Staying Out of Trouble ch. 29.'],
+        ['Painful flexible flatfoot may have an accessory navicular or a tight heel cord. Test the heel cord with the knee extended and the subtalar joint neutral to slightly varus: under 10° dorsiflexion and medial midfoot pain means treat. Start twice-daily Achilles stretching in neutral alignment with the knee extended.', 'Staying Out of Trouble ch. 29.']
+      ),
+      quickFig('paeds-flatfoot-flexible-toestand', 'Flexible flatfoot: very flat foot standing (A); the arch appears on tiptoe (B).', S(29, '13')),
+      fig('paeds-flatfoot-hindfoot-toes', 'Toe-stand test: hindfoot valgus (A) goes to varus on tiptoe (B), proving the hindfoot is mobile.', S(29, '15')),
+      fig('paeds-flatfoot-heel-cup', 'Hindfoot mobility: cup the heel and shift it into inversion and eversion.', S(29, '16')),
+      fig('paeds-flatfoot-weightbearing-xray', 'Non-weight-bearing AP looks reasonable (A); weight-bearing view moments later shows medial subluxation of the talar head (B).', S(29, '17'))
+    ] },
+    { id: 'coalition', title: 'Rigid foot: tarsal coalition', refs: ['sootp-ch29'], blocks: [
+      facts(
+        ['Common cause of foot pain in older children and adolescents, and of recurrent ankle sprains. Suspect it from reduced subtalar motion and inability to invert the hindfoot; many have a rigid heel valgus and tight peroneal tendons.', 'Staying Out of Trouble ch. 29.'],
+        ['Radiographs: AP and lateral give clues only. Oblique view is usually diagnostic of a calcaneonavicular coalition (elongated anterior process, the anteater sign). Harris view sometimes shows a talocalcaneal coalition; CT is the most reliable. C-sign on the lateral: present in 40% of coalitions in one series, so its absence does not rule one out. A dorsal talar head spur suggests a subtalar coalition.', 'Staying Out of Trouble ch. 29.'],
+        ['CT every foot with a calcaneonavicular coalition on plain films: a second coalition was found in 20% at one tertiary centre.', 'Staying Out of Trouble ch. 29.'],
+        ['Older child with lateral sinus tarsi pain and reduced hindfoot motion but no bone coalition on X-ray and CT: MRI for a thickened fibrous calcaneonavicular band or T2 oedema; a diagnostic local anaesthetic injection helps.', 'Staying Out of Trouble ch. 29.'],
+        ['Most coalitions are asymptomatic; treating one that is not painful is a pitfall. A few weeks in a cast or boot may get a child through a painful spell but in most painful cases pain returns and surgery follows.', 'Staying Out of Trouble ch. 29.'],
+        ['Surgery: resect the bridge (bone or fibrous tissue) and interpose material; make the plantar resection adequate in calcaneonavicular coalition or pain recurs early (Milbrandt). Remove enough bone in talocalcaneal coalition to see normal cartilage at the edges, with free heel inversion. Count the coalitions. Very large coalitions with hindfoot malalignment may need a calcaneal sliding or lengthening osteotomy. Warn the family that pain relief is not guaranteed.', 'Staying Out of Trouble ch. 29.']
+      ),
+      fig('paeds-coalition-inversion', 'A patient with bilateral coalitions (right, blue trousers) cannot invert his feet; the volunteer (left) can.', S(29, '18')),
+      fig('paeds-coalition-anteater', 'Calcaneonavicular coalition: the elongated anterior process (anteater sign) on the lateral; the oblique view is conclusive.', S(29, '19')),
+      fig('paeds-coalition-csign-talar-beak', 'Talocalcaneal coalition: talar beaking and the C-sign on a plain lateral.', S(29, '20')),
+      fig('paeds-coalition-talar-spur', 'Subtalar coalition: faint C-sign and a traction spur off the talar head from extra motion at the Chopart joints.', S(29, '21')),
+      fig('paeds-coalition-mri-band', 'MRI (A), diagnostic injection (B), exposure (C) and fluoroscopy after resection (D) of a thickened calcaneonavicular band in an 11-year-old.', S(29, '22'))
+    ] },
+    { id: 'surgery', title: 'When surgery is on the table', refs: ['sootp-ch29'], blocks: [
+      facts(
+        ['Surgery for flatfoot is a last resort.', 'Staying Out of Trouble ch. 29.'],
+        ['Take weight-bearing films.', 'Staying Out of Trouble ch. 29.'],
+        ['Fusions lead to adjacent-joint degeneration. Avoid triple arthrodesis; extra-articular osteotomies and soft-tissue plications or lengthenings manage most painful flatfeet. Calcaneal lengthening osteotomy relieves pain and keeps subtalar motion. Consider selective talonavicular fusion in connective-tissue and spastic disorders.', 'Staying Out of Trouble ch. 29.'],
+        ['Avoid subtalar arthroereisis implants: the authors have seen disasters, mainly more pain.', 'Staying Out of Trouble ch. 29.'],
+        ['Compensatory forefoot supination balances the hindfoot valgus; correcting the hindfoot may uncover a supinated forefoot needing a midfoot osteotomy.', 'Staying Out of Trouble ch. 29.'],
+        ['Calcaneal lengthening: pin the calcaneocuboid joint before distracting to stop dorsal cuboid subluxation; lengthen peroneus brevis and release the abductor digiti minimi aponeurosis but never lengthen peroneus longus; plicate the talonavicular capsule and tibialis posterior; watch the sinus tarsi skin; a heel cord lengthening or gastrocnemius recession is needed in nearly all.', 'Staying Out of Trouble ch. 29.']
+      ),
+      fig('paeds-flatfoot-marfan-failure', 'A Marfan patient whose lateral column lengthening with soft-tissue plication failed; a limited talonavicular fusion may have worked better.', S(29, '14'))
+    ] },
+    { id: 'newborn', title: 'The flat foot of the newborn', refs: ['sootp-ch29'], blocks: [
+      facts(
+        ['Positional calcaneovalgus is very common in newborns and can look striking, even with the dorsum touching the leg; spontaneous correction is the rule. Stretching mostly reassures the parents. An apparent calcaneovalgus foot may be posteromedial bowing of the tibia, which usually corrects but can leave a 3 to 6 cm leg length difference at maturity.', 'Staying Out of Trouble ch. 29.'],
+        ['Congenital vertical talus is a fixed dorsal dislocation of the navicular on the talus, with a rocker-bottom foot and a tight Achilles. Confirm on a plantar-flexion lateral that the talus axis passes plantar to the first metatarsal axis. About half have an associated diagnosis (genetics and neurology review). Treat by the Dobbs method. An oblique talus lies between flatfoot and vertical talus and may respond to stretching and heel cord tenotomy.', 'Staying Out of Trouble ch. 29.']
+      ),
+      fig('paeds-flatfoot-calcaneovalgus', 'Calcaneovalgus foot in a newborn: the dorsum may touch the leg.', S(29, '7')),
+      fig('paeds-flatfoot-vertical-talus', 'Vertical talus: rocker-bottom medial prominence (A); lateral radiograph in neutral (B) and forced plantar flexion (C).', S(29, '8')),
+      fig('paeds-flatfoot-vt-axes', 'Vertical talus: talus and first metatarsal axes nearly parallel in plantar flexion, but the metatarsal is translated dorsally.', S(29, '9')),
+      link('/topic/paeds-blount-guide', 'Posteromedial tibial bowing: see the bow legs page')
+    ] },
+    { id: 'which', title: 'Which one, and when', refs: ['sootp-ch29'], blocks: [
+      ifthen('Which one, and when', [
+        ['Flexible, painless', 'Reassure; no orthotic', 'Staying Out of Trouble ch. 29.'],
+        ['Flexible, painful, heel cord tight', 'Stretch twice daily; soft insert', 'Staying Out of Trouble ch. 29.'],
+        ['Rigid or lateral sinus tarsi pain', 'Oblique view, CT, MRI; cast or boot for a painful spell', 'Staying Out of Trouble ch. 29.'],
+        ['Painful coalition, failed rest', 'Resection with interposition', 'Staying Out of Trouble ch. 29.'],
+        ['Painful flexible flatfoot, failed conservative care', 'Calcaneal lengthening or sliding osteotomy with cord lengthening', 'Staying Out of Trouble ch. 29.'],
+        ['Newborn rocker-bottom foot', 'Plantar-flexion lateral to confirm vertical talus; Dobbs method', 'Staying Out of Trouble ch. 29.']
+      ], 'Staying Out of Trouble ch. 29. The steps are the authors’ practice, not a rule.')
+    ] }
+  ],
+  refs: ['sootp-ch29'],
+  verify: [
+    'Only Staying Out of Trouble ch. 29 is used. Apley ch. 21 and Essential Orthopedics ch. 29 were not read for flatfoot in this page.',
+    'The Dobbs method for vertical talus is named in the book but not described here; no technique or cast schedule is given.',
+    'The 20% second-coalition and 40% C-sign figures come from single series the book quotes.'
+  ]
+});
