@@ -334,57 +334,27 @@ export const opdChildHip = pack({
   refs: ['sootp-2e', 'apley10-ch19'],
   verify: [
     'Everything here is from one source, written as practical pearls. It gives no full classification tables, Kocher criteria or treatment algorithm for septic arthritis.',
-    'The archived DDH, limping child and clubfoot topics remain in the archive.',
+    'This is a sorter; the full details are on the linked pages.',
     'The unstable SCFE timing (1 to 7 day danger window) is stated by the book as unsettled.'
   ],
   parts: [
-    { id: 'ddh', title: 'DDH in the infant', refs: ['sootp-2e', 'apley10-ch19'], blocks: [
+    { id: 'pages', title: 'Go to the full page', refs: ['sootp-2e'], blocks: [
       quickFig('paeds-scfe-klein', 'Klein line on the AP pelvis of a child with SCFE: the line along the superior neck cuts less epiphysis on the slipped (left) side.', SOOTP('25-4')),
-      p('DDH affects 1% to 3% of newborns and covers a wide range from lax or dysplastic hips to fixed dislocation. Most cases have no risk factors, and most infants with risk factors do not have DDH. Risk factors: breech, family history, torticollis (Staying Out of Trouble ch. 24).'),
-      fig('apley-19-1-2-barlow-ortolani', 'Barlow (left) and Ortolani (right) manoeuvres.', APLEY('19.1 and 19.2', '531')),
-      facts(
-        ['Do Ortolani and Barlow gently and repeat. If blood leaves your fingertips you are squeezing too hard.', 'Staying Out of Trouble ch. 24.'],
-        ['They will not find a fixed dislocation. Look for asymmetric abduction and a Galeazzi sign. In bilateral dislocation the exam can look normal.', 'Staying Out of Trouble ch. 24.'],
-        ['Ultrasound under 6 months (head ossifies 4 to 7 months); AP pelvis after 6 months. Plain films of infants can mislead.', 'Staying Out of Trouble ch. 24.'],
-        ['Pavlik harness is first line to 6 months. Confirm reduction within 1 to 3 weeks; if the hip cannot be reduced, stop and try an Ilfeld brace.', 'Staying Out of Trouble ch. 24.'],
-        ['Avoid abduction over 55° in a spica: AVN risk. Confirm closed reduction by MRI, open reduction by CT.', 'Staying Out of Trouble ch. 24.']
-      ),
-      fig('apley-19-4-ddh-ultrasound', 'Coronal ultrasound of a moderately dysplastic right hip, alpha angle 53°.', APLEY('19.4', '533'))
-    ] },
-    { id: 'perthes', title: 'Perthes and SCFE', refs: ['sootp-2e'], blocks: [
-      table('Perthes against SCFE', ['', 'Perthes', 'SCFE'], [
-        ['Typical age', '4 to 8 years (range under 2 to skeletal maturity)', 'Early adolescent; about 80% in the growth spurt, around 12 (girls) and 13.5 (boys)'],
-        ['Presentation', 'Subtle; mistaken for transient synovitis', 'Hip, groin or thigh pain, often for a long time; may be knee pain only'],
-        ['First X-ray', 'AP and frog lateral at the first visit', 'AP: widened physis, break in Klein line, lower epiphyseal height. Lateral if possible'],
-        ['Bilateral', 'Symmetric bilateral: think of multiple epiphyseal dysplasia', 'About 25% at presentation. 95% bilateral in renal failure'],
-        ['Act', 'Focus on age 8 and over and Herring B or B/C. Over 60% do well untreated', 'Admit and fix; unstable (cannot walk, log-roll pain) is urgent']
-      ], 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 25.'),
-      facts(
-        ['SCFE screw: 7 mm or bigger, in the centre of the head on every view, perpendicular to the physis, about 5 mm short of subchondral bone. Miss inferior to the centre, never posterosuperior.', 'Staying Out of Trouble ch. 25.'],
-        ['Persistent hip pain more than 2 weeks after fixation is a red flag.', 'Staying Out of Trouble ch. 25.'],
-        ['Once the triradiate cartilage is closed there is only a 4% chance of contralateral slip.', 'Staying Out of Trouble ch. 3.'],
-        ['Unstable SCFE is 5% to 10% of slips. Treat urgently with a gentle unforced reduction, decompress the haematoma, stable fixation, and counsel the family about AVN.', 'Staying Out of Trouble ch. 25.']
-      )
-    ] },
-    { id: 'septic', title: 'Septic arthritis of the hip', refs: ['sootp-2e'], blocks: [
-      facts(
-        ['Child will not bear weight and has pain on log-rolling. CRP is usually up even early.', 'Staying Out of Trouble ch. 25.'],
-        ['Use CRP, not ESR, in an early presentation. Aspirate every hip suspected of septic arthritis.', 'Staying Out of Trouble ch. 25.'],
-        ['Very early on, effusion may be small, CRP low but rising and ultrasound unimpressive: admit, repeat exams, labs and ultrasound.', 'Staying Out of Trouble ch. 25.'],
-        ['After washout, bed rest until the drain is out. CRP that does not fall in the first week: look for a psoas abscess or osteomyelitis.', 'Staying Out of Trouble ch. 25.'],
-        ['A septic neonate: prove there is not a second septic hip or another joint.', 'Staying Out of Trouble ch. 25.']
-      ),
-      warn('A hot, irritable hip that will not bear weight is septic until aspirated.'),
-      link('/topic/inf-paeds-sa-guide', 'Septic arthritis'),
-      link('/topic/rad-sufe-guide', 'Klein line and Southwick angle')
+      p('This page is the quick sorter by age. Each hip problem has its own full page with the figures, steps and mistakes, so nothing is repeated here.'),
+      link('/topic/paeds-ddh-guide', 'DDH: the infant hip, ultrasound, Pavlik, closed and open reduction'),
+      link('/topic/paeds-perthes-guide', 'Perthes disease: stages, Herring groups, treatment'),
+      link('/topic/paeds-scfe-guide', 'SCFE: stable and unstable slips, pinning'),
+      link('/topic/paeds-coxa-vara-guide', 'Coxa vara'),
+      link('/topic/paeds-septic-hip-guide', 'Septic hip against transient synovitis: the hot hip'),
+      link('/topic/paeds-transient-synovitis-guide', 'Transient synovitis')
     ] },
     { id: 'choose', title: 'Which one, and when', refs: ['sootp-2e'], blocks: [
       ifthen('By age and picture', [
-        ['Infant, risk factor or abnormal exam', 'Ultrasound (under 6 months); do not rely on a plain film', 'Staying Out of Trouble ch. 24.'],
-        ['Infant with DDH on ultrasound', 'Pavlik harness; check reduction at 1 to 3 weeks; Ilfeld if not reduced', 'Staying Out of Trouble ch. 24.'],
-        ['Child 4 to 8, hip or thigh pain, limp', 'AP and frog lateral at the first visit; think of Perthes', 'Staying Out of Trouble ch. 25.'],
-        ['Adolescent, groin, thigh or knee pain', 'Examine the hip; AP and lateral; think of SCFE', 'Staying Out of Trouble ch. 25.'],
-        ['Fever, cannot bear weight, high CRP', 'Aspirate; treat as septic until proved otherwise', 'Staying Out of Trouble ch. 25.']
+        ['Infant, risk factor or abnormal exam', 'DDH page: ultrasound under 6 months, not a plain film', 'Staying Out of Trouble ch. 24.'],
+        ['Child 4 to 8, hip or thigh pain, limp', 'Perthes page; AP and frog lateral at the first visit', 'Staying Out of Trouble ch. 25.'],
+        ['Adolescent, groin, thigh or knee pain', 'SCFE page; examine the hip, AP and lateral', 'Staying Out of Trouble ch. 25.'],
+        ['Fever, cannot bear weight, high CRP', 'Septic hip page; aspirate until proved otherwise', 'Staying Out of Trouble ch. 25.'],
+        ['Hip pain, afebrile, well child', 'Transient synovitis page; exclude septic with the Kocher tool', 'Staying Out of Trouble ch. 25.']
       ])
     ] }
   ]
