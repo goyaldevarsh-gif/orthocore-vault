@@ -227,6 +227,7 @@ export const traumaExfixSteps = pack({
       )
     ], more: [
       fig('imp-xf-safe-femur', 'Safe zones for pins in the femur, with the cross-sections at two levels.', XF('3.3.3-2a', '257')),
+      fig('imp-xf-child-physis', 'In a child the growth plate is about 4 mm thick. Insert Schanz screws by hand about 1 to 2 cm from it in the metaphysis, so the plate does not overheat. In the epiphysis, fine wires and Schanz screws can go in by hand without harming the plate.', AOP3_FIG('chapter 4.4 (Paediatric fractures; Slongo T, Hunter J)', '4.4-4', '393')),
       link('/topic/trauma-tibial-shaft-guide', 'Tibial shaft')
     ] },
     { id: 'frame', title: 'Build the frame: stiffness and types', refs: ['aop3-3-3-3'], blocks: [

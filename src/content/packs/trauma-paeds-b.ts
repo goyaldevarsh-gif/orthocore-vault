@@ -1,4 +1,4 @@
-import { KOVAL_CH, MCRAE_FIG, RWC9_CH } from '../courtesy';
+import { AOP3_FIG, KOVAL_CH, MCRAE_FIG, RWC9_CH } from '../courtesy';
 import { cards, dodont, facts, fig, ifthen, link, pack, quickFig, sequence, table, warn } from './kit';
 
 const U = (fig: string, page: string) => MCRAE_FIG(24, 'Upper limb paediatric trauma', fig, page);
@@ -349,6 +349,17 @@ export const traumaPaedsFemur = pack({
       fig('tr-pd-femmal', 'Malunion. A, Valgus malunion of a mid-shaft femoral fracture in a 3-year-old treated in traction. B, One year later, remodelling has occurred.', L('25.12', '607')),
       link('/topic/trauma-femoral-shaft-guide', 'Adult femoral shaft'),
       link('/topic/trauma-paeds-principles-guide', 'Child fracture principles and abuse')
+    ] },
+    { id: 'endcaps', title: 'End caps: a second opinion from AO', refs: ['aop3-4-4'], blocks: [
+      quickFig('imp-esin-endcaps', 'Titanium elastic nails with end caps. (a, b) Self-tapping end cap and its adapter. (c) End caps in a model: only the distal part of the thread has bone contact. (d to h) Long spiral femoral fracture nailed with elastic nails plus end caps, healed.', AOP3_FIG('chapter 4.4 (Paediatric fractures; Slongo T, Hunter J)', '4.4-3a–h', '393')),
+      facts(
+        ['Elastic stable intramedullary nailing (ESIN) with the titanium elastic nail is the standard for diaphyseal fractures in children up to 50 or 60 kg, from about 3 to 4 years to puberty.', 'AO Principles ch. 4.4, section 6.5.'],
+        ['End caps extend the indication to more complex fractures and older, heavier children, and add axial stability so the fracture does not collapse. Transverse fractures are a contraindication for end caps.', 'AO Principles ch. 4.4, sections 6.5 and 7.3.2.'],
+        ['Around puberty or above about 12 to 13 years, the narrow canal limits ESIN. For transverse, oblique and multifragmentary fractures the adolescent lateral femoral nail with a strictly lateral trochanteric entry is the implant of choice. If the adolescent is too heavy for elastic nails, plate, preferably by the minimally invasive method.', 'AO Principles ch. 4.4, section 7.3.2.'],
+        ['Classic antegrade nailing from the piriform fossa, and adult proximal femoral nails, must not be used in a growing child: avascular necrosis of the femoral head.', 'AO Principles ch. 4.4, section 7.3.2.'],
+        ['Elastic nails in the forearm are removed at 6 months. Remove elastic nails only after full consolidation and recorticalisation. Refracture is a known problem, especially with external fixation.', 'AO Principles ch. 4.4, section 6.5.']
+      ),
+      link('/topic/trauma-nail-technique-guide', 'Nailing tools and checks (adult)')
     ] },
     { id: 'rockwood', title: 'Cross-check: Rockwood and Wilkins children 9e', refs: ['rwc9-ch24', 'koval-hof6'], blocks: [
       table('Rockwood and Wilkins against this page', ['Point', 'Rockwood and Wilkins children 9e', 'This page (McRae)'], [
