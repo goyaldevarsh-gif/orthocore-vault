@@ -24,7 +24,7 @@ export const scopyShoulderAnatomy = pack({
   act: [
     ['In the subacromial space, find the coracoacromial ligament first. It is your landmark.', 'DeLee ch. 42. It runs from the front-underside of the acromion to the coracoid.'],
     ['Keep deltoid splits short. Do not split the deltoid far below the acromion.', 'DeLee ch. 42. The axillary nerve lies about 5 cm down and nearer with the arm abducted.'],
-    ['Stay on bone at the back of the glenoid when drilling or passing screws.', 'DeLee ch. 42. The suprascapular nerve is 1.5 cm from the posterior rim.']
+    ['Stay on bone at the back of the glenoid when drilling or passing screws.', 'DeLee ch. 42. The suprascapular nerve is 1.5 cm medial to the posterior rim.']
   ],
   flags: [
     ['Cutting the coracoacromial ligament in a massive cuff tear can let the head escape forwards and upwards.', 'DeLee ch. 42.'],
@@ -33,12 +33,12 @@ export const scopyShoulderAnatomy = pack({
   ],
   numbers: ['Glenoid: 39 mm tall, about 29 mm wide in the lower half (DeLee ch. 42).', 'Glenoid tilt about 5° upward; retroversion 1–3° on average (range 14° anteversion to 12° retroversion).', 'Cuff comes closest to the acromion at 60–120° of elevation.'],
   key: [
-    ['The glenoid is a small, shallow, pear-shaped dish. The labrum deepens it. Bone loss in the lower front part is the key problem in instability.', 'DeLee ch. 42.'],
+    ['The glenoid is a small, shallow, pear-shaped dish. The labrum deepens it. Bone loss in the lower anterior part is the key problem in instability.', 'DeLee ch. 42.'],
     ['The coracoacromial arch (acromion, ligament and coracoid) is the roof over the cuff. The bursa lies under it.', 'DeLee ch. 42.'],
     ['Three nerves are at risk in surgery: suprascapular (behind), axillary (below), musculocutaneous (front, in the conjoined tendon).', 'DeLee ch. 42.']
   ],
   glance: [
-    cards('Where the danger is', ['Zap', 'Suprascapular nerve', '1.5 cm behind the glenoid rim', 'danger'], ['Zap', 'Axillary nerve', '5 cm below the acromion', 'warn'], ['Zap', 'Musculocutaneous nerve', 'Near the coracoid tip', 'warn'], ['Anchor', 'Coracoid', 'Landmark and bone-block donor', 'info']),
+    cards('Where the danger is', ['Zap', 'Suprascapular nerve', '1.5 cm medial to the posterior glenoid rim', 'danger'], ['Zap', 'Axillary nerve', '5 cm below the acromion', 'warn'], ['Zap', 'Musculocutaneous nerve', 'Near the coracoid tip', 'warn'], ['Anchor', 'Coracoid', 'Landmark and bone-block donor', 'info']),
     sequence('Landmarks in the scope, from bone to soft tissue', 'Glenoid and bare spot', 'Coracoid, in front', 'Acromion, above', 'Coracoacromial ligament', 'Bursa and cuff'),
     dodont(['Compare both sides before you judge a shape', 'Learn the notch and ligament by sight'], ['Split the deltoid far down', 'Drill blind behind the glenoid'])
   ],
@@ -94,7 +94,7 @@ export const scopyShoulderAnatomy = pack({
         ['The cuff comes closest to the underside of the acromion between 60° and 120° of elevation. That is where it can rub.', 'DeLee ch. 42.']
       ),
       table('The coracoid', ['Fact', 'Value'], [
-        ['Tip to the front edge of the coracoclavicular ligament', '22–28 mm'],
+        ['Tip to the anterior edge of the coracoclavicular ligament', '22–28 mm'],
         ['Width / thickness', 'About 15.9 mm / 10.4 mm'],
         ['What attaches', 'Short head of biceps and coracobrachialis (conjoined tendon), pectoralis minor, coracoacromial and coracoclavicular ligaments'],
         ['Use in surgery', 'Can be moved to the front of the glenoid as a bone block']
@@ -180,7 +180,7 @@ export const scopyCuffBicepsAnatomy = pack({
   ],
   parts: [
     { id: 'cuff', title: 'The four cuff muscles', blocks: [
-      quickFig('scopy-sh-dl42_8', 'The cuff: left, the front view shows the subscapularis; right, the back view shows the infraspinatus and teres minor; the supraspinatus lies in its fossa above the spine.', D42('42-8', '442')),
+      quickFig('scopy-sh-dl42_8', 'The cuff: left, the anterior view shows the subscapularis; right, the back view shows the infraspinatus and teres minor; the supraspinatus lies in its fossa above the spine.', D42('42-8', '442')),
       table('Cuff muscles', ['Muscle', 'From', 'To', 'Action', 'Nerve'], [
         ['Supraspinatus', 'Supraspinatus fossa', 'Top of greater tuberosity', 'Abduction (50% in scapular plane)', 'Suprascapular'],
         ['Infraspinatus', 'Infraspinatus fossa', 'Back of greater tuberosity', 'External rotation (70%), also 45% of abduction; works best at low elevation', 'Suprascapular (via spinoglenoid notch)'],
@@ -299,7 +299,7 @@ export const scopyShoulderStability = pack({
         ['The biceps starts from the top of the labrum.', 'DeLee ch. 42.'],
         ['Capsule: 1.3–4.5 mm thick. Thickest in the front-lower part (front band of the IGHL). Thinnest in the rotator interval and behind.', 'DeLee ch. 42.'],
         ['Receptor nerve endings (Ruffini and Pacinian) lie in the ligaments and tell the muscles to protect the shoulder.', 'DeLee ch. 42.'],
-        ['A tight back capsule in throwers loses internal rotation and pushes the head back and up when the arm is cocked.', 'DeLee ch. 42.']
+        ['A tight posterior capsule in throwers loses internal rotation and pushes the head back and up when the arm is cocked.', 'DeLee ch. 42.']
       )
     ] },
     { id: 'motion', title: 'How the shoulder moves', blocks: [
@@ -343,7 +343,7 @@ export const scopyShoulderPain = pack({
     ['Night pain', 'Goes with cuff disease and adhesive capsulitis', 'warn', 'DeLee ch. 43.']
   ],
   look: [
-    ['Shirt off, both sides, front and back: wasting, asymmetry, old clavicle fracture, skin.', 'DeLee ch. 43. Wasting suggests a nerve problem.'],
+    ['Shirt off, both sides, anterior and posterior: wasting, asymmetry, old clavicle fracture, skin.', 'DeLee ch. 43. Wasting suggests a nerve problem.'],
     ['Scapula at rest and in forward flexion: winging or dyskinesis.', 'DeLee ch. 43.']
   ],
   act: [
@@ -369,7 +369,7 @@ export const scopyShoulderPain = pack({
   ],
   mistakes: [
     ['Starting with special tests', 'A test without a history is hard to read, and many have low specificity.', 'Take the history first and use tests to answer a question.'],
-    ['Missing the neck', 'Nerve root pain, pain near the back of the neck and finger numbness can look like a shoulder problem.', 'Ask about numbness, neck pain and shooting pains and examine the neck when in doubt.'],
+    ['Missing the neck', 'Nerve root pain, pain near the posterior neck and finger numbness can look like a shoulder problem.', 'Ask about numbness, neck pain and shooting pains and examine the neck when in doubt.'],
     ['Examining one shoulder only', 'Normal motion, laxity and wasting vary from person to person.', 'Always compare with the other side.']
   ],
   from: 'Matzkin EG, Hampton DM, Gill TA, Shoulder Diagnosis and Decision Making. In: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter 43.',
@@ -414,7 +414,7 @@ export const scopyShoulderPain = pack({
     ] },
     { id: 'examine', title: 'Look, feel, move', blocks: [
       facts(
-        ['Inspect with the shirt off, front and back. Look for asymmetry, old clavicle fracture, skin change, and wasting of deltoid, supraspinatus, infraspinatus or teres minor.', 'DeLee ch. 43.'],
+        ['Inspect with the shirt off, anterior and posterior. Look for asymmetry, old clavicle fracture, skin change, and wasting of deltoid, supraspinatus, infraspinatus or teres minor.', 'DeLee ch. 43.'],
         ['Wasting suggests a nerve cause.', 'DeLee ch. 43.'],
         ['Feel: AC joint tenderness, biceps groove tenderness, back muscle spasm (may be neck).', 'DeLee ch. 43.'],
         ['Move: forward flexion, external rotation at the side, internal rotation up the back, abduction, and rotations at 90°. Active and passive, both sides.', 'DeLee ch. 43.'],
