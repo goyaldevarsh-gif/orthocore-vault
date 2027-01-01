@@ -14,7 +14,7 @@ export const bloodManagement = pack({
     ['3 to 4', 'patients treated to save one transfusion', 'info', 'Very few drugs are that good. To cause one clot, 983 high-risk patients would have to be treated.'],
     ['Hb 8 g/dL', 'Think of transfusion after joint surgery', 'warn', 'AABB 2023. In other stable patients 7. The number starts the thinking. The patient decides.']
   ],
-  look: ['Hb at the first visit, not the evening before.', 'Drugs that thin the blood.', 'Pale, dizzy, fast pulse? Or only a low number?'],
+  look: [['Hb at the first visit, not the evening before.', 'Correcting anaemia takes weeks: iron needs 4 to 6 weeks to lift Hb. The night before, the only choice left is transfusion.'], ['Drugs that thin the blood.', 'Aspirin, clopidogrel, warfarin and the newer thinners each have their own stopping time. Miss one and the surgery bleeds more. Our reasoning.'], ['Pale, dizzy, fast pulse? Or only a low number?', 'The pulse and the symptoms show how well the body copes. The number alone does not. This is why the guideline treats the patient and not the figure.']],
   act: [
     ['Tranexamic acid to every patient without a clear reason against it.', 'By vein, by mouth or into the joint: all three work about equally well.'],
     ['One unit, then look again.', 'Two units by habit double the risk and rarely the benefit.']
@@ -23,7 +23,7 @@ export const bloodManagement = pack({
     ['Falling pressure with a dry dressing: the blood is inside.', 'Thigh and pelvis can hide litres. Feel the thigh and think of a vessel.'],
     ['Fresh clot in leg or lung, history of fits, bad kidneys: talk before you give tranexamic acid.', 'It leaves through the kidney. High levels can cause fits.']
   ],
-  numbers: ['By mouth: 2 g about 2 hours before.', 'Into the joint: 1.5 to 3 g in the trials.'],
+  numbers: [['By mouth: 2 g about 2 hours before.', 'The tablet takes time to be absorbed, so the level peaks when the incision is made. Our reasoning from how oral drugs work.'], ['Into the joint: 1.5 to 3 g in the trials.', 'Put into the wound, it acts where the bleeding is and little enters the blood. That is why it is tried in patients with clot risk.']],
   key: [
     ['Tranexamic acid does not make clots. It keeps clots from being dissolved.', 'So it stops the ooze, and does not start a thrombosis by itself.'],
     ['Transfusion raises infection risk.', 'Donor blood calms the immune system of the patient. The PJI book lists it as a risk you can avoid.'],
@@ -53,10 +53,10 @@ export const bloodManagement = pack({
     { id: 'before', title: 'Before: fill the tank', refs: ['wainwright-2020-eras', 'parvizi-pji-2014'], blocks: [
       p('A car with a half empty tank stops on the same road that a full car finishes. Hb is the tank.'),
       ifthen('Hb is low in the clinic', [
-        ['Small pale red cells, low ferritin', 'Iron. By vein if time is short or tablets fail'],
-        ['Man, or woman after menopause, low iron', 'Ask where the blood goes. Stomach and bowel'],
-        ['Normal iron, long illness', 'Kidney, inflammation. Physician'],
-        ['Low B12 or folate', 'Replace it']
+        ['Small pale red cells, low ferritin', 'Iron. By vein if time is short or tablets fail', 'Small pale cells with empty stores mean the body lacks iron to make haemoglobin. Tablets are slow and upset the stomach, so by vein works within the weeks you have.'],
+        ['Man, or woman after menopause, low iron', 'Ask where the blood goes. Stomach and bowel', 'These patients have no monthly loss, so iron lack means a hidden bleed. A bowel cancer can present this way, so treating with iron alone hides it.'],
+        ['Normal iron, long illness', 'Kidney, inflammation. Physician', 'Chronic disease lowers Hb by blocking iron use and erythropoietin, so iron does not fix it. The cause needs a physician.'],
+        ['Low B12 or folate', 'Replace it', 'Red cells cannot divide without them. Replacing them treats the cause, and it is cheap and quick.']
       ], 'General teaching. ERAS 2020 asks to find, examine and correct anaemia.'),
       rec('ERAS Society 2020', 'Anaemia should be actively identified, investigated and corrected before surgery.', 'wainwright-2020-eras', 'Strong'),
       link('/tools/allowable-blood-loss', 'Allowable blood loss'), link('/topic/preop-evaluation-guide', 'Which blood thinner to stop')
@@ -93,16 +93,16 @@ export const bloodManagement = pack({
       p('Same Hb of 7.8, two patients. One walks and jokes. One has chest pain. Only one needs blood.'),
       rec('AABB 2023', 'Stable adults in hospital: transfuse only below 7 g/dL. For orthopaedic surgery or heart disease you may use 8.', 'aabb-2023', 'Strong'),
       ifthen('Hb the next morning', [
-        ['Above 8, feels well', 'Eat, walk, iron'],
-        ['Around 8, dizzy or fast pulse', 'Fluid first. Then think of one unit'],
-        ['Below 8 with heart disease or chest pain', 'One unit, then examine and measure again'],
+        ['Above 8, feels well', 'Eat, walk, iron', 'AABB 2023: in stable patients a restrictive trigger gives the same outcome as a liberal one, and avoids the risks of donor blood.'],
+        ['Around 8, dizzy or fast pulse', 'Fluid first. Then think of one unit', 'Dizziness after surgery is often low volume and not low red cells. Fluid may cure it, and a unit of blood would not.'],
+        ['Below 8 with heart disease or chest pain', 'One unit, then examine and measure again', 'A diseased heart cannot make up for low oxygen carriage by pumping harder. One unit, then re-checking, gives only as much as is needed.'],
         ['Falls again after a transfusion', 'It is still bleeding. Look for it', 'Thigh, pelvis, stomach.']
       ], 'Our own reading of AABB 2023.'),
       how(
-        ['Check', 'Pulse, pressure, urine, dressing, thigh size'],
-        ['Ask', 'Which thinner, which dose, when'],
-        ['Decide', 'Observe, one unit, or theatre'],
-        ['Write', 'Why you gave it, not only how much']
+        ['Check', 'Pulse, pressure, urine, dressing, thigh size', 'Fast pulse, low pressure and low urine are the early signs of shock. A big thigh means blood is hiding inside it.'],
+        ['Ask', 'Which thinner, which dose, when', 'The drug decides the reversal and the timing. Warfarin, aspirin and the newer thinners are handled differently.'],
+        ['Decide', 'Observe, one unit, or theatre', 'Bleeding that a unit cannot keep up with needs the source stopped, not more blood.'],
+        ['Write', 'Why you gave it, not only how much', 'The reason lets the next doctor judge whether to continue, and lets the unit audit its own use of blood.']
       ),
       warn('Growing tight thigh, falling Hb and a weak foot after a THR: haematoma on the nerve. This is a case for theatre, not for the third unit.'),
       remember(['BUILD UP, KEEP IN, TOLERATE', 'Before, during, after.'])

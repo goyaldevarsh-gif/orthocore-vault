@@ -14,7 +14,7 @@ export const arthroplastyVte = pack({
     ['Day 10', 'Average time of a clot after TKR', 'danger', 'The patient is at home. In more than half the clot came after discharge.'],
     ['Walk', 'The prevention that everyone gets', 'ok', 'The calf muscle is the pump of the vein. A drug cannot replace it.']
   ],
-  look: ['Earlier clot? Cancer? Bedridden? Very heavy?', 'Bleeding risk: ulcer, bad kidneys, other thinners.'],
+  look: [['Earlier clot? Cancer? Bedridden? Very heavy?', 'A past clot is the strongest predictor of the next one. Cancer, immobility and obesity each make the blood clot more or flow slower.'], ['Bleeding risk: ulcer, bad kidneys, other thinners.', 'A blood thinner treats clot risk and raises bleeding risk. An ulcer can bleed, and failing kidneys keep the drug in the body longer.']],
   act: [
     ['Write one plan: drug, dose, first dose, last day.', 'Most errors happen at discharge. Nobody knows who stops it.'],
     ['High risk of clots: a real anticoagulant, not aspirin.', 'The trials for aspirin hardly included these patients.']
@@ -23,7 +23,7 @@ export const arthroplastyVte = pack({
     ['Breathless, chest pain, fast pulse: treat as lung clot until you know.', 'Oxygen, CT of the lung arteries, talk to the physician.'],
     ['Bleeding wound on a thinner: hold the drug and look at the knee.', 'A wet wound for a week is a bigger danger than a small calf clot.']
   ],
-  numbers: ['NICE hip: 28 days or more. NICE knee: 14 days.', 'Fatal lung clot without prophylaxis: 0.1 to 2.0% (Insall ch. 105).'],
+  numbers: [['NICE hip: 28 days or more. NICE knee: 14 days.', 'Clot risk after a hip replacement stays high for longer than after a knee replacement, so NICE advises the longer course for the hip. Our summary of the NICE rationale, confirm in NG89.'], ['Fatal lung clot without prophylaxis: 0.1 to 2.0% (Insall ch. 105).', 'Rare, but the first sign may be death. That is why everyone gets prevention and not only those with signs.']],
   key: [
     ['After a TKR clots sit in the calf. After a THR more often near the groin.', 'In the knee the vein is folded and blood stands still. In the hip the femoral vein is twisted when the leg is turned.'],
     ['Most clots make no signs.', 'So no swelling does not mean no clot. And a routine scan finds many that never matter.'],
@@ -91,27 +91,27 @@ export const arthroplastyVte = pack({
       p('Do not ask “which drug do we use in our hospital?”. Ask “which patient is this?”'),
       fig('insall-193-4', 'A simple score for the ward: above 2 points is high risk. It was tested in Indian patients with TKR.', INSALL('193.4', '2042')),
       ifthen('Then', [
-        ['Earlier clot, active cancer, known clotting disease', 'LMWH or rivaroxaban, longer. Ask the physician'],
-        ['Already on an anticoagulant for the heart', 'Go back to it. No second drug on top'],
-        ['Recent ulcer, bleeding, platelets low', 'Pump and walking. Drug when it is safe'],
-        ['Kidneys bad', 'Lower dose or another drug'],
-        ['None of these', 'Aspirin, LMWH or rivaroxaban by your protocol']
+        ['Earlier clot, active cancer, known clotting disease', 'LMWH or rivaroxaban, longer. Ask the physician', 'Their blood clots more easily, so aspirin alone may not be enough, and a longer course covers the time the risk stays high. Our reasoning.'],
+        ['Already on an anticoagulant for the heart', 'Go back to it. No second drug on top', 'It already prevents clots. A second drug adds bleeding risk without adding protection.'],
+        ['Recent ulcer, bleeding, platelets low', 'Pump and walking. Drug when it is safe', 'A drug could restart a bleed. The foot pump and walking keep the blood moving without that risk.'],
+        ['Kidneys bad', 'Lower dose or another drug', 'LMWH and rivaroxaban leave through the kidney. Failing kidneys let the drug build up and bleed.'],
+        ['None of these', 'Aspirin, LMWH or rivaroxaban by your protocol', 'Without risk factors the guidelines accept more than one choice. Follow your unit protocol so the whole team does the same.']
       ], 'Our own reading of the trials, NICE NG89 and Insall & Scott ch. 193.'),
       link('/tools/caprini', 'Caprini score'), link('/tools/cockcroft-gault', 'Kidney function')
     ] },
     { id: 'do', title: 'Pump, dose, warning signs', refs: ['insall-6e-ch193'], blocks: [
       how(
         ['In theatre', 'Pump on the other leg. Short time with the knee fully bent and forward.', 'In this position the vein posterior to the knee is folded.'],
-        ['Day 0', 'Ankle up and down, ten times every hour. Out of bed.'],
+        ['Day 0', 'Ankle up and down, ten times every hour. Out of bed.', 'The calf muscle pumps blood up the veins. Lying still lets it pool, which is how clots start.'],
         ['First dose', 'When the wound is dry. LMWH and Xa tablets mostly after 12 to 24 hours.', 'The label of rivaroxaban allows 6 to 10 hours. Many surgeons wait.'],
         ['Pump', 'Works only when it is worn, up to 18 hours a day.', 'On the chair next to the bed it does nothing.'],
-        ['Home', 'Name, dose, last day, warning signs. On paper.']
+        ['Home', 'Name, dose, last day, warning signs. On paper.', 'Most clots come after discharge. A patient who knows the last day and the warning signs neither stops early nor misses a clot.']
       ),
       ifthen('The leg is swollen', [
-        ['Both ankles, evening, gone in the morning', 'Usual. Raise and walk'],
-        ['Whole calf, new, painful, one side', 'Ultrasound today'],
-        ['Thigh blue, very swollen', 'Emergency'],
-        ['Breathless or faint', 'Oxygen, CT of the lung arteries, physician']
+        ['Both ankles, evening, gone in the morning', 'Usual. Raise and walk', 'Both sides and gone overnight is gravity and tissue fluid. A clot is usually one-sided and does not go away with rest.'],
+        ['Whole calf, new, painful, one side', 'Ultrasound today', 'One painful swollen calf is the typical clot. A clot that grows can travel to the lung, so scan the same day.'],
+        ['Thigh blue, very swollen', 'Emergency', 'A clot in the big veins blocks outflow so badly that the leg can lose its blood supply. It needs urgent treatment.'],
+        ['Breathless or faint', 'Oxygen, CT of the lung arteries, physician', 'A clot in the lung stops blood from picking up oxygen. Oxygen is given first, and CT confirms it.']
       ]),
       rec('ICM-VTE 2022', 'Low-dose aspirin is the most effective and safest prevention for most patients after TKR or THR. Written before the PEPPER trial.', 'icm-vte-2022', 'Strong'),
       warn('Spinal or epidural and thinner: respect the hours. See the block page.'),
