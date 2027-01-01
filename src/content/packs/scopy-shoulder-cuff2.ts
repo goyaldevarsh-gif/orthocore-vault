@@ -59,7 +59,7 @@ export const scopyCuffMobilise = pack({
   ],
   parts: [
     { id: 'when', title: 'Do you need a release', blocks: [
-      quickFig('scopy-sh-aa6_1', 'Right shoulder from the lateral subacromial portal: the scapular spine looks like a keel at the back and inner edge of the acromion. It guides every release.', A6('6-1', '64')),
+      quickFig('scopy-sh-aa6_1', 'Right shoulder from the lateral subacromial portal: the scapular spine looks like a keel at the back and medial edge of the acromion. It guides every release.', A6('6-1', '64')),
       table('Which release for which tear (AANA ch. 6)', ['Release', 'When', 'Gain'], [
         ['Bursal release', 'Every cuff repair. Shows the tear margins', 'Needed to see the tear'],
         ['Excavation', 'Scar hides the tendon edges, for example in a revision', 'Finds the true edge'],
@@ -113,7 +113,7 @@ export const scopyCuffMobilise = pack({
       fig('scopy-sh-aa6_6', 'Left shoulder through an extra lateral portal: the spine of the scapula is the landmark that sets the direction of the posterior interval slide.', A6('6-6', '67')),
       fig('scopy-sh-aa6_7', 'Left shoulder through an extra lateral portal. A Scissors cut the tissue between the supraspinatus and the infraspinatus. B The slide is finished when fibrofatty tissue shows beside the scapular spine. That fat marks the suprascapular nerve.', A6('6-7', '67')),
       how(
-        ['Anterior slide: cut the front edge of the supraspinatus free', 'It frees the rotator interval, the coracohumeral ligament and the coracoid and subscapularis attachments.', 'AANA ch. 6.'],
+        ['Anterior slide: cut the anterior edge of the supraspinatus free', 'It frees the rotator interval, the coracohumeral ligament and the coracoid and subscapularis attachments.', 'AANA ch. 6.'],
         ['Landmark: the coracoid base', 'It lies in front of and medial to the root of the biceps. Put a traction stitch in the supraspinatus. Make an extra lateral portal in line with the front interval. Cut toward the coracoid base until you meet bone.', 'AANA ch. 6.']
       ),
       fig('scopy-sh-aa6_8', 'Left shoulder through the lateral portal: the anterior interval slide runs toward the base of the coracoid. The base can be felt in front of and medial to the root of the biceps.', A6('6-8', '68')),
@@ -233,7 +233,7 @@ export const scopyCuffIrreparable = pack({
         ['Check the MRI for tendon retraction and a good stump. Look at the subscapularis, biceps and remaining cuff.', 'AANA ch. 9.'],
         ['X-rays: four views (AP, Zanca for the AC joint, axillary and outlet). They show arthritis, the acromion shape, cysts and old anchors.', 'AANA ch. 9.']
       ),
-      fig('scopy-sh-aa9_2', 'Right shoulder: portals for graft passage. The front and back portals, and a larger lateral portal. Two suture stacks from the anchors are clamped to the skin, and the graft sutures are shuttled between the stacks so they do not cross.', A9('9-2', '98')),
+      fig('scopy-sh-aa9_2', 'Right shoulder: portals for graft passage. The anterior and posterior portals, and a larger lateral portal. Two suture stacks from the anchors are clamped to the skin, and the graft sutures are shuttled between the stacks so they do not cross.', A9('9-2', '98')),
       fig('scopy-sh-aa9_3', 'A The measuring suture is knotted every 1 cm and marked with a pen. B The suture is drawn across the tear with a knot pusher to measure the graft.', A9('9-3', '99')),
       fig('scopy-sh-aa9_4', 'A A first template of the graft is drawn from the measurements. B The graft is cut, and stitches are passed along the back, medial and front edges. The shiny side faces the acromion.', A9('9-4', '99')),
       how(
@@ -243,7 +243,7 @@ export const scopyCuffIrreparable = pack({
         ['Cut and stitch the graft', 'Cut it 3 mm bigger on each side. Place stitches 3 mm from the edge. The text says every 5–7 mm. The caption of Fig. 9-4 says usually 8 mm. 3–5 stitches around the back, medial and front edges.', 'AANA ch. 9: alternate the colours.'],
         ['Fix the cuff', 'In the augmentation method, repair the cuff in the usual way with 2–3 medial anchors. Keep one suture from each anchor aside for later. Punch 5–7 vents in the tuberosity so marrow blood covers the repair.', 'AANA ch. 9.'],
         ['Pass the graft', 'Pass the stitches through the cuff with a suture hook and a shuttle. Roll the graft and push it through the cannula while pulling the stitches. Unfold it and tie.', 'AANA ch. 9: always pass new instruments in front of or behind the old stitches, in parallel, to avoid twists.'],
-        ['Fix the lateral edge', 'Anchors just lateral to the graft. Pass and tie. In a bridge, the graft fills the gap, with anchors at the front and back of the footprint and the graft tied to them.', 'AANA ch. 9.']
+        ['Fix the lateral edge', 'Anchors just lateral to the graft. Pass and tie. In a bridge, the graft fills the gap, with anchors at the anterior and posterior of the footprint and the graft tied to them.', 'AANA ch. 9.']
       ),
       fig('scopy-sh-aa9_6', 'Right shoulder: the graft is delivered through the lateral cannula. The stitches are pulled evenly, the graft is rolled on itself, and a push-pull method moves it through the cannula.', A9('9-6', '101')),
       fig('scopy-sh-aa9_7', 'Right shoulder, lateral subacromial portal: a rotator cuff reconstruction with a dermal allograft after the final tying.', A9('9-7', '101')),
@@ -275,7 +275,7 @@ export const scopyCuffIrreparable = pack({
         ['The usual indication is wasting of the supraspinatus and infraspinatus with nerve compression and EMG proof, or a cyst pressing on the nerve.', 'AANA ch. 18.'],
         ['Partial repair of the subscapularis and some of the infraspinatus may give enough movement, strength and pain relief in a massive irreparable tear.', 'AANA ch. 19.']
       ),
-      link('/topic/scopy-subscapularis-guide', 'Subscapularis', 'The front part of the cuff'),
+      link('/topic/scopy-subscapularis-guide', 'Subscapularis', 'The anterior part of the cuff'),
       pearl('Superior capsular reconstruction and tendon transfers are not in the books we opened. This page gives no steps for them.')
     ] },
     { id: 'which', title: 'Which one, and when', blocks: [
@@ -340,7 +340,7 @@ export const scopyCuffIrreparable = pack({
 /* ------------------------------------------------------------------ S21 */
 export const scopySubscapularis = pack({
   id: 'scopy-subscapularis-guide', title: 'Subscapularis Tears: Find, Classify and Repair', place: 'scopyShoulderCuff', updated: '2026-12-23',
-  summary: 'The front part of the cuff. How to suspect a tear, see it on the monitor, and repair it from the lower edge up',
+  summary: 'The anterior part of the cuff. How to suspect a tear, see it on the monitor, and repair it from the lower edge up',
   aliases: ['subscapularis tear', 'subscapularis repair', 'lesser tuberosity', 'comma sign', 'lift off test', 'belly press test', 'bear hug test', 'anterosuperior cuff tear', 'biceps pulley', 'hidden lesion', 'roller wringer', 'coracoid impingement', 'LaFosse classification', 'Pfirrmann subscapularis', 'extra-articular subscapularis repair'],
   badges: ['DeLee & Drez ch. 53', 'AANA Shoulder ch. 19'],
   basis: 'DeLee & Drez ch. 53 (Abrams, Song): Subscapularis Injury · AANA The Shoulder ch. 19 (Ryu, Provencher): Arthroscopic Subscapularis Repair, the Extra-Articular Technique',
@@ -371,12 +371,12 @@ export const scopySubscapularis = pack({
     ['The comma sign tells you where the top edge is.', 'AANA ch. 19.']
   ],
   glance: [
-    sequence('Repairing a subscapularis tear', 'Look at the biceps and the front edge from behind', 'Deal with the biceps: tenodesis or tenotomy', 'Find the edge with the comma sign, release the tendon', 'Prepare the lesser tuberosity', 'Anchors, then stitches from the lower edge up'),
+    sequence('Repairing a subscapularis tear', 'Look at the biceps and the anterior edge from behind', 'Deal with the biceps: tenodesis or tenotomy', 'Find the edge with the comma sign, release the tendon', 'Prepare the lesser tuberosity', 'Anchors, then stitches from the lower edge up'),
     cards('Three tests', ['Hand', 'Lift-off', 'Hand behind the back. Cannot lift it away', 'info'], ['Hand', 'Belly press', 'Elbow falls back, wrist bends', 'info'], ['Hand', 'Bear hug', 'Cannot hold the hand on the other shoulder', 'info']),
     dodont(['Protect the axillary nerve with blunt dissection', 'Treat the biceps at the same time', 'Repair the subscapularis before the supraspinatus'], ['Rely on the MRI report alone to rule out a tear', 'Include the conjoint tendon in the repair', 'Use motorised instruments on the lower border'])
   ],
   mistakes: [
-    ['Trusting a normal MRI report to rule out a tear', 'In one study MRI found only 16 of 44 tears seen at arthroscopy. A tear seen on MRI was always real.', 'Look at the axial slices yourself, examine the shoulder, and check the front edge and biceps at the scope (DeLee ch. 53 and AANA ch. 19).'],
+    ['Trusting a normal MRI report to rule out a tear', 'In one study MRI found only 16 of 44 tears seen at arthroscopy. A tear seen on MRI was always real.', 'Look at the axial slices yourself, examine the shoulder, and check the anterior edge and biceps at the scope (DeLee ch. 53 and AANA ch. 19).'],
     ['Leaving an unstable biceps behind', 'The biceps can pull on the repair and cause pain or fail it.', 'Do a tenodesis or tenotomy at the first operation (DeLee ch. 53 and AANA ch. 19).'],
     ['Cutting near the lower border with motorised tools', 'The axillary nerve is there. The musculocutaneous nerve is near the coracoid.', 'Use blunt dissection and go slowly from below upward (DeLee ch. 53).']
   ],
@@ -457,13 +457,13 @@ export const scopySubscapularis = pack({
         ['Deal with the biceps', 'If the biceps is dislocated or badly frayed, do a tenodesis (preferred in most cases in AANA ch. 19) or a tenotomy. Tenodesis low in the groove opens a clear view of the footprint.', 'AANA ch. 19 and DeLee ch. 53.'],
         ['Find the edge', 'Use a 70° scope. The edge looks rolled up and thick. In a chronic retracted tear use the comma sign. The comma tissue can be used in the repair, or cut if the tendon will not move.', 'AANA ch. 19 and DeLee ch. 53.'],
         ['Check for coracoid pinch', 'Under 7 mm of room needs a decompression. Cut the back and outer coracoid until there is 11–12 mm.', 'AANA ch. 19. DeLee gives under 6 mm as the roller-wringer risk.'],
-        ['Release the tendon', 'Put a traction stitch in the free edge. Free it with an elevator: joint side first, then the top under the coracoid arch, then the front. Go slowly near the axillary nerve at the lower inner border. DeLee: free it on three sides.', 'AANA ch. 19 and DeLee ch. 53.']
+        ['Release the tendon', 'Put a traction stitch in the free edge. Free it with an elevator: joint side first, then the top under the coracoid arch, then the front. Go slowly near the axillary nerve at the lower medial border. DeLee: free it on three sides.', 'AANA ch. 19 and DeLee ch. 53.']
       ),
       fig('scopy-sh-dl53_9', 'Articular view of a traction stitch that helps to reduce a retracted subscapularis tear.', D53('53-9', '609')),
       fig('scopy-sh-aa19_9', 'Right shoulder from the anterolateral portal: a switching stick through the anterosuperior portal retracts the deltoid (D) to make more room. LT: lesser tuberosity. SSc: front border of the subscapularis.', A19('19-9', '241')),
       how(
         ['Prepare the footprint', 'Take it to bleeding bone with a shaver and curette. A push backward on the upper arm opens the space. For a massive retracted tear, moving the footprint 5–6 mm inward can prevent too much tension.', 'AANA ch. 19.'],
-        ['Anchors', 'One triple-loaded anchor for each cm of tear. Two are enough in most. Tip the inserter handle down and turn the arm outward so the anchor does not go through the joint surface. DeLee: lower anchor on the inner footprint, upper anchor on the top inner edge of the lesser tuberosity.', 'AANA ch. 19 and DeLee ch. 53.'],
+        ['Anchors', 'One triple-loaded anchor for each cm of tear. Two are enough in most. Tip the inserter handle down and turn the arm outward so the anchor does not go through the joint surface. DeLee: lower anchor on the inner footprint, upper anchor on the top medial edge of the lesser tuberosity.', 'AANA ch. 19 and DeLee ch. 53.'],
         ['Stitches from low to high', 'Start at the lower edge. A suture hook through the front inner portal, 5–6 mm from the edge, with a shuttle to bring the stitch out. Then the upper border: a mattress stitch, with the other limb through the tissue inside the pulley (comma).', 'AANA ch. 19 and DeLee ch. 53.'],
         ['Finish', 'Vertical mattress stitches from each anchor. DeLee: leave the mattress stitches tied and uncut and add a knotless lateral anchor after the supraspinatus is repaired. AANA: knotless lateral anchors for a double row.', 'AANA ch. 19 and DeLee ch. 53.']
       ),
