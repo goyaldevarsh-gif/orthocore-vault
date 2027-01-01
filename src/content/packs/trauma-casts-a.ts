@@ -250,7 +250,7 @@ export const traumaSlabLower = pack({
       how(
         ['Who', 'Tibial plateau and shaft fractures and knee injuries. Uncomfortable: analgesia or sedation. At least two assistants, one for the foot and fracture, one for the thigh and knee.', 'McRae ch. 4.'],
         ['Measure', 'Metatarsal heads to three-quarters of the way up the thigh, on the other leg. Stockinette toes to groin, at least 30 cm longer.', 'McRae ch. 4.'],
-        ['Place and reinforce', 'Smooth under the foot, heel and calf, then up the back of the knee and thigh. Stirrup, one U or one on each side. Add smaller pieces at weak points.', 'McRae ch. 4.'],
+        ['Place and reinforce', 'Smooth under the foot, heel and calf, then up behind the knee and thigh. Stirrup, one U or one on each side. Add smaller pieces at weak points.', 'McRae ch. 4.'],
         ['Hold the position', 'Patella aligned with the first web space, ankle neutral, knee 30 degrees. Rest on pillows with an extra one behind the knee.', 'McRae ch. 4.']
       ),
       warn('The most common errors are rough exposed plaster behind the thigh and no support for the metatarsal heads (McRae ch. 4).'),
