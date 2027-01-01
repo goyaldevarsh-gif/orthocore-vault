@@ -250,4 +250,9 @@ Topics: 198 distal humerus, 199 radial head and neck, 200 olecranon, 201 elbow d
 Matched: metacarpal neck under 10 degrees (2nd, 3rd) and under 30 and 40 (4th, 5th) (Koval ch.24) against McRae 20 and 45 (ch.13); hand slab 8 to 10 cm x 8 layers (McRae); SL gap over 3 mm (Rockwood) and over 5 mm diagnostic; DISI over 60 (Rockwood) vs over 70 (Koval), VISI under 30, both shown; olecranon excision up to 75% sequential (Rockwood), up to 50% (Koval); APC II diastasis over 2.5 cm (McRae, Rockwood, Koval); 50% of elbow dislocations have MCL and lateral complex disruption (McRae).
 Nothing removed. One sweep change kept (lateral cortex in a sacral screw step). 8 search rows.
 Open: none new.
-NEXT RUN: topic 216.
+### Day 6 PM, topics 216 to 232 (1 Jan 2027, adult lower limb)
+Topics: 216 acetabulum, 217 hip fracture, 218 hip dislocation and periprosthetic, 219 femoral shaft, 220 distal femur, 221 knee dislocation, 222 extensor mechanism, 223 patella, 224 tibial plateau, 225 tibial shaft, 226 ankle, 227 pilon, 228 painful foot, 229 talus, 230 calcaneus, 231 midfoot and Lisfranc, 232 forefoot.
+Matched: posterior wall under 20% non-operative and over 50% operative (Koval ch.26); Pauwels 30/50/70 drawn in McRae, under 30 / 31 to 50 / over 50 in Koval; lag screw 5 to 7 mm from subchondral bone and TAD under 25 mm (Rockwood, McRae); patella displaced if gap over 3 mm or step over 2 mm (Rockwood); SER 75% (McRae) vs 40 to 75% (Koval), PER 5 to 20% (Koval); pilon definitive surgery 5 to 14 days (McRae); Hawkins AVN 0 to 15, 15 to 50, 50 to 100% (McRae); Bohler 20 to 40 degrees (McRae), fifth metatarsal zone 1 46 to 73% (Rockwood); Lisfranc instability over 2 mm (Rockwood).
+Changed: hip numbers line said "Pauwels 3 (over 70 degrees)"; now "about 70 degrees in McRae, over 50 degrees in the Handbook" as the page body already shows. Wording: front/back/outer/inner to anterior/posterior/lateral/medial where they mean anatomy. 8 search rows.
+Open: none new.
+NEXT RUN: topic 233 (paediatric trauma).
