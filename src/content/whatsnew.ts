@@ -21,6 +21,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'paeds-hub-0101', date: '2027-01-01', kind: 'New topic', title: 'Child hip page is now a short sorter', text: 'The child hip emergencies page now sorts by age and links to the full DDH, Perthes, SCFE, coxa vara, septic hip and synovitis pages, so nothing is repeated.', topic: 'opd-child-hip-emergencies-guide' },
   { id: 'paeds-clubfoot-0101', date: '2027-01-01', kind: 'New topic', title: 'Clubfoot: Ponseti step by step', text: 'Recognise and score the clubfoot, Ponseti casts, heel cord tenotomy, the abduction brace, relapse, and metatarsus adductus, with 19 figures.', topic: 'paeds-clubfoot-guide' },
   { id: 'paeds-intoeing-0101', date: '2027-01-01', kind: 'New topic', title: 'In-toeing and the rotational profile', text: 'How to measure the rotational profile, what is normal, what needs a work-up and the few children who need derotation, with figures.', topic: 'paeds-in-toeing-guide' },
   { id: 'paeds-flatfoot-0101', date: '2027-01-01', kind: 'New topic', title: 'Flatfoot in the child', text: 'When a flat foot needs nothing, when it needs work-up (tight heel cord, tarsal coalition), and when surgery is right, with 14 figures.', topic: 'paeds-flatfoot-guide' },
