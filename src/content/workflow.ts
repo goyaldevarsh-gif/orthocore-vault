@@ -42,7 +42,7 @@ export const DUTIES: WDuty[] = [
         { label: 'Tools', rows: [c('drug-safety-checklist', 'Before you prescribe'), k('wells-dvt', 'Suspected DVT'), k('caprini', 'Clot risk')] }
       ] },
       { id: 'ot', title: 'OT', sub: 'Plan, mark, fix, check', groups: [
-        { label: 'Do now', rows: [p('trauma-ot-discipline-guide', 'Before, during, after'), p('trauma-ot-landmarks-guide', 'Mark the site'), p('trauma-implant-by-fracture-guide', 'Which implant for which fracture'), p('trauma-fixation-stability-guide', 'Stability and choice of fixation')] },
+        { label: 'Do now', rows: [p('trauma-preop-orders-guide', 'Pre-op orders and timing'), p('trauma-ot-discipline-guide', 'Before, during, after'), p('trauma-ot-landmarks-guide', 'Mark the site'), p('trauma-implant-by-fracture-guide', 'Which implant for which fracture'), p('trauma-fixation-stability-guide', 'Stability and choice of fixation')] },
         { label: 'Look up', rows: [p('trauma-fixation-screws-guide', 'Screws'), p('trauma-fixation-plates-guide', 'Plates'), p('trauma-fixation-nails-guide', 'Nails, fixators, wires'), p('trauma-fracture-instruments-guide', 'Instruments one by one'), p('rad-carm-guide', 'C-arm in theatre'), p('trauma-classification-library-guide', 'Classifications by region')] }
       ] },
       { id: 'postop', title: 'Post-op', sub: 'Orders and the first ward rounds', groups: [
@@ -100,7 +100,7 @@ export const DUTIES: WDuty[] = [
         { label: 'Tools', rows: [p('tkr-troubleshooting-guide', 'TKR: when it goes wrong'), p('thr-troubleshooting-guide', 'THR troubleshooting'), p('hypotensive-anaesthesia-guide', 'Hypotensive anaesthesia'), l('vancouver-intraop', 'Fracture found during the operation')] }
       ] },
       { id: 'postorders', title: 'Post-op orders', sub: 'Clots, antibiotics, blood, rehab, discharge', groups: [
-        { label: 'Do now', rows: [p('arthroplasty-vte-guide', 'Clot prevention'), p('arthroplasty-antibiotics-guide', 'Antibiotics'), p('arthroplasty-rehab-guide', 'Rehab after TKR and THR'), c('safe-discharge', 'Ready to go home')] },
+        { label: 'Do now', rows: [p('arthroplasty-postop-orders-guide', 'What to write, in order'), p('arthroplasty-vte-guide', 'Clot prevention'), p('arthroplasty-antibiotics-guide', 'Antibiotics'), p('arthroplasty-rehab-guide', 'Rehab after TKR and THR'), c('safe-discharge', 'Ready to go home')] },
         { label: 'Look up', rows: [p('blood-management-guide', 'Blood and tranexamic acid'), p('anaesthesia-eras-guide', 'ERAS and nerve blocks'), p('tkr-complications-guide', 'TKR complications'), p('thr-complications-guide', 'THR complications'), p('instability-dislocation-guide', 'Dislocation')] },
         { label: 'Tools', rows: [k('caprini', 'Clot risk'), c('rehab-order-checklist', 'What to write in a rehab order')] }
       ] },

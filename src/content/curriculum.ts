@@ -116,6 +116,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['blood-management-txa', 'Blood management and tranexamic acid', '', 'blood-management-guide'],
       ['arthroplasty-vte', 'VTE prophylaxis', 'DVT and pulmonary embolism prevention', 'arthroplasty-vte-guide'],
       ['arthroplasty-antibiotics', 'Antibiotics and infection prevention', '', 'arthroplasty-antibiotics-guide'],
+      ['arthroplasty-postop-orders', 'Post-op orders after TKR and THR', 'What to write, in order', 'arthroplasty-postop-orders-guide'],
       ['arthroplasty-rehab', 'TKR and THR rehabilitation', 'Early, intermediate and advanced phases', 'arthroplasty-rehab-guide'],
       ['outcomes-registries', 'Outcomes and joint registries', 'Patient-reported outcome measures and registries', 'outcomes-registries-guide']
     ]),
@@ -316,7 +317,8 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-dislo-rules', 'Dislocated joint: common rules of reduction', 'Look, sedate, reduce, recheck; which joint page to open', 'trauma-dislocation-reduction-guide']
     ]),
     cat('trauma-duty', 'On call', [
-      ['trauma-t-oncall', 'On call in casualty: quick sequence and where to look', 'First 10 minutes, which page for which call', 'trauma-on-call-guide']
+      ['trauma-t-oncall', 'On call in casualty: quick sequence and where to look', 'First 10 minutes, which page for which call', 'trauma-on-call-guide'],
+      ['trauma-t-preop', 'Before fracture surgery: pre-op orders and timing', 'Urgent or not, limb, pain, antibiotic, clots, skin, marking', 'trauma-preop-orders-guide']
     ]),
     cat('trauma-analgesia', 'Pain relief and blocks', [
       ['trauma-t-analgesia', 'Casualty pain relief and local blocks', 'WHO ladder, lidocaine and bupivacaine limits, haematoma, ring, nerve and fascia iliaca blocks', 'trauma-analgesia-blocks-guide']

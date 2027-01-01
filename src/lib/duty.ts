@@ -50,6 +50,7 @@ export function dutyIntents(q: string): string[] {
   if (has(/\b(intra ?op|intraoperative|in theatre|on the table|during)\b/) && has(/\b(reaming|reamer|calcar|cup|stem|broach)\b|\bfemur fracture\b/) && !has(/\b(tkr|knee)\b/)) add('thr-troubleshooting-guide');
   if (has(/\bdischarge\b/) && has(/\b(thr|tkr|hip replacement|knee replacement|arthroplasty)\b/)) add('chk-safe-discharge');
   if (has(/\b(pelvis|pelvic)\b/) && has(/\b(x ?ray|xray|film|radiograph|ap view)\b/)) add('rad-pelvis-fluoro-guide');
-  if (has(/\b(pre ?op|preoperative|before surgery)\b/) && has(/\borders?\b/) && has(/\b(fracture|femur|hip fracture|nof|tibia|humerus)\b/)) add('trauma-after-surgery-map-guide');
+  if (has(/\b(pre ?op|preoperative|before surgery)\b/) && has(/\borders?\b/) && has(/\b(fracture|femur|hip fracture|nof|tibia|humerus)\b/)) add('trauma-preop-orders-guide');
+  if (has(/\b(post ?op|postoperative|after surgery)\b/) && has(/\b(orders?|plan|advice)\b/) && has(/\b(tkr|tka|thr|tha|knee replacement|hip replacement|arthroplasty|joint replacement)\b/)) add('arthroplasty-postop-orders-guide');
   return out;
 }
