@@ -1,3 +1,4 @@
+import { stripDuty, dutyIntents } from './duty';
 import { GAP_GRID, GAP_WORD } from '../content/gaps';
 import { LIVE_CALCULATORS } from '../content/calculators';
 import { CLASSIFICATIONS } from '../content/classifications';
@@ -619,7 +620,7 @@ export function suggest(q: string, limit = 5): string[] {
 }
 
 /** Results for a query. `partial` is true when nothing matched every word, so these match only some of them. */
-export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean; meaning?: { key: string; text: string } } {
+function searchCore(q: string, limit = 40): { hits: Hit[]; partial: boolean; meaning?: { key: string; text: string } } {
   const units = queryUnits(q);
   if (!units.length) return { hits: [], partial: false };
   docs ??= build();
@@ -700,6 +701,18 @@ export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: b
     return { hits: [go, ...rest], partial: false, meaning: meaningOf(q) };
   }
   return { hits: out, partial, meaning: meaningOf(q) };
+}
+
+/** Duty questions ("what to do in casualty for open fracture"): drop the filler, then show the pages that answer it first. */
+export function searchWithMeta(q: string, limit = 40): { hits: Hit[]; partial: boolean; meaning?: { key: string; text: string } } {
+  const r = searchCore(stripDuty(q), limit);
+  const ids = dutyIntents(q);
+  if (!ids.length) return r;
+  docs ??= build();
+  const first = ids.map((id, i) => { const d = docs!.find((x) => x.id === id && !x.section); return d ? toHit(d, 500 - i) : null; }).filter((h): h is Hit => !!h);
+  if (!first.length) return r;
+  const taken = new Set(first.map((h) => h.id));
+  return { ...r, hits: [...first, ...r.hits.filter((h) => !(taken.has(h.id) && !h.line))] };
 }
 
 export const search = (q: string, limit = 40): Hit[] => searchWithMeta(q, limit).hits;
