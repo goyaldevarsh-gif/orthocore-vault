@@ -6,7 +6,7 @@ const CAMPBELL = (fig: string, page: string) => `Courtesy: Campbell’s Operativ
 
 export const tkaBoneCutsAlignment: Topic = {
   id: 'tka-bone-cuts-alignment',
-  title: 'TKA Bone Cuts and Alignment',
+  title: 'TKR Bone Cuts and Alignment',
   area: 'cold',
   category: 'knee-arthroplasty',
   region: 'Knee',

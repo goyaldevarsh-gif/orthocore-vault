@@ -1,6 +1,7 @@
 import { CALC_MAP } from './calculators';
 import { INJURY_MAP } from './immobilisation';
 import { TOPIC_MAP, isVisibleTopic } from './index';
+import { OVERLAPS } from './overlaps';
 
 /**
  * "Use now" links shown inside a topic: the calculators, splint-finder entries, pathways and
@@ -78,6 +79,19 @@ export const RELATED: Record<string, Related> = {
   'rad-bone-scan-arthro-guide': { topic: ['rad-ct-guide', 'rad-mri-sequences-guide', 'rad-bone-lesion-guide', 'mbd-hot-joint-guide'] },
   'tka-component-rotation': { topic: ['tka-bone-cuts-alignment', 'tka-gap-balancing', 'tka-patella-final-checks'] }
 };
+
+/** Most neighbouring-page chips one page shows. Hand-picked links from the table above come first. */
+const MAX_TOPIC_LINKS = 9;
+
+/** Adds the neighbours from overlaps.ts (same subject in another track) to every page in a group. */
+for (const g of OVERLAPS) {
+  for (const id of g.ids) {
+    const r = (RELATED[id] ??= {});
+    const have = new Set(r.topic ?? []);
+    const add = g.ids.filter((o) => o !== id && !have.has(o));
+    r.topic = [...(r.topic ?? []), ...add].slice(0, Math.max(MAX_TOPIC_LINKS, r.topic?.length ?? 0));
+  }
+}
 
 export type RelatedLink = { to: string; label: string; kind: 'tool' | 'splint' | 'pathway' | 'topic' };
 

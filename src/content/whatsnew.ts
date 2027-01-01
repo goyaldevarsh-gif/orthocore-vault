@@ -21,6 +21,7 @@ export interface NewsItem {
 import { VISIBLE_TOPIC_IDS } from './scope';
 
 const ALL_NEWS: NewsItem[] = [
+  { id: 'audit-overlap-0101', date: '2027-01-01', kind: 'App', title: 'Same subject, one click apart', text: 'Where two or more tracks cover the same subject (for example ACL in arthroscopy, rehab and sports, or distal radius in trauma and rehab), each page now links to the others under "Use now". Rehab fracture pages are named "what to advise" in the menu, and the two TKR pages that said TKA now say TKR.', links: [{ label: 'Rehab: fractures', to: '/topic/rehab-fx-distal-radius-guide' }, { label: 'ACL decision', to: '/topic/scopy-acl-decide-guide' }] },
   { id: 'paeds-hub-0101', date: '2027-01-01', kind: 'New topic', title: 'Child hip page is now a short sorter', text: 'The child hip emergencies page now sorts by age and links to the full DDH, Perthes, SCFE, coxa vara, septic hip and synovitis pages, so nothing is repeated.', topic: 'opd-child-hip-emergencies-guide' },
   { id: 'paeds-clubfoot-0101', date: '2027-01-01', kind: 'New topic', title: 'Clubfoot: Ponseti step by step', text: 'Recognise and score the clubfoot, Ponseti casts, heel cord tenotomy, the abduction brace, relapse, and metatarsus adductus, with 19 figures.', topic: 'paeds-clubfoot-guide' },
   { id: 'paeds-intoeing-0101', date: '2027-01-01', kind: 'New topic', title: 'In-toeing and the rotational profile', text: 'How to measure the rotational profile, what is normal, what needs a work-up and the few children who need derotation, with figures.', topic: 'paeds-in-toeing-guide' },
