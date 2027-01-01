@@ -3,6 +3,9 @@ import { cards, dodont, facts, fig, how, ifthen, link, pack, quickFig, sequence,
 /** Staying Out of Trouble in Pediatric Orthopaedics 2e: chapter and figure number as printed in the book. */
 const S = (ch: number, f: string) => `Courtesy: Skaggs DL, Flynn JM, Kocher MS, Noonan KJ, Vitale MG (eds). Staying Out of Trouble in Pediatric Orthopaedics, 2nd ed. (Wolters Kluwer, 2021), Figure ${ch}-${f}.`;
 
+/** Varshney, Essential Orthopedics: book page printed on the page (pdf page minus 29 in this section). */
+const E = (ch: number, f: string, pg: string) => `Courtesy: Varshney MK (ed). Essential Orthopedics (Principles and Practice), 2 vols (Jaypee, 2016), chapter ${ch}, Figure ${f}, p. ${pg}.`;
+
 /* ------------------------------------------------------------------ CEREBRAL PALSY */
 export const paedsCp = pack({
   id: 'paeds-cp-guide', title: 'Cerebral Palsy for the Orthopaedic Surgeon: Tone, GMFCS, Hips, Contractures, Surgery', place: 'paedsDeform', updated: '2027-01-01',
@@ -147,5 +150,136 @@ export const paedsCp = pack({
     'Hip screening intervals are not given as numbers because the book says guidelines differ worldwide and depend on GMFCS level.',
     'Botulinum toxin is named as a class; no doses are given.',
     'Figure 16-9 (pressure sore after SPLATT) is on an earlier page than its caption; the mapping was checked by its content.'
+  ]
+});
+
+/* ------------------------------------------------------------------ BOW LEGS, KNOCK KNEES, BLOUNT */
+export const paedsBlount = pack({
+  id: 'paeds-blount-guide', title: 'Bow Legs, Knock Knees and Blount Disease: Normal, Suspicious, Treat', place: 'paedsDeform', updated: '2027-01-01',
+  summary: 'The child with bent legs: what is normal at each age, how to tell physiological bowing from infantile Blount disease, late-onset Blount, rickets and focal fibrocartilaginous dysplasia, knock knees, and the treatment choices: brace, guided growth, osteotomy. With pictures',
+  aliases: ['bow legs', 'bowlegs', 'genu varum', 'physiological bowing', 'knock knees', 'genu valgum', 'Blount disease', 'infantile Blount', 'late onset Blount', 'tibia vara', 'adolescent tibia vara', 'Langenskiold', 'metaphyseal diaphyseal angle', 'Drennan angle', 'lateral thrust', 'medial beaking', 'intermalleolar distance', 'intercondylar distance', 'guided growth', 'hemiepiphysiodesis', 'eight plate', 'tension band plate', 'Metaizeau screw', 'tibial osteotomy compartment syndrome', 'focal fibrocartilaginous dysplasia', 'rickets bow legs', 'tibial torsion looks like bow legs', 'dhanush taang', 'O-shaped legs', 'X-shaped legs'],
+  badges: ['Staying Out of Trouble 2e ch. 27', 'Essential Orthopedics ch. 29'],
+  basis: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 27 (Caird, Skaggs) · Varshney, Essential Orthopedics ch. 29, pp. 716 to 719',
+  tagline: 'Most bent legs are normal. Bowing that is not improving after age 2, is asymmetric, with a lateral thrust or medial beak, is Blount disease until shown otherwise. Under 4 years treat early; older or with a bony bar needs more.',
+  stats: [
+    ['Over 95%', 'Of bowlegs at 18 months are physiological, not Blount', 'ok', 'Staying Out of Trouble ch. 27.'],
+    ['Up to 12°', 'Normal knock-knee angle between 2 and 11 years, intermalleolar distance up to 8 cm', 'info', 'Staying Out of Trouble ch. 27 (Heath and Staheli).'],
+    ['Under 4 years', 'Age at which osteotomy or guided growth for infantile Blount works best', 'op', 'Staying Out of Trouble ch. 27.']
+  ],
+  look: [
+    ['Age, growth on the curve, early walking, weight, unilateral or bilateral, improving or worsening, family history, past infection or trauma.', 'Staying Out of Trouble ch. 27.'],
+    ['Turn the patellae to face forward before you judge alignment, clinically and on the film; tibial torsion can look like bowing. Measure the intercondylar or intermalleolar distance.', 'Staying Out of Trouble ch. 27.'],
+    ['Standing AP long-leg film with patellae forward; look at the medial proximal tibial physis for beaking and slope after 2 years.', 'Staying Out of Trouble ch. 27.']
+  ],
+  act: [
+    ['Improving, symmetrical, generalised bowing of femur and tibia: observe, review in 6 months, parents photograph the child standing.', 'Staying Out of Trouble ch. 27.'],
+    ['Suspect Blount: MRI if over 4 to rule out a bony bar; guided growth or osteotomy, early, to overcorrect slightly.', 'Staying Out of Trouble ch. 27.'],
+    ['Short child, widened physes: check for rickets or a dysplasia and treat the cause first.', 'Staying Out of Trouble ch. 27.']
+  ],
+  flags: [
+    ['Tibial osteotomy: the anterior tibial artery passes the interosseous membrane; release the anterior compartment and avoid epidurals.', 'Staying Out of Trouble ch. 27.'],
+    ['Guided growth needs follow-up to the end; overcorrection and rebound are real.', 'Staying Out of Trouble ch. 27.']
+  ],
+  numbers: ['Maximum bowing at birth, straight at about 18 months, maximum valgus at about 4 years, straight to slight valgus at maturity', 'Tibial metaphyseal-diaphyseal angle over 16° raises the chance of Blount (over 11° in older work; under 10° resolves in 95%)', 'Late-onset Blount: age 9 or more; half have distal femoral varus too'],
+  key: [
+    ['Normal development never gets worse with time: worsening is always a concern.', 'Staying Out of Trouble ch. 27 (Skaggs).'],
+    ['Blount is a disorder of the medial proximal tibial physis under load (Hueter-Volkmann principle), common in early walkers who are heavy.', 'Essential Orthopedics ch. 29.'],
+    ['Before you correct an obvious deformity, look for a compensatory deformity that keeps the mechanical axis straight.', 'Staying Out of Trouble ch. 27.']
+  ],
+  glance: [
+    cards('Sort the child', ['Baby', 'Physiological', 'Symmetric, generalised bow, improving, age under 2 to 3.', 'ok'], ['Siren', 'Blount disease', 'Lateral thrust, focal tibial angulation, medial beak, not improving.', 'warn'], ['Bone', 'Other causes', 'Rickets, dysplasia, infection, focal fibrocartilaginous dysplasia.', 'info']),
+    sequence('Bowed legs, in order', 'History: age, early walker, weight, growth percentile, family', 'Patellae forward; measure distance; long-leg standing film', 'Physiological: review in 6 months; Blount: stage it', 'Under 4: guided growth or osteotomy; over 4: MRI for a bar', 'Follow to correction; overcorrect slightly'),
+    dodont(['Rotate the knees so the patellae point forward before you judge', 'Look for a compensatory deformity in metabolic disease', 'Place cannulated epiphyseal and solid metaphyseal screws for guided growth'], ['Rely on X-rays to call Blount under 2 years', 'Use a standard Blount staple in a young cartilaginous tibia', 'Use a tension band plate for growth arrest in leg length'])
+  ],
+  mistakes: [
+    ['Diagnosing Blount disease from an X-ray under 2 years', 'Definite signs (beaking, fragmentation) do not show before 2.', 'Use clinical signs and follow-up; take a standing film and compare in 6 months (Staying Out of Trouble ch. 27).'],
+    ['Judging alignment with the feet forward', 'In tibial torsion the patellae point outwards, so the legs seem bowed.', 'Turn the patellae forward; photograph and draw an X on the patella for the film (Staying Out of Trouble ch. 27).'],
+    ['Osteotomy alone when a bony bar is present', 'The deformity recurs quickly while there is growth left.', 'MRI after age 4; excise the bar as well (Staying Out of Trouble ch. 27).']
+  ],
+  from: 'Staying Out of Trouble in Pediatric Orthopaedics 2e ch. 27 (Caird, Skaggs); Varshney, Essential Orthopedics ch. 29, pp. 716 to 719.',
+  parts: [
+    { id: 'normal', title: 'What is normal, and how to measure', refs: ['sootp-ch27'], blocks: [
+      facts(
+        ['Maximum bowing at birth; straight legs at about 18 months; maximum knock knees around 4 years; straight to slightly valgus at maturity.', 'Staying Out of Trouble ch. 27.'],
+        ['History helps: normal pregnancy, early walking (Blount), nutritional rickets risk (dark skin, northern climate, breast-fed), previous infection or trauma, unilateral or bilateral, overweight, family history of bent bones (for example X-linked hypophosphataemic rickets).', 'Staying Out of Trouble ch. 27.'],
+        ['A child with bent legs whose height is more than 2 standard deviations below normal needs a search for rickets or a skeletal dysplasia.', 'Staying Out of Trouble ch. 27.'],
+        ['Measure the intercondylar distance (bowlegs) or intermalleolar distance (knock knees) and plot it; repeat at 6 months. Normal children of 2 to 11 years may have knock knees up to 12° and a distance up to 8 cm; bowlegs after 2 years is abnormal (Heath and Staheli).', 'Staying Out of Trouble ch. 27.'],
+        ['Same film conditions every time: weight-bearing status and patellae forward.', 'Staying Out of Trouble ch. 27.']
+      ),
+      quickFig('paeds-blount-normal-alignment', 'Normal progression: A, 6 months (bowed); B, 18 months (straight); C, 4 years (knock knees); D, adult (straight to slight valgus).', S(27, '1')),
+      fig('paeds-blount-normal-limits', 'Normal limits of knee angle (top) and intercondylar or intermalleolar distance (bottom) by age, with 2 standard deviations.', S(27, '4')),
+      fig('paeds-blount-patella-forward', 'Radiograph of a child with clinical left knock knee: externally rotated, the valgus is hidden (A); with the patella pointing forward the valgus shows (B).', S(27, '5')),
+      fig('paeds-blount-tibial-torsion-mimic', 'Apparent genu varum of tibial torsion: with the feet forward the knees point outwards (A); with the patellae forward there is no bowing (B).', S(27, '6'))
+    ] },
+    { id: 'varum', title: 'Genu varum: physiological, or Blount disease?', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      facts(
+        ['At 18 months, over 95% are physiological. Cover the foot and turn the patella to the ceiling: if the knee is then in valgus it is internal tibial torsion and not Blount.', 'Staying Out of Trouble ch. 27.'],
+        ['Suspect Blount when: the child is over 2, there is a lateral thrust in stance, focal angulation at the proximal tibia, medial beaking and downward slope of the proximal tibial metaphysis (not visible before 2 years), and the parents say it is not improving. Obesity, African ancestry, early walking and one side only raise suspicion.', 'Staying Out of Trouble ch. 27.'],
+        ['Likely physiological when: improving, symmetric, generalised bow of femur and tibia.', 'Staying Out of Trouble ch. 27.'],
+        ['Radiographic risk: metaphyseal-diaphyseal angle over 16° at 18 months raises the likelihood of Blount (Drennan’s older cut-off was 11°, and 15° is considered more appropriate); under 10° resolves in 95%.', 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29.'],
+        ['Blount disease is a growth disorder of the posteromedial proximal tibial physis under load (Hueter-Volkmann principle), causing varus, internal tibial torsion and sometimes flexion of the diaphysis on the epiphysis. It never occurs under 1 year. Infantile: under 3 years; juvenile: 4 to 10; adolescent: over 10.', 'Essential Orthopedics ch. 29.'],
+        ['Langenskiold staged the infantile form in six stages: 1 medial beak; 2 medial wedge and saucer; 3 step; 4 epiphysis crosses the physeal level; 5 medial cleft or double epiphysis; 6 medial physeal bridge. Simple osteotomy works up to stage IV before age 8; beyond that it often fails.', 'Essential Orthopedics ch. 29.']
+      ),
+      fig('paeds-blount-physiologic-siblings', 'A 3-year-old with bowed legs next to his brother who outgrew it; the radiograph shows generalised bowing of femur and tibia and normal physes, so he was observed; at 5 it had resolved.', S(27, '7')),
+      fig('paeds-blount-signs', 'Signs of Blount: lateral thrust (A), focal angulation at the proximal tibia (B), medial beaking with a downward-sloping metaphysis (C).', S(27, '8')),
+      fig('paeds-blount-langenskiold', 'Langenskiold stages 1 to 6 of infantile tibia vara.', E(29, '31A to F', '719'))
+    ] },
+    { id: 'treat', title: 'Treating Blount disease', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      facts(
+        ['Brace: an unjointed KAFO to unload the knee is argued for before age 3. It is hard to fit in an obese child and worn by day; its effect on natural history is controversial. About half of tibia vara may improve with time; progression is linked to Langenskiold stage 3 changes.', 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29.'],
+        ['Child over 3 with progressive varus and infantile radiographic changes: guided growth (temporary lateral hemiepiphysiodesis) or osteotomy, by shared decision. Guided growth: best under 4 years with no medial bony bar (check MRI); modular screw-and-plate rather than a standard staple (poor purchase in the cartilaginous tibia); not for a child with marked internal tibial torsion; follow until full correction, then remove the implant or arrest the physis to prevent recurrence. Tell families the leg will not be straight at once.', 'Staying Out of Trouble ch. 27.'],
+        ['Osteotomy: best under 4; over 4 get an MRI for a bar and excise it with the osteotomy. Cut the fibula obliquely first, midway down the leg. Straight tibial cut below the tubercle (pre-drill and finish with an osteotome). External rotation and lateral translation of the distal fragment first, then correct angulation; overcorrect into slight valgus; K-wires and a long leg cast. Check the mechanical axis in theatre with a cord and C-arm; it should pass through the knee centre or just lateral. The anterior tibial artery can be occluded by acute correction: release the anterior compartment and avoid epidural or intrathecal anaesthesia.', 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29.'],
+        ['Overcorrect the mechanical axis to at least 5° and translate the distal fragment laterally to reduce recurrence; add derotation. Stage IV and V cannot be treated by simple osteotomy; excise the bridge and interpose material. Stage VI with under 2 years of growth: realignment with lateral epiphysiodesis, later lengthening.', 'Essential Orthopedics ch. 29.'],
+        ['Late-onset (age 9 or more, usually obese): the beaking and fragmentation of the infantile form are rare; varus is in the tibia and half also have distal femoral varus. Femoral varus over 8° with much growth left: guided growth; little growth: femoral osteotomy with plate. Tibial osteotomy: an external fixator with acute or gradual correction is usually best (or the Afghan percutaneous osteotomy with a Gigli saw through two small incisions).', 'Staying Out of Trouble ch. 27.']
+      ),
+      fig('paeds-blount-guided-growth', 'A 3½-year-old with bilateral infantile Blount: MRI showed no bar; modular plates and screws were placed; at 22 and 31 months the correction is asymmetric and needs follow-up to avoid recurrence.', S(27, '9')),
+      fig('paeds-blount-staple-extrusion', 'A Blount staple extruding from a young tibia: use a modular screw-and-plate instead.', S(27, '10')),
+      fig('paeds-blount-mri-bar', 'MRI showing a bony bridge across the medial physis: osteotomy alone will recur.', S(27, '11')),
+      fig('paeds-blount-late-onset', 'Late-onset Blount disease in a 12-year-old: widened lateral physes of femur and tibia (yellow) and a blunted medial tibial epiphysis (red); there is no fragmentation.', S(27, '12'))
+    ] },
+    { id: 'other', title: 'Other causes of varus and the compensatory trap', refs: ['sootp-ch27'], blocks: [
+      facts(
+        ['Rickets (nutritional, renal, hypophosphataemic) gives varus or valgus, with widened and cupped physes. Renal rickets after age 4 usually goes into valgus. Control the disease medically first; surgery before that recurs, and osteotomies may not heal if the doses are wrong. Work with the endocrinologist.', 'Staying Out of Trouble ch. 27 (Caird).'],
+        ['Compensatory deformity: a child with hypophosphataemic rickets may have shaft varus balanced by distal femoral valgus. Correcting only the shaft leaves excess valgus. When a big anatomic deformity has a normal mechanical axis, look for the compensating one.', 'Staying Out of Trouble ch. 27.'],
+        ['Focal fibrocartilaginous dysplasia: a focal indentation of the medial proximal tibia with normal physis and epiphysis and no metaphyseal slope. At least 45% of tibial cases resolve, so observe first.', 'Staying Out of Trouble ch. 27.'],
+        ['Other causes: growth plate injury from trauma or infection (neonatal, meningococcal), skeletal dysplasia. Short stature plus deformity needs a work-up. Do not just do something: a 2-year-old with renal failure improved once the kidney problem was managed.', 'Staying Out of Trouble ch. 27.']
+      ),
+      fig('paeds-blount-rickets-compensation', 'Hypophosphataemic rickets: primary femoral shaft varus with compensatory distal femoral valgus.', S(27, '15')),
+      fig('paeds-blount-focal-fibrocartilaginous', 'Focal fibrocartilaginous dysplasia: a focal defect in the medial proximal tibia without metaphyseal sloping.', S(27, '16')),
+      link('/topic/mbd-rickets-osteomalacia-guide', 'Rickets and osteomalacia')
+    ] },
+    { id: 'valgum', title: 'Genu valgum and guided growth', refs: ['sootp-ch27'], blocks: [
+      facts(
+        ['Symmetric valgum peaks at 3 to 4 years and settles to 5° to 9°. Severe valgum, or at other ages, suggests renal osteodystrophy, skeletal dysplasia, or a post-traumatic cause (an incomplete proximal tibial metaphyseal, or Cozen, fracture).', 'Staying Out of Trouble ch. 27.'],
+        ['Consider surgery when symptomatic (gait, running, pain, patellar symptoms) or when the mechanical axis passes lateral to the middle of the lateral femoral condyle. The aim: axis within the middle two quadrants of the knee. Overcorrect slightly under age 10 because of rebound after implant removal.', 'Staying Out of Trouble ch. 27.'],
+        ['Guided growth: single screw (Metaizeau; good for distal tibia and distal femur; not the proximal tibia), 8-plate, or modular screw and plate. Permanent hemiepiphysiodesis overcorrected in 12%. Screws parallel to the physis give better correction than divergent ones; cannulated screw in the epiphysis over a wire, solid screw in the metaphysis.', 'Staying Out of Trouble ch. 27.'],
+        ['Follow every guided growth patient: a boy with spina bifida was lost for 4 years. An open growth plate does not mean a growing one: results are unpredictable in metabolic disease and skeletal dysplasia (a boy with Lowe syndrome got worse).', 'Staying Out of Trouble ch. 27.']
+      ),
+      fig('paeds-blount-valgum-axis', 'Renal osteodystrophy: widened physis, and a mechanical axis that falls lateral to the knee.', S(27, '17')),
+      fig('paeds-blount-single-screw', 'A single threaded screw across the edge of the growth plate as a hemiepiphysiodesis.', S(27, '18')),
+      fig('paeds-blount-eight-plate', 'The 8-plate: growth is blocked on one side, and the screws angle as the physis grows asymmetrically.', S(27, '19')),
+      fig('paeds-blount-plate-correction', 'Progressive angulation of the screws as the deformity corrects: at implantation, 2 and 9 months.', S(27, '20')),
+      fig('paeds-blount-malleolar-screw', 'A medial malleolar screw for a valgus ankle in a boy with spina bifida: almost neutral in A; 4 years later (B) after he was lost to follow-up.', S(27, '21')),
+      fig('paeds-blount-screw-plate-types', 'Cannulated screw in the epiphysis over a wire, solid screw in the metaphysis.', S(27, '23'))
+    ] },
+    { id: 'which', title: 'Which one, and when', refs: ['sootp-ch27', 'varshney-2016'], blocks: [
+      ifthen('Which one, and when', [
+        ['Under 2 to 3 years, symmetric, improving', 'Observe, measure, review in 6 months', 'Staying Out of Trouble ch. 27.'],
+        ['Not improving or worsening, with lateral thrust or beak, under 3', 'Consider a KAFO (controversial) and review at short intervals', 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29.'],
+        ['Progressive infantile Blount, age 3 to 4, no bar', 'Guided growth (modular plate) or osteotomy', 'Staying Out of Trouble ch. 27.'],
+        ['Over 4, or Langenskiold 4 or more', 'MRI for a bar; osteotomy with bar excision', 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29.'],
+        ['Late-onset, growth left', 'Guided growth for femoral varus over 8°; tibial osteotomy with an external fixator', 'Staying Out of Trouble ch. 27.'],
+        ['Rickets or short stature', 'Treat the disease first; surgery later', 'Staying Out of Trouble ch. 27.'],
+        ['Symptomatic valgum, axis lateral to the knee', 'Guided growth of the distal femur', 'Staying Out of Trouble ch. 27.']
+      ], 'Staying Out of Trouble ch. 27; Essential Orthopedics ch. 29. The steps are the authors’ practice, not a rule.')
+    ] }
+  ],
+  refs: ['sootp-ch27', 'varshney-2016'],
+  verify: [
+    'The MDA cut-offs differ by source: 16° (Staying Out of Trouble), 11° (Drennan, older) and 15° (Essential Orthopedics says newer studies favour it). We show all three.',
+    'The Langenskiold table is from Essential Orthopedics; Staying Out of Trouble does not give stages. The EO picture is small.',
+    'Essential Orthopedics says simple osteotomy works to stage IV before 8 years; Staying Out of Trouble says best under 4 years. Both shown.',
+    'No implant sizes or drug doses are given.',
+    'The link to the rickets page was checked to exist.'
   ]
 });
