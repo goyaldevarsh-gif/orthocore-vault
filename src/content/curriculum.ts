@@ -146,8 +146,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     cat('scopy-basics', 'Equipment, set-up and decisions', [
       ['scopy-tower', 'The arthroscopy tower: scope, camera, light and video', 'Which scope, how to keep the picture upright, and what to check before you cut', 'scopy-tower-guide'],
       ['scopy-fluid', 'Fluid, pump and swelling', 'Pressure, flow, bleeding and fluid that escapes into the tissues', 'scopy-fluid-guide'],
-      ['scopy-instruments', 'Instruments: shavers, burrs, punches, graspers and probes', 'Which tool for which job, and how to use a shaver safely', 'scopy-instruments-guide'],
-      ['scopy-instrument-set', 'Arthroscopy instruments one by one', 'Scope, probe, punch, passer, knot pusher and aimer, each with a picture', 'scopy-instrument-set-guide'],
+      ['scopy-instrument-set', 'Arthroscopy instruments one by one', 'Scope, probe, punch, passer, knot pusher and aimer, each with a picture, plus safe use of shavers, burrs and punches', 'scopy-instrument-set-guide'],
       ['scopy-sutures', 'Sutures, anchors and arthroscopic knots', 'Why knots fail and the rules that hold', 'scopy-sutures-anchors-guide'],
       ['scopy-portals', 'Portals and the systematic survey', 'Knee and shoulder portals and the order of looking', 'scopy-portals-guide'],
       ['scopy-positioning', 'Positioning, tourniquet and anaesthesia', 'Leg holder, beach chair, lateral, and what to pad', 'scopy-positioning-guide'],
@@ -368,7 +367,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['trauma-t-hand-assess', 'Hand injury: examine, X-ray, splint', 'Cascade, rotation, position of safety, slabs', 'trauma-hand-assess-guide'],
       ['trauma-t-metacarpal', 'Metacarpal fractures', 'Boxer, shaft, base, Bennett, Rolando', 'trauma-metacarpal-guide'],
       ['trauma-t-phalanx', 'Phalanx fractures, mallet, gamekeeper, finger dislocations', 'PIP, MCP, DIP, central slip, thumb UCL', 'trauma-phalanx-dislocation-guide'],
-      ['trauma-t-hand-soft', 'Hand tendons, fingertips and infections', 'Tendon zones, nailbed, Kanavel signs', 'trauma-hand-soft-tissue-guide']
+      ['trauma-t-hand-soft', 'Hand tendons, fingertips and infections', 'Tendon zones, nailbed, Kanavel signs, deep spaces, bites, herpetic whitlow, safe position', 'trauma-hand-soft-tissue-guide']
     ]),
     cat('trauma-wrist', 'Wrist and carpus', [
       ['trauma-t-wr-xray', 'Wrist X-rays: how to read them', 'Inclination, tilt, alignment, Gilula lines, scaphoid series', 'trauma-wrist-xray-guide'],
@@ -600,8 +599,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
     ])
   ] },
   { id: 'sports-assess', group: 'sports', no: '02', title: 'Region Assessment and Imaging', icon: 'Search', categories: [
-    cat('sports-assess-regions', 'Which scan and region guides', [
-      ['sports-t-scan', 'Which scan when: X-ray, ultrasound, CT, bone scan, MRI', 'Strengths and limits of each test, hidden fractures, radiation', 'sports-scan-when-guide'],
+    cat('sports-assess-regions', 'Region guides', [
       ['sports-t-hip-groin', 'Hip and groin pain in the athlete', 'Where it hurts, log roll, impingement tests, X-ray views, MR arthrogram', 'sports-hip-groin-guide'],
       ['sports-t-foot-ankle', 'Foot and ankle: examine and image', 'Swelling site, heel rise, standing films, MRI by tendon and ligament', 'sports-foot-ankle-assess-guide']
     ])
@@ -837,7 +835,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
   ] },
   { id: 'rad-found', group: 'radiology', no: '01', title: 'Foundations of Imaging', icon: 'ScanLine', categories: [
     cat('rad-found-core', 'Which test and how it works', [
-      ['rad-t-choose', 'Which test for which question', 'X-ray, ultrasound, CT, MRI, bone scan: strengths, limits, first choice', 'rad-choose-test-guide'],
+      ['rad-t-choose', 'Which test for which question', 'X-ray, ultrasound, CT, MRI, bone scan: strengths, limits, first choice, and the sports injury version', 'rad-choose-test-guide'],
       ['rad-t-xray', 'The plain film: views, stress views, weight-bearing, dose', 'Two views, avulsions, fat pads, stress and loaded films', 'rad-xray-views-guide'],
       ['rad-t-ct', 'CT, dual-energy CT and metal artefact', 'Fracture and implant CT, gout, artefact reduction', 'rad-ct-guide'],
       ['rad-t-mri-seq', 'MRI sequences in plain words', 'T1 or T2, STIR, gadolinium, gradient echo, metal', 'rad-mri-sequences-guide'],
@@ -993,8 +991,7 @@ const RAW_CURRICULUM: CurriculumSection[] = [
       ['opd-t-ap-joints', 'Many painful joints: approach', 'Pattern of joints and the page for each disease', 'opd-ap-joints-guide']
     ]),
     cat('opd-ap-hand', 'Hand', [
-      ['opd-t-dupuytren', 'Dupuytren’s contracture: stage, then choose', 'Needle, collagenase, fasciectomy, graft', 'opd-dupuytren-guide'],
-      ['opd-t-hand-inf', 'Hand infections: what needs draining', 'Deep spaces, bites, herpetic whitlow, safe position', 'opd-hand-infection-guide']
+      ['opd-t-dupuytren', 'Dupuytren’s contracture: stage, then choose', 'Needle, collagenase, fasciectomy, graft', 'opd-dupuytren-guide']
     ])
   ] }
   ,{ id: 'drug-pain', group: 'drugs', no: '01', title: 'Pain Drugs', icon: 'Pill', categories: [

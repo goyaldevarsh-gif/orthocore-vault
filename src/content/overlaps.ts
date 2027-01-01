@@ -11,7 +11,7 @@
  */
 export const OVERLAPS: { name: string; ids: string[] }[] = [
   // Which scan, which film, how to read it
-  { name: 'Which scan', ids: ['rad-choose-test-guide', 'sports-scan-when-guide', 'mri-ct-guide', 'rad-tools-guide'] },
+  { name: 'Which scan', ids: ['rad-choose-test-guide', 'mri-ct-guide', 'rad-tools-guide'] },
   { name: 'Reading films', ids: ['rad-present-film-guide', 'rad-xray-views-guide', 'rad-tools-guide'] },
   { name: 'Reading an MRI', ids: ['rad-mri-routine-guide', 'rad-mri-sequences-guide', 'scopy-mri-read-guide', 'scopy-shoulder-mri-read-guide', 'scopy-mri-learn-knee-guide'] },
   { name: 'Hip film', ids: ['hip-xray-guide', 'rad-adult-hip-guide', 'thr-postop-xray-guide'] },
@@ -22,7 +22,7 @@ export const OVERLAPS: { name: string; ids: string[] }[] = [
   { name: 'Neck film', ids: ['rad-cspine-film-guide', 'trauma-spine-cervical-guide', 'trauma-spine-first-guide', 'opd-neck-arm-pain-guide', 'sports-cspine-onfield-guide'] },
   { name: 'Spine film', ids: ['rad-lumbar-spine-guide', 'opd-scoliosis-guide', 'opd-spondylolisthesis-guide', 'trauma-spine-thoracolumbar-guide'] },
   // Instruments and theatre
-  { name: 'Scope instruments', ids: ['scopy-instrument-set-guide', 'scopy-instruments-guide', 'scopy-acl-instruments-guide', 'scopy-tower-guide'] },
+  { name: 'Scope instruments', ids: ['scopy-instrument-set-guide', 'scopy-acl-instruments-guide', 'scopy-tower-guide'] },
   { name: 'Fracture instruments', ids: ['trauma-fracture-instruments-guide', 'trauma-implant-by-fracture-guide', 'trauma-fixation-stability-guide'] },
   { name: 'Plates and screws', ids: ['trauma-fixation-plates-guide', 'trauma-plating-steps-guide', 'trauma-fixation-screws-guide', 'trauma-mipo-guide'] },
   { name: 'Nails', ids: ['trauma-fixation-nails-guide', 'trauma-nail-technique-guide', 'trauma-pfn-compared-guide', 'trauma-cmn-steps-guide', 'trauma-dhs-dcs-guide'] },
@@ -48,7 +48,7 @@ export const OVERLAPS: { name: string; ids: string[] }[] = [
   { name: 'CRPS', ids: ['trauma-crps-guide', 'rehab-crps-guide'] },
   { name: 'Carpal tunnel', ids: ['trauma-carpal-tunnel-guide', 'rehab-carpal-tunnel-guide', 'trauma-nerve-injury-guide'] },
   { name: 'Hand injury', ids: ['trauma-hand-assess-guide', 'trauma-metacarpal-guide', 'trauma-phalanx-dislocation-guide', 'trauma-hand-soft-tissue-guide', 'rehab-hand-wrist-guide', 'rehab-extensor-tendon-guide'] },
-  { name: 'Hand infection', ids: ['opd-hand-infection-guide', 'trauma-approach-hand-infection-guide', 'trauma-hand-soft-tissue-guide', 'inf-soft-tissue-guide'] },
+  { name: 'Hand infection', ids: ['trauma-hand-soft-tissue-guide', 'trauma-approach-hand-infection-guide', 'inf-soft-tissue-guide'] },
   // Shoulder
   { name: 'Shoulder dislocation', ids: ['trauma-shoulder-dislocation-guide', 'trauma-shoulder-posterior-guide', 'scopy-instability-choose-guide', 'rehab-path-bankart-guide', 'rehab-path-posterior-guide', 'scopy-posterior-mdi-guide'] },
   { name: 'Rotator cuff', ids: ['scopy-cuff-decide-guide', 'scopy-cuff-repair-guide', 'rehab-path-cuff-guide', 'scopy-cuff-irreparable-guide', 'scopy-cuff-mri-guide', 'scopy-cuff-exam-guide'] },

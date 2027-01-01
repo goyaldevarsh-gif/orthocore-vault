@@ -3,7 +3,8 @@ import { ClassificationsPage, ClassificationPage } from './pages/Classifications
 import { ChecklistsPage, ChecklistPage } from './pages/Checklists';
 import { VideosPage } from './pages/Videos';
 import { ReviewPage } from './pages/Review';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { PAGE_REDIRECTS } from './content/packs/merges';
 import { Shell } from './components/Shell';
 import { HomePage } from './pages/Home';
 import { ExplorePage } from './pages/Explore';
@@ -43,7 +44,7 @@ export function App() {
           <Route path="trauma" element={<Navigate to="/curriculum" replace />} />
           <Route path="cold" element={<Navigate to="/curriculum" replace />} />
           <Route path="c/:id" element={<CategoryPage />} />
-          <Route path="topic/:id" element={<TopicPage />} />
+          <Route path="topic/:id" element={<TopicRoute />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="guidelines" element={<GuidelinesPage />} />
           <Route path="evidence" element={<EvidencePage />} />
@@ -78,4 +79,11 @@ export function App() {
       </Routes>
     </HashRouter>
   );
+}
+
+/** A page that was merged into another keeps working: its old address opens the page that now holds it. */
+function TopicRoute() {
+  const { id = '' } = useParams();
+  const to = PAGE_REDIRECTS[id];
+  return to ? <Navigate to={`/topic/${to}`} replace /> : <TopicPage />;
 }

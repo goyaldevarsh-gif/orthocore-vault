@@ -128,7 +128,7 @@ const PLACE = {
   sportsTendon: ['Injury Core / Tendon', 'Sports'],
   sportsLigament: ['Injury Core / Ligament', 'Sports'],
   sportsBone: ['Injury Core / Bone stress', 'Sports'],
-  sportsAssess: ['Region Assessment and Imaging / Which scan and region guides', 'Sports'],
+  sportsAssess: ['Region Assessment and Imaging / Region guides', 'Sports'],
   sportsRtp: ['Return to Play and Rehab / Principles', 'Sports'],
   rehabPrinciples: ['Foundations of Rehabilitation / Principles, phases and orders', 'Rehab'],
   rehabGait: ['Foundations of Rehabilitation / Gait, aids and assessment', 'Rehab'],
