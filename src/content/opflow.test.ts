@@ -23,6 +23,7 @@ describe('operation flows', () => {
         else expect(PATHWAY_MAP[r.id], r.id).toBeTruthy();
       }
       for (const s of f.stages.flatMap((x) => x.steps ?? [])) {
+        expect(s.op.match(/\{[a-z]+\}/g)?.every((t) => ['{graft}', '{fix}', '{side}'].includes(t)) ?? true, s.title).toBe(true);
         if (s.fig) expect(findFigure(s.figPage!, s.fig), `${s.title}: ${s.fig}`).toBeTruthy();
         else expect(s.noFig, s.title).toBeTruthy();
         if (s.video) expect(VIDEOS.some((v) => v.id === s.video), s.video).toBe(true);

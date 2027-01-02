@@ -4,7 +4,7 @@ import { TOPIC_MAP, PATHWAY_MAP } from '../content';
 import { CHECKLIST_MAP } from '../content/checklists';
 import { CALCULATORS } from '../content/calculators';
 import { VIDEOS } from '../content/videos';
-import { FLOWS, FLOW_MAP, type FlowRow, type FlowStage, type FlowStep } from '../content/opflow';
+import { FLOWS, FLOW_MAP, type FlowRow, type FlowStage, type FlowStep, type OpFlow } from '../content/opflow';
 import { BlockView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead, RowLink } from '../components/ui';
@@ -66,23 +66,30 @@ function Stepper({ steps, did, flip }: { steps: FlowStep[]; did: boolean[]; flip
   );
 }
 
-const GRAFTS = ['hamstring', 'patellar tendon', 'quadriceps tendon', 'allograft'];
+function Checks({ items }: { items: { t: string; src: string }[] }) {
+  const [on, setOn] = useState<string[]>([]);
+  return (
+    <div className="of-checks"><b><Icon name="CircleCheck" size={15} />Confirm before you close</b>
+      <ul>{items.map((c) => <li key={c.t}><button type="button" className={on.includes(c.t) ? 'on' : ''} aria-pressed={on.includes(c.t)} onClick={() => setOn((o) => (o.includes(c.t) ? o.filter((y) => y !== c.t) : [...o, c.t]))}><Icon name={on.includes(c.t) ? 'CircleCheck' : 'Circle'} size={18} /><span>{c.t}<small>{c.src}</small></span></button></li>)}</ul>
+    </div>
+  );
+}
 
 /** Draft operative note from the steps ticked. Nothing is saved or sent: it lives on this screen only. */
-function OpNote({ title, steps, did }: { title: string; steps: FlowStep[]; did: boolean[] }) {
-  const [f, setF] = useState({ side: 'right', graft: GRAFTS[0], fem: 'button', tib: 'interference screw', find: '', close: 'Wounds closed in layers, dressing and brace applied.', comp: 'None.' });
+function OpNote({ flow, steps, did }: { flow: OpFlow; steps: FlowStep[]; did: boolean[] }) {
+  const joint = flow.joint ?? (flow.group === 'Shoulder arthroscopy' ? 'shoulder' : 'knee');
+  const [f, setF] = useState({ side: 'right', graft: flow.implant ?? '', fix: flow.fixation ?? '', find: '', close: 'Wounds closed in layers, dressing applied.', comp: 'None.' });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
-  const body = steps.filter((_, i) => did[i]).map((x) => x.op.replace('{graft}', f.graft).replace('{fem}', f.fem).replace('{tib}', f.tib));
-  const text = [`Procedure: ${title}, ${f.side} knee.`, `Findings: ${f.find || '(write your findings: cartilage, menisci, other ligaments, stump)'}`, `Steps: ${body.length ? body.join(' ') : '(tick the steps you did above)'}`, `Closure: ${f.close}`, `Complications: ${f.comp}`].join('\n');
+  const body = steps.filter((_, i) => did[i]).map((x) => x.op.replace('{graft}', f.graft || 'implant').replace('{fix}', f.fix || 'details as per the implant record').replace('{side}', f.side));
+  const text = [`Procedure: ${flow.title}, ${f.side} ${joint}.`, `Findings: ${f.find || '(write your findings)'}`, `Steps: ${body.length ? body.join(' ') : '(tick the steps you did above)'}`, `Closure: ${f.close}`, `Complications: ${f.comp}`].join('\n');
   const [ok, setOk] = useState(false);
   return (
     <details className="of-note">
       <summary><Icon name="FileText" size={18} />Draft operative note<small>{did.filter(Boolean).length} of {steps.length} steps ticked</small><Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
       <div className="of-fields">
         <label>Side<select value={f.side} onChange={set('side')}><option>right</option><option>left</option></select></label>
-        <label>Graft<select value={f.graft} onChange={set('graft')}>{GRAFTS.map((g) => <option key={g}>{g}</option>)}</select></label>
-        <label>Femoral fixation<input value={f.fem} onChange={set('fem')} /></label>
-        <label>Tibial fixation<input value={f.tib} onChange={set('tib')} /></label>
+        <label>Graft or implant<input value={f.graft} onChange={set('graft')} /></label>
+        <label className="wide">Fixation, sizes, implant details<input value={f.fix} onChange={set('fix')} /></label>
         <label className="wide">Findings<textarea rows={2} value={f.find} onChange={set('find')} /></label>
         <label className="wide">Closure<input value={f.close} onChange={set('close')} /></label>
         <label className="wide">Complications<input value={f.comp} onChange={set('comp')} /></label>
@@ -109,7 +116,7 @@ function Scrub() {
   );
 }
 
-function Stage({ flow, st, n, done, toggle, title }: { flow: string; st: FlowStage; n: number; done: boolean; toggle: () => void; title: string }) {
+function Stage({ flow, st, n, done, toggle, fl }: { flow: string; st: FlowStage; n: number; done: boolean; toggle: () => void; fl: OpFlow }) {
   const [did, setDid] = useState<boolean[]>(() => (st.steps ?? []).map(() => false));
   return (
     <section id={`st-${st.id}`} className="of-stage">
@@ -118,12 +125,13 @@ function Stage({ flow, st, n, done, toggle, title }: { flow: string; st: FlowSta
         <div><h2>{st.title}</h2><small>{st.sub}</small></div>
         <button type="button" className={`of-check ${done ? 'on' : ''}`} aria-pressed={done} aria-label={`Mark ${st.title} done`} onClick={toggle}><Icon name="Check" size={18} /></button>
       </header>
-      {st.steps && <><Stepper key={flow} steps={st.steps} did={did} flip={(i) => setDid((d) => d.map((v, k) => (k === i ? !v : v)))} /><OpNote title={title} steps={st.steps} did={did} /></>}
+      {st.steps && <><Stepper key={flow} steps={st.steps} did={did} flip={(i) => setDid((d) => d.map((v, k) => (k === i ? !v : v)))} /><OpNote flow={fl} steps={st.steps} did={did} /></>}
       {st.risks && <div className="of-risks">{st.risks.map((r) => { const t = rowTarget(r.go); return (
         <details key={r.name}><summary>{r.name}<Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
           <dl><dt>Recognise</dt><dd>{r.spot}</dd><dt>Prevent</dt><dd>{r.prevent}</dd><dt>Manage</dt><dd>{r.fix}</dd></dl>
           {t && <Link to={t.to} className="of-more">{r.go.note}<Icon name="ChevronRight" size={16} /></Link>}
         </details>); })}<p className="of-src">From Atlas of Knee Arthroscopy ch. 3 (pitfalls) and DeLee &amp; Drez ch. 98 and 107, as on the linked page.</p></div>}
+      {st.checks && <Checks items={st.checks} />}
       <Rows rows={st.rows} />
       {st.gaps?.map((g) => <Gap key={g} text={g} />)}
     </section>
@@ -147,7 +155,7 @@ export default function OpFlowPage() {
       </nav>
       {id === 'acl' && <Scrub />}
       <p className="of-prog">{count} of {flow.stages.length} stages done (your own tick, kept on this phone)</p>
-      {flow.stages.map((s, i) => <Stage key={s.id} flow={id} st={s} n={i + 1} done={done.includes(key(s.id))} toggle={() => toggle(s.id)} title={flow.title} />)}
+      {flow.stages.map((s, i) => <Stage key={s.id} flow={id} st={s} n={i + 1} done={done.includes(key(s.id))} toggle={() => toggle(s.id)} fl={flow} />)}
     </div>
   );
 }
