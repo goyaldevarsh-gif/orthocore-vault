@@ -28,6 +28,7 @@ import { WelcomePage } from './pages/Welcome';
 import { AiPage } from './pages/Ai';
 import { WhatsNewPage } from './pages/WhatsNew';
 import PreviewHome from './pages/PreviewHome';
+import OpFlowPage from './pages/OpFlow';
 import { FinderPage, FinderResultPage } from './pages/Finder';
 
 export function App() {
@@ -48,6 +49,7 @@ export function App() {
           <Route path="cold" element={<Navigate to="/curriculum" replace />} />
           <Route path="c/:id" element={<CategoryPage />} />
           <Route path="topic/:id" element={<TopicRoute />} />
+          <Route path="flow/:id" element={<OpFlowPage />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="guidelines" element={<GuidelinesPage />} />
           <Route path="evidence" element={<EvidencePage />} />
