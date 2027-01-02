@@ -4,7 +4,7 @@ import { TOPIC_MAP, PATHWAY_MAP } from '../content';
 import { CHECKLIST_MAP } from '../content/checklists';
 import { CALCULATORS } from '../content/calculators';
 import { VIDEOS } from '../content/videos';
-import { FLOW_MAP, type FlowRow, type FlowStage, type FlowStep } from '../content/opflow';
+import { FLOWS, FLOW_MAP, type FlowRow, type FlowStage, type FlowStep } from '../content/opflow';
 import { BlockView } from '../components/Blocks';
 import { Icon } from '../components/Icon';
 import { PageHead, RowLink } from '../components/ui';
@@ -148,6 +148,19 @@ export default function OpFlowPage() {
       {id === 'acl' && <Scrub />}
       <p className="of-prog">{count} of {flow.stages.length} stages done (your own tick, kept on this phone)</p>
       {flow.stages.map((s, i) => <Stage key={s.id} flow={id} st={s} n={i + 1} done={done.includes(key(s.id))} toggle={() => toggle(s.id)} title={flow.title} />)}
+    </div>
+  );
+}
+
+/** All operation flows, by region. */
+export function OpFlowHome() {
+  const groups = ['Knee arthroscopy', 'Shoulder arthroscopy', 'Arthroplasty'] as const;
+  return (
+    <div className="page">
+      <PageHead title="Operation flow" sub="One operation from choosing the patient to follow-up: steps with a picture each, the tray, what to do if it goes wrong, and a draft operative note." />
+      {groups.map((g) => { const fl = FLOWS.filter((f) => f.group === g); return fl.length ? (
+        <section key={g}><h2 className="of-grp">{g}</h2><div className="list-card">{fl.map((f) => <RowLink key={f.id} to={`/flow/${f.id}`} icon="Scissors" title={f.title} sub={f.sub} />)}</div></section>
+      ) : null; })}
     </div>
   );
 }

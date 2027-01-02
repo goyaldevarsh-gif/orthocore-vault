@@ -1,3 +1,4 @@
+import { FLOWS } from '../content/opflow';
 import { stripDuty, dutyIntents } from './duty';
 import { DUTIES } from '../content/workflow';
 import { QUESTIONS } from '../content/decisions';
@@ -178,6 +179,8 @@ function build(): Doc[] {
   for (const [id, title, sub, to, kw] of BROWSE) out.push(mk({ group: 'Browse', kind: 'Page', aka: id === 'ai' ? ['ai'] : [], id, title, sub, to, primary: norm(title), secondary: norm(kw) }));
   out.push(mk({ group: 'Browse', kind: 'Page', id: 'duty-home', title: 'Duty mode', sub: 'Casualty, OPD, elective surgery: start from what you are doing', to: '/duty', primary: 'duty mode', secondary: 'workflow on call duty casualty ward ot post op follow up opd elective' }));
   for (const du of DUTIES) for (const [i, st] of du.steps.entries()) out.push(mk({ group: 'Browse', kind: 'Page', id: `duty-${du.id}-${st.id}`, title: `${st.title} (${du.title})`, sub: `Duty mode · step ${i + 1}: ${st.sub}`, to: `/duty/${du.id}/${st.id}`, primary: norm(`${st.title} ${du.title}`), secondary: norm(`${st.sub} duty mode workflow`) }));
+  out.push(mk({ group: 'Browse', kind: 'Page', id: 'flow-home', title: 'Operation flow', sub: 'One operation from patient selection to follow-up, with steps, tray and draft op note', to: '/flow', primary: 'operation flow', secondary: 'operative steps surgical steps op note operative note technique walkthrough step by step' }));
+  for (const f of FLOWS) out.push(mk({ group: 'Browse', kind: 'Page', id: `flow-${f.id}`, title: `${f.title}: operation flow`, sub: `${f.group} · ${f.sub}`, to: `/flow/${f.id}`, aka: f.aka, primary: norm(`${f.title} operation flow`), secondary: norm(`${f.aka.join(' ')} steps tray op note technique`) }));
   out.push(mk({ group: 'Browse', kind: 'Page', id: 'learn-home', title: 'Learning paths', sub: 'Arthroplasty and arthroscopy in learning order: start here, do the operation, hard cases', to: '/learn', primary: 'learning paths', secondary: 'learning path roadmap syllabus where to start beginner intermediate advanced order study plan arthroplasty arthroscopy' }));
   for (const tr of PATH_TRACKS) out.push(mk({ group: 'Browse', kind: 'Page', id: `learn-${tr.id}`, title: `Learning path: ${tr.title}`, sub: tr.sub, to: `/learn/${tr.id}`, primary: norm(`learning path ${tr.title}`), secondary: norm('roadmap syllabus beginner intermediate advanced') }));
   out.push(mk({ group: 'Browse', kind: 'Page', id: 'decisions-home', title: 'Decision centre', sub: 'Which implant, operate or conservative, which approach, which classification, complications', to: '/decisions', primary: 'decision centre', secondary: 'decisions which implant operate conservative approach classification changes management complication' }));

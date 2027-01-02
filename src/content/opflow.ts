@@ -38,13 +38,15 @@ export interface FlowStage {
   /** Visible gaps: what the sources we hold do not give. */
   gaps?: string[];
 }
-export interface OpFlow { id: string; title: string; sub: string; stages: FlowStage[] }
+export interface OpFlow { id: string; title: string; sub: string; group: 'Knee arthroscopy' | 'Shoulder arthroscopy' | 'Arthroplasty'; /** Pages that show a link to this flow. */ pages: string[]; /** Words people search for. */ aka: string[]; stages: FlowStage[] }
 
 const SB = 'scopy-acl-single-bundle-guide';
 
 export const FLOWS: OpFlow[] = [
   {
-    id: 'acl', title: 'ACL reconstruction', sub: 'Six stages, from choosing the patient to the follow-up',
+    id: 'acl', title: 'ACL reconstruction', sub: 'Six stages, from choosing the patient to the follow-up', group: 'Knee arthroscopy',
+    pages: ['scopy-acl-single-bundle-guide', 'scopy-acl-decide-guide', 'scopy-acl-graft-guide', 'scopy-acl-fixation-guide', 'scopy-acl-instruments-guide', 'scopy-acl-length-guide'],
+    aka: ['ACL operation', 'ACLR', 'ACL surgery steps', 'anterior cruciate ligament reconstruction', 'ACL op note', 'ACL step by step'],
     stages: [
       { id: 'select', title: 'Patient selection', sub: 'Who, when, and what else is torn', icon: 'Users', rows: [
         { id: 'scopy-acl-decide-guide', s: 'who', note: 'Who needs surgery, who can wait' },
@@ -118,3 +120,7 @@ export const FLOWS: OpFlow[] = [
   }
 ];
 export const FLOW_MAP: Record<string, OpFlow> = Object.fromEntries(FLOWS.map((f) => [f.id, f]));
+
+/** Page id to the flows that link to it. */
+export const FLOWS_OF_PAGE: Record<string, { id: string; title: string }[]> = {};
+for (const f of FLOWS) for (const pg of f.pages) (FLOWS_OF_PAGE[pg] ??= []).push({ id: f.id, title: f.title });

@@ -48,7 +48,8 @@ export default function PreviewHome() {
         <nav className="pv-links" aria-label="Quick links">
           <Link to="/workspace">Continue</Link><i />
           <Link to="/starred">Starred{starCount ? ` · ${starCount}` : ''}</Link><i />
-          <Link to="/tools">Tools</Link>
+          <Link to="/tools">Tools</Link><i />
+          <Link to="/flow">Operations</Link>
         </nav>
 
         {cont && (

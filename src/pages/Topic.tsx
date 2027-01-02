@@ -1,3 +1,4 @@
+import { FLOWS_OF_PAGE } from '../content/opflow';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { GUIDELINES, REF_MAP, sectionTitle, sectionAnchor, TOPIC_MAP } from '../content';
@@ -229,6 +230,7 @@ export function TopicPage() {
         <article className="topic-main">
           <PageHead back eyebrow={topic.crumb} title={topic.title}
             right={<button className={`icon-btn save ${saved ? 'on' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove bookmark' : 'Bookmark'} onClick={() => toggleSaved(topic.id)}><Icon name={saved ? 'BookmarkCheck' : 'Bookmark'} size={22} /></button>} />
+          {(FLOWS_OF_PAGE[topic.id] ?? []).map((f) => <Link key={f.id} to={`/flow/${f.id}`} className="h4-ai"><Icon name="Scissors" size={18} /><b>Operation flow: {f.title}</b><Icon name="ChevronRight" size={20} /></Link>)}
           {rules ? <RulesView topic={topic} /> : <>
           <PageSwitch id={topic.id} />
           <div className="segmented tmode" role="tablist" aria-label="Reading mode">
