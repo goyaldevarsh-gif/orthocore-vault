@@ -128,6 +128,7 @@ const BROWSE: [string, string, string, string, string][] = [
   ['classifications', 'All classifications', 'Grades, types and zones for knee and hip', '/classifications', 'classification grade type zone'],
   ['checklists', 'All checklists', 'Tick-off lists for clinic and theatre', '/checklists', 'checklist list tick theatre clinic'],
   ['videos', 'Video library', 'Operations and examination, by joint', '/videos', 'video videos library watch operation film'],
+  ['install', 'Install the app', 'Android and iPhone: add to Home Screen, offline, updates', '/install', 'install app add to home screen android iphone ios ipad chrome safari pwa download shortcut icon offline update stuck old version not updating'],
   ['whats-new', 'What’s new', 'New topics and changes', '/whats-new', 'whats new news update latest'],
   ['ai', 'Ask Expert AI', 'Written answers with sources', '/ai', 'ai expert ask chatbot question']
 ];

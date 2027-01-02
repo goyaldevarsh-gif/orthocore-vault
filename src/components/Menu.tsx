@@ -64,6 +64,7 @@ const LINK_SECTIONS: { id: string; title: string; icon: string; items: Item[] }[
     { to: '/workspace', label: 'Recently viewed', icon: 'History' }
   ] },
   { id: 'more', title: 'Settings & More', icon: 'Settings', items: [
+    { to: '/install', label: 'Install the app (Android, iPhone)', icon: 'Download' },
     { to: '/settings', label: 'Settings', icon: 'Settings' },
     { to: '/profile', label: 'Profile & sign-in', icon: 'UserRound' },
     { to: '/whats-new', label: "What's new", icon: 'Newspaper' },

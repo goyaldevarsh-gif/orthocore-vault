@@ -25,6 +25,7 @@ import { StarredPage } from './pages/Starred';
 import { AboutPage, NotFound, SavedPage, SettingsPage, SourcesPage, WorkspacePage } from './pages/Misc';
 import { ProfilePage, TeamPage } from './pages/Team';
 import { WelcomePage } from './pages/Welcome';
+import { InstallPage } from './pages/Install';
 import { AiPage } from './pages/Ai';
 import { WhatsNewPage } from './pages/WhatsNew';
 import PreviewHome from './pages/PreviewHome';
@@ -82,6 +83,7 @@ export function App() {
           <Route path="settings" element={<SettingsPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="review" element={<ReviewPage />} />
+          <Route path="install" element={<InstallPage />} />
           <Route path="welcome" element={<WelcomePage />} />
           <Route path="ai" element={<AiPage />} />
           <Route path="whats-new" element={<WhatsNewPage />} />
