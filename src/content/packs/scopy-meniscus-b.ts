@@ -56,7 +56,7 @@ export const scopyMeniscusRoot = pack({
     ['Copying one rehab plan for every root', 'Our sources give different weight-bearing times for medial and lateral repairs.', 'Follow the surgeon’s plan for the technique used. The rehab table shows the differences.']
   ],
   from: 'AANA Knee ch. 8 (Weller, Harner); Familiari F et al, Arthrosc Tech 2022 (CC BY); Mameri ES et al, Arthrosc Tech 2023 (text only); Kopf S et al, ESSKA 2019.',
-  refs: ['aana-knee-ch8', 'familiari-root-2022', 'mameri-root-2023', 'esska-meniscus-2019', 'delee-4e-ch96', 'kim-2021-ch19', 'kim-2021-ch20'],
+  refs: ['aana-knee-ch8', 'familiari-root-2022', 'mameri-root-2023', 'esska-meniscus-2019', 'delee-4e-ch96', 'kim-2021-ch19', 'kim-2021-ch20', 'kim-2021-ch31'],
   verify: [
     'Rehabilitation differs: AANA ch. 8 (medial): brace locked at 20°, non-weight-bearing, full weight over 8 weeks, motion 0–90°. Mameri 2023: non-weight-bearing 6 weeks, motion up to 90° for 2 weeks, running at 12 weeks. Familiari 2022 (lateral): non-weight-bearing 4 weeks, motion 0–90° for 2 weeks, no deep squats beyond 70° for 4 months. We show all three and do not choose.',
     'The Mameri paper is NC-ND, so we use its text and link to its video. We reproduce no figure from it.',
@@ -129,6 +129,32 @@ export const scopyMeniscusRoot = pack({
         ['Mameri 2023 (medial)', 'Non-weight-bearing 6 weeks, motion up to 90° for 2 weeks, running at 12 weeks'],
         ['Familiari 2022 (lateral)', 'Non-weight-bearing 4 weeks, motion 0–90° for 2 weeks, no deep squats over 70° for 4 months']
       ], 'Source: as shown. The three differ, so we list them all.')
+    ] },
+    { id: 'extrusion', title: 'Extrusion: what it means, and when to repair', blocks: [
+      fig('kim31-7-centralization-anchors', 'Centralization: (a) anchor at the edge of the tibial plateau, as far back as possible; (b) suture lasso makes a mattress stitch at the meniscus–capsule margin; (c) second anchor 1 cm in front; (d) the extruded meniscus is pulled back onto the rim.', KIM_FIG(31, 'Koga H, Katagiri H', '7', '369')),
+      facts(
+        ['Extrusion means the meniscus body is pushed out beyond the rim of the tibial plateau. Look for it on the coronal MRI. More than 3 mm suggests a root tear or radial tear.', 'AANA Knee ch. 8; Kim ch. 31. The meniscus spreads load by hoop tension, so when the ring is cut at the root it squeezes out like a torn tyre.'],
+        ['A posterior root tear raises peak contact pressure by about 25%, like a total meniscectomy. Repair brings it back to normal.', 'Kim ch. 19 (Min, Park).'],
+        ['Extrusion also follows radial tears and partial meniscectomy, and it is an independent risk factor for osteoarthritis and knee pain.', 'Kim ch. 31 (Koga, Katagiri).'],
+        ['In the probe test the midbody is pushed out over the rim to confirm extrusion at arthroscopy.', 'Kim ch. 31. It shows that the meniscus is free to move out, so the ring is not holding.'],
+        ['Repair often fixes the root but not the extrusion. In one study extrusion fell from 4.3 to 2.1 mm after pull-out repair and from 4.1 to 2.2 mm after anchor repair, in another from 3.9 to 3.5 mm.', 'Kim ch. 20 (Chung).'],
+        ['It matters whether extrusion falls. Knees in which it fell at 1 year did better than knees in which it rose: Lysholm 88 vs 81, arthritis progression 50% vs 87%.', 'Kim ch. 20. Extrusion that stays tells you the meniscus still does not carry load.'],
+        ['Three ways to reduce it: repair the root at its true footprint, use a locking Mason-Allen stitch, and add centralization. A bed placed too far back raises extrusion.', 'Kim ch. 20, ch. 31. The true footprint restores the ring length, and a locking stitch holds the edge with more contact area.']
+      ),
+      table('Which one, and when', ['Situation', 'Choose', 'Why'], [
+        ['Acute or good-tissue root tear, cartilage under grade 3', 'Root repair at the true footprint', 'It restores the ring and the load sharing.'],
+        ['Root repair, but the meniscus stays out after the stitch is pulled', 'Add centralization (anchor stitches to the tibial rim)', 'The anchor stitches share the load with the pull-out stitches, so the repair is less likely to fail.'],
+        ['Varus knee with extrusion, weight bearing line under 40%', 'HTO plus centralization, with or without root repair', 'Repair alone would fail in a loaded varus knee. Moving the load off the compartment protects the repair.'],
+        ['Chronic root tear with grade 3 to 4 cartilage', 'Partial meniscectomy if non-operative care has failed', 'Repairing tissue in an arthritic compartment is unlikely to help.']
+      ], 'Source: Kim 2021 ch. 19, 20 and 31. Centralization has no specific clinical results in root repair and may limit meniscus motion (Kim ch. 20). The last row is from Kim ch. 19.'),
+      how(
+        ['Confirm extrusion', 'Push the midbody out over the rim with a probe.', 'It proves the ring is not holding and shows how far it must come back.'],
+        ['Mobilise the meniscus', 'Release the meniscotibial capsule from the tibial plateau with a rasp, through a midmedial portal 1 cm above the meniscus and just in front of the medial femoral condyle.', 'A meniscus tied down to capsule cannot be brought in. Releasing it lets the root and body go back to the footprint.'],
+        ['First anchor', 'All-suture anchor on the tibial plateau edge, as far back as possible. Pass a mattress stitch through the meniscus–capsule margin.', 'A mattress stitch pulls the meniscus inward and down and does not just hold its edge.'],
+        ['Second anchor', 'Another anchor 1 cm in front of the first, same stitch. Tie with a self-locking sliding knot.', 'Two points spread the pull along the body so it does not tilt.'],
+        ['Check', 'The body should sit on the rim.', 'Extrusion gone means the ring is working again.']
+      ),
+      warn('Centralization has no specific clinical results in root repair yet, and it may limit normal meniscus motion in flexion and extension (Kim ch. 20).')
     ] },
     { id: 'kim', title: 'A textbook view: Kim 2021 (ch. 19 and 20), beside AANA', blocks: [
       p('Kim has two chapters on root tears: ch. 19 (Min and Park) on how common they are and why they happen, and ch. 20 (Chung) on repair and results. AANA ch. 8 comes first on this page. Kim agrees on the big points and adds the points below.'),
