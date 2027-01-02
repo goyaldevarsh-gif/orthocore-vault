@@ -1,6 +1,7 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, KIM_FIG, RANDELLI_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, INSALL_FIG, KIM_FIG, RANDELLI_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
+const IN8 = (f: string, pg: string) => INSALL_FIG(f, pg, 'Gonzalez FM, Zoga AC.');
 const A3 = (f: string, pg: string) => ATLAS_KNEE_FIG(3, 'Prejbeanu R, Vermesan D', f, pg);
 const K9 = (f: string, pg: string) => KIM_FIG(9, 'Kim JM, Kim JG', f, pg);
 const R22 = (f: string, pg: string) => RANDELLI_FIG(22, 'Menetrey J, Cavaignac E, Tscholl P', f, pg);
@@ -298,7 +299,7 @@ export const scopyAclSingle = pack({
     ['Fixing the graft without thinking about tension', 'Atlas ch. 3: too little tension leaves it slack, and too much brings stiffness and poor healing.', 'Pretension on the table, cycle the knee, and fix in the planned position.']
   ],
   from: 'Richmond JC, Maher JR, Dasti UR, AANA Knee ch. 25; Prejbeanu R, Vermesan D, Atlas ch. 3; Niska JA et al, DeLee & Drez ch. 98.',
-  refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'delee-4e-ch98', 'kim-2021-ch9'],
+  refs: ['aana-knee-ch25', 'atlas-knee-ch3', 'atlas-knee-ch4', 'delee-4e-ch98', 'kim-2021-ch9', 'kim-2021-ch1', 'insall-6e-ch8', 'insall-6e-ch53'],
   verify: [
     'Remnant preservation: Kim ch. 9 says clinical results are not shown to be better than removing the remnant (meta-analyses: similar stability) and that it can block the view of the femoral footprint, so it should be done by experienced surgeons. Single-centre studies it quotes are mixed on proprioception and tunnel widening. AANA ch. 25 does not describe it. We show it as an option, not a recommendation.',
     'The position for graft fixation differs: AANA ch. 25 (pearl 5) says fix in full extension with high tension. Atlas ch. 3 says about 30° with an 8 kg pull. AANA ch. 26 fixes the two bundles at 0° and 20–30°. AANA ch. 27 fixes the tibial side in full extension. We show all.',
@@ -356,6 +357,50 @@ export const scopyAclSingle = pack({
         ['Medial portal', 'Better footprint and graft angle (Atlas ch. 3). Needs 110–120° and a low portal (AANA Knee ch. 25). Cartilage and nerve are at risk in a cadaver study with high and low flexion (Atlas ch. 3).'],
         ['Transtibial', 'Cannot reach the native footprint without a more posterior tibial tunnel. Grafts end up more vertical and rotational control is poorer (Atlas ch. 3).']
       ], 'Source: Atlas ch. 3; AANA Knee ch. 25.')
+    ] },
+    { id: 'tunnelcheck', title: 'Is the tunnel in the right place? How to check', blocks: [
+      table('Tunnel error, what it does, and why', ['Error', 'What happens', 'Why'], [
+        ['Femoral tunnel too far forward', 'Graft tight in flexion, slack in extension; the knee will not bend fully.', 'The front of the notch is further from the tibia when the knee bends, so a graft fixed there is stretched in flexion. This is the most common error: 48% of revisions in the MARS group.'],
+        ['Femoral tunnel too far back', 'Graft tight in extension, slack in flexion. Risk of blowing out the back wall of the tunnel.', 'The graft is short and the back wall is thin, so fixation is lost.'],
+        ['Femoral tunnel too vertical (12 o\'clock)', 'Controls front-to-back slide but not rotation.', 'A vertical graft sits in the middle of the notch and does not resist the twisting of the pivot shift.'],
+        ['Tibial tunnel too far forward', 'Graft hits the roof of the notch in extension. Loss of extension, then graft failure.', 'The front wall of the tunnel is in front of the roof line (Blumensaat line), so the graft is pinched at the notch roof.'],
+        ['Tibial tunnel too far back', 'Graft too vertical, poor rotational control. Tunnel at or behind 50% of the tibial depth (Amis and Jakob line) did worse.', 'A graft that runs steeply has the same weakness as a vertical femoral tunnel.'],
+        ['Tibial tunnel too medial or lateral', 'Impingement on the side of the notch, laxity or chronic synovitis.', 'The graft rubs on the condyle on the side it leans to.']
+      ], 'Source: Insall & Scott 6e ch. 53 (Walczak, Steiner, Archibald, Baer), pp. 671–672; Kim 2021 ch. 1 (Ha) on biomechanics; Atlas ch. 4 (Haragus, revision). The "Why" column is the reasoning from the same pages.'),
+      table('How to measure it', ['Where', 'Landmark', 'Source'], [
+        ['Tibia, lateral X-ray or sagittal MRI', 'The front edge of the tibial tunnel lies just behind the roof line (Blumensaat line). The graft runs parallel to it and never touches it.', 'Insall & Scott ch. 8, ch. 53'],
+        ['Tibia, lateral X-ray', 'Tunnel centre must be in front of 50% of the tibial depth (Amis and Jakob line).', 'Insall & Scott ch. 53'],
+        ['Tibia, coronal plane', 'Graft angle of 60–65° to the joint line, lateral edge of the tunnel in line with the lateral tibial spine.', 'Insall & Scott ch. 8'],
+        ['Femur, sagittal MRI', 'Opening between the notch roof and the back cortex of the femur.', 'Insall & Scott ch. 8'],
+        ['Femur, coronal MRI', 'Opening at 10–11 o\'clock in a right knee and 1–2 o\'clock in a left knee.', 'Insall & Scott ch. 8'],
+        ['If the tunnel is needed for revision', '3D CT is the best way to measure position and size. Plain X-ray shows only the rough place, and MRI is poor for the tunnel.', 'Atlas ch. 4 (Haragus); Kim ch. 11 (revision)']
+      ], 'Source: Insall & Scott 6e ch. 8 (Gonzalez, Zoga), ch. 53. The clock-face is used here only to read a finished MRI. At the time of surgery use the footprint, not clock numbers (Atlas ch. 3, see the tunnel section above).'),
+      fig('insall-8-18-acl-tibial-tunnel-mri', 'Sagittal MRI: the anteromedial bundle graft enters at the junction of the anterior and middle third of the tibia. The posterolateral bundle is just behind the midpoint.', IN8('8.18', '169')),
+      facts(
+        ['The femoral tunnel matters more than the tibial tunnel. The tibial tunnel is more forgiving.', 'Kim ch. 1 (Ha); Insall & Scott ch. 53. An error of a few mm at the femur changes the tension through the whole arc of motion, while the tibial side only moves the graft a little.'],
+        ['Check the tunnel position on the scope and on a lateral X-ray or fluoroscopy before the graft goes in. A pin is easier to move than a tunnel.', 'Atlas ch. 3; Kim ch. 1. A drilled tunnel cannot be undone, but a pin can be replaced.'],
+        ['Isometric placement is not the aim. The native ACL is not isometric and sits lower, so an isometric (more vertical) graft gives worse rotation control.', 'Kim ch. 1 (Ha).']
+      ),
+      link('/topic/scopy-acl-revision-guide', 'Revision ACL: plan the new tunnels around the old ones'),
+      link('/topic/scopy-acl-length-guide', 'Tunnel and graft lengths')
+    ] },
+    { id: 'impinge', title: 'Graft impingement: cause, signs, fix', blocks: [
+      fig('insall-8-19-acl-graft-roof-impingement-mri', 'Sagittal MRI (A: T2 fat-saturated, B: proton density): abnormal signal in the graft (arrows) from impingement on bone at the front of the notch, 11 months after reconstruction.', IN8('8.19', '169')),
+      facts(
+        ['Roof impingement means the graft rubs on the roof of the notch when the knee straightens, so extension is lost and the graft frays.', 'Insall & Scott ch. 8. The graft is a straight band and the notch roof is a fixed bone edge in its path.'],
+        ['Main causes: a tibial tunnel too far forward or too far back, a graft that is too vertical, an oversized graft, and too little notchplasty. Bone that grows back after notchplasty can also cause it.', 'Insall & Scott ch. 8, ch. 53. The tunnel decides the path, and the notch size decides the space.'],
+        ['MRI: raised signal in the lower two thirds of the graft, a kink at the notch roof on a sagittal view taken in full extension, bone at the roof touching the graft. A normal graft runs parallel to the roof and never touches it.', 'Insall & Scott ch. 8. Look in extension because that is when the graft meets the roof.'],
+        ['At the scope: check the graft against the roof through the full arc of motion before you fix it, and look again after fixation.', 'Insall & Scott ch. 53; Atlas ch. 3. An error found while the graft is still loose can be fixed.'],
+        ['Prevent it with anatomic tunnels. The shift to anatomic reconstruction has largely removed the need for notchplasty, except for clearing osteophytes at the side of the lateral condyle.', 'Atlas ch. 3. A graft in the native footprint is low and deep on the lateral condyle, so it does not reach the roof.'],
+        ['If a thick stump is kept, trim it so it does not form a cyclops nodule.', 'Atlas ch. 3 (remnant). A bulky stump in front of the graft can block extension.'],
+        ['Graft impingement can also lie to the side: a tunnel too medial or lateral rubs the condyle of the same side.', 'Insall & Scott ch. 53.']
+      ),
+      table('Which one, and when', ['Finding at the scope', 'Do', 'Why'], [
+        ['Graft touches the roof in extension, tunnel correct', 'Notchplasty: remove bone at the roof until the graft clears', 'The bone is the only obstacle, so remove it.'],
+        ['Graft touches the roof, tibial tunnel too far forward', 'Redo the tibial tunnel more posterior (may be a revision)', 'Notchplasty on a wrong tunnel only hides the error.'],
+        ['Narrow notch', 'Clear osteophytes and match the graft size to the notch', 'A narrow notch may lead to impingement and tear (AANA ch. 25: unclear whether from impingement or a smaller ACL).'],
+        ['Cyclops nodule or stump in front of the graft', 'Trim or remove it', 'It blocks extension.']
+      ], 'Source: Insall & Scott ch. 8 and 53; Atlas ch. 3; AANA Knee ch. 25. Last column is reasoning from the same text.')
     ] },
     { id: 'kim-remnant', title: 'Outside-in and remnant saving (Kim)', blocks: [
       quickFig('scopy-kim9_11', 'Final view after reconstruction with the remnant saved. (a) The probe marks the remnant (arrowhead) and (b) the new graft (arrow) lying beside it.', K9('11', '99')),

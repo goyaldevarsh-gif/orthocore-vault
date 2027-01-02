@@ -1,9 +1,10 @@
-import { AANA_KNEE_FIG, ATLAS_KNEE_FIG } from '../courtesy';
+import { AANA_KNEE_FIG, ATLAS_KNEE_FIG, INSALL_FIG } from '../courtesy';
 import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, sequence, table, warn } from './kit';
 
 const A11 = (f: string, pg: string) => AANA_KNEE_FIG(11, 'Halbrecht J', f, pg);
 const A12 = (f: string, pg: string) => AANA_KNEE_FIG(12, 'Carney J, Pifer MA, Suzuki KP, Fithian DC', f, pg);
 const A13 = (f: string, pg: string) => AANA_KNEE_FIG(13, 'Spang JT, Parker BR, Fulkerson JP', f, pg);
+const IN65 = (f: string, pg: string) => INSALL_FIG(f, pg, 'Dejour D, Saggin PRF, Kuhn VC.');
 const AT8 = (f: string, pg: string) => ATLAS_KNEE_FIG(8, 'Ramadani F, Haragus H', f, pg);
 
 /* ------------------------------------------------------------------ K34 */
@@ -50,7 +51,7 @@ export const scopyPatella = pack({
     ['Treating only the soft tissue', 'A high patella, a big TT-TG or a bad trochlea overloads the new ligament.', 'Measure all three before you plan, and add the bone fix when needed.']
   ],
   from: 'Halbrecht J, AANA Knee ch. 11; Carney J et al, ch. 12; Spang JT et al, ch. 13; Ramadani F, Haragus H, Atlas ch. 8; Tan EW, Cosgarea AJ, DeLee & Drez ch. 104.',
-  refs: ['aana-knee-ch11', 'aana-knee-ch12', 'aana-knee-ch13', 'atlas-knee-ch8', 'delee-4e-ch104', 'delee-4e-ch105'],
+  refs: ['aana-knee-ch11', 'aana-knee-ch12', 'aana-knee-ch13', 'atlas-knee-ch8', 'delee-4e-ch104', 'delee-4e-ch105', 'insall-6e-ch65'],
   verify: [
     'Reefing or reconstruction: ch. 11 (arthroscopic reefing) says most mild or moderate cases do well with reefing, with success over 90% in cited series and less morbidity than reconstruction (up to 26% complications). Ch. 12, Atlas ch. 8 and DeLee ch. 104 treat MPFL reconstruction as the standard for recurrent instability. The trials ch. 11 cites were not opened. Both views are shown.',
     'Recurrence after a first dislocation treated without surgery: Atlas ch. 8 says 15–44%; DeLee ch. 104 says 15–60%.',
@@ -153,6 +154,60 @@ export const scopyPatella = pack({
         ['Vessels are close: the popliteal artery bifurcation was 8.3 mm from the exit point of the upper screw and the tibial artery 9.0 mm from the lower. Do not plunge past the back cortex.', 'AANA Knee ch. 13.'],
         ['Avoid a notched tibia at the distal end of the cut, and protect the peroneal nerve and the skin.', 'AANA Knee ch. 13.']
       )
+    ] },
+    { id: 'which', title: 'Which operation, and when', blocks: [
+      fig('insall-65-59-algorithm', 'Algorithm for patellar instability. After more than 2 or 3 dislocations, or a failed non-operative course, treat each abnormal factor: trochlea, TT-TG, tilt, patella height.', IN65('65.59', '870')),
+      table('Match the operation to the abnormal factor', ['What is abnormal', 'Operation', 'Why this one'], [
+        ['Lax medial restraint, tilt over 20°, no big bone problem', 'MPFL reconstruction (or reefing if tissue is good)', 'The MPFL is the check-rein in early flexion, so restoring it stops the lateral slide.'],
+        ['TT-TG over 20 mm', 'Medial tibial tubercle transfer, aim for TT-TG 10 to 15 mm', 'The pull of the patellar tendon is too far lateral, and a ligament alone is then loaded all the time.'],
+        ['High patella, Caton-Deschamps over 1.2', 'Distal tubercle transfer, aim for 1.0', 'A high patella engages the groove late, so it can slip out before it is held.'],
+        ['Trochlear dysplasia type B or D', 'Sulcus-deepening trochleoplasty', 'Without a groove nothing holds the patella, whatever is done to the soft tissue.'],
+        ['Type C, flat trochlea without a bump', 'Lateral-facet elevating trochleoplasty (debated)', 'A raised lateral wall blocks the slide, but it raises contact pressure.'],
+        ['Type A', 'No trochlear procedure', 'The groove is nearly normal, so it is not the cause.']
+      ], 'Source: Insall & Scott 6e ch. 65 (Dejour, Saggin, Kuhn), Fig. 65.59, pp. 869–870. The "Why this one" column is the reasoning from the same page.'),
+      facts(
+        ['Operate when there are more than 2 or 3 dislocations, or when non-operative care fails.', 'Insall & Scott ch. 65, Fig. 65.59.'],
+        ['Fix every abnormal factor, each with its own procedure, and do not rely on one soft tissue operation.', 'Insall & Scott ch. 65. One factor left untreated keeps loading the new ligament.'],
+        ['Isolated MPFL reconstruction is an excellent choice for mild instability with no major abnormality.', 'Insall & Scott ch. 65.'],
+        ['The graft must not pull all the time. A ligament that is always tight to hold the patella will probably fail later, so unload it by fixing the bone factor.', 'Insall & Scott ch. 65.']
+      ),
+      link('/topic/scopy-patella-classify-guide', 'Measure the four factors first: Dejour type, TT-TG, tilt, height')
+    ] },
+    { id: 'tto', title: 'Tibial tubercle osteotomy: which type', blocks: [
+      fig('insall-65-67-tt-medial-distal', 'Medial and distal tubercle transfer with two screws. Screws go perpendicular to the tibial shaft.', IN65('65.67', '873')),
+      table('Tubercle transfer types', ['Type', 'Use it for', 'Key technical points'], [
+        ['Medial transfer', 'TT-TG over 20 mm', 'Cut the block on 3 sides and leave a distal bone hinge. One screw, drilled 3.2 mm then 4.5 mm in the near cortex so it lags.'],
+        ['Distal transfer', 'Patella alta', 'Cut the tubercle free, make the block longer by the distance you lower it, two screws 2 cm apart.'],
+        ['Medial and distal', 'Both TT-TG and alta', 'Lowering alone moves the tubercle medially by 3 to 4 mm, so do not add too much extra medial shift.'],
+        ['Patellar tendon tenodesis (Neyret)', 'Added to distal transfer when the patellar tendon is over 52 mm', 'Two anchors about 29 mm below the joint line shorten the tendon.']
+      ], 'Source: Insall & Scott 6e ch. 65, pp. 871–873.'),
+      facts(
+        ['Aim for TT-TG 10 to 15 mm, not zero. A deep trochlea is less tolerant: too much medial shift makes the patella hit the medial facet.', 'Insall & Scott ch. 65 (Goutallier, Figs 65.63 and 65.64). Overmedialisation is a known cause of medial cartilage damage.'],
+        ['Use a block about 6 cm long and cut deep enough into cancellous bone.', 'Insall & Scott ch. 65. It lowers the risk of nonunion.'],
+        ['Screws must go perpendicular to the tibial shaft and through both cortices.', 'Insall & Scott ch. 65. A slanted screw lets the block slide back up while it is tightened, and the correction is lost.'],
+        ['The distal end of a distalised block must sit flush with the bone bed.', 'Insall & Scott ch. 65. A prominent block hurts when the patient kneels.'],
+        ['Use an anteromedial incision.', 'Insall & Scott ch. 65. It allows an MPFL graft through the same incision.'],
+        ['After any tubercle transfer: straight-leg splint, full weight on the leg, motion from day 1 but flexion limited to 100° for 45 days, sport at 6 months.', 'Insall & Scott ch. 65. The limit protects the screws from the pull of the quadriceps. AANA ch. 13 in the table above is more cautious: use the surgeon\'s own protocol and the bone healing on X-ray.']
+      ),
+      warn('Be careful with a lateral release at the same time as a distal tubercle procedure: the risk of iatrogenic medial dislocation rises (Insall & Scott ch. 65).')
+    ] },
+    { id: 'troch', title: 'Trochleoplasty: types and who needs it', blocks: [
+      fig('insall-65-69-sulcus-deepening-schema', 'Sulcus-deepening trochleoplasty. A: cancellous bone is removed from under the trochlea. B: the osteochondral flaps are modelled and fixed, with a deeper central groove.', IN65('65.69', '874')),
+      fig('insall-65-70-trochlea-before-after', 'Trochlea before (top) and after (bottom) sulcus-deepening trochleoplasty: the bump is gone and a true groove is made.', IN65('65.70', '874')),
+      fig('insall-65-68-albee-trochleoplasty', 'Lateral-facet elevating trochleoplasty (Albee): the lateral condyle is hinged open and a wedge is placed.', IN65('65.68', '873')),
+      table('Two trochleoplasties', ['', 'Sulcus-deepening', 'Lateral-facet elevating'], [
+        ['Use in', 'Severe dysplasia, Dejour B or D, with a prominent spur and the patella hitting the trochlea. Best when the J-sign shows abnormal tracking.', 'Flat or shallow trochlea with no prominence (type C).'],
+        ['Idea', 'Remove the bump and make a groove of the right depth.', 'Lift the lateral facet so it blocks lateral slide.'],
+        ['Steps', 'Remove cancellous bone under the trochlea, make two osteochondral flaps (lateral, medial), fix them to make a deeper groove.', 'Osteotomy of the lateral condyle 5 mm from the cartilage, open a 5 mm gap, put in a wedge of bone.'],
+        ['Risk', 'Technically demanding. It lowers TT-TG, so count that before adding a distal transfer.', 'Can increase patellofemoral contact pressure and cause arthritis. Do not make the trochlea more prominent.'],
+        ['After', 'Weight bearing at once, no limit on motion.', 'Not given.']
+      ], 'Source: Insall & Scott 6e ch. 65, pp. 873–874.'),
+      facts(
+        ['Motion is started at once after sulcus-deepening.', 'Insall & Scott ch. 65. Movement feeds the cartilage and lets the patella mould the new groove.'],
+        ['Other trochleoplasty types are Bereiter (a thinner, more flexible flap fixed with sutures) and Bilton Polar then Masse then Dejour (the sulcus-deepening ancestor).', 'Insall & Scott ch. 65.'],
+        ['Trochleoplasty is mostly done in Europe and the results are less known than for MPFL.', 'DeLee ch. 104; already on this page.']
+      ),
+      pearl('Count the TT-TG after the trochleoplasty. Deepening moves the groove, so the TT-TG falls and a tubercle transfer may no longer be needed.')
     ] },
     { id: 'after', title: 'After surgery', blocks: [
       table('Rehabilitation as written in each chapter', ['', 'Reefing (ch. 11)', 'MPFL graft (ch. 12)', 'Tubercle transfer (ch. 13)'], [
