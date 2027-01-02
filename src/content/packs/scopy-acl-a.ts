@@ -308,6 +308,20 @@ export const scopyAclSingle = pack({
     'Atlas ch. 3: the Lachman angle there is 20°, against 30° elsewhere. Not repeated here.'
   ],
   parts: [
+    { id: 'plan', title: 'Plan and set up the theatre', blocks: [
+      facts(
+        ['Read the MRI for the bone bruises: the back of the lateral tibial plateau and the front of the lateral femoral condyle point to a complete tear. Also read the menisci and the other ligaments.', 'Why: the two bones hit each other at the moment of the pivot, and they leave the bruise. AANA Knee ch. 25.'],
+        ['Use a spinal or general anaesthetic, with a femoral nerve block for pain afterwards.', 'Why: the graft harvest and the tunnel make the front and inside of the knee very painful. AANA Knee ch. 25.'],
+        ['It can be done as a day case at a surgery centre. Use a full hospital when there is a medical problem.', 'Why: the risks of anaesthesia come from the body, not from the knee. AANA Knee ch. 25.'],
+        ['Use what your theatre has. The trays differ between companies, so know the set and be sure you can do your plan with it.', 'Why: a missing size or guide in the middle of the case forces a change of plan. AANA Knee ch. 25; Atlas ch. 3 (backup for cameras, sizes and sets).'],
+        ['Lay the patient supine, with a leg holder or a lateral post. The knee must bend past 110° for a medial portal technique, and 110–120° to place the pins.', 'Why: the guide pin has to point along the notch from the medial portal, and at less bending the pin would hit the PCL or run short. AANA Knee ch. 25 (Figure 25-2).'],
+        ['Put the tourniquet high on the thigh.', 'Why: a tourniquet too low can be pierced by the femoral guide wire when the tunnel is too vertical. Atlas ch. 3 (pitfalls).'],
+        ['Examine both knees under anaesthesia before you scrub.', 'Why: a missed posterolateral corner, PCL or MCL injury is a common reason for a failed graft. Atlas ch. 3 (pitfalls).']
+      ),
+      link('/topic/scopy-positioning-guide', 'Positioning, tourniquet and anaesthesia'),
+      link('/topic/scopy-portals-guide', 'Portals and normal views'),
+      link('/topic/scopy-acl-instruments-guide', 'The ACL instruments one by one')
+    ] },
     { id: 'prepare', title: 'Scope, footprint and stump', blocks: [
       quickFig('scopy-k-25_4', 'Medial portal view of the femoral footprint of the ACL in a right knee flexed to 90°.', A25('25-4', '345')),
       facts(
@@ -432,6 +446,30 @@ export const scopyAclSingle = pack({
         ['AANA Knee ch. 26 (two bundles)', 'Posterolateral at 0°, anteromedial at 20–30°'],
         ['AANA Knee ch. 27 (tibial side)', 'Full extension']
       ], 'Source: as shown. They differ, so follow your plan.')
+    ] },
+    { id: 'checks', title: 'Checks before you leave the theatre', blocks: [
+      fig('scopy-k-25_6', 'Medial portal views of the femoral socket in a right knee at 90° (A) and 120° (B) of flexion: anatomic place, with enough back wall for an interference screw.', A25('25-6', '348')),
+      fig('scopy-k-25_7', 'Lateral portal view, 90° of flexion, after femoral fixation: a wide triangle of space between the graft and the PCL shows the socket is in the right place from side to side.', A25('25-7', '349')),
+      facts(
+        ['Look at the femoral socket from the medial portal at 90° and at 120°. It should sit at the footprint and keep a back wall that is thick enough for the screw.', 'Why: a thin or broken back wall cannot hold an interference screw. AANA Knee ch. 25 (Figure 25-6).'],
+        ['At 90° of flexion from the lateral portal, look for a wide triangle of space between the graft and the PCL.', 'Why: a graft that hugs the PCL means the socket is too central in the notch, so the knee behaves like a vertical graft. Howell’s triangle, in AANA Knee ch. 25 (Figure 25-7).'],
+        ['Cycle the knee after femoral fixation, then fix the tibial side and look again.', 'Why: every fixation device creeps a little under repeated load, and cycling takes out some of that before the tibial side locks it in. AANA Knee ch. 25.'],
+        ['After tibial fixation, examine laxity and the full range of movement, then inspect and probe the graft for tension and impingement.', 'Why: a graft fixed too tight or caught in the notch stops full extension. AANA Knee ch. 25.'],
+        ['Too slack or too tight: take off the tibial fixation and tension it again.', 'Why: you cannot correct the tension once the screw is locked. AANA Knee ch. 25; Atlas ch. 3.'],
+        ['Impingement on the notch roof: do a notchplasty, and take a picture of the clear notch at the end.', 'Why: roof impingement is a cause of an extension deficit, so a picture of a clear notch is your proof it was not the cause. AANA Knee ch. 25; Atlas ch. 3.'],
+        ['Make sure the tip of a tibial screw does not press on the soft part of the graft.', 'Why: the threads can cut or fray the tendon. AANA Knee ch. 25.'],
+        ['Check that the graft is not short in the tibial tunnel. If the sutures get cut or the graft is short, remove the femoral fixation and check the tunnel lengths.', 'Why: a short graft cannot fill the tunnel, so there is nothing for the screw to grip. Atlas ch. 3 (pitfalls).']
+      ),
+      link('/tools/acl-tunnel-length', 'Tunnel length and loop: the calculator'),
+      link('/topic/scopy-acl-length-guide', 'Tunnel length, graft length and button loop')
+    ], more: [
+      table('Pitfalls the Atlas lists, and the fix', ['Problem', 'Fix'], [
+        ['Tibial aperture misplaced', 'Move the wire a little between the first and last reamer'],
+        ['Femoral aperture too far back and too oblique', 'Risk of a back wall blow-out. Use an offset guide for the pin entry'],
+        ['Femoral pin too horizontal', 'Short tunnel: flex the knee more or use a screw instead of a button'],
+        ['Blind femoral drilling from the fat pad', 'Shave the fat, flex less, or use a central or accessory medial portal'],
+        ['Medial condyle reamed by accident', 'Flex more, or the medial portal is too deep (too medial)']
+      ], 'Source: Atlas of Knee Arthroscopy ch. 3, section 3.5.6.')
     ] },
     { id: 'after', title: 'After surgery', blocks: [
       facts(
