@@ -13,6 +13,7 @@ const PS = 'scopy-patella-surgery-guide';
 const CC = 'scopy-cartilage-choose-guide';
 const CR = 'scopy-cartilage-restore-guide';
 const KF = 'scopy-knee-fracture-guide';
+const SY = 'scopy-synovium-guide';
 
 export const KNEE_FLOWS: OpFlow[] = [
   {
@@ -687,6 +688,63 @@ export const KNEE_FLOWS: OpFlow[] = [
         { name: 'Hidden fracture lines displace', spot: 'Loss of reduction on follow-up films.', prevent: 'Look for hidden lines and fix them.', fix: 'Return to theatre.', go: { id: KF, s: 'after', note: 'Risks' } },
         { name: 'Laxity, screw pain, extension loss (eminence)', spot: 'Loose knee, pain over the screw, cannot straighten.', prevent: 'Fully reduce the fragment; check impingement.', fix: 'Screw removal at 8 to 12 weeks; see the page.', go: { id: KF, s: 'after', note: 'Risks' } },
         { name: 'DVT and infection', spot: 'Calf swelling; hot knee.', prevent: 'Thromboprophylaxis until weight-bearing.', fix: 'Standard treatment.', go: { id: KF, s: 'after', note: 'Risks' } }
+      ] }
+    ]
+  }
+  ,{
+    id: 'synovectomy', title: 'Knee synovectomy and plica resection', sub: 'Front first, then the back; to the shiny capsule', group: 'Knee arthroscopy', implant: 'none', fixation: '',
+    pages: [SY],
+    aka: ['synovectomy', 'plica', 'plica syndrome', 'PVNS', 'pigmented villonodular synovitis', 'synovial chondromatosis', 'haemophilia knee', 'loose body removal', 'arthroscopic synovectomy'],
+    stages: [
+      { id: 'select', title: 'Patient selection', sub: 'Plica, PVNS, chondromatosis, haemophilia', icon: 'Users', rows: [
+        { id: SY, s: 'plica', note: 'Plica syndrome: non-operative first' },
+        { id: SY, s: 'syn', note: 'Indications for synovectomy' },
+        { id: SY, s: 'loose', note: 'Loose bodies' }
+      ], gaps: ['Arthroscopy is not advised only to confirm a plica; the page gives no separate contraindication list for synovectomy beyond malignant disease and severe arthritis with deformity.'] },
+      { id: 'plan', title: 'Pre-op planning', sub: 'Examine and image', icon: 'Stethoscope', rows: [
+        { id: SY, s: 'plica', note: 'Hughson test, MRI and ultrasound limits' },
+        { id: SY, s: 'loose', note: 'Finding loose bodies: MR arthrography' }
+      ] },
+      { id: 'ot', title: 'OT preparation', sub: 'Tourniquet, leg holder, both scopes', icon: 'Wrench', rows: [
+        { id: SY, s: 'syn', note: 'Set-up and portals' },
+        { k: 'chk', id: 'scopy-setup', note: 'Checklist: before the first incision' }
+      ] },
+      { id: 'steps', title: 'Surgical steps', sub: 'Six steps', icon: 'Scissors', rows: [
+        { id: SY, s: 'syn', note: 'The step-by-step text' },
+        { id: SY, s: 'aana-steps', note: 'AANA: the chapter steps' }
+      ], steps: [
+        { title: 'Set-up and portals', noFig: 'The page has no figure for the set-up.', tray: ['Thigh tourniquet', 'Leg holder', '30° and 70° scopes'],
+          text: 'Supine, thigh tourniquet, leg holder 4 finger-breadths above the patella, 30° and 70° scopes. Low pump pressure at first. Anterolateral and anteromedial portals, then lateral and medial suprapatellar portals about 1 cm above and 1 cm lateral or medial to the patella corner.',
+          op: 'The patient was supine with a thigh tourniquet and leg holder. Standard portals and suprapatellar portals were made.', noVideo: 'No synovectomy video has been checked.', go: { id: SY, s: 'syn', note: 'Set-up' } },
+        { title: 'Look, and take a biopsy', fig: 'scopy-pat-a9_4', figPage: SY, tray: ['Punch or grasper for biopsy'],
+          text: 'Survey the knee and take a biopsy of suspicious synovium. Local PVNS is often at the anterior horn of the medial meniscus; diffuse PVNS involves the posterior knee almost always.',
+          op: 'Diagnostic arthroscopy was done and a synovial biopsy taken.', noVideo: 'No synovectomy video has been checked.', go: { id: SY, s: 'syn', note: 'PVNS' } },
+        { title: 'Front compartment', fig: 'scopy-pat-a9_6', figPage: SY, tray: ['Shaver by triangulation'],
+          text: 'Shave the pouch, gutters and notch by triangulation. Resect to the shiny capsule. For diffuse PVNS, complete synovectomy gives better results than partial.',
+          op: 'Anterior synovectomy of the suprapatellar pouch, gutters and notch was done to the shiny capsule.', noVideo: 'No synovectomy video has been checked.', go: { id: SY, s: 'syn', note: 'Front' } },
+        { title: 'Back compartments', noFig: 'The page has no figure for the posterior compartments.', tray: ['70° scope', 'Spinal needle', 'Posteromedial and posterolateral portals'],
+          text: 'Flex 70 to 90 degrees. Use the modified Gillquist view under the PCL with the 70° scope, a spinal needle, then posteromedial and posterolateral portals under vision.',
+          bail: 'The posteromedial portal is 16 to 35 mm from the saphenous vein and the posterolateral portal 40 to 52 mm from the peroneal nerve.', op: 'Posterior compartments were entered by the Gillquist view and posteromedial and posterolateral portals; posterior synovectomy was done.', noVideo: 'No synovectomy video has been checked.', go: { id: SY, s: 'syn', note: 'Back' } },
+        { title: 'Loose bodies and plica', fig: 'scopy-cart-a7_10', figPage: SY, tray: ['Grasper', '70° scope for the back'],
+          text: 'Loose bodies in the posterior compartment are hard to reach: use posterior portals and the 70° scope. Treat the cause too: an OCD lesion, a cartilage defect or synovial disease. A plica, if removed, is resected fully up to the synovial junction.',
+          op: 'Loose bodies were removed and the plica resected to the synovial junction.', noVideo: 'No synovectomy video has been checked.', go: { id: SY, s: 'loose', note: 'Loose bodies' } },
+        { title: 'Finish', noFig: 'The page has no figure for the closing.', tray: ['Drain', 'Compression dressing'],
+          text: 'Drain for at least a day if bleeding, compression dressing, early motion. Most reach near-normal activity by week 4.',
+          op: 'A drain and compression dressing were applied.', noVideo: 'No synovectomy video has been checked.', go: { id: SY, s: 'syn', note: 'After' } }
+      ] },
+      { id: 'checks', title: 'Intra-op checks', sub: 'To the shiny capsule, both compartments', icon: 'CircleCheck', rows: [
+        { id: SY, s: 'syn', note: 'Steps and complications' }
+      ], checks: [
+        { t: 'Resected to the shiny capsule in front.', src: 'Synovium page' },
+        { t: 'Posterior portals made under vision, away from the saphenous vein and peroneal nerve.', src: 'Synovium page' },
+        { t: 'Loose bodies found and the cause treated.', src: 'Synovium page' }
+      ] },
+      { id: 'post', title: 'Post-op', sub: 'Motion early; watch bleeding', icon: 'Heart', rows: [
+        { id: SY, s: 'plica', note: 'After plica surgery' },
+        { id: SY, s: 'syn', note: 'After synovectomy' }
+      ], risks: [
+        { name: 'Haemarthrosis, stiffness, adhesions', spot: 'Tense swollen knee; loss of motion.', prevent: 'Drain if bleeding, compression dressing, early motion.', fix: 'Listed complications also include nerve or vessel injury, CRPS and incomplete resection.', go: { id: SY, s: 'syn', note: 'Complications' } },
+        { name: 'Recurrence of plica symptoms', spot: 'Pain returns.', prevent: 'Recurrence usually means another problem was left untreated.', fix: 'Look for the other cause.', go: { id: SY, s: 'plica', note: 'Plica' } }
       ] }
     ]
   }
