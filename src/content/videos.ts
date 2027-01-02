@@ -125,6 +125,19 @@ export const VIDEOS: Video[] = [
   { id: 'jomi-lateral-position', title: 'Lateral patient positioning for shoulder arthroscopy', by: 'Peebles LA, Aman ZS, Provencher MT (Massachusetts General Hospital), 2024', source: 'Journal of Medical Insight', url: 'https://jomi.com/article/f1/lateral-patient-positioning-shoulder-arthroscopy/video', access: 'login', note: 'Narrated set-up. The page may ask for an account', topics: ['scopy-positioning-guide'] },
   { id: 'jomi-shoulder-cadaver', title: 'Shoulder arthroscopy on a cadaver, beach chair and posterior portal', by: 'Vavken P (Smith and Nephew Endoscopy Laboratory), Ali S, 2024', source: 'Journal of Medical Insight', url: 'https://jomi.com/article/26/shoulder-arthroscopy-cadaver', access: 'login', note: 'Narrated. The page may ask for an account', topics: ['scopy-portals-guide'] },
   { id: 'jomi-glenoid-knot', title: 'Tying an arthroscopic knot for a glenoid anchor (Roeder knot)', by: 'Aman ZS, Peebles LA, Provencher MT (Massachusetts General Hospital), 2024', source: 'Journal of Medical Insight', url: 'https://jomi.com/article/f3/tying-arthroscopic-knot-for-glenoid-suture-anchor', access: 'login', note: 'Locking sliding knot with three alternating half hitches. The page may ask for an account', topics: ['scopy-sutures-anchors-guide'] },
+  { id: 'eats-remplissage-pasta', title: 'Arthroscopic Hill-Sachs remplissage with a PASTA repair kit', by: 'Arthroscopy Techniques, 2016', source: ARTH, url: pmc('5021528'), access: 'free', note: 'Video 1 shows the remplissage technique; whole video, no timestamp checked', topics: ['scopy-remplissage-bone-guide'] },
+  { id: 'eats-subscap-denard', title: 'Arthroscopic recognition and repair of the torn subscapularis tendon', by: 'Denard PJ et al., 2013', source: ARTH, url: pmc('3882711'), access: 'free', note: 'Three videos: upper subscapularis (SpeedFix) and a complete tear in two parts; whole videos, no timestamp checked', topics: ['scopy-subscapularis-guide'] },
+  { id: 'jbjs-ac-minkus', title: 'Arthroscopic reconstruction after acute acromioclavicular separation', by: 'Minkus M et al., 2017', source: JBJS, url: pmc('6132590'), access: 'free', note: '14 short clips of the double-button reconstruction', topics: ['scopy-ac-joint-guide'] },
+  { id: 'eats-dce-medial-acromion', title: 'Arthroscopic distal clavicle and medial border of acromion resection', by: 'Arthroscopy Techniques, 2017', source: ARTH, url: pmc('5368053'), access: 'free', note: 'Right shoulder, beach chair; whole video, no timestamp checked', topics: ['scopy-ac-joint-guide'] },
+  { id: 'eats-dce-fluoro-wire', title: 'Distal clavicle excision with a fluoroscopic K-wire guide', by: 'Arthroscopy Techniques, 2021', source: ARTH, url: pmc('7917026'), access: 'free', note: 'Shows the K-wire set 7 mm from the needle and the X-ray check', topics: ['scopy-ac-joint-guide'] },
+  { id: 'eats-rc-suturebridge', title: 'Rotator cuff repair, double-row suture bridge', by: 'Abdelshahed M et al., 2016', source: ARTH, url: pmc('5263183'), access: 'free', note: 'Transosseous-equivalent repair; whole video, no timestamp checked', topics: ['scopy-cuff-repair-guide'] },
+  { id: 'eats-meniscus-transplant-socket', title: 'Meniscal allograft transplant, soft tissue in bone socket', by: 'Roberson TA et al., 2017', source: ARTH, url: pmc('5443661'), access: 'free', note: 'Medial allograft, left knee; with technical pearls', topics: ['scopy-meniscus-transplant-guide'] },
+  { id: 'eats-plateau-arif', title: 'Arthroscopic-assisted reduction and percutaneous fixation of tibial plateau fractures', by: 'Hartigan DE et al., 2015', source: ARTH, url: pmc('4427637'), access: 'free', note: 'Video 1 (70 MB); whole video, no timestamp checked', topics: ['scopy-knee-fracture-guide'] },
+  { id: 'eats-tibial-eminence-bridge', title: 'Tibial eminence fracture, arthroscopic fixation with a transosseous suture bridge', by: 'Wolfson T et al., 2021', source: ARTH, url: pmc('8085312'), access: 'free', note: 'Video 1; whole video, no timestamp checked', topics: ['scopy-knee-fracture-guide'] },
+  { id: 'eats-pcl-inlay-transmedial', title: 'Transmedial all-inside PCL reconstruction with a reinforced tibial inlay graft', by: 'Nancoo TJ et al., 2013', source: ARTH, url: pmc('3882715'), access: 'free', note: 'Overview and arthroscopic footage; whole video, no timestamp checked', topics: ['scopy-pcl-guide'] },
+  { id: 'eats-posterior-labrum-ciccone', title: 'Posterior labral repair and capsular shift with a lateralised posterior portal', by: 'Ciccone WJ II et al., 2013', source: ARTH, url: pmc('3882670'), access: 'free', note: 'Right shoulder, labral repair and plication; whole video, no timestamp checked', topics: ['scopy-posterior-mdi-guide'] },
+  { id: 'eats-acl-revision-bonegraft', title: 'Two-stage revision ACL: arthroscopic bone grafting of the tunnels', by: 'Welder E et al., 2022', source: ARTH, url: pmc('9596458'), access: 'free', note: 'Stage one: removing hardware, cleaning and grafting the tunnels; whole video, no timestamp checked', topics: ['scopy-acl-revision-guide'] },
+  { id: 'jbjs-latarjet-woodmass', title: 'Latarjet procedure for anterior glenohumeral instability', by: 'Woodmass JM et al., 2019', source: JBJS, url: pmc('6948993'), access: 'free', note: '10 short clips; whole videos, no timestamp checked', topics: ['scopy-remplissage-bone-guide'] },
 ];
 
 export interface VideoGroup { joint: 'knee' | 'hip' | 'both' | 'scopy'; title: string; ids: string[] }
@@ -147,20 +160,25 @@ export const VIDEO_GROUPS: VideoGroup[] = [
   { joint: 'scopy', title: 'Knee arthroscopy: looking and portals', ids: ['yt-beginner-knee-scope', 'eats-knee-survey', 'eats-posteromedial-portals'] },
   { joint: 'scopy', title: 'Knots', ids: ['eats-sliding-knots', 'jomi-glenoid-knot'] },
   { joint: 'scopy', title: 'Knee examination: ligaments', ids: ['yt-ebraheim-lachman', 'yt-ebraheim-pivot', 'yt-dold-lachman-pivot', 'yt-fifa-posterior-drawer', 'yt-laprade-dial'] },
-  { joint: 'scopy', title: 'Knee arthroscopy: meniscus', ids: ['eats-pme-needle', 'eats-meniscus-allinside', 'eats-meniscus-outsidein', 'eats-root-medial', 'eats-root-lateral', 'eats-ramp-2portal', 'eats-ramp-insideout', 'aaos-root-repair', 'vumedi-nyu-root', 'vumedi-ucsf-root', 'vumedi-ucsf-ramp'] },
-  { joint: 'scopy', title: 'Knee arthroscopy: ACL', ids: ['eats-acl-btb', 'eats-acl-transtibial', 'eats-acl-braid'] },
-  { joint: 'scopy', title: 'Knee arthroscopy: PCL', ids: ['eats-pcl-double', 'eats-pcl-quad'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: meniscus', ids: ['eats-pme-needle', 'eats-meniscus-allinside', 'eats-meniscus-outsidein', 'eats-root-medial', 'eats-root-lateral', 'eats-ramp-2portal', 'eats-ramp-insideout', 'aaos-root-repair', 'vumedi-nyu-root', 'vumedi-ucsf-root', 'vumedi-ucsf-ramp', 'eats-meniscus-transplant-socket'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: ACL', ids: ['eats-acl-btb', 'eats-acl-transtibial', 'eats-acl-braid', 'eats-acl-revision-bonegraft'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: PCL', ids: ['eats-pcl-double', 'eats-pcl-quad', 'eats-pcl-inlay-transmedial'] },
   { joint: 'scopy', title: 'Knee arthroscopy: cartilage', ids: ['eats-microfracture', 'eats-oats'] },
   { joint: 'scopy', title: 'Knee arthroscopy: patella', ids: ['eats-mpfl-allograft', 'eats-mpfl-anchors'] },
   { joint: 'scopy', title: 'Shoulder examination', ids: ['yt-ipass-cuff-biceps', 'yt-ipass-stability', 'yt-ipass-full', 'yt-bjsm-impingement', 'yt-bjsm-slap', 'yt-bjsm-instability', 'yt-ebraheim-shoulder'] },
   { joint: 'scopy', title: 'Subacromial space', ids: ['est-sad'] },
-  { joint: 'scopy', title: 'Rotator cuff repair', ids: ['eats-rc-doublerow', 'eats-rc-pasta'] },
+  { joint: 'scopy', title: 'Rotator cuff repair', ids: ['eats-rc-doublerow', 'eats-rc-pasta', 'eats-rc-suturebridge'] },
   { joint: 'scopy', title: 'Bankart repair', ids: ['eats-bankart'] },
   { joint: 'scopy', title: 'SLAP repair', ids: ['eats-slap2', 'eats-slap-anchor'] },
   { joint: 'scopy', title: 'Biceps tenodesis', ids: ['eats-biceps-supra', 'eats-biceps-length'] },
   { joint: 'scopy', title: 'Capsular release', ids: ['eats-capsule-360', 'est-capsule-kim', 'eats-chl'] },
   { joint: 'both', title: 'Block and antibiotic', ids: ['sonosite-acb-ipack', 'jbjs-io-abx'] },
-  { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] }
+  { joint: 'both', title: 'To show your patient', ids: ['orthoinfo-tkr', 'orthoinfo-clots', 'ucla-exercises'] },
+  { joint: 'scopy', title: 'Remplissage and bone', ids: ['eats-remplissage-pasta', 'jbjs-latarjet-woodmass'] },
+  { joint: 'scopy', title: 'Subscapularis repair', ids: ['eats-subscap-denard'] },
+  { joint: 'scopy', title: 'AC joint', ids: ['jbjs-ac-minkus', 'eats-dce-medial-acromion', 'eats-dce-fluoro-wire'] },
+  { joint: 'scopy', title: 'Knee arthroscopy: fractures', ids: ['eats-plateau-arif', 'eats-tibial-eminence-bridge'] },
+  { joint: 'scopy', title: 'Posterior labral repair', ids: ['eats-posterior-labrum-ciccone'] }
 ];
 export const VIDEO_MAP: Record<string, Video> = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
 

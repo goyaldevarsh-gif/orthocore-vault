@@ -66,6 +66,14 @@ function Stepper({ steps, did, flip }: { steps: FlowStep[]; did: boolean[]; flip
   );
 }
 
+function Contra({ items }: { items: { t: string; src: string }[] }) {
+  return (
+    <div className="of-contra"><b><Icon name="AlertTriangle" size={15} />When not to operate</b>
+      <ul>{items.map((c) => <li key={c.t}><span>{c.t}<small>{c.src}</small></span></li>)}</ul>
+    </div>
+  );
+}
+
 function Checks({ items }: { items: { t: string; src: string }[] }) {
   const [on, setOn] = useState<string[]>([]);
   return (
@@ -131,6 +139,7 @@ function Stage({ flow, st, n, done, toggle, fl }: { flow: string; st: FlowStage;
           <dl><dt>Recognise</dt><dd>{r.spot}</dd><dt>Prevent</dt><dd>{r.prevent}</dd><dt>Manage</dt><dd>{r.fix}</dd></dl>
           {t && <Link to={t.to} className="of-more">{r.go.note}<Icon name="ChevronRight" size={16} /></Link>}
         </details>); })}<p className="of-src">From Atlas of Knee Arthroscopy ch. 3 (pitfalls) and DeLee &amp; Drez ch. 98 and 107, as on the linked page.</p></div>}
+      {st.contra && <Contra items={st.contra} />}
       {st.checks && <Checks items={st.checks} />}
       <Rows rows={st.rows} />
       {st.gaps?.map((g) => <Gap key={g} text={g} />)}

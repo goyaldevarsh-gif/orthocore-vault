@@ -28,13 +28,17 @@ export const SHOULDER_FLOWS: OpFlow[] = [
     pages: [IR, IC, BL],
     aka: ['bankart', 'anterior instability repair', 'shoulder dislocation repair', 'labral repair anterior', 'capsulolabral repair', 'bankart op note', 'HAGL'],
     stages: [
-      { id: 'select', title: 'Patient selection', sub: 'Repair, treat without surgery, or a bone procedure', icon: 'Users', rows: [
+      { id: 'select', title: 'Patient selection', sub: 'Repair, treat without surgery, or a bone procedure', icon: 'Users', contra: [
+          { t: 'Glenoid bone loss over 20%.', src: 'AANA Shoulder ch. 4 (revision arthroscopic stabilisation)' },
+          { t: 'An engaging, off-track Hill-Sachs lesion together with glenoid bone loss.', src: 'AANA Shoulder ch. 4' },
+          { t: 'Poor capsular tissue, from genetics, injury or earlier surgery.', src: 'AANA Shoulder ch. 4' }
+        ], rows: [
         { id: IC, s: 'whether', note: 'After a first dislocation: operate or not' },
         { id: IC, s: 'score', note: 'Score the risk of recurrence' },
         { id: IC, s: 'bone', note: 'Glenoid track: on-track or off-track' },
         { id: BL, s: 'what', note: 'Bone loss: what matters' },
         { id: RB, s: 'failed', note: 'Failed Bankart: when not to repeat it arthroscopically' }
-      ], gaps: ['A single checklist of contraindications to arthroscopic Bankart repair is not given as such; the page gives bone loss limits (above 20% glenoid loss, off-track lesion with glenoid loss) for revision cases only.'] },
+      ], gaps: ['These three come from the revision chapter (ch. 4). The book gives no separate list for a first-time Bankart repair.'] },
       { id: 'plan', title: 'Pre-op planning', sub: 'Examine, image, measure the bone', icon: 'Stethoscope', rows: [
         { id: 'scopy-instability-exam-guide', note: 'Examine for instability' },
         { id: 'scopy-labrum-mri-guide', s: 'bankart', note: 'Bankart and HAGL on MRI' },
@@ -139,22 +143,22 @@ export const SHOULDER_FLOWS: OpFlow[] = [
       ], steps: [
         { title: 'Set up and make the portals', fig: 'scopy-sh-aa10_4', figPage: RB, tray: ['18-gauge needle', 'Scope at the 15-point'],
           text: 'Arm in about 70° of abduction and 10 to 15° of flexion, with 10 to 12 lb of traction. The front-top portal is made outside-in, high in the rotator interval just behind the biceps. A mid-glenoid portal is also used.',
-          op: 'The arm was placed in traction, and anterosuperior and mid-glenoid portals were made outside-in.', noVideo: 'No video of remplissage has been checked yet.', go: { id: RB, s: 'steps', note: 'Set-up' } },
+          op: 'The arm was placed in traction, and anterosuperior and mid-glenoid portals were made outside-in.', noVideo: 'The remplissage video covers the technique, not this step alone.', go: { id: RB, s: 'steps', note: 'Set-up' } },
         { title: 'Look at the Hill-Sachs', fig: 'scopy-sh-aa10_6', figPage: RB, tray: ['30° scope from the front-top portal'],
-          text: 'View the Hill-Sachs from the front-top portal. Judge its size and how it meets the glenoid.',
-          bail: 'Glenoid bone loss larger than you expected: remplissage alone is not the answer; see the bone procedures on the same page.', op: 'The Hill-Sachs lesion was viewed from the anterosuperior portal and judged large and engaging.', noVideo: 'No video of remplissage has been checked yet.', go: { id: BL, s: 'track', note: 'Track' } },
+          text: 'View the Hill-Sachs from the front-top portal (made outside-in, high in the rotator interval just behind the biceps). Judge its size and how it meets the glenoid: a large dent that engages is the reason for the operation.',
+          bail: 'Glenoid bone loss larger than you expected: remplissage alone is not the answer; see the bone procedures on the same page.', op: 'The Hill-Sachs lesion was viewed from the anterosuperior portal and judged large and engaging.', video: 'eats-remplissage-pasta', go: { id: BL, s: 'track', note: 'Track' } },
         { title: 'Prepare the bone bed', fig: 'scopy-sh-aa10_7', figPage: RB, tray: ['Curette or shaver'],
-          text: 'Make the bone bleed, so that the tendon and capsule will heal onto it.',
-          op: 'The Hill-Sachs defect was prepared to bleeding bone.', noVideo: 'No video of remplissage has been checked yet.', go: { id: RB, s: 'steps', note: 'Preparing the bed' } },
+          text: 'Use a curette or shaver to make the Hill-Sachs bleed. The infraspinatus and capsule will heal onto bleeding bone, and not onto smooth cartilage.',
+          op: 'The Hill-Sachs defect was prepared to bleeding bone.', video: 'eats-remplissage-pasta', go: { id: RB, s: 'steps', note: 'Preparing the bed' } },
         { title: 'Place the anchors', fig: 'scopy-sh-aa10_8', figPage: RB, tray: ['One or two 4.5 or 5.5 mm triple-loaded anchors'],
-          text: 'The lower anchor goes first, a few mm off the cartilage edge. The second goes higher in the defect.',
-          pearl: 'The ideal position of the inferior anchor is a few mm from the joint surface.', op: 'Two triple-loaded anchors were placed in the Hill-Sachs defect, the lower one first.', noVideo: 'No video of remplissage has been checked yet.', go: { id: RB, s: 'steps', note: 'Anchors' } },
+          text: 'Use one or two 4.5 or 5.5 mm triple-loaded anchors. The lower anchor goes first, a few mm off the cartilage edge; the second goes higher in the defect. More anchors for a big defect.',
+          pearl: 'The ideal position of the inferior anchor is a few mm from the joint surface.', op: 'Two triple-loaded anchors were placed in the Hill-Sachs defect, the lower one first.', video: 'eats-remplissage-pasta', go: { id: RB, s: 'steps', note: 'Anchors' } },
         { title: 'Pass the stitches through infraspinatus and capsule', fig: 'scopy-sh-aa10_9', figPage: RB, tray: ['Penetrating grasper'],
           text: 'A penetrating grasper passes the limbs through the infraspinatus tendon and capsule, laterally. This makes mattress stitches. Work from inferior to superior.',
-          bail: 'Stitches placed medial to the dent tether the capsule and cost outward turn. Keep them lateral.', op: 'Mattress stitches were passed through the infraspinatus tendon and posterior capsule, working inferior to superior.', noVideo: 'No video of remplissage has been checked yet.', go: { id: RB, s: 'steps', note: 'Passing' } },
+          bail: 'Stitches placed medial to the dent tether the capsule and cost outward turn. Keep them lateral.', op: 'Mattress stitches were passed through the infraspinatus tendon and posterior capsule, working inferior to superior.', video: 'eats-remplissage-pasta', go: { id: RB, s: 'steps', note: 'Passing' } },
         { title: 'Finish the Bankart, then tie last', fig: 'scopy-sh-aa10_10', figPage: RB, tray: ['Knot pusher (sliding-locking knots)'],
           text: 'Finish the Bankart repair first. Then tie the remplissage stitches with sliding-locking knots, blind, in the space above the capsule.',
-          bail: 'Stiffness or back-of-shoulder pain from a tight tenodesis, or a suture line too medial: these are the known complications of remplissage.', op: 'The Bankart repair was completed first. The remplissage stitches were then tied over the capsule with sliding-locking knots ({fix}).', noVideo: 'No video of remplissage has been checked yet.', go: { id: IR, s: 'steps', note: 'Bankart repair first' } }
+          bail: 'Stiffness or back-of-shoulder pain from a tight tenodesis, or a suture line too medial: these are the known complications of remplissage.', op: 'The Bankart repair was completed first. The remplissage stitches were then tied over the capsule with sliding-locking knots ({fix}).', noVideo: 'The remplissage video covers the technique, not this step alone.', go: { id: IR, s: 'steps', note: 'Bankart repair first' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'Dent filled, stitches lateral, front repaired', icon: 'CircleCheck', rows: [
         { id: RB, s: 'steps', note: 'Steps and warning' },
@@ -209,25 +213,25 @@ export const SHOULDER_FLOWS: OpFlow[] = [
         { title: 'Joint first, then portals', fig: 'scopy-sh-aa5_1', figPage: CRP, tray: ['30° scope', 'Spinal needle for the lateral portal'],
           text: 'Survey the joint and treat other lesions. Look at the subscapularis for a tear. Decide on biceps tenotomy or tenodesis. Use the posterior portal for the scope and make a lateral portal with a spinal needle in line with the front of the acromion.',
           pearl: 'Order of repair in a multi-tendon tear: biceps first, then subscapularis, then supraspinatus and infraspinatus.', op: 'Diagnostic arthroscopy of the glenohumeral joint was done and other lesions were treated.',
-          noVideo: 'The free cuff videos show partial tears only; no full-thickness repair video has been checked.', go: { id: CRP, s: 'steps', note: 'Steps 1 and 2' } },
+          video: 'eats-diagnostic-shoulder', go: { id: CRP, s: 'steps', note: 'Steps 1 and 2' } },
         { title: 'Bursectomy and footprint', fig: 'scopy-sh-aa5_2', figPage: CD, tray: ['Shaver', 'Burr'],
           text: 'Remove the bursa so the whole tear and the muscle-tendon junction can be seen. Clear soft tissue from the footprint. Make bleeding bone with a burr, but keep some cortex.',
-          bail: 'Scar hides the edges: excavate between the acromion and the cuff and cut away the bursal leader, as shown on the mobilisation page.', op: 'A bursectomy was done and the footprint was prepared to bleeding bone.', noVideo: 'No full-thickness repair video has been checked.', go: { id: CM, s: 'basic', note: 'Bursal release and excavation' } },
+          bail: 'Scar hides the edges: excavate between the acromion and the cuff and cut away the bursal leader, as shown on the mobilisation page.', op: 'A bursectomy was done and the footprint was prepared to bleeding bone.', video: 'eats-rc-suturebridge', go: { id: CM, s: 'basic', note: 'Bursal release and excavation' } },
         { title: 'Check mobility and rehearse', fig: 'scopy-sh-aa5_3', figPage: CRP, tray: ['Tissue grasper'],
           text: 'Pull the tendon with a grasper forwards and a little laterally. Note the pattern and the length of the tendon. Bring the tendon to the footprint and hold it. Decide where the anchors go. Avoid high tension at all costs.',
-          bail: 'The tendon will not reach without strain: do not repair it under tension. Use releases and interval slides, or a partial repair, as on the mobilisation page.', op: 'The tear pattern and mobility were assessed and the repair was rehearsed without excess tension.', noVideo: 'No full-thickness repair video has been checked.', go: { id: CM, s: 'slides', note: 'Interval slides' } },
+          bail: 'The tendon will not reach without strain: do not repair it under tension. Use releases and interval slides, or a partial repair, as on the mobilisation page.', op: 'The tear pattern and mobility were assessed and the repair was rehearsed without excess tension.', video: 'eats-rc-suturebridge', go: { id: CM, s: 'slides', note: 'Interval slides' } },
         { title: 'Place the anchors', fig: 'scopy-sh-aa5_4', figPage: CRP, tray: ['Spinal needle', 'Triple-loaded suture anchors'],
           text: 'Go through a small stab portal beside the acromion, with a needle first. Anchors 5 to 10 mm apart, most with two braided stitches, triple-loaded are preferred. An adducted arm helps.',
-          op: 'Suture anchors ({graft}) were placed in the footprint 5 to 10 mm apart.', noVideo: 'No full-thickness repair video has been checked.', go: { id: CRP, s: 'steps', note: 'Anchors' } },
+          op: 'Suture anchors ({graft}) were placed in the footprint 5 to 10 mm apart.', video: 'eats-rc-suturebridge', go: { id: CRP, s: 'steps', note: 'Anchors' } },
         { title: 'Pass the stitches', fig: 'scopy-sh-aa5_6', figPage: CRP, tray: ['Suture passer', 'Clamps to keep stitches in order'],
           text: 'Pass front to back, or in whatever order reduces best. Take a bite 10 to 15 mm from the edge for a simple stitch. Park the stitches in a portal and clamp them in order.',
-          pearl: 'Clamp and separate the stitches outside the shoulder so they stay in order.', op: 'The stitches were passed through the tendon 10 to 15 mm from the edge and kept in order.', noVideo: 'No full-thickness repair video has been checked.', go: { id: CRP, s: 'steps', note: 'Passing' } },
+          pearl: 'Clamp and separate the stitches outside the shoulder so they stay in order.', op: 'The stitches were passed through the tendon 10 to 15 mm from the edge and kept in order.', video: 'eats-rc-suturebridge', go: { id: CRP, s: 'steps', note: 'Passing' } },
         { title: 'Tie', fig: 'scopy-sh-aa5_8', figPage: CRP, tray: ['Knot pusher'],
           text: 'Abduct the arm. Start where the gap is smallest. Tie pairs of stitches with a sliding, locking knot and back-up half hitches on alternate posts.',
-          bail: 'Medial tendon failure: visualise the muscle-tendon junction before you place the medial stitches.', op: 'The stitches were tied with sliding-locking knots and back-up half hitches ({fix}).', noVideo: 'No full-thickness repair video has been checked.', go: { id: CRP, s: 'knots', note: 'Knots' } },
+          bail: 'Medial tendon failure: visualise the muscle-tendon junction before you place the medial stitches.', op: 'The stitches were tied with sliding-locking knots and back-up half hitches ({fix}).', video: 'eats-rc-suturebridge', go: { id: CRP, s: 'knots', note: 'Knots' } },
         { title: 'Check the repair', fig: 'scopy-sh-aa12_8', figPage: CRP, tray: ['30° scope'],
           text: 'Move the arm through range to test the repair. Look from the joint too. In a double-row repair the lateral row, if knotted, is tied first and pulls the cuff laterally; the medial row then compresses it onto the footprint.',
-          op: 'The repair was tested through a range of motion and inspected from the joint side.', noVideo: 'No full-thickness repair video has been checked.', go: { id: CRP, s: 'double', note: 'Double-row repair' } }
+          op: 'The repair was tested through a range of motion and inspected from the joint side.', noVideo: 'The cuff videos show the repair, not the final check alone.', go: { id: CRP, s: 'double', note: 'Double-row repair' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'No strain, bleeding bone, tested in motion', icon: 'CircleCheck', rows: [
         { id: CRP, s: 'steps', note: 'Steps and their checks' },
@@ -279,25 +283,25 @@ export const SHOULDER_FLOWS: OpFlow[] = [
       ], steps: [
         { title: 'Position and look at the joint', fig: 'scopy-sh-aa19_4', figPage: SS, tray: ['70° scope', 'Suspension 10 lb'],
           text: 'Lateral decubitus, tilted back a little. The authors of AANA ch. 19 use 20 to 30° abduction, slight inward turn and 10 to 15° flexion with 10 lb suspension. See the biceps and its entrance, the pulleys and the top outer part of the subscapularis. Turn the arm inward and push the head back to show a small defect.',
-          op: 'The joint was inspected: the biceps, pulleys and upper subscapularis were examined.', noVideo: 'No subscapularis repair video has been checked.', go: { id: SS, s: 'repair', note: 'Position and look' } },
+          op: 'The joint was inspected: the biceps, pulleys and upper subscapularis were examined.', noVideo: 'The subscapularis video covers the repair, not this step alone.', go: { id: SS, s: 'repair', note: 'Position and look' } },
         { title: 'Deal with the biceps', fig: 'scopy-sh-dl53_7', figPage: SS, tray: ['Biceps tenodesis or tenotomy set'],
           text: 'If the biceps is dislocated or badly frayed, do a tenodesis (preferred in most cases in AANA ch. 19) or a tenotomy. Tenodesis low in the groove opens a clear view of the footprint.',
-          pearl: 'Order of repair when a multi-tendon tear includes the subscapularis and biceps: biceps first, then subscapularis, then the supraspinatus and infraspinatus.', op: 'The biceps tendon was dealt with before the subscapularis repair.', noVideo: 'No subscapularis repair video has been checked.', go: { id: BI, note: 'Biceps tenotomy and tenodesis' } },
+          pearl: 'Order of repair when a multi-tendon tear includes the subscapularis and biceps: biceps first, then subscapularis, then the supraspinatus and infraspinatus.', op: 'The biceps tendon was dealt with before the subscapularis repair.', noVideo: 'The subscapularis video covers the repair, not this step alone.', go: { id: BI, note: 'Biceps tenotomy and tenodesis' } },
         { title: 'Find the edge, check the coracoid', fig: 'scopy-sh-aa19_5', figPage: SS, tray: ['70° scope'],
           text: 'Use a 70° scope. The edge looks rolled up and thick. In a chronic retracted tear use the comma sign; the comma tissue can be used in the repair, or cut if the tendon will not move. Under 7 mm of room between the coracoid and the tendon needs a decompression: cut the back and outer coracoid until there is 11 to 12 mm.',
-          bail: 'A tight coracoid gap: decompress it before you try to repair.', op: 'The upper border of the subscapularis was identified.', noVideo: 'No subscapularis repair video has been checked.', go: { id: SS, s: 'know', note: 'Coracoid pinch' } },
+          bail: 'A tight coracoid gap: decompress it before you try to repair.', op: 'The upper border of the subscapularis was identified.', video: 'eats-subscap-denard', go: { id: SS, s: 'know', note: 'Coracoid pinch' } },
         { title: 'Release the tendon', fig: 'scopy-sh-dl53_9', figPage: SS, tray: ['Traction stitch', 'Elevator'],
           text: 'Put a traction stitch in the free edge. Free it with an elevator: joint side first, then the top under the coracoid arch, then the front. Go slowly near the axillary nerve at the lower medial border. DeLee: free it on three sides.',
-          bail: 'Axillary nerve: use blunt dissection along the lower border. Motorised tools and suction can injure it. Musculocutaneous nerve: about 2 cm below the coracoid, so do not use cautery near it.', op: 'The subscapularis was released on three sides using a traction stitch.', noVideo: 'No subscapularis repair video has been checked.', go: { id: SS, s: 'after', note: 'Nerves' } },
+          bail: 'Axillary nerve: use blunt dissection along the lower border. Motorised tools and suction can injure it. Musculocutaneous nerve: about 2 cm below the coracoid, so do not use cautery near it.', op: 'The subscapularis was released on three sides using a traction stitch.', video: 'eats-subscap-denard', go: { id: SS, s: 'after', note: 'Nerves' } },
         { title: 'Prepare the footprint and place anchors', fig: 'scopy-sh-dl53_10', figPage: SS, tray: ['Shaver and curette', 'Triple-loaded anchor'],
           text: 'Take the footprint to bleeding bone. A push backward on the upper arm opens the space. For a massive retracted tear, moving the footprint 5 to 6 mm inward can prevent too much tension. Use one triple-loaded anchor for each cm of tear; two are enough in most. Tip the inserter handle down and turn the arm outward so the anchor does not go through the joint surface.',
-          pearl: 'DeLee: lower anchor on the inner footprint, upper anchor on the top medial edge of the lesser tuberosity.', op: 'Triple-loaded anchors ({graft}) were placed in the lesser tuberosity footprint.', noVideo: 'No subscapularis repair video has been checked.', go: { id: SS, s: 'repair', note: 'Footprint and anchors' } },
+          pearl: 'DeLee: lower anchor on the inner footprint, upper anchor on the top medial edge of the lesser tuberosity.', op: 'Triple-loaded anchors ({graft}) were placed in the lesser tuberosity footprint.', video: 'eats-subscap-denard', go: { id: SS, s: 'repair', note: 'Footprint and anchors' } },
         { title: 'Pass the stitches from low to high', fig: 'scopy-sh-aa19_11', figPage: SS, tray: ['Suture hook through the front inner portal', 'Suture shuttle'],
           text: 'Start at the lower edge. Use a suture hook through the front inner portal, 5 to 6 mm from the edge, with a shuttle to bring the stitch out. Then the upper border: a mattress stitch, with the other limb through the tissue inside the pulley (comma).',
-          bail: 'Keep the conjoint tendon out of the repair, and avoid cutting the deltoid fascia in the front. Swelling will cloud the view.', op: 'Stitches were passed from the lower to the upper border of the subscapularis.', noVideo: 'No subscapularis repair video has been checked.', go: { id: SS, s: 'repair', note: 'Stitches' } },
+          bail: 'Keep the conjoint tendon out of the repair, and avoid cutting the deltoid fascia in the front. Swelling will cloud the view.', op: 'Stitches were passed from the lower to the upper border of the subscapularis.', video: 'eats-subscap-denard', go: { id: SS, s: 'repair', note: 'Stitches' } },
         { title: 'Tie and finish', fig: 'scopy-sh-dl53_12', figPage: SS, tray: ['Knot pusher', 'Knotless lateral anchor (optional)'],
           text: 'Vertical mattress stitches from each anchor. DeLee: leave the mattress stitches tied and uncut and add a knotless lateral anchor after the supraspinatus is repaired. AANA: knotless lateral anchors for a double row.',
-          op: 'The subscapularis was repaired with vertical mattress stitches ({fix}).', noVideo: 'No subscapularis repair video has been checked.', go: { id: SS, s: 'after', note: 'After surgery' } }
+          op: 'The subscapularis was repaired with vertical mattress stitches ({fix}).', video: 'eats-subscap-denard', go: { id: SS, s: 'after', note: 'After surgery' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'Three-sided release, nerves, swelling', icon: 'CircleCheck', rows: [
         { id: SS, s: 'repair', note: 'Steps and warnings' },
@@ -324,7 +328,11 @@ export const SHOULDER_FLOWS: OpFlow[] = [
     pages: [BI, SL, SS],
     aka: ['biceps tenodesis', 'long head of biceps', 'LHB tenodesis', 'biceps tenotomy', 'subpectoral tenodesis', 'suprapectoral tenodesis', 'biceps groove'],
     stages: [
-      { id: 'select', title: 'Patient selection', sub: 'Tenotomy or tenodesis, and where to fix it', icon: 'Users', rows: [
+      { id: 'select', title: 'Patient selection', sub: 'Tenotomy or tenodesis, and where to fix it', icon: 'Users', contra: [
+          { t: 'Infection.', src: 'AANA Shoulder ch. 14 (Arce)' },
+          { t: 'Severe osteoporosis (the anchor or screw will not hold).', src: 'AANA Shoulder ch. 14' },
+          { t: 'A thin, fragile, almost ruptured long head of biceps.', src: 'AANA Shoulder ch. 14' }
+        ], rows: [
         { id: BI, s: 'when', note: 'When and which: and the contraindications to the screw' },
         { id: BI, s: 'esske', note: 'Tenotomy or tenodesis: the evidence' },
         { id: SL, s: 'old', note: 'SLAP in older patients: tenodesis' }
@@ -394,7 +402,12 @@ export const SHOULDER_FLOWS: OpFlow[] = [
     pages: [SL, BI],
     aka: ['SLAP', 'SLAP lesion', 'superior labrum', 'labral repair superior', 'type II SLAP', 'biceps anchor repair', 'slap op note'],
     stages: [
-      { id: 'select', title: 'Patient selection', sub: 'Repair, tenodesis or therapy', icon: 'Users', rows: [
+      { id: 'select', title: 'Patient selection', sub: 'Repair, tenodesis or therapy', icon: 'Users', contra: [
+          { t: 'Glenohumeral osteoarthritis; chronic or massive cuff tears; biceps instability or biceps tendinitis.', src: 'AANA Shoulder ch. 25 (Romeo, Chalmers et al.)' },
+          { t: 'Complex regional pain syndrome, or unrealistic expectations.', src: 'AANA Shoulder ch. 25' },
+          { t: 'Type I and type III SLAP tears, and degenerative tears (repair fails often, above all in older patients; think of biceps tenodesis).', src: 'AANA Shoulder ch. 25' },
+          { t: 'A tear seen on MRI alone, without a matching history and examination.', src: 'AANA Shoulder ch. 25' }
+        ], rows: [
         { id: SL, s: 'decide', note: 'History, tests, MRI and when to operate' },
         { id: SL, s: 'types', note: 'Snyder types' },
         { id: SL, s: 'old', note: 'Over 40: tenodesis' }
@@ -461,7 +474,10 @@ export const SHOULDER_FLOWS: OpFlow[] = [
     pages: [AC],
     aka: ['AC joint', 'acromioclavicular', 'AC dislocation', 'AC joint reconstruction', 'coracoclavicular', 'tightrope', 'rockwood type V', 'double button'],
     stages: [
-      { id: 'select', title: 'Patient selection', sub: 'Rockwood type, timing, and the chronic alternative', icon: 'Users', rows: [
+      { id: 'select', title: 'Patient selection', sub: 'Rockwood type, timing, and the chronic alternative', icon: 'Users', contra: [
+          { t: 'A coracoid fracture or non-union, or an earlier coracoid transfer (Bristow or Latarjet): absolute. If you doubt the coracoid, get a CT.', src: 'AANA Shoulder ch. 7' },
+          { t: 'A bleeding disorder, a blood thinner that cannot be stopped (such as clopidogrel), or any condition that rules out surgery.', src: 'AANA Shoulder ch. 7' }
+        ], rows: [
         { id: AC, s: 'what', note: 'Injury and the Rockwood types' },
         { id: AC, s: 'decide', note: 'Examine, and when to operate' },
         { id: AC, s: 'acute', note: 'Acute: a strong stent within 2 weeks' },
@@ -483,25 +499,25 @@ export const SHOULDER_FLOWS: OpFlow[] = [
       ], steps: [
         { title: 'Set-up and scope the joint', fig: 'scopy-sh-aa8_3', figPage: AC, tray: ['30° and 70° scope', 'Wide flexible cannula'],
           text: 'Beach chair or lateral. Drape so that both the back of the shoulder (for the scope) and the front of the chest (for the clavicle) are open. Make the portals a little more lateral than usual. Look for other lesions first and treat them. Open a rotator interval capsulotomy and put a wide flexible cannula through it.',
-          op: 'The shoulder was draped to expose the clavicle. Diagnostic arthroscopy was done and a rotator interval capsulotomy made.', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'acute', note: 'Set-up' } },
+          op: 'The shoulder was draped to expose the clavicle. Diagnostic arthroscopy was done and a rotator interval capsulotomy made.', noVideo: 'The AC joint video covers the reconstruction, not this step alone.', go: { id: AC, s: 'acute', note: 'Set-up' } },
         { title: 'Find the coracoid base', fig: 'scopy-sh-aa7_3', figPage: AC, tray: ['70° scope', 'Cautery kept against bone'],
           text: 'Use the 70° scope. Look for the base, not the tip. It lies 1.5 to 2 cm medial to the glenoid and the brachial plexus is a few cm further. Clear soft tissue with cautery, kept against bone.',
-          bail: 'The brachial plexus lies close under the coracoid: keep the cautery against bone.', op: 'The base of the coracoid was cleared.', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'acute', note: 'Coracoid' } },
+          bail: 'The brachial plexus lies close under the coracoid: keep the cautery against bone.', op: 'The base of the coracoid was cleared.', video: 'jbjs-ac-minkus', go: { id: AC, s: 'acute', note: 'Coracoid' } },
         { title: 'Clavicle incision and guide', fig: 'scopy-sh-aa7_4', figPage: AC, tray: ['ACL tibial aiming guide with a 2.4 mm pin'],
           text: 'Make a 3 cm incision over the clavicle. Lift periosteal flaps to close over the bone later. Feed the ACL guide through the front cannula and put its tip at the middle of the coracoid base. Put the drill sleeve on the top of the clavicle between its front and middle thirds, aimed straight down about 2.5 to 3 cm from the end of the clavicle.',
-          bail: 'An off-centre clavicle tunnel can lead to a clavicle fracture after minimal trauma.', op: 'A clavicle incision was made and the guide was placed on the coracoid base.', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'acute', note: 'Clavicle and pin' } },
+          bail: 'An off-centre clavicle tunnel can lead to a clavicle fracture after minimal trauma.', op: 'A clavicle incision was made and the guide was placed on the coracoid base.', video: 'jbjs-ac-minkus', go: { id: AC, s: 'acute', note: 'Clavicle and pin' } },
         { title: 'Pin and ream', fig: 'scopy-sh-aa7_5', figPage: AC, tray: ['2.4 mm pin', '4 mm cannulated drill', 'Small curette'],
           text: 'Drill the 2.4 mm pin through clavicle and coracoid. It should leave the base of the coracoid by 1 to 2 mm only, and in the middle of it. Hold the pin tip with a small curette so it cannot go further. Over-drill with the 4 mm cannulated drill, take the pin out and leave the drill projecting 1 to 2 mm below the coracoid.',
-          op: 'A 2.4 mm pin was drilled through the clavicle and coracoid and over-drilled with a 4 mm cannulated drill.', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'acute', note: 'Pin and ream' } },
+          op: 'A 2.4 mm pin was drilled through the clavicle and coracoid and over-drilled with a 4 mm cannulated drill.', video: 'jbjs-ac-minkus', go: { id: AC, s: 'acute', note: 'Pin and ream' } },
         { title: 'Wire and pull-through', fig: 'scopy-sh-aa7_6', figPage: AC, tray: ['Looped nitinol wire', 'Grasper', 'Two strong suture tapes'],
           text: 'Pass the looped nitinol wire down the drill. Catch it with a grasper out of the front portal and remove the drill. Use the wire loop to pull the two tapes through the coracoid and out at the clavicle.',
-          op: 'A looped nitinol wire was passed through the tunnel and two tapes were pulled through.', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'acute', note: 'Wire' } },
+          op: 'A looped nitinol wire was passed through the tunnel and two tapes were pulled through.', video: 'jbjs-ac-minkus', go: { id: AC, s: 'acute', note: 'Wire' } },
         { title: 'Flip the button and tie', fig: 'scopy-sh-aa7_7', figPage: AC, tray: ['Coracoid button', 'Clavicle button'],
           text: 'Fix the button to the tape outside the front cannula, push it into the joint and pull it up under the coracoid. The laser line on the button must run front to back. Pass the four tape ends through the second button and tighten onto the clavicle. Press down on the clavicle and push the elbow up to reduce the joint. Tie the first two knots over the clavicle button.',
-          pearl: 'Palpation alone does not show whether the joint is reduced. Use X-ray (fluoroscopy) before the second pair of knots.', op: 'A coracoid button was flipped and the tapes were tied over a clavicle button ({fix}).', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'acute', note: 'Tie' } },
+          pearl: 'Palpation alone does not show whether the joint is reduced. Use X-ray (fluoroscopy) before the second pair of knots.', op: 'A coracoid button was flipped and the tapes were tied over a clavicle button ({fix}).', video: 'jbjs-ac-minkus', go: { id: AC, s: 'acute', note: 'Tie' } },
         { title: 'Check by X-ray and close', fig: 'scopy-sh-aa7_9', figPage: AC, tray: ['Fluoroscopy'],
           text: 'Check the reduction by X-ray. Tie the other two knots and cut. If it will not reduce, a distal clavicle resection is rarely needed. Close the periosteal flaps over the clavicle and the skin.',
-          op: 'The reduction was confirmed on fluoroscopy, the remaining knots were tied and the wound closed in layers.', noVideo: 'No free AC joint video has been checked.', go: { id: AC, s: 'after', note: 'After surgery' } }
+          op: 'The reduction was confirmed on fluoroscopy, the remaining knots were tied and the wound closed in layers.', noVideo: 'The AC joint video covers the reconstruction, not this step alone.', go: { id: AC, s: 'after', note: 'After surgery' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'Reduction on X-ray, button position, tunnel', icon: 'CircleCheck', rows: [
         { id: AC, s: 'acute', note: 'Steps and pearl' },
@@ -544,22 +560,22 @@ export const SHOULDER_FLOWS: OpFlow[] = [
       ], steps: [
         { title: 'Set-up', noFig: 'The page has no figure for this step.', tray: ['Interscalene block', 'Skin marker'],
           text: 'Beach chair (or lateral), interscalene block. Mark the scapular spine, coracoid, acromion and clavicle.',
-          op: 'The patient was placed in the beach chair under an interscalene block and the landmarks were marked.', noVideo: 'No free distal clavicle video has been checked.', go: { id: AC, s: 'dce', note: 'Set-up' } },
+          op: 'The patient was placed in the beach chair under an interscalene block and the landmarks were marked.', video: 'eats-dce-medial-acromion', go: { id: AC, s: 'dce', note: 'Set-up' } },
         { title: 'Portals', noFig: 'The page has no figure for this step.', tray: ['Two 22-gauge needles', '2.7 mm scope'],
           text: 'Put the portals 1.5 cm directly in front of and behind the AC joint. Confirm with two 22-gauge needles and about 10 mL saline: flow out of the front needle means you are in the joint. Use a 2.7 mm scope from behind and make the front portal outside-in.',
-          op: 'Anterior and posterior AC portals were made 1.5 cm from the joint.', noVideo: 'No free distal clavicle video has been checked.', go: { id: AC, s: 'dce', note: 'Portals' } },
+          op: 'Anterior and posterior AC portals were made 1.5 cm from the joint.', video: 'eats-dce-medial-acromion', go: { id: AC, s: 'dce', note: 'Portals' } },
         { title: 'Clear the joint', noFig: 'The page has no figure for this step.', tray: ['3.5 mm shaver', 'Ablation device'],
           text: 'Remove inflamed tissue and the disc remnant with a 3.5 mm shaver. Bare the whole lateral clavicle with an ablation device from the front capsule to the back capsule. Keep the capsule attached.',
-          op: 'The AC joint was cleared of inflamed tissue and the disc remnant, keeping the capsule attached.', noVideo: 'No free distal clavicle video has been checked.', go: { id: AC, s: 'dce', note: 'Clearing' } },
+          op: 'The AC joint was cleared of inflamed tissue and the disc remnant, keeping the capsule attached.', video: 'eats-dce-medial-acromion', go: { id: AC, s: 'dce', note: 'Clearing' } },
         { title: 'Cut the bone', noFig: 'The page has no figure for this step.', tray: ['6.5 mm oval burr', '3.5 mm round burr'],
           text: 'Use a 6.5 mm oval burr from front to back, or a 3.5 mm round burr to start if the joint is very narrow. Aim for about 6 to 7 mm, even from the top to the bottom.',
-          bail: 'Do not take more than about 2 cm: the capsule attaches roughly 1.5 cm from the end of the clavicle, and a larger resection can make the joint unstable.', op: 'About 6 to 7 mm of distal clavicle was resected evenly from top to bottom.', noVideo: 'No free distal clavicle video has been checked.', go: { id: AC, s: 'dce', note: 'Bone cut' } },
+          bail: 'Do not take more than about 2 cm: the capsule attaches roughly 1.5 cm from the end of the clavicle, and a larger resection can make the joint unstable.', op: 'About 6 to 7 mm of distal clavicle was resected evenly from top to bottom.', video: 'eats-dce-medial-acromion', go: { id: AC, s: 'dce', note: 'Bone cut' } },
         { title: 'Check the back', noFig: 'The page has no figure for this step.', tray: ['Scope moved to the front portal'],
           text: 'Change the scope to the front portal and look at the back of the clavicle. Resect the back part until the joint is decompressed.',
-          op: 'The posterior clavicle was viewed from the anterior portal and resected until the joint was decompressed.', noVideo: 'No free distal clavicle video has been checked.', go: { id: AC, s: 'dce', note: 'Back of the clavicle' } },
+          op: 'The posterior clavicle was viewed from the anterior portal and resected until the joint was decompressed.', video: 'eats-dce-medial-acromion', go: { id: AC, s: 'dce', note: 'Back of the clavicle' } },
         { title: 'Check the result', noFig: 'The page has no figure of the post-resection X-ray.', tray: ['X-ray with Zanca and axillary views'],
           text: 'An X-ray with Zanca and axillary views confirms the gap.',
-          op: 'Zanca and axillary views confirmed the gap.', noVideo: 'No free distal clavicle video has been checked.', go: { id: AC, s: 'dce', note: 'Result' } }
+          op: 'Zanca and axillary views confirmed the gap.', video: 'eats-dce-fluoro-wire', go: { id: AC, s: 'dce', note: 'Result' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'Even resection, capsule kept', icon: 'CircleCheck', rows: [
         { id: AC, s: 'dce', note: 'Steps and warning' }
@@ -672,22 +688,22 @@ export const SHOULDER_FLOWS: OpFlow[] = [
       ], steps: [
         { title: 'Portals', fig: 'scopy-sh-dl45_4', figPage: DX, tray: ['Back portal', 'Modified back portal 1 cm lower and 1 cm lateral', '7 o\u2019clock portal'],
           text: 'Use the back portal, the front portal and a modified back portal 1 cm lower and 1 cm lateral to the usual one. A 7 o\u2019clock portal gives the angle for the lowest anchor.',
-          op: 'Posterior, anterior and modified posterior portals were made.', noVideo: 'No posterior labral video has been checked; the login video on the staged list is not in the app.', go: { id: PM, s: 'post-repair', note: 'Portals' } },
+          op: 'Posterior, anterior and modified posterior portals were made.', video: 'eats-posterior-labrum-ciccone', go: { id: PM, s: 'post-repair', note: 'Portals' } },
         { title: 'Look at the labrum and capsule', fig: 'scopy-sh-dl47_10', figPage: PM, tray: ['30° scope'],
           text: 'Check the back labrum from both anterior and posterior portals. Look for a capsular tear, a split in the labrum and a loose capsule.',
-          op: 'The posterior labrum and capsule were inspected from anterior and posterior portals.', noVideo: 'No posterior labral video has been checked.', go: { id: PM, s: 'post-exam', note: 'What to expect' } },
+          op: 'The posterior labrum and capsule were inspected from anterior and posterior portals.', video: 'eats-posterior-labrum-ciccone', go: { id: PM, s: 'post-exam', note: 'What to expect' } },
         { title: 'Free the labrum', fig: 'scopy-sh-dl47_11', figPage: PM, tray: ['Chisel or elevator'],
-          text: 'A chisel or elevator frees the torn labrum.',
-          op: 'The torn posterior labrum was freed from the glenoid rim.', noVideo: 'No posterior labral video has been checked.', go: { id: PM, s: 'post-repair', note: 'Preparation' } },
+          text: 'A chisel or elevator frees the torn labrum from the glenoid, through a back portal or the middle-front portal. Do not plicate the capsule to a frayed labrum, even without a clear Bankart-type tear: free the labrum and use anchors. Free labrum can be moved up, and that is what tightens the back of the joint.',
+          op: 'The torn posterior labrum was freed from the glenoid rim.', video: 'eats-posterior-labrum-ciccone', go: { id: PM, s: 'post-repair', note: 'Preparation' } },
         { title: 'Roughen the rim', fig: 'scopy-sh-dl47_12', figPage: PM, tray: ['Shaver'],
-          text: 'A shaver roughens the glenoid rim so that the tissue will heal.',
-          op: 'The glenoid rim was roughened with a shaver.', noVideo: 'No posterior labral video has been checked.', go: { id: PM, s: 'post-repair', note: 'Preparation' } },
+          text: 'Gently rasp the labrum and capsule, then use a shaver or burr to debride the rim to a bleeding surface. Keep as much bone as you can. Bleeding bone is what the tissue heals to.',
+          op: 'The glenoid rim was roughened with a shaver.', video: 'eats-posterior-labrum-ciccone', go: { id: PM, s: 'post-repair', note: 'Preparation' } },
         { title: 'Place the anchors, inferior to superior', fig: 'scopy-sh-dl47_13', figPage: PM, tray: ['Offset drill guide', 'Suture anchors'],
           text: 'Use an offset drill guide and aim at more than 30° to the rim. A flatter angle, under 30°, risks cartilage damage. Work inferior to superior. For a tear from 6 to 9 o\u2019clock in a right shoulder: anchors at 6:30, 7:30, 8:30 and 9:30. The first anchor sits higher than the lowest edge of the tear.',
-          pearl: 'If the back band of the lower capsule is tight, the authors release it from 10 to 8 o\u2019clock in a right shoulder, about 5 mm from the rim.', op: 'Suture anchors ({graft}) were placed from inferior to superior through an offset guide.', noVideo: 'No posterior labral video has been checked.', go: { id: PM, s: 'post-repair', note: 'Anchors' } },
+          pearl: 'If the back band of the lower capsule is tight, the authors release it from 10 to 8 o\u2019clock in a right shoulder, about 5 mm from the rim.', op: 'Suture anchors ({graft}) were placed from inferior to superior through an offset guide.', video: 'eats-posterior-labrum-ciccone', go: { id: PM, s: 'post-repair', note: 'Anchors' } },
         { title: 'Tie with the knot away from the cartilage', fig: 'scopy-sh-dl47_16', figPage: PM, tray: ['Knot pusher'],
           text: 'Turn the anchor so the sutures lie square to the rim. The knot sits away from the cartilage. A rotator interval closure is not needed for posterior instability alone; it is added in MDI with a posterior part when the sulcus is 2+ and does not reduce.',
-          op: 'The repair was tied with the knots away from the cartilage ({fix}).', noVideo: 'No posterior labral video has been checked.', go: { id: PM, s: 'post-plan', note: 'Interval closure' } }
+          op: 'The repair was tied with the knots away from the cartilage ({fix}).', video: 'eats-posterior-labrum-ciccone', go: { id: PM, s: 'post-plan', note: 'Interval closure' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'Anchor angle, knot position, capsule', icon: 'CircleCheck', rows: [
         { id: PM, s: 'post-repair', note: 'Steps and pearl' }
@@ -733,28 +749,28 @@ export const SHOULDER_FLOWS: OpFlow[] = [
       ], steps: [
         { title: 'Scope first', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['30° scope'],
           text: 'Beach chair, general and interscalene anaesthesia. Always do a diagnostic scope: check bone loss, labrum, cartilage, and do a load and shift. Then take the scope out and drain the fluid.',
-          op: 'Diagnostic arthroscopy confirmed the glenoid bone loss and the fluid was drained.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Scope first' } },
-        { title: 'Skin and approach', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['Retractors under the deltoid and pectoralis major'],
+          op: 'Diagnostic arthroscopy confirmed the glenoid bone loss and the fluid was drained.', noVideo: 'No video of the diagnostic scope alone has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Scope first' } },
+        { title: 'Skin and approach', fig: 'shoulder-delee-latarjet-cuts', figPage: RB, tray: ['Retractors under the deltoid and pectoralis major'],
           text: 'Deltopectoral cut starting at the middle of the coracoid and running down just lateral to the axillary crease. Move the cephalic vein medially. Place retractors under the deltoid and pectoralis major.',
-          op: 'A deltopectoral approach was made with the cephalic vein retracted medially.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Approach' } },
-        { title: 'Take the coracoid', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['90° oscillating saw', 'Curved osteotome'],
+          op: 'A deltopectoral approach was made with the cephalic vein retracted medially.', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Approach' } },
+        { title: 'Take the coracoid', fig: 'shoulder-delee-latarjet-osteotomy', figPage: RB, tray: ['90° oscillating saw', 'Curved osteotome'],
           text: 'Release the pectoralis minor completely. Detach the coracoacromial ligament from the acromion and leave a 15 mm stump on the coracoid. Release the coracohumeral ligament at the coracoid. Lift the periosteum from the top, underside and medial side. Cut the base with a 90° oscillating saw and finish with a curved osteotome. Aim for a graft 20 to 25 mm long, and check the length on cross-sectional imaging first.',
-          bail: 'Pulling too hard on the conjoint tendon causes neuropraxia.', op: 'The coracoid was osteotomised at its base, leaving a 15 mm stump, yielding a 20 to 25 mm graft.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Harvest' } },
+          bail: 'Pulling too hard on the conjoint tendon causes neuropraxia.', op: 'The coracoid was osteotomised at its base, leaving a 15 mm stump, yielding a 20 to 25 mm graft.', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Harvest' } },
         { title: 'Prepare the graft', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['3.5 mm drill', 'Strong stitch'],
           text: 'Flatten the underside and partly decorticate it. Drill two 3.5 mm holes about 10 mm apart, with enough bone before and after each. Put a strong stitch at the bone-tendon junction for counter-traction. Avoid pulling hard on the conjoint tendon.',
-          op: 'The graft was prepared with two 3.5 mm holes about 10 mm apart.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Graft preparation' } },
-        { title: 'Open the subscapularis and capsule', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['Sponge to protect the structures below', '5.5 mm burr'],
+          op: 'The graft was prepared with two 3.5 mm holes about 10 mm apart.', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Graft preparation' } },
+        { title: 'Open the subscapularis and capsule', fig: 'shoulder-delee-latarjet-subscap-split', figPage: RB, tray: ['Sponge to protect the structures below', '5.5 mm burr'],
           text: 'Split the subscapularis at its middle; do not cut it off. Clear the plane between subscapularis and capsule bluntly, and place a sponge to protect the structures below. Split the capsule along the same line and remove a small triangle of capsule at the graft site. Roughen the front of the glenoid neck with a 5.5 mm burr.',
-          bail: 'Poor medial exposure spoils the screw line.', op: 'The subscapularis was split and the capsule opened; the glenoid neck was roughened.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Exposure' } },
-        { title: 'Make the screw hole', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['Long 2.5 mm drill'],
+          bail: 'Poor medial exposure spoils the screw line.', op: 'The subscapularis was split and the capsule opened; the glenoid neck was roughened.', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Exposure' } },
+        { title: 'Make the screw hole', fig: 'shoulder-delee-latarjet-neck-decorticated', figPage: RB, tray: ['Long 2.5 mm drill'],
           text: 'Drill the lower hole freehand with a long 2.5 mm drill, parallel to the glenoid surface, starting half way across the coracoid width with the coracoid flat on the glenoid face. Ease off the lateral retractor and push the medial retractor.',
-          op: 'The lower screw hole was drilled parallel to the glenoid surface.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Screw hole' } },
-        { title: 'Fix the graft', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['3.5 mm solid, fully threaded cortical screws'],
+          op: 'The lower screw hole was drilled parallel to the glenoid surface.', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Screw hole' } },
+        { title: 'Fix the graft', fig: 'shoulder-delee-latarjet-transfer', figPage: RB, tray: ['3.5 mm solid, fully threaded cortical screws'],
           text: 'Measure the screw length (hole depth plus graft thickness). Put in a 3.5 mm solid, fully threaded cortical screw in the lower hole first, as a lag screw, while the stitch pulls the graft. Turn the graft flat against the glenoid. Drill the upper hole parallel to the first and put in the second screw. Tighten both in turn. Check by eye and by finger that the graft is flush.',
-          op: 'The coracoid graft was fixed flush to the glenoid with two screws ({fix}).', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Fixation' } },
-        { title: 'Close', noFig: 'The page has no figure for the open Latarjet steps.', tray: ['Immobiliser with abduction pillow'],
+          op: 'The coracoid graft was fixed flush to the glenoid with two screws ({fix}).', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Fixation' } },
+        { title: 'Close', fig: 'shoulder-delee-latarjet-closure', figPage: RB, tray: ['Immobiliser with abduction pillow'],
           text: 'Sew the capsule to the subscapularis on the lateral side with a figure-of-eight, with the arm at 30° of turn-out and some abduction and flexion. Then close the wound.',
-          op: 'The capsule was sewn to the subscapularis and the wound closed in layers.', noVideo: 'No Latarjet video has been checked.', go: { id: RB, s: 'latarjet-open', note: 'Closure and rehab' } }
+          op: 'The capsule was sewn to the subscapularis and the wound closed in layers.', video: 'jbjs-latarjet-woodmass', go: { id: RB, s: 'latarjet-open', note: 'Closure and rehab' } }
       ] },
       { id: 'checks', title: 'Intra-op checks', sub: 'Graft flush, exposure, conjoint tendon', icon: 'CircleCheck', rows: [
         { id: RB, s: 'latarjet-open', note: 'Steps and pitfalls' }

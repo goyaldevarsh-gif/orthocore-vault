@@ -37,6 +37,8 @@ export interface FlowStage {
   risks?: FlowRisk[];
   /** Short tick list of what to confirm (stage 5). Each line says where it comes from and is on the linked page. */
   checks?: { t: string; src: string }[];
+  /** When not to operate (stage 1): each line is from a book list and says which. */
+  contra?: { t: string; src: string }[];
   /** Visible gaps: what the sources we hold do not give. */
   gaps?: string[];
 }

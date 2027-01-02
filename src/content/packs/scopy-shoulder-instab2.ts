@@ -4,6 +4,7 @@ import { AANA_SHOULDER_FIG as AA, RANDELLI_FIG } from '../courtesy';
 const R40 = (f: string, pg: string) => RANDELLI_FIG(40, 'Ciais G, Hardy P', f, pg);
 const A10 = (f: string, pg: string) => AA(10, 'Faulkner ND, Driscoll MD, Getelman MH', f, pg);
 const DEL = (ch: number, authors: string, f: string, pg: string) => `Courtesy: DeLee JC, Drez D Jr, Miller MD (eds). DeLee & Drez’s Orthopaedic Sports Medicine, 4th ed (Elsevier, 2015), chapter ${ch} (${authors}), Fig. ${f}, p. ${pg}.`;
+const D46L = (f: string, pg: string) => DEL(46, 'Thompson M, Al-Saati M, Litchfield R', f, pg);
 const D47 = (f: string, pg: string) => DEL(47, 'Bradley JP, Tejwani SG', f, pg);
 
 /* ------------------------------------------------------------------ S25 */
@@ -165,7 +166,7 @@ export const scopyRemplissage = pack({
       pearl('Bone procedures are specialist operations. The arthroscopic Latarjet steps are at the bottom of this page (AANA ch. 17) and the open operation is in the Latarjet part. For the bone block and bony Bankart see the step-by-step part; always plan with an experienced surgeon.')
     ] },
     { id: 'latarjet-open', title: 'Latarjet: the open operation', refs: ['hawryluk-open-latarjet-2025'], blocks: [
-      p('The arthroscopic Latarjet steps (AANA ch. 17) are in the step-by-step part at the bottom of this page. Below is the open operation, from one technique note (Hawryluk et al, 2025), so you can compare the two. We show no figures from it because its licence does not allow copying.'),
+      p('The arthroscopic Latarjet steps (AANA ch. 17) are in the step-by-step part at the bottom of this page. Below is the open operation, from one technique note (Hawryluk et al, 2025), so you can compare the two. We show no figures from it because its licence does not allow copying. The pictures of each step below are from DeLee & Drez ch. 46 (Latarjet-Patte technique, 4.0 mm cannulated screws there; the note above uses 3.5 mm solid screws).'),
       table('When the note uses a Latarjet', ['Situation', 'Why a coracoid transfer'], [
         ['A failed earlier arthroscopic stabilisation', 'The soft-tissue repair has already failed, so more soft tissue alone is likely to fail again.'],
         ['A poor or absent front labrum', 'The Latarjet does not depend on the labrum. The joined tendon and the bone make the block.'],
@@ -182,6 +183,12 @@ export const scopyRemplissage = pack({
         ['7. Fix the graft', 'Measure the screw length (hole depth plus graft thickness). Put in a 3.5 mm solid, fully threaded cortical screw in the lower hole first, as a lag screw, while the stitch pulls the graft. Turn the graft flat against the glenoid. Drill the upper hole parallel to the first and put in the second screw. Tighten both in turn. Check by eye and by finger that the graft is flush.', 'The lag screw pulls the bone on to the bed. The note asks for no screw head towards the humeral head and no overhang, because a proud graft can scrape the head (our reasoning).'],
         ['8. Close', 'Sew the capsule to the subscapularis on the lateral side with a figure-of-eight, arm at 30° of turn-out and some abduction and flexion. With too much downward looseness add a T-shaped capsule fold first. Close the deltopectoral interval.', 'Tying the capsule with the arm turned out sets the tension. Tied too tight it can lose turn-out; too loose it adds little (our reasoning).']
       ),
+      quickFig('shoulder-delee-latarjet-cuts', 'Cut lines for coracoid mobilisation. The coracoacromial ligament is divided about 1 cm from the coracoid, and pectoralis major is released along the coracoid. Dotted lines show the cuts.', D46L('46-14A', '514')),
+      quickFig('shoulder-delee-latarjet-osteotomy', 'Coracoid osteotomy with a 90° angled saw at the base, about 2 cm behind the tip. The angled blade lets you cut across the base from the front.', D46L('46-14B', '514')),
+      quickFig('shoulder-delee-latarjet-subscap-split', 'Glenoid exposure: the subscapularis is split along its fibres (horizontally), not cut off. The split muscle keeps working and protects the structures below.', D46L('46-14C', '514')),
+      quickFig('shoulder-delee-latarjet-neck-decorticated', 'The glenoid neck after capsulotomy, with the front labrum and capsule excised and the bone made raw (decorticated). Bleeding bone is the bed the graft heals on.', D46L('46-14D', '514')),
+      quickFig('shoulder-delee-latarjet-transfer', 'The coracoid lies flat on the front of the glenoid and is fixed with two screws. The retained coracoacromial ligament stump is later sewn to the front capsule.', D46L('46-14E', '514')),
+      quickFig('shoulder-delee-latarjet-closure', 'Closure: the coracoacromial ligament stump is sutured to the anterior inferior capsule. This sets the capsule tension and adds the ligament effect.', D46L('46-14F', '514')),
       facts(
         ['Pitfalls in the note: poor medial exposure spoils the screw line; too much pull on the conjoint tendon causes neuropraxia.', 'The screw line is set by how well you see the medial glenoid, and the musculocutaneous nerve enters the muscle below the coracoid (note and our reasoning).'],
         ['Rehab in the note: immobiliser with an abduction pillow for 3 weeks, therapy from day 1, turn-out limited to 0–30° and no resisted elbow bending for 2 weeks, active motion at 3 weeks, strengthening at 5 to 6 weeks, return to play from 10 to 12 weeks, contact sport at 4 months.', 'Resisted elbow bending pulls on the conjoint tendon, which is attached to the graft (our reasoning). The dates are one team’s plan, not a standard.']

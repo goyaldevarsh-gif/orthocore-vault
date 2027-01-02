@@ -85,6 +85,7 @@ export const scopyKneeFracture = pack({
         ['Types V and VI.', 'Reduce the big splits first, optimise the surface, hold with smooth wires, then apply the plate to compress and close the widening.', 'AANA ch. 4.']
       ),
       fig('scopy-rand31_7', 'Aiming guide: the pin is placed in the middle of the depressed fragment (outside view and arthroscopic view).', R31('31.7', '411')),
+      fig('scopy-rand31_9', 'Fixing a Schatzker III fracture: a Kirschner wire holds the raised fragment for the moment (top left), then two cannulated screws with washers go directly under the subchondral plate (bottom left, and the healed result on the right). The washers spread the load so the screws do not pull through thin bone (our reasoning).', R31('31.9', '412')),
       table('Fixation and graft: the two books', ['', 'AANA ch. 4', 'Randelli ch. 31'], [
         ['Screws', 'Bioabsorbable interference screw through the window', 'Large cannulated screws with washers; replace a first screw that is too long and prominent'],
         ['Medial plateau', 'Not covered', 'Carries more load; a plate with screws was more stable in the lab, but no clinical comparison'],
