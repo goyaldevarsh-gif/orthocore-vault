@@ -123,6 +123,8 @@ export const FLOWS: OpFlow[] = [
 ];
 import { KNEE_FLOWS } from './opflow-knee';
 FLOWS.push(...KNEE_FLOWS);
+import { SHOULDER_FLOWS } from './opflow-shoulder';
+FLOWS.push(...SHOULDER_FLOWS);
 export const FLOW_MAP: Record<string, OpFlow> = Object.fromEntries(FLOWS.map((f) => [f.id, f]));
 
 /** Page id to the flows that link to it. */
