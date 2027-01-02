@@ -8,6 +8,7 @@ import { useProfile } from '../lib/profile';
 import { useParts } from '../lib/progress';
 import { SectionRows } from './Curriculum';
 import { SearchPanel } from './Search';
+import { isInstalled } from '../lib/install';
 import { Tour } from '../components/Tour';
 
 /**
@@ -44,6 +45,7 @@ export function HomePage() {
       <div className="h4-find"><SearchPanel home /></div>
 
       {!typing && (<>
+      {!isInstalled() && <Link to="/install" className="h4-ai h4-install"><Icon name="Download" size={18} /><b>Install the app on your phone</b><small>Android · iPhone</small><Icon name="ChevronRight" size={20} /></Link>}
       <Link to="/ai" data-tour="ai" className="h4-ai"><Icon name="Sparkles" size={18} /><b>Ask OrthoCore AI</b><Icon name="ChevronRight" size={20} /></Link>
       <Link to="/duty" className="h4-ai"><Icon name="Route" size={18} /><b>Duty mode: casualty, OPD, elective surgery</b><Icon name="ChevronRight" size={20} /></Link>
       <Link to="/learn" className="h4-ai"><Icon name="GraduationCap" size={18} /><b>Learning paths: arthroplasty and arthroscopy, in order</b><Icon name="ChevronRight" size={20} /></Link>
