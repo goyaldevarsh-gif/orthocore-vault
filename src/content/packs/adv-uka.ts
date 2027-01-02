@@ -81,6 +81,7 @@ export const advUka = pack({
         ['Femur', 'Take as much as the metal. Largest size that does not stick out anteriorly.', 'A wide base does not sink in.'],
         ['Place it a little outward and turned slightly outward', 'Check the match with the knee straight.', 'It keeps the metal off the medial edge of the plastic.']
       ),
+      fig('scott-17-3-uka-exposure', 'Excellent exposure comes from a short arthrotomy and lateral subluxation of the patella (the patella is pushed to the side, not turned over). A short cut leaves the extensor mechanism alone and speeds recovery (our reasoning).', SCOTT('17.3')),
       fig('scott-16-8-osteophytes', 'A: osteophytes lift the medial ligament like a tent. B: after removal the leg corrects without any release.', SCOTT('16.8')),
       fig('scott-17-10-trial', 'The thinnest trial goes in with the knee straight.', SCOTT('17.10'))
     ], more: [

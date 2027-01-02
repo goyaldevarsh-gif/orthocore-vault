@@ -96,7 +96,9 @@ export const scopySynovium = pack({
       fig('scopy-pat-a9_4', 'Localized PVNS in the suprapatellar compartment on the scope, with a punch taking a biopsy.', AT9('9.4', '184')),
       fig('scopy-pat-a9_5', 'Hemorrhagic effusion in the synovial membrane in the notch.', AT9('9.5', '185')),
       fig('scopy-pat-a9_6', 'Diffuse PVNS: medial compartment (left), notch (middle) and suprapatellar compartment (right).', AT9('9.6', '185')),
-      fig('scopy-pat-a9_7', 'Diffuse PVNS in the suprapatellar compartment, and a biopsy with a grasper.', AT9('9.7', '186'))
+      fig('scopy-pat-a9_7', 'Diffuse PVNS in the suprapatellar compartment, and a biopsy with a grasper.', AT9('9.7', '186')),
+      fig('scopy-syn-k2_4', 'The six portals of a complete arthroscopic synovectomy: anterolateral and anteromedial (AL, AM), lateral and medial suprapatellar (LS, MS), and posterolateral and posteromedial (PL, PM). Several portals let you reach and see each area from a good angle, so no corner of the synovium is left behind (our reasoning). The small drawing is a cross-section through the knee with the posterior needles.', A2('2-4', '31')),
+      fig('scopy-syn-k2_6', 'Making the posteromedial portal: a spinal needle goes into the posteromedial corner under direct sight and aims forward, away from the nerves and vessels behind the knee. The portal is then opened over the needle. The posterolateral portal is made the same way.', A2('2-6', '33'))
     ], more: [
       how(
         ['Set-up', 'Supine, thigh tourniquet, leg holder 4 finger-breadths above the patella, 30° and 70° scopes. Low pump pressure at first.'],

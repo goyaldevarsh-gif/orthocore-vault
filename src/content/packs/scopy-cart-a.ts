@@ -4,6 +4,7 @@ import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, sequenc
 const A16 = (f: string, pg: string) => AANA_KNEE_FIG(16, 'Kellum E, Lin D, Mithoefer K', f, pg);
 const A17 = (f: string, pg: string) => AANA_KNEE_FIG(17, 'Michels R, Sgaglione NA', f, pg);
 const A18 = (f: string, pg: string) => AANA_KNEE_FIG(18, 'Sechriest VF II, Merkow DB, Cole BJ, Bugbee W', f, pg);
+const A19 = (f: string, pg: string) => AANA_KNEE_FIG(19, 'Mascarenhas R, Nho SJ, Farr J', f, pg);
 const A20 = (f: string, pg: string) => AANA_KNEE_FIG(20, 'Zaslav KR', f, pg);
 const AT7 = (f: string, pg: string) => ATLAS_KNEE_FIG(7, 'Prejbeanu R, Vermesan D', f, pg);
 
@@ -117,6 +118,7 @@ export const scopyCartilageChoose = pack({
       link('/topic/scopy-cartilage-restore-guide', 'Larger defects: plug transfer, allograft, cell implant')
     ], more: [
       fig('scopy-cart-k16_7', 'Marrow stimulation with a scaffold: the defect before treatment (A), after microdrilling (B), filled with marrow content (C), after the scaffold is placed (D) and sealed with fibrin glue (E).', A16('16-7', '225')),
+      quickFig('scopy-cart-k19_4', 'Preparing the bed: the margins of the defect are cut sharply to stable edges and the calcified cartilage layer under the defect is removed. This patellar defect is seen through an open lateral parapatellar approach; the same step is done with a curette on the arthroscopic screen. A calcified layer left behind blocks the marrow clot from bonding to bone (our reasoning).', A19('19-4', '264')),
       facts(
         ['Scaffold augmented marrow stimulation uses the same indications and lesion preparation as marrow stimulation. A membrane or paste is added over the marrow clot. Techniques named in the chapter differ in how the scaffold is secured.', 'AANA Knee ch. 16.'],
         ['The chapter says no technique (awl, nanofracture, microdrill) has proven clinical superiority.', 'AANA Knee ch. 16.']

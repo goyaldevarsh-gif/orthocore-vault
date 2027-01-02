@@ -123,7 +123,9 @@ export const scopyPatella = pack({
         ['In a skeletally immature knee the isometric femoral point is near the growth plate. Atlas ch. 8 describes a sling around the adductor tendon instead.', 'Atlas ch. 8.']
       ),
       fig('scopy-pat-k12_5', 'Lateral fluoroscopy of the distal femur with the guide pin on the femoral MPFL point: 1 mm anterior to the posterior cortex line, 2.5 mm distal to the posterior origin of the medial condyle, and proximal to the level of the posterior point of the Blumensaat line.', A12('12-5', '168')),
-      fig('scopy-pat-a8_5', 'Radiographic landmarks of the femoral insertion (Schöttle): a pin in the insertion is checked with the C-arm.', AT8('8.5', '168'))
+      fig('scopy-pat-a8_5', 'Radiographic landmarks of the femoral insertion (Schöttle): a pin in the insertion is checked with the C-arm.', AT8('8.5', '168')),
+      fig('scopy-pat-k12_6', 'Isometry check: a suture is passed around the pin at the planned femoral point, through the soft-tissue tunnel and into the patellar tunnel. The ends are clamped at the front of the patella and watched through a range of motion. If the suture gets longer as the knee bends, the pin is too proximal (move it distal); if longer in extension, move it proximal. A loose point is a loose graft (AANA text).', A12('12-6', '169')),
+      fig('scopy-pat-a8_4', 'Patellar side with two anchors: the graft is attached to the patella with two anchors. Leader sutures are then passed with a small forceps between layers 2 and 3 of the medial knee, so the graft lies outside the joint.', AT8('8.4', '168'))
     ], more: [
       table('Two techniques side by side', ['', 'AANA Knee ch. 12', 'Atlas ch. 8'], [
         ['Graft', 'Semitendinosus, 240 mm doubled to 120 mm', 'Semitendinosus, cleaned and sized single and doubled'],

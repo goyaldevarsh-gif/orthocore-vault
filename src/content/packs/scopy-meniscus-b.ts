@@ -175,6 +175,26 @@ export const scopyMeniscusRoot = pack({
       fig('scopy-kim20_9', 'The root reduced and held after the sutures are pulled through the tibial tunnel.', K20('9', '239')),
       pearl('A locking (Mason-Allen) stitch and a bed at the true footprint are Kim’s two ways to keep the meniscus from pushing out.')
     ] },
+    { id: 'rehab', title: 'After a root repair: the rehab steps', blocks: [
+      table('Root repair rehab (Kim ch. 20, Chung)', ['When', 'What is allowed', 'Why'], [
+        ['Day 0 to 3 weeks', 'Toe-touch only with crutches. Brace locked in full extension. Range-of-motion exercises start at 3 weeks.', 'Bending loads the back of the meniscus and can pull the repair off the bone bed; a straight knee keeps the root at its footprint (our reasoning).'],
+        ['3 to 6 weeks', 'Progressive partial weight-bearing. Bend progresses, up to 90° at 6 weeks.', 'The bond to bone is still weak, so the load and the bend go up slowly.'],
+        ['6 weeks', 'Full weight-bearing. Closed-chain strengthening (foot on the ground) starts.', 'Closed-chain work loads the knee together with the muscles, which is gentler on the repair than open-chain work (our reasoning).'],
+        ['3 months', 'Light running.', 'By now the root has had time to heal to bone.'],
+        ['6 months', 'Sport.', 'Listed by Kim as the earliest time for sports.']
+      ], 'Source: Kim JG (ed), Knee Arthroscopy: An Up-to-Date Guide (Springer, 2021), ch. 20 (Chung KS), Postoperative Rehabilitation, p. 239–240. Every patient: avoid deep knee bend for life (same chapter).'),
+      warn('These are one author’s dates. The surgeon’s plan, the stitch used and whether the meniscus extruded before can change them. Deep knee bending is to be avoided by all patients (Kim ch. 20).')
+    ] },
+    { id: 'whennot', title: 'When not to repair a root: the list', blocks: [
+      facts(
+        ['Cartilage worn to Kellgren-Lawrence grade 3 or more.', 'AANA Knee ch. 8. Worn cartilage is the bigger problem, and a repair will not stop the arthritis.'],
+        ['A chronic tear with cartilage worse than grade 2 to 3 that fails non-operative care: partial meniscectomy is the alternative.', 'Kim ch. 19 and 20.'],
+        ['Anchor technique with Outerbridge grade 3 or 4 cartilage: do not use it.', 'AANA Knee ch. 8.'],
+        ['A degenerative root whose torn edge will not hold a stitch.', 'Kim ch. 19: degenerative roots show fibrocartilage change, so the edge may not hold sutures.'],
+        ['Malalignment or a tight compartment: fix the alignment or release the MCL first, or the repair is loaded too hard.', 'Our reasoning, from Kim ch. 20 (release of the superficial MCL to reach the root) and the AANA text on load. The books do not list malalignment as a formal contraindication.']
+      ),
+      pearl('AANA Knee ch. 8 (p. 131) gives the official list: cartilage grade 3 or more, poor root tissue that cannot hold a suture, or a root that cannot be reduced to its site (debridement may help for a time). The other lines are from Kim and our reasoning, as labelled.')
+    ] },
 { id: 'aana-steps', title: 'The operation, step by step (AANA)', refs: ['aana-knee-book'], blocks: [
       p('Arthroscopic Repair of Meniscal Root Avulsions. Steps from AANA Knee ch. 8 (Courtesy: AANA Advanced Arthroscopic Surgical Techniques, The Knee, Ryu and Angelo eds, SLACK 2015).'),
       p('Posterior Medial Meniscus Root Avulsion Repair'),
@@ -274,6 +294,15 @@ export const scopyMeniscusRamp = pack({
         ['DePhillipo 2017', '9–17% (abstract) or 9–19% (text)'],
         ['Siboni 2022', '16–40% in an ACL-deficient knee']
       ], 'Source: as shown.')
+    ] },
+    { id: 'rehab', title: 'After a ramp repair: what to protect', blocks: [
+      table('Ramp repair rehab (Chahla 2016)', ['What', 'Rule in the paper', 'Why'], [
+        ['Bending', 'Limit passive bending to 90° for the first 2 weeks. No active bending (no hamstring pull).', 'Bending and the hamstrings pull on the back of the medial meniscus, exactly where the ramp repair sits (our reasoning).'],
+        ['Twisting', 'Avoid rotation of the knee for the first 3 weeks.', 'Twisting stresses the posteromedial meniscus attachments.'],
+        ['Weight', 'Weight-bearing as tolerated when the repair is done together with an ACL reconstruction.', 'The ACL protocol is the governing plan. The paper gives no separate rule for an isolated repair.'],
+        ['Pivot, contact, deep squat and heavy lifting in deep bend', 'Not before 4 to 6 months.', 'The repaired rim needs months to heal before it takes a twisting or crushing load.']
+      ], 'Source: Chahla J, Dean CS, Moatshe G, Mitchell JJ, Cram TR, Yacuzzi C, LaPrade RF. Meniscal ramp lesions: anatomy, incidence, diagnosis, and treatment. Orthop J Sports Med 2016;4(7). Read from the open-access article (PMC4963625). Not from a book we hold.'),
+      warn('This is one paper’s advice, not a standard. Follow the ACL protocol and add these limits. No book in our set gives a ramp-specific protocol.')
     ] },
     { id: 'kim', title: 'A textbook view: Kim 2021 (Seil and Mouton)', blocks: [
       p('Kim chapter 18 is a textbook chapter on the same lesion. It agrees on the main idea (look from behind) and gives its own rules for when to repair. Where it differs from the papers above, both are shown.'),
