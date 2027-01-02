@@ -1,13 +1,13 @@
-import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 import { AANA_SHOULDER_FIG as AA } from '../courtesy';
 
 const A14 = (f: string, pg: string) => AA(14, 'Arce G', f, pg);
 
 /* ------------------------------------------------------------------ S28 */
 export const scopyBiceps = pack({
-  id: 'scopy-biceps-guide', title: 'Biceps Tenotomy and Tenodesis', place: 'scopyShoulderBiceps', updated: '2026-12-24',
-  summary: 'The long head of the biceps: when to cut it, when to fix it, where to fix it, and the suprapectoral tenodesis step by step',
-  aliases: ['biceps tenodesis', 'biceps tenotomy', 'long head of biceps', 'LHBT', 'suprapectoral tenodesis', 'subpectoral tenodesis', 'Popeye sign', 'hourglass biceps', 'bicipital groove', 'biceps pulley', 'length tension', 'interference screw tenodesis', 'transverse humeral ligament'],
+  id: 'scopy-biceps-guide', title: 'Biceps Tenotomy and Tenodesis', place: 'scopyShoulderBiceps', updated: '2027-01-02',
+  summary: 'The long head of the biceps: when to cut it, when to fix it, where to fix it, and the suprapectoral and subpectoral tenodesis step by step',
+  aliases: ['biceps tenodesis', 'biceps tenotomy', 'long head of biceps', 'LHBT', 'suprapectoral tenodesis', 'subpectoral tenodesis', 'Popeye sign', 'hourglass biceps', 'bicipital groove', 'biceps pulley', 'length tension', 'interference screw tenodesis', 'transverse humeral ligament', 'mini-open subpectoral tenodesis', 'open subpectoral biceps tenodesis', 'pectoralis major tendon landmark', 'cortical button tenodesis'],
   badges: ['AANA Shoulder ch. 14', 'DeLee & Drez ch. 51', 'Randelli ch. 49'],
   basis: 'AANA The Shoulder ch. 14 (Arce: suprapectoral tenodesis) and DeLee & Drez ch. 51 (proximal biceps tendon pathology)',
   tagline: 'Cut the biceps for a quick, low-demand fix. Fix it to bone for a young, active patient. Set the length right and take the sore part of the tendon out of the groove.',
@@ -47,12 +47,13 @@ export const scopyBiceps = pack({
     ['Leaving the sore tendon in the groove', 'The tendon in the groove is a pain source. Fixing it above the groove can leave pain.', 'Open the groove and fix below it, or remove the tender part (DeLee ch. 51, AANA ch. 14).']
   ],
   from: 'AANA The Shoulder ch. 14 (Arce G); DeLee & Drez ch. 51 (proximal biceps tendon pathology).',
-  refs: ['aana-shoulder-ch14', 'delee-4e-ch51', 'randelli-2016-ch49'],
+  refs: ['aana-shoulder-ch14', 'delee-4e-ch51', 'randelli-2016-ch49', 'kennedy-subpec-2017', 'ergun-biceps-2021', 'werner-biceps-location-2014'],
   verify: [
     'Popeye sign after tenotomy: DeLee ch. 51 quotes up to 70%, Randelli ch. 49 quotes 45% (and 25% after tenodesis, quoting Hsu). The papers differ and we opened neither. AANA ch. 14 gives its own series (8.6% fixation failure). All three are shown.',
     'Randelli ch. 49 proposes tenodesis for patients under 55, manual workers and athletes. It calls this a proposed consensus, not a guideline. Randelli says no consensus exists on the ideal treatment, and most studies mix biceps surgery with cuff repair.',
     'Where to feel the groove differs. AANA ch. 14: about 7 cm below the acromion with the arm turned in 10°. DeLee ch. 51 table: 3 to 6 cm below the acromion. We show both.',
-    'The best site for the tenodesis is still debated. AANA ch. 14 favours suprapectoral fixation; DeLee ch. 51 lists above the groove, in the groove or suprapectoral, and subpectoral. We do not describe the subpectoral operation here.',
+    'The best site for the tenodesis is still debated. AANA ch. 14 favours suprapectoral fixation; DeLee ch. 51 lists above the groove, in the groove or suprapectoral, and subpectoral. A systematic review (Ergün 2021) found similar scores for both levels. The subpectoral steps in the Subpectoral part come from one open technique note (Kennedy 2017), not from AANA or DeLee.',
+    'The cadaver numbers (fixation site 4.7 against 7.5 cm, pull-out 7 of 9 against 1 of 9) are from a conference abstract with 9 specimens per group and one screw design. The clinical review (13 studies) is level IV evidence. Implant names in the technique note were left out.',
     'The AANA results are from 46 operations in 44 patients, one author team (14 months mean follow-up). Fixation failure was 8.6% and residual groove pain 6.5%.',
     'The DeLee ch. 51 numbers for tenotomy (Popeye 70%, fatigue 38%, cramps 8%) and for transverse ligament release (6.8% against 20.6%) are quoted from studies we did not open.',
     'Rehab differs between the two books. The AANA plan is the authors’ own. We show it with the DeLee outline.',
@@ -129,6 +130,36 @@ export const scopyBiceps = pack({
       remember(['Groove, socket, needle, tag, cut, fork, screw flush', 'The order of a suprapectoral tenodesis.']),
       pearl('Above the groove the tendon is fixed with the cuff repair. Inside the groove a tender tendon is left behind and can still hurt. The lower you fix, the more sore tendon you remove (DeLee ch. 51).'),
       warn('Releasing the transverse ligament cut revisions: 6.8% against 20.6% in one series. Protect the rotator interval, the coracohumeral ligament and the subscapularis insertion (DeLee ch. 51).')
+    ] },
+    { id: 'subpec', title: 'Subpectoral tenodesis (mini-open), and which level', refs: ['kennedy-subpec-2017', 'ergun-biceps-2021', 'werner-biceps-location-2014'], blocks: [
+      p('The steps above are the suprapectoral operation, all through the scope (AANA ch. 14). The other common choice fixes the tendon lower, below the pectoralis major edge, through a small open cut. The steps below are from one open technique note (Kennedy et al, 2017). It is one team’s method, and we show no figures from it because its licence does not allow copying.'),
+      how(
+        ['1. Scope first', 'Patient in beach chair. Do the diagnostic scope, pull the tendon into the joint and cut it near the labrum. Clear the stump. Do any other scope work now.', 'The painful part of the tendon lies in the groove, so it is pulled into view before it is cut. Doing the scope first means the open part is the last step.'],
+        ['2. Mark and cut the skin', 'Arm abducted and turned in. Feel the lower border of the pectoralis major tendon. Make a 3 cm cut on the front of the upper arm, from 1 cm above to 2 cm below that border.', 'The lower border of the pectoralis major tendon is the landmark the note measures from (our reasoning: it can be felt through the skin, unlike the deeper structures).'],
+        ['3. Find the layers', 'Cut through fat to the fascia over the pectoralis major, the coracobrachialis and the biceps. If you cannot see all three, you are too far to the side.', 'The note says that if these three landmarks are not seen, the dissection is too lateral. Being too lateral puts you in the wrong plane (our reasoning).'],
+        ['4. Reach the tendon', 'Open the fascia from above downwards. With a finger go under the lower edge of the pectoralis major and slide up the front of the humerus to the tendon. Bring it out with the finger or a right-angle clamp.', 'Finger dissection lets you feel the tendon and keeps sharp instruments away from nerves and vessels (our reasoning).'],
+        ['5. Prepare the tendon', 'Whip-stitch from the muscle–tendon junction up 2 cm. Cut off the extra tendon above the stitch. Keep enough tendon so the muscle belly sits under the lower edge of the pectoralis.', 'Too little tendon cannot fill the hole. Length sets the tension: this step is what prevents a tight biceps or a Popeye look.'],
+        ['6. Prepare the bone', 'Clear soft tissue from the front of the humerus at the lower end of the groove with an elevator.', 'Tendon heals to bone, not to fat.'],
+        ['7. Fix: screw', 'Pass a guide-wire and ream an 8 mm hole, one cortex only, with the arm turned out about 10° and the drill aimed straight from front to back. Screw the tendon in, flush. Tie the suture as back-up.', 'Aiming at the centre of the humerus keeps the hole in the middle of the shaft. An off-centre hole breaks through the side and the screw loses its grip.'],
+        ['7b. Fix: button', 'Drill a 3.2 mm pin hole through the front cortex. Load the tape through the button so its ends leave the longer side. Flip the button against the inner cortex, slide the knot to tension and tie.', 'Loading the ends the wrong way stops the button flipping flat, and then the fixation is weaker.']
+      ),
+      facts(
+        ['After this operation the source allows motion at once. Resisted elbow bending is held for 6 weeks.', 'The tendon must heal to bone before the biceps pulls on it with load. Bending against resistance puts the greatest pull through the fixation.']
+      ),
+      table('Suprapectoral or subpectoral: what the evidence says', ['Point', 'Suprapectoral (scope)', 'Subpectoral (mini-open)'], [
+        ['Where the fixation ends up (cadaver, 9 per group)', '4.7 ± 1.0 cm below the top of the humerus', '7.5 ± 1.7 cm below the top'],
+        ['Over-tensioning of the biceps (cadaver)', '2.2 ± 0.6 cm', '0.8 ± 0.4 cm'],
+        ['Load to failure (cadaver, screw)', '139 ± 29 N. The implant pulled out in 7 of 9.', '197 ± 39 N. Pull-out in 1 of 9.'],
+        ['Clinical scores with a cuff repair (13 studies: 2520 supra, 1194 sub)', 'Constant–Murley and ASES similar and good', 'Similar and good'],
+        ['Problems after surgery (same review)', 'More persistent groove pain and more Popeye deformity', 'More transient nerve injury']
+      ], 'Source: Werner et al, Orthop J Sports Med 2014 (cadaver abstract, screw fixation); Ergün et al, Shoulder Elbow 2021 (systematic review, level IV evidence).'),
+      ifthen('Which level, and when', [
+        ['The tendon in the groove is frayed, hourglass or obviously sore', 'Subpectoral', 'It takes the whole sore tendon out of the groove. A suprapectoral fixation leaves some behind, and that part can go on hurting.'],
+        ['Cuff repair and a normal-looking groove, you want one scope session and no extra cut', 'Suprapectoral is reasonable (AANA ch. 14)', 'It avoids a second incision and the arm nerves that the review links to the subpectoral route (our reasoning).'],
+        ['A fear of a Popeye look or cramp in a thin, athletic patient', 'Subpectoral is the safer fix for length', 'It over-tensions less and gives a more natural length and holds better in the cadaver.'],
+        ['Bleeding blurs the scope view during the suprapectoral operation', 'Switch to the open subpectoral method', 'AANA ch. 14 lists this as the bail-out. It did not happen in its 46 cases.']
+      ], 'Sources: AANA ch. 14; DeLee ch. 51; Kennedy 2017; Ergün 2021; Werner 2014. The clinical review found the two levels give similar scores, so the choice rests on the groove and on the risks above, not on a better outcome.'),
+      warn('Transient nerve injury is the extra risk of the subpectoral route, and a humeral fracture can follow a badly placed hole (AANA ch. 14 and the review). Stay in the centre of the bone and keep to the lower edge of the pectoralis major.')
     ] },
     { id: 'esske', title: 'The ESSKA view of the biceps', blocks: [
       table('Biceps: where the books differ', ['Point', 'AANA ch. 14 and DeLee ch. 51', 'Randelli ch. 49'], [
