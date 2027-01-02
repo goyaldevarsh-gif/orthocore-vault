@@ -19,8 +19,14 @@ export interface FlowStep {
   /** Shown when the step has no video, or no figure. */
   noVideo?: string;
   noFig?: string;
-  /** Pitfall for this step, with its fix. */
+  /** What goes wrong at this step, what to do if it does, and a pearl. Each from the sources named on the linked page. */
   pitfall?: string;
+  bail?: string;
+  pearl?: string;
+  /** The tray for this step: what to have in your hand. Links to the instruments page. */
+  tray?: string[];
+  /** One sentence for the draft operative note. {graft}, {fem} and {tib} are filled from the fields. */
+  op: string;
   go?: FlowRow;
 }
 export interface FlowRisk { name: string; spot: string; prevent: string; fix: string; go: FlowRow }
@@ -67,28 +73,26 @@ export const FLOWS: OpFlow[] = [
         { id: 'scopy-acl-double-bundle-guide', note: 'Variant: double bundle' },
         { id: 'scopy-acl-allinside-guide', note: 'Variant: all-inside, and repair' }
       ], steps: [
-        { title: 'Examine, then survey the joint', fig: 'scopy-atlas-a3_2b', figPage: 'scopy-acl-decide-guide',
+        { title: 'Examine, then survey the joint', tray: ['30° scope', 'Probe', 'Shaver'], op: 'Examination under anaesthesia of both knees was done, followed by diagnostic arthroscopy.', pearl: 'Write down the laxity under anaesthesia before you scrub. It is your baseline at the end.', fig: 'scopy-atlas-a3_2b', figPage: 'scopy-acl-decide-guide',
           text: 'Examine both knees under anaesthesia, then scope: gutters, collaterals, menisci. A missed corner or PCL injury sinks the graft later. Look at the stump now: it guides the pin.',
           noVideo: 'No video of the survey alone has been checked yet.', go: { id: 'scopy-portals-guide', note: 'Normal views and portals' } },
-        { title: 'Harvest the graft', fig: 'scopy-k-24_5', figPage: 'scopy-acl-graft-guide', video: 'eats-acl-btb',
+        { title: 'Harvest the graft', tray: ['Your harvest set (hamstring or patellar tendon)', 'Non-absorbable sutures for the graft'], op: 'The {graft} graft was harvested.', bail: 'Graft dropped on the floor: keep it in disinfectant, wash it with plenty of saline, and watch closely for early infection.', fig: 'scopy-k-24_5', figPage: 'scopy-acl-graft-guide', video: 'eats-acl-btb',
           text: 'Harvest before the scope only if MRI and the pivot shift under anaesthesia show a complete tear. If in doubt, scope first, so you do not take a graft for a knee that does not need it.',
           go: { id: 'scopy-acl-graft-guide', s: 'hamstring', note: 'Hamstring and patellar harvest' } },
-        { title: 'Prepare the graft', fig: 'scopy-k-25_3', figPage: SB, video: 'eats-acl-braid',
+        { title: 'Prepare the graft', tray: ['Graft board with tension', 'Sizer gauge', 'Sutures on each end'], op: 'The graft was prepared and pretensioned on the back table.', pearl: 'Measure the graft diameter at this step. It decides the reamer size and the screw or loop you will need.', fig: 'scopy-k-25_3', figPage: SB, video: 'eats-acl-braid',
           text: 'Keep the graft under tension on the back table until it goes in. This takes out creep, so the graft does not stretch after fixation.',
           go: { id: 'scopy-acl-graft-guide', s: 'prep', note: 'Preparing the graft' } },
-        { title: 'Clear the footprint', fig: 'scopy-atlas-a3_16', figPage: SB,
+        { title: 'Clear the footprint', tray: ['Shaver or ablator', 'Probe', '30° scope'], op: 'The femoral footprint was cleared and the stump was preserved.', pearl: 'Shave enough soft tissue to see the intermeniscal ligament, and leave the stump.', fig: 'scopy-atlas-a3_16', figPage: SB,
           text: 'Clean the femoral footprint gently and keep the stump. Notchplasty only for a large osteophyte, because the stump is your landmark for the pin.',
           noVideo: 'No footprint-only video checked yet.', go: { id: SB, s: 'prepare', note: 'Scope, footprint and stump' } },
-        { title: 'Femoral tunnel', fig: 'scopy-atlas-a3_19', figPage: SB, video: 'eats-acl-transtibial',
-          text: 'Flex the knee to 110–120° for a medial portal pin, so the pin runs along the notch and the socket is long enough.',
-          pitfall: 'Too far back and too oblique: back wall blow-out. Use an offset guide for the entry point.', go: { id: SB, s: 'tunnels', note: 'The tunnels' } },
-        { title: 'Tibial tunnel', fig: 'scopy-atlas-a3_21', figPage: SB, video: 'eats-acl-transtibial',
-          text: 'Put the guide pin in the middle of the stump, then ream in steps. You can still nudge the wire between the first and last reamer.',
-          pitfall: 'Aperture misplaced: small corrections between the first and the last reamer.', go: { id: SB, s: 'tunnels', note: 'The tunnels' } },
-        { title: 'Pass the graft', fig: 'scopy-atlas-a3_23', figPage: SB,
+        { title: 'Femoral tunnel', tray: ['Femoral over-the-back aimer (7.5 to 8 mm offset)', 'Guide pin or flexible wire, 2.4 mm', 'Femoral drill or reamer', 'Depth gauge'], op: 'The femoral tunnel was made.', bail: 'Back wall blown out: use a cortical button and limit motion after. Blind drilling past the fat pad: shave more, flex less, or use an accessory medial portal. Pin too horizontal, short tunnel: flex more, or switch to a screw.', fig: 'scopy-atlas-a3_19', figPage: SB, video: 'eats-acl-transtibial',
+          text: 'Flex the knee to 110–120° for a medial portal pin, so the pin runs along the notch and the socket is long enough.', go: { id: SB, s: 'tunnels', note: 'The tunnels' } },
+        { title: 'Tibial tunnel', tray: ['Tibial guide at 50–55°', 'Guide pin, 2.4 mm', 'Overdrill 4.5 mm, then stepped reamers', 'Clamp for the pin'], op: 'The tibial tunnel was made.', bail: 'Aperture off target: shift the wire 1 to 2 mm between the first and last reamer. More than a few millimetres off: replace the pin, do not force it.', fig: 'scopy-atlas-a3_21', figPage: SB, video: 'eats-acl-transtibial',
+          text: 'Put the guide pin in the middle of the stump, then ream in steps. You can still nudge the wire between the first and last reamer.', go: { id: SB, s: 'tunnels', note: 'The tunnels' } },
+        { title: 'Pass the graft', tray: ['Passing suture', 'Probe to hook the suture', 'Leading sutures of the graft'], op: 'The graft was passed through both tunnels.', bail: 'Graft short in the tibial tunnel, or the sutures were cut: remove the femoral fixation and check the tunnel lengths before you go on.', fig: 'scopy-atlas-a3_23', figPage: SB,
           text: 'Pull the graft through with the leading sutures and check it slides without resistance, so the bone block or loop seats fully.',
           noVideo: 'No video of graft passage alone has been checked yet.', go: { id: SB, s: 'pass', note: 'Graft passage, tension and fixation' } },
-        { title: 'Tension and fix', fig: 'scopy-atlas-acl-fix-endobutton-xray', figPage: 'scopy-acl-fixation-guide',
+        { title: 'Tension and fix', tray: ['Fixation set with sizes checked (screw, button or cross-pin)', 'Nitinol wire', 'Tensioner'], op: 'The graft was tensioned and fixed: femur {fem}, tibia {tib}. Range of motion and stability were checked at the end.', bail: 'Graft too loose after fixation: unscrew the tibial side and fix it again under proper tension. Button did not flip or is caught in the band: see the fixation page for the pictures.', fig: 'scopy-atlas-acl-fix-endobutton-xray', figPage: 'scopy-acl-fixation-guide',
           text: 'Fix the femur, cycle the knee under tension, then fix the tibia. Cycling removes creep before the tibial side locks the graft.',
           noVideo: 'No fixation-only video checked yet.', go: { id: 'scopy-acl-fixation-guide', note: 'Which fixation' } }
       ] },

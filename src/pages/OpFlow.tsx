@@ -35,7 +35,7 @@ function Rows({ rows }: { rows: FlowRow[] }) {
 function Gap({ text }: { text: string }) { return <p className="of-gap"><Icon name="AlertTriangle" size={16} /><span><b>Gap.</b> {text}</span></p>; }
 
 /** The swipe-through walkthrough: one big picture per step, a progress bar, the reason, the step's own video. */
-function Stepper({ steps }: { steps: FlowStep[] }) {
+function Stepper({ steps, did, flip }: { steps: FlowStep[]; did: boolean[]; flip: (i: number) => void }) {
   const [i, setI] = useState(0);
   const x0 = useRef<number | null>(null);
   const s = steps[i];
@@ -52,18 +52,65 @@ function Stepper({ steps }: { steps: FlowStep[] }) {
       <h3 className="of-title">{s.title}</h3>
       {fig ? <BlockView b={fig} /> : <Gap text={s.noFig ?? 'No sourced picture for this step yet.'} />}
       <p className="of-text">{s.text}</p>
-      {s.pitfall && <details className="of-pit"><summary><Icon name="AlertTriangle" size={16} />Pitfall and fix<Icon name="ChevronDown" size={16} className="tsec-chev" /></summary><p>{s.pitfall}</p></details>}
+      {s.tray && <div className="of-tray"><b><Icon name="Wrench" size={15} />In your hand</b><ul>{s.tray.map((t) => <li key={t}>{t}</li>)}</ul><Link to="/topic/scopy-acl-instruments-guide" className="of-more">The tray, tool by tool<Icon name="ChevronRight" size={16} /></Link></div>}
+      {s.pearl && <p className="of-chip pearl"><Icon name="Sparkles" size={16} /><span><b>Pearl.</b> {s.pearl}</span></p>}
+      {s.bail && <details className="of-pit"><summary><Icon name="ShieldAlert" size={16} />If it goes wrong<Icon name="ChevronDown" size={16} className="tsec-chev" /></summary><p>{s.bail}</p></details>}
       {v ? <a className="of-video" href={v.url} target="_blank" rel="noreferrer"><Icon name="Video" size={18} /><span><b>{v.title}</b><small>{v.by} · {v.access === 'free' ? 'free' : 'login needed'} · whole video, no timestamp checked</small></span><Icon name="ExternalLink" size={16} /></a> : s.noVideo ? <Gap text={s.noVideo} /> : null}
       {goRow && <Link to={goRow.to} className="of-more">More: {s.go!.note}<Icon name="ChevronRight" size={16} /></Link>}
+      <button type="button" className={`of-did ${did[i] ? 'on' : ''}`} aria-pressed={did[i]} onClick={() => flip(i)}><Icon name={did[i] ? 'CircleCheck' : 'Circle'} size={18} />{did[i] ? 'Done in my operation' : 'Tick if you did this step (for the note)'}</button>
       <div className="of-nav">
         <button type="button" className="btn" disabled={i === 0} onClick={() => go(i - 1)}><Icon name="ChevronLeft" size={18} />Back</button>
-        <button type="button" className="btn primary" disabled={i === steps.length - 1} onClick={() => go(i + 1)}>Next step<Icon name="ChevronRight" size={18} /></button>
+        <button type="button" className="btn primary" disabled={i === steps.length - 1} onClick={() => go(i + 1)}>{i === steps.length - 1 ? 'Last step' : `Next: ${steps[i + 1].title}`}<Icon name="ChevronRight" size={18} /></button>
       </div>
     </div>
   );
 }
 
-function Stage({ flow, st, n, done, toggle }: { flow: string; st: FlowStage; n: number; done: boolean; toggle: () => void }) {
+const GRAFTS = ['hamstring', 'patellar tendon', 'quadriceps tendon', 'allograft'];
+
+/** Draft operative note from the steps ticked. Nothing is saved or sent: it lives on this screen only. */
+function OpNote({ title, steps, did }: { title: string; steps: FlowStep[]; did: boolean[] }) {
+  const [f, setF] = useState({ side: 'right', graft: GRAFTS[0], fem: 'button', tib: 'interference screw', find: '', close: 'Wounds closed in layers, dressing and brace applied.', comp: 'None.' });
+  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const body = steps.filter((_, i) => did[i]).map((x) => x.op.replace('{graft}', f.graft).replace('{fem}', f.fem).replace('{tib}', f.tib));
+  const text = [`Procedure: ${title}, ${f.side} knee.`, `Findings: ${f.find || '(write your findings: cartilage, menisci, other ligaments, stump)'}`, `Steps: ${body.length ? body.join(' ') : '(tick the steps you did above)'}`, `Closure: ${f.close}`, `Complications: ${f.comp}`].join('\n');
+  const [ok, setOk] = useState(false);
+  return (
+    <details className="of-note">
+      <summary><Icon name="FileText" size={18} />Draft operative note<small>{did.filter(Boolean).length} of {steps.length} steps ticked</small><Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
+      <div className="of-fields">
+        <label>Side<select value={f.side} onChange={set('side')}><option>right</option><option>left</option></select></label>
+        <label>Graft<select value={f.graft} onChange={set('graft')}>{GRAFTS.map((g) => <option key={g}>{g}</option>)}</select></label>
+        <label>Femoral fixation<input value={f.fem} onChange={set('fem')} /></label>
+        <label>Tibial fixation<input value={f.tib} onChange={set('tib')} /></label>
+        <label className="wide">Findings<textarea rows={2} value={f.find} onChange={set('find')} /></label>
+        <label className="wide">Closure<input value={f.close} onChange={set('close')} /></label>
+        <label className="wide">Complications<input value={f.comp} onChange={set('comp')} /></label>
+      </div>
+      <pre className="of-out">{text}</pre>
+      <button type="button" className="btn primary" onClick={() => { void navigator.clipboard?.writeText(text); setOk(true); setTimeout(() => setOk(false), 1800); }}><Icon name={ok ? 'Check' : 'FileText'} size={18} />{ok ? 'Copied' : 'Copy note'}</button>
+      <p className="of-src">A starting draft in plain words, written by us, not a hospital template. Check it and add what you did. Nothing you type here is saved or sent.</p>
+    </details>
+  );
+}
+
+/** Sixty seconds before you scrub: the patient and after-draping items of the existing set-up checklist, plus a link to all of it. */
+function Scrub() {
+  const c = CHECKLIST_MAP['scopy-setup'];
+  const [on, setOn] = useState<string[]>([]);
+  if (!c) return null;
+  const items = c.sections.filter((x) => x.title === 'Patient' || x.title === 'After draping').flatMap((x) => x.items);
+  return (
+    <details className="of-scrub">
+      <summary><Icon name="Clock" size={18} />Before you scrub: 60 seconds<small>{on.length} of {items.length}</small><Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
+      <ul>{items.map((t) => <li key={t}><button type="button" className={on.includes(t) ? 'on' : ''} aria-pressed={on.includes(t)} onClick={() => setOn((o) => (o.includes(t) ? o.filter((y) => y !== t) : [...o, t]))}><Icon name={on.includes(t) ? 'CircleCheck' : 'Circle'} size={18} /><span>{t}</span></button></li>)}</ul>
+      <Link to="/checklists/scopy-setup" className="of-more">The full set-up checklist<Icon name="ChevronRight" size={16} /></Link>
+    </details>
+  );
+}
+
+function Stage({ flow, st, n, done, toggle, title }: { flow: string; st: FlowStage; n: number; done: boolean; toggle: () => void; title: string }) {
+  const [did, setDid] = useState<boolean[]>(() => (st.steps ?? []).map(() => false));
   return (
     <section id={`st-${st.id}`} className="of-stage">
       <header>
@@ -71,7 +118,7 @@ function Stage({ flow, st, n, done, toggle }: { flow: string; st: FlowStage; n: 
         <div><h2>{st.title}</h2><small>{st.sub}</small></div>
         <button type="button" className={`of-check ${done ? 'on' : ''}`} aria-pressed={done} aria-label={`Mark ${st.title} done`} onClick={toggle}><Icon name="Check" size={18} /></button>
       </header>
-      {st.steps && <Stepper key={flow} steps={st.steps} />}
+      {st.steps && <><Stepper key={flow} steps={st.steps} did={did} flip={(i) => setDid((d) => d.map((v, k) => (k === i ? !v : v)))} /><OpNote title={title} steps={st.steps} did={did} /></>}
       {st.risks && <div className="of-risks">{st.risks.map((r) => { const t = rowTarget(r.go); return (
         <details key={r.name}><summary>{r.name}<Icon name="ChevronDown" size={16} className="tsec-chev" /></summary>
           <dl><dt>Recognise</dt><dd>{r.spot}</dd><dt>Prevent</dt><dd>{r.prevent}</dd><dt>Manage</dt><dd>{r.fix}</dd></dl>
@@ -98,8 +145,9 @@ export default function OpFlowPage() {
       <nav className="of-track" aria-label="Stages">
         {flow.stages.map((s, i) => <a key={s.id} href={`#/flow/${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`st-${s.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={done.includes(key(s.id)) ? 'on' : ''}><b>{i + 1}</b><span>{s.title}</span></a>)}
       </nav>
+      {id === 'acl' && <Scrub />}
       <p className="of-prog">{count} of {flow.stages.length} stages done (your own tick, kept on this phone)</p>
-      {flow.stages.map((s, i) => <Stage key={s.id} flow={id} st={s} n={i + 1} done={done.includes(key(s.id))} toggle={() => toggle(s.id)} />)}
+      {flow.stages.map((s, i) => <Stage key={s.id} flow={id} st={s} n={i + 1} done={done.includes(key(s.id))} toggle={() => toggle(s.id)} title={flow.title} />)}
     </div>
   );
 }
