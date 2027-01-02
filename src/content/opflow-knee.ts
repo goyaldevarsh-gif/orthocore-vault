@@ -7,6 +7,12 @@ const RT = 'scopy-meniscus-root-guide';
 const RP = 'scopy-meniscus-ramp-guide';
 const TR = 'scopy-meniscus-transplant-guide';
 const PC = 'scopy-pcl-guide';
+const RV = 'scopy-acl-revision-guide';
+const SBG = 'scopy-acl-single-bundle-guide';
+const PS = 'scopy-patella-surgery-guide';
+const CC = 'scopy-cartilage-choose-guide';
+const CR = 'scopy-cartilage-restore-guide';
+const KF = 'scopy-knee-fracture-guide';
 
 export const KNEE_FLOWS: OpFlow[] = [
   {
@@ -377,6 +383,310 @@ export const KNEE_FLOWS: OpFlow[] = [
         { name: 'Stiffness', spot: 'Will not straighten or bend.', prevent: 'Motion and quadriceps work; avoid the tibia sliding back.', fix: 'Early manipulation or release.', go: { id: PC, s: 'rehab', note: 'Rehab and complications' } },
         { name: 'Laxity returns', spot: 'Posterior sag again.', prevent: 'Treat the corners, correct alignment, avoid loaded open-chain hamstring work early.', fix: 'Several causes; see the page.', go: { id: PC, s: 'rehab', note: 'Rehab' } },
         { name: 'Infection or clot', spot: 'Hot knee; painful swollen calf.', prevent: 'Standard prevention.', fix: 'The page lists infection, thrombosis and compartment syndrome.', go: { id: PC, s: 'rehab', note: 'Complications' } }
+      ] }
+    ]
+  }
+  ,{
+    id: 'acl-revision', title: 'Revision ACL reconstruction', sub: 'Find out why it failed, then plan tunnels, graft and stages', group: 'Knee arthroscopy', implant: 'allograft', fixation: '',
+    pages: ['scopy-acl-revision-guide'],
+    aka: ['revision ACL', 'ACL revision', 'failed ACL reconstruction', 're-rupture ACL', 'revision ACLR', 'two stage ACL revision', 'revision ACL op note'],
+    stages: [
+      { id: 'select', title: 'Patient selection', sub: 'Why it failed and what the patient expects', icon: 'Users', rows: [
+        { id: RV, s: 'why', note: 'Why ACL grafts fail: biologic, technical, traumatic' },
+        { id: 'scopy-failed-knee-guide', note: 'Still symptomatic: which problem is it?' },
+        { id: RV, s: 'after', note: 'Counsel first: about 60% return to play' },
+        { id: 'scopy-complications-ligament-guide', note: 'Stiffness and other problems first' }
+      ] },
+      { id: 'plan', title: 'Pre-op planning', sub: 'Films, CT, tunnels, graft, one or two stages', icon: 'Stethoscope', rows: [
+        { id: RV, s: 'plan', note: 'X-rays, MRI, CT and the graft' },
+        { id: RV, s: 'kim', note: 'Kim: reading tunnels on 3D CT' },
+        { id: 'scopy-mri-ligament-guide', s: 'acl', note: 'The graft on MRI' },
+        { id: 'scopy-ligament-exam-guide', s: 'acl', note: 'Examine: Lachman, pivot shift, other ligaments' },
+        { id: 'scopy-acl-graft-guide', s: 'which', note: 'Which graft' }
+      ] },
+      { id: 'ot', title: 'OT preparation', sub: 'Set-up, extra portals, flexible reamers, implant removal set', icon: 'Wrench', rows: [
+        { id: RV, s: 'plan', note: 'Portals for revision: high and tight, central medial' },
+        { id: 'scopy-acl-instruments-guide', note: 'The ACL tray, with flexible reamers' },
+        { id: 'scopy-acl-fixation-guide', note: 'Fixation: have more than one type ready' },
+        { id: 'scopy-positioning-guide', note: 'Position, tourniquet, anaesthesia' },
+        { k: 'chk', id: 'scopy-setup', note: 'Checklist: before the first incision' }
+      ] },
+      { id: 'steps', title: 'Surgical steps', sub: 'Eight steps, one picture each', icon: 'Scissors', rows: [
+        { id: RV, s: 'aana-steps', note: 'AANA step-by-step text' },
+        { id: SBG, s: 'pass', note: 'Passage, tension and fixation (same as primary)' }
+      ], steps: [
+        { title: 'Work out why it failed', fig: 'scopy-kim11_2', figPage: RV,
+          text: 'A too-front femoral tunnel is the most common technical error; a new injury is the main cause today (32%). A tibial tunnel too far forward can hit the roof, and one too far back gives a vertical graft. Look at the CT before you scrub.',
+          pearl: 'Femoral tunnel place is the leading cause of failure in revisions.', op: 'The cause of failure of the previous ACL reconstruction was assessed from the imaging.', noVideo: 'No revision ACL video has been found that we could check. This is a gap for every step below.', go: { id: RV, s: 'why', note: 'Causes' } },
+        { title: 'Plan tunnels, bone and stages', fig: 'scopy-kim11_3', figPage: RV,
+          text: 'Tunnels wider than 16 to 17 mm: bone graft first and return in about 6 months. Otherwise one stage. Metal screws that do not interfere should stay, to avoid a bone void.',
+          bail: 'Tunnel too wide for a new graft: stage it. Bone graft now, graft the ligament later.', op: 'The tunnels were assessed on CT and the operation was planned as a one-stage or two-stage reconstruction.', noVideo: 'No video checked.', go: { id: RV, s: 'plan', note: 'Plan' } },
+        { title: 'Set up', fig: 'scopy-k-28_1', figPage: RV, tray: ['Leg holder', 'Flexible reamers (Kim uses them in all revisions)'],
+          text: 'Use the standard set-up with the leg in a holder. Flexible reamers avoid hyperflexing the knee when you prepare the femur.',
+          op: 'The patient was positioned in a leg holder and the knee was examined under anaesthesia.', noVideo: 'No video checked.', go: { id: RV, s: 'why', note: 'Set-up' } },
+        { title: 'Make the portals', fig: 'scopy-k-28_2', figPage: RV, tray: ['High and tight anterolateral portal', 'Central medial portal'],
+          text: 'The revision portals are a high and tight anterolateral, a central medial and an accessory anteromedial, so that you can see and reach old and new tunnels.',
+          op: 'Portals were made for the revision.', noVideo: 'No video checked.', go: { id: RV, s: 'plan', note: 'Portals' } },
+        { title: 'Remove hardware only if it interferes', noFig: 'No sourced picture of hardware removal has been found for this step.', tray: ['Removal set for your implant'],
+          text: 'Metal screws that do not interfere should stay. When you ream through biocomposite screws, ream up from small sizes so the reamer does not deflect.',
+          bail: 'Reamer deflects off a screw: use a smaller reamer first and work up in steps.', op: 'Hardware that interfered with the new tunnels was removed.', noVideo: 'No video checked.', go: { id: RV, s: 'plan', note: 'Plan' } },
+        { title: 'Tunnels: reuse, or drill a new one', fig: 'scopy-kim11_2', figPage: RV, tray: ['Flexible reamers', 'Guide wire'],
+          text: 'If an old tunnel is well placed, use it. If it is far off, drill a new one beside it. The hard case is the old tunnel that is nearly right.',
+          pearl: 'The hard case is the old tunnel that is nearly right: it pulls you back to the same wrong place.', op: 'Femoral and tibial tunnels were prepared, reusing or redrilling as planned.', noVideo: 'No video checked.', go: { id: RV, s: 'kim', note: 'Kim: tunnels' } },
+        { title: 'Pass and fix the graft', fig: 'scopy-atlas-acl-fix-endobutton-xray', figPage: 'scopy-acl-fixation-guide', tray: ['Fixation set'],
+          text: 'Passage, tension and fixation follow the primary operation. Cycle the knee and check the tension after the femoral side.',
+          op: 'The graft was passed, tensioned and fixed ({fix}).', noVideo: 'No video checked.', go: { id: SBG, s: 'pass', note: 'Passage, tension and fixation' } },
+        { title: 'Treat what else is loose', fig: 'scopy-kim10_8', figPage: 'scopy-acl-all-guide', tray: ['ALL reconstruction set'],
+          text: 'Missed instability is a common reason for a first failure. Treat the corners and consider lateral procedures with the ACL.',
+          noVideo: 'No video checked.', op: 'Associated laxity was addressed.', go: { id: 'scopy-acl-all-guide', s: 'who', note: 'Lateral procedures' } }
+      ] },
+      { id: 'checks', title: 'Intra-op checks', sub: 'Tunnel place, tension, motion, other laxity', icon: 'CircleCheck', rows: [
+        { id: SBG, s: 'checks', note: 'The primary checks (same list)' },
+        { id: RV, s: 'kim', note: 'Tunnel place: front or back errors' }
+      ], checks: [
+        { t: 'The new femoral tunnel is not too far forward (the commonest technical cause).', src: 'Revision page, Kim' },
+        { t: 'The tibial tunnel is not so far forward that the graft meets the roof, nor so far back that the graft is vertical.', src: 'Revision page, Kim' },
+        { t: 'Full range of motion and laxity are checked after fixation.', src: 'Single-bundle page' },
+        { t: 'Other instability has been looked for and treated.', src: 'Revision page' }
+      ] },
+      { id: 'post', title: 'Post-op', sub: 'Brace a month, then build; return at 9 to 12 months', icon: 'Heart', rows: [
+        { id: RV, s: 'after', note: 'Brace, rehab, return, results' },
+        { id: 'scopy-rehab-acl-guide', note: 'Rehab after ACL reconstruction' },
+        { id: 'scopy-complications-ligament-guide', note: 'Complications in full' },
+        { id: 'scopy-return-sport-guide', note: 'Return to running and sport' }
+      ], risks: [
+        { name: 'Stiffness', spot: 'Will not straighten or bend.', prevent: 'Full motion from day 1 in the revision protocol.', fix: 'Extension first, then flexion.', go: { id: 'scopy-complications-ligament-guide', s: 'stiff', note: 'The stiff knee' } },
+        { name: 'Re-rupture', spot: 'New giving way.', prevent: 'Right tunnels, other laxity treated, counselling.', fix: 'Another revision: see this page.', go: { id: RV, s: 'why', note: 'Causes' } },
+        { name: 'Condyle fracture or LCL origin injury', spot: 'Pain and swelling early, instability.', prevent: 'Careful reaming near the lateral condyle.', fix: 'Listed on the page.', go: { id: RV, s: 'after', note: 'Complications' } },
+        { name: 'No return to sport', spot: 'Quadriceps weak, low confidence.', prevent: 'Counsel before surgery; about 60% return to play.', fix: 'Rehab and realistic goals.', go: { id: RV, s: 'after', note: 'Results' } }
+      ] }
+    ]
+  }
+  ,{
+    id: 'mpfl', title: 'MPFL reconstruction', sub: 'Graft from the patella to the femoral saddle point', group: 'Knee arthroscopy', implant: 'hamstring graft', fixation: 'patella: anchors; femur: interference screw',
+    pages: ['scopy-patella-surgery-guide'],
+    aka: ['MPFL', 'medial patellofemoral ligament reconstruction', 'patellar instability surgery', 'patella dislocation surgery', 'MPFL reconstruction steps', 'MPFL op note', 'Schottle point'],
+    stages: [
+      { id: 'select', title: 'Patient selection', sub: 'Who needs it, and what else is wrong', icon: 'Users', rows: [
+        { id: PS, s: 'who', note: 'Who: recurrent instability, exam, and first dislocations' },
+        { id: PS, s: 'which', note: 'Which operation for which knee' },
+        { id: PS, s: 'release', note: 'Lateral release: why it is not enough alone' },
+        { id: 'scopy-patella-classify-guide', note: 'Classify the patella' }
+      ] },
+      { id: 'plan', title: 'Pre-op planning', sub: 'Exam, MRI, trochlea, TT-TG, graft', icon: 'Stethoscope', rows: [
+        { id: 'scopy-meniscus-pf-exam-guide', s: 'patella', note: 'Examine the patella: glide, tilt, apprehension' },
+        { id: 'scopy-mri-patella-guide', note: 'The patella on MRI: trochlea and TT-TG' },
+        { id: PS, s: 'mpfl', note: 'Graft and technique' },
+        { id: PS, s: 'combo', note: 'Tubercle transfer or trochleoplasty as well?' }
+      ] },
+      { id: 'ot', title: 'OT preparation', sub: 'Position, fluoroscopy, graft harvest, anchors', icon: 'Wrench', rows: [
+        { id: 'scopy-positioning-guide', note: 'Position, tourniquet, anaesthesia' },
+        { id: 'scopy-acl-graft-guide', s: 'hamstring', note: 'Hamstring harvest' },
+        { id: 'scopy-sutures-anchors-guide', s: 'anchors', note: 'Anchors' },
+        { id: 'rad-carm-guide', note: 'C-arm in theatre: a true lateral of the femur' },
+        { k: 'chk', id: 'scopy-setup', note: 'Checklist: before the first incision' }
+      ] },
+      { id: 'steps', title: 'Surgical steps', sub: 'Eight steps, one picture each', icon: 'Scissors', rows: [
+        { id: PS, s: 'mpfl', note: 'Technique, the page part' },
+        { id: PS, s: 'aana-steps', note: 'AANA step-by-step text' }
+      ], steps: [
+        { title: 'Exam and scope first', fig: 'scopy-pat-k11_5', figPage: PS, tray: ['30° scope', 'Probe'],
+          text: 'Check tilt and lateral translation on the scope before you realign anything, and look for loose bodies and cartilage damage.',
+          op: 'Examination under anaesthesia and diagnostic arthroscopy were done and the patellar tilt and translation were confirmed.', noVideo: 'The MPFL videos below cover the whole operation, not this step alone.', go: { id: PS, s: 'reef', note: 'Exam and scope' } },
+        { title: 'Harvest the graft', fig: 'scopy-k-24_5', figPage: 'scopy-acl-graft-guide', tray: ['Your harvest set', 'Sutures for the graft ends'],
+          text: 'The hamstring tendon is the preferred graft in most patients (semitendinosus; gracilis if it is short). Allograft is mainly for revision.',
+          bail: 'Short graft: have an allograft ready in the room.', op: 'A {graft} was harvested.', noVideo: 'The MPFL videos below cover the whole operation, not this step alone.', go: { id: PS, s: 'mpfl', note: 'Graft' } },
+        { title: 'Patellar side: two anchors or tunnels', noFig: 'No sourced picture of the patellar fixation for this step in the page.', video: 'eats-mpfl-anchors', tray: ['Two anchors or tunnels about 1 cm apart', 'All-suture anchors (video)'],
+          text: 'Place two tunnels or anchors near the articular margin, about 1 cm apart and to a depth of about 1 cm. Avoid drilling through the anterior cortex of the patella.',
+          bail: 'Bone bridge breaks between the tunnels: patellar fracture risk. Use anchors or keep the bridge.', op: 'The graft was fixed to the patella with two anchors near the articular margin.', go: { id: PS, s: 'mpfl', note: 'Patella' } },
+        { title: 'Find the femoral point', fig: 'scopy-pat-a8_5', figPage: PS, tray: ['Guide pin', 'C-arm, true lateral'],
+          text: 'The femoral attachment is in the saddle between the medial epicondyle and the adductor tubercle. Check the pin on a true lateral view with the condyles overlapping (Schöttle).',
+          bail: 'Wrong femoral point is a listed complication: check the pin on a true lateral before you drill.', op: 'The femoral point was located and checked on fluoroscopy.', noVideo: 'The MPFL videos cover the whole operation.', go: { id: PS, s: 'mpfl', note: 'Femur' } },
+        { title: 'Confirm the pin on fluoroscopy', fig: 'scopy-pat-k12_5', figPage: PS, tray: ['C-arm'],
+          text: 'Lateral fluoroscopy of the distal femur with the guide pin on the femoral MPFL point: measure against the landmarks on the picture.',
+          noVideo: 'The MPFL videos cover the whole operation.', op: 'The guide pin position was confirmed on lateral fluoroscopy.', go: { id: PS, s: 'mpfl', note: 'Femur' } },
+        { title: 'Check isometry', noFig: 'No sourced picture of the isometry check.', tray: ['Suture loop around the pin'],
+          text: 'Loop a suture around the pin and flex the knee. If it lengthens in flexion, move the point distal; if it lengthens in extension, move it proximal.',
+          pearl: 'Check the isometry before you drill: it is much easier to move a pin than a tunnel.', op: 'Isometry of the femoral point was checked with a suture.', noVideo: 'The MPFL videos cover the whole operation.', go: { id: PS, s: 'mpfl', note: 'Isometry' } },
+        { title: 'Pass between layers and tension', fig: 'scopy-pat-a8_6', figPage: PS, video: 'eats-mpfl-allograft', tray: ['Interference screw or anchor on the femur'],
+          text: 'Pass the graft between layers 2 and 3, outside the joint, so it does not rub and the native MPFL can be sewn to it. Leave the graft lax through the whole range: it should only tighten when the patella is pushed laterally.',
+          bail: 'Overtightened graft: it overconstrains the patella and loads the medial facet. Loosen it and fix it lax.', op: 'The graft was passed between layers 2 and 3, tensioned lax and fixed on the femur ({fix}).', go: { id: PS, s: 'mpfl', note: 'Tension' } },
+        { title: 'Decide what else is needed', fig: 'insall-65-59-algorithm', figPage: PS, tray: ['Tubercle osteotomy set if needed'],
+          text: 'Fix every abnormal factor with its own procedure. Isolated MPFL reconstruction is an excellent choice for mild instability with no major abnormality. If you move the tubercle, do that before the MPFL.',
+          pearl: 'A ligament that is always tight to hold the patella will probably fail later, so unload it by fixing the underlying problem.', noVideo: 'No video checked.', op: 'No additional realignment procedure was needed.', go: { id: PS, s: 'which', note: 'Which one, and when' } }
+      ] },
+      { id: 'checks', title: 'Intra-op checks', sub: 'Lax graft, centred patella, safe patella', icon: 'CircleCheck', rows: [
+        { id: PS, s: 'mpfl', note: 'Tension and complications' },
+        { id: PS, s: 'which', note: 'Other factors to fix' }
+      ], checks: [
+        { t: 'The graft is lax through the whole range and tightens only when the patella is pushed laterally.', src: 'MPFL page' },
+        { t: 'The femoral pin was on the saddle point on a true lateral fluoroscopic view.', src: 'MPFL page, Schöttle' },
+        { t: 'Isometry was tested with a suture before drilling.', src: 'MPFL page' },
+        { t: 'The graft lies between layers 2 and 3, outside the joint.', src: 'MPFL page' },
+        { t: 'No tunnel through the anterior patellar cortex; the bridge between tunnels is intact.', src: 'MPFL page' },
+        { t: 'The patella tracks centred in the groove through the range.', src: 'Patella page (realignment pictures)' }
+      ] },
+      { id: 'post', title: 'Post-op', sub: 'Motion early, push flexion, watch for stiffness', icon: 'Heart', rows: [
+        { id: PS, s: 'after', note: 'Rehab and stiffness' },
+        { id: 'scopy-rehab-other-guide', note: 'Rehab pages' },
+        { id: 'scopy-complications-nerve-vessel-guide', note: 'Complications' }
+      ], risks: [
+        { name: 'Stiffness', spot: 'Flexion under 90° at 6 weeks.', prevent: 'Early motion.', fix: 'Step up the therapy; manipulation may be needed at 9 to 12 weeks.', go: { id: PS, s: 'after', note: 'After surgery' } },
+        { name: 'Patellar fracture', spot: 'Pain after a fall, swelling of the patella.', prevent: 'Keep the bone bridge; use anchors if the bone is thin.', fix: 'Complication listed on the page.', go: { id: PS, s: 'mpfl', note: 'Complications' } },
+        { name: 'Overtightening or wrong point', spot: 'Medial facet pain, tight patella, stiffness.', prevent: 'Check isometry and leave the graft lax.', fix: 'Revise the graft or the tunnel.', go: { id: PS, s: 'mpfl', note: 'Tension and the femoral point' } },
+        { name: 'Complications overall', spot: 'Reported in up to 26%.', prevent: 'Follow the checks.', fix: 'See the page.', go: { id: PS, s: 'mpfl', note: 'Complications list' } }
+      ] }
+    ]
+  }
+  ,{
+    id: 'cartilage', title: 'Cartilage repair: microfracture, plugs, cells', sub: 'Choose by size and depth, then do marrow stimulation or transfer', group: 'Knee arthroscopy', implant: 'none', fixation: '',
+    pages: ['scopy-cartilage-choose-guide', 'scopy-cartilage-restore-guide'],
+    aka: ['microfracture', 'OATS', 'osteochondral autograft transfer', 'mosaicplasty', 'ACI', 'autologous chondrocyte implantation', 'cartilage restoration', 'cartilage defect surgery', 'osteochondral allograft', 'cartilage op note'],
+    stages: [
+      { id: 'select', title: 'Patient selection', sub: 'Symptomatic grade 3 to 4, after non-operative care', icon: 'Users', rows: [
+        { id: CC, s: 'when', note: 'Who: after 3 to 6 months, and what to correct first' },
+        { id: CC, s: 'chondro', note: 'Debridement and lavage: who benefits' },
+        { id: CR, s: 'pf', note: 'Patellofemoral lesions: tracking first' },
+        { id: 'scopy-ocd-guide', note: 'Osteochondritis dissecans' }
+      ] },
+      { id: 'plan', title: 'Pre-op planning', sub: 'Size, depth, alignment, choose the procedure', icon: 'Stethoscope', rows: [
+        { id: 'scopy-mri-cartilage-guide', note: 'Cartilage and bone on MRI' },
+        { id: CC, s: 'grades', note: 'Grades on the monitor' },
+        { id: CC, s: 'micro', note: 'Microfracture: indications and limits' },
+        { id: CR, s: 'oats', note: 'Plugs: who' },
+        { id: CR, s: 'aci', note: 'Cells: two operations' },
+        { id: CR, s: 'oca', note: 'Fresh allograft: logistics' }
+      ] },
+      { id: 'ot', title: 'OT preparation', sub: 'Set-up, awl or plug set, donor check', icon: 'Wrench', rows: [
+        { id: 'scopy-positioning-guide', note: 'Position, tourniquet, anaesthesia' },
+        { id: 'scopy-instrument-set-guide', note: 'Instruments one by one' },
+        { id: CR, s: 'oca', note: 'Allograft: check donor, side and size before the day' },
+        { k: 'chk', id: 'scopy-setup', note: 'Checklist: before the first incision' }
+      ] },
+      { id: 'steps', title: 'Surgical steps', sub: 'Microfracture first, then plugs and cells', icon: 'Scissors', rows: [
+        { id: CC, s: 'micro', note: 'Microfracture steps' },
+        { id: CR, s: 'aana-steps', note: 'AANA text for plugs, allograft and cells' }
+      ], steps: [
+        { title: 'Look at the whole joint first, then grade', fig: 'scopy-cart-a7_4', figPage: CC, tray: ['30° scope', 'Probe'],
+          text: 'Look at the whole joint before you treat the lesion, and probe every defect: the probe tells you the depth, the edge and whether the cartilage is soft or stable.',
+          pearl: 'Most cartilage lesions found at arthroscopy cause no symptoms. Treat the lesion that explains the symptoms.', op: 'Diagnostic arthroscopy was done and the chondral lesion was graded and probed.', noVideo: 'Whole-procedure videos are attached to later steps.', go: { id: CC, s: 'when', note: 'Selection' } },
+        { title: 'Debride to stable shoulders', fig: 'scopy-cart-a7_11', figPage: CC, tray: ['Shaver', 'Curette'],
+          text: 'Debride and measure the defect. Remove loose flaps and unstable edges so the defect has a sharp, vertical border against healthy cartilage.',
+          bail: 'An unstable edge left in place is a listed complication. Cut back to healthy cartilage.', op: 'The defect was debrided to stable shoulders and measured.', noVideo: 'No video of debridement alone has been checked.', go: { id: CC, s: 'micro', note: 'Steps' } },
+        { title: 'Remove the calcified layer', noFig: 'No sourced picture of calcified layer removal for this step.', tray: ['Curette'],
+          text: 'Take off the calcified layer so that marrow cells can reach the defect, but keep the subchondral plate.',
+          bail: 'Too aggressive removal raises bone overgrowth, seen in 25 to 49% of defects, and can break the plate.', op: 'The calcified layer was removed.', noVideo: 'The microfracture video is on the next step.', go: { id: CC, s: 'micro', note: 'Steps' } },
+        { title: 'Make the holes', fig: 'scopy-cart-a7_13', figPage: CC, video: 'eats-microfracture', tray: ['Awl or microfracture pick'],
+          text: 'Make holes about 4 mm deep and 3 to 4 mm apart. Keep bone bridges so the subchondral plate stays strong. Fibrocartilage fills the defect, so it suits small lesions in patients under 35.',
+          bail: 'Holes too close together, or skiving: the bone plate breaks. Keep the bridges.', op: 'Microfracture was done with holes about 4 mm deep and 3 to 4 mm apart.', go: { id: CC, s: 'micro', note: 'Microfracture' } },
+        { title: 'Check the holes, or use a scaffold', fig: 'scopy-cart-k16_7', figPage: CC, tray: ['Scaffold or membrane (optional)'],
+          text: 'Check the depth of the holes. Scaffold-augmented marrow stimulation uses the same indications. No technique has proven clinical superiority.',
+          noVideo: 'No scaffold video checked.', op: 'The depth of the holes was checked.', go: { id: CC, s: 'micro', note: 'Scaffold' } },
+        { title: 'Plugs: measure the defect', fig: 'scopy-cart-k17_3', figPage: CR, video: 'eats-oats', tray: ['Calibrated ruler', 'Plug harvesting set'],
+          text: 'Plug transfer (OATS) suits a focal grade III to IV defect 10 to 25 mm across, age under 50, a stable knee and no major arthritis or malalignment. Measure the defect on the scope first.',
+          op: 'The defect was measured for plug transfer.', go: { id: CR, s: 'oats', note: 'Plugs' } },
+        { title: 'Harvest from a low-load area', fig: 'scopy-cart-k17_4', figPage: CR, video: 'eats-oats', tray: ['Harvester at right angles to the surface'],
+          text: 'Harvest from the far medial or lateral edge of the trochlear flare (the preferred site) or the intercondylar notch, at right angles. Make the socket 1 mm smaller than the plug for a press fit.',
+          bail: 'Harvest-site pain is about 5%. A cleft between plugs or death of cells at the edges are the known problems.', op: 'Osteochondral plugs were harvested and press-fitted into the socket.', go: { id: CR, s: 'oats', note: 'Technique' } },
+        { title: 'Or cells: biopsy, then patch', fig: 'scopy-cart-k20_1', figPage: CR, tray: ['Periosteal or collagen patch', 'Fibrin glue', 'Syringe for cells'],
+          text: 'ACI is two operations: a biopsy of healthy cartilage (300 to 400 mg), then cells grown over 3 to 4 weeks, then the implant under a sewn, sealed patch. It is second-line after failed marrow stimulation, debridement or plug transfer.',
+          bail: 'Patch overgrowth, partial detachment and adhesions in the first 4 to 6 months: these are the known early problems.', noVideo: 'No cell implant video checked.', op: 'Autologous chondrocyte implantation was done.', go: { id: CR, s: 'aci', note: 'Cells' } }
+      ] },
+      { id: 'checks', title: 'Intra-op checks', sub: 'Stable edges, plate intact, press-fit, tracking', icon: 'CircleCheck', rows: [
+        { id: CC, s: 'after', note: 'Complications to avoid' },
+        { id: CC, s: 'when', note: 'What overloads the lesion' }
+      ], checks: [
+        { t: 'The edge of the defect is stable and vertical.', src: 'Cartilage choose page' },
+        { t: 'Holes are 4 mm deep, 3 to 4 mm apart, with bone bridges kept.', src: 'Cartilage choose page' },
+        { t: 'The calcified layer is off, but the plate is not broken.', src: 'Cartilage choose page' },
+        { t: 'Plugs sit press-fit in a socket 1 mm smaller than the plug.', src: 'Cartilage restore page' },
+        { t: 'For patellofemoral defects: tracking was corrected first (TT-TG under 15 mm is normal).', src: 'Cartilage restore page' },
+        { t: 'Malalignment, laxity and missing meniscus that overload the lesion were addressed.', src: 'Cartilage choose page' }
+      ] },
+      { id: 'post', title: 'Post-op', sub: 'Protect the repair; weight bearing depends on the procedure', icon: 'Heart', rows: [
+        { id: CC, s: 'after', note: 'Complications to avoid and rehab' },
+        { id: 'scopy-rehab-other-guide', s: 'cart', note: 'Rehab after cartilage surgery' },
+        { id: CR, s: 'oca', note: 'Allograft rehab: toe-touch for 6 weeks' },
+        { id: CR, s: 'pf', note: 'Patellofemoral rehab: extension for 4 to 6 weeks' }
+      ], risks: [
+        { name: 'Bone overgrowth in the defect', spot: 'Pain, catching; seen in 25 to 49% after marrow stimulation.', prevent: 'Do not remove the calcified layer too aggressively.', fix: 'See the page.', go: { id: CC, s: 'micro', note: 'Microfracture' } },
+        { name: 'Broken bone plate', spot: 'Pain, subchondral collapse.', prevent: 'Holes not too close together; keep the bridges.', fix: 'See the page.', go: { id: CC, s: 'after', note: 'Complications' } },
+        { name: 'Harvest-site pain or fracture', spot: 'Pain about 5% at the donor site.', prevent: 'Harvest from a low-load area at right angles.', fix: 'See the plug page.', go: { id: CR, s: 'oats', note: 'Problems' } },
+        { name: 'Patch problems (ACI)', spot: 'Overgrowth, detachment, adhesions in 4 to 6 months.', prevent: 'Watertight patch, saline test.', fix: 'See the page.', go: { id: CR, s: 'aci', note: 'Cells' } }
+      ] }
+    ]
+  }
+  ,{
+    id: 'knee-fracture-scopy', title: 'Arthroscopy for tibial plateau and eminence fractures', sub: 'See the joint, raise the surface, fix it', group: 'Knee arthroscopy', implant: 'cannulated screws', fixation: '',
+    pages: ['scopy-knee-fracture-guide'],
+    aka: ['arthroscopic reduction internal fixation knee', 'ARIF plateau', 'tibial eminence fracture fixation', 'Schatzker type III arthroscopy', 'tibial spine avulsion fixation', 'arthroscopic fracture knee', 'tibial plateau arthroscopic assisted'],
+    stages: [
+      { id: 'select', title: 'Patient selection', sub: 'Which fractures suit the scope', icon: 'Users', rows: [
+        { id: KF, s: 'what', note: 'Why the scope helps, and the classifications' },
+        { id: 'trauma-tibial-plateau-guide', note: 'The tibial plateau fracture page (open and nailing options)' },
+        { id: 'scopy-acl-child-guide', note: 'Eminence fracture in a child: see the ACL child page' }
+      ] },
+      { id: 'plan', title: 'Pre-op planning', sub: 'X-ray, CT, classify', icon: 'Stethoscope', rows: [
+        { id: KF, s: 'what', note: 'Schatzker and Meyers-McKeever pictures' },
+        { id: 'trauma-classification-library-guide', note: 'Classifications by region' },
+        { k: 'chk', id: 'scopy-setup', note: 'Checklist: before the first incision' }
+      ] },
+      { id: 'ot', title: 'OT preparation', sub: 'Leg holder, C-arm, fluid control', icon: 'Wrench', rows: [
+        { id: KF, s: 'plateau', note: 'Set-up: leg holder, tourniquet, C-arm inverted' },
+        { id: 'rad-carm-guide', note: 'C-arm in theatre' },
+        { id: 'scopy-fluid-guide', note: 'Fluid, pumps and pressure' },
+        { id: 'scopy-acl-instruments-guide', note: 'ACL guide and tips (eminence tunnels)' }
+      ] },
+      { id: 'steps', title: 'Surgical steps', sub: 'Eight steps, one picture each', icon: 'Scissors', rows: [
+        { id: KF, s: 'plateau', note: 'The plateau steps' },
+        { id: KF, s: 'eminence', note: 'The eminence steps' },
+        { id: KF, s: 'aana-steps', note: 'AANA text' }
+      ], steps: [
+        { title: 'Classify the fracture', fig: 'scopy-aana-k4_1', figPage: KF,
+          text: 'Use Schatzker for the plateau and Meyers and McKeever for an eminence avulsion. The type decides whether arthroscopy helps: for types V and VI, reduce the big splits first and finish with a plate.',
+          op: 'The fracture was classified on imaging.', noVideo: 'No video of arthroscopic fracture fixation has been checked. Gap for every step below.', go: { id: KF, s: 'what', note: 'Why the scope helps' } },
+        { title: 'Set up', noFig: 'No sourced picture of the set-up for this operation.', tray: ['Circumferential leg holder', 'Tourniquet', 'C-arm, inverted so its plate is the table'],
+          text: 'Supine with the knee at 90° over the end of the table. If you plan open plating, dissect first so the fluid drains out through the wound.',
+          bail: 'Compartment syndrome from fluid is a listed risk (AANA). If you plan plating, dissect first so the fluid drains out through the wound.', op: 'The patient was positioned supine with a leg holder and C-arm.', noVideo: 'No video checked.', go: { id: KF, s: 'plateau', note: 'Set-up' } },
+        { title: 'Wash out and look', fig: 'scopy-aana-k4_5', figPage: KF, tray: ['Accessory lateral portal at joint-line level'],
+          text: 'Wash out the haemarthrosis, look at the fracture, then survey the menisci and ligaments. An accessory lateral portal helps to retract the meniscus and see the front of the plateau.',
+          pearl: 'The lateral plateau is convex and 2 to 3 mm higher than the medial: do not raise a depressed lateral fragment only to the medial level.', op: 'The haemarthrosis was washed out and the fracture and associated injuries were assessed.', noVideo: 'No video checked.', go: { id: KF, s: 'plateau', note: 'Look' } },
+        { title: 'Depression: guide pin and tamp', fig: 'scopy-rand31_7', figPage: KF, tray: ['Aiming guide', 'Coring reamer', 'Cannulated tamp'],
+          text: 'Aim the pin at the middle of the depressed fragment, open a small cortical window with a coring reamer, and raise the surface with the tamp under the scope. The bone from the window is your graft. Raise a little high, then flex the knee so the femoral condyle moulds the surface.',
+          bail: 'Widening of the plateau not closed: it gives abnormal contact with the femoral condyles. Close the width.', op: 'The depressed fragment was elevated with a cannulated tamp and grafted.', noVideo: 'No video checked.', go: { id: KF, s: 'plateau', note: 'Steps' } },
+        { title: 'Fix', noFig: 'No sourced picture of the screw fixation for this step on the page.', tray: ['Cannulated lag screws with washers', 'Bioabsorbable interference screw', 'Buttress screw or plate'],
+          text: 'Type I split: reduce, hold with wires about 1 cm below the surface, then percutaneous lag screws with washers. Depression: AANA uses a large bioabsorbable interference screw through the window; Randelli uses two or three large cannulated screws with washers. Types V and VI need a plate.',
+          bail: 'First screw too long and prominent: replace it.', op: 'The fracture was fixed with percutaneous {graft} ({fix}).', noVideo: 'No video checked.', go: { id: KF, s: 'plateau', note: 'Fixation and the two books' } },
+        { title: 'Eminence: look and clear', fig: 'scopy-aana-k4_2', figPage: KF, tray: ['Probe or hook', 'Temporary stitch to hold the meniscus away'],
+          text: 'Clear callus, clot and trapped meniscus from the bed. The front horn or the intermeniscal ligament is often trapped. Not fully reducing the fragment changes the ACL length and leaves the knee unstable.',
+          op: 'The eminence fracture bed was cleared of clot and trapped meniscus.', noVideo: 'No video checked.', go: { id: KF, s: 'eminence', note: 'Eminence steps' } },
+        { title: 'Eminence: suture fixation', fig: 'scopy-aana-k4_8', figPage: KF, tray: ['90° suture hook', 'Heavy high-strength suture', 'ACL guide for two tunnels'],
+          text: 'Pass a heavy suture through the ACL fibres close to the fragment, make two tunnels medial and lateral to the fragment, pull the sutures down to reduce and tie them over the tibial tubercle while the assistant pushes the tibia back.',
+          pearl: 'Clear the bed, reduce, and tie under tension while the assistant pushes the tibia back.', op: 'The eminence fragment was reduced and fixed with sutures through tibial tunnels.', noVideo: 'No video checked.', go: { id: KF, s: 'eminence', note: 'Suture fixation' } },
+        { title: 'Finish and check for impingement', noFig: 'No sourced picture of the final check.', tray: ['Scope'],
+          text: 'Check the full range of motion for impingement before you close. A screw may be removed at 8 to 12 weeks. For a growing child keep tunnels and screws away from the growth plate.',
+          op: 'Full range of motion was checked without impingement.', noVideo: 'No video checked.', go: { id: KF, s: 'eminence', note: 'Finish' } }
+      ] },
+      { id: 'checks', title: 'Intra-op checks', sub: 'Surface level, width, reduction, motion', icon: 'CircleCheck', rows: [
+        { id: KF, s: 'what', note: 'Why the surface height and width matter' },
+        { id: KF, s: 'after', note: 'Risks in the two books' }
+      ], checks: [
+        { t: 'Surface raised to the right height, not to the medial level for a lateral fragment.', src: 'Knee fracture page, AANA ch. 4' },
+        { t: 'Width of the plateau closed.', src: 'Knee fracture page' },
+        { t: 'Eminence fragment fully reduced and the tibia pushed back while tying.', src: 'Knee fracture page' },
+        { t: 'Screw not prominent, and not wider than a third of an eminence fragment.', src: 'Knee fracture page, Randelli ch. 31' },
+        { t: 'Full motion without impingement.', src: 'Knee fracture page' },
+        { t: 'Compartments soft: fluid did not run into the leg.', src: 'Knee fracture page' }
+      ] },
+      { id: 'post', title: 'Post-op', sub: 'Protect weight bearing, early motion', icon: 'Heart', rows: [
+        { id: KF, s: 'after', note: 'Rehab and risks in both books' },
+        { id: 'trauma-tibial-plateau-guide', note: 'Plateau aftercare in the trauma page' },
+        { id: 'scopy-complications-ligament-guide', note: 'Stiffness and ligament complications' }
+      ], risks: [
+        { name: 'Compartment syndrome', spot: 'Tense, painful leg out of proportion.', prevent: 'Let the fluid drain (dissect first if plating).', fix: 'See the compartment syndrome page.', go: { id: 'trauma-compartment-guide', note: 'Compartment syndrome' } },
+        { name: 'Hidden fracture lines displace', spot: 'Loss of reduction on follow-up films.', prevent: 'Look for hidden lines and fix them.', fix: 'Return to theatre.', go: { id: KF, s: 'after', note: 'Risks' } },
+        { name: 'Laxity, screw pain, extension loss (eminence)', spot: 'Loose knee, pain over the screw, cannot straighten.', prevent: 'Fully reduce the fragment; check impingement.', fix: 'Screw removal at 8 to 12 weeks; see the page.', go: { id: KF, s: 'after', note: 'Risks' } },
+        { name: 'DVT and infection', spot: 'Calf swelling; hot knee.', prevent: 'Thromboprophylaxis until weight-bearing.', fix: 'Standard treatment.', go: { id: KF, s: 'after', note: 'Risks' } }
       ] }
     ]
   }
