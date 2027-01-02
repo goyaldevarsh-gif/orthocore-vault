@@ -666,6 +666,18 @@ export const REFERENCES: Reference[] = [
     citation: 'Maniar RN, Singhi T, Maniar PR. The Asian knee. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 25.'
   },
   {
+    id: 'insall-6e-ch65', short: 'Insall & Scott, ch. 65', kind: 'textbook', year: 2018,
+    citation: 'Dejour D, Saggin PRF, Kuhn VC. Disorders of the patellofemoral joint. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 65.'
+  },
+  {
+    id: 'insall-6e-ch8', short: 'Insall & Scott, ch. 8', kind: 'textbook', year: 2018,
+    citation: 'Gonzalez FM, Zoga AC. Cruciate ligaments (MRI). In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 8.'
+  },
+  {
+    id: 'insall-6e-ch53', short: 'Insall & Scott, ch. 53', kind: 'textbook', year: 2018,
+    citation: 'Walczak BE, Steiner SRH, Archibald JD, Baer GS. Complications of anterior cruciate ligament reconstruction. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 53, pp. 671–.'
+  },
+  {
     id: 'insall-6e-ch72', short: 'Insall & Scott, ch. 72', kind: 'textbook', year: 2018,
     citation: 'Rosenthal PB. Knee osteoarthritis. In: Scott WN, ed. Insall & Scott Surgery of the Knee. 6th ed. Philadelphia: Elsevier; 2018: chapter 72.'
   },
@@ -2473,6 +2485,10 @@ export const REFERENCES: Reference[] = [
     citation: 'Lee YS. Combined injury: posterolateral rotational injury. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 15, from p. 169.'
   },
   {
+    id: 'kim-2021-ch31', short: 'Kim (ed), Knee Arthroscopy, ch. 31 (centralization with HTO)', kind: 'textbook', year: 2021,
+    citation: 'Koga H, Katagiri H. Minimum correction of high tibial osteotomy with medial meniscus centralization. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 31, pp. 363–372.'
+  },
+  {
     id: 'kim-2021-ch12', short: 'Kim (ed), Knee Arthroscopy, ch. 12 (ACL rehab)', kind: 'textbook', year: 2021,
     citation: 'Kim JG, Lee DW. Rehabilitation and return to sports after anterior cruciate ligament reconstruction. In: Kim JG, ed. Knee Arthroscopy: An Up-to-Date Guide. Singapore: Springer; 2021: chapter 12, pp. 133–148. doi:10.1007/978-981-15-8191-5_12'
   },
@@ -2675,6 +2691,10 @@ export const REFERENCES: Reference[] = [
   {
     id: 'delee-4e-ch99', short: 'DeLee & Drez, ch. 99 (PCL injuries)', kind: 'textbook', year: 2015,
     citation: 'Petrigliano FA, Montgomery SR, Johnson JS, McAllister DR. Posterior cruciate ligament injuries. In: DeLee JC, Drez D Jr, Miller MD, eds. DeLee & Drez’s Orthopaedic Sports Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2015: chapter 99, from p. 1163.'
+  },
+  {
+    id: 'atlas-knee-ch4', short: 'Atlas of Knee Arthroscopy, ch. 4 (revision ACL)', kind: 'textbook', year: 2015,
+    citation: 'Haragus H, et al. Revision ACL surgery. In: Atlas of Knee Arthroscopy. Springer; 2015: chapter 4.'
   },
   {
     id: 'atlas-knee-ch5', short: 'Atlas of Knee Arthroscopy, ch. 5 (multiligament)', kind: 'textbook', year: 2015,
