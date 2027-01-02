@@ -25,7 +25,7 @@ export interface FlowStep {
   pearl?: string;
   /** The tray for this step: what to have in your hand. Links to the instruments page. */
   tray?: string[];
-  /** One sentence for the draft operative note. {graft}, {fem} and {tib} are filled from the fields. */
+  /** One sentence for the draft operative note. {graft}, {fix} and {side} are filled from the fields. */
   op: string;
   go?: FlowRow;
 }
@@ -35,16 +35,18 @@ export interface FlowStage {
   rows: FlowRow[];
   steps?: FlowStep[];
   risks?: FlowRisk[];
+  /** Short tick list of what to confirm (stage 5). Each line says where it comes from and is on the linked page. */
+  checks?: { t: string; src: string }[];
   /** Visible gaps: what the sources we hold do not give. */
   gaps?: string[];
 }
-export interface OpFlow { id: string; title: string; sub: string; group: 'Knee arthroscopy' | 'Shoulder arthroscopy' | 'Arthroplasty'; /** Pages that show a link to this flow. */ pages: string[]; /** Words people search for. */ aka: string[]; stages: FlowStage[] }
+export interface OpFlow { id: string; title: string; sub: string; group: 'Knee arthroscopy' | 'Shoulder arthroscopy' | 'Arthroplasty'; /** Joint in the op note. Default: from the group. */ joint?: 'knee' | 'shoulder' | 'hip'; /** Starting text for the graft or implant field of the op note. */ implant?: string; fixation?: string; /** Pages that show a link to this flow. */ pages: string[]; /** Words people search for. */ aka: string[]; stages: FlowStage[] }
 
 const SB = 'scopy-acl-single-bundle-guide';
 
 export const FLOWS: OpFlow[] = [
   {
-    id: 'acl', title: 'ACL reconstruction', sub: 'Six stages, from choosing the patient to the follow-up', group: 'Knee arthroscopy',
+    id: 'acl', implant: 'hamstring', fixation: 'femur: button; tibia: interference screw', title: 'ACL reconstruction', sub: 'Six stages, from choosing the patient to the follow-up', group: 'Knee arthroscopy',
     pages: ['scopy-acl-single-bundle-guide', 'scopy-acl-decide-guide', 'scopy-acl-graft-guide', 'scopy-acl-fixation-guide', 'scopy-acl-instruments-guide', 'scopy-acl-length-guide'],
     aka: ['ACL operation', 'ACLR', 'ACL surgery steps', 'anterior cruciate ligament reconstruction', 'ACL op note', 'ACL step by step'],
     stages: [
@@ -94,7 +96,7 @@ export const FLOWS: OpFlow[] = [
         { title: 'Pass the graft', tray: ['Passing suture', 'Probe to hook the suture', 'Leading sutures of the graft'], op: 'The graft was passed through both tunnels.', bail: 'Graft short in the tibial tunnel, or the sutures were cut: remove the femoral fixation and check the tunnel lengths before you go on.', fig: 'scopy-atlas-a3_23', figPage: SB,
           text: 'Pull the graft through with the leading sutures and check it slides without resistance, so the bone block or loop seats fully.',
           noVideo: 'No video of graft passage alone has been checked yet.', go: { id: SB, s: 'pass', note: 'Graft passage, tension and fixation' } },
-        { title: 'Tension and fix', tray: ['Fixation set with sizes checked (screw, button or cross-pin)', 'Nitinol wire', 'Tensioner'], op: 'The graft was tensioned and fixed: femur {fem}, tibia {tib}. Range of motion and stability were checked at the end.', bail: 'Graft too loose after fixation: unscrew the tibial side and fix it again under proper tension. Button did not flip or is caught in the band: see the fixation page for the pictures.', fig: 'scopy-atlas-acl-fix-endobutton-xray', figPage: 'scopy-acl-fixation-guide',
+        { title: 'Tension and fix', tray: ['Fixation set with sizes checked (screw, button or cross-pin)', 'Nitinol wire', 'Tensioner'], op: 'The graft was tensioned and fixed ({fix}). Range of motion and stability were checked at the end.', bail: 'Graft too loose after fixation: unscrew the tibial side and fix it again under proper tension. Button did not flip or is caught in the band: see the fixation page for the pictures.', fig: 'scopy-atlas-acl-fix-endobutton-xray', figPage: 'scopy-acl-fixation-guide',
           text: 'Fix the femur, cycle the knee under tension, then fix the tibia. Cycling removes creep before the tibial side locks the graft.',
           noVideo: 'No fixation-only video checked yet.', go: { id: 'scopy-acl-fixation-guide', note: 'Which fixation' } }
       ] },
@@ -119,6 +121,8 @@ export const FLOWS: OpFlow[] = [
     ]
   }
 ];
+import { KNEE_FLOWS } from './opflow-knee';
+FLOWS.push(...KNEE_FLOWS);
 export const FLOW_MAP: Record<string, OpFlow> = Object.fromEntries(FLOWS.map((f) => [f.id, f]));
 
 /** Page id to the flows that link to it. */
