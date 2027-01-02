@@ -1,4 +1,4 @@
-import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 import { AANA_SHOULDER_FIG as AA, RANDELLI_FIG } from '../courtesy';
 
 const R50 = (f: string, pg: string) => RANDELLI_FIG(50, 'Kraus N, Scheibel M', f, pg);
@@ -7,9 +7,9 @@ const A8 = (f: string, pg: string, savoie = false) => AA(8, 'Rush LN, O’Brien 
 
 /* ------------------------------------------------------------------ S29 */
 export const scopyAcJoint = pack({
-  id: 'scopy-ac-joint-guide', title: 'AC Joint: Repair and Reconstruction', place: 'scopyShoulderAc', updated: '2026-12-24',
-  summary: 'Rockwood types, who needs surgery, acute arthroscopic repair within 2 weeks, graft reconstruction after that, rehab and complications',
-  aliases: ['AC joint', 'acromioclavicular', 'acromioclavicular dislocation', 'AC separation', 'shoulder separation', 'Rockwood classification', 'coracoclavicular ligament', 'CC ligament reconstruction', 'ACCR', 'suture button', 'hook plate', 'Weaver-Dunn', 'distal clavicle excision', 'Zanca view', 'shrug test', 'high riding clavicle'],
+  id: 'scopy-ac-joint-guide', title: 'AC Joint: Repair and Reconstruction', place: 'scopyShoulderAc', updated: '2027-01-02',
+  summary: 'Rockwood types, who needs surgery, acute arthroscopic repair within 2 weeks, graft reconstruction after that, distal clavicle excision for painful arthritis, rehab and complications',
+  aliases: ['AC joint', 'acromioclavicular', 'acromioclavicular dislocation', 'AC separation', 'shoulder separation', 'Rockwood classification', 'coracoclavicular ligament', 'CC ligament reconstruction', 'ACCR', 'suture button', 'hook plate', 'Weaver-Dunn', 'distal clavicle excision', 'DCE', 'Mumford procedure', 'distal clavicle resection', 'AC arthritis surgery', 'AC joint osteoarthritis', 'direct arthroscopic clavicle resection', 'Zanca view', 'shrug test', 'high riding clavicle'],
   badges: ['AANA Shoulder ch. 7 and 8', 'Randelli ch. 50'],
   basis: 'AANA The Shoulder ch. 7 (Bottoni, Krul: acute AC joint repair) and ch. 8 (Rush, O’Brien, Savoie: reconstruction with allograft or autograft)',
   tagline: 'Types I and II heal in a sling or brace. Types IV to VI need surgery. Type III is a judgement call, and most do well without an operation.',
@@ -49,7 +49,7 @@ export const scopyAcJoint = pack({
     ['Loading the arm early', 'The clavicle moves with the scapula. Pushing up from a chair puts the full load on the repair.', 'Sling for 6 weeks, pendulums only, no active lifting (AANA ch. 7).']
   ],
   from: 'AANA The Shoulder ch. 7 (Bottoni CR, Krul KP); AANA The Shoulder ch. 8 (Rush LN, O’Brien MJ, Savoie FH III).',
-  refs: ['aana-shoulder-ch7', 'aana-shoulder-ch8', 'randelli-2016-ch50'],
+  refs: ['aana-shoulder-ch7', 'aana-shoulder-ch8', 'randelli-2016-ch50', 'docimo-ac-oa-2008', 'dcr-technical-review-pmc1888780'],
   verify: [
     'Randelli ch. 50 adds the sideways (horizontal) instability of the clavicle (dynamic posterior translation) and a new grouping by CC distance difference above or below 30%. AANA ch. 7 and 8 use Rockwood. The Randelli grouping is the authors’ own, based partly on unpublished data, and is not a standard. Rockwood stays the main system here.',
     'Type III: Randelli ch. 50 says there is no level I evidence for surgery or not, and quotes Smith (better look, longer sick leave, no other difference) and Korsten (8 studies, better scores but more complications). We did not open those papers.',
@@ -57,6 +57,7 @@ export const scopyAcJoint = pack({
     'The coracoclavicular gap is 1.1 to 1.3 cm in ch. 7 and 13 to 15 mm on the Zanca view in ch. 8. We show both.',
     'Side-to-side gap increase that means a full tear: 40 to 50% (Bearden) or 25% (Rockwood and Young), both quoted in ch. 8.',
     'Ch. 8 puts the conoid ligament about 47 mm from the lateral end of the clavicle in the anatomy text and the conoid tunnel at 45 mm in the steps. We show the steps.',
+    'Distal clavicle excision for painful AC arthritis (Distal clavicle excision part) comes from Docimo 2008 and Lervick 2005 (technical review, one author’s method). Bone amounts and results are as quoted in those papers, which we did not check against the originals. Nothing in AANA ch. 7 or 8 describes an isolated excision.',
     'Calcific tendinitis now has its own page, from Randelli et al ch. 42. AANA Shoulder has no chapter on it.',
     'The rehab times are the chapter authors’ own plans, not a standard. Loss of reduction rates (30 to 89%) come from studies quoted in ch. 8 that we did not open.',
     'Implant names are left out on purpose. The book uses brand names for the buttons, tapes, cannula and screws.'
@@ -198,6 +199,37 @@ export const scopyAcJoint = pack({
       fig('scopy-sh-aa8_9', 'A hook plate with an allograft looped through it and around the coracoid.', A8('8-9', '90')),
       remember(['Reduce, tunnel, pass, tension, fix', 'The graft steps.']),
       pearl('Space the clavicle tunnels 20 to 25 mm apart. The outer tunnel should be no closer than 15 to 20 mm to the lateral edge, or the clavicle can break (AANA ch. 8).')
+    ] },
+    { id: 'dce', title: 'Distal clavicle excision (painful AC arthritis)', refs: ['docimo-ac-oa-2008', 'dcr-technical-review-pmc1888780'], blocks: [
+      p('This part is for a painful, worn AC joint with no instability. It is a different operation from the reconstructions above. It comes from two open review papers, not from AANA ch. 7 or 8. We copy no figures from them.'),
+      facts(
+        ['Try at least 6 months of non-operative care first. Surgery is reasonable when symptoms persist despite injections that only help for a while.', 'Most AC pain settles with rest, drugs and injection. Surgery is only for the few who do not, and a joint that hurts for another reason will not be cured by cutting the clavicle.'],
+        ['Confirm the AC joint is the only cause. Tender AC joint, pain on cross-body adduction, behind-the-back and overhead reach. Then inject 0.5 to 2 mL of 1 or 2% lidocaine into the joint: the pain should drop a lot. If it does not, look for another cause, most often the cuff.', 'The injection is a test of where the pain comes from. Diagnostic error is one of the main causes of problems after this operation (Docimo 2008).'],
+        ['X-ray first, with a Zanca view to show osteophytes that point downwards. CT shows bone best. MRI shows capsule thickening, fluid and marrow oedema.', 'The Zanca view is the one the review names for osteophytes that point away from the joint. Why they matter: they can press on the cuff (our reasoning).'],
+        ['A previous type I or II AC separation, or any unstable distal clavicle, raises the risk of failure.', 'Taking bone off an already loose clavicle makes it looser. MRI of the coracoclavicular ligaments helps decide.']
+      ),
+      table('How much bone, and which route', ['Route', 'Bone removed', 'Note'], [
+        ['Open (3 to 5 cm cut, saw)', '1 to 2 cm (10 to 20 mm)', 'Good for isolated AC disease. Average good result 76% across the studies quoted. Inadequate resection is uncommon.'],
+        ['Direct arthroscopic (from above, stays inside the joint)', '4 to 7 mm quoted; typically 6 to 7 mm', 'Spares the subacromial space, so less scar and a quicker recovery. One series: 22 of 41 excellent, 16 good, 3 poor, and the poor ones had distal clavicle instability.'],
+        ['Indirect arthroscopic (through the subacromial space)', 'Average 14.8 mm in one series', 'The popular choice because most patients also have impingement, and it combines with acromioplasty or cuff repair. 47 of 50 good or excellent.']
+      ], 'Source: Docimo et al, Curr Rev Musculoskelet Med 2008;1:154 (summary of open, direct and indirect series, as quoted). Direct technique: Lervick, Iowa Orthop J 2005;25:149 (PMC1888780).'),
+      how(
+        ['Set-up', 'Beach chair (or lateral), interscalene block. Mark the scapular spine, coracoid, acromion and clavicle.', 'The marks keep you oriented once the joint is distended and the anatomy is hidden by swelling.'],
+        ['Portals', 'Put them 1.5 cm directly in front of and behind the AC joint. Confirm with two 22-gauge needles and about 10 mL saline: flow out of the front needle means you are in the joint. Use a 2.7 mm scope from behind, and make the front portal outside-in.', 'The joint is small and close to the skin. The needles prevent an off-target portal. Small instruments are used because of the tight space.'],
+        ['Clear the joint', 'Remove inflamed tissue and the disc remnant with a 3.5 mm shaver. Bare the whole lateral clavicle with an ablation device from the front capsule to the back capsule. Keep the capsule attached.', 'A bare bone edge shows where to cut. The capsule carries the stability of the joint, so it must stay.'],
+        ['Cut the bone', 'Use a 6.5 mm oval burr from front to back, or a 3.5 mm round burr to start if the joint is very narrow. Aim for about 6 to 7 mm, even from the top to the bottom.', '6 to 7 mm is enough to stop the clavicle touching the acromion when the scapula rotates. An uneven cut leaves a spike.'],
+        ['Check the back', 'Change the scope to the front portal and look at the back of the clavicle. Resect the back part until the joint is decompressed.', 'Inadequate resection of the back is the commonest technical error and gives persistent pain.'],
+        ['Check the result', 'An X-ray with Zanca and axillary views confirms the gap.', 'A clear gap on the film shows the resection was enough. Bone still touching would explain ongoing pain (our reasoning).']
+      ),
+      warn('Do not take more than about 2 cm. The capsule attaches roughly 1.5 cm from the end of the clavicle, and a larger resection can make the joint unstable front to back (average 5.5 mm more motion after both open and arthroscopic resection in one study).'),
+      facts(
+        ['Aftercare: ice for 3 to 4 days, gentle active-assisted motion from days 3 to 5, full motion and isometrics over the next 7 to 10 days, strengthening from 3 to 4 weeks, full recovery at 8 to 10 weeks.', 'The bone is only trimmed and nothing has to heal, so early motion is safe. It prevents stiffness.']
+      ),
+      ifthen('Direct or indirect, and when', [
+        ['Only the AC joint is the problem, the subacromial space is normal', 'Direct (from above)', 'It keeps the bursa and the superior AC ligaments undisturbed, so less scarring and faster recovery.'],
+        ['Impingement or a cuff tear as well', 'Indirect, done with the acromioplasty or cuff repair', 'You are already in the space. The indirect route saves a second set of portals.'],
+        ['A prior AC separation, or an unstable clavicle', 'Think again: the AC reconstruction above may be needed', 'Resection alone can leave a loose clavicle and a poor result.']
+      ], 'Sources: Docimo 2008; Lervick 2005. The reasons are our reading of those papers.')
     ] },
     { id: 'esske', title: 'The ESSKA view: sideways instability', blocks: [
       quickFig('scopy-rand50_2', 'Axillary or Alexander views, healthy side on the left of each pair. (a) Stable, no posterior translation. (b) Partial: the clavicle overlaps the acromion less. (c) Complete: no overlap, the clavicle sits behind the acromion by more than a shaft width.', R50('50.2', '617')),
