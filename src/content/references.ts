@@ -2422,6 +2422,52 @@ export const REFERENCES: Reference[] = [
     citation: 'Rush LN, O’Brien MJ, Savoie FH III. Arthroscopic acromioclavicular joint reconstruction with allograft/autograft. In: Ryu RKN, Angelo RL, Abrams JS, eds. The Shoulder: AANA Advanced Arthroscopic Surgical Techniques. Thorofare, NJ: SLACK Incorporated; 2016: chapter 8, pp. 81–93.'
   },
   {
+    id: 'aga-irreparable-2023', short: 'Pogorzelski et al, irreparable posterosuperior cuff tears: current concepts and AGA algorithm, J Pers Med 2023', kind: 'reference', year: 2023,
+    citation: 'Pogorzelski J, Rupp M-C, Scheiderer B, Lacheta L, et al. Management of irreparable posterosuperior rotator cuff tears: a current concepts review and proposed treatment algorithm by the AGA Shoulder Committee. J Pers Med. 2023;13(2):191. doi:10.3390/jpm13020191. Full text (CC BY): PMC9964754.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9964754/'
+  },
+  {
+    id: 'kholinne-scr-2021', short: 'Kholinne and Jeon, arthroscopic superior capsular reconstruction, Ann Transl Med 2021', kind: 'reference', year: 2021,
+    citation: 'Kholinne E, Jeon I-H. Arthroscopic superior capsular reconstruction of the shoulder: a narrative review. Ann Transl Med. 2021;9(3):268. doi:10.21037/atm-20-5925. Full text (CC BY-NC-ND): PMC7940888.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7940888/'
+  },
+  {
+    id: 'clark-elhassan-transfers-2018', short: 'Clark and Elhassan, tendon transfers for irreparable cuff tears, Curr Rev Musculoskelet Med 2018', kind: 'reference', year: 2018,
+    citation: 'Clark NJ, Elhassan BT. The role of tendon transfers for irreparable rotator cuff tears. Curr Rev Musculoskelet Med. 2018;11(1):141–149. doi:10.1007/s12178-018-9468-1. PMC5825349.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5825349/'
+  },
+  {
+    id: 'kennedy-subpec-2017', short: 'Kennedy et al, subpectoral biceps tenodesis (screw and button), Arthrosc Tech 2017', kind: 'reference', year: 2017,
+    citation: 'Kennedy NI, Godin JA, Ferrari MB, Sanchez G, et al. Subpectoral biceps tenodesis: interference screw and cortical button fixation. Arthrosc Tech. 2017;6(4):e1415. doi:10.1016/j.eats.2017.05.028. Full text (CC BY-NC-ND): PMC5622588.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5622588/'
+  },
+  {
+    id: 'ergun-biceps-2021', short: 'Ergün et al, suprapectoral against subpectoral tenodesis with cuff repair, systematic review, Shoulder Elbow 2021', kind: 'reference', year: 2021,
+    citation: 'Ergün S, Cırdı YU, Baykan SE, Akgün U. Clinical outcome comparison of suprapectoral and subpectoral tenodesis of the long head of the biceps with concomitant rotator cuff repair: a systematic review. Shoulder Elbow. 2021;14. doi:10.1177/1758573221989089. PMC8832701.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8832701/'
+  },
+  {
+    id: 'werner-biceps-location-2014', short: 'Werner et al, suprapectoral against subpectoral tenodesis: location, length-tension, strength (cadaver abstract), OJSM 2014', kind: 'reference', year: 2014,
+    citation: 'Werner BC, Lyons ML, Evans C, Griffin JW, et al. Arthroscopic suprapectoral and open subpectoral biceps tenodesis: a comparison of location, restoration of length-tension and mechanical strength between techniques. Orthop J Sports Med. 2014;2(8 suppl 2):2325967114S00060. Conference abstract (CC BY-NC-ND): PMC4597526.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4597526/'
+  },
+  {
+    id: 'hawryluk-open-latarjet-2025', short: 'Hawryluk et al, open Latarjet: technical considerations, Arthrosc Tech 2025', kind: 'reference', year: 2025,
+    citation: 'Hawryluk CJ, Uppstrom TJ, Jaber A, Millett PJ. Open Latarjet procedure for recurrent anterior shoulder instability with glenoid bone loss: technical considerations. Arthrosc Tech. 2025;14(9):103757. doi:10.1016/j.eats.2025.103757. Full text (CC BY-NC-ND): PMC12541792.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12541792/'
+  },
+  {
+    id: 'docimo-ac-oa-2008', short: 'Docimo et al, surgical treatment of AC joint osteoarthritis, Curr Rev Musculoskelet Med 2008', kind: 'reference', year: 2008,
+    citation: 'Docimo S Jr, Kornitsky D, Futterman B, Elkowitz DE. Surgical treatment for acromioclavicular joint osteoarthritis: patient selection, surgical options, complications, and outcome. Curr Rev Musculoskelet Med. 2008;1(2):154–160. doi:10.1007/s12178-008-9024-5. PMC2684214.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2684214/'
+  },
+  {
+    id: 'dcr-technical-review-pmc1888780', short: 'Lervick, direct arthroscopic distal clavicle resection, Iowa Orthop J 2005', kind: 'review', year: 2005,
+    citation: 'Lervick GN. Direct arthroscopic distal clavicle resection: a technical review. Iowa Orthop J. 2005;25:149. PMID 16089089; PMC1888780.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1888780/'
+  },
+
+  {
     id: 'kennedy-septic-knee-2024', short: 'Kennedy, arthroscopic or open washout of the septic knee, Syst Rev 2024', kind: 'reference', year: 2024,
     citation: 'Kennedy GEM, Tharmaseelan A, Phillips JRA, Evans JT, Kunutsor SK. Does arthroscopic or open washout in native knee septic arthritis result in superior post-operative function? A systematic review and meta-analysis of randomised controlled trials and observational studies. Syst Rev. 2024;13:106. Full text (CC BY): PMC11010436.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11010436/'

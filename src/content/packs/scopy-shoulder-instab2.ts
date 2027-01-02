@@ -1,4 +1,4 @@
-import { cards, dodont, facts, fig, how, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
+import { cards, dodont, facts, fig, how, ifthen, link, p, pack, pearl, quickFig, remember, sequence, table, warn } from './kit';
 import { AANA_SHOULDER_FIG as AA, RANDELLI_FIG } from '../courtesy';
 
 const R40 = (f: string, pg: string) => RANDELLI_FIG(40, 'Ciais G, Hardy P', f, pg);
@@ -8,9 +8,9 @@ const D47 = (f: string, pg: string) => DEL(47, 'Bradley JP, Tejwani SG', f, pg);
 
 /* ------------------------------------------------------------------ S25 */
 export const scopyRemplissage = pack({
-  id: 'scopy-remplissage-bone-guide', title: 'Remplissage, Failed Bankart and Bone Procedures', place: 'scopyShoulderInstab', updated: '2026-12-24',
+  id: 'scopy-remplissage-bone-guide', title: 'Remplissage, Failed Bankart and Bone Procedures', place: 'scopyShoulderInstab', updated: '2027-01-02',
   summary: 'How remplissage fills a Hill-Sachs lesion, when a failed Bankart needs more, and the principles of bony Bankart, bone block and Latarjet',
-  aliases: ['remplissage', 'Hill-Sachs remplissage', 'infraspinatus tenodesis', 'posterior capsulodesis', 'Bankart remplissage', 'failed Bankart', 'revision stabilisation', 'Latarjet', 'coracoid transfer', 'bone block', 'bony Bankart', 'glenoid bone loss surgery', 'triple block effect'],
+  aliases: ['remplissage', 'Hill-Sachs remplissage', 'infraspinatus tenodesis', 'posterior capsulodesis', 'Bankart remplissage', 'failed Bankart', 'revision stabilisation', 'Latarjet', 'open Latarjet', 'coracoid transfer', 'bone block', 'bony Bankart', 'glenoid bone loss surgery', 'triple block effect'],
   badges: ['AANA Shoulder ch. 4, 10, 13, 16, 17', 'Randelli ch. 40'],
   basis: 'AANA The Shoulder ch. 10 (Faulkner et al., remplissage), ch. 4 (Cole et al., revision), ch. 13 (Shaffer, Mantell: bony Bankart), ch. 16 (Sugaya: bone block), ch. 17 (Gupta, LaFosse: Latarjet)',
   tagline: 'Remplissage turns a Hill-Sachs dent into a dent outside the joint. Big glenoid bone loss needs bone, not more soft tissue.',
@@ -50,11 +50,12 @@ export const scopyRemplissage = pack({
     ['Repeating the same repair after a failure', 'In one series 75% of 16 failures were due to technique, but bone loss and an off-track lesion are also causes.', 'Find the cause first: bone, capsule, anchors or injury (AANA ch. 4).']
   ],
   from: 'AANA The Shoulder: ch. 4 (Cole BJ et al.), ch. 10 (Faulkner ND et al.), ch. 13 (Shaffer B, Mantell M), ch. 16 (Sugaya H), ch. 17 (Gupta A, LaFosse L).',
-  refs: ['aana-shoulder-ch4', 'aana-shoulder-ch10', 'aana-shoulder-ch13', 'aana-shoulder-ch16', 'aana-shoulder-ch17', 'randelli-2016-ch40'],
+  refs: ['aana-shoulder-ch4', 'aana-shoulder-ch10', 'aana-shoulder-ch13', 'aana-shoulder-ch16', 'aana-shoulder-ch17', 'randelli-2016-ch40', 'hawryluk-open-latarjet-2025'],
   verify: [
     'Hill-Sachs size: AANA ch. 10 uses the glenoid track (on or off track) and lists the grading schemes. Randelli ch. 40 uses the depth-to-radius ratio over 15% (Hardy), depth over 3.9 mm on X-ray (Itoi), and a 20 to 40% of head rule for when to act. These are different yardsticks, not the same cut-off. AANA first, Randelli in the ESSKA part. Neither chapter proves one is best.',
     'Remplissage recurrence: AANA ch. 10 quotes 5.3% in a review of 220 patients. Randelli ch. 40 quotes 5.4% against 25.7% for Bankart alone in one study (Cho), and a review of 167 patients (Buza). Close, from different papers.',
-    'This page gives principles only. Bone block and Latarjet steps are not written here: we did not copy a technique from the chapters.',
+    'The arthroscopic Latarjet, bone block and bony Bankart steps are in the step-by-step part (AANA ch. 13, 16, 17). The open Latarjet in the Latarjet part comes from one open technique note (Hawryluk 2025, text only; we copied no figures). We opened no paper comparing open with arthroscopic Latarjet.',
+    'Glenoid loss that calls for a Latarjet: 13.5% in the open note, 20 to 25% in AANA. Different authors, different methods of measuring bone loss. We show both.',
     'The glenoid bone loss level that calls for bone differs between chapters: 20 to 25% (ch. 13, 16, 17), more than 20% as a contraindication to arthroscopic revision (ch. 4). Remplissage is called controversial up to 25% loss (ch. 10). We show the range.',
     'The rehab for remplissage is the authors’ own plan (AANA ch. 10). The Bankart-with-remplissage results are from short-term series quoted in the chapter.',
     'We did not open the original papers (Franceschi, Boileau, Wolf) behind the numbers. They are as quoted in AANA ch. 10.',
@@ -161,7 +162,34 @@ export const scopyRemplissage = pack({
         ['Nerve injury', 'Suprascapular (a long top screw); axillary, about 1 in 500 and temporary'],
         ['Haematoma and infection', 'Including slow-growing skin bacteria (P. acnes)']
       ], 'Source: AANA The Shoulder ch. 17 (Gupta, LaFosse).'),
-      pearl('The steps of bone procedures are not given here. Use the book chapter and an experienced surgeon.')
+      pearl('Bone procedures are specialist operations. The arthroscopic Latarjet steps are at the bottom of this page (AANA ch. 17) and the open operation is in the Latarjet part. For the bone block and bony Bankart see the step-by-step part; always plan with an experienced surgeon.')
+    ] },
+    { id: 'latarjet-open', title: 'Latarjet: the open operation', refs: ['hawryluk-open-latarjet-2025'], blocks: [
+      p('The arthroscopic Latarjet steps (AANA ch. 17) are in the step-by-step part at the bottom of this page. Below is the open operation, from one technique note (Hawryluk et al, 2025), so you can compare the two. We show no figures from it because its licence does not allow copying.'),
+      table('When the note uses a Latarjet', ['Situation', 'Why a coracoid transfer'], [
+        ['A failed earlier arthroscopic stabilisation', 'The soft-tissue repair has already failed, so more soft tissue alone is likely to fail again.'],
+        ['A poor or absent front labrum', 'The Latarjet does not depend on the labrum. The joined tendon and the bone make the block.'],
+        ['Front glenoid bone loss above 13.5%', 'Bone is the missing part. This note uses a lower cut-off than AANA (20 to 25%, see the table above). The ranges differ between authors, so use the bone-loss page to decide.'],
+        ['An off-track Hill-Sachs lesion', 'The humeral defect engages the glenoid edge. Adding bone to the glenoid keeps the defect from engaging.']
+      ], 'Source: Hawryluk et al, Arthrosc Tech 2025;14:103757 (CC BY-NC-ND).'),
+      how(
+        ['1. Scope first', 'Beach chair, general and interscalene anaesthesia. Always do a diagnostic scope: check bone loss, labrum, cartilage, and do a load and shift. Then take the scope out and drain the fluid.', 'The scope confirms the diagnosis and finds other damage. The open part is then done in a dry field.'],
+        ['2. Skin and approach', 'Deltopectoral cut starting at the middle of the coracoid and running down just lateral to the axillary crease. Move the cephalic vein medially. Place retractors under the deltoid and pectoralis major.', 'The deltopectoral interval leaves both muscles intact. Keeping the vein medial protects it.'],
+        ['3. Take the coracoid', 'Release the pectoralis minor completely. Detach the coracoacromial ligament from the acromion and leave a 15 mm stump on the coracoid. Release the coracohumeral ligament at the coracoid. Lift the periosteum from the top, underside and medial side. Cut the base with a 90° oscillating saw and finish with a curved osteotome. Aim for a graft 20 to 25 mm long, and check the length on cross-sectional imaging first.', 'The ligament stump is used later for sutures. Clearing the periosteum lets you see the cut. The 20 to 25 mm length is the note’s aim; a much shorter graft has less room for two screws (our reasoning).'],
+        ['4. Prepare the graft', 'Flatten the underside and partly decorticate it. Drill two 3.5 mm holes about 10 mm apart, with enough bone before and after each. Put a strong stitch at the bone–tendon junction for counter-traction. Avoid pulling hard on the conjoint tendon.', 'The raw bone heals to the glenoid. Too much tension on the conjoint tendon can bruise the musculocutaneous nerve.'],
+        ['5. Open the subscapularis and capsule', 'Split the subscapularis at its middle; do not cut it off. Clear the plane between subscapularis and capsule bluntly, and place a sponge to protect the structures below. Split the capsule along the same line and remove a small triangle of capsule at the graft site. Roughen the front of the glenoid neck with a 5.5 mm burr.', 'A split keeps the muscle attached and working. The sponge keeps instruments off the axillary nerve. A raw bed is needed for the graft to unite.'],
+        ['6. Make the screw hole', 'Drill the lower hole freehand with a long 2.5 mm drill, parallel to the glenoid surface, starting half way across the coracoid width with the coracoid flat on the glenoid face. Ease off the lateral retractor and push the medial retractor.', 'Parallel to the joint surface keeps the screw out of the joint. Good medial exposure is what lets the drill go in straight.'],
+        ['7. Fix the graft', 'Measure the screw length (hole depth plus graft thickness). Put in a 3.5 mm solid, fully threaded cortical screw in the lower hole first, as a lag screw, while the stitch pulls the graft. Turn the graft flat against the glenoid. Drill the upper hole parallel to the first and put in the second screw. Tighten both in turn. Check by eye and by finger that the graft is flush.', 'The lag screw pulls the bone on to the bed. The note asks for no screw head towards the humeral head and no overhang, because a proud graft can scrape the head (our reasoning).'],
+        ['8. Close', 'Sew the capsule to the subscapularis on the lateral side with a figure-of-eight, arm at 30° of turn-out and some abduction and flexion. With too much downward looseness add a T-shaped capsule fold first. Close the deltopectoral interval.', 'Tying the capsule with the arm turned out sets the tension. Tied too tight it can lose turn-out; too loose it adds little (our reasoning).']
+      ),
+      facts(
+        ['Pitfalls in the note: poor medial exposure spoils the screw line; too much pull on the conjoint tendon causes neuropraxia.', 'The screw line is set by how well you see the medial glenoid, and the musculocutaneous nerve enters the muscle below the coracoid (note and our reasoning).'],
+        ['Rehab in the note: immobiliser with an abduction pillow for 3 weeks, therapy from day 1, turn-out limited to 0–30° and no resisted elbow bending for 2 weeks, active motion at 3 weeks, strengthening at 5 to 6 weeks, return to play from 10 to 12 weeks, contact sport at 4 months.', 'Resisted elbow bending pulls on the conjoint tendon, which is attached to the graft (our reasoning). The dates are one team’s plan, not a standard.']
+      ),
+      ifthen('Open or arthroscopic Latarjet, and when', [
+        ['Your team does arthroscopic Latarjet every week and has the instruments', 'Arthroscopic steps (AANA ch. 17, below)', 'The operation is technically hard and the learning curve is long. Keep to what you do often.'],
+        ['You are learning, or the set-up for the arthroscopic version is not there', 'Open', 'The open operation is the longer-established one and the field is seen directly. The note calls it more invasive than the arthroscopic one.']
+      ], 'Our reasoning from the two sources. We did not open a head-to-head comparison paper.')
     ] },
 { id: 'aana-steps', title: 'The operation, step by step (AANA)', refs: ['aana-shoulder-book'], blocks: [
       p('Revision Arthroscopic Shoulder Stabilization. Steps from AANA Shoulder ch. 4 (Courtesy: AANA Advanced Arthroscopic Surgical Techniques, The Shoulder, Ryu and Angelo eds, SLACK 2015).'),

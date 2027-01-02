@@ -149,10 +149,10 @@ export const scopyCuffMobilise = pack({
 
 /* ------------------------------------------------------------------ S20 */
 export const scopyCuffIrreparable = pack({
-  id: 'scopy-cuff-irreparable-guide', title: 'Massive, Irreparable and Failed Cuff Repairs: Options', place: 'scopyShoulderCuff', updated: '2026-12-23',
+  id: 'scopy-cuff-irreparable-guide', title: 'Massive, Irreparable and Failed Cuff Repairs: Options', place: 'scopyShoulderCuff', updated: '2027-01-02',
   summary: 'What to offer when a cuff tear cannot be fully repaired or has failed: partial repair, a graft patch, nerve release, or reverse arthroplasty',
-  aliases: ['irreparable cuff tear', 'massive cuff tear', 'failed cuff repair', 're-tear', 'revision cuff repair', 'cuff augmentation', 'extracellular matrix graft', 'dermal allograft cuff', 'bridging graft cuff', 'partial repair of cuff', 'suprascapular nerve release', 'reverse shoulder for cuff', 'superior capsular reconstruction', 'tendon transfer cuff'],
-  badges: ['AANA Shoulder ch. 6, 9, 18, 19', 'DeLee & Drez ch. 53'],
+  aliases: ['irreparable cuff tear', 'massive cuff tear', 'failed cuff repair', 're-tear', 'revision cuff repair', 'cuff augmentation', 'extracellular matrix graft', 'dermal allograft cuff', 'bridging graft cuff', 'partial repair of cuff', 'suprascapular nerve release', 'reverse shoulder for cuff', 'superior capsular reconstruction', 'SCR', 'tendon transfer cuff', 'latissimus dorsi transfer', 'LDTT', 'lower trapezius transfer', 'LTTT', 'L’Episcopo', 'subacromial balloon spacer', 'irreparable cuff algorithm', 'pseudoparesis', 'Hamada'],
+  badges: ['AANA Shoulder ch. 6, 9, 18, 19', 'DeLee & Drez ch. 53', 'AGA 2023 review'],
   basis: 'AANA The Shoulder ch. 9 (May, Snyder: extracellular matrix augmentation), ch. 6 (Lo), ch. 18 (Plancher, Petterson) and ch. 19 (Ryu, Provencher) · DeLee & Drez ch. 53',
   tagline: 'A tear that cannot be fully repaired is not always lost. Release it, repair what you can, patch it if it is large and the patient is fit, or choose a reverse replacement for a worn joint. Treat a patient with no symptoms without surgery.',
   stats: [
@@ -178,7 +178,7 @@ export const scopyCuffIrreparable = pack({
   key: [
     ['Ask first whether any surgery is needed. Silent tears are treated without surgery.', 'AANA ch. 9.'],
     ['Reverse replacement suits the older, lower-demand patient with arthritis. It is not the first choice if repair or a graft patch is possible.', 'AANA ch. 9.'],
-    ['Superior capsule reconstruction and tendon transfers are not covered by the books we opened.', 'See the verify notes.']
+    ['SCR and tendon transfers are not in AANA or DeLee. They are described here from open review papers (AGA 2023, Kholinne 2021, Clark 2018): idea, selection, steps and results, with the limits stated.', 'See the parts Choosing, Tendon transfers and SCR.']
   ],
   glance: [
     sequence('Choosing for a tear that will not repair', 'Does the patient have symptoms? If not, no surgery', 'Treat biceps, AC joint, loose bodies if they hurt', 'Releases then partial or full repair', 'Large tear, young, high risk: graft patch', 'Old, low demand, arthritis: reverse replacement'),
@@ -191,9 +191,11 @@ export const scopyCuffIrreparable = pack({
     ['Using a graft patch in a stiff, infected or weak shoulder', 'These are true contraindications.', 'Check motion, infection, deltoid, stump and arthritis before booking (AANA ch. 9).']
   ],
   from: 'May NR, Snyder SJ, AANA The Shoulder ch. 9; Lo IK, ch. 6; Plancher KD, Petterson SC, ch. 18; Ryu RK, Provencher MT, ch. 19; Abrams JS, Song FS, DeLee & Drez ch. 53.',
-  refs: ['aana-shoulder-ch9', 'aana-shoulder-ch6', 'aana-shoulder-ch18', 'aana-shoulder-ch19', 'delee-4e-ch53'],
+  refs: ['aana-shoulder-ch9', 'aana-shoulder-ch6', 'aana-shoulder-ch18', 'aana-shoulder-ch19', 'delee-4e-ch53', 'aga-irreparable-2023', 'kholinne-scr-2021', 'clark-elhassan-transfers-2018'],
   verify: [
-    'Superior capsular reconstruction and tendon transfers (latissimus, lower trapezius) are not described in the books we opened. We give them no steps and no results. Add them when a source is opened.',
+    'SCR, the spacer and the tendon transfers are not in AANA Shoulder or DeLee ch. 53. They come from three open papers: Pogorzelski 2023 (CC BY, algorithm and numbers), Kholinne and Jeon 2021 (SCR steps, one team’s technique, text only) and Clark and Elhassan 2018 (transfers, text only). The algorithm is an expert proposal. Its figure uses Hamada 2 or less, its text says below 2: we follow the figure.',
+    'SCR graft failure is 13 to 14% in two reviews and 23.9% in a third. The LTTT against SCR comparison is a single study. We did not open the original papers behind these numbers. Brand names of anchors and meshes in the SCR paper were left out.',
+    'Operative steps for LDTT and LTTT are given as an outline only (incision, route, fixation), not a script, because the open papers give a summary. Arthroscopic-assisted LDTT steps are not written here.',
     'We found no results data (scores, healing rates) for graft patches in AANA ch. 9. It says mid-term human studies are “promising”. We copy no numbers.',
     'AANA ch. 9 gives the graft stitch spacing as 5 to 7 mm in the text and “usually 8 mm” in the caption of Fig. 9-4. Both are shown.',
     'Suprascapular nerve release for a large irreparable tear is listed as a controversial indication in AANA ch. 18. We state it that way.',
@@ -276,7 +278,78 @@ export const scopyCuffIrreparable = pack({
         ['Partial repair of the subscapularis and some of the infraspinatus may give enough movement, strength and pain relief in a massive irreparable tear.', 'AANA ch. 19.']
       ),
       link('/topic/scopy-subscapularis-guide', 'Subscapularis', 'The anterior part of the cuff'),
-      pearl('Superior capsular reconstruction and tendon transfers are not in the books we opened. This page gives no steps for them.')
+      p('Superior capsule reconstruction and tendon transfers have their own parts on this page: Choosing, Tendon transfers and SCR.')
+    ] },
+    { id: 'algorithm', title: 'Choosing: the decision order (AGA algorithm)', refs: ['aga-irreparable-2023'], blocks: [
+      fig('scopy-sh-agaalg', 'Treatment algorithm for an irreparable posterosuperior cuff tear. Top (blue): cuff arthropathy Hamada 2 or less. Bottom (orange): Hamada above 2. ER: external rotation. SCR: superior capsule reconstruction. RTSA: reverse total shoulder. LDTT and LTTT: latissimus dorsi and lower trapezius transfer. LHBT: long head of biceps.', 'Courtesy: Pogorzelski J, Rupp M-C, Scheiderer B, Lacheta L, et al. Management of Irreparable Posterosuperior Rotator Cuff Tears: a current concepts review and proposed treatment algorithm by the AGA Shoulder Committee. J Pers Med 2023;13:191, Figure 1 (CC BY 4.0), PMC9964754.'),
+      p('This algorithm is an expert proposal from a current-concepts review, not a guideline. It sits next to the AANA view above and does not replace it. It applies to the back-and-top cuff (supraspinatus and infraspinatus), not to the subscapularis.'),
+      facts(
+        ['“Irreparable” means the torn tendon cannot be fixed to its footprint with the arm below 60° of abduction, even after a full release. “Massive” means two or more tendons torn, retracted to the glenoid, or 67% of the greater tuberosity bare. The two words are not the same.', 'A tear is called irreparable only after you have tried to release it. A tear can be massive and still be repairable, so the label must come from the operation, not the MRI.'],
+        ['Risk factors for a tear being irreparable: a stiff tendon, fatty change in the muscle, a long front-to-back tear, and a slide towards cuff arthropathy.', 'Each one stops the tendon reaching the bone without tension: stiffness and fat stop it moving out, a long tear needs more length, and an upward head changes the joint shape.']
+      ),
+      ifthen('Step by step: which operation for which patient', [
+        ['Step 1. Look at the X-ray: Hamada grade 2 or less, or more than 2?', 'Grade 2 or less keeps all options open. Grade more than 2 leaves only a few.', 'Transfers, SCR and the spacer need a joint that is not yet worn. In a worn joint they cannot rebuild the smooth ball-and-socket they rely on.'],
+        ['Step 2. Hamada 2 or less, main complaint is pain, arm still lifts', 'Partial repair plus debridement plus biceps tenotomy or tenodesis. Non-operative care is the other choice.', 'Pain usually comes from the biceps and the torn edge. Closing part of the tear restores the front-back balance of the cuff, and that keeps the head centred.'],
+        ['Step 3. Hamada 2 or less, the arm cannot lift (pseudoparesis): inject local anaesthetic into the subacromial space first', 'If the lift returns, treat as in step 2. If it does not, go to step 4.', 'The injection separates a painful, guarding arm from a truly failed cuff. Only a true cuff failure needs a bigger operation.'],
+        ['Step 4. The lift stays weak after the injection: which direction is worst?', 'Forward lift or abduction: SCR or spacer, or partial repair with margin convergence. Reverse replacement if over 65.', 'Here the head migrates up. SCR and the spacer hold it down. An older patient may do better with a reverse replacement than with a long rehab.'],
+        ['Step 4b. Outward turn (ER) worst', 'LDTT or LTTT. A partial repair, with or without SCR, is the other choice.', 'The lost job is turning the arm out. A transferred muscle can do that job. A capsule graft or a spacer cannot.'],
+        ['Step 4c. Forward lift weak and an ER lag sign', 'LDTT or LTTT. Over 65: reverse replacement, with or without LDTT.', 'Both the lift and the outward turn are lost. Only a transfer or a reverse replacement can give back both.'],
+        ['Step 5. Hamada more than 2, pain is the main complaint', 'Partial repair, debridement with biceps tenotomy or tenodesis, non-operative care, or a reverse replacement. If surgery is not safe: non-operative care.', 'In a worn joint, pain relief is the goal. The smaller operations do this without the cost of a prosthesis.'],
+        ['Step 6. Hamada more than 2 with weakness that stays after the injection', 'High demand: reverse replacement, with or without LDTT. Low demand: reverse replacement or non-operative care.', 'A reverse replacement gives a lift without a cuff. A transfer added to it gives back the outward turn in a young, active patient.']
+      ], 'Source: Pogorzelski et al, J Pers Med 2023;13:191 (CC BY), Figure 1 and text. The figure uses Hamada 2 or less; the text says below 2. We follow the figure.'),
+      table('What each option delivers, in the review’s numbers', ['Option', 'Numbers quoted', 'Caution'], [
+        ['Non-operative (anterior deltoid re-education, injection, drugs)', '17 patients, mean age 80: Constant score 26 to 60 at 9 months. A second study of 30 (mean 74): only 12 gained more than 20 ASES points.', 'Works best for the old and low-demand. It fails when pain or joint movement stays poor.'],
+        ['Debridement, biceps cut, reverse acromioplasty', '19 patients, mean age 68: ASES up by more than 30 at 10 years, but 26% later had a reverse replacement.', 'Good for pain, not strength. Tell the patient one in four may need more surgery.'],
+        ['Partial repair', 'ASES 76 at 1 year and 74 at 2 years; 48% of 31 were “the same” or dissatisfied (Shon). 28 patients at 5 years: satisfaction 75%, failure 29% (Cuff).', 'Teres minor fat predicts dissatisfaction. Results slip with time.'],
+        ['Balloon spacer (subacromial)', 'Short-term gain in Constant 60 to 70 or ASES 70 to 80. One trial found debridement alone was slightly better at 12 months. About 60% kept the gain at 5 years in one small study.', 'The balloon dissolves in about 12 months. Evidence is mixed, so keep it for the right patient.'],
+        ['Reverse replacement', '60 shoulders without arthritis: survivorship 91% at 52 months. Complications up to 39% when used in low-grade arthritis.', 'Loosening is the main failure in patients under 65. A patient with a good lift before surgery may lose it.']
+      ], 'Source: Pogorzelski et al 2023 (CC BY), quoting the studies named. We did not open those papers.'),
+      link('/topic/scopy-cuff-repair-guide', 'Cuff repair', 'The repair that comes first, if the tear can be closed')
+    ] },
+    { id: 'transfer', title: 'Tendon transfers: latissimus dorsi and lower trapezius', refs: ['aga-irreparable-2023', 'clark-elhassan-transfers-2018'], blocks: [
+      p('Use these when the main loss is outward turn, the joint is not worn, and the subscapularis works. The books we opened for the other parts of this page do not describe them, so this part comes from two open review papers and gives the idea, the selection and the results, not a full operative script.'),
+      table('The two transfers side by side', ['Point', 'Latissimus dorsi (LDTT)', 'Lower trapezius (LTTT)'], [
+        ['Idea', 'The muscle moves from the front of the humerus to the back-top greater tuberosity. It turns the arm out and pushes the head down.', 'The lower trapezius has almost the same line of pull as the infraspinatus. Its tendon is short, so a graft (Achilles allograft or semitendinosus) is added for length.'],
+        ['Who', 'Young or active patient, no arthritis, working subscapularis.', 'Same, and the review authors call it the more anatomic transfer with less re-training.'],
+        ['How', 'Two-incision open (Gerber) or one incision with a scope. The tendon is passed between deltoid and cuff and fixed to the tuberosity.', 'A 5 cm incision 1 cm medial to the medial scapular spine. Graft sewn on. Tendon passed under the deltoid and through the infraspinatus fascia, then fixed with transosseous sutures.'],
+        ['Results', 'Ten studies pooled: Constant 45.9 to 73.2; forward lift 102° to 137°; ER 17° to 27°; complications 9.5%. Gerber at 10 years: 74% good or excellent. Scope-assisted (Castricini, 86 patients): 82% good or excellent at 3 years.', '33 patients (Elhassan), mean age 53, 47 months: SSV 54% to 78%; DASH 52 to 18; 1 failure went to fusion. Those with over 60° forward lift before surgery gained more.'],
+        ['Main risks', 'Axillary haematoma, frozen shoulder, tendon pull-off, deltoid weakness (two-incision).', 'Seroma from the tunnel; nerve symptoms from the brace (resolved in 1 to 3 months); the spinal accessory nerve lies 2 cm medial to the scapular border under the trapezius fascia.']
+      ], 'Source: Pogorzelski 2023 (CC BY); Clark and Elhassan, Curr Rev Musculoskelet Med 2018;11:141. Numbers are as quoted there.'),
+      facts(
+        ['Good selection for LDTT: a working subscapularis, passive lift above 80°, no pseudoparalysis, Hamada below III, teres minor fat Goutallier 2 or less.', 'The transfer has to work with a stable, centred head. A stiff, high-riding head or a fat-filled teres minor leaves it nothing to pull against.'],
+        ['A previous cuff repair or biceps tenodesis gave worse motion, strength and satisfaction after a scope-assisted LDTT.', 'Scar and lost tissue planes make the muscle harder to free and the bed harder to prepare. Tell a re-do patient this before surgery.'],
+        ['Adding the teres major (L’Episcopo) gave no proven gain. In one comparison, isolated LDTT gave better lift and abduction.', 'More muscle moved means more loss of the donor job (turning in) and more scar. The review’s default is isolated LDTT.'],
+        ['LTTT against SCR at 2 years or more: ASES 84.8 against 76.8; graft re-tear 8.3% against 63.6%; arthritis progress 2.8% against 22.7%.', 'The transferred muscle is alive and pulls. A dermal or fascia graft is a passive sling, and it often fails. This is one comparison, so treat it as a signal.']
+      ),
+      ifthen('Which transfer, and when', [
+        ['Outward turn lost, subscapularis works, Hamada 2 or less, active and not old', 'LDTT or LTTT', 'The lost job is ER. A transfer gives an active ER muscle.'],
+        ['Teres minor is fatty (Goutallier 3 or 4)', 'LDTT results are worse. The review says the extra teres major transfer may help, but the benefit is not proven.', 'A weak teres minor cannot help the transfer turn the arm out.'],
+        ['Subscapularis torn and not repairable, or Hamada above 2', 'No transfer. Think reverse replacement.', 'The transfer needs a working front cuff and a joint that is not yet worn.'],
+        ['Over 65, forward lift and ER lag', 'Reverse replacement, with or without LDTT', 'Rehab after a transfer is long, and age and function matter more than the calendar (Clark and Elhassan).']
+      ], 'Source: Pogorzelski 2023; Clark and Elhassan 2018.'),
+      warn('Rehab is long and needs a committed patient. After an LTTT the arm often sits in an external-rotation brace for 6 to 8 weeks, and the brace itself can press on nerves.')
+    ] },
+    { id: 'scr', title: 'Superior capsule reconstruction (SCR)', refs: ['aga-irreparable-2023', 'kholinne-scr-2021'], blocks: [
+      p('SCR puts a graft over the top of the joint to hold the head down. Mihata developed it with a fascia lata autograft; donor skin (dermal) allograft is the other common choice. It is less invasive than a transfer, but the graft often fails, so it is not a first choice.'),
+      table('Who gets it, and who does not', ['Point', 'Rule', 'Why'], [
+        ['Indications', 'Pseudoparesis (active lift in the scapular plane above 45° and below 90°). Subscapularis intact or repairable. No ER lag sign. Hamada 2 or less.', 'The graft holds the head down, but it needs a working front cuff to do the turning and a joint not yet worn.'],
+        ['Contraindications', 'Hamada above 2. Weak deltoid. Irreparable subscapularis.', 'Without a deltoid or a front cuff the patient cannot lift, and a worn joint will not be rescued by a patch.']
+      ], 'Source: Pogorzelski 2023 (CC BY).'),
+      how(
+        ['1. Diagnostic scope', 'Check cartilage and the subscapularis. Clear the bursa and release the joint. Try to pull the tendon edge to the footprint with a grasper. Measure the gap from the planned glenoid anchor to the planned medial humeral anchor, front and back.', 'The subscapularis decides the outcome. The measured gap decides the graft size, so the graft is made only when the tear is confirmed irreducible.'],
+        ['2. Make the graft', 'A fascia lata autograft folded into two layers, 5 mm bigger than the gap, at least 6 mm thick. One author adds a layer of mesh inside. Mark the bursal side. Put a pair of heavy sutures on the humeral side.', 'The extra 5 mm leaves room for sutures and knots. Thickness gives the bulk that holds the head down. The mark stops the graft going in upside down.'],
+        ['3. Acromioplasty', 'A standard anterolateral acromioplasty.', 'It reduces the contact between the acromion and the graft and so cuts wear on the graft.'],
+        ['4. Glenoid side', 'Clear the labrum and biceps stump. Put at least 3 small all-suture anchors at 10, 12 and 2 o’clock on the upper glenoid.', 'Three points spread the load. Small anchors reduce the risk to the suprascapular nerve.'],
+        ['5. Pass the graft in', 'Enlarge the lateral portal to 2 to 2.5 cm. Sew the graft to the glenoid sutures outside, then push it in with a clamp while an assistant pulls the suture limbs. View from behind. Tie when fully seated and cross-tie the 12 o’clock sutures to the others.', 'This is the hardest step. The marked side and the suture limbs must stay in view or the graft twists. A stiff graft can break a needle, so a free needle is used outside.'],
+        ['6. Humeral side', 'Two medial-row anchors. Tension the graft and tie it at 30° of abduction.', 'Tensioning with the arm at 30° is from a biomechanical study quoted by the authors. Too tight stiffens the shoulder; too loose does nothing (our reasoning from the page text).'],
+        ['7. Cover and lateral row', 'Lay the leftover bursal tissue over the graft. Fix the lateral edge with two knotless anchors.', 'The humeral edge is where the graft most often fails, from shear under the acromion. The lateral row and the bursal cover share that load.']
+      ),
+      facts(
+        ['The whole operation takes about 135 to 150 minutes with a trained team (one assistant at the scope, one preparing the graft).', 'Many steps must be done in order, and the graft can be prepared while the scope work goes on.'],
+        ['After surgery: abduction brace at 30° to 45° for 6 weeks, pendulum exercises early, strengthening at 3 months.', 'The graft needs the arm taken off the acromion while it heals.'],
+        ['Outcomes: ASES 70 to 90 after SCR in two reviews. Graft failure 13 to 14% in two, and 23.9% in a third. A ruptured graft did not always mean a worse score.', 'Early scores are good. The gap between graft failure and scores suggests the graft may help in ways other than simply holding the head down. A matched comparison with partial infraspinatus repair found no short-term difference.']
+      ),
+      pearl('Because long-term results are missing and graft re-tear is common, the AGA review places SCR beside the spacer and partial repair, not above them.')
     ] },
     { id: 'which', title: 'Which one, and when', blocks: [
       ifthen('Which one, and when', [
@@ -286,7 +359,8 @@ export const scopyCuffIrreparable = pack({
         ['Degenerative tear over 2 cm, or high risk of re-tear, younger, forward lift over 130°', 'Graft patch', 'Not in infection, severe stiffness, weak deltoid, severe arthritis, or no stump.'],
         ['Older, lower demand, arthritis', 'Reverse total shoulder', 'Not if a repairable tear or a good stump is present.'],
         ['Upward head, worn acromion, tendon not mobile', 'Debridement', 'AANA ch. 6: repair is usually not possible.'],
-        ['Suprascapular nerve release, superior capsule reconstruction, tendon transfer', 'Not settled', 'Release is controversial (AANA ch. 18); the other two are not covered by the books we opened.']
+        ['Hamada 2 or less with pseudoparesis that stays after an injection', 'SCR or spacer (lift weak), or LDTT or LTTT (outward turn lost), or partial repair', 'AGA review 2023: an expert proposal. Long-term data are missing for SCR and the spacer. See the Choosing part.'],
+        ['Suprascapular nerve release', 'Not settled', 'Controversial (AANA ch. 18).']
       ], 'AANA The Shoulder ch. 6, 9, 18, 19; DeLee & Drez ch. 53.')
     ] },
 { id: 'aana-steps', title: 'The operation, step by step (AANA)', refs: ['aana-shoulder-book'], blocks: [
